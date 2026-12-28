@@ -1,0 +1,767 @@
+{
+ "stimuli": {
+  "mass-extinctions-s1": {
+   "kind": "quantitative",
+   "title": "Birds, mammals and frogs",
+   "text": "A study compared recorded extinctions since 1900 with a background rate of 2 extinctions per million species-years. That is one extinction for every 500,000 species followed for a year. The data end in 2014.",
+   "source": "Ceballos and others 2015, Science Advances 1:e1400253",
+   "table": {
+    "caption": "Recorded extinctions in three groups",
+    "cols": [
+     "Group",
+     "Species assessed",
+     "Recorded extinct, 1900 to 2014"
+    ],
+    "rows": [
+     [
+      "Mammals",
+      "5,513",
+      "35"
+     ],
+     [
+      "Birds",
+      "10,425",
+      "57"
+     ],
+     [
+      "Amphibians",
+      "6,414",
+      "32"
+     ]
+    ]
+   }
+  },
+  "mass-extinctions-s2": {
+   "kind": "quantitative",
+   "title": "Under the impact layer",
+   "text": "A cliff shows a thin clay layer from an impact. Below it lie the shells of five ammonite species. The table gives the highest level at which each was found, in meters below the clay. The second column is from a later survey that collected ten times as many shells.",
+   "invented": true,
+   "table": {
+    "caption": "Last finds below an impact layer (invented data for practice)",
+    "cols": [
+     "Species",
+     "Highest find, first survey (m below clay)",
+     "Highest find, second survey (m below clay)"
+    ],
+    "rows": [
+     [
+      "A, very common",
+      "0.4",
+      "0.1"
+     ],
+     [
+      "B, common",
+      "2.0",
+      "0.3"
+     ],
+     [
+      "C",
+      "6.5",
+      "1.1"
+     ],
+     [
+      "D, rare",
+      "14",
+      "2.6"
+     ],
+     [
+      "E, very rare",
+      "31",
+      "19"
+     ]
+    ]
+   }
+  },
+  "mass-extinctions-s3": {
+   "kind": "quantitative",
+   "title": "The five largest",
+   "text": "Paleontologists speak of the \"big five\" mass extinctions of the last 500 million years.",
+   "source": "Dates: ICS chart, June 2026; causes: general scientific consensus",
+   "table": {
+    "caption": "The big five",
+    "cols": [
+     "Mass extinction",
+     "Million years ago",
+     "Likely main cause"
+    ],
+    "rows": [
+     [
+      "End of the Ordovician",
+      "about 445 to 443",
+      "ice age, sea level drop, low oxygen"
+     ],
+     [
+      "Late Devonian",
+      "about 372",
+      "low oxygen in the sea, cause debated"
+     ],
+     [
+      "End of the Permian",
+      "251.9",
+      "volcanic eruptions in Siberia, heat, acid and oxygen-poor seas"
+     ],
+     [
+      "End of the Triassic",
+      "201.4",
+      "volcanic eruptions as the Atlantic began to open"
+     ],
+     [
+      "End of the Cretaceous",
+      "66.0",
+      "asteroid impact in Mexico, with volcanic eruptions in India as a possible added stress"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-mass-extinctions-1",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bird extinctions would the background rate predict for these 114 years?",
+   "stimulus": "mass-extinctions-s1",
+   "why": {
+    "correct": "Species-years: $10{,}425 \\times 114 = 1.19$ million. At 2 per million that is $2 \\times 1.19 = 2.4$ extinctions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10425,
+          114
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          6
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "extinctions",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10425,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "That is for one year. Multiply by 114 years."
+     },
+     {
+      "value": 57,
+      "why": "That is the recorded number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-2",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the recorded extinction rate of mammals, in extinctions per million species-years?",
+   "stimulus": "mass-extinctions-s1",
+   "why": {
+    "correct": "$\\frac{35}{5{,}513 \\times 114} \\times 10^6 = 56$ per million species-years. That is 28 times the background rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        35,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        5513,
+        114
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          35,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            6
+           ]
+          }
+         ]
+        },
+        5513
+       ]
+      },
+      "why": "Divide by the years as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-3",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the authors call their estimate cautious?",
+   "stimulus": "mass-extinctions-s1",
+   "options": [
+    "It counts just species that are confirmed as gone",
+    "It uses a background rate that is as low as possible",
+    "It leaves out animals and counts plants and fungi",
+    "It covers the whole time since the last ice age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a cautious estimate is already far above background, the real one is at least that high.",
+    "options": [
+     "Right: many more have not been seen for decades and are listed as possibly extinct.",
+     "They chose a high background rate on purpose. That makes the ratio smaller.",
+     "The table is about animals.",
+     "It covers 1900 to 2014."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-4",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Insects have about 1 million named species and few recorded extinctions. What should you conclude?",
+   "stimulus": "mass-extinctions-s1",
+   "options": [
+    "Insects are safe, since few of them have died out",
+    "Insects have a lower background rate than mammals",
+    "Insects adapt too quickly to die out",
+    "Little, since few insects have been assessed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask how hard anyone has looked.",
+    "options": [
+     "You would have to look for them first.",
+     "The records do not reach far enough to say.",
+     "Many insect species live in small areas and are easily lost.",
+     "Right: no record of a loss is not the same as no loss."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-5",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the first survey seem to show?",
+   "stimulus": "mass-extinctions-s2",
+   "options": [
+    "A sudden end of five species at the same level in the cliff",
+    "A slow decline, with species vanishing one after another",
+    "An increase in the number of species toward the clay",
+    "A gap in the rock where layers are missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take the pattern first. Then ask how it could mislead.",
+    "options": [
+     "Their highest finds lie between 0.4 and 31 m.",
+     "Right: the last finds are spread over 31 m. This is what a sudden end looks like if you find few shells.",
+     "Fewer and fewer species are found toward the clay.",
+     "The table says nothing about missing layers."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-6",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the highest finds move up in the second survey?",
+   "stimulus": "mass-extinctions-s2",
+   "options": [
+    "More shells were collected, so later ones turned up",
+    "The species lived on for longer in the second survey",
+    "The shells moved up through the rock between the surveys",
+    "The clay layer was dated again and turned out younger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the Signor-Lipps effect. It is strongest in rare species.",
+    "options": [
+     "Right: the last find is the last one <i>found</i>. More digging brings it closer to the true end.",
+     "The ammonites and the cliff are the same. The effort changed.",
+     "Fossils in rock stay where they are.",
+     "The heights were measured from the clay in both surveys."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-7",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two surveys together suggest about the end of species A to D?",
+   "stimulus": "mass-extinctions-s2",
+   "options": [
+    "They probably died out long before the impact",
+    "They probably survived the impact",
+    "They probably lasted up to the impact",
+    "They probably turned into species E"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For E you cannot tell. It is so rare that it may have died out earlier or at the clay.",
+    "options": [
+     "Then more digging would not bring finds closer to the clay.",
+     "No shells are reported above the clay.",
+     "Right: their last finds close in on the clay as effort grows.",
+     "E lived at the same time as the others."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-8",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average time between neighboring extinctions in this table, in million years? Use 444 for the first.",
+   "stimulus": "mass-extinctions-s3",
+   "why": {
+    "correct": "Five events have four gaps: $\\frac{444 - 66}{4} = 94.5$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        444,
+        66
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          444,
+          66
+         ]
+        },
+        5
+       ]
+      },
+      "why": "Five events have four gaps between them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-9",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At the end of the Permian, about 81% of species in the sea were lost by one estimate. Suppose that each species of a genus had an 81% chance of dying out, independently. What is the chance that a genus with 3 species was lost, in percent?",
+   "stimulus": "mass-extinctions-s3",
+   "why": {
+    "correct": "All three have to die out: $0.81^3 = 0.53$, or 53%. In this simple model the share of genera lost is below the share of species lost, since larger genera have more chances."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.81,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.19,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that at least one species dies out. The genus is lost only if all three do."
+     },
+     {
+      "value": 81,
+      "why": "That is for a genus with a single species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-10",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do most of these events have in common?",
+   "stimulus": "mass-extinctions-s3",
+   "options": [
+    "An asteroid that struck Earth shortly before the losses began",
+    "Fast change in climate and in the chemistry of the sea",
+    "A new kind of predator that spread quickly through the seas",
+    "Species that had grown old and lost their vigor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The speed of change matters as much as its size.",
+    "options": [
+     "A large impact is well supported just for the end of the Cretaceous.",
+     "Right: whether by volcanoes, ice or an impact, conditions changed faster than many species could move or adapt.",
+     "None of the causes in the table is a predator.",
+     "Species do not age like bodies."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-11",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets a mass extinction apart from background extinction?",
+   "options": [
+    "Species are lost because of an event outside of biology",
+    "Species of one group are lost in one place, such as large reptiles",
+    "Species are lost forever, with no chance to return",
+    "Many kinds of species are lost worldwide in a short time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Background extinction never stops. Most species that ever lived were lost that way.",
+    "options": [
+     "Background losses can have such causes too.",
+     "A mass extinction cuts across groups and ways of life.",
+     "That is true of every extinction.",
+     "Right: size, reach and speed set it apart."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-12",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations support an asteroid impact at the end of the Cretaceous? Select all that apply.",
+   "options": [
+    "A thin layer rich in iridium in rocks of this age around the world",
+    "A buried crater about 180 km wide in Mexico with the same age",
+    "Dinosaurs were too large and too slow to survive any longer",
+    "Quartz grains with shock marks in the same layer"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Independent lines of evidence point to one day.",
+    "options": [
+     "Right: iridium is rare in the crust and more common in asteroids.",
+     "Right: Chicxulub has the right size, place and date.",
+     "Not evidence of an impact. Dinosaurs did well for over 160 million years, and small ones died out too.",
+     "Right: such marks form under extreme pressure, as in an impact."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-13",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kind of species was most likely to survive the end of the Cretaceous on land?",
+   "options": [
+    "A large animal that eats fresh leaves each day",
+    "A large hunter at the top of the food chain",
+    "A small animal that eats seeds and can hide",
+    "A species found on just one island"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Success in normal times does not protect. The rules change for a while.",
+    "options": [
+     "Fresh plants failed in the dark, and large animals eat a lot.",
+     "It depends on all the levels below it.",
+     "Right: food webs that rest on dead matter and seeds held out longer, and burrows protect.",
+     "Small ranges raise the risk."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-14",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rare ammonite leaves on average one findable shell in every 8 m of rock. If finds are random and independent, what is the chance, in percent, of finding none in the last 4 m before its true end? The chance of zero finds is e<sup>−<i>m</i></sup>, where <i>m</i> is the expected number.",
+   "why": {
+    "correct": "$m = \\frac{4}{8} = 0.5$, and $e^{-0.5} = 0.61$, or 61%. A gap of 4 m is more likely than not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "exp",
+       "args": [
+        -0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "0.5 is the expected number of shells. The chance of none is e to the power −0.5."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "exp",
+           "args": [
+            -0.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of at least one find."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-15",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to know whether a group of clams died out slowly or at once at a clay layer. Which plan is best?",
+   "options": [
+    "Collect the same number of shells per meter, and test what a sudden end would look like",
+    "Collect the best shells anywhere in the cliff, and plot the last find of each of the species",
+    "Collect just the rare species, since the common ones tell you nothing about the timing",
+    "Date the clay layer once more, with a second clock, and leave the shells to one side"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out what a sudden end predicts, with equal effort, and then compare.",
+    "options": [
+     "Right: compare the last finds with those expected if all species had lasted to the clay.",
+     "Uneven collecting makes its own pattern of last finds.",
+     "Common species are the most telling, since their last finds lie close to the true end.",
+     "The date of the clay does not tell you when the clams vanished."
+    ]
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-16",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "setup",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In July 2026 the IUCN Red List had assessed 175,909 species and listed 49,505 of them as threatened. Write the setup for the percent that is threatened. Then give the number.",
+   "why": {
+    "correct": "$100 \\times \\frac{49{,}505}{175{,}909} = 28\\%$ of the species assessed. It is not 28% of all species, since assessors do not pick species at random."
+   },
+   "setup": {
+    "answer": "100*49505/175909",
+    "mistakes": [
+     {
+      "expr": "100*175909/49505",
+      "why": "Upside down: threatened species go on top."
+     },
+     {
+      "expr": "100*49505/(175909-49505)",
+      "why": "Divide by all assessed species, not just by those that are not threatened."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         49505,
+         175909
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "evo-mass-extinctions-17",
+   "unit": "macroevolution",
+   "topic": "mass-extinctions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone says: \"The big five each took about three quarters of all species. We have lost well under 2% of the known vertebrates. So nothing special is going on.\" What is the best reply?",
+   "options": [
+    "The number is wrong, since we have already lost three quarters",
+    "The big five were also gradual, so size and rate say the same",
+    "The loss is normal, since extinction is a natural process",
+    "The rate is what is special, since such losses would add up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Threatened is not extinct. Much of the outcome is still open.",
+    "options": [
+     "We have not. Many species are threatened and still here.",
+     "Several of them were fast on the scale of geology.",
+     "Death is natural too, and an epidemic is still not business as usual.",
+     "Right: today's rate is far above background. Kept up for centuries, it would reach the size of the big five."
+    ]
+   }
+  }
+ ]
+}
