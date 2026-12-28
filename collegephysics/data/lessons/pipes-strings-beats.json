@@ -1,0 +1,71 @@
+{
+ "topic": "pipes-strings-beats",
+ "hook": "Blow across the top of a bottle and it hums. Take a sip and the hum drops to a lower note. The reason is a standing wave in the air above the drink.",
+ "prereq": [
+  {
+   "q": "A string held at both ends swings in one loop. Its length is 0.5 m. What is λ?",
+   "options": [
+    "1.0 m",
+    "0.5 m",
+    "0.25 m"
+   ],
+   "correct": 0,
+   "why": "One loop is half a wavelength.",
+   "review": "superposition-standing-waves"
+  },
+  {
+   "q": "Which one sets the speed of a wave on a string?",
+   "options": [
+    "Its tension and mass per length",
+    "How hard it is plucked",
+    "The frequency"
+   ],
+   "correct": 0,
+   "why": "v = √(F_T/µ).",
+   "review": "wave-properties"
+  }
+ ],
+ "figure": {
+  "figure": "pipes-harmonics",
+  "caption": "A quarter of a wavelength fits in the closed pipe, half of one in the open pipe. So the closed pipe sounds lower."
+ },
+ "chain": [
+  {
+   "cause": "A string or air column is disturbed",
+   "effect": "waves run back and forth and add up"
+  },
+  {
+   "cause": "Just certain wavelengths fit between the ends",
+   "effect": "just certain frequencies build up"
+  },
+  {
+   "cause": "One end of a pipe is closed",
+   "effect": "the air there cannot move, and even harmonics are missing"
+  },
+  {
+   "cause": "Two tones differ a little in frequency",
+   "effect": "they drift in and out of step, and we hear beats"
+  }
+ ],
+ "ideas": [
+  "<b>String, or pipe open at both ends:</b> $f_n = n\\frac{v}{2L}$, with n = 1, 2, 3 …",
+  "<b>Pipe closed at one end:</b> $f_n = n\\frac{v}{4L}$, with n = 1, 3, 5 …",
+  "For a string, <i>v</i> is the wave speed on the string. For a pipe, it is the speed of sound.",
+  "<b>Beats:</b> $f_{beat} = |f_1 - f_2|$."
+ ],
+ "misconception": {
+  "wrong": "Closing one end of a pipe raises its pitch.",
+  "right": "It lowers it. A quarter of a wavelength has to fit where half of one fitted before, so the wave is twice as long."
+ },
+ "check": [
+  "cph-pipes-strings-beats-1",
+  "cph-pipes-strings-beats-2",
+  "cph-pipes-strings-beats-3",
+  "cph-pipes-strings-beats-6",
+  "cph-pipes-strings-beats-7",
+  "cph-pipes-strings-beats-9",
+  "cph-pipes-strings-beats-12",
+  "cph-pipes-strings-beats-14"
+ ],
+ "summary": "Strings and pipes sound at frequencies whose waves fit between the ends. A string and an open pipe allow every multiple of v/2L. A pipe closed at one end allows the odd multiples of v/4L. Two tones that are close in frequency make beats, as many per second as they differ in hertz."
+}
