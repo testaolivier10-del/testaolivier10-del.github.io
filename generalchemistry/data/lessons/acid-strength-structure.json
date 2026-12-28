@@ -1,0 +1,72 @@
+{
+ "topic": "acid-strength-structure",
+ "hook": "Swap one H atom in acetic acid for Cl, and you get an acid 80 times stronger, which some doctors use to remove warts. Nobody touched the proton that leaves. The change was made on the carbon next door.",
+ "prereq": [
+  {
+   "q": "What does a low p<i>K</i><sub>a</sub> mean?",
+   "options": [
+    "A strong acid",
+    "A weak acid",
+    "A dilute acid"
+   ],
+   "correct": 0,
+   "why": "p<i>K</i><sub>a</sub> = −log <i>K</i><sub>a</sub>, so a small value goes with a large constant.",
+   "review": "weak-acids-ka"
+  },
+  {
+   "q": "Which atom pulls shared electrons toward itself the most?",
+   "options": [
+    "F",
+    "C",
+    "H"
+   ],
+   "correct": 0,
+   "why": "Fluorine has the highest electronegativity of all the elements.",
+   "review": "covalent-electronegativity"
+  }
+ ],
+ "figure": {
+  "figure": "acid-strength-structure-chlorine",
+  "caption": "The closer the chlorine, the more easily the proton leaves."
+ },
+ "chain": [
+  {
+   "cause": "An electronegative atom sits near the O–H bond",
+   "effect": "it draws electrons away from the oxygen"
+  },
+  {
+   "cause": "The negative ion that would form is more stable",
+   "effect": "the proton leaves more easily, and <i>K</i><sub>a</sub> goes up"
+  },
+  {
+   "cause": "The bond to H is long and weak, as in HI",
+   "effect": "the proton also leaves easily"
+  },
+  {
+   "cause": "We follow the electron pair and not the proton",
+   "effect": "even BF<sub>3</sub> and metal ions count as acids"
+  }
+ ],
+ "ideas": [
+  "<b>Down a group</b> (HF, HCl, HBr, HI): weaker bond, stronger acid.",
+  "<b>Across a period</b> (H<sub>2</sub>O, HF): more electronegative atom, stronger acid.",
+  "<b>Oxyacids:</b> more O atoms without H, stronger acid. Same number of O: more electronegative central atom, stronger acid.",
+  "<b>Resonance</b> spreads the charge of the ion and makes the acid stronger.",
+  "<b>Lewis acid:</b> accepts an electron pair. <b>Lewis base:</b> donates one."
+ ],
+ "misconception": {
+  "wrong": "HF must be the strongest of HF, HCl, HBr and HI, because its bond is the most polar.",
+  "right": "HF is the only weak acid of the four. Its bond is also by far the strongest, and down a group bond strength decides."
+ },
+ "check": [
+  "gch-acid-strength-structure-1",
+  "gch-acid-strength-structure-3",
+  "gch-acid-strength-structure-5",
+  "gch-acid-strength-structure-6",
+  "gch-acid-strength-structure-9",
+  "gch-acid-strength-structure-10",
+  "gch-acid-strength-structure-13",
+  "gch-acid-strength-structure-16"
+ ],
+ "summary": "Ask two questions about an acid. How strong is the bond to H? How stable is the ion that stays behind? Electronegative atoms, extra oxygens and resonance all make that ion more stable. Lewis widened the idea of an acid to any particle that accepts an electron pair."
+}

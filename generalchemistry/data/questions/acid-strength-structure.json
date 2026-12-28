@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "acid-strength-structure-s1": {
+   "kind": "quantitative",
+   "title": "Where the chlorine sits",
+   "text": "Butanoic acid gives rancid butter its smell. Replace one H on its carbon chain with Cl, and the acid gets stronger. The table shows how much, for three positions. Carbon 2 is the one next to the COOH group.",
+   "source": "Published p<i>K</i><sub>a</sub> values in water at 25 °C",
+   "table": {
+    "caption": "Butanoic acid and three relatives",
+    "cols": [
+     "Acid",
+     "Place of the Cl",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Butanoic",
+      "none",
+      "4.82"
+     ],
+     [
+      "4-Chlorobutanoic",
+      "carbon 4, the far end",
+      "4.52"
+     ],
+     [
+      "3-Chlorobutanoic",
+      "carbon 3",
+      "4.05"
+     ],
+     [
+      "2-Chlorobutanoic",
+      "carbon 2",
+      "2.86"
+     ]
+    ]
+   }
+  },
+  "acid-strength-structure-s2": {
+   "kind": "quantitative",
+   "title": "Hydrogen bonded to one other element",
+   "text": "These are the simple hydrides of Group 16 and, for comparison, Group 17.",
+   "source": "Bond enthalpies calculated from published enthalpies of formation; published p<i>K</i><sub>a</sub> values",
+   "table": {
+    "caption": "Six simple hydrides",
+    "cols": [
+     "Acid",
+     "Bond",
+     "Bond enthalpy (kJ/mol)",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "H<sub>2</sub>O",
+      "O–H",
+      "463",
+      "14.0"
+     ],
+     [
+      "H<sub>2</sub>S",
+      "S–H",
+      "368",
+      "7.0"
+     ],
+     [
+      "H<sub>2</sub>Se",
+      "Se–H",
+      "317",
+      "3.9"
+     ],
+     [
+      "H<sub>2</sub>Te",
+      "Te–H",
+      "267",
+      "2.6"
+     ],
+     [
+      "HF",
+      "F–H",
+      "570",
+      "3.2"
+     ],
+     [
+      "HCl",
+      "Cl–H",
+      "432",
+      "below 0"
+     ]
+    ]
+   }
+  },
+  "acid-strength-structure-s3": {
+   "kind": "quantitative",
+   "title": "Two families of oxyacids",
+   "text": "In an oxyacid, the H sits on an oxygen that is bonded to a central atom.",
+   "source": "Published first p<i>K</i><sub>a</sub> values at 25 °C",
+   "table": {
+    "caption": "Oxyacids of Group 16",
+    "cols": [
+     "Acid",
+     "Structure",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Selenic",
+      "(HO)<sub>2</sub>SeO<sub>2</sub>",
+      "below 0"
+     ],
+     [
+      "Selenous",
+      "(HO)<sub>2</sub>SeO",
+      "2.6"
+     ],
+     [
+      "Sulfurous",
+      "(HO)<sub>2</sub>SO",
+      "1.9"
+     ],
+     [
+      "Tellurous",
+      "(HO)<sub>2</sub>TeO",
+      "6.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-acid-strength-structure-1",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is <i>K</i><sub>a</sub> of 2-chlorobutanoic acid than <i>K</i><sub>a</sub> of butanoic acid?",
+   "stimulus": "acid-strength-structure-s1",
+   "why": {
+    "correct": "$10^{4.82 - 2.86} = 10^{1.96} = 91$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        4.82,
+        2.86
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.82,
+        2.86
+       ]
+      },
+      "why": "p<i>K</i><sub>a</sub> is a log. Subtract the values, then raise 10 to the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-2",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What pattern does the table show?",
+   "stimulus": "acid-strength-structure-s1",
+   "options": [
+    "The effect of Cl grows with distance from the COOH group",
+    "The effect of Cl is the same at each place on the chain",
+    "Cl makes the acid weaker when it sits on carbon 4",
+    "The effect of Cl fades with distance from the COOH group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cl pulls electron density through the bonds. Each extra bond weakens the pull.",
+    "options": [
+     "The largest drop is for carbon 2, the nearest one.",
+     "The three p<i>K</i><sub>a</sub> values differ by up to 1.7 units.",
+     "The p<i>K</i><sub>a</sub> there is 4.52, still below 4.82, so the acid is slightly stronger.",
+     "Right: the drop in p<i>K</i><sub>a</sub> is 1.96, then 0.77, then 0.30."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-3",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a nearby Cl atom make the acid stronger?",
+   "stimulus": "acid-strength-structure-s1",
+   "options": [
+    "It pulls electrons away and helps spread out the negative charge",
+    "It gives the molecule a second proton that can come off",
+    "It pushes electrons toward the O–H bond and makes it stronger",
+    "It reacts with water and makes HCl, which is a strong acid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how stable the ion is after the proton has gone.",
+    "options": [
+     "Right: the ion that is left is more stable, so the proton leaves more easily.",
+     "The Cl atom replaced an H on carbon. No new acidic H appears.",
+     "A stronger O–H bond would hold the proton better.",
+     "The C–Cl bond stays whole here. The acid itself has changed."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-4",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which p<i>K</i><sub>a</sub> would you expect for butanoic acid with two Cl atoms on carbon 2?",
+   "stimulus": "acid-strength-structure-s1",
+   "options": [
+    "About 1.4",
+    "About 2.9",
+    "About 4.8",
+    "About 6.8"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The effects add up, though the second is usually a bit smaller than the first.",
+    "options": [
+     "Right: a second Cl at the same place pulls further in the same direction.",
+     "That is the value for one Cl. A second one adds its own pull.",
+     "That is the value with no Cl at all.",
+     "The pull of Cl lowers the p<i>K</i><sub>a</sub>. It does not raise it."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-5",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Down Group 16, from O to Te, electronegativity falls. Yet the acids get stronger. What explains it?",
+   "stimulus": "acid-strength-structure-s2",
+   "options": [
+    "The bond to H gets more polar",
+    "The molecules hold more protons",
+    "The bond to H gets weaker",
+    "The larger atoms attract water less"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Down a group, bond strength changes the most, and it decides.",
+    "options": [
+     "It gets less polar, because Te is less electronegative than O.",
+     "Each of the four has two.",
+     "Right: the bond enthalpy falls from 463 to 267 kJ/mol as the atoms get larger.",
+     "That would not help a proton to leave."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-6",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now compare H<sub>2</sub>O with HF, in the same period. HF is the stronger acid even though its bond is stronger. Why?",
+   "stimulus": "acid-strength-structure-s2",
+   "options": [
+    "F is more electronegative, so F<sup>−</sup> holds the charge better than OH<sup>−</sup>",
+    "F is a much larger atom than O, so the H–F bond is longer",
+    "HF has more lone pairs that can hold the proton in place",
+    "HF has one H and water has two, so the charge is shared less"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two rules: down a group, look at bond strength. Across a period, look at electronegativity.",
+    "options": [
+     "Right: across a period the atoms are of similar size, and polarity decides.",
+     "F is slightly smaller than O, and its bond to H is shorter.",
+     "Holding the proton would make it a weaker acid.",
+     "The number of H atoms does not decide how easily one of them leaves."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-7",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use the trends to predict the acid strengths of H<sub>2</sub>Se and HBr. Se and Br are neighbors in Period 4.",
+   "stimulus": "acid-strength-structure-s2",
+   "options": [
+    "H<sub>2</sub>Se is stronger, because it has two protons to give",
+    "HBr is far stronger, because Br is more electronegative",
+    "They are equal, because the atoms are nearly the same size",
+    "H<sub>2</sub>Se is stronger, because Se is less electronegative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Across a period, acid strength rises to the right.",
+    "options": [
+     "The number of protons does not set the strength of the first one.",
+     "Right: HBr is a strong acid, and H<sub>2</sub>Se is weak with a p<i>K</i><sub>a</sub> of 3.9.",
+     "The size is similar, so the difference in electronegativity shows.",
+     "Across a period, the more electronegative atom gives the stronger acid."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-8",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does <i>K</i><sub>a</sub> rise from H<sub>2</sub>S to H<sub>2</sub>Te?",
+   "stimulus": "acid-strength-structure-s2",
+   "why": {
+    "correct": "$10^{7.0 - 2.6} = 10^{4.4} = 2.5 \\times 10^{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.0,
+        2.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 4.4,
+      "why": "That is the difference in p<i>K</i><sub>a</sub>. Raise 10 to this power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-9",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Selenic acid is much stronger than selenous acid. What is different about it?",
+   "stimulus": "acid-strength-structure-s3",
+   "options": [
+    "It has one more O atom that carries no H",
+    "It has one more H atom that it can lose",
+    "Its Se atom is larger, so the bond to H is weaker",
+    "It has fewer lone pairs on its O atoms, so it holds H less"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same central atom: more O atoms without H, stronger acid.",
+    "options": [
+     "Right: that oxygen pulls electrons from the O–H bonds and helps to share the charge of the ion.",
+     "Both acids have two O–H groups.",
+     "H is on oxygen in both acids, not on Se.",
+     "The extra O brings more lone pairs, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-10",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sulfurous, selenous and tellurous acids have the same number of O atoms. What makes sulfurous acid the strongest?",
+   "stimulus": "acid-strength-structure-s3",
+   "options": [
+    "S is the largest of the three central atoms",
+    "S is the most electronegative of the three central atoms",
+    "The S–H bond is the weakest of the three",
+    "S has the most valence electrons of the three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same number of O atoms: more electronegative central atom, stronger acid.",
+    "options": [
+     "S is the smallest. Atoms get larger down the group.",
+     "Right: it draws electrons away from the O–H bonds the most.",
+     "None of these acids has a bond from H to the central atom.",
+     "All three are in Group 16 and have six."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-11",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Three more oxyacids have the structures HOBrO<sub>2</sub>, HOBr and HOI. Which prediction fits both rules?",
+   "stimulus": "acid-strength-structure-s3",
+   "options": [
+    "HOBr is stronger than HOBrO<sub>2</sub>, and HOI is stronger than HOBr",
+    "HOBrO<sub>2</sub> is stronger than HOBr, and HOBr is stronger than HOI",
+    "HOBrO<sub>2</sub> is stronger than HOBr, and HOI is stronger than HOBr",
+    "The three acids are equal, because each has one O–H group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "HBrO<sub>3</sub> ionizes almost completely in dilute solution. The p<i>K</i><sub>a</sub> values are 8.6 for HOBr and 10.6 for HOI.",
+    "options": [
+     "Both comparisons are the wrong way around.",
+     "Right: more O atoms come first, then the more electronegative halogen.",
+     "The first half is right. I is less electronegative than Br, so HOI is weaker.",
+     "The other atoms on the central atom change how easily that proton leaves."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-12",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a Lewis acid do?",
+   "options": [
+    "It donates an electron pair",
+    "It takes a proton from another particle",
+    "It accepts an electron pair",
+    "It makes OH<sup>−</sup> when it dissolves in water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Watch the electron pair, not the proton.",
+    "options": [
+     "That is a Lewis base.",
+     "That is a Brønsted-Lowry base.",
+     "Right: it has room for a pair that another particle donates.",
+     "That is an Arrhenius base."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-13",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In BF<sub>3</sub> + (CH<sub>3</sub>)<sub>2</sub>O → (CH<sub>3</sub>)<sub>2</sub>O–BF<sub>3</sub>, which part is the Lewis base, and why?",
+   "options": [
+    "BF<sub>3</sub>, because F has three lone pairs that it can share",
+    "(CH<sub>3</sub>)<sub>2</sub>O, because O shares one of its lone pairs with B",
+    "BF<sub>3</sub>, because boron has an empty place for two electrons",
+    "(CH<sub>3</sub>)<sub>2</sub>O, because it gives a proton to the B atom"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The lone pair on oxygen becomes the O–B bond. The product is an adduct.",
+    "options": [
+     "The new bond is from O to B. The lone pairs on F stay where they are.",
+     "Right: B has only six electrons in BF<sub>3</sub> and accepts the pair.",
+     "An empty place makes it the acceptor, so BF<sub>3</sub> is the Lewis acid.",
+     "No proton moves in this reaction."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-14",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "2-Chlorobutanoic acid has a p<i>K</i><sub>a</sub> of 2.86. What is <i>K</i><sub>b</sub> of its conjugate base at 25 °C?",
+   "why": {
+    "correct": "$pK_b = 14.00 - 2.86 = 11.14$, so $K_b = 10^{-11.14} = 7.2 \\times 10^{-12}$. The Cl that makes the acid stronger makes its base weaker."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kConj",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        2.86
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        2.86
+       ]
+      },
+      "why": "That is <i>K</i><sub>a</sub> of the acid. For the base, use <i>K</i><sub>a</sub> × <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-15",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can act as a Lewis acid? Select all that apply.",
+   "options": [
+    "Fe<sup>3+</sup>",
+    "SO<sub>3</sub>",
+    "Cl<sup>−</sup>",
+    "NH<sub>3</sub>",
+    "OH<sup>−</sup>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look for a positive ion, an incomplete octet or an atom that can shift electrons in a double bond to make room.",
+    "options": [
+     "Right: it can accept lone pairs from water molecules.",
+     "Right: its S atom can accept a pair from the O of water, which makes H<sub>2</sub>SO<sub>4</sub>.",
+     "Not right: it has four pairs and a full octet, so it donates.",
+     "Not right: it has a lone pair to give and no place for another.",
+     "Not right: it donates a pair on its oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-16",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "specific",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ethanol, CH<sub>3</sub>CH<sub>2</sub>OH, and acetic acid, CH<sub>3</sub>COOH, both have an O–H bond. Complete the statement.",
+   "why": {
+    "correct": "Resonance spreads the charge in the acetate ion, and a spread out charge is more stable."
+   },
+   "specific": {
+    "frame": "The stronger acid is ___. In its ion, the negative charge is ___. The other ion has its charge ___.",
+    "slots": {
+     "a": {
+      "label": "Stronger acid",
+      "options": [
+       "acetic acid",
+       "ethanol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its p<i>K</i><sub>a</sub> is about 16, far higher than 4.8."
+      }
+     },
+     "b": {
+      "label": "Charge in its ion",
+      "options": [
+       "shared by two O atoms",
+       "held by the CH<sub>3</sub> group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Carbon is not electronegative enough. Resonance puts the charge on the oxygens."
+      }
+     },
+     "c": {
+      "label": "Charge in the other ion",
+      "options": [
+       "on one O atom",
+       "spread over the whole chain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no resonance structure that moves it there."
+      }
+     }
+    },
+    "model": "The stronger acid is acetic acid. In its ion, the negative charge is shared by two O atoms. The other ion has its charge on one O atom."
+   }
+  },
+  {
+   "id": "gch-acid-strength-structure-17",
+   "unit": "acids-bases",
+   "topic": "acid-strength-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trifluoroacetic acid, CF<sub>3</sub>COOH, has a p<i>K</i><sub>a</sub> near 0.5. Acetic acid has 4.76. How many times as high is [H<sub>3</sub>O<sup>+</sup>] in 0.010 M trifluoroacetic acid as in 0.010 M acetic acid?",
+   "why": {
+    "correct": "For the first, $K_a = 0.32$. That is far above 0.010 M, so 97% is ionized: 0.0097 M. For acetic acid, $\\sqrt{1.7 \\times 10^{-5} \\times 0.010} = 4.2 \\times 10^{-4}$, or 4.1 × 10<sup>−4</sup> M with the quadratic. The ratio is 24."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "acidH",
+       "args": [
+        0.01,
+        {
+         "fn": "hFromPh",
+         "args": [
+          0.5
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "acidH",
+       "args": [
+        0.01,
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.76
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        4.26
+       ]
+      },
+      "why": "That is the ratio of the <i>K</i><sub>a</sub> values. [H<sub>3</sub>O<sup>+</sup>] cannot rise above the 0.010 M of acid that is there."
+     }
+    ]
+   }
+  }
+ ]
+}
