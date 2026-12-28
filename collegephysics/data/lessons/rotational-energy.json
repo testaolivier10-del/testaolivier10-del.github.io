@@ -1,0 +1,72 @@
+{
+ "topic": "rotational-energy",
+ "hook": "Let two identical cans roll down a ramp, one full of thick frozen soup and one empty with its lids cut off. The empty ring always comes last. Gravity gives each one its energy in the same way. They spend it differently.",
+ "prereq": [
+  {
+   "q": "A 2.0 kg stone falls 5.0 m from rest without drag. How much kinetic energy does it have then?",
+   "options": [
+    "98 J",
+    "10 J",
+    "196 J"
+   ],
+   "correct": 0,
+   "why": "The potential energy mgh becomes kinetic energy.",
+   "review": "conservation-of-energy"
+  },
+  {
+   "q": "A solid disk and a thin ring have equal mass and radius. Which has the larger moment of inertia?",
+   "options": [
+    "The ring",
+    "The disk",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": "The ring has all its mass at the full radius.",
+   "review": "moment-of-inertia"
+  }
+ ],
+ "figure": {
+  "figure": "rotational-energy-rolling",
+  "caption": "The wheel turns about the point on the ground. That point is at rest, and the top moves at 2v."
+ },
+ "chain": [
+  {
+   "cause": "An object turns",
+   "effect": "every part of it moves, so it has kinetic energy ½Iω²"
+  },
+  {
+   "cause": "It also moves along",
+   "effect": "½Mv² of the center of mass is added"
+  },
+  {
+   "cause": "It rolls without slipping",
+   "effect": "v = Rω links the two shares"
+  },
+  {
+   "cause": "More of the mass is at the rim",
+   "effect": "a larger share goes into turning and the object moves along more slowly"
+  }
+ ],
+ "ideas": [
+  "<b>Turning:</b> $K_{rot} = \\frac{1}{2}I\\omega^2$.",
+  "<b>Rolling:</b> $K = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2$, with $v = R\\omega$.",
+  "<b>Rolling down from rest:</b> if $I = cMR^2$, then $v = \\sqrt{\\frac{2gh}{1 + c}}$. Mass and radius cancel.",
+  "<b>Work and power of a torque:</b> $W = \\tau\\,\\Delta\\theta$ and $P = \\tau\\omega$, in radians.",
+  "<b>Friction in rolling:</b> static, and it does no work when the ground is at rest."
+ ],
+ "misconception": {
+  "wrong": "A heavier ball rolls down a hill faster.",
+  "right": "Mass cancels, and so does the radius. What counts is how the mass is spread. A solid ball beats a solid cylinder, and both beat a ring."
+ },
+ "check": [
+  "cph-rotational-energy-1",
+  "cph-rotational-energy-2",
+  "cph-rotational-energy-3",
+  "cph-rotational-energy-5",
+  "cph-rotational-energy-7",
+  "cph-rotational-energy-8",
+  "cph-rotational-energy-11",
+  "cph-rotational-energy-14"
+ ],
+ "summary": "A turning object has kinetic energy ½Iω². A rolling object has that and ½Mv². Use v = Rω to link them, and set the total equal to the potential energy that was lost. A torque does work τΔθ and gives power τω."
+}
