@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "observed-evolution-s1": {
+   "kind": "quantitative",
+   "title": "The last peppered moth experiment",
+   "text": "The peppered moth has a pale form and a dark form. The difference is inherited. Dark moths were common in England when soot blackened the trees and have been getting rarer since the air was cleaned. From 2002 to 2007 Michael Majerus let moths settle at natural densities in a garden near Cambridge and recorded which were gone after four hours of daylight. He watched birds of nine species take moths.",
+   "source": "L. M. Cook and others, Biology Letters, 2012",
+   "table": {
+    "caption": "Moths released and eaten",
+    "cols": [
+     "Year",
+     "Dark share of wild moths",
+     "Pale released",
+     "Pale eaten",
+     "Dark released",
+     "Dark eaten"
+    ],
+    "rows": [
+     [
+      "2002",
+      "10%",
+      "706",
+      "162",
+      "101",
+      "31"
+     ],
+     [
+      "2003",
+      "6%",
+      "731",
+      "204",
+      "82",
+      "24"
+     ],
+     [
+      "2004",
+      "7%",
+      "751",
+      "128",
+      "53",
+      "17"
+     ],
+     [
+      "2005",
+      "4%",
+      "763",
+      "166",
+      "58",
+      "18"
+     ],
+     [
+      "2006",
+      "2%",
+      "774",
+      "145",
+      "34",
+      "6"
+     ],
+     [
+      "2007",
+      "1%",
+      "797",
+      "158",
+      "14",
+      "4"
+     ],
+     [
+      "Total",
+      "",
+      "4,522",
+      "963",
+      "342",
+      "100"
+     ]
+    ]
+   }
+  },
+  "observed-evolution-s2": {
+   "kind": "quantitative",
+   "title": "Seeds from before the drought",
+   "text": "Field mustard lives for one season. Researchers had stored seeds collected in California in 1997. From 2000 to 2004 there was a severe drought, and they collected again in 2004. They then grew the ancestors (1997), the descendants (2004) and crosses between the two side by side in one greenhouse with plenty of water.",
+   "source": "S. J. Franks and others, PNAS, 2007 (long season treatment)",
+   "table": {
+    "caption": "Mean days from sowing to first flower",
+    "cols": [
+     "Site",
+     "Ancestors",
+     "Crosses",
+     "Descendants"
+    ],
+    "rows": [
+     [
+      "Wet site",
+      "58.8",
+      "54.1",
+      "50.1"
+     ],
+     [
+      "Dry site",
+      "42.8",
+      "42.1",
+      "41.0"
+     ]
+    ]
+   }
+  },
+  "observed-evolution-s3": {
+   "kind": "quantitative",
+   "title": "Yeast in salt",
+   "text": "Twelve flasks are started from a single yeast cell. Six get salty broth and six get normal broth. Each day 1% of each flask goes into fresh broth, and samples are frozen every 100 generations. After 600 generations each line is grown in salty broth next to the thawed ancestor. The growth rate is given relative to the ancestor (1.00).",
+   "invented": true,
+   "table": {
+    "caption": "Growth rate in salty broth after 600 generations (invented data for practice)",
+    "cols": [
+     "Line",
+     "Kept in salty broth",
+     "Kept in normal broth"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.31",
+      "1.01"
+     ],
+     [
+      "2",
+      "1.27",
+      "0.99"
+     ],
+     [
+      "3",
+      "1.34",
+      "1.02"
+     ],
+     [
+      "4",
+      "1.29",
+      "1.00"
+     ],
+     [
+      "5",
+      "1.30",
+      "0.98"
+     ],
+     [
+      "6",
+      "1.05",
+      "1.00"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-observed-evolution-1",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Over the six years, what percent of the dark moths were eaten?",
+   "stimulus": "observed-evolution-s1",
+   "why": {
+    "correct": "$\\frac{100}{342} = 29\\%$. For pale moths it is $\\frac{963}{4522} = 21\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        342
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          {
+           "fn": "add",
+           "args": [
+            100,
+            963
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of dark moths among the eaten. Divide by the number of dark moths released."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          963,
+          4522
+         ]
+        }
+       ]
+      },
+      "why": "That is the pale form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-2",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In one day, how well did dark moths survive compared with pale moths? Give the survival of dark moths divided by the survival of pale moths.",
+   "stimulus": "observed-evolution-s1",
+   "why": {
+    "correct": "Dark survival is $1 - 0.292 = 0.708$. Pale survival is $1 - 0.213 = 0.787$. The ratio is $\\frac{0.708}{0.787} = 0.90$. The published estimate, worked out year by year, is 0.91."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          342
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          963,
+          4522
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          100,
+          342
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          963,
+          4522
+         ]
+        }
+       ]
+      },
+      "why": "You compared the shares eaten. The question asks about survivors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-3",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it useful that the wild dark moths were getting rarer during the same years?",
+   "stimulus": "observed-evolution-s1",
+   "options": [
+    "It shows that the expected change was taking place",
+    "It shows that releasing moths in the garden made the dark ones rarer",
+    "It shows that dark moths turned pale as the trees became cleaner",
+    "It shows that birds had learned to avoid the pale moths"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strong case joins a measured change in the wild with a tested cause.",
+    "options": [
+     "Right: the experiment gives a cause, and the wild count shows the effect in the right direction.",
+     "The releases are a tiny share of the wild population, and the decline began decades earlier.",
+     "A moth keeps its color. The population changed.",
+     "Pale moths were eaten too."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-4",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Older experiments put many moths close together on tree trunks. Majerus used low densities and let moths choose where to settle. Why?",
+   "stimulus": "observed-evolution-s1",
+   "options": [
+    "Moths at low density breed faster, which gives larger samples",
+    "Crowded moths change color to match those next to them",
+    "Birds may hunt differently when moths are crowded",
+    "Low densities make sure that the birds find each moth that is released"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critics had pointed at the crowding and the placing. He designed the experiment to answer them.",
+    "options": [
+     "The experiment did not depend on breeding.",
+     "Adult moths do not change color.",
+     "Right: a test in unnatural conditions can give a result that does not hold in nature.",
+     "They make moths harder to find, as in nature."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-5",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About seven generations passed between the two collections. At the wet site, by how many days per generation did flowering move earlier?",
+   "stimulus": "observed-evolution-s2",
+   "why": {
+    "correct": "$58.8 - 50.1 = 8.7$ days earlier. $\\frac{8.7}{7} = 1.2$ days per generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        58.8,
+        50.1
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "days/generation",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 8.7,
+      "why": "That is the whole change. Divide it by seven generations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-6",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does growing the ancestors and the descendants side by side show?",
+   "stimulus": "observed-evolution-s2",
+   "options": [
+    "That drought makes a plant flower early",
+    "That the difference in flowering is inherited",
+    "That stored seeds flower late because of their age",
+    "That the plants at both sites are one population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ancestors and descendants in one room: that is what makes a resurrection study so direct.",
+    "options": [
+     "Neither group had a drought in the greenhouse.",
+     "Right: they had the same water, light and soil, so the difference is in their genes.",
+     "The design has to guard against that. The crosses help.",
+     "The two sites differ a lot even among the ancestors."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-7",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The crosses flower about halfway between the two groups. What does this support?",
+   "stimulus": "observed-evolution-s2",
+   "options": [
+    "One dominant allele for early flowering that came in during the drought",
+    "A change made by the drought in the bodies of the plants, not in their genes",
+    "No real difference between the groups, since the crosses are in between",
+    "Inherited differences whose effects add up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Crosses test how a difference is inherited. The team had also raised fresh seed from both years first, so old seed was not the cause.",
+    "options": [
+     "Then the crosses would flower as early as the descendants.",
+     "The crosses and the descendants never met the drought in their own lives.",
+     "The gap at the wet site is almost nine days.",
+     "Right: each cross has half of its genes from each group, and lands in the middle. One gene or many could do this."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-8",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might the wet site have changed more than the dry site?",
+   "stimulus": "observed-evolution-s2",
+   "options": [
+    "Plants at the dry site do not evolve, because dry soil stops mutation",
+    "Plants at the wet site knew that the drought was going to last",
+    "Plants at the dry site already flowered early",
+    "Plants at the wet site had fewer generations in which to change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How far a population moves depends on how far it is from what works in the new conditions.",
+    "options": [
+     "Mutation does not depend on wet soil.",
+     "Plants do not plan. Those that happened to flower early left more seeds.",
+     "Right: the ancestors there flowered at about day 43, so the drought changed less for them.",
+     "Both had about seven."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-9",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean relative growth rate of the six lines kept in salty broth?",
+   "stimulus": "observed-evolution-s3",
+   "why": {
+    "correct": "The six values add up to 7.56, and $\\frac{7.56}{6} = 1.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       1.31,
+       1.27,
+       1.34,
+       1.29,
+       1.3,
+       1.05
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 1.0,
+      "why": "That is the mean of the lines kept in normal broth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-10",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the six lines in normal broth tell you?",
+   "stimulus": "observed-evolution-s3",
+   "options": [
+    "Time alone does not improve growth in salt",
+    "Salt kills cells that have not met it before",
+    "Mutations do not arise in normal broth",
+    "Six lines are too few to compare with the ancestor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without them you could not say that the salt mattered.",
+    "options": [
+     "Right: they had as many generations and transfers, and did not change in this test.",
+     "The ancestor grows in salt, at a rate set to 1.00.",
+     "Mutations arise there too. None that helps in salt became common.",
+     "The point of these lines is to be the control."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-11",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of line 6?",
+   "stimulus": "observed-evolution-s3",
+   "options": [
+    "It was kept in normal broth by mistake for the 600 generations",
+    "It shows that the other five results are due to chance",
+    "It needs the salt less than the other lines do",
+    "No helpful mutation of large effect had spread in it so far"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repeats show which outcomes are likely and how much luck is involved.",
+    "options": [
+     "Possible, but nothing points to it. Check that before you believe it.",
+     "Five lines gained about 30%, and the control lines stayed near 1.00.",
+     "Lines do not respond to needs.",
+     "Right: mutations arise by chance, so lines with one ancestor can move at different speeds."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-12",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each day the yeast is diluted 100-fold and then grows back. How many generations is that per day?",
+   "stimulus": "observed-evolution-s3",
+   "why": {
+    "correct": "Growing back 100-fold takes $\\log_2 100 = \\frac{\\ln 100}{\\ln 2} = 6.6$ doublings, so 600 generations take about 90 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        100
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "generations/day",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the fold growth. Count doublings: 2 to what power gives 100?"
+     },
+     {
+      "value": 50,
+      "why": "Doubling is repeated multiplication by 2. Take the log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-13",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the frozen samples make possible?",
+   "stimulus": "observed-evolution-s3",
+   "options": [
+    "Keeping the evolved lines from changing any further in the flasks",
+    "Finding out in which order and when each change appeared",
+    "Raising the number of mutations that arise in each day",
+    "Starting again from the same mutations, in the same order"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A frozen record is a fossil record that comes back to life.",
+    "options": [
+     "The samples are frozen. The flasks go on evolving.",
+     "Right: ancestors can be thawed, tested and sequenced from any stage.",
+     "Freezing does nothing to the growing cells.",
+     "A rerun can take another path. That too can be tested."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-14",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A field has been sprayed with one insecticide for years, and it no longer works. What happened?",
+   "options": [
+    "Insects with resistance alleles left more offspring",
+    "Each insect became used to the spray during its life",
+    "The spray changed the genes of the insects to protect them",
+    "The insects learned to stay away from the crop"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spray does not make resistance. It sorts the insects that already have it.",
+    "options": [
+     "Right: rare resistant insects survived the spray and became common.",
+     "Getting used to a chemical is not passed on.",
+     "Resistance alleles were usually there already, or arose by chance.",
+     "The question is about surviving the spray."
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-15",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The dose that kills half of a normal aphid population is 0.40 mg/L. In a field population it is 26 mg/L. How many times more resistant is the field population?",
+   "why": {
+    "correct": "$\\frac{26}{0.40} = 65$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25.6,
+      "why": "You subtracted. A comparison of doses is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-observed-evolution-16",
+   "unit": "evidence-evolution",
+   "topic": "observed-evolution",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A farmer wants to slow the spread of resistance to a pesticide. Which steps should help? Select all that apply.",
+   "options": [
+    "Leaving part of the field unsprayed, so that insects without the allele survive",
+    "Spraying the same chemical more often at the first sign of damage",
+    "Using it when counts of the pest pass a set limit",
+    "Switching to a new brand with the same active chemical"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Every spray is a round of selection. Fewer and smaller rounds slow it down.",
+    "options": [
+     "Right: they mate with the resistant ones and keep the allele from taking over.",
+     "Not this: it gives resistant insects a still larger advantage.",
+     "Right: fewer treatments mean less selection for resistance.",
+     "Not this: insects resistant to the chemical resist both brands."
+    ]
+   }
+  }
+ ]
+}
