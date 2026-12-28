@@ -1,0 +1,574 @@
+{
+ "stimuli": {
+  "significant-figures-s1": {
+   "kind": "visual",
+   "title": "One crystal, two rulers",
+   "text": "The same crystal is measured with two rulers. Ruler 1 has a mark every centimeter. Ruler 2 has a mark every millimeter. On a ruler you may estimate one digit between the marks.",
+   "invented": true,
+   "figure": "significant-figures-two-rulers"
+  },
+  "significant-figures-s2": {
+   "kind": "quantitative",
+   "title": "Three pipets on trial",
+   "text": "Each pipet is set to deliver 5.000 mL of water. A student delivers water three times with each and finds the true volume by weighing.",
+   "invented": true,
+   "table": {
+    "caption": "Volume delivered (invented data for practice)",
+    "cols": [
+     "Pipet",
+     "Trial 1 (mL)",
+     "Trial 2 (mL)",
+     "Trial 3 (mL)"
+    ],
+    "rows": [
+     [
+      "P",
+      "5.12",
+      "5.13",
+      "5.12"
+     ],
+     [
+      "Q",
+      "4.85",
+      "5.13",
+      "5.05"
+     ],
+     [
+      "R",
+      "5.00",
+      "4.99",
+      "5.01"
+     ]
+    ]
+   }
+  },
+  "significant-figures-s3": {
+   "kind": "quantitative",
+   "title": "Weighing by difference",
+   "text": "A student weighs an empty vial, adds a little of a dye, and weighs the vial again. Each reading is good to ±0.001 g.",
+   "invented": true,
+   "table": {
+    "caption": "Two readings on one balance (invented data for practice)",
+    "cols": [
+     "Reading",
+     "Mass (g)"
+    ],
+    "rows": [
+     [
+      "Empty vial",
+      "14.318"
+     ],
+     [
+      "Vial and dye",
+      "14.361"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-significant-figures-1",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the significant figures of a measurement include?",
+   "options": [
+    "The digits that a calculator shows after a calculation",
+    "The certain digits, and nothing that was estimated",
+    "The certain digits and the first uncertain one",
+    "The digits that come after the decimal point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Writing 7.42 cm tells the reader that 7 and 4 are sure and that 2 is an estimate.",
+    "options": [
+     "A calculator shows digits that no one measured.",
+     "The first uncertain digit counts too. It is an estimate, but it carries information.",
+     "Right: the last digit you write is the one you had to estimate.",
+     "Digits before the point count as well, and some zeros after it do not."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-2",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of readings is reported correctly?",
+   "stimulus": "significant-figures-s1",
+   "options": [
+    "Ruler 1: 4.65 cm. Ruler 2: 4.65 cm.",
+    "Ruler 1: 4.6 cm. Ruler 2: 4.65 cm.",
+    "Ruler 1: 5 cm. Ruler 2: 4.6 cm.",
+    "Ruler 1: 4.6 cm. Ruler 2: 4.6500 cm."
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the marks, then estimate one more digit. (A reading of 4.7 cm on ruler 1 would be just as good.)",
+    "options": [
+     "Ruler 1 has marks only at whole centimeters. The second decimal would be made up.",
+     "Right: each reading has the marked digits plus one estimated digit.",
+     "Both drop a digit that you could have estimated.",
+     "With millimeter marks, the hundredths of a centimeter are already the estimate."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-3",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last digit in the ruler 2 reading, 4.65 cm, mean?",
+   "stimulus": "significant-figures-s1",
+   "options": [
+    "It was judged by eye between two marks, so it may be off by one or two",
+    "It was read from a mark on the ruler, so it is certain",
+    "It is a rounding error from the calculation",
+    "It shows that the ruler is accurate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The last digit written is always the uncertain one.",
+    "options": [
+     "Right: the 4 and the 6 come from marks, and the 5 is an estimate.",
+     "The marks are 0.1 cm apart. The hundredths fall between them.",
+     "Nothing has been calculated yet.",
+     "It shows how finely the ruler can be read. Accuracy is about the true value."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-4",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ruler 1 can be read to ±0.2 cm and ruler 2 to ±0.02 cm. For the 4.65 cm crystal, what percent of the length is the uncertainty of ruler 1?",
+   "stimulus": "significant-figures-s1",
+   "why": {
+    "correct": "$\\frac{0.2\\ \\text{cm}}{4.65\\ \\text{cm}} \\times 100\\% = 4\\%$. For ruler 2 it is ten times smaller, 0.4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.2,
+      4.65
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.35,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.02,
+        4.65
+       ]
+      },
+      "why": "That is ruler 2. Ruler 1 is uncertain by 0.2 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-5",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average volume delivered by pipet Q, in mL?",
+   "stimulus": "significant-figures-s2",
+   "why": {
+    "correct": "$\\frac{4.85 + 5.13 + 5.05}{3} = \\frac{15.03}{3} = 5.01$ mL. The 3 is a count, so it does not limit the digits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      4.85,
+      5.13,
+      5.05
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15.03,
+      "why": "That is the sum. Divide by the number of trials."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-6",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pipet is precise but not accurate?",
+   "stimulus": "significant-figures-s2",
+   "options": [
+    "Pipet P",
+    "Pipet Q",
+    "Pipet R",
+    "Pipets P and Q"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the readings with each other for precision and with 5.000 mL for accuracy.",
+    "options": [
+     "Right: its readings agree within 0.01 mL, but they all sit about 0.12 mL too high.",
+     "Its average is close to 5.000 mL, but its readings are spread over 0.28 mL.",
+     "It is both precise and accurate.",
+     "Q is the opposite case: scattered readings with a good average."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-7",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student has only pipet P and needs 5.00 mL. What is the best plan?",
+   "stimulus": "significant-figures-s2",
+   "options": [
+    "Deliver ten times and use the average volume",
+    "Discard it, because its results are of no use",
+    "Report the volume with fewer digits",
+    "Set it about 0.12 mL lower, then test it again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Systematic error is fixed by calibrating. Random error is reduced by repeating.",
+    "options": [
+     "Every delivery is high by about the same amount, so the average is high as well.",
+     "Its error is steady, and a steady error can be corrected.",
+     "Fewer digits hide the error. They do not remove it.",
+     "Right: a steady offset is a systematic error, and adjusting the setting corrects it."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-8",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says that pipet Q is fine, since its average is 5.01 mL. What is the best reply?",
+   "stimulus": "significant-figures-s2",
+   "options": [
+    "Correct, because the average is what matters in an experiment",
+    "Wrong, because an average of 5.01 mL is too far from 5.000 mL",
+    "A single delivery could be off by 0.15 mL, so one use is not reliable",
+    "Wrong, because pipet Q has a large systematic error"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good average can hide poor precision.",
+    "options": [
+     "In most experiments you deliver once. That single delivery could be 0.15 mL off.",
+     "The average is only 0.2% off. The scatter is the trouble.",
+     "Right: high and low deliveries happened to cancel in the average.",
+     "Its readings fall on both sides of 5.000 mL, which is the mark of random error."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-9",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should the mass of the dye be reported?",
+   "stimulus": "significant-figures-s3",
+   "options": [
+    "0.04300 g, with five digits like the readings",
+    "0.043 g, with two significant figures",
+    "0.04 g, with one significant figure",
+    "0.0430 g, with three significant figures"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtracting keeps the decimal places. It can lose significant figures: five in each reading became two.",
+    "options": [
+     "The readings end at thousandths of a gram, so the difference does too.",
+     "Right: line up the decimal places. Both readings stop at thousandths.",
+     "That throws away a digit that both readings support.",
+     "The fourth decimal place was not measured in either reading."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-10",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At worst, both readings are off by 0.001 g in opposite directions. What percent of the mass of dye is that uncertainty?",
+   "stimulus": "significant-figures-s3",
+   "why": {
+    "correct": "The worst case is $0.002$ g. Then $\\frac{0.002\\ \\text{g}}{0.043\\ \\text{g}} \\times 100\\% = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.002,
+      0.043
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.001,
+        0.043
+       ]
+      },
+      "why": "Two readings go into the difference, and both can be off."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.002,
+        14.361
+       ]
+      },
+      "why": "Compare with the mass of dye, not with the mass of the vial."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-11",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would shrink that percentage the most?",
+   "stimulus": "significant-figures-s3",
+   "options": [
+    "Using a heavier vial",
+    "Writing the readings with more zeros",
+    "Weighing the empty vial twice and adding the results",
+    "Weighing out ten times as much dye"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The uncertainty in grams stays the same, so a larger sample makes it matter less.",
+    "options": [
+     "A heavier vial changes neither the ±0.001 g nor the mass of dye.",
+     "Added zeros claim more than the balance can show.",
+     "Adding two readings has no meaning here. Averaging would help only a little.",
+     "Right: ±0.002 g of 0.43 g is only 0.5%."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-12",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many significant figures does 0.03060 L have?",
+   "options": [
+    "Three",
+    "Five",
+    "Four",
+    "Six"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In scientific notation it is 3.060 × 10<sup>−2</sup> L, and the four digits are plain to see.",
+    "options": [
+     "The last zero counts. It comes after the decimal point and at the end.",
+     "The first zeros only place the decimal point.",
+     "Right: 3, 0, 6 and the final 0.",
+     "That counts each digit, with the zeros in front."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-13",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solid has a mass of 8.315 g and a volume of 2.6 cm<sup>3</sup>. A calculator gives 3.198076923 for mass over volume. What should be reported?",
+   "options": [
+    "3.2 g/cm<sup>3</sup>",
+    "3.20 g/cm<sup>3</sup>",
+    "3.198 g/cm<sup>3</sup>",
+    "3 g/cm<sup>3</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For multiplying and dividing, count significant figures. The smallest count wins.",
+    "options": [
+     "Right: the volume has two significant figures, so the quotient gets two.",
+     "Three digits claim more than 2.6 cm<sup>3</sup> can support.",
+     "The mass has four digits, but the volume has only two. The weakest number sets the limit.",
+     "The volume has two significant figures, so you may keep two."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-14",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is (25.62 g − 24.9 g) / 3.00 mL, reported correctly?",
+   "options": [
+    "0.240 g/mL",
+    "0.2 g/mL",
+    "0.24 g/mL",
+    "0.2400 g/mL"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work in stages. Subtract and note the last good place: 0.7|2. Keep the extra digit while you calculate, then round at the end.",
+    "options": [
+     "The three digits of 3.00 do not set the limit. The subtraction left only one.",
+     "Right: 25.62 − 24.9 = 0.72, good only to tenths, so it has one significant figure.",
+     "The 2 in 0.72 lies beyond the tenths place, so it is not significant.",
+     "No number in the problem supports four digits here."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-15",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these numbers do <b>not</b> limit the digits in a calculation? Select all that apply.",
+   "options": [
+    "The 1000 in 1 L = 1000 mL",
+    "The 25 in a volume read as 25 mL",
+    "The 12 in a count of 12 eggs",
+    "The 1.5 in a mass read as 1.5 kg",
+    "The 0.9 in a time read as 0.9 s"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Counts and definitions are exact. Treat them as having as many digits as you need.",
+    "options": [
+     "Right: a definition is exact.",
+     "It is a measurement with two significant figures, so it can limit the answer.",
+     "Right: a count of whole objects is exact.",
+     "It is a measurement, so it can limit the answer.",
+     "It is a measurement with a single significant figure."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-16",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mass is reported as 4500 g, but the balance reads to the nearest 10 g. How can the student show this clearly?",
+   "options": [
+    "Write 4500. g, with a decimal point at the end",
+    "Write 4.5 × 10<sup>3</sup> g",
+    "Write 4.50 × 10<sup>3</sup> g",
+    "Write 4500.0 g"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Zeros at the end of a whole number are unclear. Scientific notation settles it.",
+    "options": [
+     "The point says that the ones place was measured.",
+     "This shows only two significant figures. The tens place was measured too.",
+     "Right: three significant figures, with the last one in the tens place.",
+     "That claims a balance that reads to 0.1 g."
+    ]
+   }
+  },
+  {
+   "id": "gch-significant-figures-17",
+   "unit": "matter-measurement",
+   "topic": "significant-figures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three pieces of wire have masses of 1.204 g, 0.88 g and 13.1 g. What is their total mass in grams, before rounding?",
+   "why": {
+    "correct": "$1.204 + 0.88 + 13.1 = 15.184$ g. The 13.1 is good only to tenths, so report 15.2 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.204,
+      0.88,
+      13.1
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 14.2,
+      "why": "Check the sum: 13.1 + 0.88 is 13.98, and 1.204 more is 15.184."
+     }
+    ]
+   }
+  }
+ ]
+}

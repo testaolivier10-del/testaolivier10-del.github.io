@@ -1,0 +1,58 @@
+<p>You weigh a ring on a kitchen scale and it says 5 g. A jeweler weighs it and writes 5.00 g. Is that the same result? No. The kitchen scale says "somewhere between 4.5 and 5.5". The jeweler says "between 4.995 and 5.005". The extra zeros are information.</p>
+
+<h2>Every measurement has an uncertain digit</h2>
+<p>When you read a ruler, you read the marks and then estimate one more digit between them. That last digit is a judgment. Someone else might differ by one or two. So every measurement has an <b>uncertainty</b>, and we can write it as 4.65 ± 0.02 cm.</p>
+<figure id="fig-rulers" data-fig="significant-figures-two-rulers"><figcaption>The crystal is the same. The finer ruler earns one more digit.</figcaption></figure>
+<p>The digits that carry information are the <b>significant figures</b>: all the certain ones and the first uncertain one. A digital balance does the estimating for you. If it shows 12.30 g, write 12.30 g.</p>
+
+<h2>Counting them</h2>
+<table class="compare">
+<thead><tr><th>Zeros</th><th>Do they count?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>In front</th><td>No. They only place the point.</td><td>0.0052 has 2</td></tr>
+<tr><th>Between other digits</th><td>Yes</td><td>3.007 has 4</td></tr>
+<tr><th>At the end, with a decimal point</th><td>Yes</td><td>6.400 has 4</td></tr>
+<tr><th>At the end, no decimal point</th><td>Unclear</td><td>1500 could have 2, 3 or 4</td></tr>
+</tbody>
+</table>
+<p>If you are unsure, use scientific notation. 1500 g measured to the nearest 10 g is 1.50 × 10<sup>3</sup> g, with three significant figures.</p>
+<p>An <b>exact number</b> has no uncertainty at all. Counts are exact, such as 3 trials. Definitions are exact, such as 1 m = 100 cm. They never limit your answer.</p>
+
+<h2>Digits in calculations</h2>
+<p>An answer cannot be better known than the worst number that went into it. There are two rules, because the two kinds of arithmetic treat uncertainty differently.</p>
+<ul>
+<li><b>Multiplying and dividing:</b> keep as many significant figures as the number that has the fewest.</li>
+<li><b>Adding and subtracting:</b> keep as many decimal places as the number that has the fewest.</li>
+</ul>
+<p>When you round, look at the first digit you drop. If it is 5 or more, round up. If it is less than 5, leave the last digit alone. Some courses round an exact 5 to the even digit, and on an exam you should follow your own course.</p>
+<div class="worked">
+<p><b>Worked problem: both rules in one calculation.</b> A beaker has a mass of 48.72 g. With some oil in it the mass is 61.4 g on an older balance. The oil fills 13.85 mL. What is its mass per milliliter?</p>
+<p><b>1. Subtract, and mark the last good digit.</b> $61.4\ \text{g} - 48.72\ \text{g} = 12.68\ \text{g}$. The 61.4 is good only to tenths, so 12.6 is significant and the 8 is an extra digit. That is three significant figures.</p>
+<p><b>2. Keep the extra digit and divide.</b> $\frac{12.68\ \text{g}}{13.85\ \text{mL}} = 0.91552\ldots\ \text{g/mL}$</p>
+<p><b>3. Round once, at the end.</b> The mass has three significant figures and the volume has four. Report 0.916 g/mL.</p>
+<p>If you had rounded the mass to 12.7 g first, you would have 0.917. The gap is small here, but in a long problem such gaps add up.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: check the rule against the real uncertainty.</b> A square tile measures 3.2 ± 0.1 cm along each side. What is its area, and how well is it known?</p>
+<p><b>1. Multiply.</b> $3.2\ \text{cm} \times 3.2\ \text{cm} = 10.24\ \text{cm}^2$, which the rule rounds to 10. cm<sup>2</sup>.</p>
+<p><b>2. Try the extremes.</b> The smallest side gives $3.1^2 = 9.6\ \text{cm}^2$. The largest gives $3.3^2 = 10.9\ \text{cm}^2$.</p>
+<p><b>3. Compare.</b> The area is known to about ±0.6 cm<sup>2</sup>. So the ones place is the uncertain digit, and "10." is honest. Writing 10.24 would not be.</p>
+<p>Significant figures are a quick stand-in for this kind of check. They are a rule of thumb, and a real ± is always better.</p>
+</div>
+
+<h2>Accuracy and precision</h2>
+<p><b>Precision</b> is how well repeated readings agree with each other. <b>Accuracy</b> is how close they are to the true value. You can have either one without the other.</p>
+<figure id="fig-targets" data-fig="significant-figures-targets"><figcaption>The center is the true value. In real work you cannot see the target, and that is why you test instruments against a known standard.</figcaption></figure>
+<ul>
+<li><b>Random error</b> scatters readings both ways. Air currents and your own estimate of the last digit cause it. Repeat and average to reduce it.</li>
+<li><b>Systematic error</b> pushes every reading the same way. A balance that reads 0.05 g with nothing on it adds 0.05 g to every mass. Averaging a thousand readings will not help. You must find the cause and correct it.</li>
+</ul>
+<p>Weighing by difference removes one systematic error for free. If the balance reads 0.05 g too high both times, the difference is still right.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using one rule for everything.</b> Sums go by decimal places, not by significant figures.</li>
+<li><b>Rounding at every step.</b> Keep at least one extra digit until the end.</li>
+<li><b>Letting a count limit you.</b> An average of three trials is not good to only one digit.</li>
+<li><b>Forgetting what subtraction does.</b> 14.361 − 14.318 = 0.043. Two readings with five digits leave you with two.</li>
+</ul>
