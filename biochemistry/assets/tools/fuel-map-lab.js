@@ -77,8 +77,20 @@
     bar.el.classList.add('fm-bar');
     bar.marks(STATES.filter(function(x){ return x.work === 'rest'; }).map(function(x){ return iOf(x.t); }));
 
-    var afterBar = el('div', 'fm-after');
-    [head.el, scene, bar.el, afterBar, below, why, live].forEach(function(x){ stage.appendChild(x); });
+    var afterBar = el('div', 'fm-after'), side = el('div', 'fm-side');
+    [head.el, scene, side, bar.el, afterBar, below, why, live].forEach(function(x){ stage.appendChild(x); });
+    /* A phone held sideways has no room to stack the picture and its controls: the controls move into a column beside
+       the picture, so the time bar, the switches and the cause line are all on the first screen (review, must fix 1). */
+    function landscape(){ try{ return matchMedia('(max-width:999.98px) and (max-height:560px) and (orientation:landscape)').matches; }catch(e){ return false; } }
+    function placeSide(){
+      var land = landscape();
+      if(stage.classList.contains('is-land') === land) return false;
+      stage.classList.toggle('is-land', land);
+      // the cause line is a chain of pills and needs the width, so it stays under the picture, not in the column
+      if(land){ [bar.el, afterBar].forEach(function(x){ side.appendChild(x); }); }
+      else [bar.el, afterBar].forEach(function(x){ stage.insertBefore(x, below); });
+      return true;
+    }
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 400); }
 
     /* ---- the state chips, on the picture */
@@ -140,19 +152,21 @@
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800;
       if(vw >= 1000){ scene.style.height = ''; return; }
-      var ph = vw < 600, lowLand = vh < 540;
-      if(lowLand){ // a phone on its side: the picture takes what is left, and the switches are a short scroll away
+      var ph = vw < 600;
+      if(landscape()){ // a phone on its side: the picture and its controls are side by side, both on the first screen
         var topL = scene.getBoundingClientRect().top + (window.scrollY || 0);
-        scene.style.height = clamp(Math.round(vh - Math.min(topL, vh * 0.42) - 6), 226, 320) + 'px'; return;
+        scene.style.height = clamp(Math.round(vh - Math.min(topL, vh * 0.5) - 74), 172, 320) + 'px'; return;   // room for the cause line under it
       }
       if(S.q){ scene.style.height = (ph ? 430 : 480) + 'px'; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0);
-      scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.3) - (ph ? 150 : 170)), ph ? 420 : 470, ph ? 560 : 720) + 'px';
+      scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.3) - (ph ? 240 : 206)), ph ? 344 : 440, ph ? 560 : 720) + 'px';
     }
     function layout(force){
-      if(stage.hidden || !scene.isConnected) return; fitHeight();
+      if(stage.hidden || !scene.isConnected) return;
+      if(placeSide()) force = true;
+      fitHeight();
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight);
-      if(W < 240 || H < 180) return;
+      if(W < 240 || H < 150) return;                                 // a phone on its side leaves the picture about 170 px
       if(!force && G && G.W === W && G.H === H) return;
       P = C[dark() ? 'dark' : 'light']; font = getComputedStyle(scene).fontFamily || 'sans-serif';
       dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
@@ -452,8 +466,12 @@
       if(o.halo !== false){ c.lineWidth = 3.8; c.strokeStyle = P.halo; c.strokeText(t, x, y); }
       c.fillStyle = o.fg || P.lab; c.fillText(t, x, y); return c.measureText(t).width;
     }
+    /* Work the numbers sets its own figures in the question and has no body behind it, so while one is open the
+       picture carries no numbers at all: the organs and the blood, and nothing a student could read against it. */
+    function quiet(){ var q = S.q; return !!q && q.p.type === 'budget'; }
     function stack(id){
       var out = [], r = G.r;
+      if(quiet()) return [{ t: ORG[id].label, s: G.s1, w: 900 }];
       if(id === 'liver'){
         out.push({ bar: shown.gly / X.LIVER_GLY0, col: P.gluc });
         out.push({ t: X.num(shown.gly, 0) + ' g glycogen', s: G.s2 - 0.5, fg: P.soft, w: 700 });
@@ -467,7 +485,7 @@
       out.push({ t: ORG[id].label, s: G.s1, w: 900 });
       if(id === 'liver' && !Q.fed && Q.liverOut > 0.05) out.push({ t: X.fmt(Q.liverOut) + ' g/h glucose out', s: G.s2 - 0.5, fg: P.gluc, w: 800 });
       if(id === 'fat' && !Q.fed && Q.fatH > 0.05) out.push({ t: X.fmt(Q.fatH) + ' g/h fat out', s: G.s2 - 0.5, fg: FUEL['fatty acid'].c[1], w: 800 });
-      if(id === 'kidney') out.push({ t: 'makes glucose too', s: G.s2 - 0.5, fg: P.soft, w: 700 });
+      if(id === 'kidney') out.push({ t: X.fmt(Q.gngKidney) + ' g/h glucose out', s: G.s2 - 0.5, fg: P.gluc, w: 800 });
       if(id === 'gut') out.push({ t: 'the meal arrives', s: G.s2 - 0.5, fg: P.soft, w: 700 });
       return out;
     }
@@ -512,6 +530,14 @@
     /* ---- the blood's own card: what is dissolved in it, and the two hormones that give the orders */
     function bloodCard(c){
       var x = G.cx2, y = G.cy2, w = G.cw, h = G.ch;
+      if(quiet()){
+        c.save(); c.shadowColor = 'rgba(8,24,40,.2)'; c.shadowBlur = 10; c.shadowOffsetY = 2; rr(c, x, y, w, h, 14); c.fillStyle = P.panel; c.globalAlpha = 0.97; c.fill(); c.restore();
+        rr(c, x, y, w, h, 14); c.lineWidth = 1.6; c.strokeStyle = P.pS; c.stroke();
+        var s0 = clamp(Math.min(G.s1 - 0.5, (w - 20) / 8.6), 10, 14);
+        txt(c, x + w / 2, y + h / 2 - s0 * 0.85, 'The numbers are', { s: s0, w: 900, halo: false, fg: P.soft });
+        txt(c, x + w / 2, y + h / 2 + s0 * 0.85, 'in the question', { s: s0, w: 900, halo: false, fg: P.soft });
+        return;
+      }
       c.save(); c.shadowColor = 'rgba(8,24,40,.2)'; c.shadowBlur = 10; c.shadowOffsetY = 2; rr(c, x, y, w, h, 14); c.fillStyle = P.panel; c.globalAlpha = 0.97; c.fill(); c.restore();
       rr(c, x, y, w, h, 14); c.lineWidth = 1.6; c.strokeStyle = P.pS; c.stroke();
       var pad = Math.max(9, w * 0.05), s1 = clamp(G.s1 - 1, 10.5, 13.5), s2 = clamp(G.s1 + 1, 12.5, 17);
@@ -527,9 +553,10 @@
           txt(c, x + w - pad, ry, r[1], { al: 'right', s: s2, w: 900, halo: false, fg: r[2] });
         });
         var hy = yy + lead * 3.9, bh = Math.max(5, h * 0.042), bw = (w - pad * 2) * 0.5;
+        // the pair only means anything together, so if one would not fit, neither is drawn and the cause line says it
+        if(hy + (bh + Math.max(11, h * 0.075)) + bh > y + h - 5) return;
         horm.forEach(function(r, i){
           var ry = hy + i * (bh + Math.max(11, h * 0.075));
-          if(ry + bh > y + h - 5) return;
           txt(c, x + pad, ry + bh / 2, r[0], { al: 'left', s: s1 - 0.5, w: 700, halo: false, fg: P.soft });
           hbar(c, x + w - pad - bw, ry, bw, bh, r[1], r[2]);
         });
@@ -581,9 +608,9 @@
     /* ---- the one cue, the tour and "?" */
     function cueAt(){
       var b = bar.input.getBoundingClientRect(), z = scene.getBoundingClientRect(), k = z.width / (G ? G.W : 1) || 1;
-      return [(b.left + b.width * 0.5 - z.left) / k, (b.top - z.top) / k - 6];
+      return [(b.left + b.width * 0.5 - z.left) / k, (b.bottom - z.top) / k + 4];
     }
-    var cue = K.cue(layer, { key: 'bch-fm-time', text: 'Drag the time bar', side: 'above', at: cueAt });
+    var cue = K.cue(layer, { key: 'bch-fm-time', text: 'Drag the time bar', side: 'below', at: cueAt });
     var tour = K.tour({ key: 'bch-fm', label: 'Show me how', steps: [
       { id: 'time', text: 'Drag the time bar on to three days. Fatty acids pour out, the liver turns them into ketone bodies, and the brain starts to burn them.', target: function(){ return bar.input; } },
       { id: 'sprint', text: 'Now press Sprint. The muscle works on its own glycogen and pours lactate into the blood for the liver to take back.', target: function(){ return chips.sprint; } },
@@ -616,9 +643,9 @@
         '<h3 class="ls-title-l">Where the numbers come from</h3>' +
         '<p>Species and size: a lean adult human of about 70 kg, as the chapter describes one.</p>' + T.dataTable(['Number', 'Value here', 'Source'], [
           ['The brain\u2019s need', '120 g of glucose a day', 'The chapter (Fed, fasted and starved; Ketone bodies)'],
-          ['Liver glycogen', '100 g full; 70 g when the meal arrives', 'The chapter (What each tissue does)'],
+          ['Liver glycogen', '100 g full; 70 g when the meal arrives; about a third of it left after a day', 'The chapter (What each tissue does); how fast it goes follows from the Rothman row below'],
           ['Ketone bodies in the blood', '0.6 mM at 36 h, 2.2 at 60 h, 3.0 at 72 h, about 5 after a week', 'Lean volunteers, gathered in a 2026 systematic review (PMC13762781): Andriessen 2023, Bak 2018, Solianik 2023, Stec 2023'],
-          ['Gluconeogenesis as a share of the glucose made', '64% by 22 h, 82% by 36 h, 96% by 54 h', 'Rothman and colleagues, Science 254:573 (1991), PMID 1948033. They report an average across each stretch; this tool reads each figure as the share reached at the end of it, so over the first day it runs below their 64%'],
+          ['Gluconeogenesis as a share of the glucose made', '64% over the first 22 h, 82% over the next 14 h, 96% over the next 18 h', 'Rothman and colleagues, Science 254:573 (1991), PMID 1948033. They report an average across each stretch, and this tool is fitted to those averages: its own come out at 64%, 82% and 96%'],
           ['Glucose made at 5 to 6 weeks', '81 g a day here, about half from the kidney', 'Owen and colleagues, J Clin Invest 48:574 (1969), PMID 5773093: about 86 g a day, 55% from the liver and 45% from the kidney'],
           ['The brain\u2019s fuel after weeks', 'ketone bodies take most of it', 'Owen and colleagues, J Clin Invest 46:1589 (1967), PMID 6061736'],
           ['A long run', 'muscle glycogen the largest fuel, blood glucose next, fat about a quarter', 'Romijn and colleagues, Am J Physiol 265:E380 (1993), PMID 8214047']
@@ -627,6 +654,7 @@
         '<p>The kidney is drawn only once it is making a real share of the glucose, which is what happens in a long fast.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3>' +
         '<p>One budget holds the whole tool together: the brain\u2019s need and the body\u2019s energy use are fixed, the measured curves give the hormones, the blood levels and the brain\u2019s ketone share, and everything else follows. The glucose made each day comes out at 81 g at 5 to 6 weeks, a little under the 86 g Owen and colleagues measured.</p>' +
+        '<p><b>How long liver glycogen lasts is worked out, not set.</b> Each hour the liver takes out of its store whatever gluconeogenesis does not cover, in the shares Rothman and colleagues measured. So the store carries the blood through the first day and is about a third full at the end of it, and the last grams go over the next few days, which is what they still measured in the liver at 68 h. That is the chapter\u2019s \u201cit lasts for about a day\u201d: a day is how long it carries the work, not the hour the last gram goes.</p>' +
         '<p>Left out: the gut hormones, cortisol and growth hormone; the glucose-alanine and Cori cycles as separate paths (the lactate that comes back is counted, but not drawn as a cycle); any change in body weight; the amount of protein broken down as a number, which is shown only as a level, because the carbon that comes back as lactate makes a gram figure easy to read wrongly. A sprint is not balanced over its seconds: it is paid for by phosphocreatine and muscle glycogen, and the tool shows that without a sum.</p>' +
         '<p><b>This curve and the chapter\u2019s figure are not the same people.</b> Lean and heavier people ketose at different speeds: at 72 h of fasting β-hydroxybutyrate reached 3.0 mM in lean men and 1.9 mM in men with obesity in the same study (Bak 2018). <b>Every ketone body reading in this tool is a lean adult.</b> The chapter\u2019s figure was drawn after the classic measurements in volunteers with obesity, so the two do not line up, and the gap is not one simple shift: from the second day to the second week this tool runs higher (3.0 mM against 1.8 at three days), while in the first day and after about three weeks the two are close. The clearest difference is when ketone bodies pass glucose in the blood: about five days here, about ten days in the chapter\u2019s figure. Neither is wrong; they are different bodies. If you are answering on the chapter\u2019s figure, read its days, not these.</p>' +
         '<p>Switching a hormone or an enzyme off means this body never had it working, so the picture is the whole history, not a change made at that moment. Blood glucose falls in proportion to how far the liver and kidney fall short; the size of that fall is illustrative, the direction and the cause are not. Nothing here is advice about eating, fasting or any illness; diabetes appears only as the chapter teaches it.</p>';

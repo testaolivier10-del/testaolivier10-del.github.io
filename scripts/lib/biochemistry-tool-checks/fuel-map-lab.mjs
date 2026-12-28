@@ -24,6 +24,30 @@ export function budget(X, t) {
   return { kb, brain, other, demand, perDay: demand * 24, fat };
 }
 
+/* the production-weighted average of the share made new over a stretch of the fast */
+export function windowShare(X, t0, t1) {
+  let num = 0, den = 0;
+  for (let t = t0; t < t1; t += 0.05) {
+    const st = X.fresh(); st.t = t + 0.025;
+    const q = X.at(st), prod = q.glycogenolysis + q.gng;
+    if (prod <= 1e-9) continue;
+    num += q.gng * 0.05; den += prod * 0.05;
+  }
+  return den ? num / den : 0;
+}
+/* the liver's glycogen integrated again here, at a tenth of the model's step and from the model's own rate rule */
+export function glyAgain(X) {
+  const STEP = 0.025, out = [X.LIVER_GLY0 * 0 + 70];
+  let left = 70;
+  for (let t = 0; t < 400; t += STEP) {
+    const mid = t + STEP / 2;
+    const rate = mid < X.MEAL_H ? -(X.MEAL_CARB * 0.25) / X.MEAL_H : X.glycoRate(mid, left, X.baseNeed(mid).total);
+    left = Math.max(0, Math.min(X.LIVER_GLY0, left - rate * STEP));
+    out.push(left);
+  }
+  return t => out[Math.max(0, Math.min(out.length - 1, Math.round(t / STEP)))];
+}
+
 export function recheck(p, w, errs, X, M) {
   const bad = m => errs.push(`${w}: ${m}`);
   const texts = [p.text, p.todo, ...p.solution, ...p.hints, ...(p.options || []).map(o => o.t), ...(p.slips || []).map(x => x.why), ...(p.rows || []).map(r => r.join(' '))].join(' ');
@@ -190,16 +214,26 @@ export function check(data, map) {
     const st = X.fresh(); st.t = t;
     if (!near(X.at(st).bhb, want, tol)) errs.push(`beta-hydroxybutyrate at ${t} h is ${X.at(st).bhb}, ${who} measured ${want} mM`);
   }
-  for (const [t, want, tol] of [[22, 0.64, 0.02], [36, 0.82, 0.02], [54, 0.96, 0.02]]) {
-    const share = 1 - 0;
-    const made = X.look(X.GSHARE, t);
-    if (!near(made, want, tol)) errs.push(`the share made new at ${t} h is ${made}, Rothman 1991 measured ${want}`);
+  /* Rothman 1991 reports an average for each stretch, not a value reached at its end, so the check is the average of
+     the tool's own share over each stretch, weighted by the glucose it is making at each hour. */
+  for (const [t0, t1, want] of [[0, 22, 0.64], [22, 36, 0.82], [36, 54, 0.96]]) {
+    const got = windowShare(X, t0, t1);
+    if (!near(got, want, 0.015)) errs.push(`over ${t0} to ${t1} h the tool makes ${(got * 100).toFixed(1)}% of its glucose new; Rothman 1991 measured ${want * 100}%`);
   }
   {
-    // liver glycogen lasts about a day, as the chapter says, and is gone within two
-    const g1 = X.liverGlycogen(24), g2 = X.liverGlycogen(48);
-    if (!(g1 > 2 && g1 < 40)) errs.push(`after a day the liver still holds ${g1.toFixed(0)} g of glycogen`);
-    if (!(g2 < 2)) errs.push(`after two days the liver still holds ${g2.toFixed(0)} g of glycogen`);
+    /* What the fitted share does to the store, integrated here a second time at a tenth of the model's step: it
+       carries most of the blood's glucose through the first day, then runs down over the next few days, which is what
+       Rothman still measured in the liver at 68 h. */
+    const mine = glyAgain(X);
+    for (const t of [12, 24, 36, 54, 72]) if (!near(mine(t), X.liverGlycogen(t), 0.6)) errs.push(`liver glycogen at ${t} h is ${X.liverGlycogen(t).toFixed(1)} g, integrated again ${mine(t).toFixed(1)} g`);
+    const g24 = X.liverGlycogen(24), g72 = X.liverGlycogen(72), g168 = X.liverGlycogen(168);
+    if (!(g24 > 20 && g24 < 45)) errs.push(`after a day the liver holds ${g24.toFixed(0)} g of glycogen`);
+    if (!(g72 > 2 && g72 < 20)) errs.push(`after three days the liver holds ${g72.toFixed(0)} g of glycogen`);
+    if (!(g168 < 1)) errs.push(`after a week the liver still holds ${g168.toFixed(1)} g of glycogen`);
+    // and it does its work in the first day: most of what glycogenolysis ever gives out is given out by then
+    let all = 0, day = 0;
+    for (let t = 0; t < 336; t += 0.1) { const st = X.fresh(); st.t = t + 0.05; const r = X.at(st).glycogenolysis * 0.1; all += r; if (t < 24) day += r; }
+    if (!(day / all > 0.6)) errs.push(`only ${(day / all * 100).toFixed(0)}% of the glycogen is given out in the first day`);
     if (!near(X.liverGlycogen(0), 70, 0.01)) errs.push('the liver does not start where the model says');
   }
 

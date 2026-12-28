@@ -64,7 +64,11 @@ One budget, solved for a lean adult human of about 70 kg:
 3. So the glucose that must be supplied each hour is known: the brain's share plus the 45 g a day that red cells and
    the other tissues without mitochondria take and give back as lactate.
 4. It comes from the gut, from liver glycogen, or from gluconeogenesis, in measured shares (`GSHARE`, `KID`). Liver
-   glycogen is the integral of what glycogenolysis has taken out, so "it lasts about a day" is a result, not a claim.
+   glycogen is the integral of what glycogenolysis has taken out: the store carries the blood through the first day
+   and is about a third full at the end of it (33 g of 85), then runs down to 9 g at three days and under a gram
+   within a week, with the last grams draining on their own after 60 h (`GLY_TAU`). That is how the tool reads the
+   chapter's "it lasts for about a day": a day is how long it carries the work, not the hour the last gram goes, and
+   Rothman still measured glycogen in the liver at 68 h.
 5. What the glucose does not cover of the energy need comes from fat, so the fat burned, the fatty acids released and
    the glycerol that reaches gluconeogenesis are all one sum.
 
@@ -80,7 +84,7 @@ Checks that the budget is right, in the validator and the test: at 5 to 6 weeks 
 | Muscle glycogen | 400 g, and it never leaves the muscle | The course's notes (`tissue-metabolism`) |
 | Fat, carbohydrate | 38 and 17 kJ a gram | The course's notes (`tissue-metabolism`) |
 | β-Hydroxybutyrate | 0.62 mM at 36 h, 2.24 at 60 h, 3.0 at 72 h, about 4 to 5 after a week | Lean volunteers, gathered in the 2026 systematic review PMC13762781 (Andriessen 2023, Bak 2018, Solianik 2023, Stec 2023) |
-| Gluconeogenesis as a share of glucose production | 64% in the first day, then 82%, then 96% | Rothman and colleagues, Science 254:573 (1991), PMID 1948033 |
+| Gluconeogenesis as a share of glucose production | an average of 64% over the first 22 h, 82% over the next 14 h, 96% over the next 18 h; the tool's own averages over those stretches are 64.4 / 81.8 / 96.0% | Rothman and colleagues, Science 254:573 (1991), PMID 1948033 |
 | Glucose made at 5 to 6 weeks | about 86 g a day, half from the kidney | Owen and colleagues, J Clin Invest 48:574 (1969), PMID 5773093 |
 | The brain's fuel after weeks | ketone bodies become its main fuel | Owen and colleagues, J Clin Invest 46:1589 (1967), PMID 6061736 |
 | Glucose and free fatty acids through a fast | glucose falls and holds, fatty acids rise through 72 h | Hojlund and colleagues, Am J Physiol 280:E50 (2001), PMID 11120658, and the chapter's own figure |
@@ -226,4 +230,51 @@ still pass):
 Rule 10's parts (a) to (d) are all present, and (d)'s claim holds: no other tool opened runs the meal-to-forty-days
 arc with the switches on one picture.
 
-Status: **Built 2026-12-28; reviewed 2026-12-28: BLOCK** (three must fixes above; six items fixed by the reviewer).
+## The builder's answer to the review (2026-12-28)
+
+Every fix the reviewer made is kept, above all the bold note that every ketone body reading in the tool is a lean
+adult, with both crossing days (day 5.1 here, day 9.7 in the chapter's figure).
+
+**Must fix 1, the phone held sideways: done, as a landscape layout.** Under 1000 px wide and 560 px tall in landscape
+the stage becomes a grid: the picture on the left with the cause line under it, and a column on the right holding the
+time bar and the switches, which also stands beside the cause line so neither pushes the other down
+(`.fm-stage.is-land`; the JS moves the controls into `.fm-side` and back). At 844×390 the purpose line, the state
+chips, the time bar with its reading, all six switches, "Healthy body", the cue and the cause line's first row are now
+on the first screen (measured: the stage ends 13 px above the fold), with the picture 172 px tall. The cue moved under
+the time bar, so it covers nothing in the picture (should fix 4).
+
+**Must fix 2, rule 14 in Work the numbers: done.** While one of those problems is open the picture carries no numbers
+at all: no store bars, no per-organ rates, no blood readings and no hormone bars, and the blood's card reads "The
+numbers are in the question". The organs, the blood and the names stay, so there is still a picture.
+
+**Must fix 3, the gluconeogenesis shares: refitted to Rothman's averages.** `GSHARE` now has nine anchors fitted so
+that the tool's own production-weighted averages over 0–22, 22–36 and 36–54 h come out at **64.4 / 81.8 / 96.0%**
+against his 64 / 82 / 96. The validator and the test check those three averages, not point values. What it does to the
+store, which the reviewer rightly asked for: the liver now holds **33 g at 24 h, 19 g at 36 h, 13 g at 54 h, 9 g at
+72 h** and under a gram within a week, instead of being empty at 28.6 h; 72% of all the glycogen it ever gives out is
+given out in the first day (checked in the validator). The brief and "?" now say what "about a day" means under this
+fit, as above, rather than presenting an empty store at 28.6 h as an independent result. The last grams drain with a
+30 h time constant after 60 h, because a share alone would freeze the store at a few grams; Rothman's own 68 h
+measurement is the reason the tail is there at all.
+
+**Should fix 1, no insulin in a fast: done.** The flat +3.5 mM became +3.5 mM rising by a further 8 mM over the first
+three days, so a fasted body with no insulin reads 9.4 mM at twelve hours, 10.5 at a day and 15.5 at three days
+(capped at 26). The "glucose and ketone bodies both high" goal is now reachable in 115 of 3,072 swept settings instead
+of 22, and its hint no longer says the meal is the only way.
+
+**Should fix 2, done:** the kidney now carries its own "g/h glucose out", like every other organ.
+**Should fix 3, mostly done:** the state chips are 34 px at 844×390. The six switches are 32 px there, and
+"Healthy body" with them: they are the secondary row, and the three extra pixels each would push the cause line off
+the screen. Flagged rather than hidden.
+**Should fix 4, done** for the cue (see must fix 1) and partly for the cause line: on a phone in portrait the picture
+gives back 44 px and the cause line's first row is now on the first screen, its second row just below it, which is the
+kit's own portrait shape (the stage takes its natural height and the page scrolls).
+
+Rechecked after the fixes: the nine tests, the 300-seed validator (now also checking the three window averages and the
+glycogen curve integrated again at a tenth of the step), `check-biochemistry-content.mjs`, `check-site.mjs`, and the
+sweep at 390, 768, 1440, 844×390 and 390×844 with motion off, light and dark, in eight states and all six question
+kinds. No console errors, no sideways scroll, nothing clipped.
+
+Status: **Built 2026-12-28; reviewed 2026-12-28: BLOCK, all three must fixes made 2026-12-28** (and all four should
+fixes, the third in part), waiting for the recheck.
+

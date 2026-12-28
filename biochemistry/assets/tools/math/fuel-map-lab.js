@@ -42,9 +42,13 @@
      are the brain's main fuel (Owen 1967, PMID 6061736; the notes' table: "well over half"). */
   var KB = [[0, 0], [24, 0], [48, 0.10], [72, 0.25], [168, 0.45], [336, 0.60], [672, 0.70], [960, 0.70]];
   /* The share of the glucose the liver gives out that it makes new (gluconeogenesis), against breaking glycogen down.
-     Rothman 1991 (PMID 1948033) measured 64% over the first 22 h of a fast, 82% over the next 14 h and 96% over the
-     next 18 h; the clock here counts from the last meal, so those windows sit a few hours later. */
-  var GSHARE = [[4, 0.30], [12, 0.50], [22, 0.64], [36, 0.82], [54, 0.96], [72, 0.99], [960, 1]];
+     Rothman 1991 (PMID 1948033) reports an AVERAGE for each stretch of a fast: 64% over the first 22 h, 82% over the
+     next 14 h and 96% over the next 18 h. These anchors are fitted so that this tool's own averages over those three
+     stretches, weighted by the glucose it is making at each hour, come out at 64.4%, 81.8% and 96.0%. Reading his
+     averages as the value reached at 22, 36 and 54 h would take about 1.4 times too much glucose out of the glycogen
+     over the first day (49% there against his 64% made new). The clock here counts from the last meal, as his counts
+     from the start of the fast. */
+  var GSHARE = [[4, 0.545], [12, 0.635], [22, 0.745], [29, 0.805], [36, 0.92], [42, 0.955], [54, 0.99], [96, 1], [960, 1]];
   /* The kidney's share of gluconeogenesis: small at first, about half by 5 to 6 weeks (Owen 1969, PMID 5773093). */
   var KID = [[0, 0.05], [48, 0.08], [168, 0.20], [504, 0.40], [960, 0.50]];
   /* Blood glucose, mM. Falls over the first days and then holds (notes' figure: about 5 to about 4; Hojlund 2001,
@@ -113,7 +117,7 @@
 
   /* ---- liver glycogen: the integral of what glycogenolysis has taken out, from the end of the meal onward.
      Nothing here is asserted; the store runs out when the budget says it does. */
-  var GLY_CACHE = {}, GLY_STEP = 0.25;
+  var GLY_CACHE = {}, GLY_STEP = 0.25, GLY_TAU = 30, GLY_TAIL = 60;   // hours: after GLY_TAIL the last of the store drains with this time constant
   function glyCurve(mult){
     var key = String(mult);
     if(GLY_CACHE[key]) return GLY_CACHE[key];
@@ -121,7 +125,7 @@
     for(t = 0; t < T_MAX; t += GLY_STEP){
       var mid = t + GLY_STEP / 2, rate = 0;
       if(mid < MEAL_H) rate = -(MEAL_CARB * 0.25) / MEAL_H;            // the meal puts a quarter of its carbohydrate into liver glycogen
-      else rate = baseGlycogenolysis(mid) * mult * (left > 0.05 ? 1 : 0);
+      else rate = glycoRate(mid, left, baseNeed(mid).total) * mult;
       left = clamp(left - rate * GLY_STEP, 0, LIVER_GLY0);
       out.push(left);
     }
@@ -130,6 +134,15 @@
   /* How much glycogen is left in the liver after t hours. mult is how fast it is broken down (1 as usual, a quarter of
      that with no glucagon). With phosphorylase out the store is never opened at all, so it keeps what the meal left. */
   function liverGlycogen(t, mult){ var c = glyCurve(mult == null ? 1 : mult), i = clamp(Math.round(t / GLY_STEP), 0, c.length - 1); return c[i]; }
+  /* How fast the liver breaks its glycogen down, in g of glucose an hour. The share comes from GSHARE, and the last
+     grams drain with a time constant of GLY_TAU hours, so the store empties instead of freezing at a few grams.
+     Rothman 1991 still measured glycogen in the liver at 68 h, so the tail is real, not a rounding. */
+  function glycoRate(t, left, want){
+    if(left <= 0.05 || want <= 0) return 0;
+    var r = want * (1 - look(GSHARE, t));
+    if(t > GLY_TAIL) r = Math.max(r, left / GLY_TAU);                 // the last grams drain instead of freezing
+    return Math.min(want, r);
+  }
   /* the glucose the whole body must have each hour, before anything is switched off */
   function baseNeed(t){
     var kb = look(KB, t), brain = BRAIN_G / 24 * (1 - kb), oth = otherUptake(t);
@@ -139,11 +152,6 @@
   function otherUptake(t){
     if(t < MEAL_H) return 0;                                           // during the meal it is counted in the meal itself
     return 1.1 * Math.exp(-(t - MEAL_H) / 22);
-  }
-  function baseGlycogenolysis(t){
-    if(t < MEAL_H) return 0;
-    var need = baseNeed(t).total;
-    return need * (1 - look(GSHARE, t));
   }
 
   /* ================================================================ the whole body, solved */
@@ -179,7 +187,7 @@
     var glycogenolysis = 0, gng = 0, canGly = !off.phos && gly > 0.05;
     if(!fed || st.work !== 'rest'){
       var want = Math.max(0, demand - gut);
-      glycogenolysis = canGly ? want * (1 - look(GSHARE, t)) : 0;
+      glycogenolysis = canGly ? glycoRate(t, gly, want) : 0;
       if(st.work !== 'rest' && canGly) glycogenolysis = Math.min(want, glycogenolysis + want * 0.3);  // working: the liver leans on glycogen
       if(noGlg) glycogenolysis *= 0.25;
       gng = Math.max(0, want - glycogenolysis);
@@ -193,7 +201,7 @@
        there is no insulin to clear it. The size of the move is illustrative; its direction and its cause are not. */
     var bg = look(BG, t);
     if(fed && noIns) bg = 12.5;
-    else if(noIns) bg = bg + 3.5;
+    else if(noIns) bg = Math.min(26, bg + 3.5 + 8 * clamp((t - MEAL_H) / 68, 0, 1));   // nothing clears it and the liver keeps making it, so it climbs the longer that goes on
     if(demand > 0 && supplyGap > 0) bg = Math.max(1.6, bg - 2.4 * (supplyGap / demand));
     if(st.work === 'sprint') bg += 0.6;                                // epinephrine pushes the liver harder than the muscle takes up
     if(st.work === 'run' && !noGlg && canGly) bg -= 0.3;
@@ -315,8 +323,8 @@
     if(st.work === 'sprint'){ out.push({ t: 'muscle burns its own glycogen', role: 'gluc' }); out.push({ t: 'lactate out', role: 'lac' }); out.push({ t: 'liver takes it back', role: 'liver' }); return out; }
     if(st.work === 'run'){ out.push({ t: 'fat and muscle glycogen', role: 'ffa' }); out.push({ t: 'liver keeps glucose up', role: 'liver' }); out.push({ t: 'muscle takes blood glucose', role: 'gluc' }); return out; }
     if(o.phos) out.push({ t: 'glycogen locked in', role: 'liver' });
-    else if(q.glycogenolysis > 0.3) out.push({ t: 'liver glycogen ' + M.fixed(q.liverGly, 0) + ' g', role: 'liver' });
-    else out.push({ t: 'glycogen gone', role: 'liver' });
+    else if(q.liverGly < 1) out.push({ t: 'glycogen gone', role: 'liver' });
+    else out.push({ t: 'liver glycogen ' + M.fixed(q.liverGly, 0) + ' g', role: 'liver' });
     out.push({ t: 'gluconeogenesis ' + M.fixed(q.gng * 24, 0) + ' g/day', role: 'liver' });
     if(o.lipase) out.push({ t: 'no fatty acids out', role: 'ffa' });
     else out.push({ t: 'fat out ' + M.fixed(q.fatDay, 0) + ' g/day', role: 'ffa' });
@@ -527,7 +535,7 @@
         todo: 'Type the answer in hours.', key: hours, tol: 0.8, practice: '4', level: 'apply', diff: 2, topic: 'glycogen-regulation',
         slips: [{ value: hours / 24, why: 'That is in days. The question asks for hours.' }, { value: gly * use, why: 'Divide the store by the rate, do not multiply.' }],
         hints: ['Grams divided by grams an hour.', gly + ' / ' + use + ' = ?'],
-        solution: [gly + ' / ' + use + ' = ' + M.fixed(hours, 1) + ' hours, which is about ' + M.fixed(hours / 24, 1) + ' of a day.', 'Real liver glycogen lasts about a day, because gluconeogenesis takes a growing share from the start: it is already most of the supply within the first day.'] };
+        solution: [gly + ' / ' + use + ' = ' + M.fixed(hours, 1) + ' hours, which is about ' + M.fixed(hours / 24, 1) + ' of a day.', 'A real liver lasts longer than that sum says, because gluconeogenesis takes most of the work from the start: Rothman and colleagues measured 64% of the glucose made new over the first 22 hours. The store carries the blood for about a day, and the last grams go over the next few days.'] };
     }
     var kb = pick(r, [0.25, 0.4, 0.5, 0.6, 0.7]), tot = 120, gl = tot * (1 - kb);
     return { ask: 'brain', text: 'A brain needs the energy of ' + tot + ' g of glucose a day. Ketone bodies are covering ' + Math.round(kb * 100) + '% of that. Red cells and the other tissues without mitochondria take ' + OBLIGATE + ' g of glucose a day and give it all back as lactate. How much glucose must be made new each day?',
@@ -583,7 +591,7 @@
       why: 'Three steps have to be there: fatty acids out of the fat cell, into the liver mitochondria, and through HMG-CoA synthase. Take any one away and there are none.',
       ok: function(q){ return q.t >= 60 && q.bhb < 0.1; } },
     { id: 'highboth', text: 'Make blood glucose and ketone bodies both run high at the same time.',
-      why: 'That takes no insulin at all, with a meal arriving: nothing clears the glucose coming from the gut and nothing holds lipolysis back, so both climb together. Switch insulin off and put the time bar in the first few hours. The course meets this in the diabetes topic.',
+      why: 'That takes no insulin at all: nothing clears the glucose, whether it comes from the gut or from the liver, and nothing holds lipolysis back, so both climb together. The ketone bodies need a few hours to rise, so leave the meal behind or let one arrive with the insulin already off.',
       ok: function(q){ return q.bg > 9 && q.bhb > 2; } },
     { id: 'lactate', text: 'Make muscle pour lactate into the blood.',
       why: 'At full power glycolysis makes pyruvate faster than the mitochondria can burn it, and the muscle has no glucose 6-phosphatase, so what leaves is lactate.',
@@ -652,7 +660,7 @@
     STATES: STATES, ST: ST, SWITCH: SWITCH, SW: SW, WORK: WORK, GOALS: GOALS, ENZ: ENZ,
     KB: KB, GSHARE: GSHARE, KID: KID, BG: BG, FFA: FFA, BHB: BHB, INS: INS, GLG: GLG,
     fresh: fresh, clone: clone, fromState: fromState, anyOff: anyOff, at: at, chain: chain, label: label,
-    look: look, liverGlycogen: liverGlycogen, baseNeed: baseNeed, timeWords: timeWords,
+    look: look, liverGlycogen: liverGlycogen, glycoRate: glycoRate, GLY_TAU: GLY_TAU, GLY_TAIL: GLY_TAIL, baseNeed: baseNeed, timeWords: timeWords,
     num: M.fixed, fmt: fmt, mM: mM, readNum: readNum, goalOf: goalOf,
     TYPES: TYPES, generate: generate, check: check
   };

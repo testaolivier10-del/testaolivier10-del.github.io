@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runtime } from '../lib/biochemistry-tool-checks/_shared.mjs';
-import { check, recheck, budget, someBodies, seedOf } from '../lib/biochemistry-tool-checks/fuel-map-lab.mjs';
+import { check, recheck, budget, someBodies, seedOf, windowShare, glyAgain } from '../lib/biochemistry-tool-checks/fuel-map-lab.mjs';
 import { ROOT, loadMap } from '../lib/biochemistry-build.mjs';
 
 const { M, model: X } = runtime('fuel-map-lab');
@@ -23,11 +23,14 @@ test('the numbers the sources measured', () => {
   // lean volunteers, through the 2026 review PMC13762781
   near(at(36).bhb, 0.62, 0.05); near(at(60).bhb, 2.24, 0.1); near(at(72).bhb, 3.0, 0.1);
   assert.ok(at(12).bhb < 0.5, 'after one night ketone bodies are still near nothing');
-  // Rothman 1991 (PMID 1948033): the share of glucose made new, not broken out of glycogen
-  near(X.look(X.GSHARE, 22), 0.64, 0.02); near(X.look(X.GSHARE, 36), 0.82, 0.02); near(X.look(X.GSHARE, 54), 0.96, 0.02);
-  // the chapter: liver glycogen lasts about a day, muscle glycogen never leaves the muscle
-  assert.ok(X.liverGlycogen(24) > 2 && X.liverGlycogen(24) < 40, `at a day ${X.liverGlycogen(24)} g`);
-  assert.ok(X.liverGlycogen(48) < 2);
+  // Rothman 1991 (PMID 1948033): an AVERAGE per stretch of the fast, so the tool's own averages are what must match
+  near(windowShare(X, 0, 22), 0.64, 0.015); near(windowShare(X, 22, 36), 0.82, 0.015); near(windowShare(X, 36, 54), 0.96, 0.015);
+  // what that leaves in the liver: most of its work done in the first day, the last grams over the next few days
+  const again = glyAgain(X);
+  for (const t of [12, 24, 36, 54, 72]) near(X.liverGlycogen(t), again(t), 0.6, `glycogen at ${t} h`);
+  assert.ok(X.liverGlycogen(24) > 20 && X.liverGlycogen(24) < 45, `at a day ${X.liverGlycogen(24)} g`);
+  assert.ok(X.liverGlycogen(72) > 2 && X.liverGlycogen(72) < 20, `at three days ${X.liverGlycogen(72)} g`);
+  assert.ok(X.liverGlycogen(168) < 1, `at a week ${X.liverGlycogen(168)} g`);
   assert.ok(!at(72).flows.some(f => f.org === 'muscle' && f.fuel === 'glucose' && f.dir === 'out'), 'muscle never sends glucose out');
   // the chapter's figure: glucose settles near 4 mM, fatty acids climb to about 1.8
   near(at(960).bg, 3.6, 0.3); near(at(960).ffa, 1.8, 0.2); near(at(12).ffa, 0.5, 0.1);
