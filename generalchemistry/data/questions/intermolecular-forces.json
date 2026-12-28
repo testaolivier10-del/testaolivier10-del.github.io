@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "intermolecular-forces-s1": {
+   "kind": "quantitative",
+   "title": "Four gases that hardly attract",
+   "text": "Noble gas atoms have no charge and no permanent dipole. Polarizability tells how easily the electron cloud is distorted.",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Noble gases",
+    "cols": [
+     "Gas",
+     "Electrons",
+     "Polarizability (10<sup>−24</sup> cm³)",
+     "Boiling point (K)"
+    ],
+    "rows": [
+     [
+      "Ne",
+      "10",
+      "0.40",
+      "27.1"
+     ],
+     [
+      "Ar",
+      "18",
+      "1.64",
+      "87.3"
+     ],
+     [
+      "Kr",
+      "36",
+      "2.48",
+      "119.9"
+     ],
+     [
+      "Xe",
+      "54",
+      "4.04",
+      "165.1"
+     ]
+    ]
+   }
+  },
+  "intermolecular-forces-s2": {
+   "kind": "quantitative",
+   "title": "Six molecules of about the same size",
+   "text": "All six have a molar mass near 60 g/mol, so their dispersion forces are similar.",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Boiling points at 1 atm",
+    "cols": [
+     "Molecule",
+     "Molar mass (g/mol)",
+     "Dipole moment (D)",
+     "Boiling point (K)"
+    ],
+    "rows": [
+     [
+      "Butane, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>",
+      "58",
+      "0",
+      "273"
+     ],
+     [
+      "Ethyl methyl ether, CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub>",
+      "60",
+      "1.2",
+      "281"
+     ],
+     [
+      "Acetone, CH<sub>3</sub>COCH<sub>3</sub>",
+      "58",
+      "2.9",
+      "329"
+     ],
+     [
+      "1-Propanol, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH",
+      "60",
+      "1.6",
+      "370"
+     ],
+     [
+      "Acetic acid, CH<sub>3</sub>COOH",
+      "60",
+      "1.7",
+      "391"
+     ],
+     [
+      "Ethylene glycol, HOCH<sub>2</sub>CH<sub>2</sub>OH",
+      "62",
+      "2.3",
+      "470"
+     ]
+    ]
+   }
+  },
+  "intermolecular-forces-s3": {
+   "kind": "visual",
+   "title": "Where water breaks the pattern",
+   "text": "The graph shows the boiling points of compounds of hydrogen with elements of groups 14, 15 and 16.",
+   "source": "Handbook boiling points",
+   "figure": "intermolecular-forces-hydrides"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-intermolecular-forces-1",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which force holds xenon atoms together in liquid xenon?",
+   "stimulus": "intermolecular-forces-s1",
+   "options": [
+    "Covalent bonds between neighboring xenon atoms",
+    "Dipole-dipole forces between polar xenon atoms",
+    "London dispersion forces between momentary dipoles",
+    "Ionic bonds between positive and negative xenon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No charge, no permanent dipole: dispersion is what is left.",
+    "options": [
+     "Xenon atoms share no electrons in the liquid. It boils at 165 K.",
+     "A single atom has no permanent dipole.",
+     "Right: they are the only attraction between neutral, nonpolar particles.",
+     "Neutral atoms make up the liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-2",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as polarizable is Xe as Ar?",
+   "stimulus": "intermolecular-forces-s1",
+   "why": {
+    "correct": "$\\frac{4.04}{1.64} = 2.46$. The outer electrons of xenon are farther from the nucleus and are held less tightly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.04,
+      1.64
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54,
+        18
+       ]
+      },
+      "why": "That is the ratio of the electrons. Use the polarizability column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-3",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description of the trend is best?",
+   "stimulus": "intermolecular-forces-s1",
+   "options": [
+    "More protons in the nucleus attract neighboring atoms more strongly",
+    "More electrons in a larger cloud are easier to shift, so attraction grows",
+    "Heavier atoms are pulled down by gravity and leave the liquid slowly",
+    "Larger atoms have more lone pairs that form bonds with neighbors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mass goes along with the number of electrons, but the electrons are the cause.",
+    "options": [
+     "The nucleus is screened by its own electrons.",
+     "Right: polarizability and boiling point rise together.",
+     "Gravity between or on atoms plays no part here.",
+     "Each of these atoms has four pairs in its outer shell."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-4",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many kelvin does the boiling point rise from butane to acetone?",
+   "stimulus": "intermolecular-forces-s2",
+   "why": {
+    "correct": "$329 - 273 = 56\\ \\text{K}$. The dispersion forces are similar, so most of this comes from dipole-dipole attraction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      329,
+      273
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        370,
+        273
+       ]
+      },
+      "why": "That compares butane with 1-propanol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-5",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Acetone has a larger dipole moment than 1-propanol, but a lower boiling point. Why?",
+   "stimulus": "intermolecular-forces-s2",
+   "options": [
+    "1-Propanol has more electrons, so its dispersion is stronger",
+    "1-Propanol has a stronger C–C bond, which has to break first",
+    "1-Propanol is made of ions in the liquid, and acetone is not",
+    "1-Propanol has an O–H group and forms hydrogen bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for H on N, O or F before you compare dipole moments.",
+    "options": [
+     "They have 34 and 32 electrons, almost the same.",
+     "No covalent bond breaks when a liquid boils.",
+     "Neither one is ionic.",
+     "Right: acetone has no H on its oxygen, so its molecules cannot do this with each other."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-6",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the high value for ethylene glycol?",
+   "stimulus": "intermolecular-forces-s2",
+   "options": [
+    "It has a much larger molar mass than the other five molecules",
+    "It has two O–H groups, so each molecule can form more hydrogen bonds",
+    "It has a triple bond that takes a great deal of energy to break",
+    "It has O–H bonds instead of C–H bonds, so dispersion is absent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count the donors: the H atoms on O.",
+    "options": [
+     "62 g/mol is close to the others.",
+     "Right: that adds 100 K to the value for 1-propanol.",
+     "It has single bonds, and boiling does not break them.",
+     "It has four C–H bonds, and dispersion acts between all molecules."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-7",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ethyl methyl ether has polar bonds, yet it boils just 8 K above butane. What does this show?",
+   "stimulus": "intermolecular-forces-s2",
+   "options": [
+    "A polar molecule attracts its neighbors less than a nonpolar one",
+    "A small permanent dipole adds little to the dispersion forces",
+    "A dipole moment has no effect on any boiling point",
+    "A molecule with oxygen forms hydrogen bonds with itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Do not assume that dipole-dipole forces outrank dispersion.",
+    "options": [
+     "It boils higher than butane, not lower.",
+     "Right: for many molecules dispersion is the larger part.",
+     "Acetone, with 2.9 D, boils 56 K above butane.",
+     "That needs H bonded to O, N or F. Here H is bonded to C."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-8",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If water followed the line of H<sub>2</sub>Te, H<sub>2</sub>Se and H<sub>2</sub>S, about where would it boil?",
+   "stimulus": "intermolecular-forces-s3",
+   "options": [
+    "Near 270 K, about 0 °C",
+    "Near 200 K, about −70 °C",
+    "Near 330 K, about 60 °C",
+    "Near 50 K, about −220 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Extend the line from period 5 to period 3 one step to the left.",
+    "options": [
+     "That is the value of H<sub>2</sub>Te. The line falls toward lighter molecules.",
+     "Right: each step to a lighter molecule drops the value by 20 to 40 K.",
+     "That is above every other point in the group, so it does not follow the line.",
+     "The steps are 39 and 19 K. The next one would not be 160 K."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-9",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does CH<sub>4</sub> not stand out above SiH<sub>4</sub> the way NH<sub>3</sub> stands out above PH<sub>3</sub>?",
+   "stimulus": "intermolecular-forces-s3",
+   "options": [
+    "C–H bonds are stronger than N–H bonds, so they do not break as the liquid boils",
+    "CH<sub>4</sub> has fewer hydrogen atoms than NH<sub>3</sub>, so it forms fewer hydrogen bonds",
+    "CH<sub>4</sub> has a larger dipole moment than SiH<sub>4</sub>, which keeps its molecules apart",
+    "C–H bonds are nearly nonpolar and C has no lone pair, so no hydrogen bonds form"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hydrogen bonds need H on N, O or F and a lone pair on N, O or F.",
+    "options": [
+     "Bonds inside the molecules do not break in either case.",
+     "It has more H atoms. What counts is what H is bonded to.",
+     "Both are tetrahedral and nonpolar.",
+     "Right: only dispersion acts, and it grows down the group."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-10",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "It takes 40.7 kJ to boil one mole of water at 100 °C and 467 kJ to break one mole of O–H bonds. How many times as much energy would it take to break all O–H bonds in one mole of water as to boil it?",
+   "stimulus": "intermolecular-forces-s3",
+   "why": {
+    "correct": "Each molecule has two O–H bonds: $2 \\times 467 = 934\\ \\text{kJ}$. $\\frac{934}{40.7} = 22.9$. Boiling separates molecules. It does not take them apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        467
+       ]
+      },
+      40.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        467,
+        40.7
+       ]
+      },
+      "why": "One mole of water has two moles of O–H bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-11",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which attraction acts between all molecules, polar or not?",
+   "options": [
+    "London dispersion",
+    "Hydrogen bonding",
+    "Dipole-dipole attraction",
+    "Ion-dipole attraction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The other forces come on top of dispersion.",
+    "options": [
+     "Right: electrons move in every molecule.",
+     "That needs H bonded to N, O or F.",
+     "That needs a permanent dipole.",
+     "That needs ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-12",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances have hydrogen bonds between their own molecules? Select all that apply.",
+   "options": [
+    "HF",
+    "CH<sub>3</sub>F",
+    "CH<sub>3</sub>NH<sub>2</sub>",
+    "CH<sub>3</sub>OCH<sub>3</sub>",
+    "H<sub>2</sub>S"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for O–H, N–H or F–H in the structure.",
+    "options": [
+     "Right: H is bonded to F.",
+     "Not right: F is there, but H is bonded to C.",
+     "Right: H is bonded to N, and N has a lone pair.",
+     "Not right: the H atoms are bonded to C, not to O.",
+     "Not right: S is not electronegative enough and is large."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-13",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change breaks covalent bonds? Select all that apply.",
+   "options": [
+    "Candle wax melts",
+    "Dry ice turns into carbon dioxide gas",
+    "Water is split into H<sub>2</sub> and O<sub>2</sub> by an electric current",
+    "Rubbing alcohol evaporates from your skin"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "If the molecules stay the same, just the attractions between them were overcome.",
+    "options": [
+     "Not right: the molecules begin to move past each other.",
+     "Not right: the molecules separate from each other.",
+     "Right: new molecules form.",
+     "Not right: the molecules leave one by one, unchanged."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-14",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In ice each water molecule has four hydrogen bonds, and each of these is shared by two molecules. It takes 51 kJ to turn one mole of ice into vapor. If about three quarters of this is due to hydrogen bonds, how much is one mole of hydrogen bonds worth, in kJ?",
+   "why": {
+    "correct": "Four bonds, each shared by two molecules, give 2 for each molecule. $\\frac{0.75 \\times 51}{2} = 19\\ \\text{kJ/mol}$, about 4% of an O–H bond."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        51
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.6,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.75,
+          51
+         ]
+        },
+        4
+       ]
+      },
+      "why": "Each hydrogen bond joins two molecules, so count two, not four, for each molecule."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        51,
+        2
+       ]
+      },
+      "why": "Only three quarters of the energy is due to hydrogen bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-15",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pentane is a chain of five carbon atoms. Neopentane, C(CH<sub>3</sub>)<sub>4</sub>, has the same formula, C<sub>5</sub>H<sub>12</sub>, and a ball shape. Which boils higher?",
+   "options": [
+    "Neopentane, because its compact shape packs more mass together",
+    "Neopentane, because it has more electrons than pentane",
+    "Pentane, because chains touch along their whole length",
+    "Neither, because both have the formula C<sub>5</sub>H<sub>12</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dispersion acts over short distances, so close contact matters.",
+    "options": [
+     "Mass in a small space does not add attraction. The area of contact counts.",
+     "The formula is the same, so the number of electrons is too.",
+     "Right: 309 K against 283 K.",
+     "The number of electrons is equal, but the shape differs."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-16",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water molecules surround Li<sup>+</sup> and K<sup>+</sup> ions. Which attraction is stronger, and why?",
+   "options": [
+    "Li<sup>+</sup>, because water gets closer to the smaller ion",
+    "K<sup>+</sup>, because it has more electrons for hydrogen bonds",
+    "K<sup>+</sup>, because the larger ion has the larger charge",
+    "Equal, because both ions have a charge of 1+"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same charge, shorter distance, stronger pull: Coulomb's law again.",
+    "options": [
+     "Right: the energy of an ion-dipole attraction rises as the distance shrinks.",
+     "Metal ions do not form hydrogen bonds.",
+     "Both ions have a charge of 1+.",
+     "The charge is equal, but the distance is not."
+    ]
+   }
+  },
+  {
+   "id": "gch-intermolecular-forces-17",
+   "unit": "liquids-solids",
+   "topic": "intermolecular-forces",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Explain why I<sub>2</sub> is a solid at room temperature and Cl<sub>2</sub> a gas.",
+   "why": {
+    "correct": "Among similar molecules, the one with more electrons has the stronger dispersion."
+   },
+   "specific": {
+    "frame": "Both molecules are nonpolar, so ___ hold them together. I<sub>2</sub> has ___ electrons, so its cloud is ___ to distort and the attraction is stronger.",
+    "slots": {
+     "a": {
+      "label": "Force",
+      "options": [
+       "dispersion forces",
+       "hydrogen bonds",
+       "covalent bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no hydrogen in these molecules.",
+       "2": "Those act inside each molecule. They do not hold the solid together."
+      }
+     },
+     "b": {
+      "label": "Electrons",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "I has 53 electrons and Cl has 17."
+      }
+     },
+     "c": {
+      "label": "Cloud",
+      "options": [
+       "easier",
+       "harder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large cloud with loosely held outer electrons gives way easily."
+      }
+     }
+    },
+    "model": "Both molecules are nonpolar, so dispersion forces hold them together. I<sub>2</sub> has more electrons, so its cloud is easier to distort and the attraction is stronger."
+   }
+  }
+ ]
+}
