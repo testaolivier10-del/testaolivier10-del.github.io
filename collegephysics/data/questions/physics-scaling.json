@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "physics-scaling-s1": {
+   "kind": "quantitative",
+   "title": "Two kinds of fish eggs",
+   "text": "Two fish lay eggs that are round like balls. Oxygen enters an egg through its surface, and the living tissue inside uses it up.",
+   "invented": true,
+   "table": {
+    "caption": "Egg sizes (invented data for practice)",
+    "cols": [
+     "Egg",
+     "Diameter"
+    ],
+    "rows": [
+     [
+      "Species 1",
+      "1.2 mm"
+     ],
+     [
+      "Species 2",
+      "4.8 mm"
+     ]
+    ]
+   }
+  },
+  "physics-scaling-s2": {
+   "kind": "quantitative",
+   "title": "Filling a tank",
+   "text": "A technician fills the same tank through round nozzles of different width. The water leaves each nozzle at the same speed.",
+   "invented": true,
+   "table": {
+    "caption": "Nozzle width and filling time (invented data for practice)",
+    "cols": [
+     "Nozzle diameter (cm)",
+     "Time to fill (s)"
+    ],
+    "rows": [
+     [
+      "1.0",
+      "240"
+     ],
+     [
+      "2.0",
+      "60"
+     ],
+     [
+      "3.0",
+      "27"
+     ],
+     [
+      "4.0",
+      "15"
+     ]
+    ]
+   }
+  },
+  "physics-scaling-s3": {
+   "kind": "quantitative",
+   "title": "Food and body size",
+   "text": "For many mammals, the energy used per day grows roughly as mass to the 3/4 power. A zoo uses this rule to plan meals. A 4.0 kg cat-sized animal needs about 200 kcal a day.",
+   "invented": true,
+   "table": {
+    "caption": "Planning meals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Mass (kg)",
+     "Energy per day"
+    ],
+    "rows": [
+     [
+      "Small cat",
+      "4.0",
+      "200 kcal"
+     ],
+     [
+      "Large cat",
+      "64",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-physics-scaling-1",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "<i>y</i> is inversely proportional to <i>x</i>. What stays constant as they change?",
+   "options": [
+    "Their product, <i>xy</i>",
+    "Their quotient, <i>y</i>/<i>x</i>",
+    "Their sum, <i>x</i> + <i>y</i>",
+    "Their difference, <i>y</i> − <i>x</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Double <i>x</i> and <i>y</i> is halved, so the product does not change.",
+    "options": [
+     "Right: <i>y</i> = <i>k</i>/<i>x</i> means that <i>xy</i> = <i>k</i>.",
+     "That is constant for a direct proportion, <i>y</i> = <i>kx</i>.",
+     "A constant sum means that one loses what the other gains. That is not a proportion.",
+     "A constant difference means that both rise by equal amounts."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-2",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much surface does the larger egg have?",
+   "stimulus": "physics-scaling-s1",
+   "why": {
+    "correct": "The scale factor is $\\frac{4.8\\ \\text{mm}}{1.2\\ \\text{mm}} = 4$. Areas grow with its square: $4^2 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4.8,
+        1.2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the scale factor of the length. An area grows with its square."
+     },
+     {
+      "value": 64,
+      "why": "That is how the volume grows. An area grows with the square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-3",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much volume does the larger egg have?",
+   "stimulus": "physics-scaling-s1",
+   "why": {
+    "correct": "Volumes grow with the cube of the scale factor: $4^3 = 64$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4.8,
+        1.2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is how the surface grows. A volume grows with the cube."
+     },
+     {
+      "value": 12,
+      "why": "You multiplied 4 by 3. Cubing means 4 × 4 × 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-4",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this mean for oxygen in the larger egg?",
+   "stimulus": "physics-scaling-s1",
+   "options": [
+    "Each bit of tissue has 4 times as much surface to supply it",
+    "Each bit of tissue has 16 times as much surface to supply it",
+    "Each bit of tissue has a quarter of the surface to supply it",
+    "Each bit of tissue has the same surface to supply it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surface per volume falls as 1/length. Large eggs do well in cool, moving water, which carries more oxygen.",
+    "options": [
+     "The volume grew more than the surface did, so each bit has less.",
+     "The whole egg has 16 times the surface, but it is shared by 64 times the tissue.",
+     "Right: 16/64 = 1/4.",
+     "That would need surface and volume to grow by the same factor."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-5",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rule fits the data?",
+   "stimulus": "physics-scaling-s2",
+   "options": [
+    "Time is proportional to 1/diameter",
+    "Time is proportional to 1/diameter<sup>2</sup>",
+    "Time is proportional to 1/diameter<sup>3</sup>",
+    "Time falls by 180 s for each extra cm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare ratios, not differences. The opening is an area, so it grows with the square of the diameter.",
+    "options": [
+     "Doubling the diameter would halve the time to 120 s. It fell to 60 s.",
+     "Right: twice the diameter gives 1/4 of the time, three times gives 1/9, four times gives 1/16.",
+     "Doubling the diameter would cut the time to 30 s.",
+     "It falls by 180 s once, then by 33 s, then by 12 s."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-6",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long would a 5.0 cm nozzle take?",
+   "stimulus": "physics-scaling-s2",
+   "why": {
+    "correct": "Five times as wide as the 1.0 cm nozzle, so $\\frac{240\\ \\text{s}}{5.0^2} = 9.6\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      {
+       "fn": "pow",
+       "args": [
+        5.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        5
+       ]
+      },
+      "why": "You divided by 5 once. The time goes as 1/diameter squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-7",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the nozzle diameter that fills the tank in 100 s. Then give it in cm.",
+   "stimulus": "physics-scaling-s2",
+   "why": {
+    "correct": "$t d^2 = 240\\ \\text{s} \\cdot \\text{cm}^2$ for every nozzle, so $d = \\sqrt{\\frac{240}{100}}\\ \\text{cm} = 1.55\\ \\text{cm}$."
+   },
+   "setup": {
+    "answer": "1.0 * sqrt(240 / 100)",
+    "mistakes": [
+     {
+      "expr": "1.0 * 240 / 100",
+      "why": "Time goes as 1/diameter squared, so take the square root of the ratio of times."
+     },
+     {
+      "expr": "1.0 * sqrt(100 / 240)",
+      "why": "That nozzle would be narrower than 1.0 cm, and it would take longer than 240 s."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.0,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           240,
+           100
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.0348,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-physics-scaling-8",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should you plot to get a straight line through zero?",
+   "stimulus": "physics-scaling-s2",
+   "options": [
+    "Time against diameter",
+    "Time against diameter<sup>2</sup>",
+    "Diameter against time",
+    "Time against 1/diameter<sup>2</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If <i>y</i> is proportional to some expression, a plot of <i>y</i> against that expression is a straight line through zero.",
+    "options": [
+     "That is a curve that falls steeply and then flattens.",
+     "That still falls along a curve, because the time gets smaller as the square grows.",
+     "Swapping the axes of a curve gives another curve.",
+     "Right: time = 240 × (1/diameter<sup>2</sup>) has the form <i>y</i> = <i>kx</i>."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-9",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many kcal a day does the 64 kg animal need by this rule?",
+   "stimulus": "physics-scaling-s3",
+   "why": {
+    "correct": "The mass ratio is 16, and $16^{3/4} = 8$. So $8 \\times 200\\ \\text{kcal} = 1600\\ \\text{kcal}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          64,
+          4.0
+         ]
+        },
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        16
+       ]
+      },
+      "why": "That treats energy as proportional to mass. Raise the ratio to the 3/4 power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-10",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For each kilogram of body, what fraction of the small cat's energy does the large cat use?",
+   "stimulus": "physics-scaling-s3",
+   "why": {
+    "correct": "It uses 8 times the energy for 16 times the mass, so each kilogram uses $\\frac{8}{16} = 0.50$ as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          64,
+          4.0
+         ]
+        },
+        0.75
+       ]
+      },
+      16
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        16,
+        0.75
+       ]
+      },
+      "why": "That compares the whole animals. Divide by the mass ratio, 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-11",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If energy use grew exactly as the skin area of animals of one shape, which rule would hold?",
+   "stimulus": "physics-scaling-s3",
+   "options": [
+    "Energy goes as mass to the 2/3 power",
+    "Energy goes as mass to the 3/2 power",
+    "Energy goes as mass squared",
+    "Energy goes as mass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The measured exponent for mammals lies near 3/4 in many data sets. Biologists still debate its exact value and its cause.",
+    "options": [
+     "Right: area goes as length squared, and mass as length cubed. So area goes as mass<sup>2/3</sup>.",
+     "That would make a large animal use more for each kilogram.",
+     "Area is length squared. Mass is length cubed.",
+     "That would hold if energy grew with volume."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-12",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An artery narrows so that its radius is 15% smaller. By what percent does the area of its opening shrink?",
+   "why": {
+    "correct": "The new radius is 0.85 of the old one. The area is $0.85^2 = 0.7225$ of the old one, so it shrinks by 28%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.85,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the change in the radius. The area goes as the radius squared."
+     },
+     {
+      "value": 30,
+      "why": "Doubling the percent is close, but use $1 - 0.85^2$ to get it right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-13",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A dose is directly proportional to body mass. A 52 kg patient gets 780 mg. How many mg does a 68 kg patient get?",
+   "why": {
+    "correct": "$780\\ \\text{mg} \\times \\frac{68\\ \\text{kg}}{52\\ \\text{kg}} = 1020\\ \\text{mg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        780,
+        68
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.0226,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          780,
+          52
+         ]
+        },
+        68
+       ]
+      },
+      "why": "The heavier patient needs more. Turn the ratio over."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        780,
+        16
+       ]
+      },
+      "why": "Adding the 16 kg difference mixes units. Multiply by the ratio of the masses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-14",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A quantity <i>F</i> is proportional to <i>m</i> and to 1/<i>r</i><sup>2</sup>. If <i>m</i> is tripled and <i>r</i> is doubled, <i>F</i> is multiplied by what?",
+   "options": [
+    "3/2",
+    "3/4",
+    "6",
+    "12"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Handle each change by itself, then multiply the factors.",
+    "options": [
+     "You divided by 2. The distance is squared, so divide by 4.",
+     "Right: 3 from the mass, and 1/2<sup>2</sup> = 1/4 from the distance.",
+     "You multiplied by 2. A larger <i>r</i> makes <i>F</i> smaller.",
+     "You multiplied by 2<sup>2</sup>. The 4 belongs on the bottom."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-15",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sculptor makes a copy of a statue with every length 3 times as large, from the same material. Which statements are right? Select all that apply.",
+   "options": [
+    "It takes 27 times as much paint",
+    "It has 27 times the mass",
+    "Each of its feet presses on 3 times the area",
+    "Each cm<sup>2</sup> under its feet carries 3 times the load"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is why a large animal needs thicker legs than a scaled-up small one would have.",
+    "options": [
+     "Paint covers area, which grows 9 times.",
+     "Right: mass follows volume, and 3<sup>3</sup> = 27.",
+     "An area grows 3<sup>2</sup> = 9 times.",
+     "Right: 27 times the load is spread over 9 times the area."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-16",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cook roasts two pieces of meat of the same shape. One has 8 times the mass of the other. How do their thicknesses compare?",
+   "options": [
+    "The larger one is 2 times as thick",
+    "The larger one is 4 times as thick",
+    "The larger one is 8 times as thick",
+    "The larger one is √8 = 2.8 times as thick"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To go from a volume back to a length, take the cube root.",
+    "options": [
+     "Right: mass goes as length cubed, and the cube root of 8 is 2.",
+     "4 is how much more surface it has.",
+     "Then its mass would be 8<sup>3</sup> = 512 times as large.",
+     "The square root would undo an area. Mass follows volume, so take the cube root."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-scaling-17",
+   "unit": "measurement-vectors",
+   "topic": "physics-scaling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell is a ball that grows to twice its diameter without changing shape. Complete the statement.",
+   "why": {
+    "correct": "4/8 = 1/2. A growing cell has less surface for each bit of its inside."
+   },
+   "specific": {
+    "frame": "Its surface is ___ times as large and its volume ___ times as large, so its surface-to-volume ratio is ___.",
+    "slots": {
+     "a": {
+      "label": "Surface",
+      "options": [
+       "4",
+       "2",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2 is the factor for a length. An area takes its square.",
+       "2": "8 is the factor for the volume."
+      }
+     },
+     "b": {
+      "label": "Volume",
+      "options": [
+       "8",
+       "4",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "4 is the factor for the surface.",
+       "2": "Cubing means 2 × 2 × 2, not 2 × 3."
+      }
+     },
+     "c": {
+      "label": "Ratio",
+      "options": [
+       "halved",
+       "doubled",
+       "unchanged"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The volume grew more than the surface, so the ratio falls.",
+       "2": "4/8 is one half, not 1."
+      }
+     }
+    },
+    "model": "Its surface is 4 times as large and its volume 8 times as large, so its surface-to-volume ratio is halved."
+   }
+  }
+ ]
+}
