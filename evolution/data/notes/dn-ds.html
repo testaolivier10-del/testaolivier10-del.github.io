@@ -1,0 +1,56 @@
+<p>Abalones shed eggs and sperm into the sea. The sperm carries a protein that opens a hole in the egg's coat. Between some close species, this protein differs more than the introns of its own gene. In a histone, by contrast, hardly an amino acid has changed in a billion years. You can read what selection did to both by counting two kinds of changes.</p>
+
+<h2>A clock and a hand</h2>
+<p>A synonymous change leaves the protein as it was, so it is close to neutral. A nonsynonymous change alters the protein, so selection can see it. Both kinds arise in the same gene, by the same mutations, over the same time. So synonymous changes tell you how many changes to expect, and nonsynonymous ones tell you what selection let through.</p>
+<p>There is one catch. Chance produces about three nonsynonymous changes for each synonymous one, because most changes in a codon alter the amino acid. So count <b>per site</b>:</p>
+<p>$$\frac{d_N}{d_S} = \frac{changes\ per\ nonsynonymous\ site}{changes\ per\ synonymous\ site}$$</p>
+<div class="worked">
+<p><b>Worked problem: an immune gene.</b> A gene has 600 nonsynonymous and 200 synonymous sites. Between two bats there are 45 nonsynonymous and 6 synonymous changes. Find the ratio dN/dS.</p>
+<p><b>1. Nonsynonymous rate.</b> $d_N = \frac{45}{600} = 0.075$.</p>
+<p><b>2. Synonymous rate.</b> $d_S = \frac{6}{200} = 0.030$.</p>
+<p><b>3. Ratio.</b> $\frac{0.075}{0.030} = 2.5$.</p>
+<p><b>4. Read it.</b> Amino acid changes were fixed 2.5 times as fast as neutral ones. New versions were favored.</p>
+</div>
+<p>For distant species, correct both rates for multiple hits first.</p>
+
+<h2>Reading the ratio</h2>
+<figure id="fig-scale" data-fig="dn-ds-scale"><figcaption>The pheasant gene is invented. The value for human and chimpanzee is from the 2005 genome study.</figcaption></figure>
+<ul>
+<li><b>Below 1: purifying selection.</b> Harmful changes were removed. This is the usual case. Between human and chimpanzee the average is 0.23, so about 77% of amino acid changes were weeded out.</li>
+<li><b>Near 1: neutral.</b> The protein does not matter, as in a broken gene.</li>
+<li><b>Above 1: positive selection.</b> Change itself was favored, more than once.</li>
+</ul>
+<p>Values above 1 for a whole gene are rare. They turn up in contests that never end: immune genes against parasites, venoms against prey, sperm against egg.</p>
+<p>A ratio below 1 does not rule out positive selection. In most proteins nearly all sites are held fixed, and a handful may be changing fast. The average buries them. Newer methods estimate the ratio site by site or branch by branch.</p>
+
+<h2>A sharper test</h2>
+<p>In 1991 John McDonald and Martin Kreitman found a way to detect adaptation in a gene with a low ratio. Compare two kinds of differences:</p>
+<ul>
+<li><b>Variable</b> sites within a species. These are changes still on their way.</li>
+<li><b>Fixed</b> differences between species. These have arrived.</li>
+</ul>
+<figure id="fig-mk" data-fig="dn-ds-mk"><figcaption>Invented gene. Within the species almost all changes are silent. Among the fixed ones, half or more alter an amino acid.</figcaption></figure>
+<p>If all are neutral, the ratio of nonsynonymous to synonymous changes should be the same in both groups. Helpful changes break the match. They race through the population, so you hardly ever catch them as variable. But they pile up among the fixed ones.</p>
+<div class="worked">
+<p><b>Worked problem: the McDonald-Kreitman test on their own data.</b> In the alcohol dehydrogenase gene of fruit flies there were 7 nonsynonymous and 17 synonymous fixed changes, and 2 and 42 variable ones. Is there a sign of adaptation?</p>
+<p><b>1. Ratio within species.</b> $\frac{2}{42} = 0.048$.</p>
+<p><b>2. Ratio between species.</b> $\frac{7}{17} = 0.41$. Much higher.</p>
+<p><b>3. Expected fixed amino acid changes.</b> $17 \times 0.048 = 0.81$.</p>
+<p><b>4. Excess.</b> $7 - 0.81 = 6.2$. About 88% of the seven were probably helpful.</p>
+</div>
+<p>Applied to many genes, the test gave a surprise. In two species of fruit fly, about 45% of amino acid changes appear to have been driven by selection (Smith and Eyre-Walker 2002). In people and other apes the share comes out much lower. Small populations fix more slightly harmful changes, and they gain fewer helpful ones.</p>
+<table class="compare">
+<thead><tr><th></th><th>Ratio dN/dS</th><th>McDonald-Kreitman</th></tr></thead>
+<tbody>
+<tr><th>Needs</th><td>One sequence from each species</td><td>Several individuals of at least one species</td></tr>
+<tr><th>Detects</th><td>Repeated change at many sites</td><td>An excess of fixed helpful changes</td></tr>
+<tr><th>Fooled by</th><td>A few fast sites hidden in the average</td><td>Slightly harmful variants, changes in population size</td></tr>
+</tbody>
+</table><h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing the raw counts.</b> Divide by the number of sites of each kind first.</li>
+<li><b>Reading 1 as "normal".</b> Most working genes are far below 1.</li>
+<li><b>Blaming a low ratio on a low mutation rate.</b> Mutation affects both rates, so it cancels.</li>
+<li><b>Calling silent changes perfectly neutral.</b> A few affect how well a gene is read. The method treats them as nearly so.</li>
+<li><b>Turning the McDonald-Kreitman logic around.</b> Extra fixed amino acid changes mean adaptation. Extra variable ones mean weakly harmful variants.</li>
+</ul>

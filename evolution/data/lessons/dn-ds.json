@@ -1,0 +1,71 @@
+{
+ "topic": "dn-ds",
+ "hook": "An abalone sperm carries a protein that drills a hole into the egg. Compare it between two close species and you find more changes that alter the protein than silent ones. In a histone you find almost none. Two numbers from a sequence reveal what selection has been doing, without watching a single animal.",
+ "prereq": [
+  {
+   "q": "Which mutation changes the DNA but not the protein?",
+   "options": [
+    "a synonymous one",
+    "a nonsynonymous one",
+    "a frameshift"
+   ],
+   "correct": 0,
+   "why": "Several codons can stand for one amino acid.",
+   "review": "mutation-types"
+  },
+  {
+   "q": "How fast does a sequence change if all changes in it are neutral?",
+   "options": [
+    "at the mutation rate",
+    "more slowly than the mutation rate",
+    "it does not change"
+   ],
+   "correct": 0,
+   "why": "Constraint slows it down. Without constraint nothing does.",
+   "review": "neutral-theory"
+  }
+ ],
+ "figure": {
+  "figure": "dn-ds-scale",
+  "caption": "Where on the bar would you put a protein whose shape must fit exactly?"
+ },
+ "chain": [
+  {
+   "cause": "Mutation hits both kinds of sites alike",
+   "effect": "silent changes serve as a clock"
+  },
+  {
+   "cause": "Harmful amino acid changes are removed",
+   "effect": "the ratio drops below 1"
+  },
+  {
+   "cause": "Helpful ones are fixed faster",
+   "effect": "they push the ratio up, sometimes above 1"
+  },
+  {
+   "cause": "Compare fixed with variable changes",
+   "effect": "an excess of fixed amino acid changes shows positive selection"
+  }
+ ],
+ "ideas": [
+  "Divide each count by its own number of sites, then divide the two rates.",
+  "Below 1: purifying. Near 1: neutral. Above 1: positive selection.",
+  "An average below 1 can hide a few fast sites.",
+  "McDonald-Kreitman: expected fixed amino acid changes = fixed silent changes × ratio within the species."
+ ],
+ "misconception": {
+  "wrong": "A ratio below 1 shows that a gene has not adapted.",
+  "right": "It shows that most changes were removed. A few helpful ones can hide in the average. That is why the test within and between species was invented."
+ },
+ "check": [
+  "evo-dn-ds-1",
+  "evo-dn-ds-2",
+  "evo-dn-ds-4",
+  "evo-dn-ds-6",
+  "evo-dn-ds-7",
+  "evo-dn-ds-10",
+  "evo-dn-ds-13",
+  "evo-dn-ds-14"
+ ],
+ "summary": "Silent changes tell the time. Amino acid changes tell what selection did. Most proteins change slowly because harmful changes are removed. A ratio above 1 shows that change itself was favored, as in contests with parasites or between sperm and egg. Comparing changes within and between species can reveal adaptation even when the ratio is below 1."
+}

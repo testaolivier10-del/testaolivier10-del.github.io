@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "dn-ds-s1": {
+   "kind": "quantitative",
+   "title": "Three genes in two pheasants",
+   "text": "For three genes, changes between two pheasant species were counted. In each gene, 750 sites are nonsynonymous and 250 are synonymous. No correction for multiple hits is needed.",
+   "invented": true,
+   "table": {
+    "caption": "Changes between the two species (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Nonsynonymous changes",
+     "Synonymous changes"
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "20"
+     ],
+     [
+      "2",
+      "62",
+      "21"
+     ],
+     [
+      "3",
+      "108",
+      "15"
+     ]
+    ]
+   }
+  },
+  "dn-ds-s2": {
+   "kind": "quantitative",
+   "title": "An enzyme in fruit flies",
+   "text": "McDonald and Kreitman compared the gene for alcohol dehydrogenase in three species of fruit fly. \"Fixed\" means a difference between species. \"Variable\" means a site at which individuals of one species differ.",
+   "source": "McDonald and Kreitman 1991, Nature",
+   "table": {
+    "caption": "Changes in the enzyme gene",
+    "cols": [
+     "Kind of change",
+     "Fixed between species",
+     "Variable within a species"
+    ],
+    "rows": [
+     [
+      "Nonsynonymous",
+      "7",
+      "2"
+     ],
+     [
+      "Synonymous",
+      "17",
+      "42"
+     ]
+    ]
+   }
+  },
+  "dn-ds-s3": {
+   "kind": "quantitative",
+   "title": "A whole genome at once",
+   "text": "In 2005 the genomes of human and chimpanzee were compared at 13,454 genes.",
+   "source": "Chimpanzee Sequencing and Analysis Consortium 2005, Nature",
+   "table": {
+    "caption": "Results of the comparison",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Average ratio of nonsynonymous to synonymous rates",
+      "0.23"
+     ],
+     [
+      "Proteins that are identical in the two species",
+      "29%"
+     ],
+     [
+      "Difference in DNA overall",
+      "1.23%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-dn-ds-1",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a <i>d</i><sub>N</sub>/<i>d</i><sub>S</sub> of 0.08 suggest for a gene?",
+   "options": [
+    "Strong positive selection on most of its sites",
+    "Strong purifying selection",
+    "Evolution without any selection on the protein",
+    "A low rate of mutation in this gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Synonymous changes serve as the clock. Amino acid changes lag far behind it here.",
+    "options": [
+     "That would push the ratio above 1.",
+     "Right: 92% of the amino acid changes that would be seen without selection are missing.",
+     "Then the ratio would be close to 1.",
+     "The mutation rate acts on both kinds of changes, so it cancels out."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-2",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio $d_N/d_S$ for gene 1?",
+   "stimulus": "dn-ds-s1",
+   "why": {
+    "correct": "$d_N = \\frac{6}{750} = 0.008$ and $d_S = \\frac{20}{250} = 0.080$. $\\frac{0.008}{0.080} = 0.10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        750
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        20,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "Divide each count by its own number of sites first."
+     },
+     {
+      "value": 10,
+      "why": "The nonsynonymous rate goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-3",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio for gene 3?",
+   "stimulus": "dn-ds-s1",
+   "why": {
+    "correct": "$d_N = \\frac{108}{750} = 0.144$ and $d_S = \\frac{15}{250} = 0.060$. $\\frac{0.144}{0.060} = 2.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        108,
+        750
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        15,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7.2,
+      "why": "There are three times as many nonsynonymous sites. Divide by the number of sites."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-4",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gene 2 has a ratio of 0.98. Which explanation fits best?",
+   "stimulus": "dn-ds-s1",
+   "options": [
+    "It is under strong purifying selection",
+    "It has a very low mutation rate",
+    "It codes for a protein with a strict shape",
+    "It may be a broken copy without a job"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A value near 1 is what neutral evolution of the protein gives. (A mix of strict and fast evolving parts could give it too.)",
+    "options": [
+     "That would give a ratio far below 1.",
+     "Its synonymous changes are as many as in the other genes.",
+     "Such a protein tolerates few changes.",
+     "Right: with no function, amino acid changes are as harmless as the others."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-5",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab wants to find proteins that evolve in a contest with a parasite. Which gene is the best candidate?",
+   "stimulus": "dn-ds-s1",
+   "options": [
+    "Gene 1, since it has the most synonymous changes per change",
+    "Gene 2, since it has the most synonymous changes of the three",
+    "Gene 3, since amino acid changes outpace silent ones",
+    "Gene 1, since a parasite removes harmful changes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In an arms race, new versions are favored again and again.",
+    "options": [
+     "That shows that amino acid changes were removed.",
+     "These serve as the clock. They say nothing about a contest.",
+     "Right: a ratio well above 1 is hard to explain without selection for change.",
+     "That is purifying selection, and it keeps the protein the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-6",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If all changes were neutral, how many nonsynonymous fixed changes would you expect? Use the ratio within species.",
+   "stimulus": "dn-ds-s2",
+   "why": {
+    "correct": "Within species the ratio is $\\frac{2}{42} = 0.048$. Applied to the 17 synonymous fixed changes: $17 \\times 0.048 = 0.81$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      17,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        2
+       ]
+      },
+      "why": "Multiply the 17 fixed synonymous changes by the ratio $\\frac{2}{42}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-7",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What share of the 7 fixed amino acid changes is estimated to have been driven by positive selection?",
+   "stimulus": "dn-ds-s2",
+   "why": {
+    "correct": "About 0.81 are expected without it, so 6.19 are extra. $\\frac{6.19}{7} = 0.88$, or 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          17,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          42
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          17,
+          {
+           "fn": "div",
+           "args": [
+            2,
+            42
+           ]
+          }
+         ]
+        },
+        7
+       ]
+      },
+      "why": "That is the share expected without selection. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-8",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do variable sites within a species make a good standard here?",
+   "stimulus": "dn-ds-s2",
+   "options": [
+    "Helpful changes pass too quickly to be caught there",
+    "Sites that vary within a species have no function",
+    "Variation within a species is not affected by mutation",
+    "The number of variable sites is the same in each species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A helpful allele rushes to fixation and then counts as a fixed difference.",
+    "options": [
+     "Right: so variation within a species shows mostly the neutral share.",
+     "Some are slightly harmful. What matters is that few are strongly helpful.",
+     "It comes from mutation, just like fixed differences.",
+     "It differs with population size and history."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-9",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another gene there are more variable nonsynonymous sites than the fixed differences would suggest. What is the likely reason?",
+   "stimulus": "dn-ds-s2",
+   "options": [
+    "Positive selection has fixed many amino acid changes",
+    "The two species have exchanged many genes lately",
+    "Synonymous sites have mutated less within the species",
+    "Weakly harmful variants linger but are rarely fixed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test reads in two directions: too many fixed changes, or too many that vary.",
+    "options": [
+     "That gives an excess of fixed changes, the reverse pattern.",
+     "That would reduce fixed changes of both kinds.",
+     "The two kinds of sites sit side by side in one gene.",
+     "Right: they add to variation within the species and seldom make it to the end."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-10",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If synonymous changes are neutral and helpful changes are ignored, what percent of amino acid changes was removed by selection?",
+   "stimulus": "dn-ds-s3",
+   "why": {
+    "correct": "$1 - 0.23 = 0.77$, so 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.23
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the share that was not removed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-11",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader concludes: \"The average is below 1, so no gene shows positive selection.\" What is wrong?",
+   "stimulus": "dn-ds-s3",
+   "options": [
+    "The ratio has to be above 0.5, not above 1, to show positive selection in a gene",
+    "An average over many genes and sites can hide a few with a high ratio",
+    "The ratio is of no use for two species that are as close as these two",
+    "Purifying selection is seen in genomes, and positive selection just in fossils"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A whole-gene ratio above 1 is strong evidence. A ratio below 1 is not evidence against positive selection.",
+    "options": [
+     "The neutral expectation is 1.",
+     "Right: even within one protein, a handful of sites may change fast while the rest stands still.",
+     "It can, but with few changes in each gene the estimates are rough.",
+     "Both leave marks in genomes."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-12",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Human effective size was small for a long time, and that of mice was large. In mice the average ratio is lower than in apes. Why?",
+   "stimulus": "dn-ds-s3",
+   "options": [
+    "Weakly harmful changes are removed more often",
+    "Mice have more helpful mutations than apes and people do",
+    "Mice have fewer synonymous sites in their genes",
+    "Mutation is faster in mice, which lowers the ratio"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is what the nearly neutral theory predicts.",
+    "options": [
+     "Right: weak selection wins over drift in large populations.",
+     "More of them would raise the ratio in mice.",
+     "The ratio is per site, so this does not matter.",
+     "Mutation acts on both rates and cancels."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-13",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a gene of a toad, 4 nonsynonymous and 32 synonymous sites vary within the species. Compared with a second species, 24 synonymous differences are fixed. How many fixed nonsynonymous differences do you expect if all changes are neutral?",
+   "why": {
+    "correct": "The ratio within the species is $\\frac{4}{32} = 0.125$. $24 \\times 0.125 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 192,
+      "why": "Turn the ratio over: nonsynonymous divided by synonymous."
+     },
+     {
+      "value": 0.125,
+      "why": "That is the ratio. Multiply it by the 24 fixed synonymous differences."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-14",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the same toad gene, 14 fixed nonsynonymous differences are found where 3 were expected. What is the best conclusion?",
+   "options": [
+    "Purifying selection fixed about 11 of them",
+    "Drift was stronger between the species than within",
+    "Positive selection fixed about 11 of them",
+    "The gene has lost its function in the toad"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The excess, and not the number itself, is the sign of adaptation.",
+    "options": [
+     "Purifying selection removes changes. It does not fix them.",
+     "Drift acts on both kinds of changes alike.",
+     "Right: helpful changes are rarely caught as variation but add up between species.",
+     "Then the ratio within the species would also be high."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-15",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In abalones, a sperm protein that opens a hole in the coat of the egg has ratios up to about 4 between some close species. What does this suggest?",
+   "options": [
+    "The protein has lost its function in these species",
+    "Changes in the protein were favored repeatedly",
+    "The gene has a high rate of mutation in sperm cells",
+    "The protein is under strict purifying selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Proteins of reproduction and of defense are often among the fastest to change.",
+    "options": [
+     "Without function the ratio would be near 1, not 4.",
+     "Right: perhaps the egg coat keeps changing, and sperm have to keep up.",
+     "That would raise both kinds of changes.",
+     "The ratio would be close to 0."
+    ]
+   }
+  },
+  {
+   "id": "evo-dn-ds-16",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has 900 nonsynonymous and 300 synonymous sites. Between two species there are 27 nonsynonymous and 30 synonymous changes. Type the setup for the ratio.",
+   "why": {
+    "correct": "$d_N = 0.03$ and $d_S = 0.10$. $\\frac{0.03}{0.10} = 0.30$."
+   },
+   "setup": {
+    "answer": "(27/900)/(30/300)",
+    "mistakes": [
+     {
+      "expr": "(27/900)/(30/900)",
+      "why": "Divide the synonymous changes by their own number of sites, 300."
+     },
+     {
+      "expr": "(30/300)/(27/900)",
+      "why": "The nonsynonymous rate goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         27,
+         900
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         30,
+         300
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "evo-dn-ds-17",
+   "unit": "molecular-evolution",
+   "topic": "dn-ds",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is the ratio taken per site and not as a simple ratio of counts? Select all that apply.",
+   "options": [
+    "More random changes hit nonsynonymous sites",
+    "Synonymous changes happen more slowly by chemistry",
+    "Selection acts on sites and not on changes",
+    "Genes differ in length"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Without selection, a gene would collect about three nonsynonymous changes for each synonymous one. Per site, the ratio is 1.",
+    "options": [
+     "Right: about three of four changes in a codon alter the amino acid.",
+     "Mutation does not know which kind it makes.",
+     "That is not the reason. The point is to give both kinds an equal start.",
+     "Both counts come from the same gene, so length cancels."
+    ]
+   }
+  }
+ ]
+}
