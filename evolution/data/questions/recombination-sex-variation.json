@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "recombination-sex-variation-s1": {
+   "kind": "quantitative",
+   "title": "Reading haplotypes in wild sunflecks",
+   "text": "The sunfleck, an invented forest herb, was sampled in one valley. For 200 chromosomes, the allele was read at three neighboring sites. At site 1 the alleles are <i>A</i> and <i>a</i>, at site 2 <i>B</i> and <i>b</i>, and at site 3 <i>C</i> and <i>c</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Two-site haplotypes (invented data for practice)",
+    "cols": [
+     "Pair of sites",
+     "Haplotypes found (number of chromosomes)"
+    ],
+    "rows": [
+     [
+      "1 and 2",
+      "<i>AB</i> 118, <i>aB</i> 52, <i>ab</i> 30"
+     ],
+     [
+      "2 and 3",
+      "<i>BC</i> 96, <i>Bc</i> 74, <i>bC</i> 21, <i>bc</i> 9"
+     ],
+     [
+      "1 and 3",
+      "<i>AC</i> 70, <i>Ac</i> 48, <i>aC</i> 47, <i>ac</i> 35"
+     ]
+    ]
+   }
+  },
+  "recombination-sex-variation-s2": {
+   "kind": "quantitative",
+   "title": "Crossovers in human gametes",
+   "text": "A study of family genomes counted crossovers on the 22 pairs of chromosomes that are not sex chromosomes, in more than 18,000 meioses.",
+   "source": "Campbell and colleagues 2015, Nature Communications",
+   "table": {
+    "caption": "Crossovers per gamete, chromosomes 1 to 22",
+    "cols": [
+     "Gamete",
+     "Average crossovers"
+    ],
+    "rows": [
+     [
+      "Egg",
+      "41.6"
+     ],
+     [
+      "Sperm",
+      "26.6"
+     ]
+    ]
+   }
+  },
+  "recombination-sex-variation-s3": {
+   "kind": "quantitative",
+   "title": "Two routes to a double resistant mite",
+   "text": "In a population of 100,000 mites, allele <i>R</i> protects against one spray and allele <i>S</i>, on another chromosome, against a second. Each has a frequency of 0.02 and they occur independently. Now both sprays are used. Compare two cases: the mites mate at random, or they reproduce without sex.",
+   "invented": true,
+   "table": {
+    "caption": "The mite population (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Frequency of <i>R</i>",
+      "0.02"
+     ],
+     [
+      "Frequency of <i>S</i>",
+      "0.02"
+     ],
+     [
+      "Mutation rate to <i>R</i> or <i>S</i>",
+      "1 × 10<sup>−6</sup> per copy per generation"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-recombination-sex-variation-1",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does crossing over between two genes add to a population?",
+   "options": [
+    "New alleles of both genes",
+    "More copies of the helpful allele",
+    "New combinations of existing alleles",
+    "A higher mutation rate in the next generation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mutation makes alleles. Recombination makes combinations.",
+    "options": [
+     "Crossing over between genes moves alleles. It does not change their sequence.",
+     "It does not favor one allele over another.",
+     "Right: alleles that sat on different copies can now sit on one.",
+     "Its main effect is to shuffle."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-2",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that each site mutated once in its history. Which pair shows no sign of recombination?",
+   "stimulus": "recombination-sex-variation-s1",
+   "options": [
+    "Sites 1 and 2",
+    "Sites 2 and 3",
+    "Sites 1 and 3",
+    "No pair of the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the four-gamete test. It finds past recombination without a single cross.",
+    "options": [
+     "Right: the combination <i>Ab</i> is missing. Two mutations on a branching history give three combinations at most.",
+     "All four combinations are present, so recombination has happened between them.",
+     "All four combinations are present here too.",
+     "One pair has just three of the four combinations."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-3",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the haplotype <i>bC</i> among these chromosomes?",
+   "stimulus": "recombination-sex-variation-s1",
+   "why": {
+    "correct": "$\\frac{21}{200} = 0.105$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21,
+        30
+       ]
+      },
+      "why": "That is the share among chromosomes with <i>b</i>. The question asks about all 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-4",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of allele <i>B</i>?",
+   "stimulus": "recombination-sex-variation-s1",
+   "why": {
+    "correct": "<i>B</i> is on the haplotypes <i>AB</i> and <i>aB</i>: $\\frac{118 + 52}{200} = 0.85$. The second row agrees: $96 + 74 = 170$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        118,
+        52
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        118,
+        200
+       ]
+      },
+      "why": "You counted the copies that also have <i>A</i>. Add those with <i>a</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-5",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sites 2 and 3 show all four combinations. A colleague says this proves recombination. What else could explain it?",
+   "stimulus": "recombination-sex-variation-s1",
+   "options": [
+    "Selection against one of the four combinations",
+    "A sample with too few chromosomes to find the fourth",
+    "A population that has grown in recent generations",
+    "The same mutation happening twice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repeated mutation at one site is rare in most animals and plants, so recombination is the usual reading. In fast mutating viruses the other cause matters.",
+    "options": [
+     "That would remove a combination, not add one.",
+     "The fourth was found.",
+     "Growth copies haplotypes. It does not make a new combination.",
+     "Right: a second hit at one site on another background also makes the fourth combination."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-6",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On average, how many crossovers per chromosome pair does a sperm show?",
+   "stimulus": "recombination-sex-variation-s2",
+   "why": {
+    "correct": "$\\frac{26.6}{22} = 1.2$ for each of the 22 chromosomes. Long chromosomes have more, short ones fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26.6,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26.6,
+        44
+       ]
+      },
+      "why": "Each gamete has 22 of these chromosomes, one from each pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-7",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each child gets one egg and one sperm. How many crossovers lie behind the genome of one child, on average?",
+   "stimulus": "recombination-sex-variation-s2",
+   "why": {
+    "correct": "$41.6 + 26.6 = 68.2$. With two parents, each generation reshuffles the genome at about 68 places."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      41.6,
+      26.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          41.6,
+          26.6
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the average of the two. A child gets both gametes, so add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-8",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each generation cuts and rejoins the genome at only about 68 places. What follows for two sites 1,000 bases apart on a chromosome?",
+   "stimulus": "recombination-sex-variation-s2",
+   "options": [
+    "They are separated by a crossover in most meioses",
+    "They are usually inherited together for many generations",
+    "They are inherited independently, like sites on two chromosomes",
+    "They stay together for good, whatever the population does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Close sites travel together for a long time. That is why haplotypes exist.",
+    "options": [
+     "Sixty-eight breaks spread over billions of bases rarely fall in one small gap.",
+     "Right: a crossover in any given 1,000 bases is very rare.",
+     "Independence needs about half of the gametes to be recombinant.",
+     "Rare events happen in the end if there are enough generations."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-9",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the sexual population, what fraction of gametes carries both <i>R</i> and <i>S</i>?",
+   "stimulus": "recombination-sex-variation-s3",
+   "why": {
+    "correct": "The genes are on different chromosomes and the alleles occur independently, so multiply: $0.02 \\times 0.02 = 0.0004$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.02,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 2e-05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.02,
+        0.02
+       ]
+      },
+      "why": "That is close to the share with at least one of them. For both, multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-10",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many such gametes are among the 200,000 that form the next generation?",
+   "stimulus": "recombination-sex-variation-s3",
+   "why": {
+    "correct": "$200{,}000 \\times 0.0004 = 80$ gametes in a single generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200000,
+      0.0004
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000,
+        0.0004
+       ]
+      },
+      "why": "Each of 100,000 mites comes from two gametes, so there are 200,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-11",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now take mites without sex, with <i>R</i> and <i>S</i> in different mites. Say that 2,000 mites have one copy of <i>R</i> and none of these has <i>S</i>. How many generations must pass, on average, until one of these 2,000 gains <i>S</i> by mutation? Count both copies of the gene in each mite, and keep the number of mites the same.",
+   "stimulus": "recombination-sex-variation-s3",
+   "why": {
+    "correct": "New double types per generation: $2000 \\times 2 \\times 10^{-6} = 0.004$. The wait is $\\frac{1}{0.004} = 250$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        2000,
+        2,
+        1e-06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          2000,
+          1e-06
+         ]
+        }
+       ]
+      },
+      "why": "Each mite has two copies of the gene, and either can mutate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        1e-06
+       ]
+      },
+      "why": "That is the wait for one single copy. There are 4,000 copies trying."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-12",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The spraying stops, and <i>R</i> and <i>S</i> together now cost a mite more than either alone. What does recombination do in the sexual population?",
+   "stimulus": "recombination-sex-variation-s3",
+   "options": [
+    "It keeps <i>R</i> and <i>S</i> together, since they arrived together",
+    "It removes both alleles from the population within a generation",
+    "It splits up the pair, and also rebuilds it in other mites",
+    "It turns <i>R</i> and <i>S</i> back into the older alleles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Recombination is not a force for good combinations. It moves combinations toward what chance would give.",
+    "options": [
+     "They are on different chromosomes and are shuffled in each meiosis.",
+     "Shuffling moves alleles. It does not delete them.",
+     "Right: the same shuffling that makes a combination breaks it up.",
+     "That would take mutation."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-13",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tree frog has 11 pairs of chromosomes. Leaving out crossing over, how many different sets of chromosomes can one frog put in its gametes?",
+   "why": {
+    "correct": "Each pair can go two ways: $2^{11} = 2048$. Crossing over raises the number far beyond that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gameteTypes",
+     "args": [
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        11
+       ]
+      },
+      "why": "Each pair doubles the number of kinds. Multiply 2 by itself 11 times."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        22
+       ]
+      },
+      "why": "That is for two parents together. One frog has 11 pairs to sort."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-14",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A beetle carries the haplotypes <i>Mq</i> and <i>mQ</i>. The recombination rate between the genes is 0.06. What fraction of its gametes carries <i>MQ</i>?",
+   "why": {
+    "correct": "Recombinant gametes make up 0.06 in total, half <i>MQ</i> and half <i>mq</i>: $\\frac{0.06}{2} = 0.03$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      1,
+      0.06,
+      "recombinant"
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.06,
+      "why": "That counts both recombinant types. <i>MQ</i> is one of the two."
+     },
+     {
+      "from": {
+       "fn": "linkedClass",
+       "args": [
+        1,
+        0.06,
+        "parental"
+       ]
+      },
+      "why": "That is the share of <i>Mq</i>, a combination the beetle already has."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-15",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which processes can produce a new allele that was not in the population before? Select all that apply.",
+   "options": [
+    "Independent assortment of chromosomes",
+    "A point mutation in a gene",
+    "A crossover inside a gene, between two differing sites",
+    "Fertilization by a gamete from the same population"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Recombination inside a gene is the exception to the rule that shuffling makes no new alleles.",
+    "options": [
+     "It shuffles whole chromosomes.",
+     "Right: a changed sequence is a new allele.",
+     "Right: the start of one allele joined to the end of another can be a new sequence.",
+     "It pairs existing alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-recombination-sex-variation-16",
+   "unit": "genetic-variation",
+   "topic": "recombination-sex-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A male fruit fly has no crossing over at all in meiosis. Are all of his gametes that carry his mother's copy of chromosome 2 alike for that chromosome?",
+   "options": [
+    "Yes, apart from new mutations",
+    "No, because chromosomes assort independently of one another",
+    "No, because crossing over happens after fertilization instead",
+    "Yes, but not when he has two different copies of it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Drosophila</i> males lack crossing over, while females have it. Recombination rates can differ between the sexes.",
+    "options": [
+     "Right: without crossing over, a chromosome passes through him as one block.",
+     "That mixes different chromosomes. The question is about one.",
+     "Meiotic crossing over takes place when gametes form.",
+     "Even then, each copy passes on whole."
+    ]
+   }
+  }
+ ]
+}

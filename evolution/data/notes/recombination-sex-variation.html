@@ -1,0 +1,63 @@
+<p>Suppose one mite in a greenhouse carries an allele that protects it from one spray. Another mite, across the room, carries an allele that protects it from a second spray. No mite has both. Growers now use both sprays. Without sex, a mite with one allele must wait for the second to arise by mutation in its own descendants. With sex, the two mites need only have grandchildren together.</p>
+
+<h2>Three ways to shuffle</h2>
+<p>Sexual reproduction makes new combinations in three steps.</p>
+<ul>
+<li><b>Independent assortment.</b> Each pair of chromosomes separates on its own. With $n$ pairs, one parent can make $2^n$ sets of whole chromosomes.</li>
+<li><b>Crossing over.</b> Homologous chromosomes swap matching stretches, so one chromosome in a gamete can be part maternal and part paternal.</li>
+<li><b>Fertilization.</b> Two such gametes, out of a vast number, meet.</li>
+</ul>
+<figure id="fig-crossover" data-fig="recombination-new-haplotypes"><figcaption>One crossover between two genes. Two of the four gametes carry a combination that the parent did not have.</figcaption></figure>
+<p>None of this changes how common any allele is. It changes which alleles sit together.</p>
+
+<h2>Haplotypes</h2>
+<p>A <b>haplotype</b> is the set of alleles on one copy of a chromosome. A person with alleles <i>A</i> and <i>B</i> on one copy and <i>a</i> and <i>b</i> on the other has the haplotypes <i>AB</i> and <i>ab</i>. Someone with <i>Ab</i> and <i>aB</i> has the same alleles and different haplotypes.</p>
+<p>The <b>recombination rate</b>, $r$, is the chance that a gamete is recombinant for two sites. It runs from 0 to 0.5. Sites on different chromosomes have $r = 0.5$.</p>
+<div class="worked">
+<p><b>Worked problem: gametes from a double heterozygote.</b> A snail has haplotypes <i>DE</i> and <i>de</i>, with $r = 0.14$. What gametes does it make?</p>
+<p><b>1. Recombinant gametes</b> total 0.14: <i>De</i> and <i>dE</i>, half each, so 0.07 and 0.07.</p>
+<p><b>2. The rest,</b> $1 - 0.14 = 0.86$, are unchanged: <i>DE</i> 0.43 and <i>de</i> 0.43.</p>
+<p><b>3. Check:</b> $0.43 + 0.43 + 0.07 + 0.07 = 1$. The alleles are still half and half: <i>D</i> is in $0.43 + 0.07 = 0.50$.</p>
+</div>
+
+<h2>How much shuffling is there?</h2>
+<p>Less than you may think. In a 2015 study of more than 18,000 human meioses, eggs had about 42 crossovers and sperm about 27 on the chromosomes that are not sex chromosomes. That is one or two per chromosome. So long stretches pass through a generation unbroken, and two sites close together can stay together for thousands of generations. The rate also varies along chromosomes, between the sexes and among species. Male <i>Drosophila</i> have no crossing over at all.</p>
+
+<h2>Seeing old recombination in a sample</h2>
+<p>You can detect past recombination without a cross. Take two sites, each with two alleles. Suppose each variant arose once, by a single mutation.</p>
+<ul>
+<li>Start with one haplotype, <i>AB</i>.</li>
+<li>A mutation makes <i>aB</i>. Now there are two.</li>
+<li>A second mutation, at the other site, hits one of these and makes <i>Ab</i> or <i>ab</i>. Now there are three.</li>
+</ul>
+<p>Without recombination, the history stops at three. If you find all four, recombination has put the fourth together, or the same mutation has happened twice. This is the <b>four-gamete test</b>.</p>
+
+<h2>Uniting two helpful alleles</h2>
+<div class="worked">
+<p><b>Worked problem: with and without sex.</b> In a population of 50,000 diploid snails, two helpful alleles, on different chromosomes, each have a frequency of 0.01. The mutation rate is 10<sup>−6</sup>. How soon do both appear on one gamete, or in one line?</p>
+<p><b>1. With random mating,</b> the share of gametes with both is $0.01 \times 0.01 = 0.0001$. The next generation comes from 100,000 gametes, so about 10 carry both.</p>
+<p><b>2. Without sex,</b> about 1,000 snails carry the first allele in one copy. If none has the second, new double types arise at $1000 \times 2 \times 10^{-6} = 0.002$ per generation.</p>
+<p><b>3. Wait</b> $\frac{1}{0.002} = 500$ generations, on average.</p>
+</div>
+<p>The numbers depend on the assumptions. In a population of billions, such as bacteria in a lake, the second mutation arrives almost at once, and sex saves little time.</p>
+<p>The same shuffling also takes good combinations apart. A crossover does not know which combination is worth keeping. Whether recombination helps a population, and why it is so common, is a separate question with its own chapter.</p>
+
+<h2>Mutation and recombination compared</h2>
+<table class="compare">
+<thead><tr><th></th><th>Mutation</th><th>Recombination</th></tr></thead>
+<tbody>
+<tr><th>Makes</th><td>New alleles</td><td>New combinations</td></tr>
+<tr><th>Speed</th><td>Slow for any one site</td><td>Fast for distant sites</td></tr>
+<tr><th>Changes allele frequencies</th><td>Very slowly</td><td>No</td></tr>
+<tr><th>Needs existing variation</th><td>No</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p>One case blurs the line. If a crossover falls <i>inside</i> a gene, between two sites that differ, it can join the start of one allele to the end of another. The result may be a sequence that no one had before.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to halve.</b> With $r = 0.06$, each recombinant haplotype makes up 0.03 of the gametes.</li>
+<li><b>Treating a homozygote as if shuffling mattered.</b> Crossing over between two identical copies changes nothing.</li>
+<li><b>Saying that recombination increases helpful alleles.</b> It moves them. Selection makes them common.</li>
+<li><b>Taking three combinations as proof of no recombination.</b> A crossover may have happened between identical stretches, or the fourth type may be too rare to appear in the sample.</li>
+</ul>
