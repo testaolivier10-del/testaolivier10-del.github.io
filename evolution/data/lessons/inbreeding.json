@@ -1,0 +1,71 @@
+{
+ "topic": "inbreeding",
+ "hook": "Charles Darwin married his first cousin and worried about it. He also spent eleven years growing plants from selfed and crossed seeds, side by side in pots. In most species, the crossed plants grew taller and set more seed.",
+ "prereq": [
+  {
+   "q": "In a sample, all genes lack about 20% of the expected heterozygotes. The likely cause is",
+   "options": [
+    "the mating pattern, or hidden subgroups",
+    "selection at one gene",
+    "a null allele"
+   ],
+   "correct": 0,
+   "why": "A cause that touches all genes lies in the mating or the sampling.",
+   "review": "testing-hardy-weinberg"
+  },
+  {
+   "q": "Which change happens in one generation of nonrandom mating, with nothing else acting?",
+   "options": [
+    "Genotype frequencies change",
+    "Allele frequencies change",
+    "New alleles appear"
+   ],
+   "correct": 0,
+   "why": "Mating patterns pair alleles differently. They do not change their numbers.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "inbreeding-genotypes-survival",
+  "caption": "The green band of heterozygotes shrinks. The allele frequencies are the same at every point."
+ },
+ "chain": [
+  {
+   "cause": "Relatives mate",
+   "effect": "their young may get two copies of one ancestral allele"
+  },
+  {
+   "cause": "More genes become homozygous",
+   "effect": "heterozygotes fall by the share F"
+  },
+  {
+   "cause": "Harmful recessives are no longer covered",
+   "effect": "survival and fertility fall: inbreeding depression"
+  },
+  {
+   "cause": "Selection now sees these alleles",
+   "effect": "some are removed, which is purging"
+  }
+ ],
+ "ideas": [
+  "Heterozygotes: $2pq(1 - F)$. Each homozygote gains $pqF$.",
+  "From data: $F = 1 - \\frac{\\text{observed}}{\\text{expected}}$ heterozygotes.",
+  "Inbreeding depression: $1 - \\frac{\\text{inbred fitness}}{\\text{outbred fitness}}$, over the whole life.",
+  "Inbreeding affects all genes. Assortative mating affects the genes behind the chosen trait."
+ ],
+ "misconception": {
+  "wrong": "Inbreeding creates harmful alleles.",
+  "right": "The alleles were there already, hidden in heterozygotes. Inbreeding brings them together in homozygotes."
+ },
+ "check": [
+  "evo-inbreeding-1",
+  "evo-inbreeding-2",
+  "evo-inbreeding-3",
+  "evo-inbreeding-4",
+  "evo-inbreeding-6",
+  "evo-inbreeding-7",
+  "evo-inbreeding-8",
+  "evo-inbreeding-14"
+ ],
+ "summary": "Inbreeding lowers heterozygosity by a share F at all genes and leaves allele frequencies alone. It exposes harmful recessive alleles, so inbred offspring often do worse. Long inbreeding can purge some of those alleles. Assortative mating is different: it changes genotype proportions mainly at the genes for the trait by which mates sort."
+}

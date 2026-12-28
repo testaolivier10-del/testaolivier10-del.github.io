@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "inbreeding-s1": {
+   "kind": "quantitative",
+   "title": "A sand dune violet",
+   "text": "Violets on a dune can self-fertilize or be pollinated by bees. In 400 plants, 21% are heterozygous at a gene whose two alleles are at 0.7 and 0.3. Other genes show a similar pattern.",
+   "invented": true,
+   "table": {
+    "caption": "Violets on the dune (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Observed heterozygotes",
+      "0.21"
+     ],
+     [
+      "Frequency of <i>V</i>",
+      "0.70"
+     ],
+     [
+      "Frequency of <i>v</i>",
+      "0.30"
+     ]
+    ]
+   }
+  },
+  "inbreeding-s2": {
+   "kind": "quantitative",
+   "title": "Selfed and crossed seeds",
+   "text": "A botanist pollinates the same bellflowers by hand, some flowers with their own pollen and some with pollen from another plant.",
+   "invented": true,
+   "table": {
+    "caption": "Success at each stage (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Selfed",
+     "Crossed"
+    ],
+    "rows": [
+     [
+      "Seeds that germinate",
+      "0.60",
+      "0.80"
+     ],
+     [
+      "Seedlings that reach flowering",
+      "0.75",
+      "0.90"
+     ],
+     [
+      "Seeds per flowering plant",
+      "70",
+      "100"
+     ]
+    ]
+   }
+  },
+  "inbreeding-s3": {
+   "kind": "quantitative",
+   "title": "Fawns in a walled park",
+   "text": "Deer in a walled park have known pedigrees. Fawns are grouped by inbreeding coefficient. A common model is $\\ln(\\text{survival}) = -A - BF$.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of fawns (invented data for practice)",
+    "cols": [
+     "F of the fawn",
+     "Survival to one year"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.72"
+     ],
+     [
+      "0.125",
+      "0.56"
+     ],
+     [
+      "0.25",
+      "0.44"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-inbreeding-1",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "By itself, what does inbreeding do to a population?",
+   "options": [
+    "It makes harmful alleles arise more often",
+    "It makes recessive alleles more common",
+    "It makes dominant alleles more common",
+    "It makes homozygotes more common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Inbreeding repackages alleles. Selection can then act on the new packages.",
+    "options": [
+     "It does not cause mutations. It brings out alleles that are already there.",
+     "Homozygotes become more common, and allele frequencies stay as they were.",
+     "Neither allele gains from inbreeding alone.",
+     "Right: alleles are paired differently, while their frequencies do not change."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-2",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the inbreeding coefficient, $F$, of these plants?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "Random mating predicts $2 \\times 0.7 \\times 0.3 = 0.42$. $F = 1 - \\frac{0.21}{0.42} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fFromHet",
+     "args": [
+      0.21,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.7,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.42,
+        0.21
+       ]
+      },
+      "why": "That is the gap. Divide it by the expected value, 0.42."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-3",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the violets is <i>vv</i>?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "$q^2 + pqF = 0.09 + 0.7 \\times 0.3 \\times 0.5 = 0.09 + 0.105 = 0.195$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbredHom",
+     "args": [
+      0.3,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.09,
+      "why": "That is for random mating. Half of the missing heterozygotes are now <i>vv</i>."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.09,
+        0.21
+       ]
+      },
+      "why": "You added all of the missing heterozygotes. Half of them became <i>VV</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-4",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If a steady share $S$ of seeds comes from selfing and the rest from random mating, then in time $F = \\frac{S}{2 - S}$. Solving for the selfing rate gives $S = \\frac{2F}{1 + F}$. What is $S$ here?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "$S = \\frac{2 \\times 0.50}{1.50} = 0.67$. About two seeds in three come from selfing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.5
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "$F$ is not the selfing rate. With $S = 0.5$, $F$ would settle at 0.33."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-5",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bees disappear, and from now on all seeds come from selfing. What happens over the next ten generations, leaving selection aside?",
+   "stimulus": "inbreeding-s1",
+   "options": [
+    "Heterozygotes nearly vanish, and <i>v</i> stays at 0.30",
+    "Heterozygotes stay at 21%, and <i>v</i> stays at 0.30",
+    "Heterozygotes nearly vanish, and <i>v</i> is lost as well",
+    "Heterozygotes rise, since the plants are alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After ten generations, $0.21 \\times 0.5^{10}$ is about 0.0002.",
+    "options": [
+     "Right: each generation of selfing halves the heterozygotes, and the allele frequencies do not move.",
+     "They were steady while some seeds came from bees. Now nothing restores them.",
+     "A selfed heterozygote gives <i>VV</i> and <i>vv</i> plants in equal numbers, so neither allele gains.",
+     "A selfed heterozygote gives half heterozygotes, so their share falls."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-6",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total fitness of a selfed seed: seeds produced per seed sown?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "Multiply the stages: $0.60 \\times 0.75 \\times 70 = 31.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      0.75,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That counts plants that made it to flowering. Many seeds did not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-7",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Inbreeding depression is $1 - \\frac{\\text{selfed fitness}}{\\text{crossed fitness}}$. What is it here, over the whole life?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "Crossed: $0.80 \\times 0.90 \\times 100 = 72$. $1 - \\frac{31.5}{72} = 0.56$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        31.5,
+        72
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          70,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "That uses the last stage. Losses at germination and growth count too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        31.5,
+        72
+       ]
+      },
+      "why": "That is the relative fitness of selfed seeds. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-8",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do selfed seeds do worse in most outcrossing plants?",
+   "stimulus": "inbreeding-s2",
+   "options": [
+    "Selfing causes new mutations in the pollen",
+    "Harmful recessive alleles become homozygous",
+    "Selfed seeds have half as many genes as others",
+    "Selfing makes harmful alleles dominant in the seed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At some genes the heterozygote may also be better than both homozygotes. Most of the effect is thought to come from harmful recessives.",
+    "options": [
+     "Selfing does not raise the mutation rate.",
+     "Right: the parent carried them singly, hidden by a working copy.",
+     "They have the same genes, with fewer of them heterozygous.",
+     "Dominance does not change. The genotype does."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-9",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A related bellflower has selfed for thousands of generations. Its inbreeding depression is small. What is the best explanation?",
+   "stimulus": "inbreeding-s2",
+   "options": [
+    "Its flowers have begun to make genes that repair the damage",
+    "Its plants have become used to selfing over their lifetimes",
+    "Selection removed many harmful recessives once they showed",
+    "It has a higher share of heterozygotes than other bellflowers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Purging comes at a price: many plants died on the way, and mildly harmful alleles can still build up.",
+    "options": [
+     "No such repair of alleles by flowers is known.",
+     "Tolerance gained in life is not inherited.",
+     "Right: this is purging. It works best on alleles with large effects.",
+     "Long selfing leaves very few heterozygotes."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-10",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the inbreeding depression in survival at $F = 0.25$?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "$1 - \\frac{0.44}{0.72} = 0.39$. Such fawns survive 39% less often than fawns with $F = 0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        0.44,
+        0.72
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.72,
+        0.44
+       ]
+      },
+      "why": "That is the plain difference. Divide by the survival of outbred fawns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-11",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the rows for $F = 0$ and $F = 0.25$ to find $B$.",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "$B = \\frac{\\ln 0.72 - \\ln 0.44}{0.25} = \\frac{-0.3285 + 0.8210}{0.25} = 1.97$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          0.72
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          0.44
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          0.72
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          0.44
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the change in $F$, 0.25."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "log10",
+           "args": [
+            0.72
+           ]
+          },
+          {
+           "fn": "log10",
+           "args": [
+            0.44
+           ]
+          }
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "The model uses the natural log, ln."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-12",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "With $B = 1.97$, what survival does the model predict at $F = 0.50$?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "$0.72 \\times e^{-1.97 \\times 0.50} = 0.72 \\times 0.373 = 0.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.72,
+      {
+       "fn": "exp",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -1.97,
+          0.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.72,
+        0.56
+       ]
+      },
+      "why": "You carried on in a straight line. The model falls by equal factors, not by equal steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-13",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a beetle, large individuals mate with large and small with small. Mates are not relatives. Which genes should show fewer heterozygotes than expected?",
+   "options": [
+    "Genes that affect size, and few others",
+    "Genes across the genome, by about the same amount",
+    "No genes, since the mates are not relatives",
+    "Genes on the sex chromosomes and no others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So looking at many genes separates the two kinds of nonrandom mating.",
+    "options": [
+     "Right: this is assortative mating, and it sorts genotypes at the genes behind the trait.",
+     "That is the mark of inbreeding, which affects the whole genome.",
+     "Like with like still brings the same size alleles together.",
+     "Size genes can lie on any chromosome."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-14",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small captive herd has been inbred for several generations, and calves often die. Unrelated animals are brought in. What do you expect in the first calves of mixed parents? Select all that apply.",
+   "options": [
+    "Harmful recessive alleles are gone from the calves",
+    "Survival is higher than in calves of the inbred herd",
+    "They are homozygous at more genes than their parents",
+    "The gain will last without more care from the managers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The rescue comes from covering harmful alleles, not from removing them.",
+    "options": [
+     "They still carry them, but in single copies.",
+     "Right: working alleles from the newcomers cover the harmful recessives.",
+     "They are heterozygous at more genes.",
+     "If the mixed animals later mate with their own relatives, harmful recessives can meet again."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-15",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An animal has $F = 0.125$. What does that number mean?",
+   "options": [
+    "12.5% of its genes carry a harmful allele",
+    "It has a 12.5% chance of dying from inbreeding",
+    "At any gene, its two copies have a 1 in 8 chance of descending from one ancestral copy",
+    "12.5% of its ancestors were related to one another by descent, going back many generations"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Alleles can match without recent shared descent, simply because the allele is common.",
+    "options": [
+     "$F$ says nothing about what the alleles do.",
+     "The effect on survival has to be measured. It differs between species.",
+     "Right: such copies are identical by descent, so the animal is homozygous there, apart from new mutations. At the other 7 in 8, it can still be homozygous by chance.",
+     "It is a chance about gene copies, not a share of ancestors."
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-16",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A recessive allele has a frequency of 0.02 in a large cat population. A litter has parents that are related, with $F = 0.10$ for each kitten. What is the chance that a kitten is homozygous for the allele?",
+   "why": {
+    "correct": "$q^2 + pqF = 0.0004 + 0.98 \\times 0.02 \\times 0.10 = 0.0004 + 0.00196 = 0.0024$. That is about 6 times the chance with random mating."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbredHom",
+     "args": [
+      0.02,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.0001,
+    "mistakes": [
+     {
+      "value": 0.0004,
+      "why": "That is for unrelated parents. Add $pqF$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-inbreeding-17",
+   "unit": "hardy-weinberg",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To measure inbreeding depression, a botanist puts own pollen and foreign pollen on different flowers of the same plants. Why use the same mother plants for both?",
+   "options": [
+    "Flowers of one plant are pollinated by bees more evenly",
+    "Differences between mothers then affect both groups alike",
+    "Selfed seeds from two plants would have unequal values of F",
+    "It makes the foreign pollen come from a close relative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A paired design removes a source of noise that has nothing to do with inbreeding.",
+    "options": [
+     "The pollen was placed by hand, so bees do not matter here.",
+     "Right: seed size and care by the mother are the same, so the pollen source is what differs.",
+     "Selfing any outbred plant gives seeds with the same expected F, one half.",
+     "Pollen from a relative would spoil the comparison."
+    ]
+   }
+  }
+ ]
+}
