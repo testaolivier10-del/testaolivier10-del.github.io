@@ -697,19 +697,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Snails with spines lose 12 of 80 to crabs. Snails with their spines filed off lose 36 of 80. Write the setup for the survival of filed snails relative to snails with spines. Then give the number.",
+   "q": "Snails with spines lose 10 of 50 to crabs. Snails with their spines filed off lose 26 of 50. Write the setup for the survival of filed snails relative to snails with spines. Then give the number.",
    "why": {
-    "correct": "Filed: $80 - 36 = 44$ live. With spines: $80 - 12 = 68$ live. $\\frac{44/80}{68/80} = 0.65$."
+    "correct": "Filed: $50 - 26 = 24$ live. With spines: $50 - 10 = 40$ live. $\\frac{24/50}{40/50} = 0.60$."
    },
    "setup": {
-    "answer": "(44/80) / (68/80)",
+    "answer": "(24/50) / (40/50)",
     "mistakes": [
      {
-      "expr": "(36/80) / (12/80)",
+      "expr": "(26/50) / (10/50)",
       "why": "That compares deaths. Relative survival uses those that lived."
      },
      {
-      "expr": "(68/80) / (44/80)",
+      "expr": "(40/50) / (24/50)",
       "why": "Upside down: the filed snails go on top."
      }
     ],
@@ -720,15 +720,15 @@
        {
         "fn": "div",
         "args": [
-         44,
-         80
+         24,
+         50
         ]
        },
        {
         "fn": "div",
         "args": [
-         68,
-         80
+         40,
+         50
         ]
        }
       ]

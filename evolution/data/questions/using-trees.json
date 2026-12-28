@@ -450,28 +450,28 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "In 8 pairs of sister plants, the one on salty soil has thicker leaves in 7. If salt made no difference, each pair would go either way with chance 1/2. Write the setup for the chance of exactly 7 of 8. Then give the number.",
+   "q": "In 9 pairs of sister fishes, the one that lives in deeper water has larger eyes in 8. If depth made no difference, each pair would go either way with chance 1/2. Write the setup for the chance of exactly 8 of 9. Then give the number.",
    "why": {
-    "correct": "There are 8 ways to choose the one pair that differs: $8 \\times (\\frac{1}{2})^8 = \\frac{8}{256} = 0.031$."
+    "correct": "There are 9 ways to choose the one pair that differs: $9 \\times (\\frac{1}{2})^9 = \\frac{9}{512} = 0.018$."
    },
    "setup": {
-    "answer": "8 * (1/2)^8",
+    "answer": "9 * (1/2)^9",
     "mistakes": [
      {
-      "expr": "(1/2)^8",
-      "why": "That is one particular order. The odd pair can be any of the 8."
+      "expr": "(1/2)^9",
+      "why": "That is one particular order. The odd pair can be any of the 9."
      },
      {
-      "expr": "(1/2)^7",
-      "why": "All eight pairs count, and the odd one can be any of them."
+      "expr": "(1/2)^8",
+      "why": "All nine pairs count, and the odd one can be any of them."
      }
     ],
     "then": {
      "from": {
       "fn": "binomial",
       "args": [
+       9,
        8,
-       7,
        0.5
       ]
      },
