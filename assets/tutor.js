@@ -118,156 +118,12 @@
       .catch(function(){ return []; });
   }
 
-  // AP® Biology's published notes pages (scripts/build-apbio.mjs writes the
-  // list; it is empty until a unit is published) and its glossary page.
-  function bioPages(){
-    return fetch('/bio/assets/notes-index.json')
+  // Every course but Organic Chemistry and A&P: its build script writes notes-index.json (one entry a published notes page),
+  // so a page the author publishes is indexed without touching this file. Empty until something is published.
+  function coursePages(dir){
+    return fetch('/' + dir + '/assets/notes-index.json')
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/bio/glossary.html', title: 'Glossary', data: '/bio/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Chemistry's, the same way (scripts/build-apchem.mjs).
-  function chemPages(){
-    return fetch('/chem/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/chem/glossary.html', title: 'Glossary', data: '/chem/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Physics 1's, the same way (scripts/build-apphys.mjs).
-  function physPages(){
-    return fetch('/physics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/physics/glossary.html', title: 'Glossary', data: '/physics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Calculus AB's, the same way (scripts/build-apcalc.mjs).
-  function calcPages(){
-    return fetch('/calculus/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/calculus/glossary.html', title: 'Glossary', data: '/calculus/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Calculus BC's, the same way (scripts/build-apcalcbc.mjs).
-  function calcBcPages(){
-    return fetch('/calculus-bc/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/calculus-bc/glossary.html', title: 'Glossary', data: '/calculus-bc/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Statistics's, the same way (scripts/build-apstat.mjs).
-  function statPages(){
-    return fetch('/statistics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/statistics/glossary.html', title: 'Glossary', data: '/statistics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Environmental Science's, the same way (scripts/build-apenv.mjs).
-  function envPages(){
-    return fetch('/environmental-science/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/environmental-science/glossary.html', title: 'Glossary', data: '/environmental-science/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Psychology's, the same way (scripts/build-appsych.mjs).
-  function psyPages(){
-    return fetch('/psychology/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/psychology/glossary.html', title: 'Glossary', data: '/psychology/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Precalculus's, the same way (scripts/build-apprecalc.mjs).
-  function pcalcPages(){
-    return fetch('/precalculus/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/precalculus/glossary.html', title: 'Glossary', data: '/precalculus/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Macroeconomics's, the same way (scripts/build-apmacro.mjs).
-  function macPages(){
-    return fetch('/macroeconomics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/macroeconomics/glossary.html', title: 'Glossary', data: '/macroeconomics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Microeconomics's, the same way (scripts/build-apmicro.mjs).
-  function micPages(){
-    return fetch('/microeconomics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/microeconomics/glossary.html', title: 'Glossary', data: '/microeconomics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Human Geography's, the same way (scripts/build-aphug.mjs).
-  function hugPages(){
-    return fetch('/human-geography/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/human-geography/glossary.html', title: 'Glossary', data: '/human-geography/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Genetics's, the same way (scripts/build-genetics.mjs).
-  function genPages(){
-    return fetch('/genetics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/genetics/glossary.html', title: 'Glossary', data: '/genetics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Evolution's, the same way (scripts/build-evolution.mjs).
-  function evoPages(){
-    return fetch('/evolution/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/evolution/glossary.html', title: 'Glossary', data: '/evolution/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // College Physics's, the same way (scripts/build-collegephysics.mjs).
-  function cphPages(){
-    return fetch('/collegephysics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/collegephysics/glossary.html', title: 'Glossary', data: '/collegephysics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // General Chemistry's, the same way (scripts/build-generalchemistry.mjs).
-  function gchPages(){
-    return fetch('/generalchemistry/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/generalchemistry/glossary.html', title: 'Glossary', data: '/generalchemistry/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Cell and Molecular Biology's, the same way (scripts/build-cellbiology.mjs).
-  function celPages(){
-    return fetch('/cellbiology/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/cellbiology/glossary.html', title: 'Glossary', data: '/cellbiology/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Microbiology's, the same way (scripts/build-microbiology.mjs).
-  function mbiPages(){
-    return fetch('/microbiology/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/microbiology/glossary.html', title: 'Glossary', data: '/microbiology/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Biochemistry's, the same way (scripts/build-biochemistry.mjs).
-  function bchPages(){
-    return fetch('/biochemistry/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/biochemistry/glossary.html', title: 'Glossary', data: '/biochemistry/assets/glossary.json' }]) : list; })
+      .then(function(list){ return list.length ? list.concat([{ file: '/' + dir + '/glossary.html', title: 'Glossary', data: '/' + dir + '/assets/glossary.json' }]) : list; })
       .catch(function(){ return []; });
   }
 
@@ -275,25 +131,25 @@
     var k = courseKey();
     if(k === 'ochem') return ochemPages();
     if(k === 'anp') return anpPages();
-    if(k === 'apbio') return bioPages();
-    if(k === 'apchem') return chemPages();
-    if(k === 'apphys') return physPages();
-    if(k === 'apcalc') return calcPages();
-    if(k === 'apcalcbc') return calcBcPages();
-    if(k === 'apstat') return statPages();
-    if(k === 'apenv') return envPages();
-    if(k === 'appsych') return psyPages();
-    if(k === 'apprecalc') return pcalcPages();
-    if(k === 'apmacro') return macPages();
-    if(k === 'apmicro') return micPages();
-    if(k === 'aphug') return hugPages();
-    if(k === 'genetics') return genPages();
-    if(k === 'evolution') return evoPages();
-    if(k === 'collegephysics') return cphPages();
-    if(k === 'generalchemistry') return gchPages();
-    if(k === 'cellbiology') return celPages();
-    if(k === 'microbiology') return mbiPages();
-    if(k === 'biochemistry') return bchPages();
+    if(k === 'apbio') return coursePages('bio');
+    if(k === 'apchem') return coursePages('chem');
+    if(k === 'apphys') return coursePages('physics');
+    if(k === 'apcalc') return coursePages('calculus');
+    if(k === 'apcalcbc') return coursePages('calculus-bc');
+    if(k === 'apstat') return coursePages('statistics');
+    if(k === 'apenv') return coursePages('environmental-science');
+    if(k === 'appsych') return coursePages('psychology');
+    if(k === 'apprecalc') return coursePages('precalculus');
+    if(k === 'apmacro') return coursePages('macroeconomics');
+    if(k === 'apmicro') return coursePages('microeconomics');
+    if(k === 'aphug') return coursePages('human-geography');
+    if(k === 'genetics') return coursePages('genetics');
+    if(k === 'evolution') return coursePages('evolution');
+    if(k === 'collegephysics') return coursePages('collegephysics');
+    if(k === 'generalchemistry') return coursePages('generalchemistry');
+    if(k === 'cellbiology') return coursePages('cellbiology');
+    if(k === 'microbiology') return coursePages('microbiology');
+    if(k === 'biochemistry') return coursePages('biochemistry');
     return Promise.resolve(NREMT_PAGES);
   }
 

@@ -129,8 +129,7 @@ q = lambda v: "'" + v.replace("'", "\\'") + "'"
 steps = [1, 3, 6, 10, 15, 20, 30]
 sub('assets/hub-progress.js', "title: 'Genetics Legend' },\n    ],\n", "title: 'Genetics Legend' },\n    ],\n    // Provisional (docs/" + key + "-spec.md).\n    " + key + ": [\n" + ''.join(f"      {{ min: {m}, title: {q(t)} }},\n" for m, t in zip(steps, c['ranks'])) + "    ],\n")
 T = 'assets/tutor.js'
-block_after(T, "  // Genetics's, the same way", "  }\n\n", lambda b: swap(b).replace('genPages', px + 'Pages'))
-line_after(T, r"if\(k === 'genetics'\) return genPages", lambda l: swap(l).replace('genPages', px + 'Pages'))
+line_after(T, r"if\(k === 'genetics'\) return coursePages")
 line_after(T, r"if\(k === 'genetics'\) return '<a")
 sub(T, "      'How do I read a chi-square result against the critical value?'\n    ]", "      'How do I read a chi-square result against the critical value?'\n    ],\n    " + key + ": [\n" + ',\n'.join('      ' + q(a) for a in c['ask']) + "\n    ]")
 line_after(T, r"^    genetics: 'Ask me anything", lambda l: swap(l).replace('work a cross or a probability step by step', c['greet']))

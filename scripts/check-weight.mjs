@@ -280,7 +280,9 @@ const SHELL_BUDGETS = [
      startTrial and its one-line note), the simpler limit card with its invite line and styles; measured 364.0 KB. */
   /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
      today); measured 364.6 KB. */
-  ['site', 366], // Student test fixes (2026-12-23, docs/open-work.md).
+  /* 366 -> 366.5 for registering General Chemistry, College Physics and Evolution (docs/college-science-courses.md):
+     their rows in each shared course list and their color rules. Measured 366.2 KB. */
+  ['site', 366.5], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
