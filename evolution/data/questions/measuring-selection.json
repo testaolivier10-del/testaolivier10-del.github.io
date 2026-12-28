@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "measuring-selection-s1": {
+   "kind": "quantitative",
+   "title": "Sparrows after a storm",
+   "text": "On February 1, 1898, after a severe winter storm in Providence, Rhode Island, Hermon Bumpus was brought 136 stunned house sparrows. Some recovered and some died. He measured all of them. It was one of the first attempts to measure selection in the wild.",
+   "source": "H. C. Bumpus, 1898",
+   "table": {
+    "caption": "Survival of the birds",
+    "cols": [
+     "Sex",
+     "Survived",
+     "Died"
+    ],
+    "rows": [
+     [
+      "Males",
+      "51",
+      "36"
+     ],
+     [
+      "Females",
+      "21",
+      "28"
+     ],
+     [
+      "All",
+      "72",
+      "64"
+     ]
+    ]
+   }
+  },
+  "measuring-selection-s2": {
+   "kind": "quantitative",
+   "title": "Toads crossing dry ground",
+   "text": "Researchers marked 200 young toads, measured their hind legs, and counted who was alive after a dry summer.",
+   "invented": true,
+   "table": {
+    "caption": "Leg length and survival (invented data for practice)",
+    "cols": [
+     "Leg length (mm)",
+     "Toads at the start",
+     "Alive after the summer"
+    ],
+    "rows": [
+     [
+      "26",
+      "40",
+      "8"
+     ],
+     [
+      "28",
+      "80",
+      "32"
+     ],
+     [
+      "30",
+      "60",
+      "36"
+     ],
+     [
+      "32",
+      "20",
+      "14"
+     ],
+     [
+      "All",
+      "200",
+      "90"
+     ]
+    ]
+   }
+  },
+  "measuring-selection-s3": {
+   "kind": "quantitative",
+   "title": "Two traits that go together",
+   "text": "In a finch, large birds also tend to have deep bills. After a hard winter, researchers compared the survivors with all the birds. They also worked out selection gradients, which show the effect of each trait with the other held constant. All values are in standard deviations of the trait.",
+   "invented": true,
+   "table": {
+    "caption": "Selection on two traits (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Selection differential",
+     "Selection gradient"
+    ],
+    "rows": [
+     [
+      "Body mass",
+      "+0.52",
+      "+0.03"
+     ],
+     [
+      "Bill depth",
+      "+0.61",
+      "+0.58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-measuring-selection-1",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the females survived?",
+   "stimulus": "measuring-selection-s1",
+   "why": {
+    "correct": "$\\frac{21}{21 + 28} = \\frac{21}{49} = 43\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        21,
+        49
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          21,
+          72
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of females among the survivors. Divide by all the females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-2",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Using survival as the measure of fitness, what is the fitness of females relative to males?",
+   "stimulus": "measuring-selection-s1",
+   "why": {
+    "correct": "Females $\\frac{21}{49} = 0.429$, males $\\frac{51}{87} = 0.586$. The ratio is $\\frac{0.429}{0.586} = 0.73$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        21,
+        49
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        51,
+        87
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21,
+        51
+       ]
+      },
+      "why": "You divided counts. There were more males to begin with, so compare the shares that survived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-3",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which limit of this data set matters most for a claim about selection in the storm itself?",
+   "stimulus": "measuring-selection-s1",
+   "options": [
+    "Birds were measured in the lab and not in the field",
+    "Birds that died outside are missing",
+    "Birds of both sexes were included in the sample",
+    "Birds were weighed after the storm and had lost fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask how individuals came to be in the sample.",
+    "options": [
+     "Measuring in a lab is more exact, if anything.",
+     "Right: the sample is of birds that were found alive but weak, not of the whole population.",
+     "That lets you compare the sexes.",
+     "That affects weight. It does not affect bones."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-4",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What more would you need to say that sparrows <i>evolved</i> because of the storm?",
+   "stimulus": "measuring-selection-s1",
+   "options": [
+    "That the storm was the worst of the century in that city",
+    "That more than half of the birds in the sample died",
+    "That the survivors were in better health than those that died",
+    "Evidence that the traits are heritable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selection is measured within a generation.",
+    "options": [
+     "Strength of the storm does not show inheritance.",
+     "The death rate alone says nothing about traits.",
+     "That restates that they survived.",
+     "Right: a difference between survivors and the dead is selection. Evolution shows in the offspring."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-5",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the mean leg length of the 200 toads at the start, in mm?",
+   "stimulus": "measuring-selection-s2",
+   "why": {
+    "correct": "$\\frac{26(40) + 28(80) + 30(60) + 32(20)}{200} = \\frac{5720}{200} = 28.6$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          26,
+          40
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          80
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          60
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          32,
+          20
+         ]
+        }
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "You averaged the four sizes. Weight each size by its number of toads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-6",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the selection differential <i>S</i>, in mm?",
+   "stimulus": "measuring-selection-s2",
+   "why": {
+    "correct": "The mean of the survivors is $\\frac{26(8) + 28(32) + 30(36) + 32(14)}{90} = \\frac{2632}{90} = 29.24$ mm. $S = 29.24 - 28.6 = 0.64$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            26,
+            8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            28,
+            32
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            30,
+            36
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            32,
+            14
+           ]
+          }
+         ]
+        },
+        90
+       ]
+      },
+      28.6
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2632,
+        90
+       ]
+      },
+      "why": "That is the mean of the survivors. Subtract the mean at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-7",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fitness of toads with 26 mm legs relative to toads with 32 mm legs?",
+   "stimulus": "measuring-selection-s2",
+   "why": {
+    "correct": "$\\frac{8/40}{14/20} = \\frac{0.20}{0.70} = 0.29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8,
+        40
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        14,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        14
+       ]
+      },
+      "why": "You divided the numbers alive. Use survival rates, since the groups differ in size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-8",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to survival as leg length goes up?",
+   "stimulus": "measuring-selection-s2",
+   "options": [
+    "It rises to 30 mm and then falls again",
+    "It stays near 45% at each leg length",
+    "It rises at each step, from 20% to 70%",
+    "It falls, since fewer long-legged toads were found"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Turn counts into rates before you look for a pattern.",
+    "options": [
+     "The count of survivors falls at 32 mm, but so does the count at the start.",
+     "45% is the share for the whole group.",
+     "Right: 20%, 40%, 60% and 70%.",
+     "There were just 20 of them to begin with."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-9",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which trait made the difference to survival?",
+   "stimulus": "measuring-selection-s3",
+   "options": [
+    "Bill depth, with body mass carried along",
+    "Body mass, with bill depth carried along",
+    "Both, since both differentials are large",
+    "Neither, since the gradients do not add up to 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The differential says what changed. The gradient says what was selected.",
+    "options": [
+     "Right: once bill depth is held constant, mass has almost no effect.",
+     "Then the gradient for mass would be large and that for the bill small.",
+     "A differential mixes direct effects with effects of linked traits.",
+     "Gradients do not have to add up to anything."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-10",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that just body mass had been measured. What would the researchers have concluded?",
+   "stimulus": "measuring-selection-s3",
+   "options": [
+    "That mass has nothing to do with survival in this finch",
+    "That bill depth was the trait under selection the whole time",
+    "That small birds survive better during a hard winter",
+    "That heavy birds survive because of their mass"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A gradient corrects only for traits that were measured. An unmeasured trait can still fool you.",
+    "options": [
+     "The differential of +0.52 would have looked like strong selection.",
+     "They could not know about a trait they did not measure.",
+     "The sign is positive: survivors were heavier.",
+     "Right, that is what they would have said, and it would mislead: the trait that mattered was missing from the study."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-11",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which experiment would test best whether bill depth is the cause?",
+   "stimulus": "measuring-selection-s3",
+   "options": [
+    "Weigh the birds each week of the winter and compare those that live",
+    "Trim some bills slightly, handle other birds the same way, and compare",
+    "Measure more birds in a second winter that is as hard as the first",
+    "Give the birds extra seed and see whether more of them live"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To separate traits that go together in nature, change one of them by hand.",
+    "options": [
+     "That follows mass, not the effect of the bill.",
+     "Right: it changes the bill and leaves mass alone.",
+     "That would show whether the pattern repeats. Traits would still go together.",
+     "That tests the effect of food."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-12",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the selection differential measure?",
+   "options": [
+    "The mean of the selected minus the mean before",
+    "The mean of the offspring minus the mean of the parents",
+    "The share of the population that dies in one generation",
+    "The variation in a trait that is caused by genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It tells you how strongly selection moved the mean within one generation.",
+    "options": [
+     "Right: it is in the units of the trait.",
+     "That is the response to selection, one generation later.",
+     "That is mortality. It says nothing about the trait.",
+     "That is about inheritance, not selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-13",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two studies report <i>S</i> = 2 mm for the length of a mouse tail and <i>S</i> = 2 mm for the length of a mouse ear. Tails vary with a standard deviation of 8 mm and ears with one of 1 mm. Where was selection stronger?",
+   "options": [
+    "On the tails, because a tail is longer than an ear",
+    "It was equal, because <i>S</i> has the same value",
+    "On the ears, where 2 mm is two standard deviations",
+    "It is not possible to compare them, because the traits differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tails: 2/8 = 0.25. Ears: 2/1 = 2.",
+    "options": [
+     "Size of the part does not set the strength.",
+     "The same 2 mm is a small step for tails and a huge one for ears.",
+     "Right: dividing by the standard deviation puts both on one scale.",
+     "In standard deviations they can be compared."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-14",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The mean fitness of a population is 3.2 young. One type leaves 4.0. What is its fitness relative to the mean?",
+   "why": {
+    "correct": "$\\frac{4.0}{3.2} = 1.25$. Values above 1 mean better than average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.0,
+      3.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.2,
+        4.0
+       ]
+      },
+      "why": "Upside down. The type goes on top, and the reference goes below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-15",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You find that marked birds with short wings vanish from your study site more often. Which other explanations should you rule out before you call it selection on survival? Select all that apply.",
+   "options": [
+    "Birds with short wings may move away more often",
+    "Birds with short wings may be harder to catch again",
+    "Birds with long wings may have more parasites than others",
+    "Birds with short wings may have hatched in the same year"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "\"Not seen again\" is the raw observation. Death is one reading of it.",
+    "options": [
+     "Right: a bird that left is not a dead bird.",
+     "Right: a missed bird looks the same as a dead one.",
+     "Not needed: that could make long wings worse, not explain the pattern away.",
+     "Not enough by itself: sharing a hatching year does not say that they vanish for some other reason. You would first ask whether age affects survival."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-selection-16",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a frost, plants have a mean height of 30.0 cm with a standard deviation of 5.0 cm. The survivors have a mean of 26.5 cm. Write the setup for the selection differential in standard deviations. Then give the number.",
+   "why": {
+    "correct": "$\\frac{26.5 - 30.0}{5.0} = -0.70$. The minus sign says that short plants did better."
+   },
+   "setup": {
+    "answer": "(26.5 - 30.0) / 5.0",
+    "mistakes": [
+     {
+      "expr": "(30.0 - 26.5) / 5.0",
+      "why": "The sign is wrong: take the survivors minus the starting mean."
+     },
+     {
+      "expr": "(26.5 - 30.0)",
+      "why": "That is in cm. Divide by the standard deviation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         26.5,
+         30.0
+        ]
+       },
+       5.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "evo-measuring-selection-17",
+   "unit": "natural-selection",
+   "topic": "measuring-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In three dry years <i>S</i> for toad leg length is +0.6, +0.5 and +0.7 mm. In four wet years it is −0.4, −0.5, −0.6 and −0.5 mm. Why might leg length hardly change over the seven years?",
+   "options": [
+    "Selection on leg length was weak in each of the seven years",
+    "Selection in wet years undoes most of the change made in dry years",
+    "Leg length is not inherited, or it would have changed by now",
+    "Toads change their legs to suit the weather of the year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong selection in single years can leave little trace over many years.",
+    "options": [
+     "Each single year shows clear selection. The directions differ.",
+     "Right: the values add up to 1.8 − 2.0 = −0.2 mm, close to nothing.",
+     "It could be fully inherited and still go back and forth.",
+     "Adult legs do not follow the weather. Different toads survived."
+    ]
+   }
+  }
+ ]
+}
