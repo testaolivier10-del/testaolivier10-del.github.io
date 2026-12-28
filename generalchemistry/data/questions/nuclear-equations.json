@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "nuclear-equations-s1": {
+   "kind": "quantitative",
+   "title": "Inside a smoke detector",
+   "text": "Many smoke detectors hold a speck of americium-241. Americium-241 gives off alpha particles, and its product begins a long chain of decays that ends, for all practical purposes, at bismuth-209. Atomic numbers: Tl 81, Pb 82, Bi 83, Np 93, Pu 94, Am 95.",
+   "source": "Standard nuclide tables",
+   "table": {
+    "caption": "The first steps of the chain",
+    "cols": [
+     "Step",
+     "Parent",
+     "Decay"
+    ],
+    "rows": [
+     [
+      "1",
+      "Am-241",
+      "Alpha"
+     ],
+     [
+      "2",
+      "Np-237",
+      "Alpha"
+     ],
+     [
+      "3",
+      "Pa-233 (<i>Z</i> = 91)",
+      "Beta"
+     ]
+    ]
+   }
+  },
+  "nuclear-equations-s2": {
+   "kind": "quantitative",
+   "title": "Isotopes for PET scans",
+   "text": "Four isotopes that hospitals use in PET scanners. Each gives off a positron. When the positron meets an electron, both vanish, and two photons of 511 keV fly apart.",
+   "source": "Standard nuclide tables, rounded",
+   "table": {
+    "caption": "Four positron emitters",
+    "cols": [
+     "Isotope",
+     "<i>Z</i>",
+     "Half-life"
+    ],
+    "rows": [
+     [
+      "Carbon-11",
+      "6",
+      "20.4 min"
+     ],
+     [
+      "Oxygen-15",
+      "8",
+      "2.04 min"
+     ],
+     [
+      "Fluorine-18",
+      "9",
+      "110 min"
+     ],
+     [
+      "Rubidium-82",
+      "37",
+      "1.26 min"
+     ]
+    ]
+   }
+  },
+  "nuclear-equations-s3": {
+   "kind": "quantitative",
+   "title": "One nucleus, two ways to decay",
+   "text": "Potassium-40 is in every banana and in you. Of every 1000 decays, 896 give calcium-40 and 104 give argon-40.",
+   "source": "Standard nuclide tables, rounded",
+   "table": {
+    "caption": "The two decays of potassium-40 (<i>Z</i> = 19)",
+    "cols": [
+     "Product",
+     "<i>Z</i>",
+     "Share of decays"
+    ],
+    "rows": [
+     [
+      "Calcium-40",
+      "20",
+      "89.6%"
+     ],
+     [
+      "Argon-40",
+      "18",
+      "10.4%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-nuclear-equations-1",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the product of step 1?",
+   "stimulus": "nuclear-equations-s1",
+   "options": [
+    "<sup>237</sup><sub>94</sub>Pu",
+    "<sup>237</sup><sub>93</sub>Np",
+    "<sup>241</sup><sub>96</sub>Cm",
+    "<sup>239</sup><sub>93</sub>Np"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Alpha: mass number down by 4, atomic number down by 2.",
+    "options": [
+     "An alpha particle takes away 2 protons, so <i>Z</i> falls by 2.",
+     "Right: 241 − 4 = 237 and 95 − 2 = 93.",
+     "That would be the product of beta decay.",
+     "An alpha particle has 4 particles, so the mass number falls by 4."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-2",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the product of step 3?",
+   "stimulus": "nuclear-equations-s1",
+   "options": [
+    "<sup>233</sup><sub>90</sub>Th",
+    "<sup>233</sup><sub>92</sub>U",
+    "<sup>232</sup><sub>91</sub>Pa",
+    "<sup>229</sup><sub>89</sub>Ac"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "91 = 92 + (−1).",
+    "options": [
+     "<i>Z</i> goes up in beta decay, because the electron carries away −1.",
+     "Right: a neutron became a proton, so <i>Z</i> goes up by 1 and the mass number stays.",
+     "An electron has a mass number of 0.",
+     "That is what alpha decay would give."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-3",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many alpha particles are given off on the whole way from Am-241 to Bi-209?",
+   "stimulus": "nuclear-equations-s1",
+   "why": {
+    "correct": "Only alpha decay changes the mass number. $\\frac{241 - 209}{4} = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        241,
+        209
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        241,
+        209
+       ]
+      },
+      "why": "That is the change in mass number. Each alpha particle accounts for 4."
+     },
+     {
+      "value": 6,
+      "why": "The change in <i>Z</i> alone does not count the alpha particles, because beta decay changes <i>Z</i> too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-4",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many beta particles are given off on the way from Am-241 to Bi-209?",
+   "stimulus": "nuclear-equations-s1",
+   "why": {
+    "correct": "Eight alpha particles take away 16 protons: $95 - 16 = 79$. Bismuth has 83, so 4 beta decays raised <i>Z</i> by 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      83,
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is 95 − 83, the net fall. The alpha particles alone would lower <i>Z</i> by 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-5",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does rubidium-82 become?",
+   "stimulus": "nuclear-equations-s2",
+   "options": [
+    "<sup>82</sup><sub>38</sub>Sr",
+    "<sup>81</sup><sub>36</sub>Kr",
+    "<sup>78</sup><sub>35</sub>Br",
+    "<sup>82</sup><sub>36</sub>Kr"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "37 = 36 + (+1).",
+    "options": [
+     "That would be beta decay, where <i>Z</i> rises by 1.",
+     "A positron has a mass number of 0, so 82 stays.",
+     "That would be alpha decay.",
+     "Right: a proton turned into a neutron: <i>Z</i> falls by 1."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-6",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compared with the atom before, what is different in the nucleus of a fluorine-18 atom after its decay?",
+   "stimulus": "nuclear-equations-s2",
+   "options": [
+    "One proton more and one neutron fewer",
+    "One proton fewer and one neutron more",
+    "One electron fewer and the same particles",
+    "One proton fewer and the same number of neutrons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The number of particles in the nucleus stays at 18.",
+    "options": [
+     "That is beta decay.",
+     "Right: it is now oxygen-18.",
+     "There are no electrons stored in a nucleus.",
+     "Then the mass number would drop to 17."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-7",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A photon of green light has an energy of 2.3 eV. How many times as much energy does one of the 511 keV photons carry?",
+   "stimulus": "nuclear-equations-s2",
+   "why": {
+    "correct": "$\\frac{511{,}000\\ \\text{eV}}{2.3\\ \\text{eV}} = 2.2 \\times 10^5$. This is why such photons pass out of the body and can be detected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      511000,
+      2.3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "times",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        511,
+        2.3
+       ]
+      },
+      "why": "Convert first: 511 keV is 511,000 eV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-8",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation describes the more common decay?",
+   "stimulus": "nuclear-equations-s3",
+   "options": [
+    "<sup>40</sup><sub>19</sub>K → <sup>40</sup><sub>20</sub>Ca + <sup>0</sup><sub>1</sub>e",
+    "<sup>40</sup><sub>19</sub>K + <sup>0</sup><sub>−1</sub>e → <sup>40</sup><sub>20</sub>Ca",
+    "<sup>40</sup><sub>19</sub>K → <sup>40</sup><sub>18</sub>Ar + <sup>0</sup><sub>1</sub>e",
+    "<sup>40</sup><sub>19</sub>K → <sup>40</sup><sub>20</sub>Ca + <sup>0</sup><sub>−1</sub>e"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check both rows of numbers.",
+    "options": [
+     "The lower numbers do not add up: 19 on the left and 21 on the right.",
+     "19 − 1 = 18, which is argon.",
+     "This balances, but it gives argon, the rarer product.",
+     "Right: <i>Z</i> goes up by 1, so a beta particle leaves."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-9",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most of the argon-40 forms by electron capture. Which equation shows it?",
+   "stimulus": "nuclear-equations-s3",
+   "options": [
+    "<sup>40</sup><sub>19</sub>K → <sup>40</sup><sub>18</sub>Ar + <sup>0</sup><sub>−1</sub>e",
+    "<sup>40</sup><sub>19</sub>K + <sup>0</sup><sub>−1</sub>e → <sup>40</sup><sub>18</sub>Ar",
+    "<sup>40</sup><sub>19</sub>K → <sup>36</sup><sub>17</sub>Cl + <sup>4</sup><sub>2</sub>He",
+    "<sup>40</sup><sub>20</sub>Ca → <sup>40</sup><sub>18</sub>Ar + 2 <sup>0</sup><sub>1</sub>e"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Electron capture and positron emission give the same product.",
+    "options": [
+     "The lower numbers give 19 and 17. The electron belongs on the left.",
+     "Right: the electron goes in on the left.",
+     "That is alpha decay and does not give argon.",
+     "This starts from calcium, not potassium."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-10",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Potassium in food makes your body slightly radioactive. Can boiling the food change that?",
+   "stimulus": "nuclear-equations-s3",
+   "options": [
+    "No, because heat acts on electrons and not on the nucleus",
+    "No, because potassium-40 boils at a much higher temperature",
+    "Yes, because heat speeds up reactions of all kinds",
+    "Yes, because the potassium ions lose an electron when heated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chemical energies are about a million times smaller than nuclear ones.",
+    "options": [
+     "Right: decay does not depend on temperature or on chemical bonds.",
+     "Even as a gas it would decay at the same rate.",
+     "That holds for chemical reactions. A nucleus does not feel it.",
+     "K<sup>+</sup> has already lost one, and it does not touch the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-11",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a beta particle?",
+   "options": [
+    "A fast electron from the outer shell of an atom",
+    "A fast electron from the nucleus",
+    "A helium nucleus with a charge of 2+",
+    "A photon with a very short wavelength"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It did not exist in the nucleus before. It is made in the decay.",
+    "options": [
+     "That would be ordinary ionization.",
+     "Right: it forms when a neutron turns into a proton.",
+     "That is an alpha particle.",
+     "That is a gamma ray."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-12",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nucleus of radon-222 (<i>Z</i> = 86) goes through three alpha decays and two beta decays. What is the atomic number of the product?",
+   "why": {
+    "correct": "$86 - 3 \\times 2 + 2 \\times 1 = 82$. It is lead. Its mass number is $222 - 12 = 210$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        86,
+        6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "Beta decay raises <i>Z</i> by 1 each time."
+     },
+     {
+      "value": 80,
+      "why": "That counts the alpha decays alone. The two beta decays add 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-13",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hospital makes fluorine-18 by firing protons at water with oxygen-18 in it. What else comes out of the reaction <sup>18</sup><sub>8</sub>O + <sup>1</sup><sub>1</sub>p → <sup>18</sup><sub>9</sub>F + ?",
+   "options": [
+    "An electron",
+    "A positron",
+    "A neutron",
+    "An alpha particle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two rows on the left add up to 19 and 9.",
+    "options": [
+     "That would need 0 on top and −1 below.",
+     "That would need 0 on top and +1 below.",
+     "Right: 19 − 18 = 1 on top and 9 − 9 = 0 below.",
+     "That would need 4 on top and 2 below."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-14",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Element 116 was made by firing calcium-48 (<i>Z</i> = 20) at curium-248 (<i>Z</i> = 96). The new nucleus was livermorium-293. How many neutrons were given off?",
+   "why": {
+    "correct": "On top: $48 + 248 = 296$, and $296 - 293 = 3$. Below: $20 + 96 = 116$, so no protons were lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        48,
+        248
+       ]
+      },
+      293
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        293,
+        248
+       ]
+      },
+      "why": "The mass number of calcium counts too: 48 + 248."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-15",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which decays leave the mass number unchanged? Select all that apply.",
+   "options": [
+    "Gamma emission",
+    "Alpha decay",
+    "Electron capture",
+    "Beta decay",
+    "Two alpha decays in a row",
+    "Alpha decay and then beta decay"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Only a loss of protons or neutrons changes it.",
+    "options": [
+     "Right: a photon has neither mass number nor charge.",
+     "Not right: it falls by 4.",
+     "Right: a proton becomes a neutron.",
+     "Right: a neutron becomes a proton.",
+     "Not right: it falls by 8.",
+     "Not right: it falls by 4 in the first step."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-16",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Technetium-99m drops to technetium-99 and gives off a gamma ray. What changes? Select all that apply.",
+   "options": [
+    "The charge of the nucleus",
+    "The energy of the nucleus",
+    "The element",
+    "The number of neutrons",
+    "The number of protons"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Like an atom that drops to a lower level, but in the nucleus.",
+    "options": [
+     "Not right: a photon carries no charge.",
+     "Right: the m stands for metastable: a nucleus stuck in an excited state.",
+     "Not right: the same number of protons means the same element.",
+     "Not right: it stays at 56.",
+     "Not right: it stays at 43."
+    ]
+   }
+  },
+  {
+   "id": "gch-nuclear-equations-17",
+   "unit": "nuclear-chemistry",
+   "topic": "nuclear-equations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare how the three classic kinds of radiation pass through matter. Complete the statement.",
+   "why": {
+    "correct": "A large charge means many collisions and a short path."
+   },
+   "specific": {
+    "frame": "___ particles are stopped by a sheet of paper. ___ particles need a few millimeters of aluminum. ___ rays need thick lead or concrete.",
+    "slots": {
+     "a": {
+      "label": "Paper",
+      "options": [
+       "Alpha",
+       "Beta",
+       "Gamma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beta particles are light and fast and go through paper.",
+       "2": "Photons of this energy go through much more than paper."
+      }
+     },
+     "b": {
+      "label": "Aluminum",
+      "options": [
+       "Beta",
+       "Alpha",
+       "Gamma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They stop much sooner.",
+       "2": "They go through a few millimeters of aluminum easily."
+      }
+     },
+     "c": {
+      "label": "Lead or concrete",
+      "options": [
+       "Gamma",
+       "Alpha",
+       "Beta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Paper is enough.",
+       "2": "Thin metal is enough."
+      }
+     }
+    },
+    "model": "Alpha particles are stopped by a sheet of paper. Beta particles need a few millimeters of aluminum. Gamma rays need thick lead or concrete."
+   }
+  }
+ ]
+}
