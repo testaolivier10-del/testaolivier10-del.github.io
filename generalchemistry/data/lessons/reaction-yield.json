@@ -1,0 +1,68 @@
+{
+ "topic": "reaction-yield",
+ "hook": "A drug company needs one ton of a medicine. The recipe has eight steps, and each one works at 80%. If the chemists plan for one ton of starting material, they will end up with only about 17% of the product they hoped for. Knowing the yield decides how much to buy.",
+ "prereq": [
+  {
+   "q": "5.0 mol of A and 6.0 mol of B react by A + 2 B → C. How much C can form?",
+   "options": [
+    "3.0 mol",
+    "5.0 mol",
+    "6.0 mol"
+   ],
+   "correct": 0,
+   "why": "B limits: 6.0 divided by 2 is 3.0.",
+   "review": "limiting-reactants"
+  },
+  {
+   "q": "How do you go from moles of product to grams?",
+   "options": [
+    "Multiply by its molar mass",
+    "Divide by its molar mass",
+    "Multiply by its coefficient"
+   ],
+   "correct": 0,
+   "why": "Grams per mole times moles gives grams.",
+   "review": "mole-ratios"
+  }
+ ],
+ "figure": {
+  "figure": "reaction-yield-crystals",
+  "caption": "The equation promised 12.56 g. The balance showed 10.3 g. The rest was made but not collected."
+ },
+ "chain": [
+  {
+   "cause": "The limiting reactant runs out",
+   "effect": "the most that can form is fixed: the theoretical yield"
+  },
+  {
+   "cause": "Some product is lost and some reactant goes elsewhere",
+   "effect": "you collect less: the actual yield"
+  },
+  {
+   "cause": "Each step works only on what the last one left",
+   "effect": "yields of steps multiply"
+  }
+ ],
+ "ideas": [
+  "Percent yield = actual ÷ theoretical × 100%. Both in the same unit, both for the <b>same product</b>.",
+  "Find the limiting reactant before the theoretical yield.",
+  "To plan for a loss, <b>divide</b> what you need by the yield.",
+  "For steps in a row, multiply the yields as fractions.",
+  "Above 100% means the product is wet or not pure."
+ ],
+ "misconception": {
+  "wrong": "A 70% yield means that 30% of the atoms were destroyed.",
+  "right": "No atoms are lost. They are in the excess reactant, in other products, in the solution, or on the filter paper."
+ },
+ "check": [
+  "gch-reaction-yield-1",
+  "gch-reaction-yield-2",
+  "gch-reaction-yield-3",
+  "gch-reaction-yield-4",
+  "gch-reaction-yield-9",
+  "gch-reaction-yield-10",
+  "gch-reaction-yield-11",
+  "gch-reaction-yield-14"
+ ],
+ "summary": "The theoretical yield is what the limiting reactant could make. The actual yield is what you weigh. Their ratio is the percent yield. In a series of steps the yields multiply, so small losses add up fast."
+}

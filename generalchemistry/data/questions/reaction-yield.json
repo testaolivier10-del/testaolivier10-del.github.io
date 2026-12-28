@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "reaction-yield-s1": {
+   "kind": "quantitative",
+   "title": "Growing blue crystals",
+   "text": "Students dissolve black copper(II) oxide in sulfuric acid and let blue crystals grow: CuO + H<sub>2</sub>SO<sub>4</sub> + 4 H<sub>2</sub>O → CuSO<sub>4</sub>·5H<sub>2</sub>O. The acid and water are in excess. Molar masses: CuO 79.55 g/mol and CuSO<sub>4</sub>·5H<sub>2</sub>O 249.68 g/mol.",
+   "invented": true,
+   "table": {
+    "caption": "Three batches of crystals (invented data for practice)",
+    "cols": [
+     "Batch",
+     "CuO used (g)",
+     "Crystals weighed (g)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.00",
+      "5.10"
+     ],
+     [
+      "2",
+      "3.00",
+      "9.80"
+     ],
+     [
+      "3",
+      "5.00",
+      "11.3"
+     ]
+    ]
+   }
+  },
+  "reaction-yield-s2": {
+   "kind": "quantitative",
+   "title": "A metal for aircraft",
+   "text": "Titanium is made by heating its chloride with magnesium: TiCl<sub>4</sub> + 2 Mg → Ti + 2 MgCl<sub>2</sub>. One run uses 500 kg of TiCl<sub>4</sub> and 100 kg of Mg, and gives 88.0 kg of titanium.",
+   "invented": true,
+   "table": {
+    "caption": "Molar masses (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "TiCl<sub>4</sub>",
+      "189.7"
+     ],
+     [
+      "Mg",
+      "24.31"
+     ],
+     [
+      "Ti",
+      "47.87"
+     ]
+    ]
+   }
+  },
+  "reaction-yield-s3": {
+   "kind": "quantitative",
+   "title": "Three steps to a drug",
+   "text": "A drug is made in three steps, one after the other. In each step, 1 mol of starting material can give 1 mol of product.",
+   "invented": true,
+   "table": {
+    "caption": "Yield of each step (invented data for practice)",
+    "cols": [
+     "Step",
+     "Percent yield"
+    ],
+    "rows": [
+     [
+      "1",
+      "92%"
+     ],
+     [
+      "2",
+      "64%"
+     ],
+     [
+      "3",
+      "85%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-reaction-yield-1",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the theoretical yield of a reaction?",
+   "options": [
+    "The mass of product that you collect in the lab",
+    "The total mass of the reactants you mixed",
+    "The share of the product that is pure",
+    "The most product the limiting reactant could make"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Theoretical is calculated. Actual is weighed.",
+    "options": [
+     "That is the actual yield.",
+     "Some of that mass may be excess reactant, and some may leave in another product.",
+     "That describes the quality of the product, not how much could form.",
+     "Right: it comes from the balanced equation, before you weigh anything."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-2",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the theoretical yield of crystals for batch 1?",
+   "stimulus": "reaction-yield-s1",
+   "why": {
+    "correct": "$\\frac{2.00 \\text{ g CuO}}{79.55 \\text{ g/mol}} = 0.02514 \\text{ mol}$. The ratio is 1 to 1: $0.02514 \\text{ mol} \\times 249.68 \\text{ g/mol} = 6.28 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        2,
+        "CuO"
+       ]
+      },
+      "CuSO4.5H2O"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4.01,
+      "why": "That leaves out the five waters. They are part of the crystal and are weighed with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-3",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the percent yield of batch 1?",
+   "stimulus": "reaction-yield-s1",
+   "why": {
+    "correct": "$\\frac{5.10 \\text{ g}}{6.28 \\text{ g}} \\times 100 \\% = 81.2 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5.1,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          2,
+          "CuO"
+         ]
+        },
+        "CuSO4.5H2O"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 123.1,
+      "why": "That is upside down. The actual yield goes on top."
+     },
+     {
+      "value": 255,
+      "why": "You compared the crystals with the CuO. Compare them with the theoretical yield."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-4",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Batch 2 gives a percent yield of 104%. What is the most likely reason?",
+   "stimulus": "reaction-yield-s1",
+   "options": [
+    "The students used more acid than in batch 1",
+    "Some crystals stayed behind in the solution",
+    "The reaction made more copper than it started with",
+    "The crystals were still wet when they were weighed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No reaction gives more than the theoretical yield. A number above 100% points to something else on the balance.",
+    "options": [
+     "The acid is in excess anyway. CuO sets the yield.",
+     "That would make the yield too low.",
+     "Atoms are not created. A yield over 100% means the solid is not pure and dry.",
+     "Right: extra water adds mass that is not product."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-5",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which batch turned the smallest share of its copper into collected crystals?",
+   "stimulus": "reaction-yield-s1",
+   "options": [
+    "Batches 1 and 3 are tied",
+    "Batch 1",
+    "Batch 2",
+    "Batch 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The biggest mass of crystals is not the best yield. Compare each with what was possible.",
+    "options": [
+     "Work them out: 81% and 72%.",
+     "Its percent yield is 81%.",
+     "Its percent yield came out at 104%, the highest.",
+     "Right: 5.00 g of CuO could give 15.7 g, so 11.3 g is 72%."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-6",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reactant is limiting?",
+   "stimulus": "reaction-yield-s2",
+   "options": [
+    "Mg: 4110 mol, and half of that is less than 2640",
+    "TiCl<sub>4</sub>: 2640 mol, which is less than 4110",
+    "TiCl<sub>4</sub>: it has the larger molar mass, 189.7",
+    "Mg: it has the smaller mass, 100 kg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "500,000 g / 189.7 g/mol = 2640 mol and 100,000 g / 24.31 g/mol = 4110 mol.",
+    "options": [
+     "Right: 4110/2 is 2057, below the 2640 mol of TiCl<sub>4</sub>.",
+     "Each TiCl<sub>4</sub> takes two Mg, so divide 4110 by 2 before you compare.",
+     "Molar mass alone does not decide.",
+     "It does limit, but not for this reason. Compare moles with coefficients."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-7",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the theoretical yield of titanium, in kg?",
+   "stimulus": "reaction-yield-s2",
+   "why": {
+    "correct": "$\\frac{100000 \\text{ g}}{24.31 \\text{ g/mol}} = 4114 \\text{ mol Mg}$. Then $4114 \\text{ mol Mg} \\times \\frac{1 \\text{ mol Ti}}{2 \\text{ mol Mg}} \\times 47.87 \\text{ g/mol} = 98500 \\text{ g}$, or 98.5 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "molarMass",
+         "args": [
+          "Ti"
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "molarMass",
+           "args": [
+            "Mg"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 126.2,
+      "why": "That comes from the TiCl<sub>4</sub>, which is in excess."
+     },
+     {
+      "value": 196.9,
+      "why": "Two moles of Mg make one mole of Ti."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-8",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the percent yield of the run?",
+   "stimulus": "reaction-yield-s2",
+   "why": {
+    "correct": "$\\frac{88.0 \\text{ kg}}{98.5 \\text{ kg}} \\times 100 \\% = 89.4 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      88,
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "molarMass",
+           "args": [
+            "Ti"
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            {
+             "fn": "molarMass",
+             "args": [
+              "Mg"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "value": 69.7,
+      "why": "That uses the yield the TiCl<sub>4</sub> could give. The limiting reactant is Mg."
+     },
+     {
+      "value": 88,
+      "why": "The theoretical yield is 98.5 kg, not 100 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-9",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the overall yield, as a percent?",
+   "stimulus": "reaction-yield-s3",
+   "why": {
+    "correct": "$0.92 \\times 0.64 \\times 0.85 = 0.500$, or 50.0%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.92,
+      0.64,
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 80.33,
+      "why": "That is the average of the three. Each step works only on what the last one left, so multiply."
+     },
+     {
+      "value": 64,
+      "why": "The lowest step limits you further, but the other two also lose some."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-10",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The chemists need 0.200 mol of the drug. How many moles of starting material should they use?",
+   "stimulus": "reaction-yield-s3",
+   "why": {
+    "correct": "Half is lost along the way, so start with more: $\\frac{0.200 \\text{ mol}}{0.500} = 0.400 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      {
+       "fn": "mul",
+       "args": [
+        0.92,
+        0.64,
+        0.85
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "You multiplied. You need more starting material than product, so divide by the yield."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-11",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team can raise one step by 10 percentage points. Which one helps the overall yield most?",
+   "stimulus": "reaction-yield-s3",
+   "options": [
+    "Step 2, because its yield is the lowest",
+    "Step 3, because it comes last",
+    "Any step, because the gain is the same",
+    "Step 1, because its yield is the highest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The overall yield is a product. Ten points added to the smallest factor is the largest relative gain.",
+    "options": [
+     "Right: 74/64 is a gain of 16%. The same 10 points add less to a larger number.",
+     "The order does not matter when you multiply.",
+     "It would be the same if the three yields were equal.",
+     "It is at 92%, so there is no room for 10 more points."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-12",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The reaction 2 SO<sub>2</sub> + O<sub>2</sub> → 2 SO<sub>3</sub> runs with a 94.0% yield. What mass of SO<sub>3</sub> do you get from 128 g of SO<sub>2</sub> and excess O<sub>2</sub>?",
+   "why": {
+    "correct": "$\\frac{128 \\text{ g}}{64.06 \\text{ g/mol}} = 1.998 \\text{ mol}$. Theoretical: $1.998 \\text{ mol} \\times 80.06 \\text{ g/mol} = 160 \\text{ g}$. Actual: $0.940 \\times 160 \\text{ g} = 150 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.94,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          128,
+          "SO2"
+         ]
+        },
+        "SO3"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the theoretical yield. Take 94.0% of it."
+     },
+     {
+      "value": 170.2,
+      "why": "You divided by 0.940. The actual yield is smaller than the theoretical one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-13",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Benzene is turned into nitrobenzene: C<sub>6</sub>H<sub>6</sub> + HNO<sub>3</sub> → C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub> + H<sub>2</sub>O. The yield is 85.0%. What mass of benzene do you need to collect 200 g of nitrobenzene?",
+   "why": {
+    "correct": "You must aim for a theoretical yield of $\\frac{200 \\text{ g}}{0.850} = 235.3 \\text{ g}$. That is $\\frac{235.3 \\text{ g}}{123.11 \\text{ g/mol}} = 1.911 \\text{ mol}$, and $1.911 \\text{ mol} \\times 78.11 \\text{ g/mol} = 149 \\text{ g}$ of benzene."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          200,
+          "C6H5NO2"
+         ]
+        },
+        "C6H6"
+       ]
+      },
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 126.9,
+      "why": "That is enough only if the yield is 100%. Divide by 0.850."
+     },
+     {
+      "value": 107.9,
+      "why": "You multiplied by 0.850. You need extra benzene, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-14",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sodium hydrogen carbonate breaks down when heated: 2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>. You heat 10.0 g and the solid left weighs 7.05 g, still falling. What percent of the NaHCO<sub>3</sub> has reacted? The gases H<sub>2</sub>O and CO<sub>2</sub> escape.",
+   "why": {
+    "correct": "If all of it reacted: $\\frac{10.0 \\text{ g}}{84.01 \\text{ g/mol}} = 0.1190 \\text{ mol}$, which gives 0.0595 mol each of H<sub>2</sub>O and CO<sub>2</sub>, or $0.0595 \\text{ mol} \\times ( 18.02 + 44.01 ) \\text{ g/mol} = 3.69 \\text{ g}$ of gas. So far 2.95 g has gone: $\\frac{2.95 \\text{ g}}{3.69 \\text{ g}} \\times 100 \\% = 79.9 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        7.05
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            10,
+            "NaHCO3"
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "molarMass",
+           "args": [
+            "H2O"
+           ]
+          },
+          {
+           "fn": "molarMass",
+           "args": [
+            "CO2"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 29.5,
+      "why": "That is the share of the mass that left. Even when all of it has reacted, only 3.69 g of 10.0 g leaves as gas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-15",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two groups run the same reaction. Group X uses twice as much of the limiting reactant as group Y, and both get a 70% yield. What is true?",
+   "options": [
+    "Group Y has the lower theoretical yield per gram",
+    "Group X collects twice as much product",
+    "The two groups collect the same mass",
+    "Group X wasted a smaller share of its product"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Percent yield is a share. The amount you collect also depends on how much you started with.",
+    "options": [
+     "Per gram of reactant, the theoretical yield is the same.",
+     "Right: 70% of a theoretical yield that is twice as large.",
+     "The percent is the same, but it is taken of different amounts.",
+     "Both missed 30% of what was possible."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-yield-16",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A furnace makes calcium oxide: CaCO<sub>3</sub> → CaO + CO<sub>2</sub>. From 250 g of CaCO<sub>3</sub> (100.09 g/mol) you collect 126 g of CaO (56.08 g/mol). Write the setup for the percent yield. Then give the number.",
+   "why": {
+    "correct": "Theoretical: $\\frac{250 \\text{ g}}{100.09 \\text{ g/mol}} \\times 56.08 \\text{ g/mol} = 140.1 \\text{ g}$. Percent yield: $\\frac{126 \\text{ g}}{140.1 \\text{ g}} \\times 100 \\% = 90.0 \\%$."
+   },
+   "setup": {
+    "answer": "126 g / (250 g / (100.09 g/mol) * 56.08 g/mol) * 100",
+    "mistakes": [
+     {
+      "expr": "126 / 250 * 100",
+      "why": "Compare the CaO with the CaO that could form, not with the CaCO<sub>3</sub>. Part of the CaCO<sub>3</sub> leaves as CO<sub>2</sub>."
+     },
+     {
+      "expr": "250 / 100.09 * 56.08 / 126 * 100",
+      "why": "That is upside down. The actual yield goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       126,
+       {
+        "fn": "grams",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           250,
+           "CaCO3"
+          ]
+         },
+         "CaO"
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-reaction-yield-17",
+   "unit": "stoichiometry",
+   "topic": "reaction-yield",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would make a measured percent yield too low? Select all that apply.",
+   "options": [
+    "Some product stays dissolved when you filter",
+    "Part of the limiting reactant goes into a side reaction",
+    "The product is weighed before it is dry",
+    "More of the excess reactant is added at the start",
+    "The product contains some unreacted solid"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Lost product lowers the yield. Anything extra on the balance raises it.",
+    "options": [
+     "Right: it was made but not collected.",
+     "Right: it makes something else.",
+     "Water adds mass, so the yield looks too high.",
+     "The theoretical yield does not depend on it.",
+     "Extra solid adds mass, so the yield looks too high."
+    ]
+   }
+  }
+ ]
+}

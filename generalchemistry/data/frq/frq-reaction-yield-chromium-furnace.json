@@ -1,0 +1,234 @@
+{
+ "id": "frq-reaction-yield-chromium-furnace",
+ "type": "problem",
+ "points": 9,
+ "title": "A chromium furnace, from ore to metal",
+ "units": [
+  "stoichiometry"
+ ],
+ "topics": [
+  "balancing-equations",
+  "limiting-reactants",
+  "reaction-yield"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One run of a furnace",
+  "invented": true,
+  "text": "A plant makes chromium by heating chromium(III) oxide with silicon. The products are chromium and silicon dioxide. The ore is 84.0% `Cr2O3` by mass, and the rest of it does not react. The run is invented for practice.",
+  "table": {
+   "caption": "One run (invented data for practice)",
+   "cols": [
+    "Item",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Ore loaded",
+     "50.0 kg"
+    ],
+    [
+     "Silicon loaded",
+     "12.0 kg"
+    ],
+    [
+     "Chromium collected",
+     "25.3 kg"
+    ],
+    [
+     "Molar masses (g/mol)",
+     "`Cr2O3` 151.99, Si 28.09, Cr 52.00"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "Write the balanced equation for the reaction, with the smallest whole numbers.",
+   "rubric": [
+    {
+     "point": "2 Cr<sub>2</sub>O<sub>3</sub> + 3 Si → 4 Cr + 3 SiO<sub>2</sub>",
+     "accept": [
+      "state symbols are not needed"
+     ]
+    }
+   ],
+   "sample": "Oxygen comes in 3s and 2s, so use 6: 2 Cr<sub>2</sub>O<sub>3</sub> + 3 Si → 4 Cr + 3 SiO<sub>2</sub>. Each side has 4 Cr, 6 O and 3 Si."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Which reactant is limiting? Show the comparison.",
+   "rubric": [
+    {
+     "point": "42.0 kg of the ore is Cr<sub>2</sub>O<sub>3</sub>, which is 276 mol.",
+     "accept": [
+      "50.0 kg × 0.840 = 42.0 kg, then divided by 151.99 g/mol"
+     ]
+    },
+    {
+     "point": "12.0 kg of Si is 427 mol.",
+     "accept": [
+      "427 mol"
+     ]
+    },
+    {
+     "point": "Cr<sub>2</sub>O<sub>3</sub> limits, because 276/2 = 138 is less than 427/3 = 142.",
+     "accept": [
+      "414 mol of Si are needed for 276 mol of Cr<sub>2</sub>O<sub>3</sub>, and 427 mol are there"
+     ]
+    }
+   ],
+   "sample": "The ore holds $50.0 \\text{ kg} \\times 0.840 = 42.0 \\text{ kg}$ of Cr<sub>2</sub>O<sub>3</sub>: $\\frac{42000 \\text{ g}}{151.99 \\text{ g/mol}} = 276 \\text{ mol}$. Silicon: $\\frac{12000 \\text{ g}}{28.09 \\text{ g/mol}} = 427 \\text{ mol}$. Divided by the coefficients, these are 138 and 142. The smaller one is Cr<sub>2</sub>O<sub>3</sub>, so it limits."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the theoretical yield of chromium, in kg.",
+   "rubric": [
+    {
+     "point": "Uses 4 mol of Cr for 2 mol of Cr<sub>2</sub>O<sub>3</sub>, giving 553 mol of Cr.",
+     "accept": [
+      "2 mol Cr for each mol of Cr<sub>2</sub>O<sub>3</sub>"
+     ]
+    },
+    {
+     "point": "28.7 kg",
+     "accept": [
+      "28.7 to 28.8 kg"
+     ]
+    }
+   ],
+   "sample": "$276.3 \\text{ mol} \\times \\frac{4 \\text{ mol Cr}}{2 \\text{ mol Cr}_{2}\\text{O}_{3}} \\times 52.00 \\text{ g/mol} = 28700 \\text{ g}$, or 28.7 kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "grams",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           {
+            "fn": "moles",
+            "args": [
+             42000,
+             "Cr2O3"
+            ]
+           }
+          ]
+         },
+         "Cr"
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 34.2,
+       "why": "That treats the whole ore as Cr<sub>2</sub>O<sub>3</sub>. Only 84.0% of it is."
+      },
+      {
+       "value": 14.37,
+       "why": "Each Cr<sub>2</sub>O<sub>3</sub> holds two chromium atoms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Find the percent yield.",
+   "rubric": [
+    {
+     "point": "88.0%, or the collected 25.3 kg divided by the answer to part c.",
+     "accept": [
+      "88%"
+     ]
+    }
+   ],
+   "sample": "$\\frac{25.3 \\text{ kg}}{28.74 \\text{ kg}} \\times 100 \\% = 88.0 \\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       25.3,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "grams",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             {
+              "fn": "moles",
+              "args": [
+               42000,
+               "Cr2O3"
+              ]
+             }
+            ]
+           },
+           "Cr"
+          ]
+         },
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 50.6,
+       "why": "Compare the chromium with the chromium that could form, not with the ore."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "An engineer suggests adding 5 kg more silicon to raise the yield. Say what this does to the theoretical yield, and give one reason why the actual yield is below it.",
+   "rubric": [
+    {
+     "point": "The theoretical yield does not change, because silicon is already in excess.",
+     "accept": [
+      "Cr<sub>2</sub>O<sub>3</sub> limits, so more Si makes no more Cr"
+     ]
+    },
+    {
+     "point": "A valid reason: some metal stays in the furnace or the slag, some oxide does not react, or a side reaction uses some of it.",
+     "accept": [
+      "any sensible loss of product or incomplete reaction"
+     ]
+    }
+   ],
+   "sample": "The theoretical yield stays at 28.7 kg, because Cr<sub>2</sub>O<sub>3</sub> is limiting and silicon is already in excess. The actual yield is lower because, for example, some chromium stays trapped in the melted SiO<sub>2</sub> and is not collected."
+  }
+ ]
+}
