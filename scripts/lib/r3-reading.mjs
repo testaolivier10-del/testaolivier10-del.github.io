@@ -129,6 +129,12 @@ export function r3Reading(html, { key, rel }) {
   const linkEls = [...pillEls, ...actEls.filter((el) => /^<a\b/.test(el) && /\bbk-btn\b/.test(el))];
   const small = actEls.filter((el) => !linkEls.includes(el));
   const isPractice = (el) => /practi|quiz|questions/i.test(label(el));
+  /* "Practice this lesson" opens the topic's questions; it used to open the lesson (owner 2026-12-27). The side card
+     keeps the lesson link, by its own name (assets/course/read-toggle.js reads it for the Interactive switch). */
+  const topicId = (rel.match(/(?:^|\/)notes\/([^/]+)\.html$/) || [])[1];
+  const lessonAt = topicId ? linkEls.findIndex((el) => /practice this lesson/i.test(label(el)) && /(?:lessons|mechanisms)\//.test(hrefOf(el))) : -1;
+  const lessonHref = lessonAt < 0 ? '' : hrefOf(linkEls[lessonAt]);
+  if (lessonHref) linkEls[lessonAt] = linkEls[lessonAt].replace(/href="[^"]*"/, `href="../practice.html?topic=${topicId}"`);
   const primary = linkEls.find(isPractice) || linkEls[0] || null;
   const rest = linkEls.filter((el) => el !== primary);
   const isHome = (el) => /course home$/i.test(label(el));
@@ -179,7 +185,8 @@ ${links}
     if (review) {
       const go = review[2];
       cards.push(`<div class="r3-side-card navy"><p class="k">Check your understanding</p><p class="h">${label(go).replace(/\s*→$|&rarr;$/, '').trim()}</p><p>${review[1].trim()}</p><a class="r3-side-go" href="${hrefOf(go)}">${label(go).replace(/&rarr;|→/g, '').trim()} &rarr;</a></div>`);
-    } else if (prac) cards.push(`<div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="${hrefOf(prac)}">${label(prac)} &rarr;</a></div>`);
+    } else if (lessonHref) cards.push(`<div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="${lessonHref}">Interactive lesson &rarr;</a></div>`);
+    else if (prac) cards.push(`<div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="${hrefOf(prac)}">${label(prac)} &rarr;</a></div>`);
     if (reader) cards.push(`<div class="r3-side-card"><p class="k">In the reader</p><p>Open this chapter in the interactive reader for five questions drawn from the bank.</p><a class="r3-side-go" href="${hrefOf(reader)}">Open in the reader &rarr;</a></div>`);
     if (toolsM) cards.push(`<div class="r3-side-card r3-side-tools">${toolsM[0].replace('class="chapter-tools"', 'class="chapter-tools r3-tools-copy"')}</div>`);
     if (cards.length) side = `\n  <aside class="r3-side" aria-label="Practice and reading">${cards.join('')}</aside>`;

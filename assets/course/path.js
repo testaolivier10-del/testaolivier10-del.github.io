@@ -364,12 +364,7 @@
       var by = {};
       st.forEach(function(s){ var g = s.cu || 0; if(!by[g]){ by[g] = { cu: g, stops: [] }; out.push(by[g]); } by[g].stops.push(s); });
       var cus = courseUnits();
-      // The header: number, "Unit n · x to y% of the exam", name, and "n topics" or "k of n topics" (skills are
-      // skills, not topics, unless a unit has nothing else). scripts/lib/r3-home.mjs paints the same header first.
-      out.forEach(function(g){ var u = U[cus[g.cu].u], ts = g.stops.filter(function(s){ return s.kind === 'topic'; }), tt = ts.filter(function(s){ return !isSkill(BY[s.id]); }); if(!tt.length) tt = ts;
-        var dn = tt.filter(function(s){ return s.state === 'done'; }).length, m = /^(?:Unit|Chapter) (\d+)$/.exec(u.label);
-        g.n = String(m ? +m[1] : g.cu + 1).padStart(2, '0'); g.k = u.label + (u.w ? ' · ' + u.w + ' of the exam' : ''); g.t = u.title || u.label;
-        g.c = (dn ? dn + ' of ' : '') + tt.length + ' topic' + (tt.length > 1 ? 's' : ''); g.p = tt.length ? dn / tt.length : 0; g.short = u.label; });
+      out.forEach(function(g){ var u = U[cus[g.cu].u]; g.k = g.short = u.label; g.t = u.title || u.label; });
     }
     var gi = 0; out.forEach(function(g, k){ g.id = 'lpu-' + k; g.stops.forEach(function(s){ s.gi = gi++; }); });
     return out;
@@ -383,54 +378,103 @@
     return k === 'mix' ? ICON.bolt : k === 'review' ? ICON.review : k === 'test' ? ICON.flag : k === 'frq' ? ICON.pen : ICON.trophy;
   }
 
-  /* ---------- drawing one unit's stretch of the path ----------
-     Each unit is a <details> section on the course home; its stops are drawn when it is open (an open section has
-     a width to draw into). The wave runs on across sections (the phase is the stop's place in the whole path). */
+  /* ---------- drawing the path ----------
+     One trail (owner 2026-12-27, docs/guided-path.md "Short path and All topics"): the last finished stop, the
+     current one and the next four; "See full path" draws every stop, with a label where each unit starts. The wave
+     follows each stop's place in the whole path. */
   var SEL = null, GS = [], NOWG = -1, PICKED = false, CDUE = {};
-  function avgBefore(g, i){ var t = 0, n = 0; for(var j = 0; j < i; j++){ var x = g.stops[j]; if(x.kind !== 'topic') continue; var m = mastery(x.id); if(m != null){ t += m; n++; } } return n ? Math.round(t / n) : null; }
+  function avgBefore(s){ var g = GS[groupOf(s.key)], i = g ? g.stops.indexOf(s) : 0, t = 0, n = 0; for(var j = 0; j < i; j++){ var x = g.stops[j]; if(x.kind !== 'topic') continue; var m = mastery(x.id); if(m != null){ t += m; n++; } } return n ? Math.round(t / n) : null; }
   /* shapes as well as colours (docs/design-pass-2026-12.md) */
   function legendHTML(){ var ck = sm(ICON.check, 11), up = sm(ICON.up, 11); return '<p class="lp-key"><span><i style="background:#2E8B57">' + ck + '</i>Strong 80%+</span><span><i style="background:#D99A0B">' + ck + '</i>Okay</span><span><i style="background:#D9534F">' + up + '</i>Needs work</span><span><i style="background:#7C8796"></i>No questions yet</span></p>'; }
   function anyScore(){ return GS.some(function(g){ return g.stops.some(function(s){ var t = s.kind === 'topic' ? s.id : s.tid; return t && mastery(t) != null; }); }); }
-  function trackHTML(g, k, W){
+  function trackHTML(g, W){
     var wide = W >= 560, gap = wide ? 104 : 96, top = 64, n = g.stops.length, H = top + (n - 1) * gap + 70, amp = Math.min(170, W * 0.26);
     var pts = g.stops.map(function(s, i){ var j = s.gi; return wide ? [Math.round(W / 2 + amp * Math.sin(j * 0.78)), top + i * gap] : [Math.round(52 + 22 * Math.sin(j * 0.9)), top + i * gap]; });
     var d = function(a, b, lead, tail){ var s = ''; for(var i = a; i <= b; i++){ var p = pts[i]; if(i === a) s += lead ? 'M' + p[0] + ' 0 L' + p[0] + ' ' + p[1] : 'M' + p[0] + ' ' + p[1]; else { var q = pts[i - 1], m = (q[1] + p[1]) / 2; s += ' C' + q[0] + ' ' + m + ' ' + p[0] + ' ' + m + ' ' + p[0] + ' ' + p[1]; } } if(tail) s += ' L' + pts[b][0] + ' ' + H; return s; };
-    var first = g.stops[0].gi, last = g.stops[n - 1].gi, nowG = NOWG, reach = nowG < 0 ? n - 1 : nowG > last ? n - 1 : nowG >= first ? nowG - first : -1, more = k < GS.length - 1;
-    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="ln todo" d="' + d(0, n - 1, false, more) + '"/>' +
-      (reach >= 0 ? '<path class="ln done" d="' + d(0, reach, false, reach === n - 1 && more && nowG > last) + '"/>' : '') + '</svg>';
+    var first = g.stops[0].gi, last = g.stops[n - 1].gi, nowG = NOWG, reach = nowG < 0 ? n - 1 : nowG > last ? n - 1 : nowG >= first ? nowG - first : -1, more = g.more;
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="ln todo" d="' + d(0, n - 1, g.lead, more) + '"/>' +
+      (reach >= 0 ? '<path class="ln done" d="' + d(0, reach, g.lead, reach === n - 1 && more && nowG > last) + '"/>' : '') + '</svg>';
     var nodes = g.stops.map(function(s, i){
       var p = pts[i], kd = stopKind(s), right = wide && p[0] >= W / 2, off = s.state === 'now' ? 58 : 44;
       var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
       /* Every stop shows how well it is going once there are answers (owner 2026-12-11): a topic or its practice
          from that topic; a review or test from the topics before it in this unit. Not done yet: a colored ring. */
-      var tid = s.kind === 'topic' ? s.id : s.tid, m = tid ? mastery(tid) : avgBefore(g, i), dot = '', small;
+      var tid = s.kind === 'topic' ? s.id : s.tid, m = tid ? mastery(tid) : avgBefore(s), dot = '', small;
       if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
       else if(m != null && s.state !== 'now'){ var tr2 = tier(m); dot = ' style="border-color:' + tr2[0] + ';border-width:4px"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr2[0] + '"></i>' + m + '%'; }
       else if(s.state !== 'done' && prog(s)){ var pg = prog(s); small = 'In progress · ' + pg.a + ' of ' + pg.t; }
       else if(s.kind === 'topic' && CDUE[s.id]) small = 'Class · due ' + esc(new Date(CDUE[s.id]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
       else small = (s.state === 'now' ? 'You are here' : esc(KINDLBL[kd])) + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : '');
-      var line = s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '';
+      var prev = i && g.stops[i - 1], ug = prev && s.cu !== prev.cu && GS[groupOf(s.key)];
+      var line = (ug ? '<div class="lp-umark" style="top:' + (p[1] - gap / 2) + 'px"><span>' + esc(unitName(ug)) + '</span></div>' : '') + (s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '');
       return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.state === 'done' && m == null ? ' nq' : '') + (s.state !== 'done' && m != null ? ' hm' : '') + (s.wk ? ' wk' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' : s.state === 'now' ? ', up next' : '') + (m != null ? ', ' + m + '% mastery' : '') + '"><span class="dot"' + dot + '>' + (s.state === 'done' && m != null && m < 55 ? ICON.up : stopFace(s)) + '</span></button>' +
         '<p class="lp-sl ' + s.state + '" style="top:' + p[1] + 'px;' + lab + '"><small>' + small + '</small>' + esc(stopTitle(s)) + (s.pace ? '<span class="pk">On pace is here</span>' : '') + '</p>' + line;
     }).join('');
     return '<div class="lp-tr" style="height:' + H + 'px" data-w="' + W + '">' + svg + nodes + '</div>';
   }
-  function drawUnit(det){
-    var k = +det.id.replace('lpu-', ''), g = GS[k], box = $('.lp-trw', det); if(!g || !box) return;
+  var FULL = false;
+  function unitName(g){ return g.short && !/^Chapters /.test(g.short) ? g.short + ' · ' + g.t : g.short || g.k; }
+  function drawTrail(){
+    var box = $('#lpUnits .lp-trw'); if(!box) return;
     var W = Math.round(box.clientWidth); if(!W) return;
-    var tr = $('.lp-tr', box); if(tr && +tr.getAttribute('data-w') === W) return;
-    box.innerHTML = trackHTML(g, k, W);
+    var all = []; GS.forEach(function(g){ all = all.concat(g.stops); }); if(!all.length) return;
+    var lo = 0, hi = all.length;
+    if(!FULL){ lo = NOWG < 0 ? Math.max(0, hi - 5) : Math.max(0, NOWG - 1); hi = Math.min(hi, NOWG < 0 ? hi : NOWG + 5); }
+    box.innerHTML = trackHTML({ stops: all.slice(lo, hi), lead: lo > 0, more: hi < all.length }, W);
+    var b = $('#lpFull'); if(b){ b.textContent = FULL ? 'Show less' : 'See full path'; b.setAttribute('aria-expanded', FULL); b.hidden = !FULL && lo === 0 && hi === all.length; }
+    $('#lpUnits').classList.toggle('full', FULL);
+  }
+  function toggleFull(){
+    FULL = !FULL; drawTrail(); track(FULL ? 'path_full' : 'path_less', {});
+    var n = FULL && $('#lpUnits .lp-s.now'), t = $('#levlPath');
+    if(n) n.scrollIntoView({ block: 'center' }); else if(!FULL && t) t.scrollIntoView({ block: 'start' });
   }
   function groupOf(key){ for(var k = 0; k < GS.length; k++) for(var i = 0; i < GS[k].stops.length; i++) if(GS[k].stops[i].key === key) return k; return -1; }
-  function mapHTML(gs){
-    var tot = 0, dn = 0, gk = Math.max(0, groupOf(SEL));
-    gs.forEach(function(g){ g.stops.forEach(function(s){ if(s.kind === 'topic'){ tot++; if(s.state === 'done') dn++; } }); });
-    var g = gs[gk], tn = 0, chips = g.stops.filter(function(s){ return s.kind === 'topic' || s.kind === 'test' || s.kind === 'exam' || s.kind === 'day'; }).map(function(s){
-      if(s.kind === 'topic') tn++;
-      var kd = stopKind(s), t = s.kind === 'topic' ? BY[s.id] : null;
-      return '<button type="button" class="c ' + kd + ' ' + s.state + (s.key === SEL ? ' sel' : '') + '" data-go="' + esc(s.key) + '" title="' + esc(stopTitle(s)) + '" aria-label="' + esc(stopTitle(s)) + '">' + (t ? esc(t.n || (kd === 'skill' ? 'S' : String(tn))) : '★') + '</button>';
+
+  /* ---------- All topics (owner 2026-12-27) ----------
+     Every unit's topics as a plain list, so a visitor after one topic does not have to walk the path. Wide screens:
+     units on the left, the chosen unit's topics on the right. Phones: each unit opens under its own row. A topic
+     opens the textbook at that topic. First painted by scripts/lib/r3-home.mjs (topicList); keep the two in step. */
+  var TOPU = null;
+  function topicUnits(){
+    var us = [], sk = [];
+    U.forEach(function(u, ui){
+      var ts = T.filter(function(t){ return t.u === ui; }); if(!ts.length) return;
+      if(u.label === 'Skills'){ sk = sk.concat(ts); return; }
+      var m = /^(?:Unit|Chapter) (\d+)$/.exec(u.label);
+      us.push({ u: ui, n: m ? String(+m[1]).padStart(2, '0') : '', t: m ? u.title || u.label : u.label, s: m ? '' : ts[0].t + ' … ' + ts[ts.length - 1].t, ts: ts, w: D.kind === 'nremt' ? 'chapter' : 'topic' });
+    });
+    if(sk.length) us.push({ u: -1, n: 'S', t: 'Skills', s: '', ts: sk, w: 'skill' });
+    return us;
+  }
+  function renderTopics(){
+    var box = $('#tpUnits'); if(!box) return;
+    var us = topicUnits(), now = GS.length && NOWG >= 0 ? selStop() : null, cu = now && now.cu != null && courseUnits()[now.cu] ? courseUnits()[now.cu].u : null, open = {}, on = 0;
+    us.forEach(function(u, k){ if(u.u === cu) on = k; });
+    if(TOPU){ on = TOPU.on; open = TOPU.open; } else open[on] = 1;
+    box.innerHTML = us.map(function(u, k){
+      var dn = u.ts.filter(function(t){ return isF(t.id); }).length, cls = (k === on ? ' on' : '') + (open[k] ? ' open' : '');
+      var ct = '<span class="at-c">' + (dn ? dn + ' of ' : '') + u.ts.length + ' ' + u.w + (u.ts.length > 1 ? 's' : '') + '</span>', bar = dn ? '<span class="at-b"><i style="width:' + Math.round(100 * dn / u.ts.length) + '%"></i></span>' : '';
+      return '<button type="button" class="at-u' + cls + '" data-tp="' + k + '" aria-controls="tp-' + k + '"><span class="n">' + u.n + '</span><span class="tx"><b>' + esc(u.t) + '</b>' + (u.s ? '<small>' + esc(u.s) + '</small>' : '') + '</span><span class="cc">' + ct + bar + '</span></button>' +
+        '<div class="at-p' + cls + '" id="tp-' + k + '"><div><div class="at-h"><span class="n">' + u.n + '</span><h3>' + esc(u.t) + '</h3>' + ct + bar + '</div><ul>' +
+        u.ts.map(function(t){ var d = isF(t.id); return '<li><a href="' + esc(bookUrl(t)) + '" data-topic="' + esc(t.id) + '"><span class="no">' + (d ? sm(ICON.check, 16) + '<span class="sr-only">Done</span>' : esc(t.n)) + '</span><span class="nm">' + esc(t.t) + '</span></a></li>'; }).join('') + '</ul></div></div>';
     }).join('');
-    return '<div class="hd"><h3>' + (S.mode === 'cram' ? 'Your list' : 'Course progress') + '</h3><span>' + dn + ' / ' + tot + '</span></div><div class="u"><a href="#' + g.id + '" data-unit="' + gk + '">' + esc(g.short ? g.short + ' · ' + g.t : g.k) + '</a><div class="cs">' + chips + '</div></div>';
+    box.classList.toggle('nonum', !us.some(function(u){ return u.ts.some(function(t){ return t.n || isF(t.id); }); }));
+    ariaTopics();
+  }
+  function wideTopics(){ return window.matchMedia('(min-width:760px)').matches; }
+  function ariaTopics(){ var c = wideTopics() ? 'on' : 'open'; $$('#tpUnits .at-u').forEach(function(b){ b.setAttribute('aria-expanded', b.classList.contains(c)); }); }
+  function pickUnit(b){
+    var k = +b.getAttribute('data-tp'), w = wideTopics();
+    if(!w && b.classList.contains('open')) { b.classList.remove('open'); $('#tp-' + k).classList.remove('open'); }
+    else {
+      $$('#tpUnits .on').forEach(function(x){ x.classList.remove('on'); if(w) x.classList.remove('open'); });
+      [b, $('#tp-' + k)].forEach(function(x){ x.classList.add('on', 'open'); });
+      track('topics_unit', { n: k + 1 });
+    }
+    TOPU = { on: 0, open: {} };
+    $$('#tpUnits .at-u').forEach(function(x, i){ if(x.classList.contains('on')) TOPU.on = i; if(x.classList.contains('open')) TOPU.open[i] = 1; });
+    ariaTopics();
   }
 
   /* ---------- the course home: the side column and the path (course redesign r4, decision 2) ---------- */
@@ -455,10 +499,6 @@
     return b;
   }
   function selStop(){ for(var k = 0; k < GS.length; k++) for(var i = 0; i < GS[k].stops.length; i++) if(GS[k].stops[i].key === SEL) return GS[k].stops[i]; return null; }
-  var ALL = false, OPEN = null;
-  function headHTML(g, k, open){
-    return '<details class="lp-u" id="' + g.id + '"' + (open ? ' open' : '') + '><summary class="lp-uh' + (NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi ? ' cur' : '') + '"><span class="n">' + esc(g.n) + '</span><span class="t"><small>' + esc(g.k) + '</small><b>' + esc(g.t) + '</b></span><span class="c">' + esc(g.c || '') + (g.p ? '<span class="mb"><i style="width:' + Math.round(g.p * 100) + '%"></i></span>' : '') + '</span></summary><div class="lp-trw"></div></details>';
-  }
   function renderHome(){
     var home = $('#lpHome'); if(!home) return;
     var made = !!S.mode; if(!made) S.mode = 'self';
@@ -473,17 +513,13 @@
       if(lastI >= 0){ if(all[lastI + 1] && all[lastI + 1].kind === 'mix' && all[lastI + 1].tid) lastI++; for(var j = 0; j <= lastI; j++) if(all[j].gi >= NOWG && all[j].state !== 'done') all[j].wk = 1; all[lastI].wend = 1; } }
     if(PL && PL.diff){ var c2 = 0; for(var q = 0; q < all.length; q++){ var y = all[q]; if(y.kind === 'topic' && !isSkill(BY[y.id])){ c2++; if(c2 === PL.exp){ var z = all[q + 1] && all[q + 1].tid === y.id ? all[q + 1] : y; if(z.state !== 'done' || PL.diff < 0) z.pace = 1; else z.pace = 1; break; } } } }
     var cur = 0; GS.forEach(function(g, k){ if(NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi) cur = k; });
-    // Which sections are open: the current stop's unit at first; after that whatever the student opened stays open.
-    var keep = {}; if(OPEN) $$('#lpUnits details.lp-u').forEach(function(d){ if(d.open) keep[d.id] = 1; });
-    var nu = $('#lpUnits');
-    nu.innerHTML = GS.map(function(g, k){ return headHTML(g, k, ALL || keep[g.id] || k === cur); }).join('');
-    var ky = $('#lpHome .lp-key'); if(!anyScore()){ if(ky) ky.remove(); } else if(!ky && legendHTML()){ var ph = $('#lpHome .lp-phead > div'); if(ph) ph.insertAdjacentHTML('beforeend', legendHTML()); else nu.insertAdjacentHTML('beforebegin', legendHTML()); }
-    OPEN = true;
-    $$('#lpUnits details.lp-u[open]').forEach(drawUnit);
-    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.hidden = GS.length < 2; ab.textContent = ALL ? 'Show only the current ' + UW() : 'Show every ' + UW(); ab.setAttribute('aria-pressed', ALL); }
-    var h = $('#lpTitle'), sub = $('#lpSub');
-    if(h) h.innerHTML = made ? 'Your <span>path</span> through ' + esc(D.name) : 'The <span>path</span> through ' + esc(D.name);
-    if(sub) sub.textContent = !made ? 'Every lesson, skill, practice set and ' + UW() + ' test, in course order.' : S.mode === 'cram' ? 'Built from your answers, around your test date.' : 'Built from your answers, in course order' + (deadline() ? ', around your exam date.' : '.');
+    var nu = $('#lpUnits'), k0 = $('#lpUnitNo');
+    nu.innerHTML = '<div class="lp-trw"></div>' + (anyScore() ? legendHTML() : '') + '<div class="lp-more"><button type="button" class="lp-link" id="lpFull" data-act="full">See full path</button>' + (made ? '' : '<button type="button" class="lp-link" data-act="setup">Change where you start</button>') + '</div>' +
+      (made && !signedIn() ? '<p class="lp-pd lp-sin"><a href="/settings.html#acct">Sign in</a> to keep your path on every device.</p>' : '');
+    var cg = GS[cur]; if(k0 && cg) k0.textContent = !cg.short ? cg.k : /^Chapters /.test(cg.short) ? cg.short : cg.short + ' of ' + GS.length + ' · ' + cg.t;
+    drawTrail();
+    var h = $('#lpTitle');
+    if(h) h.innerHTML = 'Your <span>path</span>' + (made ? ' <button type="button" class="lp-link lp-edit" data-act="setup">Edit<span class="sr-only"> your path</span></button>' : '');
     /* The whole card is one button (owner, 2026-11-24, canvas Version C): "Make your path" before a path exists, "Edit path" after. */
     var chev = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var pill = '', wk = '';
@@ -503,37 +539,31 @@
     // After the exam date: one question, then a new date or just reviewing (owner 2026-12-09).
     var post = '', exd = examDate();
     if(made && S.mode === 'self' && S.dl !== 'none' && exd && daysTo(exd) < 0 && S.ack.post !== exd) post = '<div class="lp-banner cool"><div class="tx"><b>How did it go?</b><p>Your exam date has passed. Everything you did stays done.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="setup">Pick a new date</button><button type="button" class="lp-link" data-act="reviewing">Just reviewing</button></div></div>';
-    var sin = made && !signedIn() ? '<p class="lp-pd lp-sin"><a href="/settings.html#acct">Sign in</a> to keep your path on every device.</p>' : '';
     $('#lpSetup').innerHTML = made
-      ? post + '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + sin + '</div>' + cramLink() + bannersHTML()
+      ? post + cramLink() + bannersHTML()
       : '<button type="button" class="lp-card lp-pathbtn new" data-act="setup"><span class="tx"><b>Make your path</b><span class="sub">Pick how you are studying</span></span><span class="go" aria-hidden="true">' + chev + '</span></button>';
-    $('#lpSel').innerHTML = selHTML(selStop());
+    /* Pace, exam date and the weekly goal sit in the path's own header, not in a second "Your path" card (owner 2026-12-27). */
+    var mine = $('#lpMine'); if(mine){ mine.hidden = !made; mine.innerHTML = made ? '<div class="pr">' + (pill || '<span class="lp-pd">' + metaHTML() + '</span>') + '</div>' + wk : ''; }
+    paintSel();
     paintSticky();
     goNext();
-    var mp = $('#lpMap'); if(mp) mp.hidden = true;
+    renderTopics();
     $$('#lpHome .lp-static').forEach(function(x){ x.classList.remove('lp-static'); });
     home.classList.remove('lp-ret'); home.classList.add('lp-on');
     if(!made) S.mode = null;
   }
+  /* On phones the path's header is far down the page, so "Find a topic" sits in the Up next card there. */
+  function paintSel(){ var c = $('#lpSel'); if(!c) return; c.innerHTML = selHTML(selStop()); ($('.lnk', c) || c).insertAdjacentHTML('beforeend', '<button type="button" class="lp-link lp-findm" data-act="find">Find a topic</button>'); }
   function selStopNow(){ for(var k = 0; k < GS.length; k++) for(var i = 0; i < GS[k].stops.length; i++) if(GS[k].stops[i].gi === NOWG) return GS[k].stops[i]; return null; }
-  function openUnit(k){ var det = $('#lpu-' + k); if(det && !det.open){ det.open = true; drawUnit(det); } return det; }
-  function select(key, scroll){
+  function select(key){
     SEL = key; PICKED = true;
-    var k = groupOf(key); if(scroll && k >= 0) openUnit(k);
     $$('#lpUnits .lp-s').forEach(function(b){ var on = b.getAttribute('data-stop') === key; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
     var made = !!S.mode; if(!made) S.mode = 'self';
-    $('#lpSel').innerHTML = selHTML(selStop());
+    paintSel();
     paintSticky();
-    var mp2 = $('#lpMap'); if(mp2) mp2.innerHTML = mapHTML(GS);
     if(!made) S.mode = null;
-    if(scroll){ var b = $('#lpUnits [data-stop="' + key.replace(/"/g, '') + '"]'); if(b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    // The stop's card is in the side column (under the path on a phone): bring it into view when it is off screen.
-    else { var c = $('#lpSel'), r = c && c.getBoundingClientRect(); if(r && (r.top < 70 || r.bottom > window.innerHeight)) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-  }
-  function toggleAll(){
-    ALL = !ALL; var cur = 0; GS.forEach(function(g, k){ if(NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi) cur = k; });
-    $$('#lpUnits details.lp-u').forEach(function(d, k){ d.open = ALL || k === cur; if(d.open) drawUnit(d); });
-    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.textContent = ALL ? 'Show only the current ' + UW() : 'Show every ' + UW(); ab.setAttribute('aria-pressed', ALL); }
+    // The stop's card is in the side column (above the path on a phone): bring it into view when it is off screen.
+    var c = $('#lpSel'), r = c && c.getBoundingClientRect(); if(r && (r.top < 70 || r.bottom > window.innerHeight)) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   /* ---------- the end of a lesson or notes page ---------- */
@@ -804,22 +834,22 @@
 
   /* ---------- events ---------- */
   function onClick(e){
-    var a = e.target.closest('[data-act]'), sp = e.target.closest('#lpUnits [data-stop]'), go = e.target.closest('#lpMap [data-go]');
+    var a = e.target.closest('[data-act]'), sp = e.target.closest('#lpUnits [data-stop]'), tu = e.target.closest('#tpUnits [data-tp]'), ta = e.target.closest('#tpUnits a[data-topic]');
+    if(tu){ pickUnit(tu); return; }
+    if(ta){ track('topic_open', {}); return; }
     if(sp){ var sk = sp.getAttribute('data-stop'), so = null; GS.forEach(function(g){ g.stops.forEach(function(x){ if(x.key === sk) so = x; }); });
       if(!so) return; var ti = so.kind === 'topic' ? so.id : so.tid, mm = so.state === 'done' && ti ? mastery(ti) : null;
       if(mm != null && mm < 80){ improve(sp, so, ti, mm); return; }
-      var u = stopUrl(so); sp.classList.add('go'); if(u) setTimeout(function(){ location.href = u; }, 120); else select(sk, false); return; }
+      var u = stopUrl(so); sp.classList.add('go'); if(u) setTimeout(function(){ location.href = u; }, 120); else select(sk); return; }
     if(!e.target.closest('.lp-pop')){ var op = $('.lp-pop'); if(op) op.remove(); }
-    if(go){ select(go.getAttribute('data-go'), true); return; }
     var st0 = e.target.closest('#lpSel .act a.lp-btn.gold');
     if(st0 && !S.mode && !PICKED){ e.preventDefault(); openFirst(st0.getAttribute('href')); return; }
-    var mu = e.target.closest('#lpMap [data-unit]');
-    if(mu){ e.preventDefault(); var det = openUnit(+mu.getAttribute('data-unit')); if(det) det.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if(!a || !(a.closest('.lp-ov') || a.closest('#lpHome') || a.closest('#lpEnd') || a.closest('.lp-secend'))) return;
     var act = a.getAttribute('data-act'), id = a.getAttribute('data-id');
     if(act === 'setup') openSetup();
     else if(act === 'cram'){ openSetup(); SU.how = 'cram'; SU.ckind = 'exam'; stepSetup(); }
-    else if(act === 'allunits') toggleAll();
+    else if(act === 'full') toggleFull();
+    else if(act === 'find'){ var tp = $('#topics'); track('topic_find', {}); if(tp){ tp.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); var tb = $('#tpUnits .at-u.on'); if(tb) tb.focus({ preventScroll: true }); } }
     else if(act === 'skipgo'){ e.preventDefault(); var to = a.getAttribute('href'); closeM(); if(!S.mode){ S.mode = 'self'; S.seen = Date.now(); save(); track('path_made', { mode: 'skip' }); } location.href = to; }
     else if(act === 'skip'){ closeM(); if(!S.mode){ S.mode = 'self'; S.seen = Date.now(); save(); track('path_made', { mode: 'skip' }); } if(!$('#lpHome')) location.href = home(); else renderAll(); }
     else if(act === 'sunext'){ if(a.disabled) return; var st = suSteps(); if(SU.how && SU.i < st.length - 1){ SU.i++; stepSetup(); } else if(SU.how) applySetup(); }
@@ -869,8 +899,6 @@
     PAGE_T = $('main.r3-home') || BOOK ? null : pageTopic();
     if(BOOK){ var bq = false, bm = $('main.tb-main'); new MutationObserver(function(){ if(bq) return; bq = true; setTimeout(function(){ bq = false; renderBook(); }, 120); }).observe(bm, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }
     document.addEventListener('click', onClick);
-    // A unit section opened by tap (or by the browser's find in page) draws its stops then.
-    document.addEventListener('toggle', function(e){ var d = e.target; if(d && d.classList && d.classList.contains('lp-u') && d.open) drawUnit(d); }, true);
     if($('#lpHome')) maybeCheckin();
     openExam();
     // A class list arrives after sign-in (assets/class/class-student.js): redraw once it is there.
@@ -885,7 +913,7 @@
     if(PAGE_T){ var was = isF(PAGE_T.id); setInterval(function(){ readProgress(); var nowDone = isF(PAGE_T.id); if(nowDone !== was){ was = nowDone; renderEnd(); } }, 4000); }
     // The ochem textbook marks a section read on the page itself (no storage event in the same tab).
     if(BOOK) document.addEventListener('levl:bookread', function(){ readProgress(); renderBook(); });
-    var rt, lw = window.innerWidth; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(window.innerWidth !== lw && $('#lpHome')){ lw = window.innerWidth; $$('#lpUnits details.lp-u[open]').forEach(drawUnit); } }, 150); });
+    var rt, lw = window.innerWidth; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(window.innerWidth !== lw && $('#lpHome')){ lw = window.innerWidth; drawTrail(); ariaTopics(); } }, 150); });
   }
   /* An exam left open: one card at the top of the course home (owner 2026-12-23, assets/open-work.js). */
   function openExam(){

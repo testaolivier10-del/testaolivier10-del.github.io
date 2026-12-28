@@ -4,8 +4,8 @@
 
    In order: the cover band (kicker, two-tone course name, hand line, lede, the cover drawing; no buttons); two
    columns, the side column on the left (Up next, Create your personalized path or Your path, Course progress, Ways
-   to study) and the path on the right, one section per course unit (assets/course/path.js draws the stops; the
-   first paint comes from assets/path/<key>.json); the video lessons and the top three tools; then, only for a
+   to study) and the path on the right, only the stops around the current one (assets/course/path.js draws them; the
+   first paint comes from assets/path/<key>.json); All topics, every unit's topic list (owner 2026-12-27); the video lessons and the top three tools; then, only for a
    visitor without this course's Premium, the exam fact chips, the course's Premium card (the one on premium.html,
    scripts/lib/pricing-section.mjs) and the FAQ cut to four questions. On a phone the path comes first. Styles:
    assets/course/r3.css (band, ways, media, faq), assets/course/hub.css (the two columns, the unit sections' first
@@ -49,12 +49,28 @@ export function homeData(key) {
 
 /* ---- the path, as the home (course redesign r4, decision 2) ----
    The first paint of the path column and the side column, from assets/path/<key>.json (scripts/build-paths.mjs):
-   one section per course unit (skills woven into the unit they sit in, as courseUnits() in assets/course/path.js
-   does), the first one open, and the first stop in the side card. assets/course/path.js then draws the stops into
-   the same sections from the student's own progress and path; without JavaScript each section links its first topic.
-   Markup shared with path.js: .lp-u > summary.lp-uh (.n, .t small + b, .c), keep the two in step. */
+   the path's header and the first stop in the side card, then All topics under both columns. assets/course/path.js
+   draws the stops around the student's current one; without JavaScript the path links its first topic. */
 const pad = (n) => String(n).padStart(2, '0');
-export function unitNum(label, k) { const m = /^(?:Unit|Chapter) (\d+)$/.exec(label); return pad(m ? +m[1] : k + 1); }
+/* All topics (owner 2026-12-27): the units, and the first one's topics linked to their notes pages until path.js links
+   the textbook. The other units' topics come with path.js, to stay inside the page budgets (check-weight.mjs).
+   Markup shared with renderTopics() in assets/course/path.js, keep the two in step. */
+function topicList(D, T, first) {
+  const e = (x) => attr(x).replace(/</g, '&lt;');
+  const us = []; let sk = [];
+  D.units.forEach((u, ui) => {
+    const ts = T.filter((t) => t.u === ui); if (!ts.length) return;
+    if (u.label === 'Skills') { sk = sk.concat(ts); return; }
+    const m = /^(?:Unit|Chapter) (\d+)$/.exec(u.label);
+    us.push({ on: ui === first, n: m ? pad(+m[1]) : '', t: m ? u.title || u.label : u.label, s: m ? '' : `${ts[0].t} … ${ts[ts.length - 1].t}`, ts, w: D.kind === 'nremt' ? 'chapter' : 'topic' });
+  });
+  if (sk.length) us.push({ on: false, n: 'S', t: 'Skills', s: '', ts: sk, w: 'skill' });
+  const nonum = !us.some((u) => u.ts.some((t) => t.n));
+  return `<section class="at" id="topics" aria-labelledby="tpT"><h2 class="lp-h2" id="tpT">All <span>topics</span></h2><div class="at-g${nonum ? ' nonum' : ''}" id="tpUnits" style="--n:${us.length}">${us.map((u, k) => {
+    const on = u.on ? ' on open' : '', ct = `<span class="at-c">${u.ts.length} ${u.w}${u.ts.length > 1 ? 's' : ''}</span>`;
+    return `<button type="button" class="at-u${on}" data-tp="${k}"${u.on ? ` aria-controls="tp-${k}"` : ''} aria-expanded="${u.on}"><span class="n">${u.n}</span><span class="tx"><b>${e(u.t)}</b>${u.s ? `<small>${e(u.s)}</small>` : ''}</span><span class="cc">${ct}</span></button>${u.on ? `<div class="at-p${on}" id="tp-${k}"><div><div class="at-h"><span class="n">${u.n}</span><h3>${e(u.t)}</h3>${ct}</div><ul>${u.ts.map((t) => `<li><a href="${t.o || t.l}" data-topic="${t.id}"><span class="no">${e(t.n || '')}</span><span class="nm">${e(t.t)}</span></a></li>`).join('')}</ul></div></div>` : ''}`;
+  }).join('')}</div></section>`;
+}
 function pathSkeleton(key, up, primaryHref) {
   const f = join(ROOT, 'assets/path', `${key}.json`);
   if (!existsSync(f)) return null;
@@ -64,27 +80,23 @@ function pathSkeleton(key, up, primaryHref) {
   // A course registered before any topic is published (Phase 0) has an empty path.
   if (!D.topics.length) return null;
   const T = D.topics.map((t, i) => ({ ...t, i }));
-  const skill = (t) => D.units[t.u] && D.units[t.u].label === 'Skills';
   const cus = [];
   D.units.forEach((u, ui) => { if (u.label === 'Skills') return; const ts = T.filter((t) => t.u === ui); if (ts.length) cus.push({ u: ui, a: ts[0].i, b: ts[ts.length - 1].i }); });
   cus.sort((x, y) => x.a - y.a);
   cus.forEach((c, k) => { c.from = k ? cus[k - 1].b + 1 : 0; c.to = k < cus.length - 1 ? c.b : T.length - 1; });
   const tName = (t) => attr((t.n ? `${t.n} ` : '') + t.t).replace(/</g, '&lt;');
   const open = (t) => (t.l && t.f ? t.l : t.o || t.l);
-  const units = cus.map((c, k) => {
-    const u = D.units[c.u], ts = T.filter((t) => t.i >= c.from && t.i <= c.to), n = ts.filter((t) => !skill(t)).length || ts.length;
-    // Ochem keeps chapter numbers out of the page text (check-site rule 30); path.js writes the kicker at runtime.
-    const kick = key === 'ochem' ? '&nbsp;' : attr(u.label + (u.w ? ` · ${u.w} of the exam` : ''));
-    return `<details class="lp-u" id="lpu-${k}"${k ? '' : ' open'}><summary class="lp-uh${k ? '' : ' cur'}"><span class="n">${unitNum(u.label, k)}</span><span class="t"><small>${kick}</small><b>${attr(u.title || u.label)}</b></span><span class="c">${n} topic${n > 1 ? 's' : ''}</span></summary><p class="lp-nojs"><a href="${open(ts[0])}">Start with ${tName(ts[0])}</a></p></details>`;
-  }).join('');
   const t0 = T[0];
-  const name = attr(D.name);
   const ret = `<script>try{if(localStorage.getItem(${JSON.stringify(`${key}_path_v1`)})||localStorage.getItem(${JSON.stringify(D.progress || 'x')}))document.getElementById('lpHome').classList.add('lp-ret')}catch(e){}</script>`;
-  const side = `<div class="lp-card lp-selc lp-static" id="lpSel" aria-live="polite"><p class="lp-k">Up next</p><h3>${tName(t0)}</h3><div class="act"><a class="lp-btn gold" href="${open(t0) || primaryHref}">Start</a></div></div>
+  const side = `<div class="lp-card lp-selc lp-static" id="lpSel" aria-live="polite"><p class="lp-k">Up next</p><h3>${tName(t0)}</h3><div class="act"><a class="lp-btn gold" href="${open(t0) || primaryHref}">Start</a></div><button type="button" class="lp-link lp-findm" data-act="find">Find a topic</button></div>
 <div id="lpSetup" class="lp-static"></div>`;
-  const path = `<div class="lp-card lp-phead"><div><h2 class="lp-h2" id="lpTitle">The <span>path</span> through ${name}</h2></div><button type="button" class="lp-all" data-act="allunits" aria-pressed="false">Show every ${D.x3 ? 'chapter' : 'unit'}</button></div>
-<div id="lpUnits">${units}</div>`; // the "jump anywhere" note was removed as clutter (owner 2026-12-12)
-  return { side, path, ret };
+  const u0 = D.units[cus[0].u];
+  // Ochem keeps chapter numbers out of the page text (check-site rule 30); path.js writes the kicker at runtime.
+  const kick = key === 'ochem' ? '&nbsp;' : /^Chapters /.test(u0.label) ? attr(u0.label) : `${attr(u0.label)} of ${cus.length} &middot; ${attr(u0.title || u0.label)}`;
+  const path = `<div class="lp-card lp-phead"><div><p class="lp-k" id="lpUnitNo">${kick}</p><h2 class="lp-h2" id="lpTitle">Your <span>path</span></h2></div><button type="button" class="lp-all" data-act="find">Find a topic</button><div class="lp-mine" id="lpMine" hidden></div></div>
+<div id="lpUnits"><div class="lp-trw"><p class="lp-nojs"><a href="${open(t0)}">Start with ${tName(t0)}</a></p></div></div>`;
+  const topics = topicList(D, T, cus[0].u);
+  return { side, path, ret, topics };
 }
 
 /* ctx (from the builder): {
@@ -266,7 +278,8 @@ ${ways}
 <section class="lp-hpath" id="levlPath" aria-labelledby="lpTitle">
 ${P.path}
 </section>
-</div>` : `<div class="lead">${ways}</div>`;
+</div>
+${P.topics}` : `<div class="lead">${ways}</div>`;
   /* Only for a visitor without this course's Premium (owner, r4 decision 2): the exam facts, the Premium card and
      the FAQ. premium.js says who has a pass; until it has loaded they show, as for every new visitor. */
   const npScript = `${ctx.premiumLoaded ? '' : `<script src="${up}assets/premium.js" defer></script>`}<script>document.addEventListener('DOMContentLoaded',function(){var P=window.LevlPremium,k=${JSON.stringify(key)};var s=document.querySelector('.lp-prem summary');if(s){s.tabIndex=-1;s.addEventListener('click',function(e){e.preventDefault();});}if(P&&P.onChange)P.onChange(function(){var on=P.launched(k)&&P.has(k);[].forEach.call(document.querySelectorAll('[data-np]'),function(e){e.hidden=on;});});});</script>`;
