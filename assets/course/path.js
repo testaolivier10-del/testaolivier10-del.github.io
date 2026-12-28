@@ -174,6 +174,9 @@
       // A practice, review or test stop counts as done once marked, or once any later topic is done.
       var lastT = -1; st.forEach(function(x, i){ if(x.kind === 'topic' && x.state === 'done') lastT = i; });
       st.forEach(function(x, i){ if(x.kind !== 'topic' && (S.done[x.id] || i < lastT)) x.state = 'done'; });
+      // Starting at Part 2: the practice, review and test of a covered topic or chapter are behind the student too.
+      var covU = cus.map(function(c){ return stretchTopics(c).every(function(t){ return S.covered[t.id]; }); });
+      st.forEach(function(x){ if(x.kind !== 'topic' && x.kind !== 'exam' && (x.tid ? S.covered[x.tid] : covU[x.cu])) x.state = 'done'; });
     } else if(m === 'class'){
       var a = BY[S.anchor];
       if(T.some(function(t){ return isF(t.id); })) st.push({ kind: 'sum', title: 'Covered and done', sub: coveredSummary(), state: 'done' });
