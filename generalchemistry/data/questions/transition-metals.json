@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "transition-metals-s1": {
+   "kind": "quantitative",
+   "title": "Four ions of period 4",
+   "text": "Atomic numbers: V 23, Cr 24, Mn 25, Fe 26, Ni 28. The magnetic moment tells you the number of unpaired electrons <i>n</i>: moment = √(<i>n</i>(<i>n</i> + 2)), in Bohr magnetons.",
+   "source": "Standard inorganic chemistry tables, rounded",
+   "table": {
+    "caption": "Magnetic moments in simple salts",
+    "cols": [
+     "Ion",
+     "Measured moment"
+    ],
+    "rows": [
+     [
+      "V<sup>3+</sup>",
+      "2.8"
+     ],
+     [
+      "Mn<sup>2+</sup>",
+      "5.9"
+     ],
+     [
+      "Fe<sup>2+</sup>",
+      "5.1 to 5.5"
+     ],
+     [
+      "Ni<sup>2+</sup>",
+      "2.8 to 3.3"
+     ]
+    ]
+   }
+  },
+  "transition-metals-s2": {
+   "kind": "quantitative",
+   "title": "Three rows of the d block",
+   "text": "Atomic radii and densities in groups 4 and 5.",
+   "source": "Metallic radii (Wells; Greenwood and Earnshaw) and densities, rounded",
+   "table": {
+    "caption": "Metals of two groups",
+    "cols": [
+     "Element",
+     "Period",
+     "Radius (pm)",
+     "Density (g/cm³)"
+    ],
+    "rows": [
+     [
+      "Ti",
+      "4",
+      "147",
+      "4.5"
+     ],
+     [
+      "Zr",
+      "5",
+      "160",
+      "6.5"
+     ],
+     [
+      "Hf",
+      "6",
+      "159",
+      "13.3"
+     ],
+     [
+      "V",
+      "4",
+      "134",
+      "6.1"
+     ],
+     [
+      "Nb",
+      "5",
+      "146",
+      "8.6"
+     ],
+     [
+      "Ta",
+      "6",
+      "146",
+      "16.7"
+     ]
+    ]
+   }
+  },
+  "transition-metals-s3": {
+   "kind": "quantitative",
+   "title": "How high can they go?",
+   "text": "The highest common oxidation number of some metals, and an example.",
+   "source": "Standard chemistry references",
+   "table": {
+    "caption": "Highest common oxidation numbers",
+    "cols": [
+     "Element",
+     "Group",
+     "Highest number",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Ti",
+      "4",
+      "+4",
+      "TiO<sub>2</sub>"
+     ],
+     [
+      "V",
+      "5",
+      "+5",
+      "V<sub>2</sub>O<sub>5</sub>"
+     ],
+     [
+      "Cr",
+      "6",
+      "+6",
+      "CrO<sub>4</sub><sup>2−</sup>"
+     ],
+     [
+      "Mn",
+      "7",
+      "+7",
+      "MnO<sub>4</sub><sup>−</sup>"
+     ],
+     [
+      "Co",
+      "9",
+      "+3",
+      "LiCoO<sub>2</sub>"
+     ],
+     [
+      "Cu",
+      "11",
+      "+2",
+      "CuO"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-transition-metals-1",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the electron configuration of Fe<sup>2+</sup>?",
+   "stimulus": "transition-metals-s1",
+   "options": [
+    "[Ar] 3d<sup>6</sup>",
+    "[Ar] 4s<sup>2</sup> 3d<sup>4</sup>",
+    "[Ar] 4s<sup>1</sup> 3d<sup>5</sup>",
+    "[Ar] 3d<sup>8</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Last in is not first out here: 4s before 3d.",
+    "options": [
+     "Right: iron, [Ar] 4s<sup>2</sup> 3d<sup>6</sup>, loses its 4s electrons first.",
+     "The 4s electrons leave before the 3d electrons.",
+     "Both 4s electrons are gone in Fe<sup>2+</sup>.",
+     "That has 26 electrons, as many as the neutral atom. Fe<sup>2+</sup> has 24."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-2",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many unpaired electrons does Mn<sup>2+</sup> have, by its magnetic moment?",
+   "stimulus": "transition-metals-s1",
+   "why": {
+    "correct": "Try whole numbers: $\\sqrt{5 \\times 7} = 5.92$. So 5. It fits the 3d<sup>5</sup> configuration, with one electron in each of the five orbitals."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            5.92,
+            5.92
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "$\\sqrt{6 \\times 8} = 6.9$, which is too high. There are also just five d orbitals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-3",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What moment, in Bohr magnetons, do you expect for V<sup>3+</sup>?",
+   "stimulus": "transition-metals-s1",
+   "why": {
+    "correct": "Vanadium has 4s<sup>2</sup> 3d<sup>3</sup>, so V<sup>3+</sup> is 3d<sup>2</sup> with 2 unpaired electrons: $\\sqrt{2 \\times 4} = 2.83$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        15
+       ]
+      },
+      "why": "That is for 3 unpaired electrons. V<sup>3+</sup> has lost both 4s electrons and one 3d electron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-4",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sc<sup>3+</sup> and Zn<sup>2+</sup> salts are white, and the salts of the ions in between are mostly colored. What sets the two apart?",
+   "stimulus": "transition-metals-s1",
+   "options": [
+    "Their d subshell is empty or full",
+    "Their charges are the highest in the row",
+    "Their ions are the largest in the row",
+    "Their nuclei absorb the light that falls on them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "3d<sup>0</sup> and 3d<sup>10</sup>. The last topic of this chapter explains the colors in between.",
+    "options": [
+     "Right: no d electron can move to another d orbital.",
+     "Zn<sup>2+</sup> has the same charge as many colored ions.",
+     "Zn<sup>2+</sup> is no larger than Mn<sup>2+</sup>.",
+     "Color comes from electrons. White salts absorb hardly any visible light."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-5",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is unusual about the radii?",
+   "stimulus": "transition-metals-s2",
+   "options": [
+    "Period 6 atoms match those of period 5",
+    "Period 5 atoms are smaller than those of period 4",
+    "The radii fall steadily going down each group",
+    "The radii of the two groups are the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Between Zr and Hf lie 14 elements that fill the 4f subshell.",
+    "options": [
+     "Right: you would expect a new shell to make them larger.",
+     "They are larger, as expected: 160 against 147 pm.",
+     "They rise from period 4 to 5 and then stay.",
+     "Group 5 atoms are smaller than group 4 atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-6",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What causes it?",
+   "stimulus": "transition-metals-s2",
+   "options": [
+    "The 14 extra neutrons pull the outer electrons inward",
+    "The outer electrons of period 6 are in the same shell as in period 5",
+    "The atoms of period 6 are pressed together in the solid",
+    "The 4f electrons shield the 14 extra protons poorly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the lanthanide contraction.",
+    "options": [
+     "Neutrons have no charge.",
+     "They are in a higher shell, 6s. That makes the result surprising.",
+     "The packing is much the same in both.",
+     "Right: the net charge on the outer electrons rises, and the atom shrinks."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-7",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By the masses alone, how many times as dense as zirconium (91.22 g/mol) should hafnium (178.5 g/mol) be, if the atoms have the same size and packing?",
+   "stimulus": "transition-metals-s2",
+   "why": {
+    "correct": "Same volume for each atom, so the density goes with the mass: $\\frac{178.5}{91.22} = 1.96$. The table gives $\\frac{13.3}{6.5} = 2.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      178.49,
+      91.224
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        91.224,
+        178.49
+       ]
+      },
+      "why": "Hafnium has the heavier atoms, so the ratio is above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-8",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Zirconium ore always holds some hafnium, and the two are very hard to separate. Why?",
+   "stimulus": "transition-metals-s2",
+   "options": [
+    "Their nuclei have the same number of protons",
+    "Their compounds do not dissolve in water",
+    "Their ions have the same charge and size",
+    "Hafnium forms from zirconium by radioactive decay"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chemistry depends on charge, size and outer electrons.",
+    "options": [
+     "Then they would be the same element.",
+     "That would not stop you from using another solvent.",
+     "Right: the sizes differ by about 1%, so they behave alike in nearly every reaction.",
+     "No decay turns Zr into Hf."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-9",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rule fits titanium to manganese?",
+   "stimulus": "transition-metals-s3",
+   "options": [
+    "The highest number equals the number of 3d electrons",
+    "The highest number equals the group number",
+    "The highest number is +7 in each case",
+    "The highest number falls from left to right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After manganese the d electrons are held too tightly to lose all of them.",
+    "options": [
+     "Ti has 2 of them and reaches +4. The 4s electrons count too.",
+     "Right: all 4s and 3d electrons are used.",
+     "Only manganese reaches +7. Titanium stops at +4.",
+     "It rises from +4 to +7 in this stretch."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-10",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the d electron count of chromium in CrO<sub>4</sub><sup>2−</sup>?",
+   "stimulus": "transition-metals-s3",
+   "why": {
+    "correct": "Four O bring −8 and the ion is 2−, so Cr is +6. Group 6 minus 6 is 0: no d electrons are left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the count for Cr<sup>3+</sup>. Here chromium is +6."
+     },
+     {
+      "value": 4,
+      "why": "That is the count for Cr<sup>2+</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-11",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these should be the strongest oxidizing agent in acid?",
+   "stimulus": "transition-metals-s3",
+   "options": [
+    "Mn<sup>2+</sup>",
+    "TiO<sub>2</sub>",
+    "MnO<sub>4</sub><sup>−</sup>",
+    "Cr<sup>3+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A metal at the top of its range takes electrons easily.",
+    "options": [
+     "It is at the low end of its range. It would have to become the metal.",
+     "+4 is the usual state of titanium. It has little tendency to gain electrons.",
+     "Right: manganese is at +7 and can fall far, to a stable +2.",
+     "+3 is the most stable state of chromium."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-12",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can iron form both Fe<sup>2+</sup> and Fe<sup>3+</sup>?",
+   "options": [
+    "It has two isotopes with different charges",
+    "Its 4s electrons can leave one at a time",
+    "Its 4s and 3d electrons have similar energies",
+    "It has eight valence electrons in one shell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare magnesium: its third electron would come from the core.",
+    "options": [
+     "Isotopes differ in neutrons, not in the charge of their ions.",
+     "Fe<sup>+</sup> is not common. The third electron comes from 3d.",
+     "Right: so losing a third electron does not cost a huge jump in energy.",
+     "They are in two subshells, 4s and 3d."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-13",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ore sample of 0.850 g is dissolved, and all of its iron is turned into Fe<sup>2+</sup>. It takes 24.6 mL of 0.0200 M KMnO<sub>4</sub> to oxidize it: MnO<sub>4</sub><sup>−</sup> + 5Fe<sup>2+</sup> + 8H<sup>+</sup> → Mn<sup>2+</sup> + 5Fe<sup>3+</sup> + 4H<sub>2</sub>O. Write the setup for the percent of iron (55.845 g/mol), then give the number.",
+   "why": {
+    "correct": "$0.0246 \\times 0.0200 = 4.92 \\times 10^{-4}\\ \\text{mol}$ of permanganate, so 0.00246 mol of iron, which is 0.1374 g. $\\frac{0.1374}{0.850} \\times 100 = 16.2\\%$."
+   },
+   "setup": {
+    "answer": "0.0246 * 0.0200 * 5 * 55.845 / 0.850 * 100",
+    "mistakes": [
+     {
+      "expr": "0.0246 * 0.0200 * 55.845 / 0.850 * 100",
+      "why": "One permanganate oxidizes five iron ions."
+     },
+     {
+      "expr": "0.0246 * 0.0200 / 5 * 55.845 / 0.850 * 100",
+      "why": "Multiply by 5: there is more iron than permanganate."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.0246,
+         0.02,
+         5,
+         55.845
+        ]
+       },
+       0.85
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-transition-metals-14",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An oxide of vanadium (50.94 g/mol) is 61.4% vanadium by mass. The rest is oxygen (16.00 g/mol). What is the oxidation number of vanadium? Leave out a plus sign.",
+   "why": {
+    "correct": "In 100 g: $\\frac{61.4}{50.94} = 1.205\\ \\text{mol}$ of V and $\\frac{38.6}{16.00} = 2.41\\ \\text{mol}$ of O. That is 2 O for each V, or VO<sub>2</sub>. Two O<sup>2−</sup> need +4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          38.6,
+          15.999
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        61.4,
+        50.942
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number of oxygen atoms for each vanadium. Each O counts −2."
+     },
+     {
+      "value": 5,
+      "why": "V<sub>2</sub>O<sub>5</sub> would be 56.0% vanadium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-15",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ions have three unpaired electrons? (Groups: V 5, Cr 6, Fe 8, Co 9, Ni 10, Cu 11.) Select all that apply.",
+   "options": [
+    "Cu<sup>2+</sup>",
+    "Fe<sup>3+</sup>",
+    "Co<sup>2+</sup>",
+    "Cr<sup>3+</sup>",
+    "Ni<sup>2+</sup>",
+    "V<sup>3+</sup>"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Group number minus charge, then fill five orbitals one by one.",
+    "options": [
+     "Not right: 3d<sup>9</sup>: one.",
+     "Not right: 3d<sup>5</sup>: five.",
+     "Right: 3d<sup>7</sup>: two pairs and three single electrons.",
+     "Right: 3d<sup>3</sup>: one electron in each of three orbitals.",
+     "Not right: 3d<sup>8</sup>: two.",
+     "Not right: 3d<sup>2</sup>: two."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-16",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are typical of transition metals? Select all that apply.",
+   "options": [
+    "Many of their compounds are colored",
+    "Many of them speed up reactions as catalysts",
+    "They form ions of more than one charge",
+    "They melt at low temperatures",
+    "Their ions have eight electrons in the outer shell",
+    "They react with water like sodium"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "All of it goes back to the d electrons.",
+    "options": [
+     "Right: partly filled d subshells absorb visible light.",
+     "Right: iron makes ammonia and platinum cleans exhaust gas.",
+     "Right: iron, copper and manganese are examples.",
+     "Not right: most melt far above 1000 °C. Mercury is the great exception.",
+     "Not right: most have between 9 and 17.",
+     "Not right: most react slowly or not at all."
+    ]
+   }
+  },
+  {
+   "id": "gch-transition-metals-17",
+   "unit": "coordination-chemistry",
+   "topic": "transition-metals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare Cu<sup>+</sup> and Cu<sup>2+</sup> (Cu is [Ar] 4s<sup>1</sup> 3d<sup>10</sup>). Complete the statement.",
+   "why": {
+    "correct": "Group 11 minus the charge."
+   },
+   "specific": {
+    "frame": "Cu<sup>+</sup> has ___ d electrons and is ___. Cu<sup>2+</sup> has 9 d electrons and has ___ unpaired electron(s).",
+    "slots": {
+     "a": {
+      "label": "d electrons in Cu<sup>+</sup>",
+      "options": [
+       "10",
+       "9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Copper loses its 4s electron first."
+      }
+     },
+     "b": {
+      "label": "In a magnetic field, Cu<sup>+</sup> is",
+      "options": [
+       "diamagnetic",
+       "paramagnetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All of its electrons are paired."
+      }
+     },
+     "c": {
+      "label": "Unpaired in Cu<sup>2+</sup>",
+      "options": [
+       "1",
+       "9",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nine electrons in five orbitals leave four pairs and one single.",
+       "2": "An odd number of electrons cannot all be paired."
+      }
+     }
+    },
+    "model": "Cu<sup>+</sup> has 10 d electrons and is diamagnetic. Cu<sup>2+</sup> has 9 d electrons and has 1 unpaired electron(s)."
+   }
+  }
+ ]
+}
