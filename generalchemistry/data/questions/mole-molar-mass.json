@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "mole-molar-mass-s1": {
+   "kind": "quantitative",
+   "title": "The caffeine in one cup",
+   "text": "Caffeine has the formula C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>. A cup of coffee holds about 95 mg of it.",
+   "source": "IUPAC atomic masses; caffeine content is a typical value",
+   "table": {
+    "caption": "One molecule of caffeine",
+    "cols": [
+     "Element",
+     "Atomic mass (u)",
+     "Atoms in one molecule"
+    ],
+    "rows": [
+     [
+      "C",
+      "12.011",
+      "8"
+     ],
+     [
+      "H",
+      "1.008",
+      "10"
+     ],
+     [
+      "N",
+      "14.007",
+      "4"
+     ],
+     [
+      "O",
+      "15.999",
+      "2"
+     ]
+    ]
+   }
+  },
+  "mole-molar-mass-s2": {
+   "kind": "visual",
+   "title": "One mole of four solids",
+   "text": "Each cube is one mole of the substance named, drawn to one scale.",
+   "invented": true,
+   "figure": "mole-molar-mass-cubes"
+  },
+  "mole-molar-mass-s3": {
+   "kind": "quantitative",
+   "title": "Metals by the kilogram or by the atom",
+   "text": "A supplier sells three metal powders by mass. A chemist cares about the number of atoms.",
+   "invented": true,
+   "table": {
+    "caption": "Price list (invented data for practice)",
+    "cols": [
+     "Metal",
+     "Molar mass (g/mol)",
+     "Price for 1 kg"
+    ],
+    "rows": [
+     [
+      "Lithium",
+      "6.94",
+      "\\$95"
+     ],
+     [
+      "Titanium",
+      "47.867",
+      "\\$60"
+     ],
+     [
+      "Tungsten",
+      "183.84",
+      "\\$45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-mole-molar-mass-1",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do one mole of helium and one mole of lead have in common?",
+   "options": [
+    "The same mass",
+    "The same number of atoms",
+    "The same volume",
+    "The same number of protons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mole is a count, like a dozen.",
+    "options": [
+     "4.00 g and 207.2 g. A lead atom is far heavier.",
+     "Right: 6.022 × 10<sup>23</sup> of each.",
+     "One is a gas and fills about 24 L in a room. The other is a small lump of metal.",
+     "Each helium atom has 2 protons and each lead atom has 82."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-2",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molar mass of caffeine, in g/mol?",
+   "stimulus": "mole-molar-mass-s1",
+   "why": {
+    "correct": "$8(12.011) + 10(1.008) + 4(14.007) + 2(15.999) = 194.19$ g/mol"
+   },
+   "numeric": {
+    "from": {
+     "fn": "molarMass",
+     "args": [
+      "C8H10N4O2"
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        12.011,
+        1.008,
+        14.007,
+        15.999
+       ]
+      },
+      "why": "That uses one atom of each. Multiply each mass by its number of atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-3",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of caffeine are in the cup? You may type it as 1.2e-3.",
+   "stimulus": "mole-molar-mass-s1",
+   "why": {
+    "correct": "$0.095\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{194.19\\ \\text{g}} = 4.9 \\times 10^{-4}$ mol"
+   },
+   "numeric": {
+    "from": {
+     "fn": "moles",
+     "args": [
+      0.095,
+      "C8H10N4O2"
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "moles",
+       "args": [
+        95,
+        "C8H10N4O2"
+       ]
+      },
+      "why": "The mass is in milligrams. Change 95 mg to 0.095 g first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-4",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many nitrogen atoms are in the caffeine in the cup? You may type it as 1.2e20.",
+   "stimulus": "mole-molar-mass-s1",
+   "why": {
+    "correct": "$4.89 \\times 10^{-4}\\ \\text{mol} \\times \\frac{6.022 \\times 10^{23}\\ \\text{molecules}}{1\\ \\text{mol}} \\times \\frac{4\\ \\text{N}}{1\\ \\text{molecule}} = 1.2 \\times 10^{21}$ atoms"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      6.02214076e+23,
+      {
+       "fn": "moles",
+       "args": [
+        0.095,
+        "C8H10N4O2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.02214076e+23,
+        {
+         "fn": "moles",
+         "args": [
+          0.095,
+          "C8H10N4O2"
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of molecules. Each has 4 nitrogen atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-5",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why are the cubes different sizes, if each is one mole?",
+   "stimulus": "mole-molar-mass-s2",
+   "options": [
+    "The larger cubes hold more particles or units",
+    "The larger cubes were weighed less carefully",
+    "The larger cubes contain more empty space in the drawing",
+    "The particles differ in size and in how closely they pack"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Equal counts of oranges and grapes fill very different boxes.",
+    "options": [
+     "Each holds 6.022 × 10<sup>23</sup> atoms, formula units or molecules.",
+     "The masses are exact enough. The sizes differ for a real reason.",
+     "They are drawn to scale from measured densities.",
+     "Right: a sugar molecule has 45 atoms, and an iron atom is just one."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-6",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ions, cations and anions together, are in the cube of table salt? You may type it as 1.2e24.",
+   "stimulus": "mole-molar-mass-s2",
+   "why": {
+    "correct": "One mole of NaCl is $6.022 \\times 10^{23}$ formula units, each with one Na<sup>+</sup> and one Cl<sup>−</sup>: $1.204 \\times 10^{24}$ ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      6.02214076e+23
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 6.02214076e+23,
+      "why": "That is the number of formula units. Each has two ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-7",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass, in grams, of a single molecule of the sugar (342.30 g/mol)?",
+   "stimulus": "mole-molar-mass-s2",
+   "why": {
+    "correct": "$\\frac{342.30\\ \\text{g}}{1\\ \\text{mol}} \\times \\frac{1\\ \\text{mol}}{6.022 \\times 10^{23}\\ \\text{molecules}} = 5.684 \\times 10^{-22}$ g"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "molarMass",
+       "args": [
+        "C12H22O11"
+       ]
+      },
+      6.02214076e+23
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        342.3,
+        6.02214076e+23
+       ]
+      },
+      "why": "One molecule cannot weigh more than the Earth's oceans. Divide by Avogadro's number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-8",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the volume of the iron cube, in cm<sup>3</sup>? The density of iron is 7.87 g/cm<sup>3</sup>.",
+   "stimulus": "mole-molar-mass-s2",
+   "why": {
+    "correct": "$1\\ \\text{mol} \\times \\frac{55.845\\ \\text{g}}{1\\ \\text{mol}} \\times \\frac{1\\ \\text{cm}^3}{7.87\\ \\text{g}} = 7.10\\ \\text{cm}^3$"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "molarMass",
+       "args": [
+        "Fe"
+       ]
+      },
+      7.87
+     ]
+    },
+    "prob": false,
+    "unit": "cm^3",
+    "units": [
+     "mL"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        55.845,
+        7.87
+       ]
+      },
+      "why": "Grams must cancel. Divide by the density."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-9",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of tungsten atoms are in 1.00 kg?",
+   "stimulus": "mole-molar-mass-s3",
+   "why": {
+    "correct": "$1000\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{183.84\\ \\text{g}} = 5.44$ mol"
+   },
+   "numeric": {
+    "from": {
+     "fn": "moles",
+     "args": [
+      1000,
+      "W"
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        183.84
+       ]
+      },
+      "why": "The molar mass is in grams, so change 1.00 kg to 1000 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-10",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does one mole of titanium cost, in dollars?",
+   "stimulus": "mole-molar-mass-s3",
+   "why": {
+    "correct": "$1\\ \\text{mol} \\times \\frac{47.867\\ \\text{g}}{1\\ \\text{mol}} \\times \\frac{60\\ \\text{dollars}}{1000\\ \\text{g}} = 2.87$ dollars"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.047867
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        47.867
+       ]
+      },
+      "why": "Check the units. A mole of titanium is 0.0479 kg, so it costs 0.0479 times the price of a kilogram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-11",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which metal gives the most atoms for a dollar?",
+   "stimulus": "mole-molar-mass-s3",
+   "options": [
+    "Lithium",
+    "Titanium",
+    "Tungsten",
+    "The three give the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Light atoms: many in a gram. Heavy atoms: few.",
+    "options": [
+     "Right: a kilogram costs the most, but it holds 144 mol, so a mole costs about 66 cents.",
+     "A mole costs about \\$2.87, more than four times as much as a mole of lithium.",
+     "It is the cheapest by mass, but its atoms are so heavy that a mole costs about \\$8.27.",
+     "Equal masses do not hold equal numbers of atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-12",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mass, in grams, of 2.50 × 10<sup>22</sup> atoms of silver (107.87 g/mol). Then give the number.",
+   "why": {
+    "correct": "$2.50 \\times 10^{22}\\ \\text{atoms} \\times \\frac{1\\ \\text{mol}}{6.022 \\times 10^{23}\\ \\text{atoms}} \\times \\frac{107.87\\ \\text{g}}{1\\ \\text{mol}} = 4.48$ g"
+   },
+   "setup": {
+    "answer": "2.50e22 atoms * 1 mol / 6.022e23 atoms * 107.87 g / 1 mol",
+    "mistakes": [
+     {
+      "expr": "2.50e22 atoms * 107.87 g / 1 mol",
+      "why": "Atoms do not cancel with moles. Go through Avogadro's number first."
+     },
+     {
+      "expr": "2.50e22 atoms * 1 mol / 6.022e23 atoms * 1 mol / 107.87 g",
+      "why": "The molar mass is upside down, so grams end up on the bottom."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "grams",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2.5e+22,
+         6.02214076e+23
+        ]
+       },
+       "Ag"
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.01,
+     "askUnit": false
+    },
+    "units": [
+     "atoms"
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-13",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar mass of iron(III) nitrate, Fe(NO<sub>3</sub>)<sub>3</sub>, in g/mol?",
+   "why": {
+    "correct": "One Fe, three N and nine O: $55.845 + 3(14.007) + 9(15.999) = 241.86$ g/mol"
+   },
+   "numeric": {
+    "from": {
+     "fn": "molarMass",
+     "args": [
+      "Fe(NO3)3"
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "molarMass",
+       "args": [
+        "FeNO9"
+       ]
+      },
+      "why": "The 3 outside the brackets multiplies the nitrogen as well as the oxygen."
+     },
+     {
+      "from": {
+       "fn": "molarMass",
+       "args": [
+        "FeNO3"
+       ]
+      },
+      "why": "There are three nitrate ions, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-14",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student needs one mole of nitrogen gas and weighs out 14.0 g. What went wrong?",
+   "options": [
+    "Nothing: 14.0 g is the value on the periodic table",
+    "A gas has no mass, so weighing it out makes no sense",
+    "Nitrogen gas is N<sub>2</sub>, so a mole of it is 28.0 g",
+    "The student should have weighed out 6.022 × 10<sup>23</sup> g"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always say a mole of <i>what</i>.",
+    "options": [
+     "That value is for nitrogen atoms. The gas is made of molecules.",
+     "Gases have mass. A sealed cylinder gets heavier as it is filled.",
+     "Right: 14.0 g is one mole of atoms but only half a mole of molecules.",
+     "That is a count of particles, not a mass."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-15",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sample contains the most atoms in total? Select all that apply.",
+   "options": [
+    "1.0 mol of neon",
+    "0.40 mol of CO<sub>2</sub>",
+    "0.30 mol of CH<sub>4</sub>",
+    "0.60 mol of O<sub>2</sub>"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Multiply the moles of molecules by the atoms in each molecule.",
+    "options": [
+     "1.0 mol of single atoms.",
+     "0.40 × 3 = 1.2 mol of atoms.",
+     "0.30 × 5 = 1.5 mol of atoms, the most here.",
+     "0.60 × 2 = 1.2 mol of atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-16",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about calcium chloride, CaCl<sub>2</sub> (110.98 g/mol).",
+   "why": {
+    "correct": "The numbers in a formula count atoms or ions, and they work for moles just as well."
+   },
+   "specific": {
+    "frame": "55.49 g is ___ of CaCl<sub>2</sub>. It contains ___ of Ca<sup>2+</sup> and ___ of Cl<sup>−</sup>.",
+    "slots": {
+     "a": {
+      "label": "Amount",
+      "options": [
+       "0.500 mol",
+       "2.00 mol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide the mass by the molar mass, not the other way around."
+      }
+     },
+     "b": {
+      "label": "Calcium",
+      "options": [
+       "0.500 mol",
+       "1.00 mol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is one calcium ion in each formula unit, so the numbers match."
+      }
+     },
+     "c": {
+      "label": "Chloride",
+      "options": [
+       "1.00 mol",
+       "0.500 mol",
+       "0.250 mol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each formula unit has two chloride ions.",
+       "2": "Multiply by 2, not divide."
+      }
+     }
+    },
+    "model": "55.49 g is 0.500 mol of CaCl<sub>2</sub>. It contains 0.500 mol of Ca<sup>2+</sup> and 1.00 mol of Cl<sup>−</sup>."
+   }
+  },
+  {
+   "id": "gch-mole-molar-mass-17",
+   "unit": "moles-composition",
+   "topic": "mole-molar-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A flask of an unknown gas holds 3.01 × 10<sup>22</sup> molecules, and the gas has a mass of 3.20 g. What is its molar mass, in g/mol?",
+   "why": {
+    "correct": "Moles: $\\frac{3.01 \\times 10^{22}}{6.022 \\times 10^{23}} = 0.0500$ mol. Then $\\frac{3.20\\ \\text{g}}{0.0500\\ \\text{mol}} = 64.0$ g/mol. Sulfur dioxide, 64.06 g/mol, would fit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.2,
+      {
+       "fn": "div",
+       "args": [
+        3.01e+22,
+        6.02214076e+23
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 0.9,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.2,
+        {
+         "fn": "div",
+         "args": [
+          3.01e+22,
+          6.02214076e+23
+         ]
+        }
+       ]
+      },
+      "why": "Molar mass is grams for each mole, so divide the mass by the moles."
+     }
+    ]
+   }
+  }
+ ]
+}
