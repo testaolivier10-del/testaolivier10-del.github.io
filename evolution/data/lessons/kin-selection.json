@@ -1,0 +1,72 @@
+{
+ "topic": "kin-selection",
+ "hook": "A honeybee worker stings a bear, and her sting stays in its skin. She dies within minutes. She has no young. How can an allele for such behavior spread?",
+ "prereq": [
+  {
+   "q": "What does \"identical by descent\" mean?",
+   "options": [
+    "Copies of one allele in a shared ancestor",
+    "Alleles with the same effect",
+    "Alleles at the same frequency"
+   ],
+   "correct": 0,
+   "why": "Relatives share alleles in this sense.",
+   "review": "inbreeding"
+  },
+  {
+   "q": "What does fitness count?",
+   "options": [
+    "Offspring left",
+    "Years lived",
+    "Strength"
+   ],
+   "correct": 0,
+   "why": "Survival matters to the extent that it leads to offspring.",
+   "review": "conditions-selection"
+  }
+ ],
+ "figure": {
+  "figure": "kin-selection-paths",
+  "caption": "Each step from parent to child passes on an allele with a chance of one half."
+ },
+ "chain": [
+  {
+   "cause": "An allele makes its carrier help a relative",
+   "effect": "the carrier loses some offspring of its own"
+  },
+  {
+   "cause": "The relative has more offspring",
+   "effect": "with chance <i>r</i> each of its copies is the same allele"
+  },
+  {
+   "cause": "Copies gained are <i>rB</i>, copies lost are <i>C</i>",
+   "effect": "the allele spreads if <i>rB</i> is larger"
+  },
+  {
+   "cause": "Families live close together",
+   "effect": "help tends to reach relatives"
+  }
+ ],
+ "ideas": [
+  "Hamilton's rule: helping is favored if $rB > C$.",
+  "Relatedness: 1/2 for parent and child or full siblings, 1/4 for half-siblings, 1/8 for first cousins.",
+  "For each path, multiply 1/2 for every step. Then add the paths.",
+  "Inclusive fitness counts own offspring and the extra offspring of relatives, weighted by <i>r</i>.",
+  "Colonies with sterile workers began in families with one mother and one father."
+ ],
+ "misconception": {
+  "wrong": "Animals help relatives because they know how much DNA they share.",
+  "right": "No animal computes <i>r</i>. Rules such as \"help whoever grew up in your nest\" are enough, because they send help to kin most of the time."
+ },
+ "check": [
+  "evo-kin-selection-1",
+  "evo-kin-selection-2",
+  "evo-kin-selection-3",
+  "evo-kin-selection-5",
+  "evo-kin-selection-6",
+  "evo-kin-selection-7",
+  "evo-kin-selection-12",
+  "evo-kin-selection-13"
+ ],
+ "summary": "Alleles for helping can spread if the help goes to relatives who carry copies. Hamilton's rule compares the benefit, weighted by relatedness, with the cost. It predicts who helps, whom, and when not to. High relatedness, few chances to breed alone and large gains from teamwork together led to colonies with workers."
+}

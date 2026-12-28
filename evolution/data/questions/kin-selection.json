@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "kin-selection-s1": {
+   "kind": "quantitative",
+   "title": "To breed or to help?",
+   "text": "In a dry woodland, a young bird can try to breed alone or stay and help at a nest. The table gives the mean number of extra young that result from each choice. If a bird does not breed, it loses the 1.2 young that it would have raised alone.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to spend a season (invented data for practice)",
+    "cols": [
+     "Choice",
+     "Extra young that survive",
+     "Relatedness to those young"
+    ],
+    "rows": [
+     [
+      "Breed alone",
+      "1.2 of its own",
+      "0.5"
+     ],
+     [
+      "Help both of its parents",
+      "2.0 more in their nest",
+      "0.5"
+     ],
+     [
+      "Help its mother and a new partner",
+      "2.0 more in their nest",
+      "0.25"
+     ],
+     [
+      "Help a neighbor",
+      "2.4 more in that nest",
+      "0"
+     ]
+    ]
+   }
+  },
+  "kin-selection-s2": {
+   "kind": "quantitative",
+   "title": "Orphans in the forest",
+   "text": "Red squirrels in Yukon, Canada, live alone and defend their food. In 19 years and 2,230 litters, researchers saw 5 mothers adopt an orphan. All five were related to it. The table gives $rB - C$ for some cases, with fitness measured as the chance that young survive.",
+   "source": "J. C. Gorrell and others, Nature Communications, 2010 (four of the cases)",
+   "table": {
+    "caption": "Net gain in inclusive fitness",
+    "cols": [
+     "Case",
+     "Adopt one orphan",
+     "Adopt two orphans",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "A1",
+      "+0.0441",
+      "+0.1120",
+      "adopted one"
+     ],
+     [
+      "A3",
+      "+0.0882",
+      "+0.1120",
+      "adopted one"
+     ],
+     [
+      "A5",
+      "+0.0079",
+      "−0.1028",
+      "adopted one"
+     ],
+     [
+      "NA1",
+      "−0.0217",
+      "−0.0528",
+      "did not adopt"
+     ]
+    ]
+   }
+  },
+  "kin-selection-s3": {
+   "kind": "quantitative",
+   "title": "Sisters in a hive",
+   "text": "In bees, ants and wasps, a fertilized egg becomes a female and an unfertilized egg becomes a male. So a father has one set of chromosomes and gives all of it to each daughter. If a queen mates with $k$ males equally often, the mean relatedness among her daughters is $0.25 + \\frac{0.5}{k}$.",
+   "invented": true,
+   "table": {
+    "caption": "Relatedness in a hive (invented data for practice)",
+    "cols": [
+     "Relative of a worker",
+     "Relatedness of a worker to it, one father"
+    ],
+    "rows": [
+     [
+      "Full sister",
+      "0.75"
+     ],
+     [
+      "Own son or daughter",
+      "0.50"
+     ],
+     [
+      "Brother",
+      "0.25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-kin-selection-1",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Count in units of own offspring, so that a sibling with $r = 0.5$ is worth as much as a young of its own. What is a season of helping both parents worth?",
+   "stimulus": "kin-selection-s1",
+   "why": {
+    "correct": "Its parents raise 2.0 more young, related by 0.5. Its own young are also related by 0.5. So $\\frac{0.5 \\times 2.0}{0.5} = 2.0$ own-offspring units, against 1.2 for breeding alone. Helping wins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.5
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is r × B. To compare with own young, count those by their relatedness of 0.5 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-2",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is helping the mother and her new partner worth in the same units?",
+   "stimulus": "kin-selection-s1",
+   "why": {
+    "correct": "These young are half-siblings: $\\frac{0.25 \\times 2.0}{0.5} = 1.0$. That is less than 1.2, so now breeding alone is better."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.25
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That treats half-siblings as full siblings. They share one parent."
+     },
+     {
+      "value": 0.5,
+      "why": "That is r × B, with own young still counted at full value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-3",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a storm there are no free nesting places, and a bird that tries to breed alone raises 0.3 young on average. What do you expect?",
+   "stimulus": "kin-selection-s1",
+   "options": [
+    "Fewer birds help, since they have to look for new places",
+    "No change, since relatedness is the same as before",
+    "More birds stay as helpers, also with a half-sibling brood",
+    "More birds help neighbors, since those raise the most young"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In many birds, helping goes along with a shortage of places to breed.",
+    "options": [
+     "A search with little hope makes helping the better choice.",
+     "Relatedness is one term of three. The cost has changed.",
+     "Right: the cost of helping has dropped from 1.2 to 0.3, and even half-siblings bring 1.0.",
+     "The young of a neighbor are unrelated and bring nothing."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-4",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some birds help unrelated neighbors all the same. Which finding would fit with selection?",
+   "stimulus": "kin-selection-s1",
+   "options": [
+    "Neighbors raise more young thanks to helpers",
+    "Helpers often take over the nest later",
+    "Helpers have no way to tell who is related",
+    "The population as a whole raises more young"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Not all help is explained by kinship. Look for direct gains too.",
+    "options": [
+     "That is a benefit to them and does not explain what the helper gains.",
+     "Right: then helping has a direct benefit, and relatedness is not needed.",
+     "Then help should go to relatives and others alike, at a net loss in this case.",
+     "A gain for the population does not make an allele for helping spread."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-5",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cases fit Hamilton's rule for one orphan?",
+   "stimulus": "kin-selection-s2",
+   "options": [
+    "A1, A3 and A5, but not NA1",
+    "A5, because it is the closest to zero",
+    "No case does, because five adoptions in 19 years are few",
+    "All four, those with a plus sign and NA1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rule predicts when not to help as well.",
+    "options": [
+     "NA1 fits too. The value was negative and there was no adoption.",
+     "Being close to zero does not matter. The sign does.",
+     "Rare events can follow the rule. Conditions are seldom right.",
+     "Right: adoption took place where the value was positive, and not where it was negative."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-6",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the rule as the study did. An orphan with $r = 0.125$ would gain 0.40 in survival. The mother's own young would lose 0.030 in total. What is $rB - C$?",
+   "stimulus": "kin-selection-s2",
+   "why": {
+    "correct": "$0.125 \\times 0.40 - 0.030 = 0.050 - 0.030 = +0.020$. Adoption is favored."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hamilton",
+     "args": [
+      0.125,
+      0.4,
+      0.03
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.37,
+      "why": "You left out r. The benefit counts for one eighth."
+     },
+     {
+      "value": -0.02,
+      "why": "You subtracted the other way round. The rule is rB minus C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-7",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cost to a mother grows with the size of her own litter. For $r = 0.125$ and a benefit of 0.40, what is the largest cost at which the rule still favors adoption?",
+   "stimulus": "kin-selection-s2",
+   "why": {
+    "correct": "The limit is $C = rB = 0.125 \\times 0.40 = 0.050$. A mother with a large litter may pass this limit, and one with a small litter may not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.125,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.125,
+        0.4
+       ]
+      },
+      "why": "Multiply r by B. The rule is rB > C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-8",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does case A5 show about taking in a second orphan?",
+   "stimulus": "kin-selection-s2",
+   "options": [
+    "The second orphan was not related to the mother",
+    "The mother could tell that two orphans are better than one",
+    "The gain turned into a loss, so one was the best number",
+    "Two orphans gain more than one, so she should have taken both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Benefit and cost both depend on how much help is given.",
+    "options": [
+     "The case says nothing of that kind. The cost is what changes.",
+     "For her, two would have been worse than none.",
+     "Right: +0.0079 for one and −0.1028 for two. A second mouth cost the young already there too much.",
+     "They would gain, but her own litter would lose more than that."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-9",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean relatedness among daughters if the queen mates with 5 males?",
+   "stimulus": "kin-selection-s3",
+   "why": {
+    "correct": "$0.25 + \\frac{0.5}{5} = 0.35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.25,
+      {
+       "fn": "div",
+       "args": [
+        0.5,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.75,
+        5
+       ]
+      },
+      "why": "The part that comes from the mother, 0.25, is the same for any number of fathers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-10",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean relatedness of a worker to the queen's young, if they are half full sisters and half brothers?",
+   "stimulus": "kin-selection-s3",
+   "why": {
+    "correct": "$\\frac{0.75 + 0.25}{2} = 0.50$. That equals her relatedness to young of her own."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.75,
+        0.25
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is for sisters alone. Half of the brood is male."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-11",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A comparison of 267 species found that in all eight groups with data in which helper castes arose, queens at first mated with a single male. What does it suggest?",
+   "stimulus": "kin-selection-s3",
+   "options": [
+    "High relatedness helped helper castes to evolve",
+    "Mating with many males made helper castes possible",
+    "Relatedness has no part in the origin of helper castes",
+    "Helper castes evolved once and were lost in most groups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The study is by William Hughes and others (2008).",
+    "options": [
+     "Right: with one father, siblings are as close as own young, so a small gain from teamwork is enough.",
+     "That came later, in groups where workers could no longer found a nest.",
+     "A pattern that holds in all eight groups points the other way.",
+     "The tree shows separate origins."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-12",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Termites also have sterile workers, but both sexes have two sets of chromosomes. What does this say about haplodiploidy?",
+   "stimulus": "kin-selection-s3",
+   "options": [
+    "It was present in the ancestor of termites and was lost",
+    "It is what makes termite workers sterile",
+    "It shows that kinship is not important in insects",
+    "It is not required for such colonies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 0.75 among sisters is balanced by 0.25 to brothers.",
+    "options": [
+     "Termites belong to the cockroaches, and nothing suggests such a history.",
+     "They do not have it.",
+     "Termite workers are closely related too, as full siblings.",
+     "Right: termites and naked mole-rats manage without it. One pair of parents and a safe nest worth defending seem to matter more."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-13",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement is Hamilton's rule?",
+   "options": [
+    "Helping is favored if $B > C$",
+    "Helping is favored if $rB > C$",
+    "Helping is favored if $rC > B$",
+    "Helping is favored if $r > 0.5$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "William Hamilton published it in 1964.",
+    "options": [
+     "Relatedness is missing. This would favor help to anyone.",
+     "Right: the benefit is weighted by relatedness and compared with the cost.",
+     "Cost and benefit have changed places.",
+     "Any r can do, if the benefit is large enough."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-14",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two half-siblings are also first cousins through their fathers, who are full brothers. Write the setup for their relatedness: add one path through the shared mother and the paths through the fathers' two parents. Then give the number.",
+   "why": {
+    "correct": "Through the mother there are 2 steps: $\\left(\\frac{1}{2}\\right)^2 = 0.25$. Through each grandparent there are 4 steps: $2 \\times \\left(\\frac{1}{2}\\right)^4 = 0.125$. Together 0.375."
+   },
+   "setup": {
+    "answer": "(1/2)^2 + 2 * (1/2)^4",
+    "mistakes": [
+     {
+      "expr": "(1/2)^2 + (1/2)^4",
+      "why": "The fathers share two parents, so there are two such paths."
+     },
+     {
+      "expr": "(1/2)^2 * 2 * (1/2)^4",
+      "why": "Separate paths are added, not multiplied."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         2
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "evo-kin-selection-15",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wild cat nurses the 3 kittens of her full sister along with her own. As a result 2 of those 3 survive in place of 1, and one half of a kitten of her own is lost on average. What is $rB - C$ for her?",
+   "why": {
+    "correct": "The receiver is her sister, with $r = 0.5$. The sister gains $2 - 1 = 1$ kitten, so $rB = 0.5 \\\\times 1 = 0.5$. The cost is 0.5. So $rB - C = 0$: help is neither favored nor opposed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        1
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "You counted all 2 kittens that survived. One would have survived without help."
+     },
+     {
+      "value": 1,
+      "why": "You counted the 3 kittens in the nest. The benefit is the 1 extra survivor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-16",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cases count as altruism in the sense used here? Select all that apply.",
+   "options": [
+    "A honeybee worker dies after stinging a bear that attacks the hive",
+    "A bird warns others and is itself caught more often as a result",
+    "A lion joins a hunt and gets a larger meal than it would alone",
+    "A mother feeds her own young"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The test is the effect on lifetime offspring, not the motive.",
+    "options": [
+     "Right: she loses any future young, and the colony gains.",
+     "Right: the caller pays, and others gain.",
+     "Not right: the actor gains, so there is no cost to explain.",
+     "Not right: she raises her own number of offspring."
+    ]
+   }
+  },
+  {
+   "id": "evo-kin-selection-17",
+   "unit": "social-life-history",
+   "topic": "kin-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ground squirrels whistle when a hawk or a weasel comes near. You suspect that they call to protect relatives. Which data would support this best?",
+   "options": [
+    "Females with relatives nearby call more than females without",
+    "Squirrels call more when the predator is closer to them",
+    "Squirrels that hear a call run to their burrows sooner",
+    "Large groups that have a lot of callers call more often than small groups do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The prediction is about who has kin to protect.",
+    "options": [
+     "Right: this was found in Belding's ground squirrels by Paul Sherman in 1977. Males, who move away from kin, called less.",
+     "That is about danger and does not involve kin.",
+     "That shows a benefit to listeners, related or not.",
+     "Large groups have more callers as well as more relatives."
+    ]
+   }
+  }
+ ]
+}

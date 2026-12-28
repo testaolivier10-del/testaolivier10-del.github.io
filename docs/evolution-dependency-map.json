@@ -2969,7 +2969,7 @@
    "taughtIn": "population-structure-fst",
    "dependsOn": [
     "population-structure",
-    "heterozygote-deficit"
+    "het-deficit"
    ]
   },
   {
@@ -3256,6 +3256,79 @@
    ]
   },
   {
+   "id": "altruism",
+   "term": "altruism",
+   "aliases": [
+    "altruistic",
+    "altruist"
+   ],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "fitness-evo"
+   ]
+  },
+  {
+   "id": "relatedness",
+   "term": "relatedness",
+   "aliases": [],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "identical-by-descent"
+   ]
+  },
+  {
+   "id": "hamiltons-rule",
+   "term": "Hamilton's rule",
+   "aliases": [],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "relatedness",
+    "altruism"
+   ]
+  },
+  {
+   "id": "kin-selection",
+   "term": "kin selection",
+   "aliases": [],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "hamiltons-rule"
+   ]
+  },
+  {
+   "id": "inclusive-fitness",
+   "term": "inclusive fitness",
+   "aliases": [
+    "indirect fitness"
+   ],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "relatedness"
+   ]
+  },
+  {
+   "id": "eusociality",
+   "term": "eusociality",
+   "aliases": [
+    "eusocial"
+   ],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "kin-selection"
+   ]
+  },
+  {
+   "id": "haplodiploidy",
+   "term": "haplodiploidy",
+   "aliases": [
+    "haplodiploid"
+   ],
+   "taughtIn": "kin-selection",
+   "dependsOn": [
+    "relatedness"
+   ]
+  },
+  {
    "id": "coevolution",
    "term": "coevolution",
    "aliases": [
@@ -3498,6 +3571,64 @@
    "dependsOn": [
     "superposition"
    ]
+  },
+  {
+   "id": "last-universal-common-ancestor",
+   "term": "last universal common ancestor",
+   "aliases": [
+    "LUCA"
+   ],
+   "taughtIn": "origin-of-life",
+   "dependsOn": [
+    "common-ancestor"
+   ]
+  },
+  {
+   "id": "stromatolite",
+   "term": "stromatolite",
+   "aliases": [
+    "stromatolites"
+   ],
+   "taughtIn": "origin-of-life",
+   "dependsOn": [
+    "fossil-record"
+   ]
+  },
+  {
+   "id": "rna-world",
+   "term": "RNA world",
+   "aliases": [],
+   "taughtIn": "origin-of-life",
+   "dependsOn": [
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "ribozyme",
+   "term": "ribozyme",
+   "aliases": [
+    "ribozymes"
+   ],
+   "taughtIn": "origin-of-life",
+   "dependsOn": []
+  },
+  {
+   "id": "protocell",
+   "term": "protocell",
+   "aliases": [
+    "protocells"
+   ],
+   "taughtIn": "origin-of-life",
+   "dependsOn": []
+  },
+  {
+   "id": "great-oxidation",
+   "term": "Great Oxidation",
+   "aliases": [
+    "Great Oxidation Event"
+   ],
+   "taughtIn": "origin-of-life",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
