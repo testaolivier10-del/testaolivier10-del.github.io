@@ -7002,6 +7002,92 @@
    "dependsOn": [
     "chelate"
    ]
+  },
+  {
+   "id": "isomer",
+   "term": "isomer",
+   "aliases": [
+    "isomers"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "molecular-formula"
+   ]
+  },
+  {
+   "id": "linkage-isomer",
+   "term": "linkage isomer",
+   "aliases": [
+    "linkage isomers"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "isomer",
+    "ligand"
+   ]
+  },
+  {
+   "id": "ionization-isomer",
+   "term": "ionization isomer",
+   "aliases": [
+    "ionization isomers"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "isomer",
+    "counter-ion"
+   ]
+  },
+  {
+   "id": "geometric-isomer",
+   "term": "geometric isomer",
+   "aliases": [
+    "geometric isomers",
+    "cis",
+    "trans",
+    "cis isomer",
+    "trans isomer"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "isomer",
+    "coordination-sphere"
+   ]
+  },
+  {
+   "id": "fac-mer",
+   "term": "fac and mer",
+   "aliases": [
+    "mer isomer",
+    "fac isomer"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "geometric-isomer"
+   ]
+  },
+  {
+   "id": "enantiomer",
+   "term": "enantiomer",
+   "aliases": [
+    "enantiomers",
+    "mirror image isomers"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "isomer"
+   ]
+  },
+  {
+   "id": "optical-activity",
+   "term": "optical activity",
+   "aliases": [
+    "optically active"
+   ],
+   "taughtIn": "coordination-isomers",
+   "dependsOn": [
+    "enantiomer"
+   ]
   }
  ],
  "circularDependencies": []

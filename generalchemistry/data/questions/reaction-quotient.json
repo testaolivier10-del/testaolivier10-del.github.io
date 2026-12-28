@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "reaction-quotient-s1": {
+   "kind": "quantitative",
+   "title": "Iodine and iodide",
+   "text": "Iodine hardly dissolves in water, but iodide ions pick it up: I<sub>2</sub>(aq) + I<sup>−</sup>(aq) ⇌ I<sub>3</sub><sup>−</sup>(aq). At 25 °C, <i>K</i><sub>c</sub> is about 7.1 × 10<sup>2</sup>. Three beakers have just been mixed.",
+   "source": "The constant is a rounded literature value for 25 °C. The mixtures are made up for practice.",
+   "table": {
+    "caption": "Three beakers right after mixing",
+    "cols": [
+     "Beaker",
+     "[I<sub>2</sub>] (M)",
+     "[I<sup>−</sup>] (M)",
+     "[I<sub>3</sub><sup>−</sup>] (M)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0 × 10<sup>−3</sup>",
+      "0.100",
+      "0.020"
+     ],
+     [
+      "2",
+      "2.0 × 10<sup>−4</sup>",
+      "0.050",
+      "0.025"
+     ],
+     [
+      "3",
+      "4.0 × 10<sup>−4</sup>",
+      "0.080",
+      "0"
+     ]
+    ]
+   }
+  },
+  "reaction-quotient-s2": {
+   "kind": "quantitative",
+   "title": "Nitric oxide in a car engine",
+   "text": "In the hot cylinder, N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g) comes to equilibrium at about 2500 K. The exhaust then cools within milliseconds. A sample of exhaust at 1500 K has these partial pressures.",
+   "source": "Constants worked out from standard tables of thermodynamic data, rounded. The sample is made up for practice.",
+   "table": {
+    "caption": "Engine exhaust",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>P</i>(N<sub>2</sub>)",
+      "0.75 atm"
+     ],
+     [
+      "<i>P</i>(O<sub>2</sub>)",
+      "0.020 atm"
+     ],
+     [
+      "<i>P</i>(NO)",
+      "0.0035 atm"
+     ],
+     [
+      "<i>K</i><sub>p</sub> at 2500 K",
+      "3.3 × 10<sup>−3</sup>"
+     ],
+     [
+      "<i>K</i><sub>p</sub> at 1500 K",
+      "1.0 × 10<sup>−5</sup>"
+     ]
+    ]
+   }
+  },
+  "reaction-quotient-s3": {
+   "kind": "visual",
+   "title": "Two mixtures of A and B",
+   "text": "For A ⇌ B at one temperature, the graph follows <i>Q</i> = [B]/[A] in two mixtures. In each, [A] + [B] = 1.00 M.",
+   "invented": true,
+   "figure": "reaction-quotient-time"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-reaction-quotient-1",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between <i>Q</i> and <i>K</i>?",
+   "options": [
+    "<i>Q</i> fits any mixture. <i>K</i> fits equilibrium ones",
+    "<i>Q</i> uses pressures and <i>K</i> uses concentrations",
+    "<i>Q</i> changes with temperature and <i>K</i> does not",
+    "<i>Q</i> has reactants on top and <i>K</i> has products on top"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same expression. <i>Q</i> uses the amounts that are there right now.",
+    "options": [
+     "Right: the same formula with different numbers.",
+     "Either one can use either.",
+     "It is <i>K</i> that depends on temperature.",
+     "Both have products on top."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-2",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>Q</i><sub>c</sub> in beaker 1?",
+   "stimulus": "reaction-quotient-s1",
+   "why": {
+    "correct": "$Q_c = \\frac{0.020}{1.0 \\times 10^{-3} \\times 0.100} = 200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.02,
+      {
+       "fn": "mul",
+       "args": [
+        0.001,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 0.005,
+      "why": "The fraction is upside down. Put the products on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-3",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens in beaker 1?",
+   "stimulus": "reaction-quotient-s1",
+   "options": [
+    "Nothing, since the three substances are present",
+    "More I<sub>3</sub><sup>−</sup> forms",
+    "Some I<sub>3</sub><sup>−</sup> breaks apart",
+    "The value of <i>K</i> falls to 200"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>Q</i> < <i>K</i>: forward.",
+    "options": [
+     "Having all three does not mean that the mixture is balanced.",
+     "Right: <i>Q</i> = 200 is less than <i>K</i> = 710.",
+     "That needs <i>Q</i> above <i>K</i>.",
+     "<i>K</i> stays the same. <i>Q</i> moves."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-4",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Q</i><sub>c</sub> in beaker 2?",
+   "stimulus": "reaction-quotient-s1",
+   "why": {
+    "correct": "$Q_c = \\frac{0.025}{2.0 \\times 10^{-4} \\times 0.050} = 2500$. This is above 710, so some I<sub>3</sub><sup>−</sup> breaks apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.025,
+      {
+       "fn": "mul",
+       "args": [
+        0.0002,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 0.0004,
+      "why": "The fraction is upside down. Put the products on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-5",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without a calculation, which way does beaker 3 go?",
+   "stimulus": "reaction-quotient-s1",
+   "options": [
+    "Forward, since <i>Q</i> is zero",
+    "Backward, since the reactants are very dilute",
+    "It is at equilibrium, since <i>Q</i> has no value",
+    "Neither way, until some I<sub>3</sub><sup>−</sup> is added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a product is missing, the reaction has to go forward.",
+    "options": [
+     "Right: zero is below any <i>K</i>.",
+     "Dilute or not, there is no product to break apart.",
+     "It can: zero divided by a number is zero.",
+     "The forward reaction starts by itself."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-6",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Q</i><sub>p</sub> in the exhaust?",
+   "stimulus": "reaction-quotient-s2",
+   "why": {
+    "correct": "$Q_p = \\frac{(0.0035)^{2}}{0.75 \\times 0.020} = 8.2 \\times 10^{-4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.0035,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.233,
+      "why": "Square the pressure of NO."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-7",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way should the reaction go at 1500 K?",
+   "stimulus": "reaction-quotient-s2",
+   "options": [
+    "Neither way, since <i>Q</i> is close to zero",
+    "Forward at first and then backward",
+    "Forward, to more NO",
+    "Backward, to less NO"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>Q</i> > <i>K</i>: reactants form.",
+    "options": [
+     "Compare it with <i>K</i>, not with zero.",
+     "A mixture goes one way until <i>Q</i> = <i>K</i>.",
+     "<i>Q</i> would have to be below <i>K</i>.",
+     "Right: 8.2 × 10<sup>−4</sup> is far above 1.0 × 10<sup>−5</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-8",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Real exhaust leaves the tailpipe with nearly all of this NO still in it. What explains this?",
+   "stimulus": "reaction-quotient-s2",
+   "options": [
+    "NO is a product, and a product does not turn back into reactants",
+    "The constant is wrong for a moving gas",
+    "It cools too fast for the reaction to keep up",
+    "<i>Q</i> becomes equal to <i>K</i> as the gas cools"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction and speed are two separate questions.",
+    "options": [
+     "They do, if there is time. A catalytic converter helps.",
+     "Flow does not change <i>K</i>.",
+     "Right: <i>Q</i> and <i>K</i> give the direction. They do not give the speed.",
+     "<i>K</i> gets even smaller on cooling, so the gap grows."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-9",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which mixture does [B] fall?",
+   "stimulus": "reaction-quotient-s3",
+   "options": [
+    "Both",
+    "Neither",
+    "Mixture 1",
+    "Mixture 2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Falling <i>Q</i> means fewer products and more reactants.",
+    "options": [
+     "They move in opposite directions.",
+     "Both change until about 50 s.",
+     "Right: <i>Q</i> falls, so B turns into A.",
+     "<i>Q</i> rises there, so B is forming."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-10",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is [A] in both mixtures in the end, in M?",
+   "stimulus": "reaction-quotient-s3",
+   "why": {
+    "correct": "[B]/[A] = 4 and the sum is 1.00 M, so [A] is one part in five: $\\frac{1.00}{5} = 0.20 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.01,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "B is 4 parts and A is 1 part. That makes 5 parts in all."
+     },
+     {
+      "value": 0.8,
+      "why": "That is [B]. Take the smaller share for A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-11",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mixture 1 starts at <i>Q</i> = 11.5. By how much does [B] fall before equilibrium, in M?",
+   "stimulus": "reaction-quotient-s3",
+   "why": {
+    "correct": "At the start [B] = $\\frac{11.5}{12.5} = 0.92 \\text{ M}$. In the end it is 0.80 M. It falls by 0.12 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        11.5,
+        12.5
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.01,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is the change in Q. Find [B] at both ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-12",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), <i>K</i><sub>p</sub> is 1.6 × 10<sup>−4</sup> at 400 °C. A reactor holds 20.0 atm N<sub>2</sub> and 60.0 atm H<sub>2</sub>. Below what pressure of NH<sub>3</sub>, in atm, does the reaction still go forward?",
+   "why": {
+    "correct": "The limit is <i>Q</i> = <i>K</i>: <i>P</i>(NH<sub>3</sub>)<sup>2</sup> = 1.6 × 10<sup>−4</sup> × 20.0 × 60.0<sup>3</sup> = 691. $\\sqrt{1.6 \\times 10^{-4} \\times 20.0 \\times (60.0)^{3}} = 26.3$ atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.00016,
+        20,
+        {
+         "fn": "pow",
+         "args": [
+          60,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 691,
+      "why": "That is the pressure squared. Take the square root."
+     },
+     {
+      "value": 0.44,
+      "why": "Use the coefficients as powers. The pressure of H<sub>2</sub> is cubed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-13",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 5.00 L flask at some temperature holds 0.400 mol of SO<sub>2</sub>, 0.250 mol of Cl<sub>2</sub> and 0.600 mol of SO<sub>2</sub>Cl<sub>2</sub>. For SO<sub>2</sub>(g) + Cl<sub>2</sub>(g) ⇌ SO<sub>2</sub>Cl<sub>2</sub>(g), what is <i>Q</i><sub>c</sub>?",
+   "why": {
+    "correct": "Change to molarity first: 0.0800 M, 0.0500 M and 0.120 M. $\\frac{0.120}{0.0800 \\times 0.0500} = 30.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      {
+       "fn": "mul",
+       "args": [
+        0.08,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Divide each amount by the volume first. It does not cancel here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-14",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 2 SO<sub>3</sub>(g) ⇌ 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g), a mixture has 0.30 atm SO<sub>3</sub>, 0.12 atm SO<sub>2</sub> and 0.050 atm O<sub>2</sub>. Write the setup for <i>Q</i><sub>p</sub>. Then give the number.",
+   "why": {
+    "correct": "$\\frac{(0.12)^{2} \\times 0.050}{(0.30)^{2}} = 8.0 \\times 10^{-3}$."
+   },
+   "setup": {
+    "answer": "0.12^2 * 0.050 / 0.30^2",
+    "mistakes": [
+     {
+      "expr": "0.12 * 0.050 / 0.30",
+      "why": "Use the coefficients as powers: square SO<sub>2</sub> and SO<sub>3</sub>."
+     },
+     {
+      "expr": "0.30^2 / (0.12^2 * 0.050)",
+      "why": "The fraction is upside down. Put the products on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.12,
+           2
+          ]
+         },
+         0.05
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 4e-05
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-15",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a reaction, <i>Q</i> is 50 and <i>K</i> is 2.0. What is true? Select all that apply.",
+   "options": [
+    "<i>K</i> will rise until it reaches 50",
+    "A catalyst would make the reaction go forward",
+    "The reverse rate is larger than the forward rate right now",
+    "The forward reaction has stopped"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "<i>Q</i> comes down to <i>K</i>, never the other way.",
+    "options": [
+     "<i>K</i> is fixed at this temperature.",
+     "A catalyst does not change the direction.",
+     "Right: that is why products turn back into reactants.",
+     "It goes on, more slowly than the reverse one."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-16",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "CaO(s) + CO<sub>2</sub>(g) ⇌ CaCO<sub>3</sub>(s) is in a closed jar. Which changes make <i>Q</i><sub>p</sub> different from <i>K</i><sub>p</sub>? Select all that apply.",
+   "options": [
+    "Adding more CaO",
+    "Taking out half of the CaCO<sub>3</sub>",
+    "Pumping in more CO<sub>2</sub>",
+    "Letting some CO<sub>2</sub> out"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "<i>Q</i><sub>p</sub> = 1/<i>P</i>(CO<sub>2</sub>) here.",
+    "options": [
+     "A pure solid is not in the expression.",
+     "It is a pure solid as well.",
+     "Right: its pressure is the only thing in the expression.",
+     "Right: <i>P</i>(CO<sub>2</sub>) falls, so 1/<i>P</i>(CO<sub>2</sub>) goes up."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-quotient-17",
+   "unit": "equilibrium",
+   "topic": "reaction-quotient",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Products are on top of the fraction."
+   },
+   "specific": {
+    "frame": "If <i>Q</i> is less than <i>K</i>, the mixture has too ___ product for equilibrium. It makes more ___ until <i>Q</i> has ___ to the value of <i>K</i>.",
+    "slots": {
+     "a": {
+      "label": "Product",
+      "options": [
+       "little",
+       "much"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then <i>Q</i> would be above <i>K</i>."
+      }
+     },
+     "b": {
+      "label": "What forms",
+      "options": [
+       "product",
+       "reactant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would lower <i>Q</i> still more."
+      }
+     },
+     "c": {
+      "label": "Change in Q",
+      "options": [
+       "risen",
+       "fallen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>Q</i> starts below <i>K</i>, so it has to go up."
+      }
+     }
+    },
+    "model": "If <i>Q</i> is less than <i>K</i>, the mixture has too little product for equilibrium. It makes more product until <i>Q</i> has risen to the value of <i>K</i>."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "reaction-quotient",
+ "hook": "A chemist walks up to a tank of three mixed gases. Is it at equilibrium? If not, which way will it go? Nobody has to wait and watch. Four numbers and one fraction give the answer.",
+ "prereq": [
+  {
+   "q": "What is left out of an equilibrium expression?",
+   "options": [
+    "Pure solids and liquids",
+    "Gases",
+    "Dissolved ions"
+   ],
+   "correct": 0,
+   "why": "Their moles per liter are fixed.",
+   "review": "equilibrium-constant"
+  },
+  {
+   "q": "<i>K</i><sub>c</sub> = 0.0010 for a reaction. What does an equilibrium mixture hold?",
+   "options": [
+    "Mostly reactants",
+    "Mostly products",
+    "Equal amounts"
+   ],
+   "correct": 0,
+   "why": "The number on the bottom is much larger.",
+   "review": "equilibrium-constant"
+  }
+ ],
+ "figure": {
+  "figure": "reaction-quotient-line",
+  "caption": "Put @Q and @K on a line. The mixture always moves toward @K."
+ },
+ "chain": [
+  {
+   "cause": "Put the present amounts into the expression",
+   "effect": "you get <i>Q</i>"
+  },
+  {
+   "cause": "<i>Q</i> is below <i>K</i>",
+   "effect": "there is too little product, and the forward rate wins"
+  },
+  {
+   "cause": "<i>Q</i> is above <i>K</i>",
+   "effect": "there is too much product, and the reverse rate wins"
+  },
+  {
+   "cause": "<i>Q</i> moves until it equals <i>K</i>",
+   "effect": "the mixture is at equilibrium"
+  }
+ ],
+ "ideas": [
+  "<b>Q</b> has the same form as <b>K</b>, with the amounts at this moment.",
+  "<b>Q < K:</b> goes forward, to products.",
+  "<b>Q > K:</b> goes backward, to reactants.",
+  "<b>Q = K:</b> at equilibrium.",
+  "If a product is missing, <i>Q</i> = 0. If a reactant is missing, <i>Q</i> has no upper limit."
+ ],
+ "misconception": {
+  "wrong": "If Q is greater than K, the reaction makes more product to catch up.",
+  "right": "A large <i>Q</i> means that there is already too much product. The mixture has to lose product, so it goes backward."
+ },
+ "check": [
+  "gch-reaction-quotient-1",
+  "gch-reaction-quotient-2",
+  "gch-reaction-quotient-3",
+  "gch-reaction-quotient-6",
+  "gch-reaction-quotient-8",
+  "gch-reaction-quotient-10",
+  "gch-reaction-quotient-13",
+  "gch-reaction-quotient-15"
+ ],
+ "summary": "The reaction quotient is the equilibrium expression with the numbers of the moment. Compare it with K. Too small, and the mixture makes products. Too large, and it makes reactants. It says nothing about how long that takes."
+}
