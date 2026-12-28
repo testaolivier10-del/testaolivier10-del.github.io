@@ -1,0 +1,48 @@
+<p>Two choices decide whether many experiments work: which dye goes into the titration flask, and which buffer goes into the tank. Both come down to a p<i>K</i><sub>a</sub>. Pick the wrong one, and a perfect technique still gives a wrong answer.</p>
+
+<h2>What an indicator is</h2>
+<p>An acid-base indicator is itself a weak acid. Call it HIn. Its two forms have different colors:</p>
+<p>HIn + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + In<sup>−</sup></p>
+<p>For bromothymol blue, HIn is yellow and In<sup>−</sup> is blue. At a pH equal to its p<i>K</i><sub>a</sub>, there are equal amounts of both, and you see green. When one form outnumbers the other by about 10 to 1, your eye sees only that color. That happens about 1 unit on each side of the p<i>K</i><sub>a</sub>. So the <b>indicator range</b> is roughly p<i>K</i><sub>a</sub> ± 1.</p>
+<p>You add only a few drops. More would use up titrant of its own.</p>
+
+<h2>Choosing the right one</h2>
+<p>You want the color to change at the equivalence volume. The curve is steep there, so the pH passes through several units within a drop. Any indicator whose range lies on that steep part will do.</p>
+<figure id="fig-bands" data-fig="indicators-buffer-capacity-bands"><figcaption>The HCl curve is steep through both bands. The acetic acid curve passes the orange band early, while it is still nearly flat.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Titration</th><th>Equivalence point</th><th>Good choices</th></tr></thead>
+<tbody>
+<tr><th>Strong acid, strong base</th><td>pH 7</td><td>methyl red, bromothymol blue, phenolphthalein</td></tr>
+<tr><th>Weak acid, strong base</th><td>above 7</td><td>phenolphthalein</td></tr>
+<tr><th>Weak base, strong acid</th><td>below 7</td><td>methyl red, bromocresol green (for ammonia)</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: choose by calculation.</b> 25.0 mL of 0.160 M pyridine is titrated with 0.100 M HCl. The conjugate acid of pyridine has <i>K</i><sub>a</sub> = 5.9 × 10<sup>−6</sup>. Is methyl red (4.4 to 6.2) a good choice?</p>
+<p><b>1. Volume of HCl.</b> $\frac{25.0 \times 0.160}{0.100} = 40.0\ \text{mL}$</p>
+<p><b>2. Conjugate acid at that point.</b> 4.00 mmol in 65.0 mL: 0.0615 M</p>
+<p><b>3. pH.</b> $[H_3O^+] = \sqrt{5.9 \times 10^{-6} \times 0.0615} = 6.0 \times 10^{-4}\ \text{M}$, so pH = 3.22.</p>
+<p><b>4. Decide.</b> Methyl red would be fully red at pH 4.4. At that pH, $\frac{[B]}{[BH^+]} = 10^{4.4 - 5.23} = 0.15$, so 13% of the pyridine would not yet have reacted. It is a poor choice. An indicator that changes near pH 3 is needed.</p>
+</div>
+
+<h2>Buffer capacity: how much can it take?</h2>
+<p>The pH of a buffer depends on the ratio of its halves. How long it holds that pH depends on the amounts. This is its <b>buffer capacity</b>. A buffer with 0.20 mol of each half has the same pH as one with 0.020 mol of each, and ten times the capacity.</p>
+<div class="worked">
+<p><b>Worked problem: same pH, different capacity.</b> Two buffers of p<i>K</i><sub>a</sub> 4.87 have a volume of 1.0 L. Buffer 1 has 0.300 mol of each half, buffer 2 has 0.050 mol of each. You add 0.040 mol of NaOH to each. Compare the changes.</p>
+<p><b>1. Buffer 1.</b> 0.340 mol of A<sup>−</sup> and 0.260 mol of HA: $pH = 4.87 + \log\frac{0.340}{0.260} = 4.99$. A rise of 0.12.</p>
+<p><b>2. Buffer 2.</b> 0.090 mol of A<sup>−</sup> and 0.010 mol of HA: $pH = 4.87 + \log\frac{0.090}{0.010} = 5.82$. A rise of 0.95.</p>
+<p><b>3. And a bit more?</b> Another 0.010 mol of NaOH would finish off the HA in buffer 2. After that, its pH shoots up.</p>
+</div>
+
+<h2>Buffer range: where on the scale?</h2>
+<p>A pair also works best near its own p<i>K</i><sub>a</sub>, where the two halves are about equal. At p<i>K</i><sub>a</sub> + 1, only 1 in 11 is still HA. A little added base uses that up.</p>
+<figure id="fig-range" data-fig="indicators-buffer-capacity-range"><figcaption>Both buffers use a pair with p<i>K</i><sub>a</sub> 5.0. Capacity peaks at the p<i>K</i><sub>a</sub> and grows with concentration.</figcaption></figure>
+<p>The useful <b>buffer range</b> is p<i>K</i><sub>a</sub> − 1 to p<i>K</i><sub>a</sub> + 1. If you know which way the trouble will come from, lean the other way. A tank that will receive acid should start a little above the p<i>K</i><sub>a</sub>, with extra base in reserve.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Choosing an indicator that changes at pH 7 for every titration.</b> Match it to the equivalence point.</li>
+<li><b>Confusing the end point with the equivalence point.</b> One is a color, the other is a mole ratio. A good indicator brings them together.</li>
+<li><b>Thinking that dilution ruins the pH of a buffer.</b> It hardly changes the pH. It lowers the capacity of each liter.</li>
+<li><b>Counting the wrong half.</b> Added acid is met by A<sup>−</sup>, added base by HA.</li>
+</ul>

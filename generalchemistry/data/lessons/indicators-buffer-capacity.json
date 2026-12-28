@@ -1,0 +1,72 @@
+{
+ "topic": "indicators-buffer-capacity",
+ "hook": "Phenolphthalein turns pink, so the titration is done. Is it? The dye has no idea where your equivalence point is. It changes when its own pH comes along, and whether that is the right moment is up to you.",
+ "prereq": [
+  {
+   "q": "What is the pH at the equivalence point of a weak acid with NaOH?",
+   "options": [
+    "Above 7",
+    "7",
+    "Below 7"
+   ],
+   "correct": 0,
+   "why": "The flask holds the conjugate base of the acid.",
+   "review": "weak-titrations"
+  },
+  {
+   "q": "A buffer has equal amounts of HA and A<sup>−</sup>. You add acid. Which half shrinks?",
+   "options": [
+    "A<sup>−</sup>",
+    "HA",
+    "Both"
+   ],
+   "correct": 0,
+   "why": "A<sup>−</sup> takes the protons and turns into HA.",
+   "review": "henderson-hasselbalch"
+  }
+ ],
+ "figure": {
+  "figure": "indicators-buffer-capacity-bands",
+  "caption": "Phenolphthalein works for both acids. Methyl orange works only for HCl."
+ },
+ "chain": [
+  {
+   "cause": "An indicator is a weak acid with two colors",
+   "effect": "its color changes around its own p<i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "Its range lies in the steep part of the curve",
+   "effect": "one drop changes the color at the right volume"
+  },
+  {
+   "cause": "A buffer holds many moles of both halves",
+   "effect": "it can take a lot of acid or base"
+  },
+  {
+   "cause": "One half runs low",
+   "effect": "the ratio changes fast, and the pH with it"
+  }
+ ],
+ "ideas": [
+  "Indicator range: about p<i>K</i><sub>a</sub> ± 1.",
+  "<b>Choose it</b> so that the range falls inside the pH jump.",
+  "Strong acid, strong base: many will do. Weak acid: phenolphthalein. Weak base: methyl red.",
+  "<b>pH of a buffer</b> depends on the ratio. <b>Capacity</b> depends on the moles.",
+  "A pair buffers well from p<i>K</i><sub>a</sub> − 1 to p<i>K</i><sub>a</sub> + 1."
+ ],
+ "misconception": {
+  "wrong": "Two buffers with the same pH work equally well.",
+  "right": "They have the same ratio. The one with more moles can take far more acid or base."
+ },
+ "check": [
+  "gch-indicators-buffer-capacity-1",
+  "gch-indicators-buffer-capacity-2",
+  "gch-indicators-buffer-capacity-5",
+  "gch-indicators-buffer-capacity-6",
+  "gch-indicators-buffer-capacity-8",
+  "gch-indicators-buffer-capacity-9",
+  "gch-indicators-buffer-capacity-12",
+  "gch-indicators-buffer-capacity-16"
+ ],
+ "summary": "Match the tool to the pH. An indicator works when its range falls on the steep part of the curve. A buffer works when its p<i>K</i><sub>a</sub> is near the pH you want, and it lasts longer when it holds more moles."
+}
