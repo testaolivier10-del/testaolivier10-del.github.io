@@ -1591,6 +1591,49 @@
    ]
   },
   {
+   "id": "adaptation-evo",
+   "term": "adaptation",
+   "aliases": [
+    "adaptive"
+   ],
+   "taughtIn": "adaptation",
+   "dependsOn": [
+    "natural-selection",
+    "fitness-evo"
+   ]
+  },
+  {
+   "id": "exaptation",
+   "term": "exaptation",
+   "aliases": [],
+   "taughtIn": "adaptation",
+   "dependsOn": [
+    "adaptation-evo"
+   ]
+  },
+  {
+   "id": "by-product",
+   "term": "by-product of selection",
+   "aliases": [
+    "spandrel"
+   ],
+   "taughtIn": "adaptation",
+   "dependsOn": [
+    "adaptation-evo"
+   ]
+  },
+  {
+   "id": "adaptive-hypothesis",
+   "term": "adaptive hypothesis",
+   "aliases": [
+    "adaptive hypotheses"
+   ],
+   "taughtIn": "adaptation",
+   "dependsOn": [
+    "adaptation-evo"
+   ]
+  },
+  {
    "id": "point-mutation",
    "term": "point mutation",
    "aliases": [
@@ -1907,6 +1950,103 @@
    ],
    "taughtIn": "hardy-weinberg-principle",
    "dependsOn": []
+  },
+  {
+   "id": "het-deficit",
+   "term": "heterozygote deficit",
+   "aliases": [
+    "deficit of heterozygotes",
+    "heterozygote deficits"
+   ],
+   "taughtIn": "testing-hardy-weinberg",
+   "dependsOn": [
+    "hardy-weinberg"
+   ]
+  },
+  {
+   "id": "het-excess",
+   "term": "heterozygote excess",
+   "aliases": [
+    "excess of heterozygotes"
+   ],
+   "taughtIn": "testing-hardy-weinberg",
+   "dependsOn": [
+    "hardy-weinberg"
+   ]
+  },
+  {
+   "id": "null-allele",
+   "term": "null allele",
+   "aliases": [
+    "null alleles"
+   ],
+   "taughtIn": "testing-hardy-weinberg",
+   "dependsOn": []
+  },
+  {
+   "id": "chi-square-hw",
+   "term": "chi-square test",
+   "aliases": [
+    "chi-square"
+   ],
+   "taughtIn": "testing-hardy-weinberg",
+   "dependsOn": [
+    "null-model"
+   ]
+  },
+  {
+   "id": "inbreeding",
+   "term": "inbreeding",
+   "aliases": [
+    "inbred"
+   ],
+   "taughtIn": "inbreeding",
+   "dependsOn": [
+    "random-mating"
+   ]
+  },
+  {
+   "id": "inbreeding-coefficient",
+   "term": "inbreeding coefficient",
+   "aliases": [],
+   "taughtIn": "inbreeding",
+   "dependsOn": [
+    "inbreeding"
+   ]
+  },
+  {
+   "id": "identical-by-descent",
+   "term": "identical by descent",
+   "aliases": [],
+   "taughtIn": "inbreeding",
+   "dependsOn": []
+  },
+  {
+   "id": "inbreeding-depression",
+   "term": "inbreeding depression",
+   "aliases": [],
+   "taughtIn": "inbreeding",
+   "dependsOn": [
+    "inbreeding"
+   ]
+  },
+  {
+   "id": "assortative-mating",
+   "term": "assortative mating",
+   "aliases": [],
+   "taughtIn": "inbreeding",
+   "dependsOn": [
+    "random-mating"
+   ]
+  },
+  {
+   "id": "purging",
+   "term": "purging",
+   "aliases": [],
+   "taughtIn": "inbreeding",
+   "dependsOn": [
+    "inbreeding-depression"
+   ]
   }
  ],
  "circularDependencies": []

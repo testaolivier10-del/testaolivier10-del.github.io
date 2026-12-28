@@ -1,0 +1,71 @@
+{
+ "topic": "testing-hardy-weinberg",
+ "hook": "White bears live on a few rainforest islands off British Columbia. They are black bears with two copies of a recessive allele. When researchers typed the coat gene, too few bears had one copy of each allele. Their other genes looked fine. A gap like that is a clue.",
+ "prereq": [
+  {
+   "q": "With allele frequencies 0.7 and 0.3 and random mating, what share is heterozygous?",
+   "options": [
+    "0.42",
+    "0.21",
+    "0.58"
+   ],
+   "correct": 0,
+   "why": "$2 \\times 0.7 \\times 0.3 = 0.42$.",
+   "review": "hardy-weinberg-principle"
+  },
+  {
+   "q": "What is a null model for?",
+   "options": [
+    "To say what to expect if nothing special is going on",
+    "To prove that nothing is going on",
+    "To replace the data"
+   ],
+   "correct": 0,
+   "why": "Data are compared with it, and departures stand out.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "testing-hardy-weinberg-gaps",
+  "caption": "The dashed line is the gap between what was seen and what random mating predicts."
+ },
+ "chain": [
+  {
+   "cause": "Count the alleles in the sample",
+   "effect": "p and q"
+  },
+  {
+   "cause": "Assume random mating and nothing else acting",
+   "effect": "expected counts from p², 2pq and q²"
+  },
+  {
+   "cause": "Compare observed with expected",
+   "effect": "chi-square, with 1 degree of freedom for two alleles"
+  },
+  {
+   "cause": "The gap is too large for chance",
+   "effect": "look for a cause: one gene, or the whole genome"
+  }
+ ],
+ "ideas": [
+  "Expected <i>counts</i>, not shares, go into chi-square.",
+  "Two alleles: 3 classes − 1 − 1 estimated frequency = 1 degree of freedom.",
+  "Too few heterozygotes: relatives mating, hidden subgroups, like mating with like, or an unseen allele. Too many: heterozygotes survive better, or the sexes differed.",
+  "Compare several genes. A cause in the mating pattern shows in all of them."
+ ],
+ "misconception": {
+  "wrong": "If a gene fits Hardy-Weinberg, it is not evolving.",
+  "right": "A fit means that no departure was found. Newborn animals from random mating fit even at a gene under strong selection."
+ },
+ "check": [
+  "evo-testing-hardy-weinberg-1",
+  "evo-testing-hardy-weinberg-2",
+  "evo-testing-hardy-weinberg-3",
+  "evo-testing-hardy-weinberg-4",
+  "evo-testing-hardy-weinberg-6",
+  "evo-testing-hardy-weinberg-7",
+  "evo-testing-hardy-weinberg-8",
+  "evo-testing-hardy-weinberg-10"
+ ],
+ "summary": "To test Hardy-Weinberg, count alleles, work out expected counts and use chi-square with 1 degree of freedom for two alleles. A deficit or excess of heterozygotes is a clue, not a diagnosis. Several genes together show whether the cause is in one gene or in the mating pattern. A good fit is weak evidence, above all in a small sample."
+}

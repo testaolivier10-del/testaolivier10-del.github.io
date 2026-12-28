@@ -1,0 +1,62 @@
+<p>On a few islands off British Columbia, some black bears are white. They have two copies of a recessive allele of a coat gene. Researchers typed bears from hair caught on wire and found too few with one copy of each allele. The same bears had the expected share of heterozygotes at other genes. What could be going on? This topic turns such a gap into a method.</p>
+
+<h2>The test, step by step</h2>
+<ol>
+<li>Count the alleles in your sample to get $p$ and $q$.</li>
+<li>Work out expected <i>counts</i>: $p^2 N$, $2pq N$ and $q^2 N$.</li>
+<li>Add up $\frac{(O - E)^2}{E}$ over the three genotypes. This is the <b>chi-square test</b>.</li>
+<li>Compare with the critical value for the right degrees of freedom.</li>
+</ol>
+<p>Degrees of freedom: classes, minus 1, minus the number of allele frequencies you estimated from the data. With two alleles that is $3 - 1 - 1 = 1$, and the critical value at the 0.05 level is 3.841. You lose the extra one because $p$ came from this very sample, which pulls the expected counts toward the data.</p>
+<div class="worked">
+<p><b>Worked problem: a chi-square test.</b> A sample of 200 adult saltbush plants has 40 <i>RR</i>, 140 <i>Rr</i> and 20 <i>rr</i>. Does it fit?</p>
+<p><b>1. Frequencies.</b> $p = \frac{80 + 140}{400} = 0.55$, so $q = 0.45$.</p>
+<p><b>2. Expected counts.</b> $0.3025 \times 200 = 60.5$, $0.495 \times 200 = 99$, $0.2025 \times 200 = 40.5$.</p>
+<p><b>3. Chi-square.</b> $\frac{(40 - 60.5)^2}{60.5} + \frac{(140 - 99)^2}{99} + \frac{(20 - 40.5)^2}{40.5} = 6.9 + 17.0 + 10.4 = 34.3$.</p>
+<p><b>4. Decide.</b> 34.3 is far above 3.841. Reject the model. There is an <b>excess of heterozygotes</b>.</p>
+<p><b>5. Look for a cause.</b> Seedlings from the same field fit well. So plants of the two homozygous types probably died more often while growing up.</p>
+</div>
+
+<h2>How big is the gap?</h2>
+<p>Chi-square mixes two things: the size of the gap and the size of the sample. To see the gap alone, compare heterozygotes seen with heterozygotes expected:</p>
+<p>$$d = 1 - \frac{\text{observed heterozygotes}}{\text{expected heterozygotes}}$$</p>
+<p>A positive $d$ is a <b>heterozygote deficit</b>, and a negative one is an excess. For two alleles, chi-square is exactly $N d^2$. So a gap of 10% needs about 384 individuals to reach 3.841. A sample of 40 would almost surely miss it.</p>
+<figure id="fig-gaps" data-fig="testing-hardy-weinberg-gaps"><figcaption>The sea stars and the saltbush are invented. The moths are the 1941 catch of Fisher and Ford.</figcaption></figure>
+
+<h2>What makes heterozygotes go missing</h2>
+<table class="compare">
+<thead><tr><th>Cause</th><th>Heterozygotes</th><th>Which genes show it</th></tr></thead>
+<tbody>
+<tr><th>Mating between relatives</th><td>Too few</td><td>All</td></tr>
+<tr><th>Hidden subgroups in the sample</th><td>Too few</td><td>All genes that differ between the groups</td></tr>
+<tr><th>Like mates with like</th><td>Too few</td><td>Genes for the trait that mates choose by</td></tr>
+<tr><th>An allele the test cannot see</th><td>Too few</td><td>One</td></tr>
+<tr><th>Selection against heterozygotes</th><td>Too few, in adults</td><td>One, and close neighbors</td></tr>
+<tr><th>Selection for heterozygotes</th><td>Too many, in adults</td><td>One, and close neighbors</td></tr>
+<tr><th>Sexes with different frequencies</th><td>Too many, for one generation</td><td>Genes that differ between the sexes</td></tr>
+</tbody>
+</table>
+<p>So do not stop at one gene. If all genes show a similar deficit, look at mating or at how you sampled. If one gene stands out, look at that gene, and first at the test for it. A <b>null allele</b> is a copy that a genetic test fails to detect. A heterozygote with one such copy is recorded as a homozygote.</p>
+
+<div class="worked">
+<p><b>Worked problem: two groups in one sample.</b> A bay holds two groups of mussels that do not mix. In each, mating is random. Allele <i>K</i> is at 0.9 in the first and 0.3 in the second. You sample equal numbers from both without knowing it. What will you find?</p>
+<p><b>1. Heterozygotes in each group:</b> $2 \times 0.9 \times 0.1 = 0.18$ and $2 \times 0.3 \times 0.7 = 0.42$.</p>
+<p><b>2. In the mixed sample:</b> the average, 0.30.</p>
+<p><b>3. Expected from the mixed sample:</b> <i>K</i> is at 0.6, so $2 \times 0.6 \times 0.4 = 0.48$.</p>
+<p><b>4. The gap:</b> $d = 1 - \frac{0.30}{0.48} = 0.375$. A large deficit, although each group fits perfectly.</p>
+</div>
+
+<h2>Back to the bears</h2>
+<p>The deficit was at the coat gene and not at other genes, so mating between relatives is a poor explanation. In 2012, Hedrick and Ritland asked whether bears choosing mates of their own color could do it. The preference would have to be very strong, so they concluded that something else probably contributes. In 2017, Reimchen and Klinka suggested that where the hair was collected matters: along salmon streams, where white bears may gather. The case is still open. It is a good lesson in how much work lies between "it does not fit" and "this is why".</p>
+
+<h2>What a good fit does and does not say</h2>
+<p>The 1941 moths fit almost perfectly, with a chi-square of 0.012. The same gene was changing in frequency over those years. How can both be true? Random mating restores the proportions at the start of every generation. Weak or moderate selection leaves only a small mark within one. So a fit means "no departure found", and never "nothing is happening".</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Testing against 1:2:1.</b> That is right only when both alleles are at 0.5.</li>
+<li><b>Using shares in chi-square.</b> Use counts. Shares make the value far too small.</li>
+<li><b>Getting $q$ from a square root.</b> Then the test compares the data with an assumption of itself.</li>
+<li><b>Using 2 degrees of freedom.</b> For two alleles with $p$ estimated, it is 1.</li>
+<li><b>Naming one cause from one test.</b> Several causes give the same gap.</li>
+</ul>

@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "testing-hardy-weinberg-s1": {
+   "kind": "quantitative",
+   "title": "Scarlet tiger moths in 1941",
+   "text": "In 1941, 461 scarlet tiger moths were caught in one English marsh. All three genotypes at a wing pattern gene can be told apart. The critical value for 1 degree of freedom at the 0.05 level is 3.841.",
+   "source": "Fisher and Ford 1947, Heredity",
+   "table": {
+    "caption": "Moths caught in 1941",
+    "cols": [
+     "Copies of the rarer allele",
+     "Moths"
+    ],
+    "rows": [
+     [
+      "0",
+      "400"
+     ],
+     [
+      "1",
+      "59"
+     ],
+     [
+      "2",
+      "2"
+     ]
+    ]
+   }
+  },
+  "testing-hardy-weinberg-s2": {
+   "kind": "quantitative",
+   "title": "Sea stars on a rocky coast",
+   "text": "A protein gene in a sea star has codominant alleles <i>M</i> and <i>N</i>. The critical value for 1 degree of freedom at the 0.05 level is 3.841.",
+   "invented": true,
+   "table": {
+    "caption": "Genotypes of 160 sea stars (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Observed"
+    ],
+    "rows": [
+     [
+      "<i>MM</i>",
+      "62"
+     ],
+     [
+      "<i>MN</i>",
+      "56"
+     ],
+     [
+      "<i>NN</i>",
+      "42"
+     ]
+    ]
+   }
+  },
+  "testing-hardy-weinberg-s3": {
+   "kind": "quantitative",
+   "title": "One gene, or all of them?",
+   "text": "Five genes were typed in frogs from two lakes. The table gives the share of expected heterozygotes that is missing. A minus sign means that there are more than expected.",
+   "invented": true,
+   "table": {
+    "caption": "Missing heterozygotes (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Lake Alder",
+     "Lake Birch"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.21",
+      "0.02"
+     ],
+     [
+      "2",
+      "0.18",
+      "−0.03"
+     ],
+     [
+      "3",
+      "0.24",
+      "0.41"
+     ],
+     [
+      "4",
+      "0.19",
+      "0.01"
+     ],
+     [
+      "5",
+      "0.22",
+      "−0.01"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-testing-hardy-weinberg-1",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a Hardy-Weinberg test with two alleles, where do the expected counts come from?",
+   "options": [
+    "From a 1:2:1 ratio times the number of individuals",
+    "From the allele frequencies counted in the same sample",
+    "From the genotype counts of the generation before",
+    "From the square root of the rarest genotype count"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The question is whether the genotypes fit the alleles that are there.",
+    "options": [
+     "That fits one cross between heterozygotes. Here the alleles need not be equally common.",
+     "Right: count the alleles, then use $p^2$, $2pq$ and $q^2$ times the number of individuals.",
+     "The test uses one sample. No earlier data are needed.",
+     "You can count both alleles, so no square root is needed."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-2",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many heterozygotes do Hardy-Weinberg proportions predict? The rarer allele has a frequency of $\\frac{63}{922} = 0.0683$.",
+   "stimulus": "testing-hardy-weinberg-s1",
+   "why": {
+    "correct": "$2pq = 2 \\times 0.9317 \\times 0.0683 = 0.1273$. Times 461 moths, that is 58.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      461,
+      {
+       "fn": "hw",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          63,
+          922
+         ]
+        }
+       ],
+       "pick": "Aa"
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        461,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            63,
+            922
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            859,
+            922
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You left out the 2. There are two ways to be a heterozygote."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-3",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chi-square value for these data?",
+   "stimulus": "testing-hardy-weinberg-s1",
+   "why": {
+    "correct": "Expected: 400.15, 58.70 and 2.15. The terms are 0.0001, 0.0016 and 0.0108, and they add to 0.012."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwChiSquare",
+     "args": [
+      [
+       400,
+       59,
+       2
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        59,
+        {
+         "fn": "mul",
+         "args": [
+          461,
+          {
+           "fn": "hw",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              63,
+              922
+             ]
+            }
+           ],
+           "pick": "Aa"
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the gap for heterozygotes. Square each gap, divide by its expected count, and add all three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-4",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should you conclude?",
+   "stimulus": "testing-hardy-weinberg-s1",
+   "options": [
+    "The moths mate at random, which the test has now shown",
+    "The wing gene has no effect on survival in the moths",
+    "The counts show no departure from the proportions",
+    "The counts depart from the proportions at the 0.05 level"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"No departure found\" is the strongest claim that a small chi-square allows.",
+    "options": [
+     "A good fit is what random mating predicts, but other situations fit as well.",
+     "Selection can act and still leave proportions close to these.",
+     "Right: 0.012 is far below 3.841, so you do not reject the model.",
+     "That would need a value above 3.841."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-5",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One expected count here is 2.15. Why do careful authors mention that?",
+   "stimulus": "testing-hardy-weinberg-s1",
+   "options": [
+    "An expected count has to be a whole number of moths",
+    "It shows that the rarer allele is harmful to the moths",
+    "It adds a second degree of freedom to the chi-square test",
+    "The chi-square table is less exact with small counts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With such a close fit, the conclusion is safe. In a borderline case it might not be.",
+    "options": [
+     "Expected counts are averages and need not be whole.",
+     "It shows that the allele is rare.",
+     "The degrees of freedom depend on the classes and the alleles, not on the size of a count.",
+     "Right: a common rule asks for at least 5 in each class. An exact test avoids the problem."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-6",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of <i>M</i>?",
+   "stimulus": "testing-hardy-weinberg-s2",
+   "why": {
+    "correct": "$\\frac{2 \\times 62 + 56}{320} = \\frac{180}{320} = 0.5625$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alleleFreq",
+     "args": [
+      62,
+      56,
+      42
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          62,
+          160
+         ]
+        }
+       ]
+      },
+      "why": "You took a square root. That assumes the proportions you are about to test."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-7",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chi-square value?",
+   "stimulus": "testing-hardy-weinberg-s2",
+   "why": {
+    "correct": "Expected: 50.6, 78.75 and 30.6. The terms are 2.56, 6.57 and 4.23. The sum is 13.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwChiSquare",
+     "args": [
+      [
+       62,
+       56,
+       42
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         62,
+         56,
+         42
+        ],
+        [
+         1,
+         2,
+         1
+        ]
+       ]
+      },
+      "why": "You tested against 1:2:1. Expected counts here come from $p = 0.5625$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-8",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the expected heterozygotes is missing?",
+   "stimulus": "testing-hardy-weinberg-s2",
+   "why": {
+    "correct": "$1 - \\frac{56}{78.75} = 0.289$, so about 29% are missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fFromHet",
+     "args": [
+      56,
+      78.75
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        56,
+        78.75
+       ]
+      },
+      "why": "That is the share that is present. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-9",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these could cause a result like this one? Select all that apply.",
+   "stimulus": "testing-hardy-weinberg-s2",
+   "options": [
+    "The sample mixes two groups that seldom interbreed",
+    "Heterozygotes survive better than both homozygotes",
+    "Allele <i>M</i> is dominant to allele <i>N</i> in its effect",
+    "Some copies of one allele cannot be seen by the test"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The test says that something is off. Naming the cause takes more evidence.",
+    "options": [
+     "Right: each group can fit by itself, and the mixture still lacks heterozygotes.",
+     "That gives too many heterozygotes, not too few.",
+     "The alleles are codominant on the gel, and dominance does not change genotype counts.",
+     "Right: a heterozygote with an unseen allele is recorded as a homozygote."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-10",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits Lake Alder?",
+   "stimulus": "testing-hardy-weinberg-s3",
+   "options": [
+    "Something that touches the whole genome",
+    "Selection against heterozygotes at gene 3",
+    "A copy of gene 1 that the test fails to detect",
+    "Chance alone, since the values are not equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mating patterns and population structure act on all genes at once.",
+    "options": [
+     "Right: all five genes lack about a fifth of their heterozygotes. Mating between relatives and hidden subgroups both do this.",
+     "That would lower heterozygotes at gene 3, not at all five.",
+     "An unseen allele affects its own gene.",
+     "Five genes in the same direction by similar amounts are hard to get by chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-11",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits Lake Birch?",
+   "stimulus": "testing-hardy-weinberg-s3",
+   "options": [
+    "The frogs of the lake often mate with relatives",
+    "Something that is special to gene 3",
+    "The sample mixes frogs from two separate lakes",
+    "Gene 3 mutates many times faster than the others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A single odd gene points to the gene, or to the test for it.",
+    "options": [
+     "Then genes 1, 2, 4 and 5 would also lack heterozygotes.",
+     "Right: an unseen allele, selection on that gene, or mate choice by the trait it controls.",
+     "A mixture affects each gene at which the two groups differ, so other genes should show it too.",
+     "Mutation at any usual rate does not remove 41% of heterozygotes."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-12",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the team check first for gene 3 in Lake Birch?",
+   "stimulus": "testing-hardy-weinberg-s3",
+   "options": [
+    "The size of the lake and the depth of the water",
+    "The allele frequencies at gene 3 in Lake Alder",
+    "The gene in frogs whose test gave no result at all",
+    "The number of eggs laid by the largest females"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rule out the cheap explanation first. Reading the DNA with a second method settles it.",
+    "options": [
+     "Those would affect all genes alike.",
+     "They say little about what happened in Lake Birch.",
+     "Right: frogs with two unseen copies give a blank, which is the mark of a null allele.",
+     "That tests one idea about selection. Rule out a lab error before that."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-13",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For two alleles, chi-square equals $N d^2$, where $N$ is the sample size and $d$ is the share of heterozygotes missing. If $d = 0.10$, how large must $N$ be to reach 3.841?",
+   "why": {
+    "correct": "$N = \\frac{3.841}{0.10^2} = 384$. With 100 individuals, a real 10% deficit would usually go unnoticed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.841,
+      {
+       "fn": "pow",
+       "args": [
+        0.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.841,
+        0.1
+       ]
+      },
+      "why": "Square $d$ before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-14",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gene affects survival strongly, but the newborn of each generation come from random mating. You type newborn animals. What will the test most likely show?",
+   "options": [
+    "A good fit, though selection is acting",
+    "A deficit of heterozygotes, because selection is acting",
+    "An excess of heterozygotes, because the weak are gone",
+    "Too few alleles to count, because the gene is under selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When in the life cycle you sample decides what you can see.",
+    "options": [
+     "Right: random mating resets the proportions at the start of each generation. Selection works afterward.",
+     "Selection has not yet acted on newborn animals.",
+     "The weak are still there at birth.",
+     "Alleles can be counted whether or not selection acts."
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-15",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a gene with three alleles, six genotypes were counted. Two allele frequencies had to be estimated from the data. How many degrees of freedom does the test have?",
+   "why": {
+    "correct": "$6 - 1 - 2 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Take off one more for each frequency that you estimated."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of estimated frequencies. Start from 6 classes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-16",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A trawl brings up equal numbers of cod from two stocks that do not interbreed. An allele is at 0.8 in one and 0.2 in the other, and each stock fits Hardy-Weinberg. What share of the expected heterozygotes will be missing in the mixed catch?",
+   "why": {
+    "correct": "Each stock has $2 \\times 0.8 \\times 0.2 = 0.32$ heterozygotes, so the catch has 0.32. The allele is at 0.5 in the catch, which predicts 0.50. $1 - \\frac{0.32}{0.50} = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        0.32,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.5,
+        0.32
+       ]
+      },
+      "why": "That is the gap. Divide it by the expected 0.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-testing-hardy-weinberg-17",
+   "unit": "hardy-weinberg",
+   "topic": "testing-hardy-weinberg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student enters percentages (which add to 100) in place of counts and gets a chi-square value of 1.2. The sample had 500 plants. What is the correct value?",
+   "why": {
+    "correct": "Chi-square grows in proportion to the total. Counts are 5 times as large as the percentages, so the value is $5 \\times 1.2 = 6.0$. That is above 3.841, so the conclusion changes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        5
+       ]
+      },
+      "why": "Going from percentages to larger counts raises chi-square."
+     }
+    ]
+   }
+  }
+ ]
+}
