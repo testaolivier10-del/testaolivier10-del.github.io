@@ -105,11 +105,11 @@
       g.c0 = c0; g.c1 = c1; g.n = c1 - c0 + 1; g.pad = nar ? 6 : 18; g.cw = (W - 2 * g.pad) / g.n;
       // lanes from the top: bar, seeds knob, adults, flags, ruler, inheritance knob, young (or the track of averages), flags
       var stk = g.stk = W < 780, bar0 = S.q ? 0 : stk ? 52 : 0, foot = S.q && window.innerWidth >= 1000 ? 12 : 0;
-      g.kSy = g.line ? 0 : (stk ? bar0 + 44 : 40); g.kSx = stk ? [44, W - 50] : [S.q ? 200 : Math.max(470, W * 0.46), W - 70]; g.sky = g.line ? 34 : g.kSy + 26;
+      g.kSy = g.line ? 0 : (stk ? bar0 + 44 : 40); g.kSx = stk ? [54, W - 56] : [S.q ? 200 : Math.max(470, W * 0.46), W - 70]; g.sky = g.line ? 34 : g.kSy + 26;
       g.flag = nar ? 27 : 30; g.rul = g.line ? 40 : nar ? 32 : 36; g.kh = g.line ? (needYoung() ? 14 : 0) : stk ? 58 : 50; g.foot = (needYoung() || !g.line ? g.flag + 6 : 0) + foot;
       var free = H - g.sky - g.flag - g.rul - g.kh - g.foot; g.two = !g.line || needYoung();
       g.b1 = g.two ? free * (g.gens ? 0.56 : 0.52) : free; g.b2 = g.two ? free - g.b1 : 0;
-      g.yA = g.sky + g.b1; g.yR = g.yA + g.flag; g.yK = g.yR + g.rul; g.yY = g.yK + g.kh + g.b2; g.kHy = g.yK + (stk ? 40 : 27); g.kHx = stk ? [nar ? 46 : 104, W - 62] : [Math.max(330, W * 0.42), W - 90];
+      g.yA = g.sky + g.b1; g.yR = g.yA + g.flag; g.yK = g.yR + g.rul; g.yY = g.yK + g.kh + g.b2; g.kHy = g.yK + (stk ? 40 : 27); g.kHx = stk ? [nar ? 58 : 104, W - 62] : [Math.max(330, W * 0.42), W - 90];
       if(g.line && !g.two) g.yY = H;
       // birds: as wide as their column allows, stacked in rows that go back over the ground
       var most = 10; if(g.line) most = Math.max.apply(null, st.L.n.concat(st.L.y || [0])); var small = Math.min(g.b1, g.two && !g.gens ? g.b2 : 1e9) - (g.line ? 30 : 4), per = 1, bestW = 0, rows, k2; for(k2 = 1; k2 < (g.line ? 7 : 4); k2++){ var wk = Math.min(g.cw * (g.line ? 0.9 : k2 > 1 ? 1.12 : 1.18) / k2, g.line ? 120 : 92, small / (0.8 + (Math.ceil(most / k2) - 1) * (g.line ? 0.44 : 0.3))); if(wk > bestW){ bestW = wk; per = k2; } } g.per = per; rows = Math.ceil(most / per);
@@ -259,9 +259,9 @@
     function lanes(c){ // the words of the two knobs, and what each end means
       var n = G.nar, st = S.st, yS = G.kSy, px = n ? 13.5 : 15.5;
       text(c, 'Seeds left: ' + seedWord(st.s), G.stk ? 10 : G.kSx[0] - 26, yS - (n ? 25 : 25), px, INK, 'left', 900);
-      for(var i = 0; i < 3; i++) seed(c, G.kSx[0] - 26 + i * 6, yS + (i % 2 ? 3 : -2), false, 1.15); seed(c, G.kSx[1] + 26, yS, true, 1.25);
+      for(var i = 0; i < 3; i++) seed(c, G.kSx[0] - 38 + i * 6, yS + (i % 2 ? 3 : -2), false, 1.15); seed(c, G.kSx[1] + 32, yS, true, 1.25);
       var yH = G.kHy, col = '#0A4E5F'; if(G.stk) text(c, 'Beaks are inherited: ' + hText(st.h), 10, yH - 24, px, col, 'left', 900); else text(c, 'Beaks are inherited: ' + hText(st.h), 18, yH, px, col, 'left', 900);
-      text(c, n ? 'no' : 'not at all', G.kHx[0] - (n ? 22 : 26), yH, n ? 12 : 13, col, n ? 'center' : 'right'); text(c, 'fully', G.kHx[1] + (n ? 21 : 26), yH, n ? 12 : 13, col, 'left');
+      text(c, n ? 'no' : 'not at all', G.kHx[0] - (n ? 34 : 26), yH, n ? 12 : 13, col, n ? 'center' : 'right'); text(c, 'fully', G.kHx[1] + (n ? 21 : 26), yH, n ? 12 : 13, col, 'left');
     }
     function track(c){ // every generation's average on the same ruler, going down
       var st = S.st, y0 = G.yK + G.kh + 14, y1 = G.H - 12, n = X.GENS, dy = (y1 - y0) / n, i, px = G.nar ? 12 : 13.5; c.strokeStyle = 'rgba(70,82,75,.22)'; c.lineWidth = 1; for(i = 0; i <= n; i++){ c.beginPath(); c.moveTo(G.pad, y0 + i * dy); c.lineTo(G.W - G.pad, y0 + i * dy); c.stroke(); }

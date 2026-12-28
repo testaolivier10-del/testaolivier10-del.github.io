@@ -1,7 +1,7 @@
 # Tools v2: Evolution Parsimony Lab (brief and build notes)
 
 Status file for `evolution/tools/parsimony-lab.html` (Chapter 3, topic parsimony, Premium). Standard: `docs/tools-v2-standard.md`.
-Built 2026-12-28; waiting for the independent review.
+Built 2026-12-28; independent review the same day: **PASS** (last section).
 
 ## The one main idea
 **The best tree is the one that needs the fewest changes to explain the table beside it.**
@@ -43,8 +43,7 @@ Invented DNA of invented birds, 4 to 7 taxa. Over 1000 different ones of each ki
 ## Model and accuracy
 - Fitch's algorithm for any tree the student builds. The marks are one way to get that number, said behind "?".
 - The best score comes from scoring every tree (945 and 15). The best animal tree is the accepted one.
-- Traits checked by us from general knowledge, not from a source each: jaws, four limbs, amnion, beta-keratin (lizards and birds), feathers,
-  hair, milk, wings. The reviewer should check them. Insertions: the notes' own table (Nikaido 1999, Shimamura 1997, simplified).
+- Traits: checked against sources by the reviewer (last section). Insertions: the notes' own table (Nikaido 1999, Shimamura 1997, simplified).
 
 ## Checks run (2026-12-28)
 - Fitch against a search over every state at every branch point, 858 trees and sites of 3 to 6 taxa, and against Sankoff costs; the marks replayed
@@ -54,8 +53,22 @@ Invented DNA of invented birds, 4 to 7 taxa. Over 1000 different ones of each ki
   wrong then right at 1440, 390 and 1024 dark; 320, 768, 844 by 390 and 1920 for layout. No page errors, no sideways scroll.
 
 ## Open
-- On a phone branches are short, so several marks on one branch are small and stack in two rows.
-- The first cue covers the bat until the first touch. No real phone, screen reader or student. Not put beside the flagship page.
+- On a phone two or more marks on a short branch still stand in two rows, now at a readable size. No real phone, screen reader or student.
+
+## Independent review, 2026-12-28: PASS
+- Recomputed with separate code (Sankoff costs, own list of trees): animals 12 at the start, best 9 on one tree of 945; whales 12 and 7 on one of
+  15; 400 problems of each type (120 full searches). No errors. 800 random moves at each of seven sizes: the marks always add up to the score.
+- Traits against sources (Wikipedia: Lamprey, Tetrapod, Amniote, Feather, Beta-keratin, Mammal, Convergent evolution): lampreys have no jaws; frogs,
+  lizards, birds and mammals are tetrapods; lizards, birds and mammals are amniotes and frogs are not; feathers are only in birds today; hair and
+  milk mark mammals; wings of birds and bats arose separately. Beta-keratin is given for birds and reptiles. One page also lists pangolins, which
+  are not in the table. That sharks are not tetrapods follows from the pages; none says it in words.
+- Rule 10: the NOVA page was opened and is as described up to its start; the game itself, Build-a-Tree and the Cladogram Builder were not replayed.
+  The table says openly what could not be used, so parts a to d are honest, but no rival was played through. PMC3846518 could not be reread (fetch limit).
+- Seen at 390, 768, 1024 and 1440, light and dark, beside the unlocked flagship; a real drag, the count, wrong then right answers.
+- Fixed: a branch is now as long as its marks need, and marks use two rows only when one does not fit (radius at 390: 7.2 px at the start, median 8 and
+  least 6.6 over 400 trees; at 320 still 5.5 to 8). While counts are hidden all branches ask for the same, so the drawing gives nothing away.
+- Fixed: the first cue lies on the outgroup's bare branch and names the animal ("Drag the bat to another branch"), and that animal glows.
+- Fixed: "no trait cares about that move" is now "that move changed no count"; on a phone the line under the picture stays at two rows.
 
 ## Files
 `evolution/assets/tools/parsimony-lab.js`, `.css`, `math/parsimony-lab.js` (`EvoMath.parsimonyLab`), `evolution/data/tools/parsimony-lab.json`,

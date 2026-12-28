@@ -1,8 +1,8 @@
 # Tools v2: Evolution Beak Selection Lab (brief and build notes)
 
 Status file for `evolution/tools/beak-selection-lab.html` (Chapter 2, topic measuring-selection, free: the course's first tool).
-Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-28; waiting for the
-independent review.
+Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-28; independent
+review the same day: **PASS** (last section).
 
 ## The one main idea
 **Selection changes who survives. The next generation shifts only if the trait is inherited. No bird ever changes its beak.**
@@ -19,7 +19,7 @@ independent review.
 | a. Opened in the cloud browser | b. Smart | c. Confusing or missing | 
 |---|---|---|
 | Science Simulations, Darwin's Finch Beak Evolution. Used: 80% large seeds, a prediction, two seasons | Seeds as the one environment knob; a histogram; asks for a prediction | Finches are colored dots; who died is never shown; each season swaps the flock at once; heritability is fixed at 1, so the key contrast cannot be made; ten seasons before the prediction is answered |
-| PhET Natural Selection. Opened, first screen seen; it draws on a canvas our browser could not click, so not played | Living animals in a place, food and predators as switches | Two fur colors, so no average to shift; always inherited |
+| PhET Natural Selection. The builder saw the first screen only. The reviewer played it with keys (`?screens=1&supportsInteractiveDescription=true`): a mate, the brown fur mutation, wolves, two generations | Living animals in a place, food and predators as switches | Two fur colors, so no average to shift; always inherited |
 | HHMI BioInteractive, Beak of the Finch quiz film. Opened, film not played | The real birds and island | A film with questions, nothing to set |
 
 d. Ours shows the same fifty birds before, after and as parents on one ruler, and lets the student switch inheritance off and watch the shift vanish.
@@ -52,9 +52,20 @@ picture). Finches, mussels and beetles. Different problems in 1500 draws: over 1
   dark, reduced motion at 390; 320, 768, 844 by 390, 1024 and 1920 for layout. No page errors, no sideways scroll.
 
 ## Open
-- The named study (above). PhET not played. No real phone, screen reader or student. Not put beside the flagship page (Premium stays locked in the preview).
+- The named study (above). No real phone, screen reader or student.
 - Chapter 2 students meet heritability here before Chapter 8; the words "share of the shift" carry it, and "?" says where it is taught.
 - On a phone the first cue covers a few birds until the first drag.
+
+## Independent review, 2026-12-28: PASS
+- Model recounted with separate code: 50 birds, mean 9.40, SD 0.80; every season from the first flock, survivors and young at all five heritabilities
+  (young within 0.004 mm of the rule); 400 problems of each type (Make it happen: the stated solution is accepted). No errors.
+- Rule 10: a to d are honest. The finch simulation was opened again and says itself that it works as if heritability were 1.0; it also gives
+  9.4 to 9.96 mm for 1977. PhET has two fur colors, always inherited, as the table says.
+- Why students struggle: PMC3763015 read again, every number here is right. Abraham 2009 is still unread (the request to open it was not approved).
+  The numbers from Boag and Grant were not checked against the paper itself.
+- Seen at 390, 768, 1024 and 1440, light and dark, beside the unlocked flagship; keys at seven sizes; wrong then right answers.
+- Fixed: on narrow screens the knobs covered "no", the small seeds and the large seed at the ends of their tracks.
+- Left, small: on a phone the first cue still covers the top birds until the first drag.
 
 ## Files
 `evolution/assets/tools/beak-selection-lab.js`, `.css`, `math/beak-selection-lab.js` (`EvoMath.beakSelectionLab`),

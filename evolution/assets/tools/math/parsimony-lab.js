@@ -57,13 +57,13 @@
   function word(n){ return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] || String(n); }
   function chg(n){ return n + ' change' + (n === 1 ? '' : 's'); }
   // the cause line: what the last move did (was and now are the changes of each column), or how the tree stands
-  function chain(D, now, was, min){
+  function chain(D, now, was, min, short){ // short: after a move on a phone the total is left to the big number on the picture
     var T = sum(now), o = [], up = [], dn = [], ex = []; D.cols.forEach(function(c, i){ if(was){ if(now[i] > was[i]) up.push(c.t); if(now[i] < was[i]) dn.push(c.t); } if(now[i] > least(c.s)) ex.push(c.t); });
     function name(a){ return a.length > 3 ? word(a.length) + ' ' + D.unit + 's' : list(a).replace(/insertion (\d)((?:,| and) insertion \d)+/, function(m){ return 'insertions ' + m.replace(/insertion /g, ''); }); }
     if(was && (up.length || dn.length)){ if(dn.length) o.push({ t: name(dn) + ': fewer changes', role: 'fit' }); if(up.length) o.push({ t: name(up) + ': more changes', role: 'extra', join: dn.length ? '+' : undefined }); }
-    else if(was) o.push({ t: 'no ' + D.unit + ' cares about that move', role: 'fit' });
+    else if(was) o.push({ t: 'that move changed no count', role: 'fit' });
     else if(ex.length) o.push({ t: name(ex) + ' must change more than once', role: 'extra' }); else o.push({ t: 'every ' + D.unit + ' changes just once', role: 'fit' });
-    o.push({ t: chg(T) + ' in all', role: 'tot' }); if(was && min != null && T > min) o.push({ t: 'a better tree exists', role: 'tot' }); return o;
+    if(!short || !was || !(min != null && T > min)) o.push({ t: chg(T) + ' in all', role: 'tot' }); if(was && min != null && T > min) o.push({ t: 'a better tree exists', role: 'tot' }); return o;
   }
 
   /* ================================================================ Test yourself */

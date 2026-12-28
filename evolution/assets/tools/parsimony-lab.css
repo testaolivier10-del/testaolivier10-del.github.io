@@ -15,6 +15,9 @@
 .pl-hit.is-tip,.pl-hit.is-node{cursor:grab;touch-action:none;} .pl-hit.is-node{border-radius:50%;z-index:1;} .is-drag .pl-hit{cursor:grabbing;} .pl-hit.is-to{z-index:2;}
 .pl-hit.is-tip:hover{background:rgba(255,255,255,.4);} .pl-hit.is-node:hover{box-shadow:inset 0 0 0 3px rgba(122,59,8,.35);} .pl-hit.is-col:hover{background:rgba(242,167,27,.14);}
 .pl-hit:focus-visible{outline:3px solid #0B1B33;outline-offset:-2px;box-shadow:0 0 0 2px #fff;} .pl-hit[hidden]{display:none;}
+/* the first cue lies on a bare branch and names the animal that glows, so it has no arrow; on a phone it takes two lines */
+.pl-scene .tk2-cue-ar{display:none;}
+@media (max-width:640px){ .pl-scene .tk2-cue{white-space:normal;width:148px;box-sizing:border-box;font-size:13.5px;padding:7px 8px;gap:5px;} }
 /* why */
 .pl-why{flex:none;min-height:43px;}
 .pl-why .tk2-cz{background:var(--cz);}

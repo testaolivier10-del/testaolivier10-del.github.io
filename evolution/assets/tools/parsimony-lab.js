@@ -91,8 +91,8 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
       var nar = W < 620, D = S.st.D, n = D.taxa.length, k = D.cols.length, g = { W: W, H: H, nar: nar, n: n, k: k };
       g.low = wordy() && !nar && H < 560; g.bar = S.q && !movable() ? 0 : g.low ? 8 : 54; g.head = wordy() ? 96 : nar ? (S.q ? 40 : 62) : 44; g.foot = S.q && S.q.p.type === 'informative' ? 12 : nar ? 40 : 46; g.y0 = g.bar + g.head; g.rh = (H - g.y0 - g.foot - (S.q && window.innerWidth >= 1000 ? 26 : 0)) / n; g.yF = g.y0 + g.rh * n;
-      g.cw = nar ? clamp(W * 0.4 / k, 16, 30) : clamp(W * 0.42 / k, 26, 74); g.mx = W - g.cw * k - (nar ? (wordy() ? 20 : 5) : wordy() ? 34 : 16); g.side = W >= 860; g.aw = nar ? 52 : g.side ? 200 : 92; g.ax = nar ? 27 : g.side ? 58 : 46; g.xT = g.mx - g.aw; g.x0 = nar ? 12 : 26;
-      g.as = Math.min(nar ? 40 : 84, (g.rh - (nar ? 13 : g.side ? 5 : 20)) / 0.8); g.kr = nar ? 7 : 9; g.mr = nar ? 7.5 : 11.5;
+      g.cw = nar ? clamp(W * (wordy() ? 0.38 : 0.4) / k, 16, 30) : clamp(W * 0.42 / k, 26, 74); g.mx = W - g.cw * k - (nar ? (wordy() ? 20 : 5) : wordy() ? 34 : 16); g.side = W >= 860; g.aw = nar ? 52 : g.side ? 200 : 92; g.ax = nar ? 27 : g.side ? 58 : 46; g.xT = g.mx - g.aw; g.x0 = nar ? 11 : 26;
+      g.as = Math.min(nar ? 40 : 84, (g.rh - (nar ? 13 : g.side ? 5 : 20)) / 0.8); g.kr = nar ? 7 : 9; g.mr = nar ? 8 : 11.5;
       G = g; bg = null; SPR = {}; plan(); if(!A.nodes.length || force) snap(); place(); paint();
     }
     // the tree lies on its side: tips in a column at the right, each branch point as far left as it is deep
@@ -100,10 +100,18 @@
     function plan(){ // where every node of the current tree belongs; an old node is reused for the new one it shares most tips with
       var st = S.st, t = st.tree, list = [], row = 0, old = A.nodes.slice(), yOf = function(i){ return G.y0 + G.rh * (i + 0.5); };
       if(!t){ var ord = st.D.taxa.map(function(_, i){ return i; }); ord.forEach(function(i, r){ list.push({ k: String(i), tip: i, tx: G.xT, ty: yOf(r), up: 'star' }); }); list.push({ k: 'star', tx: mix(G.x0, G.xT, 0.55), ty: (yOf(0) + yOf(ord.length - 1)) / 2, up: null, star: true }); }
-      else { var hm = 0; (function h(x){ if(typeof x === 'number') return 0; var v = 1 + Math.max(h(x[0]), h(x[1])); hm = Math.max(hm, v); return v; })(t);
-        (function walk(x, up){ var k = X.key(x), o; if(typeof x === 'number'){ o = { k: k, tip: x, h: 0, ty: yOf(row++), up: up }; o.tx = G.xT; list.push(o); return o; } var a = walk(x[0], k), b = walk(x[1], k); o = { k: k, h: 1 + Math.max(a.h, b.h), ty: (a.ty + b.ty) / 2, up: up }; o.tx = G.xT - (G.xT - G.x0) * o.h / hm; list.push(o); return o; })(t, null); }
+      else { var need = room(t), deep = {}, hm = (function h(x){ return (deep[X.key(x)] = typeof x === 'number' ? 0 : Math.max(h(x[0]) + need(x[0]), h(x[1]) + need(x[1]))); })(t);
+        (function walk(x, up){ var k = X.key(x), o; if(typeof x === 'number'){ o = { k: k, tip: x, ty: yOf(row++), up: up }; o.tx = G.xT; list.push(o); return o; } var a = walk(x[0], k), b = walk(x[1], k); o = { k: k, ty: (a.ty + b.ty) / 2, up: up }; o.tx = G.xT - (G.xT - G.x0) * deep[k] / hm; list.push(o); return o; })(t, null); }
       list.forEach(function(o){ var f = old.filter(function(q){ return q.k === o.k; })[0]; if(!f && o.tip == null){ var mine = o.k.split('.'), best = 0; old.forEach(function(q){ if(q.tip != null) return; var c = q.k.split('.').filter(function(x){ return mine.indexOf(x) >= 0; }).length, j = c / (q.k.split('.').length + mine.length - c); if(j > best){ best = j; f = q; } }); } o.x = o.sx = f ? f.x : o.tx; o.y = o.sy = f ? f.y : o.ty; });
       A.nodes = list; A.by = {}; list.forEach(function(o){ A.by[o.k] = o; });
+    }
+    // how long each branch should be, in px: room for its changes in one row or, when the tree gets too wide, in two.
+    // While the counts are hidden all branches ask for the same, so the drawing gives nothing away.
+    function room(t){
+      var n = {}, rows = 1, ends = 2 * G.kr + (G.nar ? 4 : 10), on = counted(); if(on) sites().forEach(function(x){ X.fitch(t, x).changes.forEach(function(c){ n[c.clade] = (n[c.clade] || 0) + 1; }); });
+      function need(x){ var k = X.key(x), tip = typeof x === 'number'; return !on ? 1 : Math.max(G.nar ? 20 : 34, Math.ceil((n[k] || 0) / rows) * 2 * G.mr + (tip ? ends / 2 : ends)); }
+      function wide(x){ return typeof x === 'number' ? 0 : Math.max(wide(x[0]) + need(x[0]), wide(x[1]) + need(x[1])); }
+      if(on && wide(t) > G.xT - G.x0) rows = 2; return need;
     }
     function snap(){ A.nodes.forEach(function(o){ o.x = o.sx = o.tx; o.y = o.sy = o.ty; }); A.morph = 1; }
     function marksNow(){ // every change of every site, from the root outward
@@ -209,10 +217,11 @@
       // branch points: white with an arrow when they can be moved
       A.nodes.forEach(function(o){ if(o.tip != null || o.star) return; var mv = movable() && o.up && o.k.split('.').length < G.n - 1; c.beginPath(); c.arc(o.x, o.y, mv ? G.kr : bw * 0.62, 0, 7); c.fillStyle = mv ? '#fff' : WOOD; c.fill(); if(mv){ c.lineWidth = held === o.k ? 5 : 3; c.strokeStyle = held === o.k ? GOLD : '#7A3B08'; c.stroke(); var h = G.kr * 0.5; c.beginPath(); c.moveTo(o.x, o.y - h); c.lineTo(o.x, o.y + h); c.moveTo(o.x - h * 0.6, o.y - h * 0.4); c.lineTo(o.x, o.y - h); c.lineTo(o.x + h * 0.6, o.y - h * 0.4); c.moveTo(o.x - h * 0.6, o.y + h * 0.4); c.lineTo(o.x, o.y + h); c.lineTo(o.x + h * 0.6, o.y + h * 0.4); c.lineWidth = 1.7; c.strokeStyle = '#7A3B08'; c.stroke(); } });
       // the changes, on their branches (not while a branch is in the hand)
-      if(!picked) { var per = {}; A.marks.forEach(function(m){ (per[m.k] = per[m.k] || []).push(m); }); Object.keys(per).forEach(function(k){ var L = per[k], o = A.by[k], g = o && o.up ? seg(o) : null; if(!g || A.morph < 1 && L[0].a <= 0) return; var x0 = g.x0 + (nar ? 5 : 9), x1 = g.x1 - (o.tip != null ? 3 : G.kr + 3), n = L.length, rows = Math.min(n, (x1 - x0) / n < (nar ? 9 : 16) ? 2 : 1), per2 = Math.ceil(n / rows), step = (x1 - x0) / per2, r = clamp(step / 2 + 0.6, nar ? 5.5 : 8, G.mr);
+      A.least = 99; if(!picked) { var per = {}; A.marks.forEach(function(m){ (per[m.k] = per[m.k] || []).push(m); }); Object.keys(per).forEach(function(k){ var L = per[k], o = A.by[k], g = o && o.up ? seg(o) : null; if(!g || A.morph < 1 && L[0].a <= 0) return; var x0 = g.x0 + (nar ? 3 : 7), x1 = g.x1 - (o.tip != null ? 1 : G.kr + 1), n = L.length, rows = n > 1 && (x1 - x0) / n < G.mr * 1.7 ? 2 : 1, per2 = Math.ceil(n / rows), step = (x1 - x0) / per2, r = clamp(step / 2 + 0.6, nar ? 5.5 : 8, G.mr); A.least = Math.min(A.least, r);
         L.forEach(function(m, j){ if(m.a <= 0) return; var row = Math.floor(j / per2), x = x0 + step * ((j % per2) + 0.5), y = g.y + (rows > 1 ? (row ? r * 0.95 : -r * 0.95) : 0), z = m.a < 1 ? 0.4 + 0.9 * Math.sin(m.a * PI * 0.62) : 1, dim = sel != null && m.col !== sel ? 0.18 : drag ? 0.4 : 1, lab = wordy() ? D.cols[m.col].l : String(m.col + 1); c.globalAlpha = dim * Math.min(1, m.a * 2); c.save(); c.translate(x, y); c.scale(z, z); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = m.extra ? EXTRA : FIT; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); text(c, lab, 0, 0.5, r * 1.25, '#fff', 'center', 900); if(D.unit !== 'site' && m.to === '0'){ c.beginPath(); c.moveTo(-r * 0.75, r * 0.75); c.lineTo(r * 0.75, -r * 0.75); c.lineWidth = 2.2; c.strokeStyle = '#fff'; c.stroke(); } c.restore(); c.globalAlpha = 1;
           if(m.a === 1 && dim === 1 && (sel === m.col || !nar && wordy() && n === 1 && step > 74)) text(c, tag(m), clamp(x, x0 + 20, W), y - r - 9, nar ? 11.5 : 13, m.extra ? EXTRA : FIT, 'center', 900, true); }); }); }
-      // the animals and their names
+      // the animals and their names. Until the first move the one the cue names stands in a glow
+      if(!q && cue.active()){ var star = A.by[tab === 'whales' ? '4' : '5'], gl = K.reduced() ? 0.6 : 0.5 + 0.25 * Math.sin(now0 * 3.2), gx = star.x + G.ax, gy = footY(star.y) - G.as * 0.36, gr = c.createRadialGradient(gx, gy, G.as * 0.2, gx, gy, G.as * 0.74); gr.addColorStop(0, 'rgba(255,196,60,' + (gl + 0.2) + ')'); gr.addColorStop(1, 'rgba(255,196,60,0)'); c.fillStyle = gr; c.beginPath(); c.arc(gx, gy, G.as * 0.74, 0, 7); c.fill(); }
       A.nodes.forEach(function(o){ if(o.tip == null) return; var h = held && inside(o.k, held), ax = o.x + G.ax, ay = footY(o.y); animal(c, o.tip, ax, ay, h && drag ? 0.3 : 1, h && picked && !K.reduced() ? Math.sin(now0 * 7) * 0.06 : 0); var N = D.taxa[o.tip]; if(nar) text(c, N, ax, ay + 6, N.length > 7 ? 10.5 : 11.5, INK, 'center', 800, true); else if(G.side) text(c, N, ax + G.as * 0.62 + 4, o.y, 16, INK, 'left', 900, true); else text(c, N, ax, ay + 11, 14, INK, 'center', 900, true); });
       if(drag){ var hk = drag.k.split('.'), tg = drag.to && A.by[drag.to]; if(tg){ var sg = seg(tg), mx = clamp(drag.x, sg.x0 + 4, sg.x1 - 4); c.beginPath(); c.setLineDash([6, 5]); c.moveTo(mx, sg.y); c.lineTo(drag.x, drag.y - 8); c.lineWidth = 4; c.strokeStyle = GOLD; c.stroke(); c.setLineDash([]); } hk.slice(0, 4).forEach(function(i2, j){ animal(c, +i2, drag.x + (j - (Math.min(hk.length, 4) - 1) / 2) * G.as * 0.62, drag.y + G.as * 0.34, 0.96, 0); }); }
     }
@@ -225,7 +234,7 @@
       var T0 = X.sum(st.now), z = minOf(D); st.low = st.low == null ? T0 : Math.min(st.low, T0);
       if(T0 === z.min) cause.take(D.id === 'animals' ? 'No tree needs fewer: all ' + z.n + ' were scored. Wings still change twice, so birds and bats got them separately.' : 'Every insertion changes once, so no tree can need fewer. The whale’s closest relative here is the hippo.');
       else if(st.sel != null){ var c = D.cols[st.sel], n = st.now[st.sel]; cause.set([{ t: c.t, role: 'site' }, { t: X.chg(n) + (n > X.least(c.s) ? ' on this tree, where 1 could do' : ': it fits this tree'), role: n > X.least(c.s) ? 'extra' : 'fit' }]); }
-      else cause.set(X.chain(D, st.now, was, z.min));
+      else cause.set(X.chain(D, st.now, was, z.min, window.innerWidth < 600));
       t = 'Tree: ' + txt(st.tree) + '. ' + X.chg(T0) + '.'; cv.setAttribute('aria-label', t); say(X.chg(T0) + '. ' + cause.text()); refLater();
     }
     function txt(t){ return typeof t === 'number' ? S.st.D.taxa[t] : '(' + txt(t[0]) + ', ' + txt(t[1]) + ')'; }
@@ -234,7 +243,9 @@
 
     /* ---- cue, tour, "?" */
     function hitEl(id){ return hits.querySelector('[data-id="' + id + '"]'); }
-    var cue = K.cue(layer, { key: 'evo-pl-move', text: 'Drag me to another branch', side: 'above', at: function(){ var o = A.nodes.filter(function(x){ return x.tip != null; }).sort(function(a, b){ return b.ty - a.ty; })[0]; return [G.xT + G.ax, o.ty - G.as * 0.3]; } });
+    var cueW = K.cue(layer, { key: 'evo-pl-move', text: 'Drag the whale to another branch', side: 'above', at: function(){ var o = A.by['0']; return [(G.x0 + G.xT) / 2, o.ty + (G.nar ? 50 : 48)]; } });
+    var cueA = K.cue(layer, { key: 'evo-pl-move', text: 'Drag the bat to another branch', side: 'above', at: function(){ var o = A.by['0']; return [(G.x0 + G.xT) / 2, o.ty + (G.nar ? 50 : 48)]; } }); // over the outgroup's branch, which never has a mark; the animal it names glows
+    var cue = { is: function(){ return tab === 'whales' ? cueW : cueA; }, show: function(){ cue.is().show(); }, hide: function(u){ cueA.hide(u); cueW.hide(u); }, place: function(){ cue.is().place(); }, active: function(){ return cueA.active() || cueW.active(); } };
     var tour = K.tour({ key: 'evo-pl', label: 'Show me how', steps: [
       { id: 'move', text: 'Drag the bat onto the branch of the mouse. The tree regrows and the changes are counted again.', target: function(){ return hitEl('n5') || cv; } },
       { id: 'count', text: 'Watch the count, one trait at a time. A trait that changes more than once is orange.', target: function(){ return bCount; } },
