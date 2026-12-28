@@ -1,0 +1,71 @@
+{
+ "topic": "molecular-clocks",
+ "hook": "A lymph node kept in wax since 1960 still held bits of a virus. Its genes were read in 2008 and compared with others. There were so many differences that the virus must have been spreading among people for half a century before anyone noticed. How can differences tell time?",
+ "prereq": [
+  {
+   "q": "At what rate do neutral mutations become fixed?",
+   "options": [
+    "at the mutation rate",
+    "at a rate that grows with population size",
+    "at a rate set by selection"
+   ],
+   "correct": 0,
+   "why": "The population size cancels out.",
+   "review": "neutral-theory"
+  },
+  {
+   "q": "Why does the raw difference between two sequences underestimate the changes?",
+   "options": [
+    "Some sites have changed more than once",
+    "Some changes were harmful",
+    "The sequences differ in length"
+   ],
+   "correct": 0,
+   "why": "Later changes hide earlier ones.",
+   "review": "distance-likelihood"
+  }
+ ],
+ "figure": {
+  "figure": "molecular-clocks-tips",
+  "caption": "Read the line backward. Where does it reach zero changes?"
+ },
+ "chain": [
+  {
+   "cause": "Neutral changes build up steadily",
+   "effect": "more differences mean more time"
+  },
+  {
+   "cause": "A known date sets the rate",
+   "effect": "a fossil, a geological event or dated samples"
+  },
+  {
+   "cause": "Divide the difference by twice the rate",
+   "effect": "the result is the time since the split"
+  },
+  {
+   "cause": "Rates differ between lines",
+   "effect": "test for it, or allow for it, and give a range"
+  }
+ ],
+ "ideas": [
+  "$d = 2rt$. Both lines change.",
+  "Calibrate within the group you study.",
+  "Relative rate test: compare both species with an outgroup.",
+  "A fossil gives a lowest age for a split."
+ ],
+ "misconception": {
+  "wrong": "The molecular clock ticks at the same rate in all living things.",
+  "right": "Rates differ among genes and among groups, sometimes by ten times or more. Each clock needs its own calibration."
+ },
+ "check": [
+  "evo-molecular-clocks-1",
+  "evo-molecular-clocks-2",
+  "evo-molecular-clocks-3",
+  "evo-molecular-clocks-5",
+  "evo-molecular-clocks-6",
+  "evo-molecular-clocks-8",
+  "evo-molecular-clocks-11",
+  "evo-molecular-clocks-13"
+ ],
+ "summary": "Neutral changes build up at a roughly steady pace, so differences can be turned into time. A date from fossils, geology or dated samples sets the rate. Rates are not the same everywhere, so test them, or use a relaxed clock, and always give a range. Used with care, clocks date events that left no fossils at all."
+}

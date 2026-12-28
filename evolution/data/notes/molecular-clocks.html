@@ -1,0 +1,50 @@
+<p>In 1960 a doctor in Léopoldville, now Kinshasa, stored a piece of a lymph node in wax. Nearly fifty years later, Michael Worobey and colleagues found fragments of HIV-1 in it. They compared them with a blood sample from 1959 and with modern viruses. The two old samples were already very different from each other. Such differences take time. The group's common ancestor, they concluded, lived around 1908, with a range from 1884 to 1924. AIDS was first described in 1981.</p>
+
+<h2>Differences as time</h2>
+<p>In the 1960s Emile Zuckerkandl and Linus Pauling noticed that the differences between the hemoglobins of two species grew with the time since they split, as known from fossils. They named this the <b>molecular clock</b>. The neutral theory gave a reason: neutral substitutions build up at the mutation rate, whatever happens to the population.</p>
+<p>If each line gathers changes at a rate $r$ per site and year, two lines that split $t$ years ago differ by</p>
+<p>$$d = 2rt$$</p>
+<p>The 2 is there because both have changed. Use a distance that is corrected for multiple hits.</p>
+
+<h2>Setting the clock</h2>
+<p>Sequences alone cannot give years. You need a <b>calibration</b>: one split with a date from elsewhere.</p>
+<div class="worked">
+<p><b>Worked problem: from a fossil to a new date.</b> Two lizards split 25 million years ago, according to fossils, and differ by 0.15 changes per site. Two of their relatives differ by 0.042. When did those split?</p>
+<p><b>1. Rate.</b> $r = \frac{0.15}{2 \times 25} = 0.003$ per site per million years.</p>
+<p><b>2. Time.</b> $t = \frac{0.042}{2 \times 0.003} = 7.0$ million years.</p>
+<p><b>3. Quick check.</b> 0.042 is 28% of 0.15, and 7 is 28% of 25.</p>
+<p><b>4. Assumption.</b> The relatives change at the same rate as the lizards with the fossil.</p>
+</div><table class="compare">
+<thead><tr><th>Source of a date</th><th>What it gives</th></tr></thead>
+<tbody>
+<tr><th>A fossil on one of the lines</th><td>A lowest age. The split came earlier than the first fossil found</td></tr>
+<tr><th>An event that split a population, such as a new land bridge</th><td>A date, if the species really split then</td></tr>
+<tr><th>Samples of known age</th><td>The rate itself, for viruses, bacteria and ancient DNA</td></tr>
+</tbody>
+</table>
+<p>Fast viruses change so quickly that samples from different years do the job.</p>
+<figure id="fig-tips" data-fig="molecular-clocks-tips"><figcaption>Invented virus. Later samples have more changes. The slope is the rate, and the line meets zero at the common ancestor.</figcaption></figure>
+
+<h2>Is the clock steady?</h2>
+<p>You can test this without any date. Take two species and an outgroup. If both have changed at the same rate, they are equally far from the outgroup. This is the <b>relative rate test</b>.</p>
+<figure id="fig-rel" data-fig="molecular-clocks-relative"><figcaption>Invented beetles. G and H are equally old, but one branch is three times as long.</figcaption></figure><div class="worked">
+<p><b>Worked problem: a relative rate test.</b> Two mice M and N and a rat R. Distances: M to R 0.20, N to R 0.26, M to N 0.14. How long are the branches to M and N since they split?</p>
+<p><b>1. Compare with the outgroup.</b> 0.20 and 0.26 differ, so the rates do too.</p>
+<p><b>2. Branch to N.</b> $\frac{0.14 + 0.26 - 0.20}{2} = 0.10$.</p>
+<p><b>3. Branch to M.</b> $0.14 - 0.10 = 0.04$.</p>
+<p><b>4. Result.</b> N has changed 2.5 times as much in the same time.</p>
+</div>
+<p>Rates do differ. Mitochondrial genes of sharks change seven to eight times more slowly than those of hoofed mammals and primates (Martin, Naylor and Palumbi 1992). Short generations often go with fast rates per year, since DNA is copied more often. Genes differ as well: a gene with a strict job runs slowly.</p>
+
+<h2>Relaxed clocks</h2>
+<p>Modern studies do not force one rate on a whole tree. A <b>relaxed clock</b> lets each branch have its own rate, within limits learned from the data. It uses several calibrations at once and gives each date with a range. The estimate for HIV came from such a method.</p>
+<p>The range is part of the result. When a study says "1908, 1884 to 1924", the honest reading is "early in the 20th century". When clock dates and fossils disagree, both may need another look. Clocks have put the split of many groups well before their first fossils. Some of these gaps have since been closed by new fossils, and others by better models.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the 2.</b> Both lines change, unless you compare a sample with its own ancestor.</li>
+<li><b>Using a rate from another group.</b> A mammal clock makes shark splits look far too young.</li>
+<li><b>Reading a fossil as the date of the split.</b> It is a lowest age.</li>
+<li><b>Skipping the correction for multiple hits.</b> Old splits will look too young.</li>
+<li><b>Quoting one number without a range.</b> Rates and calibrations are uncertain.</li>
+</ul>
