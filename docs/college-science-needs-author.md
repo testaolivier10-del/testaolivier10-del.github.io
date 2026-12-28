@@ -85,3 +85,8 @@
 ## Evolution tools: Breeder Lab and Island Drift Lab (review, 2026-12-28)
 - Unconfirmed: that human height has a heritability of about 0.8 and rose over the last 150 years. No source was read, so the question now uses invented pumpkins.
 - Unread: the two sources first planned for Breeder Lab (Hancock thesis, core.ac.uk 196547199; Hiramatsu and Garland 2016). Nothing on screen rests on them.
+
+## General Chemistry tools: reaction rate, titration, galvanic cell (review, 2026-12-28)
+- The review used no web. Not confirmed again: the figures of Jusniar 2020 (24.9% and 23.3%), J. Phys.: Conf. Ser. 1440 012018 (40.7% and 48.1%) and what Ye 2024 says; the builder read them.
+- Never opened by anyone here: doi 10.1039/C8RP00063H, 10.1039/C5RP00176E, 10.1039/B5RP90014J and 10.1039/C4RP00247D.
+- The barrier of CO + NO2 (134 kJ/mol in the tool, 125 to 132 on pages the builder saw) has no primary source yet. The rate constants of O + O3 and Cl + O3 were not looked up again.

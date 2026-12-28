@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Galvanic Cell Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/galvanic-cell-lab.html` (Chapter `electrochemistry`, topic `galvanic-cells`; Premium).
-Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (end of file).
 
 ## The one main idea
 **Electrons go through the wire, ions through the bridge. The two metals set the voltage.**
@@ -33,7 +33,7 @@ Explore (two tabs) <-> Test yourself (top bar). In Test yourself: "What to pract
 the same screen. `?seed=4246&type=build` opens one problem.
 
 ## Test yourself (seeded, no limit; different problems found in 2,000 draws of each kind)
-What moves where? 471, Pick the bridge 893, Cell notation 136, Find the voltage 838, Build a cell 126 (set on the ladder), Weigh the strips 1,127, What runs out first? 1,746. The test holds floors under these. Cell notation and Build a cell are the smallest: the metals are few. Each common slip gets its own reply (electrons in the solution,
+What moves where? 471, Pick the bridge 893, Cell notation about 700, Find the voltage 838, Build a cell 224 (set on the ladder), Weigh the strips 1,127, What runs out first? 1,746. The test holds floors under these. Build a cell is the smallest: the ladder has six metals. Each common slip gets its own reply (electrons in the solution,
 adding the potentials, doubling a voltage, the mass ratio, the salt that makes a solid).
 
 ## Model and accuracy
@@ -55,3 +55,10 @@ adding the potentials, doubling a voltage, the mass ratio, the salt that makes a
 ## Files
 `generalchemistry/assets/tools/galvanic-cell-lab.js`, `.css`, `math/galvanic-cell-lab.js` (`GchMath.galvanicCellLab`), `generalchemistry/data/tools/galvanic-cell-lab.json`,
 `scripts/lib/generalchemistry-tool-checks/galvanic-cell-lab.mjs`, the test and the sweep.
+
+## Independent review (2026-12-28): PASS
+- **Science:** potentials, electron and ion directions, masses and what runs out agree with the validator's separate bookkeeping; the frames agree with the charges. The copper wire in place of the bridge is right.
+- **Added:** Cell notation also asks from what is seen (a strip gets lighter), from line to reaction, and with concentrations (gap at least 0.25 V, at most ten times apart; the validator checks the direction
+  with the Nernst equation). Build a cell also asks from an equation, for the lowest voltage, and for a given side. No metal was added: the course's own table has no nickel, cobalt or chromium value.
+- Looked at in 390, 768, 1024 and 1440, light and dark, beside the flagship. Sweep run again after the changes at 390, 768 and 1024: 0 failed.
+- **Not confirmed in the review:** the web was not used, so neither the study's figures nor the other tools in rule 10 were opened again; parts a to d rest on the builder's record, which says that the ChemAI tool was only looked at.

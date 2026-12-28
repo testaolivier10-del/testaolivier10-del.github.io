@@ -21,6 +21,6 @@ test('the same seed gives the same problem, and planted mistakes are caught', ()
 });
 test('there are many problems of every type, and every kind of question comes up', () => {
   const some = (t, n) => Array.from({ length: n }, (_, i) => arr(X.generate(M.rng(seedOf(i + 1)), t))), size = t => new Set(some(t, 2000).map(p => p.text + (p.options || []).map(o => o.t).sort())).size;
-  for (const [t, least] of [['path', 430], ['salt', 700], ['line', 120], ['volt', 750], ['build', 110], ['mass', 1000], ['stop', 1500]]) assert.ok(size(t) >= least, `${t} ${size(t)}`); for (const [t, n] of [['path', 7], ['volt', 2], ['build', 5], ['mass', 3], ['line', 3]]) assert.equal(new Set(some(t, 300).map(p => p.ask)).size, n); assert.equal(new Set(some('stop', 300).map(p => p.answer)).size, 3);
+  for (const [t, least] of [['path', 430], ['salt', 700], ['line', 600], ['volt', 750], ['build', 200], ['mass', 1000], ['stop', 1500]]) assert.ok(size(t) >= least, `${t} ${size(t)}`); for (const [t, n] of [['path', 7], ['volt', 2], ['build', 7], ['mass', 3], ['line', 6]]) assert.equal(new Set(some(t, 300).map(p => p.ask)).size, n); assert.equal(new Set(some('stop', 300).map(p => p.answer)).size, 3);
 });
 test('the page script parses, and the tool is registered as Premium', () => { assert.doesNotThrow(() => new Function(read('assets', 'tools', 'galvanic-cell-lab.js'))); const t = JSON.parse(read('data', 'pages.json')).tools.find(x => x.slug === 'galvanic-cell-lab'); assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools'); });

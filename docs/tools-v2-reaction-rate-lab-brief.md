@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Reaction Rate Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/reaction-rate-lab.html` (Chapter `kinetics`, topic `arrhenius-activation`; Premium).
-Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (end of file).
 
 ## The one main idea
 **Only collisions that get over the barrier count. Heat makes the hits harder, a catalyst makes the barrier lower, and neither does the other's job.**
@@ -62,3 +62,11 @@ under these. Each common slip gets its own reply (reading from zero, Celsius, jo
 ## Files
 `generalchemistry/assets/tools/reaction-rate-lab.js`, `.css`, `math/reaction-rate-lab.js` (`GchMath.reactionRateLab`), `generalchemistry/data/tools/reaction-rate-lab.json`,
 `scripts/lib/generalchemistry-tool-checks/reaction-rate-lab.mjs`, the test and the sweep.
+
+## Independent review (2026-12-28): PASS
+- **Science:** the share over the barrier worked out again from the printed constants at five temperatures, both paths (10 in 10,000 at 300 K, 58 at 400 K; chlorine 4,204 and 5,220): all match.
+- **Fixed:** the "350" ran into "400 K" on the thermometer at 390 and 1024; "Crash again" covered an oxygen atom at 768; "a gas reaction" did not say the flask is closed, and at
+  constant pressure cooling makes hits more frequent, not less; "milk going sour" at up to 70 °C (bacteria, not one barrier) is now peroxide.
+- Looked at in 390, 768, 1024 and 1440, light and dark, beside the flagship. Sweep run again after the fixes at 390, 768 and 1024: 0 failed.
+- **Left, for the lead (`pages.json`):** at 1024 the line under the title is cut and "Ask the tutor" wraps. A `lede` of about 50 letters fixes it: "See which hits react and what heat and catalysts do."
+- **Not confirmed in the review:** the web was not used, so neither the study's figures nor the other tools in rule 10 were opened again; parts a to d rest on the builder's record, which says plainly that PhET was only watched. Also open: the 134 kJ/mol of CO + NO₂ and the two IUPAC lines.

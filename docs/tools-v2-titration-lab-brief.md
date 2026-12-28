@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Titration Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/titration-lab.html` (Chapter `buffers-solubility`, topic `weak-titrations`; Premium).
-Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (end of file).
 
 ## The one main idea
 **Ask what is in the flask. That explains the height and the bend of the curve at every point.**
@@ -22,7 +22,7 @@ Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not
 A third, Pearson's Titration Curve Visualizer, was opened (a form) but not run.
 (d) Ours: twenty particles react one by one, and the curve moves on only as far as they have; the amounts sit under the curve on the same volume axis.
 
-**Not the same job as AP® Chemistry's `titration-curve-reader`.** There the student pours from a stopcock and marks the jump and the pKa on a finished curve.
+**Not the same job as AP® Chemistry's `titration-curve-reader`.** There the student pours from a stopcock with an indicator, and marks the jump and the pKa on a finished curve. It also shows particles, ten in a small magnifier, and its last step names the species at a point, so the two overlap there.
 Here the flask is the main picture, and the questions start from what is in it (contents, which calculation, the pH itself).
 
 ## The design
@@ -56,3 +56,11 @@ floors under these. Each common slip gets its own reply (pOH, ratio upside down,
 ## Files
 `generalchemistry/assets/tools/titration-lab.js`, `.css`, `math/titration-lab.js` (`GchMath.titrationLab`), `generalchemistry/data/tools/titration-lab.json`,
 `scripts/lib/generalchemistry-tool-checks/titration-lab.mjs`, the test and the sweep.
+
+## Independent review (2026-12-28): PASS
+- **Science:** a separate charge balance over the whole curve of all three flasks (largest difference 5 × 10⁻¹²) and 3,999 "Work out the pH" problems: every key is taken, none is more than 0.01 off.
+- **Fixed:** benzoic acid molecules were cut by the glass; in "Find the point" the numbers sat on the slider at 1024; "What is in the flask?" asked for all but "ions that do nothing", yet its answer for a
+  strong acid was Br⁻, which does nothing. It now leaves out only the titrant's own ion.
+- **Against `titration-curve-reader`:** a different job. Only here: the amounts under the curve, the strength as a knob, choosing the calculation, working out a pH. The overlap is now stated above.
+- Looked at in 390, 768, 1024 and 1440, light and dark, beside the flagship. Sweep run again after the fixes at 390, 768 and 1024: 0 failed.
+- **Not confirmed in the review:** the web was not used, so neither the study's figures nor the other tools in rule 10 were opened again; parts a to d rest on the builder's record, which says that Pearson's tool was opened but not run.

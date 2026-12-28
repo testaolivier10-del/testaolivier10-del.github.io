@@ -145,7 +145,7 @@
       var o = V === 'hit' || V === 'prof' ? prof() : null; g.o = o; if(o){ g.y = function(v){ return h[1] + (nar ? 22 : 28) + (h[3] - (nar ? 26 : 34)) * (1 - (v - o.lo) / (o.hi - o.lo)); }; }
       if(V === 'hit'){ kE.place([g.x0, g.y(10), g.x0, g.y(X.HIT.max)]); bAgain.style.left = 'auto'; bAgain.style.right = p + 6 + 'px'; bAgain.style.top = g.L[1] + 6 + 'px'; }
       if(V === 'plot'){ bAgain.style.right = W - (g.b[0] + g.b[2]) + 6 + 'px'; bAgain.style.top = g.b[1] + 6 + 'px'; }
-      bAgain.classList.toggle('is-icon', nar || V === 'plot');
+      bAgain.classList.toggle('is-icon', W < 760 || V === 'plot');
     }
 
     /* ================================================================ what moves */
@@ -246,7 +246,7 @@
     function thermo(c){
       var t = G.t, nar = G.nar, x0 = t[0] + (nar ? 34 : 44), x1 = t[0] + t[2] - (nar ? 30 : 40), y = t[1] + t[3] * 0.42, v = S.st.T, x = mix(x0, x1, (v - X.TMIN) / (X.TMAX - X.TMIN)), r = nar ? 6 : 8, g = c.createLinearGradient(x0, 0, x1, 0), k; rr(c, x0 - 14, y - r, x1 - x0 + 24, 2 * r, r); c.fillStyle = P.sheet; c.fill(); c.lineWidth = 1.6; c.strokeStyle = P.sheetS; c.stroke();
       g.addColorStop(0, '#5B9BD5'); g.addColorStop(0.5, '#EE8A1D'); g.addColorStop(1, '#D8321F'); rr(c, x0 - 12, y - r + 2.5, x - x0 + 12, 2 * r - 5, r); c.fillStyle = g; c.fill(); ball(c, x0 - 16, y, r * 1.55, ['#A9CDF0', '#4C86C0', '#1E4C7C']);
-      var yy = y + (nar ? 26 : 31); for(k = 200; k <= 400; k += 50){ var kx = mix(x0, x1, (k - 200) / 200); if(Math.abs(kx - x) > (nar ? 62 : 82)) txt(c, kx, yy, k + (k === 200 || k === 400 ? ' K' : ''), { s: nar ? 12 : 14, w: 700, fg: P.lab, halo: true }); } txt(c, clamp(x, x0 + 16, x1 - 22), yy, v + ' K (' + M.minus(v - 273) + ' °C)', { s: nar ? 13.5 : 16, w: 900, fg: P.e, halo: true });
+      var yy = y + (nar ? 26 : 31), now = v + ' K (' + M.minus(v - 273) + ' °C)', nx = clamp(x, x0 + 16, x1 - 22), room1 = fw(c, now, nar ? 13.5 : 16, 900) / 2 + (nar ? 9 : 11); for(k = 200; k <= 400; k += 50){ var kx = mix(x0, x1, (k - 200) / 200); var kt = k + (k === 200 || k === 400 ? ' K' : ''); if(Math.abs(kx - nx) > room1 + fw(c, kt, nar ? 12 : 14, 700) / 2) txt(c, kx, yy, kt, { s: nar ? 12 : 14, w: 700, fg: P.lab, halo: true }); } txt(c, nx, yy, now, { s: nar ? 13.5 : 16, w: 900, fg: P.e, halo: true });
     }
     var litPic = null, litKey = ''; // the green squares, drawn again only when their number changes
     function count(c){
