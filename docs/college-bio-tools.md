@@ -76,7 +76,7 @@ Shared `<px>-tools.js`, `tool-kit2` and `course/*` stay as they are; if one has 
 - Preview with the course's own preview script in your own folder: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-<course>.sh <chapter id>`.
   Never commit generated pages (the chapters are published now; the lead rebuilds every page once at the end).
 - Screenshots at 390, 768 and 1440, light and dark, beside the flagship's. Drive it: drag to both ends, run every mode, reduced motion,
-  keyboard, no console errors, nothing overflowing. The machine has two cores: one browser at a time, close it when done.
+  keyboard, no console errors, nothing overflowing. The machine has two cores: one browser at a time; stop it by its own process id (never pkill by name, others share the machine).
 - One line per decision made for the owner in `docs/tools-v2-owner-log.md`. Commit your paths only; do not push; start no other agents.
 - The Genetics adapter works unchanged in Biochemistry (checked 2026-12-27 with `enzyme-kinetics-lab`): `BchTools.mount`, `BchMath.<camelSlug>`,
   `BchCalc` recipes (`pick` for an object result), page keys and records. Copy from the worked examples also: the CSS rule for a phone on its
