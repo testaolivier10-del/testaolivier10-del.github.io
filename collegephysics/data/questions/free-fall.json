@@ -1,0 +1,949 @@
+{
+ "stimuli": {
+  "free-fall-s1": {
+   "kind": "quantitative",
+   "title": "A jump at the net",
+   "text": "A volleyball player leaves the floor straight up and lands with the legs just as straight. Up is positive, and the air can be ignored.",
+   "invented": true,
+   "table": {
+    "caption": "The jump (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Velocity on leaving the floor",
+      "+3.40 m/s"
+     ]
+    ]
+   }
+  },
+  "free-fall-s2": {
+   "kind": "quantitative",
+   "title": "A gull and a clam",
+   "text": "Some gulls carry clams up and drop them on rocks to crack the shells. In a test, shells of one size crack when they hit at 10.0 m/s or more. Up is positive, and the air can be ignored.",
+   "invented": true,
+   "table": {
+    "caption": "Two drops (invented data for practice)",
+    "cols": [
+     "Drop",
+     "Height",
+     "Velocity of the gull"
+    ],
+    "rows": [
+     [
+      "1",
+      "to be found",
+      "0, hovering"
+     ],
+     [
+      "2",
+      "6.00 m",
+      "+2.00 m/s, rising"
+     ]
+    ]
+   }
+  },
+  "free-fall-s3": {
+   "kind": "quantitative",
+   "title": "Dropping a steel ball on other worlds",
+   "text": "A lander carries a tube without air. A steel ball falls 2.00 m inside it from rest, and a timer records the fall.",
+   "invented": true,
+   "table": {
+    "caption": "Fall times over 2.00 m (invented data for practice)",
+    "cols": [
+     "World",
+     "Fall time (s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.04"
+     ],
+     [
+      "2",
+      "1.57"
+     ],
+     [
+      "Earth, for comparison",
+      "0.639"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-free-fall-1",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A coin is tossed straight up. Ignore the air. What is its acceleration while it is still going up?",
+   "options": [
+    "Zero, since nothing touches it any more",
+    "Upward, since it is moving up",
+    "Downward, and it shrinks to zero at the top",
+    "Downward, with a size of 9.80 m/s<sup>2</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Free fall means gravity alone. Going up or going down makes no difference to the acceleration.",
+    "options": [
+     "Nothing touches it, but gravity still acts on it.",
+     "Its velocity is up. Its acceleration shows how the velocity changes, and the coin is slowing.",
+     "It is the same at every moment, the top included.",
+     "Right: once released, the coin is in free fall, whichever way it moves."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-2",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How high does the player rise, in meters?",
+   "stimulus": "free-fall-s1",
+   "why": {
+    "correct": "At the top $v = 0$: $\\Delta y = \\frac{0 - (3.40\\ \\text{m/s})^2}{2(-9.80\\ \\text{m/s}^2)} = 0.59\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        3.4,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          3.4,
+          2
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "The equation has 2<i>a</i> in it. Divide by 2 × 9.80 m/s<sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-3",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the player in the air, in seconds?",
+   "stimulus": "free-fall-s1",
+   "why": {
+    "correct": "The landing velocity is −3.40 m/s, so $t = \\frac{-3.40\\ \\text{m/s} - 3.40\\ \\text{m/s}}{-9.80\\ \\text{m/s}^2} = 0.69\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.4
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.4,
+        9.8
+       ]
+      },
+      "why": "That is the time to the top. Coming down takes just as long."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-4",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the time in the air does the player spend in the top half of the jump, higher than half of the greatest height?",
+   "stimulus": "free-fall-s1",
+   "why": {
+    "correct": "Falling from the top through half the height takes $\\sqrt{\\frac{1}{2}} = 0.71$ of the time of the whole fall, since distance goes as time squared. Going up is the mirror image, so the answer is 71%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sqrt",
+       "args": [
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Half of the height is not half of the time. The player is slow near the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-5",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do great jumpers seem to hang in the air?",
+   "stimulus": "free-fall-s1",
+   "options": [
+    "Their acceleration is smaller near the top",
+    "They move slowly near the top, so they stay there longest",
+    "Gravity takes a moment to begin to act on them",
+    "They rise at a steady speed and then drop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nothing hangs. The velocity passes through zero, and near zero little distance is covered.",
+    "options": [
+     "It is 9.80 m/s<sup>2</sup> downward all the way.",
+     "Right: about 71% of the flight is spent in the top half of the height.",
+     "It acts the whole time. That is why they slow down from the first instant.",
+     "The speed falls evenly on the way up."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-6",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the lowest height from which a hovering gull should drop the clam. Then give it in meters.",
+   "stimulus": "free-fall-s2",
+   "why": {
+    "correct": "From rest, $v^2 = 2gh$, so $h = \\frac{(10.0\\ \\text{m/s})^2}{2(9.80\\ \\text{m/s}^2)} = 5.10\\ \\text{m}$."
+   },
+   "setup": {
+    "answer": "(10.0 m/s)^2 / (2 * 9.80 m/s^2)",
+    "mistakes": [
+     {
+      "expr": "sqrt(10.0 / (2 * 9.80))",
+      "why": "The speed is squared in this equation, and there is no root to take."
+     },
+     {
+      "expr": "10.0^2 / 9.80",
+      "why": "Divide by twice <i>g</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         10.0,
+         2
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         9.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-free-fall-7",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In drop 2, how fast does the clam hit the rocks, in m/s?",
+   "stimulus": "free-fall-s2",
+   "why": {
+    "correct": "The clam starts at +2.00 m/s, like the gull. $v^2 = (2.00\\ \\text{m/s})^2 + 2(-9.80\\ \\text{m/s}^2)(-6.00\\ \\text{m}) = 121.6\\ \\text{m}^2/\\text{s}^2$, so the speed is 11.0 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          2.0,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          6.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          6.0
+         ]
+        }
+       ]
+      },
+      "why": "That would be right for a hovering gull. The clam leaves with the velocity of the gull."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-8",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long is the clam in the air in drop 2, in seconds?",
+   "stimulus": "free-fall-s2",
+   "why": {
+    "correct": "$t = \\frac{v - v_0}{a} = \\frac{-11.03\\ \\text{m/s} - 2.00\\ \\text{m/s}}{-9.80\\ \\text{m/s}^2} = 1.33\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2.0,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              2.0,
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                9.8
+               ]
+              },
+              6.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.025,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            6.0
+           ]
+          },
+          9.8
+         ]
+        }
+       ]
+      },
+      "why": "That is the time from rest. This clam rises a little first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "pow",
+               "args": [
+                2.0,
+                2
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  9.8
+                 ]
+                },
+                6.0
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          2.0
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "That would be for a clam thrown downward at 2.00 m/s. Watch the signs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-9",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the acceleration of gravity on world 1, in m/s²?",
+   "stimulus": "free-fall-s3",
+   "why": {
+    "correct": "$\\Delta y = \\frac{1}{2}gt^2$, so $g = \\frac{2(2.00\\ \\text{m})}{(1.04\\ \\text{s})^2} = 3.70\\ \\text{m/s}^2$, about the value on Mars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2.0
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        1.04,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.0,
+        {
+         "fn": "pow",
+         "args": [
+          1.04,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The ½ in the equation puts a 2 on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2.0
+         ]
+        },
+        1.04
+       ]
+      },
+      "why": "The time is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-10",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same fall on world 2 takes 2.46 times as long as on Earth. How many times as high could an astronaut jump there, with the same takeoff speed?",
+   "stimulus": "free-fall-s3",
+   "why": {
+    "correct": "For a fixed height, <i>g</i> goes as 1/<i>t</i><sup>2</sup>, so <i>g</i> is smaller by $2.46^2 = 6.0$. Jump height is $\\frac{v^2}{2g}$, so it is 6.0 times as large."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.57,
+        0.639
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.57,
+        0.639
+       ]
+      },
+      "why": "That is the ratio of the times. <i>g</i> depends on the square of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-11",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second ball with 3 times the mass is dropped in the tube on world 1. How long does it take?",
+   "stimulus": "free-fall-s3",
+   "options": [
+    "About 0.35 s, a third of the time",
+    "About 0.60 s, since time goes as 1/√mass",
+    "1.04 s, the same as before",
+    "About 3.1 s, three times as long"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In 1971 David Scott dropped a hammer and a feather on the Moon. They landed together.",
+    "options": [
+     "A heavier ball does not fall faster when there is no air.",
+     "Mass does not appear in Δ<i>y</i> = ½<i>gt</i><sup>2</sup>.",
+     "Right: without air, all objects fall with the same acceleration.",
+     "More mass does not slow the fall either."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-12",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A stone is thrown straight up from the edge of a bridge and passes the edge again on the way down. Ignore the air. Which statements are right as it passes? Select all that apply.",
+   "options": [
+    "It moves as fast as when it was thrown",
+    "Its velocity is the same as when it was thrown",
+    "Its acceleration is larger than on the way up",
+    "Its displacement from the edge is twice the greatest height"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "With one constant acceleration, <i>v</i><sup>2</sup> depends just on the height.",
+    "options": [
+     "Right: at equal heights the speeds are equal.",
+     "The size is the same, but now it points down.",
+     "It is <i>g</i>, downward, all the time.",
+     "It is back at the edge, so its displacement is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-13",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A rock climber drops a carabiner from rest. It lands 1.80 s later. How far did it fall, in meters? Ignore the air.",
+   "why": {
+    "correct": "$\\Delta y = \\frac{1}{2}(9.80\\ \\text{m/s}^2)(1.80\\ \\text{s})^2 = 15.9\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        9.8
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        1.8,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "pow",
+         "args": [
+          1.8,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "You left out the factor ½ in front of <i>g</i>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        1.8
+       ]
+      },
+      "why": "That is the final speed in m/s, not a distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-14",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two drops of water leave an icicle 0.20 s apart. While both are falling, what happens to the distance between them? Ignore the air.",
+   "options": [
+    "It grows steadily",
+    "It stays the same",
+    "It shrinks",
+    "It grows faster and faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal accelerations keep the difference in velocity constant.",
+    "options": [
+     "Right: the first drop is always faster by <i>g</i> × 0.20 s = 1.96 m/s, so it pulls ahead by 1.96 m in each second.",
+     "That would need equal speeds. The first drop has been speeding up for longer.",
+     "The second drop is slower at each moment, so it cannot gain on the first.",
+     "The difference in speed stays at 1.96 m/s, since both have the same acceleration."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-15",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child on a 30.0 m high sea cliff throws a pebble straight down at 5.00 m/s. How fast does it hit the water, in m/s? Ignore the air.",
+   "why": {
+    "correct": "With down as positive, $v^2 = (5.00\\ \\text{m/s})^2 + 2(9.80\\ \\text{m/s}^2)(30.0\\ \\text{m}) = 613\\ \\text{m}^2/\\text{s}^2$, so $v = 24.8\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          5.0,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          30.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5.0,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              9.8
+             ]
+            },
+            30.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Speeds do not simply add here. The pebble starts faster, so it has less time to speed up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-16",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the velocity-time graph of a ball thrown straight up look like, from the throw until it is caught? Up is positive, and the air is ignored.",
+   "options": [
+    "A curve that rises, levels off and falls back",
+    "Two straight lines that form a V",
+    "One straight line that falls and crosses zero",
+    "A level line above zero, then one below zero"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One constant acceleration gives one straight line.",
+    "options": [
+     "That is its position-time graph.",
+     "That is a graph of its speed. The velocity has a sign.",
+     "Right: the slope is −9.80 m/s<sup>2</sup> from start to end, and the crossing is the top of the flight.",
+     "That would mean two steady velocities and a sudden switch."
+    ]
+   }
+  },
+  {
+   "id": "cph-free-fall-17",
+   "unit": "motion-one-dimension",
+   "topic": "free-fall",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Up is positive. A ball thrown upward is on its way up. Complete the statement.",
+   "why": {
+    "correct": "<i>g</i> is the positive number 9.80 m/s<sup>2</sup>. The minus sign comes from the choice of axis."
+   },
+   "specific": {
+    "frame": "Its velocity is ___, its acceleration is ___, and in each second its velocity changes by ___.",
+    "slots": {
+     "a": {
+      "label": "Velocity",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It moves up, and up is positive."
+      }
+     },
+     "b": {
+      "label": "Acceleration",
+      "options": [
+       "−<i>g</i>",
+       "+<i>g</i>",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The acceleration points down, and down is negative.",
+       "2": "Gravity acts on it all the time."
+      }
+     },
+     "c": {
+      "label": "Change",
+      "options": [
+       "−9.80 m/s",
+       "+9.80 m/s",
+       "−4.90 m/s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It slows down on the way up.",
+       "2": "4.90 m is how far an object falls from rest in the first second."
+      }
+     }
+    },
+    "model": "Its velocity is positive, its acceleration is −<i>g</i>, and in each second its velocity changes by −9.80 m/s."
+   }
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "id": "frq-free-fall-drop-tower",
+ "type": "problem",
+ "points": 10,
+ "title": "A ride down a drop tower",
+ "units": [
+  "motion-one-dimension"
+ ],
+ "topics": [
+  "free-fall",
+  "constant-acceleration",
+  "motion-graphs-reading"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The ride",
+  "invented": true,
+  "text": "Riders on a drop tower are held still 45.0 m above the ground. The car is then released and falls freely for 2.20 s. After that, magnetic brakes slow it evenly, and it comes to rest 3.0 m above the ground. Down is the positive direction in this problem.",
+  "table": {
+   "caption": "The ride (invented data for practice)",
+   "cols": [
+    "Stage",
+    "What is known"
+   ],
+   "rows": [
+    [
+     "Free fall",
+     "starts from rest, lasts 2.20 s"
+    ],
+    [
+     "Braking",
+     "constant acceleration, ends at rest 3.0 m above the ground"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How fast is the car moving at the end of the free fall, and how far has it fallen?",
+   "rubric": [
+    {
+     "point": "Speed: 9.80 m/s² × 2.20 s = 21.6 m/s.",
+     "accept": [
+      "21.5 to 21.6 m/s"
+     ]
+    },
+    {
+     "point": "Distance: ½ × 9.80 m/s² × (2.20 s)<sup>2</sup> = 23.7 m.",
+     "accept": [
+      "23.7 m from v<sup>2</sup>/(2g)"
+     ]
+    }
+   ],
+   "sample": "The car starts from rest, so $v = gt = (9.80\\ \\text{m/s}^2)(2.20\\ \\text{s}) = 21.6\\ \\text{m/s}$ and $\\Delta y = \\frac{1}{2}gt^2 = \\frac{1}{2}(9.80\\ \\text{m/s}^2)(2.20\\ \\text{s})^2 = 23.7\\ \\text{m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         9.8
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         2.2,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         9.8,
+         {
+          "fn": "pow",
+          "args": [
+           2.2,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "You left out the factor ½ in front of <i>g</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the acceleration of the car while it brakes. Give its direction.",
+   "rubric": [
+    {
+     "point": "Braking distance: 45.0 m − 3.0 m − 23.7 m = 18.3 m.",
+     "accept": [
+      "18.3 m, from the student's part a"
+     ]
+    },
+    {
+     "point": "Uses <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>Δ<i>y</i> with <i>v</i> = 0 and <i>v</i><sub>0</sub> = 21.6 m/s.",
+     "accept": [
+      "any correct pair of constant acceleration equations"
+     ]
+    },
+    {
+     "point": "12.7 m/s² in size, directed upward (−12.7 m/s²).",
+     "accept": [
+      "12.6 to 12.8 m/s², up"
+     ]
+    }
+   ],
+   "sample": "The brakes act over $45.0\\ \\text{m} - 3.0\\ \\text{m} - 23.7\\ \\text{m} = 18.3\\ \\text{m}$. From $0 = v_0^2 + 2a\\,\\Delta y$: $a = -\\frac{(21.56\\ \\text{m/s})^2}{2(18.3\\ \\text{m})} = -12.7\\ \\text{m/s}^2$. Down is positive, so the acceleration points up.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           9.8,
+           2.2
+          ]
+         },
+         2
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             45.0,
+             3.0
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               0.5,
+               9.8
+              ]
+             },
+             {
+              "fn": "pow",
+              "args": [
+               2.2,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s²",
+     "rel": 0.0257,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             9.8,
+             2.2
+            ]
+           },
+           2
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           {
+            "fn": "sub",
+            "args": [
+             45.0,
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.5,
+                 9.8
+                ]
+               },
+               {
+                "fn": "pow",
+                "args": [
+                 2.2,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The car stops 3.0 m above the ground, so the brakes have 3.0 m less."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How long does the whole ride last, from release to rest?",
+   "rubric": [
+    {
+     "point": "Braking time: 21.6 m/s ÷ 12.7 m/s² = 1.70 s.",
+     "accept": [
+      "18.3 m divided by the average velocity, 10.8 m/s"
+     ]
+    },
+    {
+     "point": "Total: 2.20 s + 1.70 s = 3.90 s.",
+     "accept": [
+      "3.9 s"
+     ]
+    }
+   ],
+   "sample": "The velocity falls from 21.56 m/s to 0 at 12.7 m/s in each second, which takes 1.70 s. The whole ride lasts 2.20 s + 1.70 s = 3.90 s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       2.2,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "sub",
+              "args": [
+               45.0,
+               3.0
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.5,
+                 9.8
+                ]
+               },
+               {
+                "fn": "pow",
+                "args": [
+                 2.2,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           9.8,
+           2.2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": []
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Describe the velocity-time graph of the ride, and say how it shows the total drop of 42.0 m. Then explain what would happen to the free fall distance if the free fall lasted twice as long.",
+   "rubric": [
+    {
+     "point": "Two straight lines: up from 0 to 21.6 m/s at 2.20 s, then down to 0 at 3.90 s.",
+     "accept": [
+      "a triangle with its peak at 2.20 s"
+     ]
+    },
+    {
+     "point": "The area under the graph is 42.0 m (½ × 3.90 s × 21.6 m/s).",
+     "accept": [
+      "area under the graph gives the displacement"
+     ]
+    },
+    {
+     "point": "The free fall distance would be 4 times as long, since it goes as time squared.",
+     "accept": [
+      "about 95 m, more than the tower has"
+     ]
+    }
+   ],
+   "sample": "The graph is a triangle. It rises in a straight line from 0 to 21.6 m/s at 2.20 s and falls in a steeper straight line to 0 at 3.90 s. Its area, ½ × 3.90 s × 21.6 m/s = 42 m, is the total drop. Free fall distance goes as the square of the time, so twice the time would need 4 × 23.7 m = 95 m, far more than this tower has."
+  }
+ ]
+}
