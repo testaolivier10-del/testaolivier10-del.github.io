@@ -1,7 +1,7 @@
 # Evolution, drift-gene-flow: accuracy review (2026-12-28)
 
 Read: 6 topics (102 items), notes, lessons, glossary, 12 figures, `frq-gliders-in-forest-strips`. Items were solved from a print without keys,
-then all 45 numeric and setup keys were compared by a plain Python script with no course code. **Wrong keys: none.** Figures: all looked at, no change.
+then all 52 numeric and setup keys were compared by a plain Python script with no course code. **Wrong keys: none.** Figures: all looked at, no change.
 
 ## Changes
 - Prairie chickens. The news release gives 93% hatching in 1930, 38% in 1990 and 94% after new birds came. The notes said "in some years" and the
