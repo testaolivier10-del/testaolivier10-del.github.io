@@ -1,0 +1,846 @@
+{
+ "stimuli": {
+  "selective-precipitation-s1": {
+   "kind": "quantitative",
+   "title": "Magnesium from the sea",
+   "text": "Magnesium metal has been made from seawater. The first step raises the pH until Mg(OH)<sub>2</sub> falls out. Use the two concentrations and constants below for 25 °C.",
+   "source": "Typical seawater concentrations and published constants at 25 °C",
+   "table": {
+    "caption": "Two ions in seawater",
+    "cols": [
+     "Ion",
+     "In seawater (M)",
+     "Hydroxide",
+     "<i>K</i><sub>sp</sub>"
+    ],
+    "rows": [
+     [
+      "Mg<sup>2+</sup>",
+      "0.053",
+      "Mg(OH)<sub>2</sub>",
+      "5.6 × 10<sup>−12</sup>"
+     ],
+     [
+      "Ca<sup>2+</sup>",
+      "0.010",
+      "Ca(OH)<sub>2</sub>",
+      "5.0 × 10<sup>−6</sup>"
+     ]
+    ]
+   }
+  },
+  "selective-precipitation-s2": {
+   "kind": "quantitative",
+   "title": "Two ions, one test",
+   "text": "A solution is 0.010 M in Ba<sup>2+</sup> and 0.010 M in Sr<sup>2+</sup>. Solid Na<sub>2</sub>CrO<sub>4</sub> is added very slowly, with stirring. The volume does not change.",
+   "source": "Published constants at 25 °C",
+   "table": {
+    "caption": "Two chromates",
+    "cols": [
+     "Solid",
+     "<i>K</i><sub>sp</sub> at 25 °C"
+    ],
+    "rows": [
+     [
+      "BaCrO<sub>4</sub>",
+      "1.2 × 10<sup>−10</sup>"
+     ],
+     [
+      "SrCrO<sub>4</sub>",
+      "3.6 × 10<sup>−5</sup>"
+     ]
+    ]
+   }
+  },
+  "selective-precipitation-s3": {
+   "kind": "quantitative",
+   "title": "Clearing a photograph",
+   "text": "Film holds crystals of AgBr. After it is developed, the unused crystals have to be washed away. Water cannot do it, but some solutions can, because they bind Ag<sup>+</sup> in a complex ion. <i>K</i><sub>sp</sub> of AgBr is 5.4 × 10<sup>−13</sup>.",
+   "source": "Published formation constants at 25 °C",
+   "table": {
+    "caption": "Two complex ions of silver",
+    "cols": [
+     "Bound with",
+     "Complex ion",
+     "<i>K</i><sub>f</sub>"
+    ],
+    "rows": [
+     [
+      "NH<sub>3</sub>",
+      "Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>",
+      "1.7 × 10<sup>7</sup>"
+     ],
+     [
+      "S<sub>2</sub>O<sub>3</sub><sup>2−</sup> (thiosulfate)",
+      "Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub><sup>3−</sup>",
+      "2.9 × 10<sup>13</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-selective-precipitation-1",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what pH does Mg(OH)<sub>2</sub> begin to form?",
+   "stimulus": "selective-precipitation-s1",
+   "why": {
+    "correct": "$[OH^-] = \\sqrt{\\frac{5.6 \\times 10^{-12}}{0.053}} = 1.03 \\times 10^{-5}\\ \\text{M}$. pOH = 4.99 and pH = 9.01."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.6e-12,
+            0.053
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.6e-12,
+            0.053
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the pOH. Subtract it from 14.00."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            {
+             "fn": "solubility",
+             "args": [
+              5.6e-12,
+              1,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is a saturated solution in pure water. Here [Mg<sup>2+</sup>] is fixed at 0.053 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-2",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pH is raised to 11.00. What is the highest [Mg<sup>2+</sup>] that can stay dissolved, in M?",
+   "stimulus": "selective-precipitation-s1",
+   "why": {
+    "correct": "$[OH^-] = 1.0 \\times 10^{-3}\\ \\text{M}$. $[Mg^{2+}] = \\frac{5.6 \\times 10^{-12}}{(1.0 \\times 10^{-3})^2} = 5.6 \\times 10^{-6}\\ \\text{M}$. About 99.99% of the magnesium has left the water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.6e-12,
+      1e-06
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.6e-12,
+        0.001
+       ]
+      },
+      "why": "[OH<sup>−</sup>] is squared in this <i>K</i><sub>sp</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-3",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Does Ca(OH)<sub>2</sub> form too at pH 11.00?",
+   "stimulus": "selective-precipitation-s1",
+   "options": [
+    "No, because calcium does not react with hydroxide",
+    "Yes, because <i>Q</i> is 1.0 × 10<sup>−5</sup>, above its <i>K</i><sub>sp</sub>",
+    "Yes, because each metal hydroxide falls out in base",
+    "No, because <i>Q</i> is 1.0 × 10<sup>−8</sup>, below its <i>K</i><sub>sp</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$Q = [Ca^{2+}][OH^-]^2 = 0.010 \\times 1.0 \\times 10^{-6} = 1.0 \\times 10^{-8}$.",
+    "options": [
+     "It does, at a high enough [OH<sup>−</sup>].",
+     "That leaves out the square: $0.010 \\times (1.0 \\times 10^{-3})^2$.",
+     "Each has its own <i>K</i><sub>sp</sub>. Calcium hydroxide is far more soluble.",
+     "Right: the water could hold 500 times more calcium hydroxide."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-4",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the highest pH that keeps all of the Ca<sup>2+</sup> in solution?",
+   "stimulus": "selective-precipitation-s1",
+   "why": {
+    "correct": "$[OH^-] = \\sqrt{\\frac{5.0 \\times 10^{-6}}{0.010}} = 0.022\\ \\text{M}$. pOH = 1.65 and pH = 12.35. Anywhere from pH 11 to 12 gives a clean separation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5e-06,
+            0.01
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5e-06,
+            0.01
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root, because [OH<sup>−</sup>] is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-5",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what [CrO<sub>4</sub><sup>2−</sup>], in M, does the first solid appear?",
+   "stimulus": "selective-precipitation-s2",
+   "why": {
+    "correct": "BaCrO<sub>4</sub> comes first: $\\frac{1.2 \\times 10^{-10}}{0.010} = 1.2 \\times 10^{-8}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2e-10,
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.6e-05,
+        0.01
+       ]
+      },
+      "why": "That is where SrCrO<sub>4</sub> begins. BaCrO<sub>4</sub> needs far less chromate."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        1.2e-10
+       ]
+      },
+      "why": "The square root is for a salt in pure water. Here [Ba<sup>2+</sup>] is 0.010 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-6",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is [Ba<sup>2+</sup>], in M, at the moment when SrCrO<sub>4</sub> begins to form?",
+   "stimulus": "selective-precipitation-s2",
+   "why": {
+    "correct": "Strontium starts at $[CrO_4^{2-}] = \\frac{3.6 \\times 10^{-5}}{0.010} = 3.6 \\times 10^{-3}\\ \\text{M}$. Then $[Ba^{2+}] = \\frac{1.2 \\times 10^{-10}}{3.6 \\times 10^{-3}} = 3.3 \\times 10^{-8}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2e-10,
+      {
+       "fn": "div",
+       "args": [
+        3.6e-05,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "Most of the barium has already left the solution by then."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-7",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is this a good way to separate the two ions?",
+   "stimulus": "selective-precipitation-s2",
+   "options": [
+    "Yes, only about 0.0003% of the barium is still dissolved",
+    "Yes, because SrCrO<sub>4</sub> does not form at any concentration",
+    "No, because the two solids start to form at the same time",
+    "No, because about half of the barium stays dissolved"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A separation is good when the first ion is almost gone before the second begins.",
+    "options": [
+     "Right: 3.3 × 10<sup>−8</sup> out of 0.010 M is left when strontium starts.",
+     "It forms above 3.6 × 10<sup>−3</sup> M chromate.",
+     "They start at chromate levels that differ 300,000 times.",
+     "The barium that stays is a tiny trace."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-8",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>K</i> of AgBr(s) + 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup>(aq) ⇌ Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub><sup>3−</sup>(aq) + Br<sup>−</sup>(aq). Then give the value.",
+   "stimulus": "selective-precipitation-s3",
+   "why": {
+    "correct": "This reaction is the sum of dissolving (<i>K</i><sub>sp</sub>) and forming the complex (<i>K</i><sub>f</sub>). Adding equations multiplies constants: $5.4 \\times 10^{-13} \\times 2.9 \\times 10^{13} = 16$."
+   },
+   "setup": {
+    "answer": "5.4*10^(-13) * 2.9*10^13",
+    "mistakes": [
+     {
+      "expr": "5.4*10^(-13) / (2.9*10^13)",
+      "why": "Both steps run forward, so multiply. Dividing would mean that the complex falls apart."
+     },
+     {
+      "expr": "5.4*10^(-13) + 2.9*10^13",
+      "why": "When equations are added, their constants are multiplied."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5.4e-13,
+       29000000000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-9",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the molar solubility of AgBr in 0.50 M thiosulfate? Use <i>K</i> = 15.7.",
+   "stimulus": "selective-precipitation-s3",
+   "why": {
+    "correct": "$\\frac{s^2}{(0.50 - 2s)^2} = 15.7$. Take the square root of both sides: $\\frac{s}{0.50 - 2s} = 3.96$. So $s = \\frac{1.98}{8.92} = 0.22\\ \\text{M}$, which is 300,000 times the solubility in water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          15.7
+         ]
+        },
+        0.5
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "sqrt",
+           "args": [
+            15.7
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          15.7,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "You left out the thiosulfate that is used up. That is 2<i>s</i>, and it is most of the 0.50 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-10",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does ammonia do a much poorer job than thiosulfate?",
+   "stimulus": "selective-precipitation-s3",
+   "options": [
+    "Its molecules have no lone pair to share with silver",
+    "It is a base, so it turns the silver ion into a gas",
+    "It makes the <i>K</i><sub>sp</sub> of AgBr smaller",
+    "Its complex with silver is less stable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The more tightly the ion is bound, the more solid is pulled into solution.",
+    "options": [
+     "The lone pair on N is what binds the silver ion.",
+     "No gas forms, and Ag<sup>+</sup> is bound, not changed into another substance.",
+     "<i>K</i><sub>sp</sub> depends only on temperature.",
+     "Right: <i>K</i> for the whole reaction is only 5.4 × 10<sup>−13</sup> × 1.7 × 10<sup>7</sup> = 9 × 10<sup>−6</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-11",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean when <i>Q</i> is larger than <i>K</i><sub>sp</sub>?",
+   "options": [
+    "A solid will form",
+    "The solution can take more solid",
+    "The solution is exactly saturated",
+    "The <i>K</i><sub>sp</sub> will rise to match"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Q</i> tells you where you are. <i>K</i><sub>sp</sub> tells you where equilibrium is.",
+    "options": [
+     "Right: there are more ions than a saturated solution can hold.",
+     "That is the case when <i>Q</i> is smaller.",
+     "Then <i>Q</i> equals <i>K</i><sub>sp</sub>.",
+     "<i>K</i><sub>sp</sub> is fixed at a given temperature. The ion concentrations change."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-12",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "50.0 mL of 0.0060 M Pb(NO<sub>3</sub>)<sub>2</sub> is mixed with 100.0 mL of 0.030 M KCl. What is <i>Q</i> for PbCl<sub>2</sub> right after mixing?",
+   "why": {
+    "correct": "After mixing, the volume is 150.0 mL: [Pb<sup>2+</sup>] = 0.0020 M and [Cl<sup>−</sup>] = 0.020 M. $Q = 0.0020 \\times (0.020)^2 = 8.0 \\times 10^{-7}$. That is below <i>K</i><sub>sp</sub> (1.7 × 10<sup>−5</sup>), so no solid forms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.002,
+      {
+       "fn": "pow",
+       "args": [
+        0.02,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.006,
+        {
+         "fn": "pow",
+         "args": [
+          0.03,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The two solutions dilute each other. Work out both concentrations in 150.0 mL."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.002,
+        {
+         "fn": "pow",
+         "args": [
+          0.04,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Use the actual [Cl<sup>−</sup>], 0.020 M. The coefficient is already in the power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-13",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hard tap water holds 2.0 × 10<sup>−3</sup> M Ca<sup>2+</sup>. How many milligrams of fluoride (19.00 g/mol) can 1 L of it hold before CaF<sub>2</sub> (<i>K</i><sub>sp</sub> = 3.5 × 10<sup>−11</sup>) begins to form?",
+   "why": {
+    "correct": "$[F^-] = \\sqrt{\\frac{3.5 \\times 10^{-11}}{2.0 \\times 10^{-3}}} = 1.3 \\times 10^{-4}\\ \\text{M}$. $1.3 \\times 10^{-4}\\ \\text{mol} \\times 19.00\\ \\text{g/mol} = 2.5 \\times 10^{-3}\\ \\text{g}$, or 2.5 mg. The 0.7 mg/L added to many US water supplies stays well below this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      19000,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3.5e-11,
+          0.002
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        19000,
+        2,
+        {
+         "fn": "solubility",
+         "args": [
+          3.5e-11,
+          1,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is for pure water. The calcium in hard water lowers the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-14",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution holds Fe<sup>3+</sup>, Cu<sup>2+</sup> and Mg<sup>2+</sup>, each at 0.010 M. Their hydroxides begin to form at pH 1.8, 5.2 and 9.4. You raise the pH to 7.5 and filter. What is on the filter?",
+   "options": [
+    "Cu(OH)<sub>2</sub> on its own",
+    "Mg(OH)<sub>2</sub> on its own",
+    "Fe(OH)<sub>3</sub> on its own",
+    "Fe(OH)<sub>3</sub> and Cu(OH)<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To keep copper out of the first solid, stop near pH 4 and filter there.",
+    "options": [
+     "Iron(III) hydroxide formed long before, and it does not dissolve again.",
+     "Magnesium needs a pH above 9.4.",
+     "Copper is past its starting point of 5.2 as well.",
+     "Right: pH 7.5 is past the starting points of iron and copper but not of magnesium."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-15",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these solids dissolve better in 0.1 M HNO<sub>3</sub> than in pure water? Select all that apply.",
+   "options": [
+    "PbCl<sub>2</sub>",
+    "SrCO<sub>3</sub>",
+    "AgI",
+    "TlBr",
+    "Mg(OH)<sub>2</sub>"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Acid helps when the anion is a base. Then a product is used up, and more solid dissolves.",
+    "options": [
+     "Not right: Cl<sup>−</sup> does not react with acid.",
+     "Right: CO<sub>3</sub><sup>2−</sup> is a base and is used up by H<sub>3</sub>O<sup>+</sup>.",
+     "Not right: I<sup>−</sup> is the conjugate base of a strong acid. It does not take protons.",
+     "Not right: Br<sup>−</sup> does not take protons either.",
+     "Right: H<sub>3</sub>O<sup>+</sup> takes away the OH<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-16",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A solution holds 0.010 mol of copper(II) in 1.0 L. Ammonia is added until [NH<sub>3</sub>] is 1.0 M. For Cu(NH<sub>3</sub>)<sub>4</sub><sup>2+</sup>, <i>K</i><sub>f</sub> = 1.7 × 10<sup>13</sup>. What is the concentration of free Cu<sup>2+</sup>, in M?",
+   "why": {
+    "correct": "Nearly all of the copper is in the complex, 0.010 M. $K_f = \\frac{[Cu(NH_3)_4^{2+}]}{[Cu^{2+}][NH_3]^4}$, so $[Cu^{2+}] = \\frac{0.010}{1.7 \\times 10^{13} \\times (1.0)^4} = 5.9 \\times 10^{-16}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.01,
+      17000000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.01,
+        17000000000000.0
+       ]
+      },
+      "why": "Divide by <i>K</i><sub>f</sub>. The complex is stable, so very little free ion is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-selective-precipitation-17",
+   "unit": "buffers-solubility",
+   "topic": "selective-precipitation",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A little NaOH is added to a solution of Zn(NO<sub>3</sub>)<sub>2</sub>, and then a lot more. Complete the statement.",
+   "why": {
+    "correct": "Aluminum hydroxide does the same. Iron(III) hydroxide does not, which helps to separate aluminum from iron."
+   },
+   "specific": {
+    "frame": "First a white solid forms, which is ___. With more NaOH it ___, because Zn(OH)<sub>4</sub><sup>2−</sup> forms. A hydroxide that behaves like this is ___.",
+    "slots": {
+     "a": {
+      "label": "White solid",
+      "options": [
+       "Zn(OH)<sub>2</sub>",
+       "NaNO<sub>3</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sodium nitrate stays dissolved."
+      }
+     },
+     "b": {
+      "label": "With more NaOH",
+      "options": [
+       "dissolves",
+       "grows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The extra OH<sup>−</sup> binds the zinc in a complex ion."
+      }
+     },
+     "c": {
+      "label": "Such a hydroxide is",
+      "options": [
+       "amphoteric",
+       "a strong base",
+       "neutral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It dissolves only slightly in water.",
+       "2": "It reacts with acid and with base."
+      }
+     }
+    },
+    "model": "First a white solid forms, which is Zn(OH)<sub>2</sub>. With more NaOH it dissolves, because Zn(OH)<sub>4</sub><sup>2−</sup> forms. A hydroxide that behaves like this is amphoteric."
+   }
+  }
+ ]
+}
