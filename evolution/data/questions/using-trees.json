@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "using-trees-s1": {
+   "kind": "visual",
+   "title": "Bees that nest in stems",
+   "text": "The tree shows eight solitary bees and an outgroup. Orange names nest in hollow plant stems, and gray names nest in soil. The outgroup nests in soil.",
+   "invented": true,
+   "figure": "using-trees-nests"
+  },
+  "using-trees-s2": {
+   "kind": "visual",
+   "title": "Where did the outbreak start?",
+   "text": "A gut bacterium made people ill in three towns. Researchers sequenced samples and drew a tree. Colors show the town. The time scale is in weeks before the last sample. The data are invented.",
+   "invented": true,
+   "figure": "using-trees-outbreak"
+  },
+  "using-trees-s3": {
+   "kind": "quantitative",
+   "title": "Birds on islands",
+   "text": "Does life on islands go with smaller clutches? Each row is a pair of sister species, one on an island and one on the mainland.",
+   "invented": true,
+   "table": {
+    "caption": "Six pairs of sister species (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Eggs per clutch, island",
+     "Eggs per clutch, mainland"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.1",
+      "3.4"
+     ],
+     [
+      "2",
+      "3.0",
+      "4.6"
+     ],
+     [
+      "3",
+      "1.8",
+      "2.2"
+     ],
+     [
+      "4",
+      "2.7",
+      "3.9"
+     ],
+     [
+      "5",
+      "3.6",
+      "4.1"
+     ],
+     [
+      "6",
+      "2.4",
+      "3.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-using-trees-1",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of times that nesting in stems arose, if no species ever went back to soil?",
+   "stimulus": "using-trees-s1",
+   "why": {
+    "correct": "It arose once in the ancestor of the three top species, and once on the line to G. That makes two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That counts species. The three at the top could have inherited it together."
+     },
+     {
+      "value": 1,
+      "why": "One origin would have to include soil nesters that sit in between."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-2",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the most recent common ancestor of the species A and G most likely do?",
+   "stimulus": "using-trees-s1",
+   "options": [
+    "It nested in stems, since A and G both do",
+    "It nested in soil",
+    "It nested in both, since its descendants do both",
+    "It is not possible to say anything about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask how many changes each state of the ancestor would need.",
+    "options": [
+     "Their likeness arose twice on this tree.",
+     "Right: the outgroup and most species do. Assuming stems at that point would add changes.",
+     "Descendants can differ without the ancestor having done both.",
+     "You can say which state needs the fewest changes, with some uncertainty."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-3",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Stem nesters have long jaws, and soil nesters have short ones. Someone says: \"Four stem nesters with long jaws, four soil nesters with short jaws. That is eight data points.\" What is the tree's answer?",
+   "stimulus": "using-trees-s1",
+   "options": [
+    "Eight species give eight independent tests, as was said",
+    "Nine tests, since the outgroup has to be counted as well",
+    "No tests, since a tree is not made for body parts",
+    "Two origins give about two independent tests"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count the times the change happened, not the species that have it.",
+    "options": [
+     "Relatives share features because they inherited them.",
+     "More species do not make more origins.",
+     "It can. That is what comparative methods do.",
+     "Right: the three species at the top may have inherited both features from one ancestor."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-4",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which town did the outbreak most likely begin?",
+   "stimulus": "using-trees-s2",
+   "options": [
+    "Birch",
+    "Cedar",
+    "Ash",
+    "Birch and Cedar at the same time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The source is usually the place whose samples are spread around the root, with the others nested inside.",
+    "options": [
+     "Its samples form one clade inside the Ash samples.",
+     "Its samples form one late clade next to an Ash sample.",
+     "Right: Ash samples sit on both sides of the first split, and the other towns nest inside them.",
+     "Each of them traces back to a line from Ash."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-5",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many separate introductions from Ash to other towns does the tree suggest?",
+   "stimulus": "using-trees-s2",
+   "why": {
+    "correct": "One led to all the Birch samples and one led to all the Cedar samples: two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That counts samples. Those of one town form a single clade."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-6",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cook moved to Ash 5 weeks before the last sample and was blamed for the outbreak. What does the tree say?",
+   "stimulus": "using-trees-s2",
+   "options": [
+    "The outbreak was under way before the cook came",
+    "The cook carried the line that later reached Cedar",
+    "The tree is silent on this, since it has no names on it",
+    "The cook started it, since the Ash samples are the oldest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A dated tree can clear someone. It can seldom prove that one named person infected another, because people who were not sampled may lie in between.",
+    "options": [
+     "Right: the first split was about 9 weeks before the last sample, and the cook came 4 weeks later.",
+     "Nothing in the tree points to a person.",
+     "It has dates, and dates are enough here.",
+     "They come from before the cook arrived."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-7",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would weaken the conclusion about where it began?",
+   "stimulus": "using-trees-s2",
+   "options": [
+    "Samples were taken on different days in the three towns",
+    "The bacterium changed slowly over the ten weeks",
+    "The three towns are close to each other on the map",
+    "Few samples were taken in Birch and Cedar"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A tree knows only the samples it was given.",
+    "options": [
+     "Dates help to put the tree on a time scale.",
+     "That would lower the detail but does not favor one town.",
+     "Closeness makes spread easier. It does not change the tree.",
+     "Right: places with many samples tend to look like sources."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-8",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean difference, mainland minus island, over the six pairs?",
+   "stimulus": "using-trees-s3",
+   "why": {
+    "correct": "The differences are 1.3, 1.6, 0.4, 1.2, 0.5 and 1.4. They add up to 6.4, and $\\frac{6.4}{6} = 1.07$ eggs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       1.3,
+       1.6,
+       0.4,
+       1.2,
+       0.5,
+       1.4
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "eggs",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6.4,
+      "why": "That is the sum. Divide by six pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-9",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If islands made no difference, each pair would be equally likely to go either way. What is the chance that the island species has the smaller clutch in all six pairs?",
+   "stimulus": "using-trees-s3",
+   "why": {
+    "correct": "$(\\frac{1}{2})^6 = \\frac{1}{64} = 0.016$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      6,
+      6,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance for one pair. Multiply over six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-10",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why compare sister species and not 20 island birds with 20 mainland birds taken from anywhere?",
+   "stimulus": "using-trees-s3",
+   "options": [
+    "Sister species are easier to find than other species",
+    "Each pair is a separate and fair comparison",
+    "Sister species lay the same number of eggs as each other",
+    "Pairs give a larger sample than 40 species do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If most of the island birds belonged to one family with small clutches, that family alone would create the pattern.",
+    "options": [
+     "They are often harder to find.",
+     "Right: sisters started from one ancestor, so their difference arose since they split.",
+     "The table shows that they do not.",
+     "The sample is smaller, and the points are independent."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-11",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does ancestral state reconstruction do?",
+   "options": [
+    "It infers traits of ancestors from living species and a tree",
+    "It reads the traits of ancestors from their preserved DNA",
+    "It breeds living species until they resemble their ancestors",
+    "It finds the fossil that is the ancestor of a group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The result is an inference. Fossils are the best check.",
+    "options": [
+     "Right: under a rule such as fewest changes, or under a model.",
+     "That is ancient DNA work, which is possible only for recent times.",
+     "That is not how it is done.",
+     "Fossils can test the result, but a direct ancestor is hardly ever known."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-12",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A venomous snake has no antivenom of its own. Its sister species has a well-tested one. Why is that antivenom a good first try?",
+   "options": [
+    "Sister species live in the same place and meet the same prey",
+    "Sister species have identical venom, since they share an ancestor",
+    "Close relatives probably inherited similar venom proteins",
+    "Antivenom works against any snake that has fangs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Prediction for untested species is one of the most useful things a tree can do.",
+    "options": [
+     "They may not, and place does not decide the proteins.",
+     "Similar is not identical. Tests are still needed.",
+     "Right: the tree predicts likeness that has not been measured yet.",
+     "It is quite specific."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-13",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which questions need a tree to be answered well? Select all that apply.",
+   "options": [
+    "Did wings in stick insects arise once or several times?",
+    "Do larger-brained mammals live longer, allowing for kinship?",
+    "How many legs does a spider have?",
+    "How warm does a certain beetle keep its nest?"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Questions about origins, order and evolving together call for a tree.",
+    "options": [
+     "Right: you must place the states on the tree and count changes.",
+     "Right: relatives are not independent data points.",
+     "Not this one: just count.",
+     "Not this one: measure it."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-14",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 8 pairs of sister plants, the one on salty soil has thicker leaves in 7. If salt made no difference, each pair would go either way with chance 1/2. Write the setup for the chance of exactly 7 of 8. Then give the number.",
+   "why": {
+    "correct": "There are 8 ways to choose the one pair that differs: $8 \\times (\\frac{1}{2})^8 = \\frac{8}{256} = 0.031$."
+   },
+   "setup": {
+    "answer": "8 * (1/2)^8",
+    "mistakes": [
+     {
+      "expr": "(1/2)^8",
+      "why": "That is one particular order. The odd pair can be any of the 8."
+     },
+     {
+      "expr": "(1/2)^7",
+      "why": "All eight pairs count, and the odd one can be any of them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "binomial",
+      "args": [
+       8,
+       7,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "evo-using-trees-15",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a tree of ground beetles, wings are lost on 14 branches and regained on none. What does this suggest?",
+   "options": [
+    "The ancestor of the beetles had no wings to lose",
+    "Loss of wings is far easier than regaining them",
+    "Wingless beetles are the ancestors of the winged ones",
+    "Wings were lost once and inherited by the 14 species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If you know that losses are easier, you can give them less weight when you infer ancestors.",
+    "options": [
+     "Then there would be nothing to lose on 14 branches.",
+     "Right: many mutations can break wings, and rebuilding them would take many steps in the right order.",
+     "The changes run from winged to wingless.",
+     "Fourteen separate branches mean separate losses."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-16",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two traits change on a tree of 60 fishes: living in caves, and losing the eyes. Cave life arises 9 times. In 8 of the 9 cases the eyes are lost on the same branch or a later one, and in none do they go first. What is the best conclusion?",
+   "options": [
+    "Loss of eyes comes first and makes fish enter caves",
+    "The two are linked by one ancestor that had both",
+    "The two have nothing to do with each other",
+    "Cave life comes first, and loss of eyes tends to follow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repeated order on a tree is the nearest thing to repeating the experiment.",
+    "options": [
+     "The order on the tree is the other way around.",
+     "Cave life arose nine separate times.",
+     "Eight of nine is a strong pattern across independent cases.",
+     "Right: the order repeats in separate lineages, which one lineage alone could not show."
+    ]
+   }
+  },
+  {
+   "id": "evo-using-trees-17",
+   "unit": "phylogenetic-trees",
+   "topic": "using-trees",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A trait is found in the outgroup and in five of six species of a clade.",
+   "why": {
+    "correct": "Start with the outgroup, then look for the history with the fewest changes."
+   },
+   "specific": {
+    "frame": "The ancestor of the clade most likely ___ the trait. The sixth species probably ___. That takes ___ on the tree.",
+    "slots": {
+     "a": {
+      "label": "Ancestor",
+      "options": [
+       "had",
+       "lacked"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the trait would have to arise again and again."
+      }
+     },
+     "b": {
+      "label": "Sixth species",
+      "options": [
+       "lost it",
+       "never had it in its line"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its ancestors most likely had it, as the outgroup does."
+      }
+     },
+     "c": {
+      "label": "Changes",
+      "options": [
+       "one change",
+       "five changes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That treats each of the five as a separate gain."
+      }
+     }
+    },
+    "model": "The ancestor of the clade most likely had the trait. The sixth species probably lost it. That takes one change on the tree."
+   }
+  }
+ ]
+}
