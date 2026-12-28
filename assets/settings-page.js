@@ -37,6 +37,9 @@
     { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/' },
     { key: 'microbiology', name: 'Microbiology', path: '/microbiology/' },
     { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/' },
   ];
   // courses:end
   var PREF_KEY = 'levl_prefs_v1';

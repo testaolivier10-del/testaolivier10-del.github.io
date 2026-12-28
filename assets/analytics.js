@@ -56,6 +56,9 @@
     { key: 'biochemistry', dir: 'biochemistry' },
     { key: 'microbiology', dir: 'microbiology' },
     { key: 'cellbiology', dir: 'cellbiology' },
+    { key: 'generalchemistry', dir: 'generalchemistry' },
+    { key: 'collegephysics', dir: 'collegephysics' },
+    { key: 'evolution', dir: 'evolution' },
   ];
   // courses:end
 

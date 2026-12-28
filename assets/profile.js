@@ -34,6 +34,9 @@
     { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', dir: 'biochemistry' },
     { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', dir: 'microbiology' },
     { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', dir: 'cellbiology' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', dir: 'generalchemistry' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', dir: 'collegephysics' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', dir: 'evolution' },
   ];
   // courses:end
   var root = document.getElementById('pfRoot');

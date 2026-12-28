@@ -54,6 +54,9 @@
     { key: 'biochemistry', dir: 'biochemistry' },
     { key: 'microbiology', dir: 'microbiology' },
     { key: 'cellbiology', dir: 'cellbiology' },
+    { key: 'generalchemistry', dir: 'generalchemistry' },
+    { key: 'collegephysics', dir: 'collegephysics' },
+    { key: 'evolution', dir: 'evolution' },
   ];
   // courses:end
   function courseKey(){
@@ -220,6 +223,30 @@
       .catch(function(){ return []; });
   }
 
+  // Evolution's, the same way (scripts/build-evolution.mjs).
+  function evoPages(){
+    return fetch('/evolution/assets/notes-index.json')
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(list){ return list.length ? list.concat([{ file: '/evolution/glossary.html', title: 'Glossary', data: '/evolution/assets/glossary.json' }]) : list; })
+      .catch(function(){ return []; });
+  }
+
+  // College Physics's, the same way (scripts/build-collegephysics.mjs).
+  function cphPages(){
+    return fetch('/collegephysics/assets/notes-index.json')
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(list){ return list.length ? list.concat([{ file: '/collegephysics/glossary.html', title: 'Glossary', data: '/collegephysics/assets/glossary.json' }]) : list; })
+      .catch(function(){ return []; });
+  }
+
+  // General Chemistry's, the same way (scripts/build-generalchemistry.mjs).
+  function gchPages(){
+    return fetch('/generalchemistry/assets/notes-index.json')
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(list){ return list.length ? list.concat([{ file: '/generalchemistry/glossary.html', title: 'Glossary', data: '/generalchemistry/assets/glossary.json' }]) : list; })
+      .catch(function(){ return []; });
+  }
+
   // Cell and Molecular Biology's, the same way (scripts/build-cellbiology.mjs).
   function celPages(){
     return fetch('/cellbiology/assets/notes-index.json')
@@ -261,6 +288,9 @@
     if(k === 'apmicro') return micPages();
     if(k === 'aphug') return hugPages();
     if(k === 'genetics') return genPages();
+    if(k === 'evolution') return evoPages();
+    if(k === 'collegephysics') return cphPages();
+    if(k === 'generalchemistry') return gchPages();
     if(k === 'cellbiology') return celPages();
     if(k === 'microbiology') return mbiPages();
     if(k === 'biochemistry') return bchPages();
@@ -285,6 +315,9 @@
     if(k === 'apmicro') return '<a href="/microeconomics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'aphug') return '<a href="/human-geography/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'genetics') return '<a href="/genetics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'evolution') return '<a href="/evolution/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'collegephysics') return '<a href="/collegephysics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'generalchemistry') return '<a href="/generalchemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'cellbiology') return '<a href="/cellbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'microbiology') return '<a href="/microbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'biochemistry') return '<a href="/biochemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
@@ -1257,6 +1290,24 @@
       'What does a test cross tell me?',
       'How do I read a chi-square result against the critical value?'
     ],
+    evolution: [
+      'How do I read a phylogenetic tree?',
+      'How do I test for Hardy-Weinberg?',
+      'What is the difference between drift and selection?',
+      'What does dN/dS tell me?'
+    ],
+    collegephysics: [
+      'How do I choose which way is positive?',
+      'How do I draw a free body diagram?',
+      'How do I solve a circuit with two loops?',
+      'Is this image real or virtual?'
+    ],
+    generalchemistry: [
+      'How do I find the limiting reactant?',
+      'How do I draw a Lewis structure?',
+      'When can I drop x in an ICE table?',
+      'What does the sign of delta G tell me?'
+    ],
     cellbiology: [
       'How does a protein get to the right part of the cell?',
       'How do I read a Western blot?',
@@ -1293,6 +1344,9 @@
     apmicro: 'Ask me anything from this course: every published Microeconomics notes page and the glossary are indexed. I can define a term, walk a graph through its shift or its areas, or point you at the page it came from.',
     aphug: 'Ask me anything from this course: every published Human Geography notes page and the glossary are indexed. I can define a term, apply a model to a real place, or point you at the page it came from.',
     genetics: 'Ask me anything from this course: every published Genetics notes page and the glossary are indexed. I can define a term, work a cross or a probability step by step, or point you at the page it came from.',
+    evolution: 'Ask me anything from this course: every published Evolution notes page and the glossary are indexed. I can define a term, read a tree or work a population problem step by step, or point you at the page it came from.',
+    collegephysics: 'Ask me anything from this course: every published College Physics notes page and the glossary are indexed. I can define a term, set up a problem or explain an idea step by step, or point you at the page it came from.',
+    generalchemistry: 'Ask me anything from this course: every published General Chemistry notes page and the glossary are indexed. I can define a term, work a calculation or explain an idea step by step, or point you at the page it came from.',
     cellbiology: 'Ask me anything from this course: every published Cell and Molecular Biology notes page and the glossary are indexed. I can define a term, explain a process or an experiment step by step, or point you at the page it came from.',
     microbiology: 'Ask me anything from this course: every published Microbiology notes page and the glossary are indexed. I can define a term, explain a process or work a count step by step, or point you at the page it came from.',
     biochemistry: 'Ask me anything from this course: every published Biochemistry notes page and the glossary are indexed. I can define a term, explain a pathway or a calculation step by step, or point you at the page it came from.',

@@ -870,6 +870,9 @@
     { key: 'biochemistry', path: '/biochemistry/' },
     { key: 'microbiology', path: '/microbiology/' },
     { key: 'cellbiology', path: '/cellbiology/' },
+    { key: 'generalchemistry', path: '/generalchemistry/' },
+    { key: 'collegephysics', path: '/collegephysics/' },
+    { key: 'evolution', path: '/evolution/' },
   ];
   // courses:end
 

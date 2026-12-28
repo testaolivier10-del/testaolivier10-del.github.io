@@ -1,0 +1,26 @@
+# General Chemistry, College Physics, Evolution (started 2026-12-27)
+
+The status file for all three. A fresh session reads this, `CLAUDE.md`, `docs/college-bio-courses.md` and the Genetics docs, not the chat.
+
+## Owner brief (2026-12-27)
+- After Biochemistry, Microbiology and Cell Biology went live: asked which college courses were still missing, asked for three to build now,
+  and said "got it build all 3" to: General Chemistry 1 and 2 as ONE course, College Physics 1 and 2 (algebra based) as ONE course, Evolution.
+- Told and agreed: Part 1 and Part 2 inside each two semester course; the path setup asks which part a student is in; more than 3 tools per
+  course from the start; new notes and questions, never copies of the AP® courses; the other college courses' prices ($29 a semester, $49 a
+  year); kept out of the sitemap at first.
+- Not asked yet: going live and Premium on sale. The outlines, names, colors and covers are Claude's and he has not seen them.
+
+## Status
+| Course | Key and folder | Prefix | Chapters, topics | Written | Reviewed | Tools |
+|---|---|---|---|---|---|---|
+| General Chemistry | `generalchemistry` | `gch`, `Gch` | 22, 120 | 0 | 0 | 0 |
+| College Physics | `collegephysics` | `cph`, `Cph` | 26, 127 | 0 | 0 | 0 |
+| Evolution | `evolution` | `evo`, `Evo` | 15, 83 | 0 | 0 | 0 |
+
+Branch `claude/college-science-courses`. Forked and registered hidden and unpaid as `docs/college-bio-courses.md` ("How a course is
+started") says. Outlines: `docs/<key>-dependency-map.json`. Briefs: `docs/college-science-author.md`, `docs/college-science-tools.md`.
+Reviews: `docs/college-science-reviews/`. Open points for a person: `docs/college-science-needs-author.md`.
+
+## Scope sources (coverage checklists only; no text, figure or question comes from them)
+Public syllabi and catalog pages: University of Wisconsin CHEM 105 credit exam topics, Cabrillo College general chemistry, Snow College
+PHYS 2020, CUNY PHYS 20400, CMU OLI College Physics 2, CSULB, Michigan, Oregon and UBC evolution courses.

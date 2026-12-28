@@ -50,6 +50,9 @@
     { storagePrefix: 'biochemistry_' },
     { storagePrefix: 'microbiology_' },
     { storagePrefix: 'cellbiology_' },
+    { storagePrefix: 'generalchemistry_' },
+    { storagePrefix: 'collegephysics_' },
+    { storagePrefix: 'evolution_' },
   ];
   // courses:end
   var PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }));

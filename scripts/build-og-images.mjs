@@ -236,6 +236,27 @@ const CARDS = [
     title: 'College cell and molecular biology, one experiment at a time',
     sub: 'A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.',
   },
+  {
+    out: 'generalchemistry/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'General chemistry, one reaction at a time',
+    sub: 'Both semesters of college general chemistry in one course, each topic taught from scratch before it is used: Part 1 from atoms to solids, Part 2 from solutions to nuclear chemistry.',
+  },
+  {
+    out: 'collegephysics/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College physics, one diagram at a time',
+    sub: 'Both semesters of algebra based college physics in one course, each topic taught from scratch before it is used: Part 1 from motion to heat, Part 2 from charge to nuclei.',
+  },
+  {
+    out: 'evolution/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College evolution, one branch at a time',
+    sub: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

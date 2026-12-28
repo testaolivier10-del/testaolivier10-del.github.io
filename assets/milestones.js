@@ -104,6 +104,12 @@
     blurb: 'A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.' };
   COURSES.cellbiology = { name: 'Cell and Molecular Biology', home: '/cellbiology/', dash: '/cellbiology/dashboard.html', path: '/assets/path/cellbiology.json',
     blurb: 'A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.' };
+  COURSES.generalchemistry = { name: 'General Chemistry', home: '/generalchemistry/', dash: '/generalchemistry/dashboard.html', path: '/assets/path/generalchemistry.json',
+    blurb: 'Both semesters of college general chemistry in one course, each topic taught from scratch before it is used: Part 1 from atoms to solids, Part 2 from solutions to nuclear chemistry.' };
+  COURSES.collegephysics = { name: 'College Physics', home: '/collegephysics/', dash: '/collegephysics/dashboard.html', path: '/assets/path/collegephysics.json',
+    blurb: 'Both semesters of algebra based college physics in one course, each topic taught from scratch before it is used: Part 1 from motion to heat, Part 2 from charge to nuclei.' };
+  COURSES.evolution = { name: 'Evolution', home: '/evolution/', dash: '/evolution/dashboard.html', path: '/assets/path/evolution.json',
+    blurb: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.' };
   var PATHS = {};
 
   function esc(s){

@@ -436,6 +436,63 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['evolution'] = [
+  // The Evolution shell: the recipes, the expression parser and the grader every question page loads.
+  'evolution/index.html',
+  'evolution/learn.html',
+  'evolution/search.html',
+  'evolution/tools.html',
+  'evolution/dashboard.html',
+  'evolution/manifest.json',
+  'evolution/assets/evo.css',
+  'evolution/assets/evo-curriculum.js',
+  'evolution/assets/evo-core.js',
+  'evolution/assets/evo-math.js',
+  'evolution/assets/evo-calc.js',
+  'evolution/assets/evo-expr.js',
+  'evolution/assets/evo-grade.js',
+  'evolution/assets/evo-questions.js',
+  'evolution/assets/evo-nav.js',
+  'evolution/assets/glossary.json',
+];
+COURSE_URLS['collegephysics'] = [
+  // The College Physics shell: the recipes, the expression parser and the grader every question page loads.
+  'collegephysics/index.html',
+  'collegephysics/learn.html',
+  'collegephysics/search.html',
+  'collegephysics/tools.html',
+  'collegephysics/dashboard.html',
+  'collegephysics/manifest.json',
+  'collegephysics/assets/cph.css',
+  'collegephysics/assets/cph-curriculum.js',
+  'collegephysics/assets/cph-core.js',
+  'collegephysics/assets/cph-math.js',
+  'collegephysics/assets/cph-calc.js',
+  'collegephysics/assets/cph-expr.js',
+  'collegephysics/assets/cph-grade.js',
+  'collegephysics/assets/cph-questions.js',
+  'collegephysics/assets/cph-nav.js',
+  'collegephysics/assets/glossary.json',
+];
+COURSE_URLS['generalchemistry'] = [
+  // The General Chemistry shell: the recipes, the expression parser and the grader every question page loads.
+  'generalchemistry/index.html',
+  'generalchemistry/learn.html',
+  'generalchemistry/search.html',
+  'generalchemistry/tools.html',
+  'generalchemistry/dashboard.html',
+  'generalchemistry/manifest.json',
+  'generalchemistry/assets/gch.css',
+  'generalchemistry/assets/gch-curriculum.js',
+  'generalchemistry/assets/gch-core.js',
+  'generalchemistry/assets/gch-math.js',
+  'generalchemistry/assets/gch-calc.js',
+  'generalchemistry/assets/gch-expr.js',
+  'generalchemistry/assets/gch-grade.js',
+  'generalchemistry/assets/gch-questions.js',
+  'generalchemistry/assets/gch-nav.js',
+  'generalchemistry/assets/glossary.json',
+];
 COURSE_URLS['cellbiology'] = [
   // The Cell and Molecular Biology shell: the recipes, the expression parser and the grader every question page loads.
   'cellbiology/index.html',

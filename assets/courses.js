@@ -183,6 +183,24 @@
       path: '/cellbiology/', dir: 'cellbiology', storagePrefix: 'cellbiology_', rankLabel: 'Cell and Molecular Biology rank',
       searchLabel: 'Cell and Molecular Biology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], paid: true, status: 'live', order: 19,
     },
+    {
+      // A college course on the Genetics engine (docs/generalchemistry-spec.md). Hidden, and unpaid until its launch.
+      key: 'generalchemistry', short: 'Gen Chem', name: 'General Chemistry', productName: 'General Chemistry',
+      path: '/generalchemistry/', dir: 'generalchemistry', storagePrefix: 'generalchemistry_', rankLabel: 'General Chemistry rank',
+      searchLabel: 'General Chemistry', aliases: ['genchem', 'gen-chem', 'gch'], paid: false, status: 'hidden', order: 20,
+    },
+    {
+      // A college course on the Genetics engine (docs/collegephysics-spec.md). Hidden, and unpaid until its launch.
+      key: 'collegephysics', short: 'Physics', name: 'College Physics', productName: 'College Physics',
+      path: '/collegephysics/', dir: 'collegephysics', storagePrefix: 'collegephysics_', rankLabel: 'College Physics rank',
+      searchLabel: 'College Physics', aliases: ['college-physics', 'physics2', 'cph'], paid: false, status: 'hidden', order: 21,
+    },
+    {
+      // A college course on the Genetics engine (docs/evolution-spec.md). Hidden, and unpaid until its launch.
+      key: 'evolution', short: 'Evolution', name: 'Evolution', productName: 'Evolution',
+      path: '/evolution/', dir: 'evolution', storagePrefix: 'evolution_', rankLabel: 'Evolution rank',
+      searchLabel: 'Evolution', aliases: ['evolutionary-biology', 'evo'], paid: false, status: 'hidden', order: 22,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

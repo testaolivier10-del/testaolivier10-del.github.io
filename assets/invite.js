@@ -44,6 +44,9 @@
     { key: 'biochemistry', path: '/biochemistry/', productName: 'Biochemistry' },
     { key: 'microbiology', path: '/microbiology/', productName: 'Microbiology' },
     { key: 'cellbiology', path: '/cellbiology/', productName: 'Cell and Molecular Biology' },
+    { key: 'generalchemistry', path: '/generalchemistry/', productName: 'General Chemistry' },
+    { key: 'collegephysics', path: '/collegephysics/', productName: 'College Physics' },
+    { key: 'evolution', path: '/evolution/', productName: 'Evolution' },
   ];
   // courses:end
 

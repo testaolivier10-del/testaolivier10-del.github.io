@@ -43,6 +43,9 @@
     { key: 'biochemistry', searchLabel: 'Biochemistry', name: 'Biochemistry', dir: 'biochemistry', aliases: ['biochem', 'bch'], status: 'live' },
     { key: 'microbiology', searchLabel: 'Microbiology', name: 'Microbiology', dir: 'microbiology', aliases: ['microbio', 'mbi'], status: 'live' },
     { key: 'cellbiology', searchLabel: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology', dir: 'cellbiology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], status: 'live' },
+    { key: 'generalchemistry', searchLabel: 'General Chemistry', name: 'General Chemistry', dir: 'generalchemistry', aliases: ['genchem', 'gen-chem', 'gch'], status: 'hidden' },
+    { key: 'collegephysics', searchLabel: 'College Physics', name: 'College Physics', dir: 'collegephysics', aliases: ['college-physics', 'physics2', 'cph'], status: 'hidden' },
+    { key: 'evolution', searchLabel: 'Evolution', name: 'Evolution', dir: 'evolution', aliases: ['evolutionary-biology', 'evo'], status: 'hidden' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {
@@ -1102,6 +1105,141 @@
                 if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
                 if (text.length < 30) return;
                 out.push({ course: 'genetics', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Evolution: the same, from scripts/build-evolution.mjs (empty until a chapter is published; the course is hidden).
+    evolution: [
+      ['lessons', function () {
+        return loadScript('evolution/assets/evo-curriculum.js').then(function () {
+          return apbioStructureChunks(window.EvoCurriculum, 'evolution', 'evolution');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('evolution/assets/evo-math.js').catch(function () {}).then(function () {
+          return getJson('evolution/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('evolution', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('evolution/assets/evo-math.js').catch(function () {}).then(function () {
+          return getJson('evolution/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'evolution/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.evo-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.evo-crumb,.evo-onward,.evo-share,.evo-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'evolution', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // College Physics: the same, from scripts/build-collegephysics.mjs (empty until a chapter is published; the course is hidden).
+    collegephysics: [
+      ['lessons', function () {
+        return loadScript('collegephysics/assets/cph-curriculum.js').then(function () {
+          return apbioStructureChunks(window.CphCurriculum, 'collegephysics', 'collegephysics');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('collegephysics/assets/cph-math.js').catch(function () {}).then(function () {
+          return getJson('collegephysics/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('collegephysics', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('collegephysics/assets/cph-math.js').catch(function () {}).then(function () {
+          return getJson('collegephysics/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'collegephysics/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.cph-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.cph-crumb,.cph-onward,.cph-share,.cph-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'collegephysics', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // General Chemistry: the same, from scripts/build-generalchemistry.mjs (empty until a chapter is published; the course is hidden).
+    generalchemistry: [
+      ['lessons', function () {
+        return loadScript('generalchemistry/assets/gch-curriculum.js').then(function () {
+          return apbioStructureChunks(window.GchCurriculum, 'generalchemistry', 'generalchemistry');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('generalchemistry/assets/gch-math.js').catch(function () {}).then(function () {
+          return getJson('generalchemistry/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('generalchemistry', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('generalchemistry/assets/gch-math.js').catch(function () {}).then(function () {
+          return getJson('generalchemistry/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'generalchemistry/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.gch-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.gch-crumb,.gch-onward,.gch-share,.gch-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'generalchemistry', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
                   heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
               });
               return out;

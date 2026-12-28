@@ -88,6 +88,9 @@
     { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', storagePrefix: 'biochemistry_' },
     { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', storagePrefix: 'microbiology_' },
     { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', storagePrefix: 'cellbiology_' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', storagePrefix: 'generalchemistry_' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', storagePrefix: 'collegephysics_' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', storagePrefix: 'evolution_' },
   ];
   // courses:end
 

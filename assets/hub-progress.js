@@ -250,6 +250,36 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/evolution-spec.md).
+    evolution: [
+      { min: 1, title: 'Fossil Finder' },
+      { min: 3, title: 'Beak Measurer' },
+      { min: 6, title: 'Tree Reader' },
+      { min: 10, title: 'Allele Counter' },
+      { min: 15, title: 'Drift Watcher' },
+      { min: 20, title: 'Lineage Tracer' },
+      { min: 30, title: 'Evolution Legend' },
+    ],
+    // Provisional (docs/collegephysics-spec.md).
+    collegephysics: [
+      { min: 1, title: 'Unit Checker' },
+      { min: 3, title: 'Arrow Drawer' },
+      { min: 6, title: 'Force Finder' },
+      { min: 10, title: 'Energy Accountant' },
+      { min: 15, title: 'Circuit Tracer' },
+      { min: 20, title: 'Ray Bender' },
+      { min: 30, title: 'College Physics Legend' },
+    ],
+    // Provisional (docs/generalchemistry-spec.md).
+    generalchemistry: [
+      { min: 1, title: 'Flask Washer' },
+      { min: 3, title: 'Unit Converter' },
+      { min: 6, title: 'Mole Counter' },
+      { min: 10, title: 'Equation Balancer' },
+      { min: 15, title: 'Orbital Mapper' },
+      { min: 20, title: 'Equilibrium Keeper' },
+      { min: 30, title: 'General Chemistry Legend' },
+    ],
     // Provisional (docs/cellbiology-spec.md).
     cellbiology: [
       { min: 1, title: 'Cell Spotter' },
@@ -305,6 +335,9 @@
     { key: 'biochemistry', rankLabel: 'Biochemistry rank' },
     { key: 'microbiology', rankLabel: 'Microbiology rank' },
     { key: 'cellbiology', rankLabel: 'Cell and Molecular Biology rank' },
+    { key: 'generalchemistry', rankLabel: 'General Chemistry rank' },
+    { key: 'collegephysics', rankLabel: 'College Physics rank' },
+    { key: 'evolution', rankLabel: 'Evolution rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

@@ -195,6 +195,9 @@ function buildAnp(c) {
 // File prefix, browser global, free chapters while the course is unpaid (then premium.js says).
 const COLLEGE = {
   genetics: ['gen', 'Gen'],
+  evolution: ['evo', 'Evo', ['evidence-evolution', 'natural-selection']],
+  collegephysics: ['cph', 'Cph', ['measurement-vectors', 'motion-one-dimension']],
+  generalchemistry: ['gch', 'Gch', ['matter-measurement', 'atoms-molecules-ions']],
   cellbiology: ['cel', 'Cel', ['cells-and-methods', 'molecules-of-cells']],
   microbiology: ['mbi', 'Mbi', ['microbial-world', 'prokaryotic-cells']],
   biochemistry: ['bch', 'Bch', ['water-ph-buffers', 'amino-acids-peptides']],
@@ -261,7 +264,7 @@ function buildNremt(c) {
 
 let stale = 0;
 for (const c of COURSES) {
-  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'genetics' || c.key === 'biochemistry' || c.key === 'microbiology' || c.key === 'cellbiology' ? buildCollege(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
+  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'genetics' || c.key === 'biochemistry' || c.key === 'microbiology' || c.key === 'cellbiology' || c.key === 'generalchemistry' || c.key === 'collegephysics' || c.key === 'evolution' ? buildCollege(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
   if (!body) throw new Error(`build-paths: no builder for course ${c.key}`);
   const data = { v: 1, key: c.key, name: c.name, dir: c.dir, prefix: c.storagePrefix, ...body,
     review: page(c.dir, 'review.html'), exams: page(c.dir, 'exams.html'), practice: page(c.dir, 'practice.html') };

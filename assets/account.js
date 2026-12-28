@@ -1099,6 +1099,9 @@
     { storagePrefix: 'biochemistry_' },
     { storagePrefix: 'microbiology_' },
     { storagePrefix: 'cellbiology_' },
+    { storagePrefix: 'generalchemistry_' },
+    { storagePrefix: 'collegephysics_' },
+    { storagePrefix: 'evolution_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -2034,6 +2037,9 @@
     { key: 'biochemistry', path: '/biochemistry/' },
     { key: 'microbiology', path: '/microbiology/' },
     { key: 'cellbiology', path: '/cellbiology/' },
+    { key: 'generalchemistry', path: '/generalchemistry/' },
+    { key: 'collegephysics', path: '/collegephysics/' },
+    { key: 'evolution', path: '/evolution/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
