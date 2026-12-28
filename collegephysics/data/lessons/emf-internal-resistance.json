@@ -1,0 +1,71 @@
+{
+ "topic": "emf-internal-resistance",
+ "hook": "Start your car with the headlights on and they dim for a moment. Nothing is wrong with them. The battery itself has a little resistance inside, and the starter motor shows it.",
+ "prereq": [
+  {
+   "q": "A 4 Ω and an 8 Ω resistor are in series with 12 V. What is the current?",
+   "options": [
+    "1 A",
+    "3 A",
+    "4.5 A"
+   ],
+   "correct": 0,
+   "why": "In series the resistances add to 12 Ω.",
+   "review": "series-parallel"
+  },
+  {
+   "q": "You cross a resistor in the direction of the current. How does the potential change?",
+   "options": [
+    "It falls by <i>IR</i>",
+    "It rises by <i>IR</i>",
+    "It does not change"
+   ],
+   "correct": 0,
+   "why": "The inside of a battery takes a part of the voltage in this way too.",
+   "review": "kirchhoffs-rules"
+  }
+ ],
+ "figure": {
+  "figure": "emf-internal-resistance-circuit",
+  "caption": "A real battery is a perfect one with a small resistor in series."
+ },
+ "chain": [
+  {
+   "cause": "A battery is not connected to anything",
+   "effect": "no current flows, and its ends show the full emf"
+  },
+  {
+   "cause": "A load is connected",
+   "effect": "the same current flows through the load and through the battery itself"
+  },
+  {
+   "cause": "The inside has resistance <i>r</i>",
+   "effect": "a voltage <i>Ir</i> is lost there as heat"
+  },
+  {
+   "cause": "The load draws more current",
+   "effect": "more is lost inside, and the terminal voltage falls"
+  }
+ ],
+ "ideas": [
+  "The <b>emf</b> is the energy given to each coulomb, in volts.",
+  "Delivering current: terminal voltage = emf − <i>Ir</i>. Being charged: emf + <i>Ir</i>.",
+  "$I = \\frac{\\text{emf}}{R + r}$: the internal resistance is in series with the load.",
+  "On a graph of terminal voltage against current, the start is the emf and the slope is −<i>r</i>."
+ ],
+ "misconception": {
+  "wrong": "A 12 V battery gives 12 V to whatever you connect.",
+  "right": "It gives close to 12 V to a load that draws a small current. A large current loses many volts inside the battery."
+ },
+ "check": [
+  "cph-emf-internal-resistance-1",
+  "cph-emf-internal-resistance-2",
+  "cph-emf-internal-resistance-3",
+  "cph-emf-internal-resistance-5",
+  "cph-emf-internal-resistance-6",
+  "cph-emf-internal-resistance-7",
+  "cph-emf-internal-resistance-13",
+  "cph-emf-internal-resistance-14"
+ ],
+ "summary": "A real source is an emf in series with an internal resistance. When it delivers a current, the voltage at its ends is the emf minus <i>Ir</i>. The loss is tiny for small currents and large for big ones. That is why a voltmeter can show a healthy value for a battery that fails under load."
+}

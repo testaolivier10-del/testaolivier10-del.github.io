@@ -3176,6 +3176,40 @@
    ]
   },
   {
+   "id": "isolated-system-momentum",
+   "term": "isolated system (momentum)",
+   "aliases": [
+    "momentum of a system"
+   ],
+   "taughtIn": "conservation-momentum",
+   "dependsOn": [
+    "momentum"
+   ]
+  },
+  {
+   "id": "conservation-momentum",
+   "term": "conservation of momentum",
+   "aliases": [
+    "momentum is conserved"
+   ],
+   "taughtIn": "conservation-momentum",
+   "dependsOn": [
+    "isolated-system-momentum",
+    "impulse"
+   ]
+  },
+  {
+   "id": "recoil",
+   "term": "recoil",
+   "aliases": [
+    "recoils"
+   ],
+   "taughtIn": "conservation-momentum",
+   "dependsOn": [
+    "conservation-momentum"
+   ]
+  },
+  {
    "id": "electric-charge",
    "term": "electric charge",
    "aliases": [
@@ -3918,6 +3952,42 @@
    "taughtIn": "kirchhoffs-rules",
    "dependsOn": [
     "potential-difference"
+   ]
+  },
+  {
+   "id": "emf",
+   "term": "emf",
+   "aliases": [
+    "emfs",
+    "electromotive force"
+   ],
+   "taughtIn": "emf-internal-resistance",
+   "dependsOn": [
+    "potential-difference"
+   ]
+  },
+  {
+   "id": "internal-resistance",
+   "term": "internal resistance",
+   "aliases": [
+    "internal resistances"
+   ],
+   "taughtIn": "emf-internal-resistance",
+   "dependsOn": [
+    "emf",
+    "electrical-resistance"
+   ]
+  },
+  {
+   "id": "terminal-voltage",
+   "term": "terminal voltage",
+   "aliases": [
+    "terminal voltages"
+   ],
+   "taughtIn": "emf-internal-resistance",
+   "dependsOn": [
+    "emf",
+    "internal-resistance"
    ]
   }
  ],

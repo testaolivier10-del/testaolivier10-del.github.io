@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "emf-internal-resistance-s1": {
+   "kind": "quantitative",
+   "title": "Testing a car battery",
+   "text": "A mechanic draws different currents from a battery and reads the voltage between its ends.",
+   "invented": true,
+   "table": {
+    "caption": "Testing a car battery (invented data for practice)",
+    "cols": [
+     "Current (A)",
+     "Voltage between the ends (V)"
+    ],
+    "rows": [
+     [
+      "0",
+      "12.6"
+     ],
+     [
+      "20",
+      "12.2"
+     ],
+     [
+      "40",
+      "11.8"
+     ],
+     [
+      "60",
+      "11.4"
+     ]
+    ]
+   },
+   "figure": "emf-internal-resistance-graph"
+  },
+  "emf-internal-resistance-s2": {
+   "kind": "quantitative",
+   "title": "One cell, three loads",
+   "text": "A cell has an emf of 1.50 V and an internal resistance of 0.30 Ω. Three different loads are connected to it, one at a time.",
+   "invented": true,
+   "table": {
+    "caption": "One cell, three loads (invented data for practice)",
+    "cols": [
+     "Load",
+     "Resistance (Ω)"
+    ],
+    "rows": [
+     [
+      "Small lamp",
+      "2.70"
+     ],
+     [
+      "Motor",
+      "1.20"
+     ],
+     [
+      "Heating wire",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-emf-internal-resistance-1",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the emf of a battery?",
+   "options": [
+    "The force with which it pushes on the electrons",
+    "The voltage between its ends while it runs a motor",
+    "The energy it gives to each coulomb that passes through",
+    "The largest current that it can deliver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An emf is a voltage: energy for each coulomb.",
+    "options": [
+     "The old name, electromotive force, is misleading. It is not a force.",
+     "That is the terminal voltage, which is a little lower.",
+     "Right: it is measured in volts, joules for each coulomb.",
+     "That depends on its internal resistance as well."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-2",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the internal resistance of the battery?",
+   "stimulus": "emf-internal-resistance-s1",
+   "why": {
+    "correct": "The voltage falls by $12.6 - 11.4 = 1.2$ V when the current rises by 60 A: $r = \\frac{1.2\\ \\text{V}}{60\\ \\text{A}} = 0.020$ Ω. It is the size of the slope of the line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.19,
+      "why": "That is 11.4 V/60 A, the resistance of the load. Use the voltage <i>lost</i>, 1.2 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-3",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The starter motor draws 150 A. What is the terminal voltage then?",
+   "stimulus": "emf-internal-resistance-s1",
+   "why": {
+    "correct": "$V = \\text{emf} - Ir = 12.6 - (150\\ \\text{A})(0.020\\ \\Omega) = 9.6$ V. That is why the headlights dim while the engine starts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12.6,
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the voltage lost inside. Subtract it from the emf."
+     },
+     {
+      "value": 15.6,
+      "why": "The battery delivers current, so the inside takes voltage away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-4",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wrench falls across the two ends of the battery. Its own resistance is close to zero. About how large is the current, in A?",
+   "stimulus": "emf-internal-resistance-s1",
+   "why": {
+    "correct": "Now just the internal resistance limits the current: $I = \\frac{12.6\\ \\text{V}}{0.020\\ \\Omega} = 630$ A. The wrench can glow and melt."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.6,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the largest value in the table, not a limit. Divide the emf by the internal resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-5",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a very cold day the emf is almost the same, but the internal resistance is 0.060 Ω. The motor needs at least 9 V while it draws 150 A. What happens?",
+   "stimulus": "emf-internal-resistance-s1",
+   "options": [
+    "It fails: the battery can offer just 3.6 V at that current",
+    "It works: the emf is still close to 12.6 V",
+    "It fails: the battery has run out of charge in the cold",
+    "It works: a higher resistance gives a higher voltage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A battery that seems fine with no load can fail under load.",
+    "options": [
+     "Right: 12.6 − (150)(0.060) = 3.6 V.",
+     "The emf is there, but most of it is lost inside at such a current.",
+     "The charge is still there. It is harder to get it out quickly.",
+     "A higher resistance inside takes more of the voltage."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-6",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What current flows through the small lamp?",
+   "stimulus": "emf-internal-resistance-s2",
+   "why": {
+    "correct": "The lamp and the inside of the cell are in series: $I = \\frac{1.50\\ \\text{V}}{2.70 + 0.30\\ \\Omega} = 0.50$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.556,
+      "why": "Add the internal resistance to that of the lamp."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-7",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the terminal voltage with the lamp connected?",
+   "stimulus": "emf-internal-resistance-s2",
+   "why": {
+    "correct": "$V = 1.50 - (0.50\\ \\text{A})(0.30\\ \\Omega) = 1.35$ V. The lamp gives the same: $(0.50\\ \\text{A})(2.70\\ \\Omega) = 1.35$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      2.7
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the emf. A current flows, so a part is lost inside."
+     },
+     {
+      "value": 0.15,
+      "why": "That is the voltage lost inside the cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-8",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With the heating wire connected, what percent of the energy is wasted as heat inside the cell?",
+   "stimulus": "emf-internal-resistance-s2",
+   "why": {
+    "correct": "The same current passes through both, so the heat $I^2R$ is shared as the resistances are: $\\frac{0.30}{0.30 + 0.30} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share for the motor. The heating wire has 0.30 Ω."
+     },
+     {
+      "value": 10,
+      "why": "That is the share for the lamp. The heating wire has 0.30 Ω."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-9",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which load receives the most power?",
+   "stimulus": "emf-internal-resistance-s2",
+   "options": [
+    "The small lamp",
+    "The heating wire",
+    "The motor",
+    "They are equal, since the cell is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A load gets the most power when its resistance equals the internal resistance. Half of the energy is then wasted.",
+    "options": [
+     "(0.50 A)<sup>2</sup>(2.70 Ω) = 0.68 W. Its voltage is highest and its current is lowest.",
+     "Right: (2.5 A)<sup>2</sup>(0.30 Ω) = 1.9 W.",
+     "(1.0 A)<sup>2</sup>(1.20 Ω) = 1.2 W.",
+     "The cell gives a different current to each load."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-10",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lemon with a zinc and a copper strip has an emf of 0.90 V and an internal resistance of 1200 Ω. It is connected to a 10 Ω lamp. Write the setup for the voltage across the lamp in millivolts. Then give the number.",
+   "why": {
+    "correct": "$I = \\frac{0.90}{1210} = 7.4 \\times 10^{-4}$ A, and $V = I(10\\ \\Omega) = 7.4$ mV. Nearly all of the emf is lost inside the lemon, so the lamp stays dark."
+   },
+   "setup": {
+    "answer": "0.90 * 10 / (1200 + 10) * 1000",
+    "mistakes": [
+     {
+      "expr": "0.90 * 1200 / (1200 + 10) * 1000",
+      "why": "That is the voltage lost inside the lemon. Put the 10 Ω of the lamp on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       0.9,
+       {
+        "fn": "div",
+        "args": [
+         10,
+         1210
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-11",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A battery with an emf of 12.6 V and an internal resistance of 0.020 Ω is being charged with 25 A. What is the voltage between its ends?",
+   "why": {
+    "correct": "The current is pushed backward through the battery, so the internal voltage adds: $V = 12.6 + (25\\ \\text{A})(0.020\\ \\Omega) = 13.1$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12.6,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "mistakes": [
+     {
+      "value": 12.1,
+      "why": "That is the voltage while it delivers 25 A. During charging the current goes the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-12",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four cells, each with an emf of 1.5 V and an internal resistance of 0.20 Ω, are joined in series with a 5.2 Ω radio. What is the current?",
+   "why": {
+    "correct": "The emfs add to 6.0 V, and so do the internal resistances, to 0.80 Ω. $I = \\frac{6.0\\ \\text{V}}{5.2 + 0.80\\ \\Omega} = 1.0$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      6
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        5.2
+       ]
+      },
+      "why": "Include the internal resistance of all four cells."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        5.4
+       ]
+      },
+      "why": "There are four cells, so there are four internal resistances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-13",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An old battery reads 1.48 V on a voltmeter, but it cannot run a toy. What is the best explanation?",
+   "options": [
+    "Its emf has dropped, and the voltmeter is too slow to show it",
+    "The voltmeter has charged the battery up for a moment",
+    "The toy needs current and the battery has voltage, which are unrelated",
+    "Its internal resistance has grown"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Test a battery while it is working, not at rest.",
+    "options": [
+     "The voltmeter shows close to the emf, and it is nearly normal.",
+     "A voltmeter gives no energy to the battery.",
+     "They are related by the resistances in the circuit, the one inside included.",
+     "Right: the meter draws almost no current, so nothing is lost inside and it shows the emf."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-14",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A battery delivers a current. When is its terminal voltage closest to its emf?",
+   "options": [
+    "When the load has a very high resistance",
+    "When the load has a very low resistance",
+    "When the load equals the internal resistance",
+    "When its two ends are joined by a thick wire"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The loss is <i>Ir</i>. Keep <i>I</i> small.",
+    "options": [
+     "Right: a small current loses little inside.",
+     "A large current loses a lot inside.",
+     "Then half of the emf is lost inside.",
+     "Then the terminal voltage is close to zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-15",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hearing aid battery shows 1.45 V with nothing connected and 1.33 V while it delivers 8.0 mA. What is its internal resistance?",
+   "why": {
+    "correct": "$r = \\frac{1.45\\ \\text{V} - 1.33\\ \\text{V}}{8.0 \\times 10^{-3}\\ \\text{A}} = 15$ Ω. That is fine for a hearing aid and hopeless for a flashlight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.008
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "mistakes": [
+     {
+      "value": 166,
+      "why": "Use the voltage lost, 0.12 V, not the voltage left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-16",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two equal batteries are joined in parallel, plus to plus, and feed a motor. Compare this with one battery alone.",
+   "options": [
+    "Same emf, and the motor gets a higher voltage",
+    "Twice the emf, and the motor gets a higher voltage",
+    "Same emf, and the motor gets a lower voltage",
+    "Same emf, and the motor gets the same voltage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parallel batteries act like one battery with half the internal resistance.",
+    "options": [
+     "Right: each battery carries part of the current, so less is lost inside.",
+     "Emfs add in series. In parallel the emf stays that of one battery.",
+     "Two internal resistances in parallel make a smaller one, so less is lost.",
+     "That would be so with no internal resistance."
+    ]
+   }
+  },
+  {
+   "id": "cph-emf-internal-resistance-17",
+   "unit": "electric-circuits",
+   "topic": "emf-internal-resistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flashlight battery is used up over many hours. Which statements describe a typical battery? Select all that apply.",
+   "options": [
+    "Its internal resistance goes up",
+    "It has fewer electrons in it at the end",
+    "Its terminal voltage under load goes up",
+    "Its stored chemical energy goes down"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A battery runs out of chemical energy, not of charge.",
+    "options": [
+     "Right: the chemicals that carry charge inside run low.",
+     "As many electrons come in at one end as leave at the other.",
+     "More is lost inside, so it goes down.",
+     "Right: that energy has gone to the lamp and into heat."
+    ]
+   }
+  }
+ ]
+}

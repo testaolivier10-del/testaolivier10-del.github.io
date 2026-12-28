@@ -1,0 +1,57 @@
+<p>Measure a car battery at rest and you find 12.6 V. Measure it while it turns the engine and you may find 9.6 V. Three volts are missing. They are lost inside the battery.</p>
+
+<h2>Emf: energy for each coulomb</h2>
+<p>A battery uses chemical energy to lift charge from low to high potential. The energy it gives to each coulomb is its <b>emf</b>. The letters once stood for "electromotive force", which is a poor name, because the unit is the volt and not the newton. We write it as emf, or with the symbol ℰ.</p>
+<p>Generators, solar cells and the pumps in your cell membranes are sources of emf as well.</p>
+
+<h2>Internal resistance</h2>
+<p>The charge has to get through the battery itself: through metal plates, pastes and liquids. They resist it. This <b>internal resistance</b> <i>r</i> acts like a small resistor in series with a perfect source.</p>
+<figure id="fig-circuit" data-fig="emf-internal-resistance-circuit"><figcaption>You can reach just the two ends. The source and its resistance cannot be taken apart.</figcaption></figure>
+<p>Walk through the battery with the loop rule. You go up by the emf and down by <i>Ir</i>. What is left between the ends is the <b>terminal voltage</b>:</p>
+<p>$$V = \text{emf} - Ir$$</p>
+<p>With a load <i>R</i> connected, the whole loop gives</p>
+<p>$$I = \frac{\text{emf}}{R + r}$$</p>
+<div class="worked">
+<p><b>Worked problem: a toy car.</b> A battery pack has an emf of 6.0 V and an internal resistance of 0.80 Ω. The motor acts like a resistor of 4.2 Ω. Find the current, the terminal voltage and the share of the energy that reaches the motor.</p>
+<p><b>1. Current.</b> $I = \frac{6.0\ \text{V}}{4.2\ \Omega + 0.80\ \Omega} = 1.2\ \text{A}$.</p>
+<p><b>2. Terminal voltage.</b> $V = 6.0\ \text{V} - (1.2\ \text{A})(0.80\ \Omega) = 5.04\ \text{V}$.</p>
+<p><b>3. Check with the load.</b> $IR = (1.2\ \text{A})(4.2\ \Omega) = 5.04\ \text{V}$.</p>
+<p><b>4. Share.</b> The motor gets $\frac{5.04}{6.0} = 84\%$. The rest warms the batteries.</p>
+</div>
+
+<h2>Measuring both numbers</h2>
+<p>Draw different currents and plot the terminal voltage. The equation $V = \text{emf} - Ir$ is a straight line. Where it meets the vertical axis, with no current, you read the emf. The slope is −<i>r</i>.</p>
+<figure id="fig-graph" data-fig="emf-internal-resistance-graph"><figcaption>The more current you draw, the more is lost inside. The vertical axis does not start at zero.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two readings are enough.</b> A battery shows 8.70 V when it delivers 0.50 A and 7.80 V when it delivers 2.0 A. Find its emf and internal resistance.</p>
+<p><b>1. Slope.</b> $r = \frac{8.70\ \text{V} - 7.80\ \text{V}}{2.0\ \text{A} - 0.50\ \text{A}} = \frac{0.90}{1.5} = 0.60\ \Omega$.</p>
+<p><b>2. Emf.</b> $\text{emf} = V + Ir = 8.70 + (0.50)(0.60) = 9.0\ \text{V}$.</p>
+<p><b>3. Check with the other reading.</b> $7.80 + (2.0)(0.60) = 9.0\ \text{V}$.</p>
+<p><b>4. Largest current.</b> With the ends joined by a wire, $I = \frac{9.0\ \text{V}}{0.60\ \Omega} = 15\ \text{A}$.</p>
+</div>
+
+<h2>How much does it matter?</h2>
+<p>Compare <i>r</i> with the resistance of the load. If the load is a hundred times larger than <i>r</i>, about 1% of the emf is lost inside, and you can treat the battery as perfect. That is why earlier problems could say "a 12 V battery" and leave it there. If the load is of the same size as <i>r</i>, half is lost. A battery that is worn, cold or very small has a large <i>r</i>, and there the simple picture fails.</p>
+
+<h2>Charging, and several cells</h2>
+<table class="compare">
+<thead><tr><th>Situation</th><th>Terminal voltage</th></tr></thead>
+<tbody>
+<tr><td>No current</td><td>Equal to the emf</td></tr>
+<tr><td>Delivers a current</td><td>emf − <i>Ir</i>, below the emf</td></tr>
+<tr><td>Is being charged</td><td>emf + <i>Ir</i>, above the emf</td></tr>
+<tr><td>Ends joined by a wire</td><td>Close to zero</td></tr>
+</tbody>
+</table>
+<p>A charger must therefore supply more than the emf. Cells in series add their emfs and also their internal resistances. Equal cells in parallel keep the emf of one, and they share the current, so less is lost inside.</p>
+
+<h2>Why some sources are safe and others are not</h2>
+<p>A 9 V battery and a car battery do not differ much in emf. They differ a lot in internal resistance. The small one has an ohm or two and can deliver a few amps for a moment. The car battery has a hundredth of an ohm or so and can deliver hundreds. Never lay a metal tool across its ends.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving <i>r</i> out of the total resistance.</b></li>
+<li><b>Using the emf as the voltage of the load.</b> Use the terminal voltage.</li>
+<li><b>Subtracting <i>Ir</i> while a battery is being charged.</b> Then it adds.</li>
+<li><b>Trusting a voltmeter alone.</b> With almost no current, a worn battery still shows its emf.</li>
+</ul>
