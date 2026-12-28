@@ -1,0 +1,1019 @@
+{
+ "stimuli": {
+  "unit-cells-s1": {
+   "kind": "quantitative",
+   "title": "Three metals under X-rays",
+   "text": "X-rays scattered by a crystal give the size and type of its unit cell.",
+   "source": "Standard crystallographic tables",
+   "table": {
+    "caption": "Unit cells",
+    "cols": [
+     "Metal",
+     "Unit cell",
+     "Edge (pm)",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "Polonium",
+      "simple cubic",
+      "335.9",
+      "209"
+     ],
+     [
+      "Tungsten",
+      "body-centered cubic",
+      "316.5",
+      "183.84"
+     ],
+     [
+      "Copper",
+      "face-centered cubic",
+      "361.5",
+      "63.55"
+     ]
+    ]
+   }
+  },
+  "unit-cells-s2": {
+   "kind": "quantitative",
+   "title": "What metal is it?",
+   "text": "A metal used in the capacitors of phones has a body-centered cubic cell with an edge of 330.1 pm. Its density is 16.7 g/cm³.",
+   "source": "Handbook values",
+   "table": {
+    "caption": "Data for the metal",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Unit cell",
+      "body-centered cubic"
+     ],
+     [
+      "Edge",
+      "330.1 pm"
+     ],
+     [
+      "Density",
+      "16.7 g/cm³"
+     ]
+    ]
+   }
+  },
+  "unit-cells-s3": {
+   "kind": "visual",
+   "title": "Two bromides, two patterns",
+   "text": "Potassium and cesium both form a bromide with a 1:1 formula, but the ions are stacked differently.",
+   "source": "Edge lengths from standard tables: KBr 660 pm, CsBr 429 pm",
+   "figure": "unit-cells-ionic"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-unit-cells-1",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of a copper atom, in pm? (√2 = 1.414)",
+   "stimulus": "unit-cells-s1",
+   "why": {
+    "correct": "In a face-centered cell the atoms touch along the diagonal of a face: $4r = a\\sqrt{2}$. $r = \\frac{361.5 \\times 1.414}{4} = 127.8\\ \\text{pm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        361.5,
+        {
+         "fn": "sqrt",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        361.5,
+        2
+       ]
+      },
+      "why": "That holds for simple cubic, where atoms touch along the edge."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          361.5,
+          {
+           "fn": "sqrt",
+           "args": [
+            3
+           ]
+          }
+         ]
+        },
+        4
+       ]
+      },
+      "why": "That holds for body-centered cubic. Use √2 for a face diagonal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-2",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the density of tungsten, in g/cm³? (6.022 × 10<sup>23</sup> per mole, 1 pm = 10<sup>−10</sup> cm)",
+   "stimulus": "unit-cells-s1",
+   "why": {
+    "correct": "Mass of the cell: $\\frac{2 \\times 183.84}{6.022 \\times 10^{23}} = 6.106 \\times 10^{-22}\\ \\text{g}$. Volume: $(3.165 \\times 10^{-8}\\ \\text{cm})^3 = 3.170 \\times 10^{-23}\\ \\text{cm}^3$. Density: $19.3\\ \\text{g/cm}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        183.84
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6.022e+23,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            316.5,
+            1e-10
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/cm3",
+    "units": [
+     "g/mL",
+     "g/cm^3"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          183.84
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6.022e+23,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              316.5,
+              1e-10
+             ]
+            },
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "A body-centered cell holds 2 atoms, not 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          183.84
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6.022e+23,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              316.5,
+              1e-10
+             ]
+            },
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "4 atoms belong to a face-centered cell. Tungsten has 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-3",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nearest neighbors does each polonium atom have?",
+   "stimulus": "unit-cells-s1",
+   "options": [
+    "8",
+    "12",
+    "6",
+    "4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Up, down, left, right, front and back.",
+    "options": [
+     "That is body-centered cubic: the center touches eight corners.",
+     "That is face-centered cubic.",
+     "Right: one on each side along the three directions of the edges.",
+     "That is the number in diamond."
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-4",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the space in a simple cubic crystal is filled by the atoms? (The volume of a sphere is 4πr³/3.)",
+   "stimulus": "unit-cells-s1",
+   "why": {
+    "correct": "One atom in a cell with edge 2r: $\\frac{\\frac{4}{3}\\pi r^3}{(2r)^3} = \\frac{\\pi}{6} = 0.524$, or 52.4%. This is why almost no metal chooses it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        3.141592653589793,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 74,
+      "why": "That is face-centered cubic, the densest way."
+     },
+     {
+      "value": 68,
+      "why": "That is body-centered cubic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-5",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of the unit cell, in units of 10<sup>−23</sup> cm³?",
+   "stimulus": "unit-cells-s2",
+   "why": {
+    "correct": "$330.1\\ \\text{pm} = 3.301 \\times 10^{-8}\\ \\text{cm}$. $(3.301 \\times 10^{-8})^3 = 3.597 \\times 10^{-23}\\ \\text{cm}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        3.301,
+        3
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        3.301,
+        3
+       ]
+      },
+      "why": "$(10^{-8})^3 = 10^{-24}$, so 35.97 × 10<sup>−24</sup> is 3.597 × 10<sup>−23</sup>."
+     },
+     {
+      "value": 3.301,
+      "why": "Cube the edge to get a volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-6",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the molar mass of the metal, in g/mol?",
+   "stimulus": "unit-cells-s2",
+   "why": {
+    "correct": "Mass of a cell: $16.7 \\times 3.597 \\times 10^{-23} = 6.007 \\times 10^{-22}\\ \\text{g}$. It holds 2 atoms, so one atom has $3.003 \\times 10^{-22}\\ \\text{g}$. Times $6.022 \\times 10^{23}$: $181\\ \\text{g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        16.7,
+        {
+         "fn": "pow",
+         "args": [
+          3.301e-08,
+          3
+         ]
+        },
+        6.022e+23
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16.7,
+        {
+         "fn": "pow",
+         "args": [
+          3.301e-08,
+          3
+         ]
+        },
+        6.022e+23
+       ]
+      },
+      "why": "That is for two moles of atoms. A body-centered cell has 2 atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-7",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which metal is it?",
+   "stimulus": "unit-cells-s2",
+   "options": [
+    "Tantalum, Ta",
+    "Tungsten, W",
+    "Hafnium, Hf",
+    "Iridium, Ir"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "181 g/mol fits tantalum within the error of the data.",
+    "options": [
+     "Right: 180.95 g/mol.",
+     "183.84 g/mol, and its density is 19.3 g/cm³.",
+     "178.49 g/mol. Its crystal is not cubic.",
+     "192.2 g/mol, with a face-centered cell."
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-8",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many Br<sup>−</sup> ions belong to one unit cell of KBr? (They sit at the corners and in the centers of the faces.)",
+   "stimulus": "unit-cells-s3",
+   "why": {
+    "correct": "Corners: $8 \\times \\frac{1}{8} = 1$. Faces: $6 \\times \\frac{1}{2} = 3$. Total: 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "You counted every ion you see. Corner ions are shared by 8 cells and face ions by 2."
+     },
+     {
+      "value": 1,
+      "why": "Add the ions in the faces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-9",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The edge of the KBr cell is 660 pm. What is its density, in g/cm³? (KBr 119.0 g/mol)",
+   "stimulus": "unit-cells-s3",
+   "why": {
+    "correct": "$\\frac{4 \\times 119.0}{6.022 \\times 10^{23}} = 7.904 \\times 10^{-22}\\ \\text{g}$. $(6.60 \\times 10^{-8})^3 = 2.875 \\times 10^{-22}\\ \\text{cm}^3$. Density: $2.75\\ \\text{g/cm}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        119.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6.022e+23,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            660,
+            1e-10
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/cm3",
+    "units": [
+     "g/mL",
+     "g/cm^3"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          119.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6.022e+23,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              660,
+              1e-10
+             ]
+            },
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The cell holds 4 formula units."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          119.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6.022e+23,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              660,
+              1e-10
+             ]
+            },
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "8 ions make 4 formula units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-10",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Cs<sup>+</sup> have eight bromide neighbors when K<sup>+</sup> has six?",
+   "stimulus": "unit-cells-s3",
+   "options": [
+    "Cs<sup>+</sup> is larger, so more bromide ions fit around it without touching each other",
+    "Cs<sup>+</sup> has a larger charge, so it attracts more bromide ions at the same time",
+    "Cs<sup>+</sup> is smaller, so it fits into the tight space between eight bromide ions",
+    "Cs<sup>+</sup> forms covalent bonds to eight neighbors, one with each valence electron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A large ion has room for more neighbors.",
+    "options": [
+     "Right: size of the cation against size of the anion decides.",
+     "Both ions have a charge of 1+.",
+     "Cesium is lower in group 1, so its ion is larger.",
+     "The bonds are ionic, and the ion has given up its valence electron."
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-11",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What fraction of an atom at the corner of a cubic unit cell belongs to that cell?",
+   "options": [
+    "1/4",
+    "1/2",
+    "1/8",
+    "1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Corner 1/8, edge 1/4, face 1/2, inside 1.",
+    "options": [
+     "That is for an atom on an edge. Four cells share it.",
+     "That is for an atom in a face. Two cells share it.",
+     "Right: eight cells meet at each corner.",
+     "That is for an atom inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-12",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a face-centered cubic crystal of a metal are correct? Select all that apply.",
+   "options": [
+    "Its unit cell holds 14 atoms",
+    "Each atom touches 12 others",
+    "About 74% of the space is filled",
+    "Its atoms touch along the edges of the cell",
+    "It fills less space than body-centered cubic"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Copper, silver, gold and aluminum all have this structure.",
+    "options": [
+     "Not right: 14 atoms are drawn, but shares of them add up to 4.",
+     "Right: six in its own layer, three above and three below.",
+     "Right: no arrangement of equal spheres is denser.",
+     "Not right: they touch along the diagonal of a face.",
+     "Not right: body-centered cubic fills 68%."
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-13",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Iron is body-centered cubic (68.0% filled) at room temperature and face-centered cubic (74.0% filled) above 912 °C. If the atoms kept the same radius, by what percent would the volume shrink in the change?",
+   "why": {
+    "correct": "The same atoms fill 68.0% of the first volume and 74.0% of the second, so $\\frac{V_2}{V_1} = \\frac{68.0}{74.0} = 0.919$. The volume shrinks by 8.1%. (The measured change is about 1%, because each atom takes a slightly larger radius when it has 12 neighbors.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          68.0,
+          74.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference of the two percents. Compare the volumes: divide 68.0 by 74.0."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            74,
+            68
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Compare with the starting volume, that of the body-centered form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-14",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Potassium chloride has 4 formula units in a cubic cell with an edge of 6.293 × 10<sup>−8</sup> cm. Its density is 1.988 g/cm³ and its molar mass 74.55 g/mol. What value do these data give for Avogadro's number, in units of 10<sup>23</sup> per mole?",
+   "why": {
+    "correct": "Volume of the cell: $2.492 \\times 10^{-22}\\ \\text{cm}^3$. Its mass: $1.988 \\times 2.492 \\times 10^{-22} = 4.954 \\times 10^{-22}\\ \\text{g}$. Four formula units have that mass, so one mole has $\\frac{4 \\times 74.55}{4.954 \\times 10^{-22}} = 6.02 \\times 10^{23}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          74.55
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.988,
+          {
+           "fn": "pow",
+           "args": [
+            6.293e-08,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1e+23
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          74.55,
+          {
+           "fn": "mul",
+           "args": [
+            1.988,
+            {
+             "fn": "pow",
+             "args": [
+              6.293e-08,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1e+23
+       ]
+      },
+      "why": "The cell holds 4 formula units. Multiply the molar mass by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-15",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "X-rays of wavelength 154.1 pm give a bright spot from copper at an angle θ with sin θ = 0.4263 (with <i>n</i> = 1). Bragg's law is $n\\lambda = 2d \\sin\\theta$. Write the setup for the distance <i>d</i> between the layers, in pm. Then give the number.",
+   "why": {
+    "correct": "$d = \\frac{154.1}{2 \\times 0.4263} = 180.7\\ \\text{pm}$. That is half of the edge of the copper cell, 361.5 pm: the atoms in the faces form a layer halfway up."
+   },
+   "setup": {
+    "answer": "154.1 / (2 * 0.4263)",
+    "mistakes": [
+     {
+      "expr": "154.1 * 2 / 0.4263",
+      "why": "The factor of 2 stands on the side of <i>d</i>, so it goes in the denominator."
+     },
+     {
+      "expr": "2 * 0.4263 / 154.1",
+      "why": "Solve for <i>d</i>: divide the wavelength by 2 sin θ."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       154.1,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.4263
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "pm",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-unit-cells-16",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The edge of a copper cell is 361.5 pm. How many cells lie side by side along a copper wire 1.00 mm long? Give the answer in millions. (1 mm = 10<sup>9</sup> pm)",
+   "why": {
+    "correct": "$\\frac{1.00 \\times 10^9\\ \\text{pm}}{361.5\\ \\text{pm}} = 2.77 \\times 10^6$, or 2.77 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000000000.0,
+        361.5
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2766,
+      "why": "That is in thousands. Divide by one million."
+     },
+     {
+      "value": 0.3615,
+      "why": "Divide the length of the wire by the edge, not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-unit-cells-17",
+   "unit": "liquids-solids",
+   "topic": "unit-cells",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the number of atoms in a body-centered cubic cell.",
+   "why": {
+    "correct": "8 × 1/8 + 1 = 2."
+   },
+   "specific": {
+    "frame": "The corners add ___, the center adds ___, so the cell holds ___ atoms.",
+    "slots": {
+     "a": {
+      "label": "Corners",
+      "options": [
+       "1",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each corner atom is shared by eight cells."
+      }
+     },
+     "b": {
+      "label": "Center",
+      "options": [
+       "1",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Half would be an atom in a face. The center atom belongs to one cell."
+      }
+     },
+     "c": {
+      "label": "Total",
+      "options": [
+       "2",
+       "9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nine atoms are drawn. Count their shares."
+      }
+     }
+    },
+    "model": "The corners add 1, the center adds 1, so the cell holds 2 atoms."
+   }
+  }
+ ]
+}

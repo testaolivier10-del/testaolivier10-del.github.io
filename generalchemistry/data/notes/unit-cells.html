@@ -1,0 +1,70 @@
+<p>Gold leaf is so thin that light shines through it, only a few hundred atoms deep. We know the number because we know the distance between the atoms. X-rays supply it. Their wavelength is about as long as the distance between atoms, so a crystal scatters them in a pattern, and the pattern gives the arrangement.</p>
+
+<h2>The unit cell</h2>
+<p>A crystal repeats itself. The smallest box that builds the whole crystal when you stack it in all directions is the <b>unit cell</b>. We look at cubic cells, whose edges all have the same length <i>a</i>.</p>
+<figure id="fig-cubic" data-fig="unit-cells-cubic"><figcaption>Gray: corner atoms. Gold: atoms in the center or in the faces. The atoms are drawn small so that you can see inside.</figcaption></figure>
+
+<h2>Counting atoms</h2>
+<p>Atoms at the border of the cell are shared with other cells. Count only the share that lies inside.</p>
+<table class="compare">
+<thead><tr><th>Position</th><th>Cells that share it</th><th>Counts as</th></tr></thead>
+<tbody>
+<tr><th>Corner</th><td>8</td><td>1/8</td></tr>
+<tr><th>Edge</th><td>4</td><td>1/4</td></tr>
+<tr><th>Face</th><td>2</td><td>1/2</td></tr>
+<tr><th>Inside</th><td>1</td><td>1</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>Simple cubic:</b> $8 \times \frac{1}{8} = 1$ atom. Polonium is the only common example.</li>
+<li><b>Body-centered cubic:</b> $1 + 1 = 2$ atoms. Iron, sodium, tungsten.</li>
+<li><b>Face-centered cubic:</b> $1 + 6 \times \frac{1}{2} = 4$ atoms. Copper, gold, aluminum.</li>
+</ul>
+
+<h2>How X-rays find the edge</h2>
+<p>Atoms in a crystal lie in flat layers. X-rays that bounce off neighboring layers travel paths of different length. If the difference is a whole number of wavelengths, the waves add up and a detector sees a bright spot. This happens at certain angles θ:</p>
+<p>$$n\lambda = 2d \sin\theta$$</p>
+<p>Here <i>d</i> is the distance between the layers. This is Bragg's law. From the angles of many spots you get the edge of the cell and its type. The same method, used on crystals of much larger molecules, showed the shapes of penicillin and of proteins.</p>
+
+<h2>From the edge to the radius</h2>
+<figure id="fig-touching" data-fig="unit-cells-touching"><figcaption>Atoms at full size. The red arrows run along the line where the atoms touch.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Cell</th><th>Atoms touch along</th><th>Relation</th><th>Neighbors</th><th>Space filled</th></tr></thead>
+<tbody>
+<tr><th>Simple cubic</th><td>the edge</td><td>a = 2r</td><td>6</td><td>52%</td></tr>
+<tr><th>Body-centered cubic</th><td>the body diagonal</td><td>a√3 = 4r</td><td>8</td><td>68%</td></tr>
+<tr><th>Face-centered cubic</th><td>the face diagonal</td><td>a√2 = 4r</td><td>12</td><td>74%</td></tr>
+</tbody>
+</table>
+<p>The last column is the <b>packing efficiency</b>. No stack of equal spheres does better than 74%. A second pattern reaches the same value, hexagonal close packing, with a cell that is not cubic. Magnesium, zinc and titanium use it.</p>
+
+<h2>Density from the unit cell</h2>
+<p>Density is the same for one cell as for the whole crystal:</p>
+<p>$$\text{density} = \frac{\text{atoms in the cell} \times \text{molar mass}}{N_A \times a^3}$$</p>
+<p>Put the edge in centimeters: $1\ \text{pm} = 10^{-10}\ \text{cm}$.</p>
+<div class="worked">
+<p><b>Worked problem: the density of aluminum.</b> Aluminum has a face-centered cubic cell with an edge of 405.0 pm. Find its density. (26.98 g/mol)</p>
+<p><b>1. Atoms.</b> Face-centered: 4.</p>
+<p><b>2. Mass of the cell.</b> $\frac{4 \times 26.98}{6.022 \times 10^{23}} = 1.792 \times 10^{-22}\ \text{g}$.</p>
+<p><b>3. Volume of the cell.</b> $(4.050 \times 10^{-8}\ \text{cm})^3 = 6.643 \times 10^{-23}\ \text{cm}^3$.</p>
+<p><b>4. Divide.</b> $\frac{1.792 \times 10^{-22}}{6.643 \times 10^{-23}} = 2.70\ \text{g/cm}^3$. This matches the measured value.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: which cell does iron have?.</b> An iron atom has a radius of 124 pm, and iron has a density of 7.87 g/cm³. Is it body-centered or face-centered cubic? (55.85 g/mol)</p>
+<p><b>1. Body-centered.</b> $a = \frac{4 \times 124}{\sqrt{3}} = 286\ \text{pm}$. Density: $\frac{2 \times 55.85}{6.022 \times 10^{23} \times (2.86 \times 10^{-8})^3} = 7.9\ \text{g/cm}^3$.</p>
+<p><b>2. Face-centered.</b> $a = \frac{4 \times 124}{\sqrt{2}} = 351\ \text{pm}$. Density: $\frac{4 \times 55.85}{6.022 \times 10^{23} \times (3.51 \times 10^{-8})^3} = 8.6\ \text{g/cm}^3$.</p>
+<p><b>3. Decide.</b> The first one fits. Iron at room temperature is body-centered cubic.</p>
+</div>
+
+<h2>Cells of ionic solids</h2>
+<figure id="fig-ionic" data-fig="unit-cells-ionic"><figcaption>The type of cell depends on the sizes of the ions.</figcaption></figure>
+<p>For ionic solids you count both kinds of ions. The counts have to give the formula. In KBr, bromide ions sit at the corners and faces: 4. Potassium ions sit on the 12 edges and in the center: $12 \times \frac{1}{4} + 1 = 4$. So the cell holds four units of KBr. Many salts, NaCl among them, have this pattern. Each ion has 6 nearest neighbors of the other kind in KBr and 8 in CsBr. The larger the cation, the more anions fit around it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting every atom in the picture.</b> Use the shares 1/8, 1/4, 1/2 and 1.</li>
+<li><b>Leaving the edge in picometers.</b> Convert to centimeters before you cube it.</li>
+<li><b>Cubing the number and forgetting the power of ten.</b> $(10^{-8})^3 = 10^{-24}$.</li>
+<li><b>Using <i>a</i> = 2<i>r</i> for every cell.</b> It holds only for simple cubic.</li>
+<li><b>Forgetting to divide by Avogadro's number.</b> The cell holds a few atoms, not a few moles.</li>
+</ul>
