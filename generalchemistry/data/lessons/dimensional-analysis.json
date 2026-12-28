@@ -1,0 +1,72 @@
+{
+ "topic": "dimensional-analysis",
+ "hook": "In 1983 a passenger jet ran out of fuel halfway across Canada. The crew had been given the fuel in pounds per liter and needed kilograms. Writing the units beside each number would have shown the mistake on the ground.",
+ "prereq": [
+  {
+   "q": "Which is the same volume as 250 mL?",
+   "options": [
+    "0.250 L",
+    "2.50 L",
+    "25.0 L"
+   ],
+   "correct": 0,
+   "why": "1000 mL is 1 L, so divide by 1000.",
+   "review": "units-prefixes"
+  },
+  {
+   "q": "Which number has no uncertainty?",
+   "options": [
+    "The 60 in 1 min = 60 s",
+    "The 60 in a mass of 60 g",
+    "The 60 in a speed of 60 km/h"
+   ],
+   "correct": 0,
+   "why": "A definition is exact. The other two were measured.",
+   "review": "significant-figures"
+  }
+ ],
+ "figure": {
+  "figure": "dimensional-analysis-chain",
+  "caption": "Follow one color at a time. Each unit is cancelled by the next factor."
+ },
+ "chain": [
+  {
+   "cause": "Two amounts are equal, such as 1 min and 60 s",
+   "effect": "their fraction equals 1"
+  },
+  {
+   "cause": "You multiply by that fraction",
+   "effect": "the unit changes and the amount does not"
+  },
+  {
+   "cause": "The unwanted unit sits on the bottom of the factor",
+   "effect": "it cancels the same unit on top"
+  },
+  {
+   "cause": "You keep going until only the wanted unit is left",
+   "effect": "the setup is right before any arithmetic is done"
+  }
+ ],
+ "ideas": [
+  "Start with the amount you were given. Write its unit.",
+  "Place each factor so that the old unit cancels.",
+  "A rate such as mg/mL or km/h is a conversion factor too. It works either way up.",
+  "Squared unit, squared factor. Cubed unit, cubed factor.",
+  "At the end ask: is this a sensible size?"
+ ],
+ "misconception": {
+  "wrong": "Decide whether to multiply or divide by feel, then attach the unit at the end.",
+  "right": "Write units from the first step and let them decide. If the units do not cancel to what was asked, the setup is wrong, whatever the number."
+ },
+ "check": [
+  "gch-dimensional-analysis-1",
+  "gch-dimensional-analysis-2",
+  "gch-dimensional-analysis-3",
+  "gch-dimensional-analysis-6",
+  "gch-dimensional-analysis-8",
+  "gch-dimensional-analysis-9",
+  "gch-dimensional-analysis-10",
+  "gch-dimensional-analysis-14"
+ ],
+ "summary": "A conversion factor is a fraction equal to 1, so multiplying by it changes the unit and not the amount. Dimensional analysis chains such factors so that unwanted units cancel. Rates work as factors as well. When a unit is squared or cubed, so is its factor. Finish by asking if the size makes sense."
+}

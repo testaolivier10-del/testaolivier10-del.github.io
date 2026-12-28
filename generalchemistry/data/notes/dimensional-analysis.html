@@ -1,0 +1,52 @@
+<p>On 23 July 1983 an Air Canada jet lost both engines at about 12,000 meters. Its tanks were empty. The ground crew had multiplied the liters in the tanks by 1.77, thinking that this gave kilograms. It gave pounds. The plane left with less than half the fuel it needed. (The pilots glided it down safely.) One line of units would have caught the error, and this topic teaches you to write that line.</p>
+
+<h2>A fraction that equals 1</h2>
+<p>One minute and 60 seconds are the same amount of time. So the fraction $\frac{60\ \text{s}}{1\ \text{min}}$ equals 1, and so does $\frac{1\ \text{min}}{60\ \text{s}}$. Each is a <b>conversion factor</b>. Multiplying by 1 changes nothing except the unit.</p>
+<p>Which one do you choose? The one that puts the unit you want to lose on the opposite side, so that it cancels:</p>
+<p>$$3.5\ \text{min} \times \frac{60\ \text{s}}{1\ \text{min}} = 210\ \text{s}$$</p>
+<p>The other way up would give min<sup>2</sup>/s, which means nothing. The units have told you that it is wrong.</p>
+
+<h2>Chains of factors</h2>
+<p><b>Dimensional analysis</b> means writing factor after factor until only the unit you want is left. The steps are always the same.</p>
+<ol>
+<li>Write what you are asked for, with its unit.</li>
+<li>Write the amount you were given.</li>
+<li>Multiply by factors. Each one cancels a unit and brings in the next.</li>
+<li>Stop when the wanted unit is left. Only now use the calculator.</li>
+<li>Ask if the size makes sense.</li>
+</ol>
+<figure id="fig-chain" data-fig="dimensional-analysis-chain"><figcaption>Light moves 3.00 × 10<sup>8</sup> m each second. The speed itself is one of the factors.</figcaption></figure>
+<p>Notice that the speed of light is not a definition of equal units, yet it works as a factor. In that problem, 1 second of travel goes with 3.00 × 10<sup>8</sup> m. Any rate can be used like this, and either way up: a price, a dose, a fuel use, a flow.</p>
+<div class="worked">
+<p><b>Worked problem: several rates in one line.</b> A clinic runs a drip at 1.2 mL each minute. The bag holds 2.0 mg of drug in every mL. How many hours does it take to give 0.36 g of the drug?</p>
+<p><b>1. Wanted:</b> hours. <b>Given:</b> 0.36 g of drug. The other numbers are rates.</p>
+<p><b>2. Chain.</b></p>
+<p>$$0.36\ \text{g} \times \frac{1000\ \text{mg}}{1\ \text{g}} \times \frac{1\ \text{mL}}{2.0\ \text{mg}} \times \frac{1\ \text{min}}{1.2\ \text{mL}} \times \frac{1\ \text{h}}{60\ \text{min}}$$</p>
+<p><b>3. Cancel:</b> g, mg, mL and min all go. Hours are left.</p>
+<p><b>4. Calculate:</b> 2.5 h.</p>
+<p><b>5. Sensible?</b> 0.36 g is 360 mg, which fills 180 mL. At a little over 1 mL a minute, that is about 150 minutes. Yes.</p>
+</div>
+
+<h2>Squares and cubes</h2>
+<p>An inch is 2.54 cm, exactly. A square inch is <i>not</i> 2.54 cm<sup>2</sup>. Both sides change, so the factor is used twice.</p>
+<figure id="fig-inch" data-fig="dimensional-analysis-square-inch"><figcaption>Count the squares: four whole ones and parts of five more, 6.45 in all.</figcaption></figure>
+<p>$$1\ \text{in.}^2 \times \left(\frac{2.54\ \text{cm}}{1\ \text{in.}}\right)^2 = 6.45\ \text{cm}^2$$</p>
+<p>For a volume the factor is cubed: 1 in.<sup>3</sup> is 2.54<sup>3</sup> = 16.4 cm<sup>3</sup>.</p>
+<div class="worked">
+<p><b>Worked problem: a unit in the top and a cubed unit in the bottom.</b> Clean-air rules in one city allow 35 µg of dust in each m<sup>3</sup> of air. How many milligrams is that in a room of 4.0 m × 5.0 m × 250 cm?</p>
+<p><b>1. Make the lengths match.</b> 250 cm is 2.50 m, so the volume is $4.0 \times 5.0 \times 2.50 = 50.\ \text{m}^3$.</p>
+<p><b>2. Chain.</b> $50.\ \text{m}^3 \times \frac{35\ \text{µg}}{1\ \text{m}^3} \times \frac{1\ \text{mg}}{1000\ \text{µg}} = 1.8\ \text{mg}$</p>
+<p><b>3. Sensible?</b> It is a barely visible pinch of dust spread through a whole room. That fits the idea of clean air.</p>
+</div>
+
+<h2>Estimate before you trust</h2>
+<p>A calculator will not tell you that you pressed the wrong key. A rough estimate will. Round each number to one digit and work with powers of ten. You are looking for the right <b>order of magnitude</b>, meaning the right power of ten.</p>
+<p>Example: how many seconds are in a year? Take 60 × 60 ≈ 4 × 10<sup>3</sup>, times 24 ≈ 10<sup>5</sup>, times 365 ≈ 4 × 10<sup>7</sup>. The exact value is 3.15 × 10<sup>7</sup>. If your screen says 10<sup>9</sup>, look for a slip.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>A factor upside down.</b> The unit that should cancel is then squared. Look for that.</li>
+<li><b>Two units that look alike.</b> "mg of drug" and "mg of liquid" do not cancel each other. Write what each unit belongs to.</li>
+<li><b>Changing the top but not the bottom.</b> To turn m/s into km/h, both need a factor.</li>
+<li><b>Using the plain factor for an area or volume.</b> Square it or cube it.</li>
+</ul>

@@ -1,0 +1,785 @@
+{
+ "stimuli": {
+  "dimensional-analysis-s1": {
+   "kind": "quantitative",
+   "title": "A liquid medicine for a child",
+   "text": "A child with a mass of 18.0 kg is prescribed a made-up antibiotic. The daily amount is split into three equal doses.",
+   "invented": true,
+   "table": {
+    "caption": "From the label (invented data for practice)",
+    "cols": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Daily amount",
+      "25 mg for each kg of body mass"
+     ],
+     [
+      "Doses each day",
+      "3"
+     ],
+     [
+      "Strength of the liquid",
+      "250 mg in 5.0 mL"
+     ]
+    ]
+   }
+  },
+  "dimensional-analysis-s2": {
+   "kind": "quantitative",
+   "title": "Gilding a dome",
+   "text": "Gold can be beaten into leaf so thin that a small mass covers a large area. A restorer plans to cover a dome.",
+   "invented": true,
+   "table": {
+    "caption": "Planning numbers (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Area of the dome",
+      "385 m<sup>2</sup>"
+     ],
+     [
+      "Area covered by 1.00 g of gold leaf",
+      "0.520 m<sup>2</sup>"
+     ],
+     [
+      "Mass of one troy ounce of gold",
+      "31.10 g"
+     ],
+     [
+      "Price of one troy ounce",
+      "\\$2,900"
+     ]
+    ]
+   }
+  },
+  "dimensional-analysis-s3": {
+   "kind": "quantitative",
+   "title": "A dripping tap",
+   "text": "A tap drips once every 2.0 seconds, and 20 drops make 1.0 mL. Three students want the liters lost in one day.",
+   "invented": true,
+   "table": {
+    "caption": "Three setups (invented data for practice)",
+    "cols": [
+     "Student",
+     "Setup"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{2.0\\ \\text{s}} \\times \\frac{1\\ \\text{mL}}{20\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+     ],
+     [
+      "Ben",
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{2.0\\ \\text{s}}{1\\ \\text{drop}} \\times \\frac{1\\ \\text{mL}}{20\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+     ],
+     [
+      "Caro",
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{2.0\\ \\text{s}} \\times \\frac{20\\ \\text{drops}}{1\\ \\text{mL}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-dimensional-analysis-1",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can you multiply a measurement by a conversion factor without changing the amount?",
+   "options": [
+    "Because the factor is a number that is smaller than 1",
+    "Because the top and bottom of the factor are the same amount",
+    "Because the units of a factor do not matter",
+    "Because a factor has no significant figures"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiplying by 1 never changes an amount. It only changes how the amount is written.",
+    "options": [
+     "1000 g / 1 kg has a large number on top. The size of the number is not the reason.",
+     "Right: 1000 g and 1 kg are equal, so the fraction equals 1.",
+     "The units are the whole point. They tell you which way up it goes.",
+     "Some factors are exact, but that affects rounding, not the amount."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-2",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams of drug does the child need each day?",
+   "stimulus": "dimensional-analysis-s1",
+   "why": {
+    "correct": "$18.0\\ \\text{kg} \\times \\frac{25\\ \\text{mg}}{1\\ \\text{kg}} = 450$ mg. The kilograms cancel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      18,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        25
+       ]
+      },
+      "why": "Look at the units: kg divided by mg/kg does not leave mg. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-3",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the volume of liquid in one dose, in mL, starting from 18.0 kg. Then give the number.",
+   "stimulus": "dimensional-analysis-s1",
+   "why": {
+    "correct": "$18.0\\ \\text{kg} \\times \\frac{25\\ \\text{mg}}{1\\ \\text{kg}} \\times \\frac{1}{3} \\times \\frac{5.0\\ \\text{mL}}{250\\ \\text{mg}} = 3.0$ mL"
+   },
+   "setup": {
+    "answer": "18.0 kg * 25 mg / 1 kg * 1 / 3 * 5.0 mL / 250 mg",
+    "mistakes": [
+     {
+      "expr": "18.0 kg * 25 mg / 1 kg * 5.0 mL / 250 mg",
+      "why": "That is the volume for the whole day. Split it into three doses."
+     },
+     {
+      "expr": "18.0 kg * 25 mg / 1 kg * 1 / 3 * 250 mg / 5.0 mL",
+      "why": "The last factor is upside down. As written, the units are mg squared over mL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         18,
+         25,
+         5
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         250
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.02,
+     "askUnit": false
+    },
+    "units": [
+     "dose",
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-4",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bottle holds 100. mL. How many whole days does it last this child?",
+   "stimulus": "dimensional-analysis-s1",
+   "why": {
+    "correct": "Each day uses $3 \\times 3.0 = 9.0$ mL, and $\\frac{100\\ \\text{mL}}{9.0\\ \\text{mL/day}} = 11.1$ days. It covers 11 full days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "That counts doses. The child takes three each day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-5",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A nurse enters the child's mass as 39.7, which is the value in pounds, but the pump expects kilograms. What happens?",
+   "stimulus": "dimensional-analysis-s1",
+   "options": [
+    "The dose comes out about half of what was meant",
+    "The dose does not change, because the child is the same",
+    "The dose comes out about 2.2 times what was meant",
+    "The dose comes out about 2.2 mg more than was meant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A unit error multiplies through everything after it. That is why clinics weigh patients in kilograms only.",
+    "options": [
+     "39.7 is larger than 18.0, and the dose grows with mass.",
+     "The pump multiplies the number it gets. It cannot see the child.",
+     "Right: 39.7 / 18.0 = 2.2, the number of pounds in a kilogram.",
+     "The error is a factor, not a fixed amount."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-6",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of gold does the dome need?",
+   "stimulus": "dimensional-analysis-s2",
+   "why": {
+    "correct": "$385\\ \\text{m}^2 \\times \\frac{1.00\\ \\text{g}}{0.520\\ \\text{m}^2} = 740.$ g"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      385,
+      0.52
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        385,
+        0.52
+       ]
+      },
+      "why": "Check the units: m² times m²/g is not grams. Turn the factor over so that m² cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-7",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the gold cost, in dollars?",
+   "stimulus": "dimensional-analysis-s2",
+   "why": {
+    "correct": "$740.4\\ \\text{g} \\times \\frac{1\\ \\text{ozt}}{31.10\\ \\text{g}} \\times \\frac{2900\\ \\text{dollars}}{1\\ \\text{ozt}} = 69{,}000\\ \\text{dollars}$, where ozt means troy ounce."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          385,
+          0.52
+         ]
+        },
+        31.1
+       ]
+      },
+      2900
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          385,
+          0.52
+         ]
+        },
+        2900
+       ]
+      },
+      "why": "That price is for a troy ounce, not a gram. Change grams to troy ounces first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-8",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many square centimeters does 1.00 g of the leaf cover?",
+   "stimulus": "dimensional-analysis-s2",
+   "why": {
+    "correct": "$0.520\\ \\text{m}^2 \\times \\left(\\frac{100\\ \\text{cm}}{1\\ \\text{m}}\\right)^2 = 5200\\ \\text{cm}^2$. The whole factor is squared."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.52,
+      10000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm^2",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "You used 100 once. A square meter is 100 cm by 100 cm, so the factor is 10,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-9",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose units cancel to leave liters per day?",
+   "stimulus": "dimensional-analysis-s3",
+   "options": [
+    "Ana's",
+    "Ben's",
+    "Caro's",
+    "Ana's and Caro's"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You can find the correct setup without doing any arithmetic. Cancel the units.",
+    "options": [
+     "Right: hours, seconds, drops and milliliters all cancel.",
+     "His drop factor is upside down, so seconds end up squared on top.",
+     "Her drops-to-milliliters factor is upside down, so drops end up squared on top.",
+     "Both give the right number of drops, but Caro then multiplies by 20 and does not divide."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-10",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many liters does the tap lose in one day?",
+   "stimulus": "dimensional-analysis-s3",
+   "why": {
+    "correct": "$86{,}400\\ \\text{s}$ in a day gives $43{,}200$ drops, which is $2160$ mL, or 2.2 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        3600
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        20,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2160,
+      "why": "That is in milliliters. Divide by 1000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          24,
+          3600,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          1000
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by 2.0 s. One drop every 2.0 s means half a drop each second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-11",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What number would Caro get, and how could she notice the mistake without looking at the units?",
+   "stimulus": "dimensional-analysis-s3",
+   "options": [
+    "0.0054, which is too small for a dripping tap",
+    "2.2, the same as Ana's, so nothing would look wrong",
+    "8.6, a believable number for one day",
+    "864, a volume that would fill several bathtubs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After you calculate, picture the answer. Is it a sensible size?",
+    "options": [
+     "She multiplies by 20 where Ana divides, so her number is larger than Ana's, not smaller.",
+     "She multiplies by 20 where Ana divides, so the results differ 400 times.",
+     "That comes from the drip factor turned over, not the drops in a milliliter.",
+     "Right: 43,200 drops × 20 / 1000 = 864. A slow drip cannot do that in a day."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-12",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sound travels at 343 m/s in air. What is that in km/h?",
+   "why": {
+    "correct": "$\\frac{343\\ \\text{m}}{1\\ \\text{s}} \\times \\frac{1\\ \\text{km}}{1000\\ \\text{m}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} = 1230$ km/h"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      343,
+      3.6
+     ]
+    },
+    "prob": false,
+    "unit": "km/h",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        343,
+        3.6
+       ]
+      },
+      "why": "Both changes went the wrong way. There are 3600 s in an hour, so the distance in an hour is much larger."
+     },
+     {
+      "value": 20.6,
+      "why": "An hour has 3600 seconds. You used 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-13",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A car goes 32.0 miles on one gallon of fuel. What is that in kilometers per liter? (1 mi = 1.609 km, 1 gal = 3.785 L)",
+   "why": {
+    "correct": "$\\frac{32.0\\ \\text{mi}}{1\\ \\text{gal}} \\times \\frac{1.609\\ \\text{km}}{1\\ \\text{mi}} \\times \\frac{1\\ \\text{gal}}{3.785\\ \\text{L}} = 13.6$ km/L"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        32,
+        1.609
+       ]
+      },
+      3.785
+     ]
+    },
+    "prob": false,
+    "unit": "km/L",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        32,
+        1.609,
+        3.785
+       ]
+      },
+      "why": "Gallons are on the bottom, so the gallon factor needs gal on top: 1 gal / 3.785 L."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          32,
+          1.609
+         ]
+        },
+        3.785
+       ]
+      },
+      "why": "Both factors are upside down. Set each one so that the old unit cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-14",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a storm, 12 mm of rain falls on a flat roof with an area of 250 m<sup>2</sup>. How many liters of water land on the roof? (1 m<sup>3</sup> = 1000 L)",
+   "why": {
+    "correct": "Change the depth first: $12\\ \\text{mm} = 0.012\\ \\text{m}$. The volume is $0.012\\ \\text{m} \\times 250\\ \\text{m}^2 = 3.0\\ \\text{m}^3$, or $3.0 \\times 10^3$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.012,
+        250
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is in cubic meters. Each one is 1000 L."
+     },
+     {
+      "value": 3000000.0,
+      "why": "You multiplied 12 by 250 before changing millimeters to meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-15",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are correct conversion factors? Select all that apply.",
+   "options": [
+    "$\\frac{1000\\ \\text{mg}}{1\\ \\text{g}}$",
+    "$\\frac{1\\ \\text{cm}^3}{100\\ \\text{mm}^3}$",
+    "$\\frac{1000\\ \\text{km}}{1\\ \\text{m}}$",
+    "$\\frac{1\\ \\text{h}}{3600\\ \\text{s}}$",
+    "$\\frac{1\\ \\text{mL}}{1000\\ \\text{L}}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The top and the bottom must be the same amount.",
+    "options": [
+     "Correct: 1000 mg and 1 g are the same mass.",
+     "Not correct: 1 cm is 10 mm, so 1 cm<sup>3</sup> is 1000 mm<sup>3</sup>.",
+     "Not correct: it is turned around. 1000 m is 1 km.",
+     "Correct: 60 minutes of 60 seconds each.",
+     "Not correct: 1000 mL is 1 L."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-16",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how many times does a human heart beat in a year? Pick the best order of magnitude. (Take about 70 beats a minute.)",
+   "options": [
+    "10<sup>5</sup>",
+    "4 × 10<sup>7</sup>",
+    "4 × 10<sup>9</sup>",
+    "4 × 10<sup>12</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Round each number: 70 × 60 is about 4000 an hour, 24 hours give 10<sup>5</sup>, and 365 days give 4 × 10<sup>7</sup>.",
+    "options": [
+     "That is about one day: 70 × 60 × 24 is 10<sup>5</sup>.",
+     "Right: 70 × 60 × 24 × 365 is about 3.7 × 10<sup>7</sup>.",
+     "That is roughly a lifetime of beats, 100 years.",
+     "That would be more than 100,000 beats every second."
+    ]
+   }
+  },
+  {
+   "id": "gch-dimensional-analysis-17",
+   "unit": "matter-measurement",
+   "topic": "dimensional-analysis",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tank fills at 15 L/min. You want the time to fill 90 L. Complete the statement.",
+   "why": {
+    "correct": "A rate is a conversion factor for that one situation. Turn it over when you need to. Here the time is 6 minutes."
+   },
+   "specific": {
+    "frame": "Start with ___. Multiply by ___. The answer is in ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "90 L",
+       "15 L/min"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a rate, so it is the conversion factor here. Start with the amount you have."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "1 min / 15 L",
+       "15 L / 1 min"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Liters would be squared and minutes would be on the bottom."
+      }
+     },
+     "c": {
+      "label": "Unit",
+      "options": [
+       "minutes",
+       "liters",
+       "liters per minute"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Liters cancel: one is on top and one is on the bottom.",
+       "2": "The question asks for a time."
+      }
+     }
+    },
+    "model": "Start with 90 L. Multiply by 1 min / 15 L. The answer is in minutes."
+   }
+  }
+ ]
+}
