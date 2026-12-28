@@ -1,0 +1,67 @@
+{
+ "topic": "nucleus-binding-energy",
+ "hook": "Take a helium nucleus apart and weigh the pieces. They weigh almost 1% more than the nucleus did. Nothing was added but energy. That small difference is what makes the Sun shine.",
+ "prereq": [
+  {
+   "q": "A system gives off the energy Δ<i>E</i>. What happens to its mass?",
+   "options": [
+    "It falls by Δ<i>E</i>/<i>c</i>²",
+    "It stays the same",
+    "It falls by Δ<i>E</i>/<i>c</i>"
+   ],
+   "correct": 0,
+   "why": "Building a nucleus gives off energy, so the nucleus is lighter than its parts.",
+   "review": "relativistic-energy"
+  },
+  {
+   "q": "Two protons are brought to half their distance. How does the force between them change?",
+   "options": [
+    "It becomes four times as strong",
+    "It becomes twice as strong",
+    "It becomes half as strong"
+   ],
+   "correct": 0,
+   "why": "Coulomb’s law: 1/<i>r</i>². In a nucleus the distances are tiny and the force is huge.",
+   "review": "coulombs-law"
+  }
+ ],
+ "figure": {
+  "figure": "nucleus-binding-energy-curve",
+  "caption": "The curve that explains stars, reactors and the age of the elements."
+ },
+ "chain": [
+  {
+   "cause": "Nucleons come within a few femtometers of each other",
+   "effect": "the strong nuclear force pulls them together"
+  },
+  {
+   "cause": "Energy leaves as the nucleus forms",
+   "effect": "its mass is smaller than the mass of its parts"
+  },
+  {
+   "cause": "Nuclei near iron have the most binding energy per nucleon",
+   "effect": "joining light nuclei or splitting heavy ones frees energy"
+  }
+ ],
+ "ideas": [
+  "<b>Notation:</b> <sup>56</sup><sub>26</sub>Fe has <i>A</i> = 56 nucleons, <i>Z</i> = 26 protons and 30 neutrons.",
+  "<b>Size:</b> $R = (1.2\\ \\text{fm})A^{1/3}$, so all nuclei have about the same density.",
+  "<b>Mass defect:</b> $\\Delta m = Zm_{\\text{H}} + (A - Z)m_n - m_{\\text{atom}}$.",
+  "<b>Binding energy:</b> $E = \\Delta m \\times 931.5$ MeV/u. Divide by <i>A</i> to compare nuclei."
+ ],
+ "misconception": {
+  "wrong": "Binding energy is energy stored in the nucleus that comes out when it breaks.",
+  "right": "It is the energy you must <i>put in</i> to break the nucleus into single nucleons. It is energy that the nucleus has already given away."
+ },
+ "check": [
+  "cph-nucleus-binding-energy-1",
+  "cph-nucleus-binding-energy-2",
+  "cph-nucleus-binding-energy-3",
+  "cph-nucleus-binding-energy-5",
+  "cph-nucleus-binding-energy-6",
+  "cph-nucleus-binding-energy-8",
+  "cph-nucleus-binding-energy-10",
+  "cph-nucleus-binding-energy-17"
+ ],
+ "summary": "A nucleus is a tiny, very dense cluster of protons and neutrons, held by the strong nuclear force against electric repulsion. It has less mass than its parts, and the missing mass is its binding energy. For each nucleon this energy is largest near iron. So energy is set free when light nuclei join and when heavy ones split."
+}

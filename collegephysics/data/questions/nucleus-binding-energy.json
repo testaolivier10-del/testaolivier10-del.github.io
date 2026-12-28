@@ -1,0 +1,933 @@
+{
+ "stimuli": {
+  "nucleus-binding-energy-s1": {
+   "kind": "quantitative",
+   "title": "Weighing nuclei",
+   "text": "The table gives atomic masses. A neutral atom contains its electrons, so use hydrogen atoms in place of bare protons, and the electrons cancel. One u is worth 931.5 MeV.",
+   "source": "Atomic Mass Evaluation 2020, rounded",
+   "table": {
+    "caption": "Weighing nuclei",
+    "cols": [
+     "Atom",
+     "Mass (u)"
+    ],
+    "rows": [
+     [
+      "Hydrogen-1",
+      "1.007825"
+     ],
+     [
+      "Neutron",
+      "1.008665"
+     ],
+     [
+      "<sup>56</sup>Fe (<i>Z</i> = 26)",
+      "55.934936"
+     ],
+     [
+      "<sup>235</sup>U (<i>Z</i> = 92)",
+      "235.043930"
+     ]
+    ]
+   }
+  },
+  "nucleus-binding-energy-s2": {
+   "kind": "quantitative",
+   "title": "How large are nuclei?",
+   "text": "Fast electrons that scatter from nuclei show how large the nuclei are. The table gives results for four nuclei.",
+   "invented": true,
+   "table": {
+    "caption": "How large are nuclei? (invented data for practice)",
+    "cols": [
+     "Mass number <i>A</i>",
+     "Radius (fm)"
+    ],
+    "rows": [
+     [
+      "27",
+      "3.6"
+     ],
+     [
+      "64",
+      "4.8"
+     ],
+     [
+      "125",
+      "6.0"
+     ],
+     [
+      "216",
+      "7.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-nucleus-binding-energy-1",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do all atoms of one element have in common?",
+   "options": [
+    "The number of neutrons in the nucleus",
+    "The total number of protons and neutrons",
+    "The number of protons in the nucleus",
+    "The mass of the nucleus in atomic mass units"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>Z</i> names the element.",
+    "options": [
+     "Isotopes of one element differ in exactly this number.",
+     "That is the mass number, which differs between isotopes.",
+     "Right: that number is the atomic number <i>Z</i>.",
+     "Isotopes have different masses."
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-2",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass defect of <sup>56</sup>Fe, in u?",
+   "stimulus": "nucleus-binding-energy-s1",
+   "why": {
+    "correct": "$26(1.007825) + 30(1.008665) = 26.203450 + 30.259950 = 56.463400$ u. $\\Delta m = 56.463400 - 55.934936 = 0.528464$ u."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          26,
+          1.007825
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          1.008665
+         ]
+        }
+       ]
+      },
+      55.934936
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            26,
+            1.007825
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            56,
+            1.008665
+           ]
+          }
+         ]
+        },
+        55.934936
+       ]
+      },
+      "why": "56 counts protons and neutrons together. There are 56 − 26 = 30 neutrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-3",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the binding energy per nucleon of <sup>56</sup>Fe, in MeV?",
+   "stimulus": "nucleus-binding-energy-s1",
+   "why": {
+    "correct": "$E = (0.528464\\ \\text{u})(931.5\\ \\text{MeV/u}) = 492.3$ MeV. For each of the 56 nucleons: $\\frac{492.3}{56} = 8.79$ MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.528464,
+        931.5
+       ]
+      },
+      56
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "units": [
+     "MeV/nucleon"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.528464,
+        931.5
+       ]
+      },
+      "why": "That is the energy for the whole nucleus. Divide by 56."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.528464,
+          931.5
+         ]
+        },
+        26
+       ]
+      },
+      "why": "Divide by all nucleons, neutrons too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-4",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the binding energy per nucleon of <sup>235</sup>U, in MeV?",
+   "stimulus": "nucleus-binding-energy-s1",
+   "why": {
+    "correct": "$92(1.007825) + 143(1.008665) - 235.043930 = 1.915065$ u, worth 1784 MeV. $\\frac{1784}{235} = 7.59$ MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              92,
+              1.007825
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              143,
+              1.008665
+             ]
+            }
+           ]
+          },
+          235.04393
+         ]
+        },
+        931.5
+       ]
+      },
+      235
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "units": [
+     "MeV/nucleon"
+    ],
+    "rel": 0.015,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                92,
+                1.007825
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                143,
+                1.008665
+               ]
+              }
+             ]
+            },
+            235.04393
+           ]
+          },
+          931.5
+         ]
+        },
+        92
+       ]
+      },
+      "why": "Divide by the 235 nucleons, not by the 92 protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-5",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two results say?",
+   "stimulus": "nucleus-binding-energy-s1",
+   "options": [
+    "Uranium has the larger total binding energy, so it is the more tightly bound and the more stable of the two",
+    "A nucleon is more tightly bound in iron, so splitting uranium into medium nuclei frees energy",
+    "A nucleon is more tightly bound in uranium, so joining iron nuclei frees energy",
+    "Both are equally stable, since the values per nucleon are close"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Energy is freed when nucleons move to a place higher on the curve.",
+    "options": [
+     "The total is larger because it has more nucleons. Compare the value for each nucleon.",
+     "Right: tighter binding means less mass, and the lost mass leaves as energy.",
+     "7.59 is less than 8.79 MeV, so it costs energy.",
+     "A difference of 1.2 MeV for each of 235 nucleons is 280 MeV."
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-6",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The radius follows <i>R</i> = <i>r</i><sub>0</sub><i>A</i><sup>1/3</sup>. What is <i>r</i><sub>0</sub>, in fm?",
+   "stimulus": "nucleus-binding-energy-s2",
+   "why": {
+    "correct": "$64^{1/3} = 4$, so $r_0 = \\frac{4.8\\ \\text{fm}}{4} = 1.2$ fm. The other rows give the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.8,
+      {
+       "fn": "pow",
+       "args": [
+        64,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "fm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.8,
+        64
+       ]
+      },
+      "why": "Take the cube root of <i>A</i> first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-7",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What radius does the rule give for a nucleus with <i>A</i> = 200, in fm?",
+   "stimulus": "nucleus-binding-energy-s2",
+   "why": {
+    "correct": "$200^{1/3} = 5.85$. $R = (1.2\\ \\text{fm})(5.85) = 7.0$ fm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      {
+       "fn": "pow",
+       "args": [
+        200,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "fm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        {
+         "fn": "sqrt",
+         "args": [
+          200
+         ]
+        }
+       ]
+      },
+      "why": "Use the cube root, not the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-8",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this rule say about the density of nuclei?",
+   "stimulus": "nucleus-binding-energy-s2",
+   "options": [
+    "It is larger for heavy nuclei, since more nucleons press together",
+    "It is the same for all: the volume grows in step with the number of nucleons",
+    "It is smaller for heavy nuclei, since the protons push each other apart",
+    "Nothing, since the table lists radii and gives no masses of the nuclei"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nucleons are packed like marbles in a bag. Each touches just its neighbors.",
+    "options": [
+     "The volume grows just as fast as the mass.",
+     "Right: <i>R</i>³ is proportional to <i>A</i>.",
+     "The radius would then grow faster than the cube root of <i>A</i>.",
+     "The mass is close to <i>A</i> times 1 u for any nucleus."
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-9",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is this density, in units of 10<sup>17</sup> kg/m³? (1 u = 1.66 × 10<sup>−27</sup> kg)",
+   "stimulus": "nucleus-binding-energy-s2",
+   "why": {
+    "correct": "For each nucleon: $\\frac{1.66 \\times 10^{-27}\\ \\text{kg}}{\\frac{4}{3}\\pi(1.2 \\times 10^{-15}\\ \\text{m})^3} = \\frac{1.66 \\times 10^{-27}}{7.24 \\times 10^{-45}} = 2.3 \\times 10^{17}$ kg/m³. A grain of sand with this density would weigh as much as a large ship."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.66e-27,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              4,
+              3
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            1.2e-15,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1e+17
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.66e-27,
+          {
+           "fn": "pow",
+           "args": [
+            1.2e-15,
+            3
+           ]
+          }
+         ]
+        },
+        1e+17
+       ]
+      },
+      "why": "The volume of a sphere is (4/3)π<i>r</i>³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-10",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Technetium-99 is the most used nucleus in medical scans. Technetium has the atomic number 43. How many neutrons does this nucleus have?",
+   "why": {
+    "correct": "$A - Z = 99 - 43 = 56$ neutrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      99,
+      43
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 99,
+      "why": "99 is the mass number: protons and neutrons together."
+     },
+     {
+      "value": 142,
+      "why": "Subtract the protons from the mass number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-11",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two protons in a nucleus are 2.0 fm apart. How strongly do their charges push them apart, in newtons? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C², <i>e</i> = 1.60 × 10<sup>−19</sup> C)",
+   "why": {
+    "correct": "$F = \\frac{ke^2}{r^2} = \\frac{(8.99 \\times 10^{9})(1.60 \\times 10^{-19})^2}{(2.0 \\times 10^{-15})^2} = 58$ N. That is the weight of a 6 kg object, acting on one proton. A much stronger force must hold them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8990000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          1.6e-19,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2e-15,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          {
+           "fn": "pow",
+           "args": [
+            1.6e-19,
+            2
+           ]
+          }
+         ]
+        },
+        2e-15
+       ]
+      },
+      "why": "Square the distance in Coulomb’s law."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-12",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much energy does it take to pull one neutron out of <sup>13</sup>C, in MeV? Atomic masses: <sup>13</sup>C 13.003355 u, <sup>12</sup>C 12.000000 u, neutron 1.008665 u.",
+   "why": {
+    "correct": "After: $12.000000 + 1.008665 = 13.008665$ u. That is $0.005310$ u more than before. $(0.005310)(931.5) = 4.95$ MeV must be supplied."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          12,
+          1.008665
+         ]
+        },
+        13.003355
+       ]
+      },
+      931.5
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          13.003355,
+          12
+         ]
+        },
+        931.5
+       ]
+      },
+      "why": "The neutron still has its own mass afterward. Add 1.008665 u to the side of the parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-13",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The atomic mass of <sup>4</sup>He is 4.002603 u. Use 1.007825 u for hydrogen, 1.008665 u for the neutron and 931.5 MeV for each u. Write the setup for the binding energy in MeV. Then give the number.",
+   "why": {
+    "correct": "$\\Delta m = 2.015650 + 2.017330 - 4.002603 = 0.030377$ u. $E = (0.030377)(931.5) = 28.3$ MeV, or 7.07 MeV for each nucleon."
+   },
+   "setup": {
+    "answer": "(2 * 1.007825 + 2 * 1.008665 - 4.002603) * 931.5",
+    "mistakes": [
+     {
+      "expr": "(2 * 1.007825 + 4 * 1.008665 - 4.002603) * 931.5",
+      "why": "Helium-4 has 4 nucleons in all, so 2 neutrons."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             1.007825
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             1.008665
+            ]
+           }
+          ]
+         },
+         4.002603
+        ]
+       },
+       931.5
+      ]
+     },
+     "prob": false,
+     "unit": "MeV",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-14",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Light stable nuclei have about as many neutrons as protons. Why does lead need 126 neutrons for its 82 protons?",
+   "options": [
+    "Neutrons carry a negative charge that cancels the protons",
+    "Neutrons are smaller and lighter than protons, so more of them fit in",
+    "Neutrons keep the electrons of the atom from falling in",
+    "Neutrons add attraction without adding electric repulsion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repulsion adds up over the whole nucleus. Attraction does not.",
+    "options": [
+     "Neutrons have no charge.",
+     "A neutron is slightly heavier than a proton.",
+     "Quantum physics does that, with or without neutrons.",
+     "Right: each proton repels all others, while the strong force reaches just the neighbors."
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-15",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much energy would be set free if one nucleus with <i>A</i> = 158 and 8.20 MeV per nucleon split into two nuclei with <i>A</i> = 79 and 8.70 MeV per nucleon, in MeV?",
+   "why": {
+    "correct": "Each of the 158 nucleons becomes more tightly bound by $8.70 - 8.20 = 0.50$ MeV. $158(0.50) = 79$ MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      158,
+      {
+       "fn": "sub",
+       "args": [
+        8.7,
+        8.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        79,
+        {
+         "fn": "sub",
+         "args": [
+          8.7,
+          8.2
+         ]
+        }
+       ]
+      },
+      "why": "Both new nuclei count: 158 nucleons in all."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.7,
+        8.2
+       ]
+      },
+      "why": "That is the gain for one nucleon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-16",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A neutral atom of carbon-12 gets one more neutron in its nucleus. What changes?",
+   "options": [
+    "It becomes nitrogen, since the mass number is now 13",
+    "It is a heavier isotope with the same chemistry",
+    "It becomes an ion, since the nucleus has a new particle",
+    "It needs one more electron to stay neutral"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carbon-13 makes up about 1% of all natural carbon, in your body too.",
+    "options": [
+     "The element follows from the number of protons.",
+     "Right: the 6 protons and 6 electrons stay as they were.",
+     "A neutron has no charge.",
+     "Neutrons do not have to be balanced by electrons."
+    ]
+   }
+  },
+  {
+   "id": "cph-nucleus-binding-energy-17",
+   "unit": "atomic-nuclear",
+   "topic": "nucleus-binding-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the strong nuclear force are right? Select all that apply.",
+   "options": [
+    "It fades to almost nothing beyond a few femtometers",
+    "It pulls on neutrons and on protons",
+    "It holds the electrons in the atom",
+    "It is weaker than the electric force between two protons that touch"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Short reach, great strength, no matter which nucleon.",
+    "options": [
+     "Right: that is why two nuclei far apart just repel.",
+     "Right: both kinds of nucleon feel it about equally.",
+     "That is the electric force.",
+     "Then no nucleus with two protons could exist."
+    ]
+   }
+  }
+ ]
+}
