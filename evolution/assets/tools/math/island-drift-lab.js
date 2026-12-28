@@ -178,6 +178,12 @@
     },
     make: function(r){
       for(;;){
+        if(r() < 0.35){ // the six islands: as few visitors as will do
+          var Nq = r.pick(NS), vi = r.int(1, VS.length - 1), Fq = +f2(longRun(Nq, VS[vi])), Fp = vi > 1 ? +f2(longRun(Nq, VS[vi - 1])) : 0.6, lim = r.int(Math.round(100 * Fq), Math.round(100 * Fp) - 1) / 100, sN = r.pick(NS);
+          return base('make', { topic: T0, on: 'map', few: true, N: Nq, lim: lim, way: { N: Nq, V: VS[vi] }, ways: 1, start: { N: sN, V: 0 }, key: lim, practice: '6', level: 'analyze', diff: 3, text: 'Each island has <b>' + Nq + '</b> butterflies. Keep the long-run ' + F + ' at <b>' + f2(lim) + '</b> or below, with <b>as few visitors</b> as you can.', todo: 'Set both knobs, then press Check.',
+            hints: ['Set the size first. Then add visitors step by step and read the long-run mark.', 'For many islands the rule is 1 / (4Nm + 1). Six small islands settle a little higher or lower, so trust the mark.'],
+            solution: ['With ' + Nq + ' butterflies the long-run value is ' + VS.slice(1).map(function(V){ return f2(longRun(Nq, V)) + ' (' + visN(V) + ')'; }).join(', ') + '.', 'The first one at ' + f2(lim) + ' or below: ' + (VS[vi] === 0.5 ? 'one visitor every second generation' : VS[vi] + (VS[vi] === 1 ? ' visitor' : ' visitors') + ' each generation') + '. The islands stay this much alike because visitors undo drift.'] });
+        }
         if(r() < 0.25){ // the six islands: the same share of visitors, with the highest or the lowest FST
           var m = r.pick([0.05, 0.1, 0.2, 0.4]), hi = r() < 0.5, ways = []; NS.forEach(function(N){ VS.forEach(function(V){ if(V && Math.abs(V / N - m) < 1e-9) ways.push({ N: N, V: V }); }); });
           var way = ways.reduce(function(a, b){ return (hi ? a.V < b.V : a.V > b.V) ? a : b; }), one = Math.round(1 / m);
@@ -200,6 +206,10 @@
   function readNum(raw){ var s = String(raw == null ? '' : raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/^(fst|f|hs|ht|m|nm|t)=/i, ''); if(!s) return null; var pc = /%$/.test(s); if(pc) s = s.slice(0, -1); s = /^\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'); if(/^[+-]?\d+\/\d+$/.test(s)){ var q = s.split('/'); return q[0] / q[1]; } return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? +s / (pc ? 100 : 1) : NaN; }
   var LAST = { fst: 'Not yet. Average 2pq over the islands, and separately find 2pq from the average frequency.', net: 'Not yet. Compare two numbers: each island on its own, and one mixed population.', flow: 'Not yet. Use FST = 1 / (4Nm + 1), where Nm is the number of visitors.', time: 'Not yet. Each generation keeps 1 − 1/(2N) of what is left.' };
   function check(p, a){
+    if(p.type === 'make' && p.few){
+      if(a.N !== p.N) return { ok: false, why: ['Each island needs ' + p.N + ' butterflies. Now it has ' + a.N + '.'] }; if(a.V === p.way.V) return { ok: true, why: [] };
+      return { ok: false, why: [a.V < p.way.V ? (a.V ? 'The long-run value is about ' + f2(longRun(a.N, a.V)) : 'With no visitors it heads for 1') + '. That is above ' + f2(p.lim) + ', so you need more visitors.' : 'That is low enough, but fewer visitors would do.'] };
+    }
     if(p.type === 'make'){
       if(p.on === 'map'){ var sh = a.V / a.N; if(Math.abs(sh - p.m) > 1e-9) return { ok: false, why: ['Now ' + visN(a.V) + ' of ' + a.N + ' is a visitor, which is ' + M.fmt(100 * sh, 2) + '%. You want ' + M.fmt(100 * p.m, 2) + '%.'] }; return a.V === p.way.V ? { ok: true, why: [] } : { ok: false, why: ['The share is right. There is another setting with the same share and ' + (p.hi ? 'fewer' : 'more') + ' visitors.'] }; }
       var n = net(a.a, a.b); if(Math.abs(n.s.mean - p.mean) > 1e-9) return { ok: false, why: ['Orange is at ' + n2(n.s.mean) + ' in the whole net. You want ' + n2(p.mean) + '.'] };

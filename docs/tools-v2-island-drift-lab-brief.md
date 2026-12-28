@@ -1,8 +1,8 @@
 # Tools v2: Evolution Island Drift Lab (brief and build notes)
 
 Status file for `evolution/tools/island-drift-lab.html` (Chapter 7, topic population-structure-fst, Premium).
-Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-beak-selection-lab-brief.md`. Built 2026-12-28; waiting for the
-independent review.
+Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-beak-selection-lab-brief.md`. Built 2026-12-28;
+independent review 2026-12-28: **PASS** (see Review).
 
 ## The one main idea
 **Drift pulls populations apart. Gene flow holds them together. Color never matters here.**
@@ -53,8 +53,19 @@ Make it happen (on the picture). Different ones in 1500 draws: at least 900, 400
   390 dark, reduced motion at 390; 320, 768, 844 by 390, 1024 and 1920 for layout. No page errors, no sideways scroll.
 
 ## Open
-- No real phone, screen reader or student. Not put beside the flagship page.
-- At 390 the first cue covers the Visitors knob until the first tap.
+- No real phone, screen reader or student.
+
+## Review (2026-12-28, independent)
+**PASS.** Checked:
+- Model rewritten from scratch with another random source: FST after 40 generations agrees with the exact values at all 20 settings (largest gap
+  0.015, sampling noise). 1500 problems of each of fst, flow and time solved again from their text alone: no miss.
+- Used at 390, 768, 1024 and 1440, light and dark, and 844 by 390: both knobs and both net knobs dragged to the ends, Play to 40, every problem type
+  wrong then right, reduced motion. Beside the flagship (Premium answered as on, in the test only) the picture is at its level.
+Fixed: at 1024 and 768 "all blue" and "all orange" ran into each other and off the picture; the phone cue is short and leaves most of the Visitors
+knob free; "orange share" no longer lies under the lines; "Make it happen" had 53 different goals and now has about 250 (new: a limit on the
+long-run FST with as few visitors as possible).
+Rule 10: parts a to d read as honest (what was not played or did not load is said). The three outside tools were not opened again, so what is said
+about them, and the Andrews 2012 numbers, rest on the builder's reading.
 
 ## Files
 `evolution/assets/tools/island-drift-lab.js`, `.css`, `math/island-drift-lab.js` (`EvoMath.islandDriftLab`), `evolution/data/tools/island-drift-lab.json`,

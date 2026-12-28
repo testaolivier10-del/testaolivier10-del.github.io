@@ -38,7 +38,7 @@ export function recheck(p, w, errs) {
     if (p.options.length !== 4 || new Set(p.options.map(o => o.t)).size !== 4) bad('not four different options');
     for (const o of p.options) { const g = X.check(p, o.key); if (g.ok !== (o.key === p.answer)) bad('graded wrong'); if (!g.ok && !g.why[0]) bad(`no reason for ${o.key}`); } if (!X.check(p, null).blank) bad('no answer is graded');
   } else if (p.type === 'make') {
-    const g = p.goal, ok = (f, c) => { const q = harvestOf(X, f, c); if (g.kind === 'ys') return near(20 + q.R, g.ys, 0.06); if (g.kind === 'SR') return near(q.S, g.S, 0.06) && near(q.R, g.R, 0.06); return f === g.f && q.R >= g.R - 0.005 && (c === 0 || harvestOf(X, f, c - 1).R < g.R - 0.005); };
+    const g = p.goal, ok = (f, c) => { const q = harvestOf(X, f, c); if (g.kind === 'ys') return near(20 + q.R, g.ys, 0.06); if (g.kind === 'SR') return near(q.S, g.S, 0.06) && near(q.R, g.R, 0.06); if (g.kind === 'patch') return c === g.c && q.R >= g.R - 0.005 && (f === 4 || harvestOf(X, f + 1, c).R < g.R + 0.005); return f === g.f && q.R >= g.R - 0.005 && (c === 0 || harvestOf(X, f, c - 1).R < g.R - 0.005); };
     let n = 0; for (let f = 0; f < 5; f++) for (let c = 0; c < 5; c++) { const v = X.check(p, { f, c }); if (v.ok && !ok(f, c)) bad(`${f} ${c} passes and should not`); if (!v.ok && !v.why[0]) bad('no reason'); n += v.ok; } if (n !== p.ways || !n) bad(`${n} ways, says ${p.ways}`); if (!X.check(p, p.way).ok) bad('the shown answer misses'); if (X.check(p, p.start).ok) bad('the start already does it');
   } else bad('unknown type');
 }

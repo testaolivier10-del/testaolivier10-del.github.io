@@ -81,3 +81,7 @@
 - Web searches ran out during this review. Most data sets of the three chapters were never searched for originality; the lists are in the three accuracy reports.
 - `viscosity-poiseuille` set 3: 85 mmHg where the smallest arteries begin is credited to Guyton but was not seen there. Check the figure in the book. No key changes.
 - `frq-statics-elasticity-hip-cane` (rewritten) and `levers-in-body` on lifting: a person with clinical training should read them once.
+
+## Evolution tools: Breeder Lab and Island Drift Lab (review, 2026-12-28)
+- Unconfirmed: that human height has a heritability of about 0.8 and rose over the last 150 years. No source was read, so the question now uses invented pumpkins.
+- Unread: the two sources first planned for Breeder Lab (Hancock thesis, core.ac.uk 196547199; Hiramatsu and Garland 2016). Nothing on screen rests on them.

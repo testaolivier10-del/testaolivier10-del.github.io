@@ -1,8 +1,8 @@
 # Tools v2: Evolution Breeder Lab (brief and build notes)
 
 Status file for `evolution/tools/breeder-lab.html` (Chapter 8, topic breeders-equation, Premium).
-Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-beak-selection-lab-brief.md`. Built 2026-12-28; waiting for the
-independent review.
+Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-beak-selection-lab-brief.md`. Built 2026-12-28;
+independent review 2026-12-28: **PASS** (see Review).
 
 ## The one main idea
 **You choose the parents. The slope of young on parents decides how much of your selection you keep.**
@@ -46,8 +46,7 @@ happen (on the picture). Different ones in 1500 draws: at least 1000, 200, 900, 
 - h² = VA / VP with VA = 4 kg² and soil variance 0, 1, 2.7, 6 or 16. The 40 pairs are dealt so that the slope is h² and the kept pairs'
   young lie on the line at all 25 settings (within 0.01 kg, counted pair by pair). Real data would scatter; said behind "?".
 - Generations: over 250 starts the gain is within 6% of h² × S for each strictness. The shown start (seed 4) was picked by a rule: closest to the average of 60 runs.
-- All numbers and pumpkins are invented. The maize line behind "?" is the notes' own fact. "Explain it" uses the usual textbook values for human
-  height (heritability about 0.8, rise over 150 years); not checked against a source here.
+- All numbers and pumpkins are invented. The maize line behind "?" is the notes' own fact. No question uses real human data.
 
 ## Checks run (2026-12-28)
 - 300 problems of each type solved again another way. This caught a wrong picture (points at twice the slope when one parent is chosen), now fixed.
@@ -55,8 +54,20 @@ happen (on the picture). Different ones in 1500 draws: at least 1000, 200, 900, 
   motion at 390 and 1920; 320, 768, 844 by 390 and 1024 for layout. No page errors, no sideways scroll.
 
 ## Open
-- The two planned sources (above). The human height values want a source.
-- No real phone, screen reader or student. Not put beside the flagship page.
+- The two planned sources (above) are still unread; also in `docs/college-science-needs-author.md`.
+- No real phone, screen reader or student.
+
+## Review (2026-12-28, independent)
+**PASS.** Checked:
+- Slope, S and R counted again from the 40 pairs at every field and fence: slope equals h² (within 0.0001), R equals h² × S. 1500 problems each of
+  next, slope, real, var and plan (parents asked) solved again from their text alone: no miss.
+- Used at 390, 768, 1024 and 1440, light and dark, and 844 by 390: fence and field dragged to the ends, both films, every problem type wrong then right.
+  Beside the flagship (Premium answered as on, in the test only) the picture is at its level.
+Fixed: the human height question had numbers without a source and is now an invented village of pumpkins; one feedback line leaned on an unsourced
+fact and was reworded; on a phone the fence knob touched the field knob, the S label hid its own arrow and the slope label sat behind the fence; the
+"chosen parents" label hid a number in Realized heritability; "Make it happen" had 55 different goals and now has about 80 (new: the patchiest
+field that still gains enough).
+Rule 10: parts a to d read as honest. The two outside tools were not opened again, and Batzli 2014 was not reread: both rest on the builder's reading.
 
 ## Files
 `evolution/assets/tools/breeder-lab.js`, `.css`, `math/breeder-lab.js` (`EvoMath.breederLab`), `evolution/data/tools/breeder-lab.json`,

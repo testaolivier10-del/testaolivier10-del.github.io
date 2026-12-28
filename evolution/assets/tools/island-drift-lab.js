@@ -97,9 +97,10 @@
       G = g; bg = null; SPR = {}; place(); place2(); paint();
     }
     function grid(g, n, box, cols, rows){ var cw = (box[2] - box[0]) / cols, ch = (box[3] - box[1]) / rows; g.pill = Math.min(24, ch * 0.2); for(var i = 0; i < n; i++){ var rx = Math.min(cw * 0.46, (ch - g.pill) * 1.15), ry = Math.min((ch - g.pill) * 0.46, rx * 0.8); g.isl.push({ x: box[0] + cw * (i % cols + 0.5), y: box[1] + ch * Math.floor(i / cols) + (ch - g.pill) / 2, rx: rx, ry: ry, yl: box[1] + ch * Math.floor(i / cols) + (ch - g.pill) / 2 + ry + g.pill * 0.28 }); } }
+    function halfTrack(){ return G.nar ? Math.min(G.W * 0.19, 150) * 0.85 : Math.min((Math.min(G.W * 0.19, 150) + 20) * 0.9, G.W / 4 - 104); } // room for the words at both ends
     function place(){
       if(!G) return; if(G.xV){ kV.place([G.xV[0], G.yV, G.xV[1], G.yV]); kN.place([G.xN[0], G.yN, G.xN[1], G.yN]); }
-      if(G.net){ [kA, kB].forEach(function(k, i){ var I = G.isl[i], w = Math.min(G.W * 0.19, 150) + (G.nar ? 0 : 20); k.place([I.x - w * (G.nar ? 0.85 : 0.9), G.yP, I.x + w * (G.nar ? 0.85 : 0.9), G.yP]); }); }
+      if(G.net){ [kA, kB].forEach(function(k, i){ var I = G.isl[i], w = halfTrack(); k.place([I.x - w, G.yP, I.x + w, G.yP]); }); }
       [cue, cue2].forEach(function(c){ if(c.active()) c.place(); });
     }
 
@@ -221,7 +222,7 @@
     function lanes(c){
       var n = G.nar, st = S.st, px = n ? 13.5 : 15.5;
       if(st.kind === 'map'){ var side = n ? 'left' : 'right', x = n ? 10 : G.xV[0] - 26; text(c, 'Visitors: ' + X.visWord(st.V), n ? 10 : x, G.yV - (n ? 25 : 0), px, '#4E1C70', side, 900); text(c, 'On each island: ' + st.N + ' butterflies', n ? 10 : x, G.yN - (n ? 25 : 0), px, DRI, side, 900); }
-      else if(st.kind === 'net') [st.a, st.b].forEach(function(v, i){ var I = G.isl[i]; if(n) return; text(c, 'all blue', I.x - 172 - 24, G.yP, 13, '#143A78', 'right', 800); text(c, 'all orange', I.x + 172 + 24, G.yP, 13, '#8A3F00', 'left', 800); });
+      else if(st.kind === 'net') [st.a, st.b].forEach(function(v, i){ var I = G.isl[i]; if(n) return; text(c, 'all blue', I.x - halfTrack() - 30, G.yP, 13, '#143A78', 'right', 800); text(c, 'all orange', I.x + halfTrack() + 30, G.yP, 13, '#8A3F00', 'left', 800); });
     }
     function panel(c, ps){
       var b = G.pan, st = S.st, n = G.nar, F = X.stats(ps).F, x0 = b[0] + (n ? 12 : 24), x1 = b[0] + b[2] - (n ? 14 : 26), y = b[1] + (G.side ? 30 : 16), px = n ? 14 : 17, L = X.longRun(st.N, st.V), i, a;
@@ -232,7 +233,7 @@
         var top = gy + (n ? 40 : 58), bot = b[1] + b[3] - (n ? 20 : 34), gx0 = x0 + (n ? 24 : 34), gx1 = x1 - (n ? 58 : 72), Y = function(v){ return mix(bot, top, v); }, XX = function(g){ return mix(gx0, gx1, g / X.GENS); }; if(bot - top < 40) return;
         var g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(255,194,122,.6)'); g.addColorStop(1, 'rgba(176,205,245,.6)'); c.fillStyle = g; c.fillRect(gx0, top - 4, gx1 - gx0, bot - top + 8);
         [0, 0.5, 1].forEach(function(v){ c.strokeStyle = 'rgba(40,60,60,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx0, Y(v)); c.lineTo(gx1, Y(v)); c.stroke(); text(c, String(v), gx0 - 6, Y(v), n ? 11.5 : 13, INK, 'right', 800, false); });
-        text(c, 'orange share', gx0 + 5, top + (n ? 6 : 9), n ? 11.5 : 13, '#7A3A05', 'left', 800, false); (gx1 - gx0 < 190 ? [0, 40] : [0, 20, 40]).forEach(function(v){ text(c, String(v), XX(v), bot + (n ? 12 : 16), n ? 11.5 : 13, INK, 'center', 800, false); }); text(c, 'generations', gx1 - gx0 < 190 ? XX(20) : XX(10), bot + (n ? 12 : 16), n ? 11.5 : 13, INK, 'center', 700, false);
+        text(c, 'orange share', gx0, top - (n ? 11 : 15), n ? 11.5 : 13, '#7A3A05', 'left', 800, false); (gx1 - gx0 < 190 ? [0, 40] : [0, 20, 40]).forEach(function(v){ text(c, String(v), XX(v), bot + (n ? 12 : 16), n ? 11.5 : 13, INK, 'center', 800, false); }); text(c, 'generations', gx1 - gx0 < 190 ? XX(20) : XX(10), bot + (n ? 12 : 16), n ? 11.5 : 13, INK, 'center', 700, false);
         var H = st.hist || [], k = H.length - 1, frac = run.ph === 'birth' ? clamp((now0 - run.t) / run.dur, 0, 1) : 0, ends = []; c.lineJoin = 'round';
         for(i = 0; i < 6; i++){ c.beginPath(); H.forEach(function(h, j){ if(j) c.lineTo(XX(j), Y(h[i])); else c.moveTo(XX(0), Y(h[i])); }); if(run.ph === 'birth') c.lineTo(XX(k + frac), Y(ps[i])); c.lineWidth = n ? 2 : 2.6; c.strokeStyle = 'rgba(22,48,43,.72)'; c.stroke(); ends.push({ i: i, y: Y(run.ph === 'birth' ? ps[i] : H[k][i]) }); }
         ends.sort(function(p, q){ return p.y - q.y || p.i - q.i; }); var lastY = -99, col = 0, ex = XX(k + frac); var sz2 = n ? 13 : 15; ends.forEach(function(e){ if(e.y - lastY < sz2 - 1) col++; else { col = 0; lastY = e.y; } e.x = ex + 8 + col % 3 * sz2; e.yy = e.y; e.k = col; }); ends.forEach(function(e, j){ if(e.k > 2) e.yy += sz2 * (e.y > (top + bot) / 2 ? -1 : 1); }); ends.forEach(function(e){ c.beginPath(); c.arc(e.x, e.yy, n ? 6.5 : 7.5, 0, 7); c.fillStyle = INK; c.fill(); text(c, String(e.i + 1), e.x, e.yy + 0.5, n ? 10.5 : 12, '#fff', 'center', 900, false); });
@@ -261,8 +262,9 @@
     /* ---- cues, tour, "?" */
     function knobEl(d){ return d && d.el.querySelector('.tk2-knob'); }
     function atEl(n){ var r = n.getBoundingClientRect(), z = scene.getBoundingClientRect(), k = z.width / (G ? G.W : 1) || 1; return [(r.left + r.width / 2 - z.left) / k, (r.bottom - z.top) / k - 4]; }
-    var cue = K.cue(layer, { key: 'evo-isl-play', text: 'Press Play: chance at work', side: 'below', at: function(){ return atEl(bPlay); } });
-    var cue2 = K.cue(layer, { key: 'evo-isl-net', text: 'Drag to make the islands differ', side: 'below', at: function(){ return atEl(knobEl(kB)); } });
+    var PH = window.innerWidth < 600; // a phone: a short cue beside the Visitors knob, not on it
+    var cue = K.cue(layer, { key: 'evo-isl-play', text: PH ? 'Press Play' : 'Press Play: chance at work', side: 'below', at: function(){ var p = atEl(bPlay); return PH ? [p[0] + 50, p[1]] : p; } });
+    var cue2 = K.cue(layer, { key: 'evo-isl-net', text: PH ? 'Drag this' : 'Drag to make the islands differ', side: 'below', at: function(){ return atEl(knobEl(kB)); } });
     var tour = K.tour({ key: 'evo-isl', label: 'Show me how', steps: [
       { id: 'play', text: 'Nobody visits. Press Play and watch the islands go their own ways by chance.', target: function(){ return bPlay; } },
       { id: 'vis', text: 'Now let one visitor land on each island per generation. Press Play again: the islands stay much more alike.', target: function(){ return knobEl(kV); } },

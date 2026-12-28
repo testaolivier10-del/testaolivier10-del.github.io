@@ -82,7 +82,7 @@
       if(!force && G && G.W === W && G.H === H) return;
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
-      var nar = W < 620, stk = W < (S.st.kind === 'gens' ? 1130 : 860), st = S.st, on = knobsOn(), g = { W: W, H: H, nar: nar, stk: stk, on: on }, b0 = S.q ? 0 : stk ? 54 : 0, lane = on || st.kind === 'gens' ? b0 + (nar ? 60 : stk ? 74 : 58) : 12;
+      var nar = W < 620, stk = W < (S.st.kind === 'gens' ? 1130 : 860), st = S.st, on = knobsOn(), g = { W: W, H: H, nar: nar, stk: stk, on: on }, b0 = S.q ? 0 : stk ? 54 : 0, lane = on || st.kind === 'gens' ? b0 + (nar ? 70 : stk ? 74 : 58) : 12;
       g.yK = b0 + (stk ? 40 : 30); g.xK = stk ? [nar ? 34 : 216, W - 40] : [S.q ? 210 : Math.max(560, W * 0.5), W - 60];
       if(st.kind === 'field'){ var L = nar ? 92 : 206; g.lane = L; g.plot = { x0: L, x1: W - (nar ? 8 : 18), y0: lane + 34, y1: H - (nar ? 44 : 50), a: 11, b: nar ? 27 : 27.6, c: 15.6, d: 24.4 }; }
       else if(st.kind === 'plot'){ var P = st.pic, R = 2.35 * P.sd; g.plot = { x0: nar ? 46 : 70, x1: W - (nar ? 10 : 24), y0: nar ? 26 : 34, y1: H - (nar ? 42 : 52), a: P.m - R, b: P.m + R, c: P.m - R, d: P.m + R }; }
@@ -153,7 +153,7 @@
     }
     function slopeLine(c, b, mx, my, lab){ // the line of young on parents, over the whole field
       var p = G.plot, x0 = p.a, x1 = p.b, y = function(x){ return my + b * (x - mx); }; if(b > 0){ x0 = Math.max(p.a, mx + (p.c - my) / b); x1 = Math.min(p.b, mx + (p.d - my) / b); } line(c, fx(x0), fy(y(x0)), fx(x1), fy(y(x1)), 'rgba(255,255,255,.85)', 8); line(c, fx(x0), fy(y(x0)), fx(x1), fy(y(x1)), SLP, 4.5);
-      if(lab){ var q = mix(x0, x1, 0.9); chip(c, lab, fx(q), fy(y(q)) - (G.nar ? 22 : 26), SLP, 'center', true); }
+      if(lab){ var q = mix(x0, x1, 0.9); if(S.st.kind === 'field' && Math.abs(fx(q) - fx(V.fence)) < (G.nar ? 46 : 56)) q = mix(x0, x1, 0.32); /* off the fence */ chip(c, lab, fx(q), fy(y(q)) - (G.nar ? 22 : 26), SLP, 'center', true); }
     }
     function patch(c, x, y, sz, luck, al){ var t = clamp(luck / 4.2, -1, 1), col = t < 0 ? hex('#BD9058', '#F0E0B6', -t) : hex('#BD9058', '#4A2A12', t); c.save(); c.globalAlpha = al; c.beginPath(); c.ellipse(x, y + sz * 0.22, sz * 0.8, sz * 0.46, 0, 0, 7); c.fillStyle = col; c.fill(); c.restore(); }
     function paint(){
@@ -170,7 +170,7 @@
       // S along the ground, up to the line, across to the scale: R
       var hid = q && !q.done && !q.show; if(Math.abs(Z.S) > 0.04 && !hid){ var ys = fy(20 + Z.R), xx = fx(xs), yb = p.y1 - (n ? 13 : 16), g = film ? clamp(ft / 0.8, 0, 1) : 1, g2 = film ? clamp((ft - 0.8) / 0.6, 0, 1) : 1, g3 = film ? clamp((ft - 1.4) / 0.7, 0, 1) : 1;
         line(c, xx, yb, xx, mix(yb, ys, ease(g2)), SEL, 3, [3, 5]); if(g3 > 0) line(c, xx, ys, mix(xx, p.x0, ease(g3)), ys, YNG, 3, [3, 5]); arrow(c, fx(20), yb, mix(fx(20), xx, ease(g)), yb, SEL, 4.5); c.beginPath(); c.arc(xx, ys, n ? 5 : 6.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 3; c.strokeStyle = SLP; c.stroke();
-        chip(c, 'S ' + X.sg(Z.S), xx + 8, yb, SEL, 'left', true); if(showR){ var ax = p.x0 + (n ? 9 : 13); arrow(c, ax, fy(20), ax, ys, YNG, 4.5); chip(c, 'R ' + X.sg(Z.R), ax + 9, ys - (n ? 13 : 16), YNG, 'left', true); } }
+        if(xx + (n ? 70 : 88) > G.W) chip(c, 'S ' + X.sg(Z.S), fx(20) - 8, yb, SEL, 'right', true); else chip(c, 'S ' + X.sg(Z.S), xx + 8, yb, SEL, 'left', true); if(showR){ var ax = p.x0 + (n ? 9 : 13); arrow(c, ax, fy(20), ax, ys, YNG, 4.5); chip(c, 'R ' + X.sg(Z.R), ax + 9, ys - (n ? 13 : 16), YNG, 'left', true); } }
       // the fence
       var xf = fx(V.fence); for(i = 0; i * 30 < p.y1 - p.y0; i++){ c.fillStyle = '#8A5A2B'; rr(c, xf - 3.5, p.y0 + i * 30 - 2, 7, 26, 3); c.fill(); c.lineWidth = 1; c.strokeStyle = '#4F3112'; c.stroke(); } line(c, xf, p.y0 - 4, xf, p.y1, '#C08A4A', 2.5);
       if(film && film.kind === 'plant') seeds(c);
@@ -195,7 +195,7 @@
       axes(c, (P.xl || 'the parents') + ': ' + P.trait + (P.bare ? '' : ', ' + P.unit), P.bare ? 'their young' : 'their young, ' + P.unit, P.bare);
     }
     function rowsPic(c, P){ // generations side by side: the mean, and the parents chosen from it
-      var n = G.nar, W = G.W, H = G.H, all = [P.last]; P.rows.forEach(function(q){ all.push(q.m, q.s); }); var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.28, N = P.rows.length + 1, cw = (W - (n ? 10 : 40)) / N, X0 = function(i){ return (n ? 5 : 20) + cw * (i + 0.34); }, Yy = function(v){ return mix(H - (n ? 52 : 66), n ? 34 : 44, (v - lo + pad * 0.3) / (hi - lo + pad * 0.6)); };
+      var n = G.nar, W = G.W, H = G.H, all = [P.last]; P.rows.forEach(function(q){ all.push(q.m, q.s); }); var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.28, N = P.rows.length + 1, cw = (W - (n ? 10 : 40)) / N, X0 = function(i){ return (n ? 5 : 20) + cw * (i + 0.34); }, Yy = function(v){ return mix(H - (n ? 52 : 66), n ? 60 : 64, (v - lo + pad * 0.3) / (hi - lo + pad * 0.6)); };
       for(var i = 0; i < N; i++){ if(i % 2 === 0){ c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect((n ? 5 : 20) + cw * i, 0, cw, H - (n ? 28 : 36)); } text(c, (n ? 'gen. ' : 'generation ') + i, (n ? 5 : 20) + cw * (i + 0.5), H - (n ? 14 : 18), n ? 12.5 : 15, INK, 'center', 900); }
       P.rows.forEach(function(q, i){ var b = i + 1 < N - 1 ? P.rows[i + 1].m : P.last; line(c, X0(i), Yy(q.m), X0(i + 1), Yy(b), 'rgba(42,42,28,.45)', 3, [6, 5]); }); P.rows.forEach(function(q, i){ var x = X0(i), x2 = x + cw * 0.34; draw(c, P.org, x, Yy(q.m), n ? 30 : 50, 1, i); draw(c, P.org, x2, Yy(q.s), n ? 30 : 50, 1, i + 9); arrow(c, x2, Yy(q.m), x2, Yy(q.s) + (q.s > q.m ? 1 : -1) * (n ? 16 : 26), SEL, 4); chip(c, String(q.m), x, Yy(q.m) + (q.s > q.m ? 1 : -1) * (n ? 27 : 38), INK, 'center', false); chip(c, String(q.s), x2, Yy(q.s) - (q.s > q.m ? 1 : -1) * (n ? 25 : 38), SEL, 'center', true); });
       draw(c, P.org, X0(N - 1), Yy(P.last), n ? 30 : 50, 1, 5); chip(c, String(P.last), X0(N - 1), Yy(P.last) - (n ? 27 : 38), YNG, 'center', true); chip(c, n ? 'chosen parents' : 'chosen parents', n ? 6 : 14, n ? 13 : 18, SEL, 'left', true);

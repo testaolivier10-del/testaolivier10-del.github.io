@@ -53,6 +53,9 @@ export function recheck(p, w, errs) {
     if (p.on === 'net') {
       const ok = (a, b) => { const g = [a, b].map(x => 25 * 2 * (x / 5) * (1 - x / 5)), c = count([a / 5, b / 5]); return near(c.p, p.mean, 1e-9) && near(Math.round(50 * c.ht - g[0] - g[1]), p.miss); }; let n = 0;
       for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) { const g = X.check(p, { a, b }); if (g.ok !== ok(a, b)) bad(`${a} ${b} graded ${g.ok}`); if (!g.ok && !g.why[0]) bad('no reason'); n += g.ok; } if (n !== p.ways || !n) bad(`${n} ways, says ${p.ways}`); if (ok(p.start.a, p.start.b)) bad('the start already does it');
+    } else if (p.few) { // the fewest visitors that keep the settled value, as shown, at or below the limit
+      const val = V => { const e = X.expected(p.N, V, 1200); return +((e.at(-1).F + e.at(-2).F) / 2).toFixed(2); }, first = X.VS.filter(V => V && val(V) <= p.lim)[0]; if (first !== p.way.V) bad(`fewest visitors ${p.way.V}, solved ${first}`);
+      let n = 0; for (const N of X.NS) for (const V of X.VS) { const g = X.check(p, { N, V }); if (g.ok) n++; else if (!g.why[0]) bad('no reason'); } if (n !== 1 || !X.check(p, p.way).ok) bad(`${n} settings pass`); if (X.check(p, p.start).ok) bad('the start already does it');
     } else {
       let best = null; for (const N of X.NS) for (const V of X.VS) if (V && near(V / N, p.m)) { const f = X.longRun(N, V); if (!best || (p.hi ? f > best.f : f < best.f)) best = { N, V, f }; }
       if (!best || best.N !== p.way.N || best.V !== p.way.V) bad('not the best setting'); let n = 0; for (const N of X.NS) for (const V of X.VS) { const g = X.check(p, { N, V }); if (g.ok) n++; else if (!g.why[0]) bad('no reason'); } if (n !== 1 || !X.check(p, p.way).ok) bad(`${n} settings pass`); if (X.check(p, p.start).ok) bad('the start already does it');
