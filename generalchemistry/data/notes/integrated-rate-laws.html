@@ -1,0 +1,82 @@
+<p>A rate law tells you how fast a reaction goes at this moment. Often you want something else. How much will be left on Friday? When will it be down to a tenth? For that you need an equation with time in it.</p>
+
+<h2>Three equations</h2>
+
+<p>Each order has its own <b>integrated rate law</b>. [A]<sub>0</sub> is the concentration at time zero.</p>
+
+<table class="compare">
+<thead><tr><th>Order in A</th><th>Rate law</th><th>Integrated rate law</th><th>Straight plot</th><th>Slope</th></tr></thead>
+<tbody>
+<tr><th>Zero</th><td>rate = <i>k</i></td><td>[A] = [A]<sub>0</sub> − <i>k</i>@t</td><td>[A] against <i>t</i></td><td>−<i>k</i></td></tr>
+<tr><th>First</th><td>rate = <i>k</i>[A]</td><td>ln[A] = ln[A]<sub>0</sub> − <i>k</i>@t</td><td>ln[A] against <i>t</i></td><td>−<i>k</i></td></tr>
+<tr><th>Second</th><td>rate = <i>k</i>[A]<sup>2</sup></td><td>1/[A] = 1/[A]<sub>0</sub> + <i>k</i>@t</td><td>1/[A] against <i>t</i></td><td>+<i>k</i></td></tr>
+</tbody>
+</table>
+
+<p>Each one has the form of a straight line, <i>y</i> = <i>b</i> + <i>m</i>@x. That is what makes them useful for finding an order.</p>
+
+<figure id="fig-tegrated-rate-laws-lines" data-fig="integrated-rate-laws-lines"><figcaption>Three reactions, three straight lines. Look at what is on each vertical axis.</figcaption></figure>
+
+<p>"ln" is the natural log. To undo it, use <i>e</i> to that power: if ln <i>x</i> = −1.5, then <i>x</i> = <i>e</i><sup>−1.5</sup> = 0.22.</p>
+
+<h2>First order</h2>
+
+<p>First order is the most common case. It also has a handy form:</p>
+
+<p>$$\ln\left(\frac{[\text{A}]_0}{[\text{A}]}\right) = kt \qquad [\text{A}] = [\text{A}]_0e^{-kt}$$</p>
+
+<p>Only the ratio of the two amounts appears. So you can use grams, pressures or percents in place of molarity.</p>
+
+<div class="worked">
+<p><b>Worked problem: a dye in sunlight.</b> A dye in a shop window fades in a first order reaction with <i>k</i> = 0.0210 day<sup>−1</sup>. (a) What percent of the color is left after 30.0 days? (b) When is 10.0% left?</p>
+<p><b>1. (a) Use the ratio.</b> $e^{-0.0210 \times 30.0} = 0.533$, so 53.3% is left.</p>
+<p><b>2. (b) Turn it around.</b> $\frac{100}{10.0} = 10.0$</p>
+<p><b>3. Solve for time.</b> $t = \frac{\ln\left(10.0\right)}{0.0210} = 110$ days.</p>
+<p><b>4. Check.</b> 110 days is much longer than 30, and much more is gone. That fits.</p>
+</div>
+
+<h2>Second order</h2>
+
+<div class="worked">
+<p><b>Worked problem: two radicals that pair up.</b> A reactive molecule R disappears by 2 R → R<sub>2</sub>, with rate = <i>k</i>[R]<sup>2</sup> and <i>k</i> = 0.540 M<sup>−1</sup> s<sup>−1</sup>. It starts at 0.200 M. How long until 0.0500 M is left?</p>
+<p><b>1. Turn both over.</b> $\frac{1}{0.0500} = 20.0$ and $\frac{1}{0.200} = 5.00$, in M<sup>−1</sup>.</p>
+<p><b>2. Solve.</b> $t = \frac{20.0 - 5.00}{0.540} = 27.8$ s</p>
+</div>
+
+<p>Here the rate is that of the loss of R itself. If a problem defines the rate with the coefficient 2, the slope is 2@k. Unless you are told so, take the simple form.</p>
+
+<h2>Zero order</h2>
+
+<p>The concentration falls in a straight line and reaches zero at <i>t</i> = [A]<sub>0</sub>/<i>k</i>. This happens when something other than A sets the pace, such as a small metal surface or a few busy enzymes.</p>
+
+<h2>Finding the order from one run</h2>
+
+<p>You need only one experiment. Measure [A] at many times and make all three plots. The straight one gives the order.</p>
+
+<figure id="fig-egrated-rate-laws-bleach" data-fig="integrated-rate-laws-bleach"><figcaption>Bleach in storage. The plot of 1/[OCl⁻] is straight, so the reaction is second order.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: which order?.</b> A gas G breaks down. At 0, 100 and 200 s its pressure is 0.800, 0.400 and 0.267 atm. What is the order?</p>
+<p><b>1. Zero?.</b> The drops are 0.400 and 0.133 atm. They are not equal, so it is not zero order.</p>
+<p><b>2. First?.</b> The ratios are 0.500 and 0.667. They are not equal, so it is not first order.</p>
+<p><b>3. Second?.</b> 1/<i>P</i> is 1.25, 2.50 and 3.75. It goes up by 1.25 each time, so the order is two.</p>
+<p><b>4. Rate constant.</b> $k = \frac{1.25}{100} = 0.0125$ atm<sup>−1</sup> s<sup>−1</sup></p>
+</div>
+
+<p>Follow the reaction for long enough. If only 10% has reacted, all three plots look nearly straight.</p>
+
+<h2>Making a hard rate law easy</h2>
+
+<p>Suppose rate = <i>k</i>[A][B]. Use so much B that its concentration hardly changes. Then <i>k</i>[B] is just a number, <i>k</i>', and rate = <i>k</i>'[A]. The reaction is now <b>pseudo-first-order</b>. A plot of ln[A] is straight with slope −<i>k</i>', and <i>k</i> = <i>k</i>'/[B].</p>
+
+<p>This also happens on its own when water is both solvent and reactant. Water is about 55 M, so the little that reacts does not matter.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Using the wrong law.</b> Decide the order first. Units help: s<sup>−1</sup> means first and M<sup>−1</sup> s<sup>−1</sup> means second.</li>
+<li><b>Mixing up "has reacted" and "is left".</b> If 30% has reacted, use 0.70.</li>
+<li><b>Leaving the answer as 1/[A] or ln[A].</b> Turn it back into [A].</li>
+<li><b>Mixing units of time.</b> If <i>k</i> is in min<sup>−1</sup>, <i>t</i> has to be in minutes.</li>
+<li><b>Giving a negative rate constant.</b> For zero and first order the slope is −<i>k</i>.</li>
+</ul>

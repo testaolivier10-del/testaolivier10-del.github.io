@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "integrated-rate-laws-s1": {
+   "kind": "visual",
+   "title": "Bleach in a warm storeroom",
+   "text": "A pool company keeps strong bleach, a solution of OCl<sup>−</sup>, at 40 °C. Each week a sample is tested. The graph shows 1/[OCl<sup>−</sup>] against time.",
+   "invented": true,
+   "figure": "integrated-rate-laws-bleach"
+  },
+  "integrated-rate-laws-s2": {
+   "kind": "quantitative",
+   "title": "Sugar in an acidic soft drink",
+   "text": "Sucrose in soda slowly splits into glucose and fructose. Water is in huge excess, so the reaction behaves as first order in sucrose.",
+   "invented": true,
+   "table": {
+    "caption": "Sucrose in soda at 30 °C (invented data for practice)",
+    "cols": [
+     "Time (days)",
+     "[Sucrose] (M)",
+     "ln[Sucrose]"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.300",
+      "−1.204"
+     ],
+     [
+      "20",
+      "0.236",
+      "−1.444"
+     ],
+     [
+      "40",
+      "0.186",
+      "−1.682"
+     ],
+     [
+      "60",
+      "0.146",
+      "−1.924"
+     ]
+    ]
+   }
+  },
+  "integrated-rate-laws-s3": {
+   "kind": "quantitative",
+   "title": "Alcohol leaving the blood",
+   "text": "The liver breaks alcohol down with a few enzymes that are all busy. The level then falls by the same amount each hour, whatever the level is. This is a typical adult. Real people differ by a factor of two or more.",
+   "invented": true,
+   "table": {
+    "caption": "Blood alcohol (invented data for practice)",
+    "cols": [
+     "Time after the last drink (h)",
+     "Blood alcohol (g/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.20"
+     ],
+     [
+      "2",
+      "0.90"
+     ],
+     [
+      "4",
+      "0.60"
+     ],
+     [
+      "6",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-integrated-rate-laws-1",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an integrated rate law give you?",
+   "options": [
+    "The rate constant at a new temperature",
+    "The rate at a given concentration",
+    "The concentration at a given time",
+    "The order from the balanced equation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rate law answers \"how fast now?\". The integrated law answers \"how much is left?\".",
+    "options": [
+     "That needs a different equation, later in this chapter.",
+     "That is the ordinary rate law.",
+     "Right: it links [A] to <i>t</i>.",
+     "Orders come from data."
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-2",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the graph show about the order in OCl<sup>−</sup>?",
+   "stimulus": "integrated-rate-laws-s1",
+   "options": [
+    "Second order, since 1/[OCl<sup>−</sup>] gives a line",
+    "Third order, since the line goes up",
+    "Zero order, since the points are on a line",
+    "First order, since the points are on a line"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The quantity on the vertical axis that gives a straight line names the order.",
+    "options": [
+     "Right: this is the second order plot.",
+     "Every second order plot goes up, as 1/[A] grows when [A] falls.",
+     "For zero order, [OCl<sup>−</sup>] itself has to give the line.",
+     "For first order, ln[OCl<sup>−</sup>] has to give the line."
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-3",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate constant, in M<sup>−1</sup> day<sup>−1</sup>?",
+   "stimulus": "integrated-rate-laws-s1",
+   "why": {
+    "correct": "The slope is <i>k</i>. Use two points far apart on the line: $\\frac{1.70 - 0.50}{80} = 0.015$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.7,
+        0.5
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "M⁻¹ day⁻¹",
+    "units": [
+     "L/(mol day)",
+     "1/(M day)",
+     "M^-1 d^-1",
+     "M^-1 days^-1"
+    ],
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "value": 0.02125,
+      "why": "Take the starting value, 0.50, away before you divide by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-4",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the starting concentration of the bleach, in M?",
+   "stimulus": "integrated-rate-laws-s1",
+   "why": {
+    "correct": "At time zero, 1/[OCl<sup>−</sup>] is 0.50 M<sup>−1</sup>. $\\frac{1}{0.50} = 2.0$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.05,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is 1/[OCl−]. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-5",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After how many days is the bleach down to 0.80 M?",
+   "stimulus": "integrated-rate-laws-s1",
+   "why": {
+    "correct": "$\\frac{1}{0.80} = 1.25$. $\\frac{1.25 - 0.50}{0.015} = 50$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.8
+         ]
+        },
+        0.5
+       ]
+      },
+      0.015
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day",
+     "d"
+    ],
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 83,
+      "why": "Subtract the starting value of 1/[OCl−], 0.50."
+     },
+     {
+      "value": 61,
+      "why": "That uses the first order law. The graph shows second order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-6",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate constant, in day<sup>−1</sup>?",
+   "stimulus": "integrated-rate-laws-s2",
+   "why": {
+    "correct": "The slope of ln[sucrose] is $\\frac{-1.924 + 1.204}{60} = -0.0120$ per day, so <i>k</i> = 0.0120 day<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          0.146
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "day⁻¹",
+    "units": [
+     "1/day",
+     "d^-1",
+     "/day",
+     "days^-1"
+    ],
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "value": -0.012,
+      "why": "The slope is −k. The constant itself is positive."
+     },
+     {
+      "value": 0.00257,
+      "why": "That is the slope of the concentration. Use the slope of ln[sucrose]."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-7",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is [sucrose], in M, after 100 days?",
+   "stimulus": "integrated-rate-laws-s2",
+   "why": {
+    "correct": "$0.300 \\times e^{-0.0120 \\times 100} = 0.0904$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "first",
+     "args": [
+      0.3,
+      0.012,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.002,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": -0.06,
+      "why": "A straight line for the concentration would go below zero. First order gives a curve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-8",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drink tastes different once 25% of the sucrose has split. How many days does that take?",
+   "stimulus": "integrated-rate-laws-s2",
+   "why": {
+    "correct": "75% is left: $t = \\frac{\\ln\\left(\\frac{1}{0.75}\\right)}{0.0120} = 24$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.75
+         ]
+        }
+       ]
+      },
+      0.012
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day",
+     "d"
+    ],
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 115.5,
+      "why": "25% has reacted, so 75% is left. Use 0.75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-9",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which order fits these data?",
+   "stimulus": "integrated-rate-laws-s3",
+   "options": [
+    "Zero, since it falls by 0.30 g/L every 2 h",
+    "First, since it falls by the same fraction each 2 h",
+    "Second, since it falls more and more slowly",
+    "No order fits, since the level goes to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal amounts per hour: zero order. Equal fractions per hour: first order.",
+    "options": [
+     "Right: equal drops in equal times.",
+     "It falls by 25%, then 33%, then 50%.",
+     "The drops are all the same size.",
+     "A zero order line does reach zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-10",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rate constant, in g/L per hour?",
+   "stimulus": "integrated-rate-laws-s3",
+   "why": {
+    "correct": "$\\frac{1.20 - 0.30}{6} = 0.15$ g/L each hour. For zero order, the rate is <i>k</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.3
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "g/(L h)",
+    "units": [
+     "g/L/h",
+     "g/L per hour",
+     "g/L/hr"
+    ],
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That divides 1.20 by 6. The level at 6 h is still 0.30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-11",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drinker stops at midnight with 1.60 g/L. At what level, in g/L, does this person get into a car at 7 a.m.?",
+   "stimulus": "integrated-rate-laws-s3",
+   "why": {
+    "correct": "$1.60 - 0.15 \\times 7 = 0.55$ g/L. In most of the United States the legal limit is 0.8 g/L, written as 0.08%. Driving is impaired below that too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zero",
+     "args": [
+      1.6,
+      0.15,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.05,
+      "why": "That is how much has gone. Subtract it from 1.60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-12",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second order reaction has <i>k</i> = 0.250 M<sup>−1</sup> s<sup>−1</sup>. Starting at 0.400 M, what is [A] after 30.0 s, in M?",
+   "why": {
+    "correct": "$\\frac{1}{0.400} + 0.250 \\times 30.0 = 10.0$ M<sup>−1</sup>, so $\\frac{1}{10.0} = 0.100$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "second",
+     "args": [
+      0.4,
+      0.25,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.002,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is 1/[A]. Turn it over to get [A]."
+     },
+     {
+      "value": 0.000221,
+      "why": "That uses the first order law. Use the one with 1/[A]."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-13",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A first order reaction has <i>k</i> = 0.0450 min<sup>−1</sup>. Write the setup for the time, in minutes, that it takes [A] to fall from 0.820 M to 0.150 M. Then give the number.",
+   "why": {
+    "correct": "$t = \\frac{\\ln\\left(\\frac{0.820}{0.150}\\right)}{0.0450} = 37.7$ min."
+   },
+   "setup": {
+    "answer": "ln(0.820 / 0.150) / 0.0450",
+    "mistakes": [
+     {
+      "expr": "ln(0.150 / 0.820) / 0.0450",
+      "why": "Put the starting concentration on top, or the time comes out negative."
+     },
+     {
+      "expr": "(0.820 - 0.150) / 0.0450",
+      "why": "That is the zero order law. First order uses the log of the ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           0.82,
+           0.15
+          ]
+         }
+        ]
+       },
+       0.045
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-14",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A + B → P has rate = <i>k</i>[A][B]. A chemist uses 0.0010 M A and 1.0 M B. Why does a plot of ln[A] against time come out straight?",
+   "options": [
+    "B does not take part when it is in excess",
+    "[B] hardly changes, so <i>k</i>[B] acts as one constant",
+    "B is used up early on, so the A that is left reacts by itself",
+    "The reaction is truly first order overall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Flood the reaction with B and only A still changes.",
+    "options": [
+     "It reacts one to one with A.",
+     "Right: this is called pseudo-first-order.",
+     "B is in large excess. A runs out first.",
+     "It is second order overall. It only looks first order."
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-15",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In that experiment the slope of ln[A] against time is −0.032 s<sup>−1</sup>, with [B] = 0.80 M. What is the true second order rate constant, in M<sup>−1</sup> s<sup>−1</sup>?",
+   "why": {
+    "correct": "The measured constant is <i>k</i>[B]: $k = \\frac{0.032}{0.80} = 0.040$ M<sup>−1</sup> s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.032,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "M⁻¹ s⁻¹",
+    "tol": 0.001,
+    "units": [
+     "L/(mol s)"
+    ],
+    "mistakes": [
+     {
+      "value": 0.0256,
+      "why": "The measured constant is k times [B]. Divide by [B] to get k."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-16",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the breakdown of A, a plot of [A] is curved, a plot of ln[A] is straight and a plot of 1/[A] is curved. What follows? Select all that apply.",
+   "options": [
+    "The reaction is first order in A",
+    "The slope of the ln[A] plot is −<i>k</i>",
+    "The rate is the same from start to finish",
+    "A will reach exactly zero at some time"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Try all three plots. One of them should be straight.",
+    "options": [
+     "Right: ln[A] gives the line.",
+     "Right: the line falls and <i>k</i> is positive.",
+     "That is zero order, where [A] would give the line.",
+     "A first order curve gets closer and closer to zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-integrated-rate-laws-17",
+   "unit": "kinetics",
+   "topic": "integrated-rate-laws",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation gives [A] at time <i>t</i> for a zero order reaction? Select all that apply.",
+   "options": [
+    "1/[A] = 1/[A]<sub>0</sub> + <i>k</i>@t",
+    "[A] = <i>k</i>@t",
+    "[A] = [A]<sub>0</sub> − <i>k</i>@t",
+    "[A] = [A]<sub>0</sub><i>e</i><sup>−kt</sup>"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The rate is constant, so the same amount goes in each unit of time.",
+    "options": [
+     "That is second order.",
+     "This one rises from zero.",
+     "Right: a straight fall.",
+     "That is first order."
+    ]
+   }
+  }
+ ]
+}

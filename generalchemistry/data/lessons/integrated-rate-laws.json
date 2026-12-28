@@ -1,0 +1,72 @@
+{
+ "topic": "integrated-rate-laws",
+ "hook": "A pool company opens a drum of bleach that was filled last summer. The label says 2.0 M. Is it still? If you know the order and the rate constant, you can answer from the date on the drum.",
+ "prereq": [
+  {
+   "q": "A reaction is second order in A. [A] doubles. What happens to the rate?",
+   "options": [
+    "It goes up four times",
+    "It doubles",
+    "It goes up eight times"
+   ],
+   "correct": 0,
+   "why": "2 squared is 4.",
+   "review": "rate-laws-initial-rates"
+  },
+  {
+   "q": "A straight line is <i>y</i> = <i>m</i>@x + <i>b</i>. What is <i>m</i>?",
+   "options": [
+    "The slope",
+    "The height at <i>x</i> = 0",
+    "The value of <i>x</i> where the line ends"
+   ],
+   "correct": 0,
+   "why": "Slope is the change in <i>y</i> over the change in <i>x</i>.",
+   "review": "reaction-rates"
+  }
+ ],
+ "figure": {
+  "figure": "integrated-rate-laws-lines",
+  "caption": "Make all three plots. The straight one tells you the order, and its slope gives @k."
+ },
+ "chain": [
+  {
+   "cause": "Zero order: the rate does not depend on [A]",
+   "effect": "[A] falls in a straight line"
+  },
+  {
+   "cause": "First order: the rate falls along with [A]",
+   "effect": "the same fraction is lost in each stretch of time"
+  },
+  {
+   "cause": "Second order: the rate falls even faster than [A]",
+   "effect": "1/[A] rises in a straight line"
+  },
+  {
+   "cause": "Only one plot is straight",
+   "effect": "the data show the order without separate trials"
+  }
+ ],
+ "ideas": [
+  "<b>Zero:</b> [A] = [A]<sub>0</sub> − <i>k</i>@t",
+  "<b>First:</b> ln[A] = ln[A]<sub>0</sub> − <i>k</i>@t, or [A] = [A]<sub>0</sub><i>e</i><sup>−kt</sup>",
+  "<b>Second:</b> 1/[A] = 1/[A]<sub>0</sub> + <i>k</i>@t",
+  "For first order, only the ratio [A]/[A]<sub>0</sub> matters, so grams, pressure or percent work too.",
+  "<b>Pseudo-first-order:</b> put the other reactant in large excess."
+ ],
+ "misconception": {
+  "wrong": "If the points make a straight line, the reaction is first order.",
+  "right": "A straight line tells you the order only when you check what is on the vertical axis. [A] straight: zero. ln[A] straight: first. 1/[A] straight: second."
+ },
+ "check": [
+  "gch-integrated-rate-laws-1",
+  "gch-integrated-rate-laws-2",
+  "gch-integrated-rate-laws-3",
+  "gch-integrated-rate-laws-6",
+  "gch-integrated-rate-laws-7",
+  "gch-integrated-rate-laws-9",
+  "gch-integrated-rate-laws-14",
+  "gch-integrated-rate-laws-16"
+ ],
+ "summary": "Integrated rate laws turn time into concentration and back. Each order has one plot that is straight, and its slope gives the rate constant. A large excess of one reactant makes a harder rate law look first order."
+}
