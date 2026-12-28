@@ -734,7 +734,7 @@
       return '<button type="button" class="lp-opt" data-hrs="' + o[0] + '" aria-pressed="' + (SU.hrs === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
     if(id === 'style') body = '<p class="lp-q">How do you like to learn?</p><div class="lp-opts">' + [['', 'Lesson first, then questions', 'Read or play the lesson, then 8 practice questions.'], ['q', 'Questions first, then the lesson', 'Try a few questions cold, then the lesson explains them. Trying first helps it stick.'], ['u', 'Not sure', 'Lesson first.']].map(function(o){
       return '<button type="button" class="lp-opt" data-sty="' + o[0] + '" aria-pressed="' + (SU.style === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
-    if(id === 'start') body = '<p class="lp-q">Where do you start?</p><div class="lp-opts">' + [['begin', 'From the beginning', 'The first topic of the course.'], ['some', 'I have covered some units', 'Tick them. You can take a quick check to make sure.'], ['unsure', 'Not sure', 'From the beginning. Use &ldquo;Already know it?&rdquo; on any stop.']].map(function(o){
+    if(id === 'start') body = '<p class="lp-q">Where do you start?</p><div class="lp-opts">' + [['begin', 'From the beginning', D.parts ? esc(D.parts[0].t) + '.' : 'The first topic of the course.']].concat((D.parts || []).slice(1).map(function(p, i){ return ['p' + (i + 1), esc(p.t), 'Starts at ' + esc(lower(U[p.u].label)) + '. Everything before it counts as covered.']; })).concat([['some', 'I have covered some units', 'Tick them. You can take a quick check to make sure.'], ['unsure', 'Not sure', 'From the beginning. Use &ldquo;Already know it?&rdquo; on any stop.']]).map(function(o){
       return '<button type="button" class="lp-opt" data-start="' + o[0] + '" aria-pressed="' + (SU.start === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
     if(id === 'known') body = '<p class="lp-q">What do you already know?</p><p class="lp-sub">Tick whole ' + (D.kind === 'ap' ? 'units' : 'chapters') + ', or open one to pick topics. Not sure? Leave it. A quick check on the path can skip it later.</p>' + covHTML(SU.known, null);
     if(id === 'on'){ body = '<p class="lp-q">What is your class on right now?</p>' + pickerHTML(SU.anchor); canNext = !!SU.anchor; }
@@ -790,6 +790,8 @@
     var keep = S.done, ack = S.ack, made = S.made, base = S.base; S = blank(); S.done = keep; S.ack = {}; S.mode = SU.how; S.seen = Date.now(); S.made = made; S.base = base; S.hrs = SU.hrs || ''; S.style = SU.style === 'q' ? 'q' : '';
     var exs = (SU.exams || []).filter(function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(x || ''); }).sort(); S.exams = exs;
     if(exs.length && SU.how === 'self'){ SU.dl = 'date'; SU.date = exs[exs.length - 1]; }
+    // Starting at a later part: the chapters before it are covered, not done, so progress stays honest.
+    if(SU.how === 'self' && /^p\d$/.test(SU.start) && D.parts){ var from = D.parts[+SU.start.slice(1)].u; T.forEach(function(t){ if(t.u < from) S.covered[t.id] = 1; }); }
     if(SU.how === 'self'){ for(var k in SU.known) S.done[k] = 1; S.dl = SU.dl; }
     if(SU.how === 'class'){ S.anchor = SU.anchor; S.covered = SU.covered; S.dl = SU.dl; }
     if(SU.how === 'cram'){ S.cram = { kind: SU.ckind, topics: SU.ctopics.slice(), date: SU.ckind === 'test' ? SU.cdate : '' }; if(SU.ckind === 'exam' && SU.date && !D.exam.date) setExamDate(SU.date); }

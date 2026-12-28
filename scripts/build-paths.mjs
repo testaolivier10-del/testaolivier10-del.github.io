@@ -209,12 +209,14 @@ function buildCollege(c) {
   const uIdx = {}; units.forEach((u, i) => { uIdx[u.id] = i; });
   const topics = cur.topics.filter((t) => t.built);
   const order = {}; topics.forEach((t, i) => { order[t.id] = i; });
-  const concepts = json(`docs/${c.key}-dependency-map.json`).concepts || [];
+  const map = json(`docs/${c.key}-dependency-map.json`), concepts = map.concepts || [];
+  // A two semester course (General Chemistry, College Physics): where each part starts, for the setup's "Where do you start?".
+  const parts = map.parts.length > 1 ? map.parts.map((p) => ({ t: p.title, u: units.findIndex((u) => (map.chapters.find((x) => x.id === u.id) || {}).part === p.id) })).filter((p) => p.u >= 0) : [];
   const pre = prereqsFromConcepts(concepts, order);
   const words = wordsFromConcepts(concepts);
   const frqs = has(`${c.dir}/assets/frq/index.json`) ? json(`${c.dir}/assets/frq/index.json`) : [];
   return {
-    kind: 'anp', x3: 1, wp: units.map((u) => u.id).filter((id) => frqs.some((f) => f.units.includes(id))),
+    kind: 'anp', x3: 1, ...(parts.length > 1 ? { parts } : {}), wp: units.map((u) => u.id).filter((id) => frqs.some((f) => f.units.includes(id))),
     exam: { date: null, label: 'final exam' }, progress: `${c.storagePrefix}progress_v1`,
     units: units.map((u) => ({ id: u.id, label: `Chapter ${u.n}`, title: u.title, w: '', f: free.includes(u.id) ? 1 : 0 })),
     topics: topics.map((t) => ({ id: t.id, n: t.ced || '', t: t.title, u: uIdx[t.unit], f: t.free ? 1 : 0,
