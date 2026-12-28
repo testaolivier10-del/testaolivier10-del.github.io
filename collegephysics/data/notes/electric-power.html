@@ -1,0 +1,56 @@
+<p>Every electric device has a label. A kettle's might say "120 V, 1500 W". From those two numbers you can work out its current, its resistance, how long your water takes and what it costs.</p>
+
+<h2>Power is current times voltage</h2>
+<p>A voltage of 120 V means that each coulomb gives up 120 J in the device. A current of 12.5 A means that 12.5 C pass each second. So the energy each second, the <b>electric power</b>, is</p>
+<p>$$P = IV$$</p>
+<p>Check the units: (C/s)(J/C) = J/s = W. This holds for every device: a motor, a charger, a nerve cell.</p>
+<p>In a resistor, all of that energy turns into heat. This is <b>resistive heating</b>. With $V = IR$ you can write the power in two more ways:</p>
+<p>$$P = I^2R \qquad P = \frac{V^2}{R}$$</p>
+<figure id="fig-voltage" data-fig="electric-power-voltage"><figcaption>A kettle element of 9.6 Ω. Doubling the voltage doubles the current too.</figcaption></figure>
+
+<h2>Does more resistance mean more heat?</h2>
+<p>One equation has <i>R</i> on top and the other has it below. They do not disagree. Each answers a different question.</p>
+<table class="compare">
+<thead><tr><th>What is the same for both parts</th><th>Use</th><th>More heat in</th></tr></thead>
+<tbody>
+<tr><td>Voltage (two devices plugged into the wall)</td><td>$\frac{V^2}{R}$</td><td>The lower resistance</td></tr>
+<tr><td>Current (two parts one after the other)</td><td>$I^2R$</td><td>The higher resistance</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a warm cord.</b> A 1200 W hair dryer runs on 120 V through a cord with a resistance of 0.30 Ω. How much heat does the cord give off?</p>
+<p><b>1. Which part?</b> The cord. We know its resistance, and we can find the current through it.</p>
+<p><b>2. Current.</b> $I = \frac{P}{V} = \frac{1200\ \text{W}}{120\ \text{V}} = 10\ \text{A}$. This uses the dryer's own numbers.</p>
+<p><b>3. Heat in the cord.</b> $P = I^2R = (10\ \text{A})^2(0.30\ \Omega) = 30\ \text{W}$.</p>
+<p><b>4. Why not</b> $\frac{V^2}{R}$ with 120 V? Because the cord does not have 120 V across it. It has $(10\ \text{A})(0.30\ \Omega) = 3.0\ \text{V}$, and $\frac{3.0^2}{0.30} = 30\ \text{W}$ as well.</p>
+</div>
+
+<h2>Energy and cost</h2>
+<p>Energy is power times time, $E = Pt$. In watts and seconds you get joules. Power companies use a larger unit, the <b>kilowatt hour</b>:</p>
+<p>$$1\ \text{kWh} = (1000\ \text{W})(3600\ \text{s}) = 3.6 \times 10^6\ \text{J}$$</p>
+<div class="worked">
+<p><b>Worked problem: is the heater expensive?</b> A 900 W room heater runs 6.0 h a day for 90 days. Electricity costs \$0.17 for each kWh.</p>
+<p><b>1. Hours.</b> $(6.0\ \text{h/day})(90\ \text{days}) = 540\ \text{h}$.</p>
+<p><b>2. Energy.</b> $(0.900\ \text{kW})(540\ \text{h}) = 486\ \text{kWh}$.</p>
+<p><b>3. Cost.</b> $486(0.17) = 82.62$ dollars.</p>
+<p><b>4. Compare.</b> A 9 W LED lamp on for the same hours costs 83 cents. Heating is what costs money.</p>
+</div>
+
+<h2>Why power lines use high voltage</h2>
+<p>A town needs a certain power. The power company can deliver it as a large current at a low voltage, or as a small current at a high voltage. The wires waste $I^2R$. With ten times the voltage, the current is a tenth, and the waste is a hundredth.</p>
+<figure id="fig-line" data-fig="electric-power-line"><figcaption>The same line and the same power sent. The number of heat marks shows the loss in a rough way.</figcaption></figure>
+<p>The same idea keeps you safe at home. Wires in a wall heat up with the square of the current. A <b>fuse</b> or a <b>circuit breaker</b> opens the circuit before they get hot enough to start a fire.</p>
+
+<h2>Where does the energy go?</h2>
+<p>Follow one coulomb around a kettle circuit. It leaves the outlet with 120 J to spend. In the copper wires it gives up a joule or so. In the heating element it bumps through a metal that resists far more, and there it gives up nearly all the rest. It comes back with none, and the outlet lifts it again. The current is the same at every point. The energy is dropped off where the resistance is.</p>
+
+<h2>What about an outlet?</h2>
+<p>The voltage of a wall outlet swings back and forth many times each second. The "120 V" on the label is chosen so that power works out as if it were steady. Until the chapter on that kind of current, treat it as a steady 120 V.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing parts.</b> The voltage of the outlet goes with the resistance of the <i>device</i>, not of the cord.</li>
+<li><b>Using watts with a price for kilowatt hours.</b> Divide by 1000 first.</li>
+<li><b>Forgetting the square.</b> Twice the current means four times the heat.</li>
+<li><b>Calling kWh a power.</b> It is an energy.</li>
+</ul>

@@ -1,0 +1,82 @@
+{
+ "topic": "electric-power",
+ "hook": "Your electric bill does not charge you for charge. All of it goes back. You pay for the energy it leaves behind in your kettle, your lamps and, without wanting to, the wires in the walls.",
+ "prereq": [
+  {
+   "q": "A machine does 600 J of work in 3 s. What is its power?",
+   "options": [
+    "200 W",
+    "1800 W",
+    "600 W"
+   ],
+   "correct": 0,
+   "why": "Power is energy divided by time.",
+   "review": "power-efficiency"
+  },
+  {
+   "q": "A 10 Ω resistor has 20 V across it. What is the current?",
+   "options": [
+    "2 A",
+    "200 A",
+    "0.5 A"
+   ],
+   "correct": 0,
+   "why": "<i>I</i> = <i>V</i>/<i>R</i>.",
+   "review": "resistance-ohms-law"
+  },
+  {
+   "q": "2 C of charge moves through 5 V. How much energy is transferred?",
+   "options": [
+    "10 J",
+    "2.5 J",
+    "0.4 J"
+   ],
+   "correct": 0,
+   "why": "A volt is a joule for each coulomb. Divide by time and you have power.",
+   "review": "electric-potential-voltage"
+  }
+ ],
+ "figure": {
+  "figure": "electric-power-line",
+  "caption": "Ten times the voltage, one hundredth of the loss."
+ },
+ "chain": [
+  {
+   "cause": "Each coulomb drops through <i>V</i> volts",
+   "effect": "it gives up <i>V</i> joules"
+  },
+  {
+   "cause": "<i>I</i> coulombs pass each second",
+   "effect": "the power is <i>IV</i>"
+  },
+  {
+   "cause": "The part is a resistor",
+   "effect": "the energy turns into heat, <i>I</i><sup>2</sup><i>R</i> each second"
+  },
+  {
+   "cause": "Power is sent at a high voltage",
+   "effect": "the current is small, so little heat is lost in the wires"
+  }
+ ],
+ "ideas": [
+  "$P = IV$ for any part. For a resistor also $P = I^2R = \\frac{V^2}{R}$.",
+  "<i>V</i>, <i>I</i> and <i>R</i> in one equation must belong to the same part.",
+  "Energy: $E = Pt$. 1 kWh = 3.6 × 10<sup>6</sup> J.",
+  "Same voltage: the lower resistance gives more power. Same current: the higher resistance does."
+ ],
+ "misconception": {
+  "wrong": "A higher resistance always gives more heat, because of <i>I</i><sup>2</sup><i>R</i>.",
+  "right": "That holds if the current is the same. At the same voltage a higher resistance lowers the current, and the heat goes down."
+ },
+ "check": [
+  "cph-electric-power-1",
+  "cph-electric-power-2",
+  "cph-electric-power-3",
+  "cph-electric-power-6",
+  "cph-electric-power-7",
+  "cph-electric-power-8",
+  "cph-electric-power-13",
+  "cph-electric-power-14"
+ ],
+ "summary": "Electric power is current times voltage. In a resistor all of it becomes heat, and you can write it as <i>I</i><sup>2</sup><i>R</i> or <i>V</i><sup>2</sup>/<i>R</i>. Multiply power by time to get energy, in joules or kilowatt hours. Power companies use high voltages because the loss in the wires goes with the square of the current."
+}
