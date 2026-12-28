@@ -5025,6 +5025,98 @@
    ]
   },
   {
+   "id": "crystalline-solid",
+   "term": "crystalline solid",
+   "aliases": [
+    "crystalline solids",
+    "crystalline"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "crystal-lattice"
+   ]
+  },
+  {
+   "id": "amorphous-solid",
+   "term": "amorphous solid",
+   "aliases": [
+    "amorphous solids",
+    "amorphous"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "crystalline-solid"
+   ]
+  },
+  {
+   "id": "molecular-solid",
+   "term": "molecular solid",
+   "aliases": [
+    "molecular solids"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "crystalline-solid",
+    "intermolecular-force"
+   ]
+  },
+  {
+   "id": "network-solid",
+   "term": "covalent network solid",
+   "aliases": [
+    "covalent network solids",
+    "network solid",
+    "network solids"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "crystalline-solid",
+    "covalent-bond"
+   ]
+  },
+  {
+   "id": "metallic-bonding",
+   "term": "metallic bonding",
+   "aliases": [
+    "metallic bond",
+    "metallic bonds",
+    "metallic solid",
+    "metallic solids"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "crystalline-solid",
+    "delocalized-electron"
+   ]
+  },
+  {
+   "id": "band-gap",
+   "term": "band gap",
+   "aliases": [
+    "band gaps",
+    "semiconductor",
+    "semiconductors"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "metallic-bonding",
+    "molecular-orbital"
+   ]
+  },
+  {
+   "id": "substitutional-alloy",
+   "term": "substitutional alloy",
+   "aliases": [
+    "substitutional alloys",
+    "interstitial alloy",
+    "interstitial alloys"
+   ],
+   "taughtIn": "types-of-solids",
+   "dependsOn": [
+    "metallic-bonding"
+   ]
+  },
+  {
    "id": "enthalpy-of-solution",
    "term": "enthalpy of solution",
    "aliases": [
@@ -7158,6 +7250,85 @@
    "taughtIn": "coordination-isomers",
    "dependsOn": [
     "enantiomer"
+   ]
+  },
+  {
+   "id": "crystal-field-theory",
+   "term": "crystal field theory",
+   "aliases": [
+    "crystal field"
+   ],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "ligand",
+    "orbital"
+   ]
+  },
+  {
+   "id": "crystal-field-splitting",
+   "term": "crystal field splitting energy",
+   "aliases": [
+    "crystal field splitting",
+    "Δo",
+    "Δt"
+   ],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "crystal-field-theory"
+   ]
+  },
+  {
+   "id": "t2g-eg",
+   "term": "t2g and eg sets",
+   "aliases": [
+    "t2g"
+   ],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "crystal-field-splitting"
+   ]
+  },
+  {
+   "id": "spectrochemical-series",
+   "term": "spectrochemical series",
+   "aliases": [],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "crystal-field-splitting",
+    "ligand"
+   ]
+  },
+  {
+   "id": "pairing-energy",
+   "term": "pairing energy",
+   "aliases": [],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "paramagnetic"
+   ]
+  },
+  {
+   "id": "high-spin",
+   "term": "high spin",
+   "aliases": [
+    "high-spin"
+   ],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "crystal-field-splitting",
+    "pairing-energy"
+   ]
+  },
+  {
+   "id": "low-spin",
+   "term": "low spin",
+   "aliases": [
+    "low-spin"
+   ],
+   "taughtIn": "crystal-field-theory",
+   "dependsOn": [
+    "crystal-field-splitting",
+    "pairing-energy"
    ]
   }
  ],

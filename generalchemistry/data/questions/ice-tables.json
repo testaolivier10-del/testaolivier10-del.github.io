@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "ice-tables-s1": {
+   "kind": "visual",
+   "title": "Charcoal and carbon dioxide",
+   "text": "At 1000 K, hot carbon turns CO<sub>2</sub> into CO: C(s) + CO<sub>2</sub>(g) ⇌ 2 CO(g), with <i>K</i><sub>p</sub> = 1.75. A sealed steel vessel holds plenty of carbon and 1.00 atm of CO<sub>2</sub>, with no CO.",
+   "source": "Constant from JANAF free energy data for 1000 K, rounded",
+   "figure": "ice-tables-bars"
+  },
+  "ice-tables-s2": {
+   "kind": "quantitative",
+   "title": "Making ethyl acetate",
+   "text": "The solvent in some nail polish removers is made by warming an acid with an alcohol: CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O. All four are in one liquid, so water counts, and the volume cancels. <i>K</i><sub>c</sub> is 4.0.",
+   "source": "The constant of about 4 is the accepted value for this reaction. The runs are made up for practice.",
+   "table": {
+    "caption": "Two runs, starting with no product",
+    "cols": [
+     "Run",
+     "CH<sub>3</sub>COOH (mol)",
+     "C<sub>2</sub>H<sub>5</sub>OH (mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "2",
+      "1.50",
+      "1.00"
+     ]
+    ]
+   }
+  },
+  "ice-tables-s3": {
+   "kind": "quantitative",
+   "title": "A constant from one measurement",
+   "text": "Some reactions are hard to sample. A chemist seals 0.600 atm of gas A in a rigid flask. It reacts by A(g) ⇌ 2 B(g) + C(g). When the gauge stops moving, the total pressure is 0.960 atm.",
+   "invented": true,
+   "table": {
+    "caption": "The ICE table (invented data for practice)",
+    "cols": [
+     "Stage",
+     "A (atm)",
+     "B (atm)",
+     "C (atm)"
+    ],
+    "rows": [
+     [
+      "Initial",
+      "0.600",
+      "0",
+      "0"
+     ],
+     [
+      "Change",
+      "−<i>x</i>",
+      "+2@x",
+      "+<i>x</i>"
+     ],
+     [
+      "Equilibrium",
+      "0.600 − <i>x</i>",
+      "2@x",
+      "<i>x</i>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-ice-tables-1",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What goes into the change row of an ICE table?",
+   "options": [
+    "The same x for each substance",
+    "The rate constants of the two directions",
+    "Multiples of x, set by the coefficients",
+    "The equilibrium amounts of the substances"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For 2 A ⇌ B + 3 C, the changes are −2@x, +<i>x</i> and +3@x.",
+    "options": [
+     "Only if all the coefficients are 1.",
+     "Rates play no part in the table.",
+     "Right: minus on the side that is used up, plus on the side that forms.",
+     "These go into the last row."
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-2",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pressure of CO<sub>2</sub> falls by <i>x</i>, which equation has to be solved?",
+   "stimulus": "ice-tables-s1",
+   "options": [
+    "$\\frac{x^2}{1.00 - x} = 1.75$",
+    "$\\frac{2x}{1.00 - x} = 1.75$",
+    "$\\frac{(2x)^2}{1.00 - x} = 1.75$",
+    "$\\frac{(2x)^2}{(1.00 - x)x} = 1.75$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The 2 is used twice: once in the change and once as a power.",
+    "options": [
+     "Two CO form for each CO<sub>2</sub>, so the pressure of CO is 2@x.",
+     "The coefficient of CO is 2, so its pressure is squared.",
+     "Right: 2@x for CO, and then squared.",
+     "Carbon is a solid, so it is left out."
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-3",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the pressure of CO at equilibrium, in atm?",
+   "stimulus": "ice-tables-s1",
+   "why": {
+    "correct": "4@x<sup>2</sup> + 1.75@x − 1.75 = 0. $x = \\frac{-1.75 + \\sqrt{(1.75)^{2} + 4 \\times 4 \\times 1.75}}{8} = 0.478$. CO: $2 \\times 0.478 = 0.956$ atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "quad",
+       "args": [
+        4,
+        1.75,
+        -1.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.478,
+      "why": "That is x. The pressure of CO is 2x."
+     },
+     {
+      "value": 0.522,
+      "why": "That is the CO<sub>2</sub> that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-4",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total pressure at equilibrium, in atm?",
+   "stimulus": "ice-tables-s1",
+   "why": {
+    "correct": "CO<sub>2</sub> is at 1.00 − 0.478 = 0.522 atm and CO at 0.956 atm: $0.522 + 0.956 = 1.478$ atm. One gas molecule turns into two, so the pressure rises by <i>x</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "quad",
+       "args": [
+        4,
+        1.75,
+        -1.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The number of gas molecules changes, so the total changes too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-5",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of ethyl acetate form in run 1?",
+   "stimulus": "ice-tables-s2",
+   "why": {
+    "correct": "$\\frac{x^2}{(1.00 - x)^2} = 4.0$. Take the square root of both sides: <i>x</i>/(1.00 − <i>x</i>) = 2.0. So <i>x</i> = 2.0 − 2.0@x, and $x = \\frac{2.0}{3.0} = 0.67$ mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "Take the square root of 4.0 as well as of the left side."
+     },
+     {
+      "value": 0.5,
+      "why": "Solve x = 2.0 − 2.0x for x."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-6",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many moles form in run 2?",
+   "stimulus": "ice-tables-s2",
+   "why": {
+    "correct": "<i>x</i><sup>2</sup> = 4.0(1.50 − <i>x</i>)(1.00 − <i>x</i>), so 3@x<sup>2</sup> − 10@x + 6 = 0. $x = \\frac{10 - \\sqrt{100 - 72}}{6} = 0.785$ mol. The other root, 2.55, is more than the 1.00 mol of alcohol, so it has no meaning here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        {
+         "fn": "sqrt",
+         "args": [
+          28
+         ]
+        }
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.55,
+      "why": "That root would use up more alcohol than there is. Take the other one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-7",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the extra acid in run 2 do?",
+   "stimulus": "ice-tables-s2",
+   "options": [
+    "It raised the equilibrium constant",
+    "It used up the whole of the alcohol",
+    "It made no difference, since the alcohol was still 1.00 mol",
+    "A larger share of the alcohol turned into product"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chemists often use an excess of the cheaper reactant.",
+    "options": [
+     "<i>K</i><sub>c</sub> is 4.0 in both runs.",
+     "About 0.21 mol of alcohol is left.",
+     "Compare 0.785 mol with 0.667 mol.",
+     "Right: 78% in place of 67%."
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-8",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>x</i>, in atm?",
+   "stimulus": "ice-tables-s3",
+   "why": {
+    "correct": "The total is 0.600 − <i>x</i> + 2@x + <i>x</i> = 0.600 + 2@x. $x = \\frac{0.960 - 0.600}{2} = 0.180$ atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.96,
+        0.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "The total rises by 2x, so divide the rise by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-9",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>p</sub>?",
+   "stimulus": "ice-tables-s3",
+   "why": {
+    "correct": "A: 0.420 atm. B: 0.360 atm. C: 0.180 atm. $\\frac{(0.360)^{2} \\times 0.180}{0.420} = 0.0555$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.36,
+          2
+         ]
+        },
+        0.18
+       ]
+      },
+      0.42
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.154,
+      "why": "Square the pressure of B."
+     },
+     {
+      "value": 0.0139,
+      "why": "B is 2x, or 0.360 atm, not x."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-10",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of A has reacted?",
+   "stimulus": "ice-tables-s3",
+   "why": {
+    "correct": "$\\frac{0.180}{0.600} \\times 100 = 30.0 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.18,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the part that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-11",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For Br<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 IBr(g), <i>K</i><sub>c</sub> is 144 at a certain temperature. A flask starts with 0.100 M of each reactant. What is [IBr] at equilibrium, in M?",
+   "why": {
+    "correct": "$\\frac{(2x)^2}{(0.100 - x)^2} = 144$, so 2@x/(0.100 − <i>x</i>) = 12. Then 14@x = 1.2, and <i>x</i> = 0.0857. $2 \\times 0.0857 = 0.171$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        1.2,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.003,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.0857,
+      "why": "That is x. [IBr] is 2x."
+     },
+     {
+      "value": 0.2,
+      "why": "That would be all of the reactants. A little is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-12",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For H<sub>2</sub>(g) + CO<sub>2</sub>(g) ⇌ H<sub>2</sub>O(g) + CO(g) at 1000 K, <i>K</i><sub>p</sub> is 0.78. A mixture starts with 1.00 atm of all four gases. What is the pressure of CO at equilibrium, in atm?",
+   "why": {
+    "correct": "<i>Q</i> = 1.00 is above 0.78, so the reaction goes backward: CO and H<sub>2</sub>O are 1.00 − <i>x</i>, and H<sub>2</sub> and CO<sub>2</sub> are 1.00 + <i>x</i>. The root of 0.78 is 0.883: (1.00 − <i>x</i>)/(1.00 + <i>x</i>) = 0.883. So $x = \\frac{1 - 0.883}{1 + 0.883} = 0.062$, and CO is 0.94 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "sqrt",
+           "args": [
+            0.78
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "sqrt",
+           "args": [
+            0.78
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 1.062,
+      "why": "Compare Q with K first. Q is larger, so CO goes down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-13",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For A ⇌ B, <i>K</i><sub>c</sub> is 2.5. A flask starts with 0.20 M A and 0.15 M B. What is [B] at equilibrium, in M?",
+   "why": {
+    "correct": "<i>Q</i> = 0.75 is below <i>K</i>, so A turns into B. (0.15 + <i>x</i>)/(0.20 − <i>x</i>) = 2.5 gives 3.5@x = 0.35 and <i>x</i> = 0.10. [B] = $0.15 + 0.10 = 0.25$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.15,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.5,
+          0.15
+         ]
+        },
+        3.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.004,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is x. Add it to the 0.15 M that was there."
+     },
+     {
+      "value": 0.143,
+      "why": "The flask already holds 0.15 M of B at the start. Put it in the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-14",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An equation comes out as 2.0@x<sup>2</sup> + 0.30@x − 0.45 = 0. Write the setup for the root that is above zero. Then give the number.",
+   "why": {
+    "correct": "$x = \\frac{-0.30 + \\sqrt{(0.30)^{2} + 4 \\times 2.0 \\times 0.45}}{4.0} = 0.405$."
+   },
+   "setup": {
+    "answer": "(-0.30 + sqrt(0.30^2 + 4 * 2.0 * 0.45)) / (2 * 2.0)",
+    "mistakes": [
+     {
+      "expr": "(0.30 + sqrt(0.30^2 + 4 * 2.0 * 0.45)) / (2 * 2.0)",
+      "why": "The formula starts with −b, and b is +0.30."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "quad",
+      "args": [
+       2,
+       0.3,
+       -0.45
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.00203
+   }
+  },
+  {
+   "id": "gch-ice-tables-15",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the change row for 4 NH<sub>3</sub>(g) + 3 O<sub>2</sub>(g) ⇌ 2 N<sub>2</sub>(g) + 6 H<sub>2</sub>O(g), starting with reactants only.",
+   "why": {
+    "correct": "Same coefficients as in the equation. Minus on the left, plus on the right."
+   },
+   "specific": {
+    "frame": "NH<sub>3</sub>: −4@x. O<sub>2</sub>: ___. N<sub>2</sub>: ___. H<sub>2</sub>O: ___.",
+    "slots": {
+     "a": {
+      "label": "Oxygen",
+      "options": [
+       "−3@x",
+       "−<i>x</i>",
+       "+3@x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coefficient of O<sub>2</sub> is 3.",
+       "2": "O<sub>2</sub> is used up."
+      }
+     },
+     "b": {
+      "label": "Nitrogen",
+      "options": [
+       "+2@x",
+       "−2@x",
+       "+<i>x</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "N<sub>2</sub> forms, so its amount goes up.",
+       "2": "The coefficient of N<sub>2</sub> is 2."
+      }
+     },
+     "c": {
+      "label": "Water",
+      "options": [
+       "+6@x",
+       "+2@x",
+       "+<i>x</i><sup>6</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Six H<sub>2</sub>O form for every two N<sub>2</sub>.",
+       "2": "Coefficients become powers in the expression for <i>K</i>, not in the table."
+      }
+     }
+    },
+    "model": "NH<sub>3</sub>: −4@x. O<sub>2</sub>: −3@x. N<sub>2</sub>: +2@x. H<sub>2</sub>O: +6@x."
+   }
+  },
+  {
+   "id": "gch-ice-tables-16",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You solve a quadratic for <i>x</i> and get 0.062 and −0.31. The flask started with 0.080 M of A (which falls by <i>x</i>) and no product. What should you do? Select all that apply.",
+   "options": [
+    "Keep −0.31, since it is the larger change",
+    "Take the mean of the two roots",
+    "Throw both out and use the starting amounts",
+    "Keep 0.062"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Put each root into the last row. A concentration below zero is impossible.",
+    "options": [
+     "It would give products a concentration below zero.",
+     "Only one of them describes the flask.",
+     "One of the two fits well.",
+     "Right: it leaves 0.018 M of A, and all the amounts are above zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-ice-tables-17",
+   "unit": "equilibrium",
+   "topic": "ice-tables",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps belong in an ICE problem? Select all that apply.",
+   "options": [
+    "Use grams in the table",
+    "Write the balanced equation and the expression for <i>K</i>",
+    "Put the answer back into the expression as a check",
+    "Assume that <i>x</i> is small"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Equation, table, expression, solve, check.",
+    "options": [
+     "Use molarities or pressures.",
+     "Right: both the change row and the powers come from it.",
+     "Right: you should get <i>K</i> again.",
+     "That works only for some problems."
+    ]
+   }
+  }
+ ]
+}

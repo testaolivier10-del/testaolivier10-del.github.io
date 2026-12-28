@@ -1,0 +1,72 @@
+{
+ "topic": "ice-tables",
+ "hook": "A chemist mixes one mole of an acid with one mole of an alcohol. On paper there should be one mole of product. The flask stops at two thirds of a mole, every time. An ICE table predicts it before the flask is even warm.",
+ "prereq": [
+  {
+   "q": "<i>Q</i> is less than <i>K</i>. Which way does the reaction go?",
+   "options": [
+    "Toward products",
+    "Toward reactants",
+    "Nowhere"
+   ],
+   "correct": 0,
+   "why": "There is too little product.",
+   "review": "reaction-quotient"
+  },
+  {
+   "q": "For A ⇌ 2 B, what is <i>K</i><sub>c</sub>?",
+   "options": [
+    "[B]<sup>2</sup>/[A]",
+    "2[B]/[A]",
+    "[A]/[B]<sup>2</sup>"
+   ],
+   "correct": 0,
+   "why": "Coefficients become powers.",
+   "review": "equilibrium-constant"
+  }
+ ],
+ "figure": {
+  "figure": "ice-tables-bars",
+  "caption": "Initial, change, equilibrium. One `CO2` turns into two CO, so the red bar grows twice as fast as the gray one shrinks."
+ },
+ "chain": [
+  {
+   "cause": "The changes follow the coefficients",
+   "effect": "one unknown, <i>x</i>, is enough for all of them"
+  },
+  {
+   "cause": "Initial + change = equilibrium",
+   "effect": "the last row is written in terms of <i>x</i>"
+  },
+  {
+   "cause": "The last row has to fit <i>K</i>",
+   "effect": "you get one equation for <i>x</i>"
+  },
+  {
+   "cause": "Solve and put <i>x</i> back",
+   "effect": "you know all the amounts"
+  }
+ ],
+ "ideas": [
+  "<b>I:</b> what you start with. <b>C:</b> ±<i>x</i> times the coefficient. <b>E:</b> the sum of the two.",
+  "Compare <i>Q</i> with <i>K</i> first if products are there at the start.",
+  "<b>Perfect square:</b> take the root of both sides.",
+  "<b>Quadratic:</b> $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. Keep the root that leaves no amount below zero.",
+  "<b>Check:</b> put the last row back into <i>K</i>."
+ ],
+ "misconception": {
+  "wrong": "The equilibrium amounts are in the ratio of the coefficients.",
+  "right": "Only the changes are in that ratio. The equilibrium amounts also depend on what you started with."
+ },
+ "check": [
+  "gch-ice-tables-1",
+  "gch-ice-tables-2",
+  "gch-ice-tables-3",
+  "gch-ice-tables-5",
+  "gch-ice-tables-6",
+  "gch-ice-tables-8",
+  "gch-ice-tables-11",
+  "gch-ice-tables-14"
+ ],
+ "summary": "An ICE table turns an equilibrium problem into one equation with one unknown. The changes follow the coefficients, the last row goes into the expression for K, and the root that makes sense gives every amount."
+}
