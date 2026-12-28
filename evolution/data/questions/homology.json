@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "homology-s1": {
+   "kind": "visual",
+   "title": "Four front limbs",
+   "text": "The drawing shows front limb bones of four mammals. Matching colors mark matching bones. Sizes are not to scale.",
+   "invented": true,
+   "figure": "homology-limbs"
+  },
+  "homology-s2": {
+   "kind": "quantitative",
+   "title": "One broken gene, five mammals",
+   "text": "A gene is needed to make a certain enzyme in the liver. In five related mammals, researchers sequenced the gene and listed every change that breaks it. The gene is 1,200 bases long.",
+   "invented": true,
+   "table": {
+    "caption": "Changes in the enzyme gene (invented data for practice)",
+    "cols": [
+     "Species",
+     "Makes the enzyme?",
+     "Breaking changes found"
+    ],
+    "rows": [
+     [
+      "V",
+      "No",
+      "10 bases missing at 212; early stop at 355"
+     ],
+     [
+      "W",
+      "No",
+      "10 bases missing at 212; early stop at 355; 1 base added at 902"
+     ],
+     [
+      "X",
+      "No",
+      "10 bases missing at 212; early stop at 355"
+     ],
+     [
+      "Y",
+      "No",
+      "1 base added at 640"
+     ],
+     [
+      "Z",
+      "Yes",
+      "none"
+     ]
+    ]
+   }
+  },
+  "homology-s3": {
+   "kind": "quantitative",
+   "title": "A missing chromosome pair",
+   "text": "Humans have 23 pairs of chromosomes. The table compares great apes. If they share an ancestor, one pair must have been lost, split or joined somewhere.",
+   "source": "Standard chromosome counts; fusion site described by J. W. IJdo and others, PNAS, 1991",
+   "table": {
+    "caption": "Chromosome pairs in four living apes",
+    "cols": [
+     "Species",
+     "Pairs of chromosomes"
+    ],
+    "rows": [
+     [
+      "Human",
+      "23"
+     ],
+     [
+      "Chimpanzee",
+      "24"
+     ],
+     [
+      "Gorilla",
+      "24"
+     ],
+     [
+      "Orangutan",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-homology-1",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What makes these limbs homologous?",
+   "stimulus": "homology-s1",
+   "options": [
+    "They are used for the same kind of movement by the four animals",
+    "They have matching bones from a shared ancestor",
+    "They are the same size compared with the rest of the body",
+    "They are found at the front of the body in the four animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Homology is judged by origin. The clues are matching parts, matching position and in-between forms.",
+    "options": [
+     "They are used for grasping, swimming, flying and running.",
+     "Right: homology is likeness because of shared origin.",
+     "Proportions differ greatly.",
+     "Position is one clue. The matching bones and their order carry the case."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-2",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An engineer would not build a wing, a flipper and a running leg from one set of parts. Why do these animals show one set?",
+   "stimulus": "homology-s1",
+   "options": [
+    "One set of parts works best for any kind of movement",
+    "The animals live in similar surroundings",
+    "The bones took shape as each animal used its limb",
+    "Each lineage changed the limb it inherited"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shared parts used for different jobs are hard to explain by use and easy to explain by descent.",
+    "options": [
+     "A horse stands on a single toe and a bat stretches four fingers. The parts are bent to very different jobs.",
+     "They live in air, in water and on land.",
+     "Limb bones form before birth, following inherited instructions.",
+     "Right: evolution modifies what is already there."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-3",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two slim bones lie beside the single large toe of the horse. Fossil relatives of horses had three working toes. What are the slim bones?",
+   "stimulus": "homology-s1",
+   "options": [
+    "Toes that are starting to form",
+    "Extra wrist bones",
+    "Remnants of side toes",
+    "A second forearm bone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fossils tell you the direction. Three toes came first and one toe later.",
+    "options": [
+     "The fossils show that the side toes were larger in the past, so they are shrinking remnants.",
+     "They lie beyond the wrist, next to the large toe.",
+     "Right: they are reduced and no longer carry the weight of the body.",
+     "The forearm is above the wrist."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-4",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The wing of a bat and the wing of a bird share the bones of the front limb. Their common ancestor walked and had no wings. How should you describe the two wings?",
+   "stimulus": "homology-s1",
+   "options": [
+    "Homologous as front limbs, analogous as wings",
+    "Homologous both as front limbs and as wings",
+    "Analogous both as front limbs and as wings",
+    "Neither, because one has feathers and one has skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always say homologous <i>as what</i>. The answer depends on the level you ask about.",
+    "options": [
+     "Right: the limb was inherited from the shared ancestor, and flight arose separately in each line.",
+     "The ancestor had no wing to pass on.",
+     "The bones match, and older four-limbed animals had them.",
+     "Different surfaces do not change where the bones came from."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-5",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest account of these data?",
+   "stimulus": "homology-s2",
+   "options": [
+    "The gene broke four times, once on the line to each species that lacks the enzyme",
+    "The gene broke once, in an ancestor of the five species",
+    "The gene broke once in Y and was then passed to V, W and X",
+    "The gene broke twice: once before V, W and X split, and once on the line to Y"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shared mistakes point to shared ancestors. Think of two exam papers with the same odd error.",
+    "options": [
+     "Then V, W and X would each have their own changes.",
+     "Z has a working gene, and Y shares none of the changes in the others.",
+     "Y does not have the changes that V, W and X share.",
+     "Right: three species share the same two changes, and Y has a different one."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-6",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that losses of 10 bases start at any of the 1,200 positions with equal chance. If two species each had one such loss independently, what is the percent chance that both start at the same position?",
+   "stimulus": "homology-s2",
+   "why": {
+    "correct": "Wherever the first one starts, the second has a 1 in 1,200 chance of matching: $\\frac{1}{1200} = 0.083\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        1200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1200
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that both start at one position named in advance. The first may start anywhere."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-7",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "W has a third change, at 902. When did it most likely arise?",
+   "stimulus": "homology-s2",
+   "options": [
+    "Before V, W and X split from one another",
+    "On the line to W, after its split",
+    "In the ancestor of the five species",
+    "At the same time as the change at 640 in Y"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Once a gene is broken, further mutations do no added harm, so they pile up.",
+    "options": [
+     "Then V and X would have it too.",
+     "Right: neither V nor X has it.",
+     "Then the other four would have it.",
+     "Nothing links the two. They are in different lines."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-8",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone says that V, W and X lack the enzyme because their diets already supply its product. Why does this not explain the table?",
+   "stimulus": "homology-s2",
+   "options": [
+    "Diet could explain a loss, but not three identical ones",
+    "Diet has no effect on which genes are kept in a population",
+    "Diet changes the DNA of the liver but not that of the eggs and sperm",
+    "Diet would break the gene at base 212 in Y and Z as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Function explains why a loss was tolerated. Ancestry explains why the scars are the same.",
+    "options": [
+     "Right: a gene can be broken in thousands of ways. Common descent explains why these three match.",
+     "It can matter: if the product is in the food, losing the gene does little harm.",
+     "Diet does not rewrite this gene in any tissue.",
+     "Diet does not choose where a mutation falls."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-9",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes are in a chimpanzee egg cell?",
+   "stimulus": "homology-s3",
+   "why": {
+    "correct": "An egg carries one of each pair: 24."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the number in a body cell. Eggs carry half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-10",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation needs the fewest events, given that the human line split from the chimpanzee line after the other splits?",
+   "stimulus": "homology-s3",
+   "options": [
+    "One chromosome split in two in each of the other three lines",
+    "One pair was lost on the human line with its thousand or more genes",
+    "Two chromosomes joined end to end on the human line",
+    "The ancestor had 23 pairs, and one more was gained in chimpanzees"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count events on the tree, not species in the table.",
+    "options": [
+     "That takes three separate events.",
+     "Losing that many genes would be lethal. The genes are all still there.",
+     "Right: one event on one line explains all four counts.",
+     "That leaves the gorilla and the orangutan unexplained."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-11",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Telomeres are repeated sequences at the tips of chromosomes. If the joining idea is right, what should human chromosome 2 contain?",
+   "stimulus": "homology-s3",
+   "options": [
+    "No telomere repeats at either tip, and no working centromere",
+    "Repeats in the middle, and traces of a second centromere",
+    "Telomere repeats in the middle of each of the 23 chromosomes",
+    "Genes that are unlike those of any chimpanzee chromosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The idea predicted a scar in a certain place. The scar was there.",
+    "options": [
+     "A chromosome needs working tips and one centromere.",
+     "Right: both have been found. The repeats face each other at the point of joining.",
+     "Just one fusion is needed.",
+     "Its genes should line up with two chimpanzee chromosomes, and they do."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-12",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a vestigial structure?",
+   "options": [
+    "A feature that has no use in the animal that has it",
+    "A feature that is just starting to form and will be used later",
+    "A feature that is found in embryos and in no adult",
+    "A reduced feature that lost the main job it had in ancestors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reduced, and changed from its old job. It need not be useless.",
+    "options": [
+     "Some do have a use. The pelvic bones of whales anchor muscles of the reproductive organs.",
+     "Evolution does not prepare parts for the future.",
+     "Many are present in adults.",
+     "Right: the wings of a kiwi are an example."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-13",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dolphin embryos grow small hind limb buds, which then shrink away. What does this suggest?",
+   "options": [
+    "Dolphin embryos pass through an adult land animal stage",
+    "Dolphins are about to evolve hind limbs again",
+    "Dolphins descend from animals that had hind limbs",
+    "Dolphin embryos need the buds in order to swim"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changes late in development often leave the early steps in place.",
+    "options": [
+     "Embryos do not replay adult ancestors. They share early steps with other embryos.",
+     "A bud that shrinks away is a trace of the past.",
+     "Right: the early steps of building a limb were inherited, and the later steps are cut short.",
+     "They shrink long before birth."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-14",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Humans and mice can use different DNA triplets for the same amino acid. In the parts of a gene where the protein is identical, human DNA still matches chimpanzee DNA more closely than mouse DNA. Why is this strong evidence for descent?",
+   "options": [
+    "The protein does not explain it, as other triplets would work",
+    "The protein would stop working if any of the triplets were changed",
+    "The match shows that human and chimpanzee cells work alike in most ways",
+    "The match shows that the gene arose separately in each species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best evidence for shared ancestry is likeness that is not explained by use.",
+    "options": [
+     "Right: a likeness that function does not require is best explained by inheritance.",
+     "The question says that different triplets give the same amino acid.",
+     "They do, and so do mouse cells. The protein is the same in all three.",
+     "Separate origins would not lead to matching silent choices."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-15",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pairs are analogous as named, meaning that the feature arose separately? Select all that apply.",
+   "options": [
+    "The streamlined body of a shark and of a dolphin",
+    "The front leg of a horse and the arm of a human",
+    "The spines of a cactus and of an African euphorbia",
+    "The hair of a bear and the hair of a mouse"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask whether the common ancestor had the feature.",
+    "options": [
+     "Right: the dolphin's ancestors were land mammals without that shape.",
+     "Not analogous: both inherited the front limb.",
+     "Right: cactus spines are changed leaves, and the ancestors of the two plants had no spines.",
+     "Not analogous: both inherited hair from an early mammal."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-16",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein is 146 amino acids long. In two species it differs at 8 positions. What is the percent identity?",
+   "why": {
+    "correct": "$146 - 8 = 138$ match: $\\frac{138}{146} = 94.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          146,
+          8
+         ]
+        },
+        146
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          146
+         ]
+        }
+       ]
+      },
+      "why": "That is the percent that differ. Take it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-17",
+   "unit": "evidence-evolution",
+   "topic": "homology",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a nested pattern, each species shares more with closer relatives. A gene of 900 bases differs at 9 sites between species 1 and 2, and at 63 sites between species 1 and 3. Write the setup for how many times more different the second pair is, using the share of sites that differ. Then give the number.",
+   "why": {
+    "correct": "$\\frac{63 / 900}{9 / 900} = \\frac{7.0\\%}{1.0\\%} = 7$ times."
+   },
+   "setup": {
+    "answer": "(63/900) / (9/900)",
+    "mistakes": [
+     {
+      "expr": "(9/900) / (63/900)",
+      "why": "Upside down: the pair that differs more goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         63,
+         900
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         9,
+         900
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}
