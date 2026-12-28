@@ -2,11 +2,11 @@
  "stimuli": {
   "projectile-angle-s1": {
    "kind": "quantitative",
-   "title": "An archerfish takes aim",
-   "text": "An archerfish at the surface of a pond spits a jet of water at an insect on a leaf. Ignore the air.",
+   "title": "A juggler's toss",
+   "text": "A juggler tosses a ball from one hand to the other. Both hands are at the same height. Ignore the air.",
    "invented": true,
    "table": {
-    "caption": "The jet (invented data for practice)",
+    "caption": "The toss (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
@@ -18,7 +18,7 @@
      ],
      [
       "Launch angle",
-      "65.0° above the horizontal"
+      "80.0° above the horizontal"
      ]
     ]
    }
@@ -116,7 +116,7 @@
    "q": "What is the vertical component of the launch velocity, in m/s?",
    "stimulus": "projectile-angle-s1",
    "why": {
-    "correct": "The vertical side is opposite the angle: $v_{0y} = (4.20\\ \\text{m/s})\\sin 65.0^\\circ = 3.81\\ \\text{m/s}$."
+    "correct": "The vertical side is opposite the angle: $v_{0y} = (4.20\\ \\text{m/s})\\sin 80.0^\\circ = 4.14\\ \\text{m/s}$."
    },
    "numeric": {
     "from": {
@@ -126,14 +126,14 @@
       {
        "fn": "sin",
        "args": [
-        65
+        80
        ]
       }
      ]
     },
     "prob": false,
     "unit": "m/s",
-    "rel": 0.02,
+    "rel": 0.01,
     "askUnit": false,
     "mistakes": [
      {
@@ -144,12 +144,12 @@
         {
          "fn": "cos",
          "args": [
-          65
+          80
          ]
         }
        ]
       },
-      "why": "That is the horizontal component. It lies next to the 65° angle."
+      "why": "That is the horizontal component. It lies next to the 80° angle."
      }
     ]
    }
@@ -162,10 +162,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How high above the pond does the jet reach, in meters?",
+   "q": "How high above the hands does the ball rise, in meters?",
    "stimulus": "projectile-angle-s1",
    "why": {
-    "correct": "At the top $v_y = 0$: $\\Delta y = \\frac{v_{0y}^2}{2g} = \\frac{(3.81\\ \\text{m/s})^2}{2(9.80\\ \\text{m/s}^2)} = 0.74\\ \\text{m}$."
+    "correct": "At the top $v_y = 0$: $\\Delta y = \\frac{v_{0y}^2}{2g} = \\frac{(4.14\\ \\text{m/s})^2}{2(9.80\\ \\text{m/s}^2)} = 0.87\\ \\text{m}$."
    },
    "numeric": {
     "from": {
@@ -181,7 +181,7 @@
           {
            "fn": "sin",
            "args": [
-            65
+            80
            ]
           }
          ]
@@ -200,7 +200,7 @@
     },
     "prob": false,
     "unit": "m",
-    "rel": 0.02,
+    "rel": 0.012,
     "askUnit": false,
     "mistakes": [
      {
@@ -210,20 +210,25 @@
         {
          "fn": "pow",
          "args": [
-          4.2,
+          {
+           "fn": "mul",
+           "args": [
+            4.2,
+            {
+             "fn": "sin",
+             "args": [
+              80
+             ]
+            }
+           ]
+          },
           2
          ]
         },
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          9.8
-         ]
-        }
+        9.8
        ]
       },
-      "why": "Just the vertical component carries the water up. Use 3.81 m/s."
+      "why": "The equation has 2<i>g</i> in it. Divide by 2 × 9.80 m/s<sup>2</sup>."
      }
     ]
    }
@@ -236,10 +241,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "The insect sits exactly at the top of the path. How far away is it horizontally, in meters?",
+   "q": "How far apart are the two hands, in meters?",
    "stimulus": "projectile-angle-s1",
    "why": {
-    "correct": "Time to the top: $\\frac{3.81\\ \\text{m/s}}{9.80\\ \\text{m/s}^2} = 0.388\\ \\text{s}$. Horizontally: $(4.20\\ \\text{m/s})\\cos 65.0^\\circ \\times 0.388\\ \\text{s} = 0.69\\ \\text{m}$."
+    "correct": "Time in the air: $\\frac{2(4.14\\ \\text{m/s})}{9.80\\ \\text{m/s}^2} = 0.844\\ \\text{s}$. Horizontally: $(4.20\\ \\text{m/s})\\cos 80.0^\\circ \\times 0.844\\ \\text{s} = 0.62\\ \\text{m}$."
    },
    "numeric": {
     "from": {
@@ -254,11 +259,17 @@
           {
            "fn": "mul",
            "args": [
-            4.2,
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              4.2
+             ]
+            },
             {
              "fn": "cos",
              "args": [
-              65
+              80
              ]
             }
            ]
@@ -269,7 +280,7 @@
         {
          "fn": "sin",
          "args": [
-          65
+          80
          ]
         }
        ]
@@ -295,17 +306,11 @@
             {
              "fn": "mul",
              "args": [
-              {
-               "fn": "mul",
-               "args": [
-                2,
-                4.2
-               ]
-              },
+              4.2,
               {
                "fn": "cos",
                "args": [
-                65
+                80
                ]
               }
              ]
@@ -316,7 +321,7 @@
           {
            "fn": "sin",
            "args": [
-            65
+            80
            ]
           }
          ]
@@ -324,7 +329,7 @@
         9.8
        ]
       },
-      "why": "That is where the jet comes back to the pond. The top is halfway."
+      "why": "That is where the ball is at the top. The other hand is twice as far away."
      }
     ]
    }
