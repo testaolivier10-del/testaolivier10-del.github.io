@@ -34,6 +34,9 @@ export function recheck(p, w, errs, fine) {
     else if (p.kind === 'coin') { if (Math.abs(part - 0.84) > 0.005) bad('coin'); } else if (p.kind === 'hole') { if (Math.abs(part - 0.09) > 0.005) bad('hole'); }
     else if (p.kind === 'near' || p.kind === 'far') { if ((a.s < t.di) !== (p.kind === 'near') || /met yet/.test(s) !== (p.kind === 'near') || X.sharp(a)) bad('screen'); }
     else if (p.kind === 'object') { const top = /covers the top half of the object/.test(p.text); if ((a.mask > 0) !== top || /^The bottom half/.test(s) !== top || t.m > 0) bad('object half'); }
+    else if (p.kind === 'both') { const wd = (/blurred and has (.+) of the light/.exec(s) || [])[1]; if (!(wd in WORDS) || !near(WORDS[wd], light, 1e-3)) bad(`${wd} for ${light}`); if ((a.c.y > 0) !== /covers the top/.test(p.text)) bad('top and bottom'); if (X.sharp(a) || (a.s < t.di) !== /closer to/.test(p.text)) bad('screen'); }
+    else if (p.kind === 'refocus') { const k = trace(a.f, a.d); if (!k.real || !near(a.s, k.di)) bad('not sharp again'); if (/closer to/.test(s) !== k.di < t.di || /larger/.test(s) !== Math.abs(k.m) > Math.abs(t.m)) bad(`${s}: ${t.di} to ${k.di}`); }
+    else if (p.kind === 'turn') { if (JSON.stringify({ ...a }) !== JSON.stringify({ ...st }) || s !== 'Nothing changes') bad('turned lens'); }
     else if (p.kind === 'gone') { if (!a.gone) bad('gone'); }
     else { const say = { '4 times the light': 4, '2.25 times the light': 2.25, 'a quarter of the light': 0.25, 'about half of the light': 0.49 }[s.replace('The image has the same size and ', '')]; if (!near(say, light, 1e-3)) bad(`${s}: ${light}`); }
   } else if (p.type === 'sharp') { if (!near(p.key, t.di) || !t.real || p.key > 44) bad(`key ${p.key}, solved ${t.di}`); if (Math.abs(st.s - p.key) <= p.tol) bad('starts on the answer'); drag(t.di, p.tol); }

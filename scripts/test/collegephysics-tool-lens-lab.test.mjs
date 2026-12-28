@@ -44,7 +44,7 @@ test('planted mistakes are caught, and the same seed gives the same problem', ()
 });
 
 test('every kind goes on and on', () => {
-  for (const t of X.TYPES) { const S = new Set(), k = new Set(); for (let i = 1; i <= 1000; i++) { const p = arr(X.generate(M.rng(seedOf(i)), t.value)); S.add(JSON.stringify([p.st, p.after, p.text])); if (p.kind) k.add(p.kind); } assert.ok(S.size >= 200, `${t.value}: ${S.size}`); if (t.value === 'cover') assert.equal(k.size, 10); }
+  for (const t of X.TYPES) { const S = new Set(), k = new Set(); for (let i = 1; i <= 1000; i++) { const p = arr(X.generate(M.rng(seedOf(i)), t.value)); S.add(JSON.stringify([p.st, p.after, p.text])); if (p.kind) k.add(p.kind); } assert.ok(S.size >= 200, `${t.value}: ${S.size}`); if (t.value === 'cover') assert.equal(k.size, 13); }
 });
 
 test('the page script parses, and the tool is registered as Premium on its topic', () => {

@@ -1,7 +1,7 @@
 # Tools v2: College Physics Heat Engine Lab (brief and build notes)
 
 Status file for `collegephysics/tools/heat-engine-lab.html` (Chapter 15, topic thermodynamic-processes; one problem type belongs to first-law, one to
-heat-engines). Premium. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28; waits for its independent review.
+heat-engines). Premium. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28; reviewed 2026-12-28: PASS.
 
 ## The one main idea
 **The area inside a PV loop is the work you get from heat.** Work done by the gas is positive, as the course's first-law topic states.
@@ -61,3 +61,11 @@ The stories for the four processes are 24 in all (three for each process and dir
 ## Files
 `collegephysics/assets/tools/heat-engine-lab.js`, `.css`, `math/heat-engine-lab.js` (`CphMath.heatEngineLab`), `collegephysics/data/tools/heat-engine-lab.json`,
 `scripts/lib/collegephysics-tool-checks/heat-engine-lab.mjs`, `scripts/test/collegephysics-tool-heat-engine-lab.test.mjs`, the cover.
+
+## Independent review (2026-12-28): PASS
+Nothing blocks.
+- **Science.** Solved again: 1,500 problems of seven types, work by summing small steps of the drawn path, engines from the text; no disagreement. "Which line is it?" by reading and by the validator. The opening rectangle checked by hand: 600 J from 2550 J, 24%, limit 92%.
+- **Looked at** in Explore at 390, 768, 1024 and 1440, light and dark (not every pair by eye), beside the flagship, and Test yourself, every type, wrong answer then answer shown, at 390 light and 1024 dark.
+- **Fixed.** The shadow of the bars panel is painted once. The line under the title no longer gets cut at 1024.
+- **Speed.** Drag at CPU x4, load 9 falling to 3, flagship in the same run just before (median 83 to 100 ms, p95 183 to 217): median 17 to 33 ms, p95 50. No real phone or slow laptop was tried.
+- **Rule 10.** Rule 10 parts a to d say plainly what was opened, only looked at or did not load, and why. The other tools were not reopened (no web access at the end of this review), so what parts b and c say about them rests on the builder. Source: a page reader's summary of the Meltzer paper gave the same numbers. It adds that only 11% of the 653 also explained the heat answer. No flywheel on upright phones and tablets is fine: piston, arrow, flame, ice and the streams carry the idea, and there is no room for a wheel.

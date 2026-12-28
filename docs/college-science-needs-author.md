@@ -90,3 +90,8 @@
 - The review used no web. Not confirmed again: the figures of Jusniar 2020 (24.9% and 23.3%), J. Phys.: Conf. Ser. 1440 012018 (40.7% and 48.1%) and what Ye 2024 says; the builder read them.
 - Never opened by anyone here: doi 10.1039/C8RP00063H, 10.1039/C5RP00176E, 10.1039/B5RP90014J and 10.1039/C4RP00247D.
 - The barrier of CO + NO2 (134 kJ/mol in the tool, 125 to 132 on pages the builder saw) has no primary source yet. The rate constants of O + O3 and Cl + O3 were not looked up again.
+
+## College Physics tools: lens, slit, induction, heat engine labs (review, 2026-12-28)
+- Not confirmed by the reviewer (no web access at the end): the percentages of Goldberg and McDermott 1987 (lens); Kocakulah and Kural 2010 and the Wosilait 1999 numbers it cites, and Kryjevskaia 2013, whose page nobody could open (slit). They stand only in the briefs and the tool plan, not on a page.
+- What the four briefs say about other sites' tools (rule 10) rests on the builders; the reviewer did not reopen them.
+- Nobody has tried the four tools on a real phone, a slow laptop or with a screen reader.

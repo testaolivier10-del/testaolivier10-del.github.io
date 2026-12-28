@@ -1,7 +1,7 @@
 # Tools v2: College Physics Lens Lab (brief and build notes)
 
 Status file for `collegephysics/tools/lens-lab.html` (Chapter 22, topic thin-lenses). Premium. Standard: `docs/tools-v2-standard.md`.
-Built 2026-12-28; waits for its independent review.
+Built 2026-12-28; reviewed 2026-12-28: PASS.
 
 ## The one main idea
 **Every part of a lens helps make the whole image; the object distance against the focal length decides what kind.**
@@ -30,7 +30,7 @@ only the three easy rays, which is what led students astray, and is all numbers.
 - Behind "?": a table with the signs, the two rules, how to read the picture, what is simplified.
 
 ## Test yourself (seeded, no limit; different problems in 1000 seeds)
-What happens to the image (10 kinds of change, 77 different wordings and answer sets, each on many benches), Place the screen (about 650), Place
+What happens to the image (13 kinds of change, 142 different wordings and answer sets, each on many benches), Place the screen (about 650), Place
 the object (230), What kind of image, Image distance, Image height, Find the lens (890 or more each). Rays and image are hidden until the
 answer is in; then the bench plays it. `?seed=4242&type=cover` opens one.
 
@@ -60,3 +60,11 @@ answer is in; then the bench plays it. `?seed=4242&type=cover` opens one.
 ## Files
 `collegephysics/assets/tools/lens-lab.js`, `.css`, `math/lens-lab.js` (`CphMath.lensLab`), `collegephysics/data/tools/lens-lab.json`,
 `scripts/lib/collegephysics-tool-checks/lens-lab.mjs`, `scripts/test/collegephysics-tool-lens-lab.test.mjs`, the cover.
+
+## Independent review (2026-12-28): PASS
+Nothing blocks.
+- **Science.** Physics solved again from the problem text alone: 1,500 problems of each type (cover problems by the validator), no disagreement.
+- **Looked at** in Explore at 390, 768, 1024 and 1440, light and dark (not every pair by eye), beside the flagship, and Test yourself, every type, wrong answer then answer shown, at 390 light and 1024 dark.
+- **Fixed.** On phones the Diverging button was cut off in dark mode and the pressed button spilled out of its rounded corners in light mode; the row now fits from 320 px up. "What happens to the image?" went from 77 to 142 wordings and answer sets, with three new kinds, each with its own check: card and moved screen together, object moved and refocused, lens turned around. The row "Rays: real or virtual" is now "Kind". Heavy blur is worked out on a quarter of the cells.
+- **Speed.** Drag at CPU x4, load 9 falling to 3, flagship in the same run just before (median 83 to 100 ms, p95 183 to 217): median 17 to 50 ms, p95 33 to 67, once 117 (first run, highest load). No real phone or slow laptop was tried.
+- **Rule 10.** Rule 10 parts a to d say plainly what was opened, only looked at or did not load, and why. The other tools were not reopened (no web access at the end of this review), so what parts b and c say about them rests on the builder. Not confirmed: the Goldberg and McDermott percentages.

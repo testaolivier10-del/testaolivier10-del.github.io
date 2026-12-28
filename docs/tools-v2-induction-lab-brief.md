@@ -1,7 +1,7 @@
 # Tools v2: College Physics Induction Lab (brief and build notes)
 
 Status file for `collegephysics/tools/induction-lab.html` (Chapter 20, topic lenz-law; two problem types belong to magnetic-flux-faraday).
-Premium. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28; waits for its independent review.
+Premium. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28; reviewed 2026-12-28: PASS.
 
 ## The one main idea
 **Only a changing flux makes a current, and the current works against the change.**
@@ -65,3 +65,11 @@ The difference is partly in positions and sizes: Magnet and ring has about 30 ca
 ## Files
 `collegephysics/assets/tools/induction-lab.js`, `.css`, `math/induction-lab.js` (`CphMath.inductionLab`), `collegephysics/data/tools/induction-lab.json`,
 `scripts/lib/collegephysics-tool-checks/induction-lab.mjs`, `scripts/test/collegephysics-tool-induction-lab.test.mjs`, the cover.
+
+## Independent review (2026-12-28): PASS
+Nothing blocks.
+- **Science.** Solved again: 1,500 emf problems from their text, 1,500 magnet and ring directions from a flux integral of two poles. Loop, wire and push directions were read in the code and are covered by the builder's cross product test, not solved again here.
+- **Looked at** in Explore at 390, 768, 1024 and 1440, light and dark (not every pair by eye), beside the flagship, and Test yourself, every type, wrong answer then answer shown, at 390 light and 1024 dark.
+- **Fixed.** Field lines are kept as paths and moved; the shadows of the paper strip and of the magnet's face are painted once. The line under the title no longer gets cut at 1024.
+- **Speed.** Drag at CPU x4, load 9 falling to 3, flagship in the same run just before (median 83 to 100 ms, p95 183 to 217): median 17 to 33 ms, p95 33 to 50. No real phone or slow laptop was tried.
+- **Rule 10.** Rule 10 parts a to d say plainly what was opened, only looked at or did not load, and why. The other tools were not reopened (no web access at the end of this review), so what parts b and c say about them rests on the builder. Source: a page reader's summary of the arXiv paper gave the same numbers (81%, 36% to 45%, 47 students, 30 interviews).

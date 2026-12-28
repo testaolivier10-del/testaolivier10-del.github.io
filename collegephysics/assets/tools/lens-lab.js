@@ -88,7 +88,7 @@
     }
     function span(){ // how much of the bench is shown, and how tall
       var q = S.q, st = S.st, L, R, U, z; if(!q) return tab === 'cover' ? [14, 34, 11.5] : [30, 38, 9.5]; z = X.img(st.f, st.d); if(q.p.type === 'sharp') return [st.d, 47, 7]; if(q.p.type === 'aim') return [5.8 * st.f, Math.max(4.2 * st.f, 1.15 * q.p.di), 9.5];
-      if(q.p.type === 'cover'){ var t = [st, q.p.after]; R = 0; U = 7; t.forEach(function(a){ R = Math.max(R, a.s); U = Math.max(U, (a.L || LR) + 1.6, 3.4 * Math.abs(z.m)); if(a.c.k === 'hole') U = Math.max(U, 8); }); return [st.d, R + 5, U]; }
+      if(q.p.type === 'cover'){ var t = [st, q.p.after]; R = 0; U = 7; t.forEach(function(a){ R = Math.max(R, a.s); U = Math.max(U, (a.L || LR) + 1.6, 3.4 * Math.abs(X.img(a.f, a.d).m)); if(a.c.k === 'hole') U = Math.max(U, 8); }); return [Math.max(st.d, q.p.after.d), R + 5, U]; }
       L = Math.max(st.d, Math.abs(st.f), z.real ? 0 : Math.min(-z.di, 60)) * 1.02; R = Math.max(z.real ? Math.min(z.di, 62) * 1.15 : 0, Math.abs(st.f) * 1.25, L * 0.45) + 2; return [L, R, Math.max(6.6, 3.5 * Math.min(Math.abs(z.m), 4))];
     }
     function layout(force){
@@ -100,7 +100,7 @@
       var g = { W: w, H: h, nar: w < 620 }, pn = panel(), under = pn && w < 620 && h >= 380, sp = span(); g.x0 = 0; g.y0 = S.q ? 4 : 58; g.x1 = w; g.y1 = h; g.pn = pn; g.under = under;
       if(pn){ if(under){ g.ph = clamp(h * 0.36, 130, 200); g.y1 = h - g.ph; } else { g.pw = clamp(w * 0.25, 160, 290); g.x1 = w - g.pw; } }
       g.rail = g.y1 - (g.nar ? 31 : 38); var a0 = g.y0, a1 = g.rail - (g.nar ? 32 : 42), pad; g.ay = (a0 + a1) / 2; g.ky = Math.min((a1 - a0) / 2 / sp[2], (g.x1 - g.x0) / 22); pad = 4 + 2.1 * g.ky; g.kx = (g.x1 - g.x0 - pad - 4) / (sp[0] + sp[1]); g.lx = g.x0 + pad + sp[0] * g.kx; g.L = sp[0] + pad / g.kx; g.R = sp[1];
-      var kk = S.q && S.q.p.type === 'cover' ? Math.abs(X.img(S.st.f, S.st.d).m) : 0; g.Sv = Math.max(4.7, 3.3 * kk); if(S.q && S.q.p.type === 'sharp') g.Sv = Math.max(4.7, 3.3 * S.q.p.key / S.st.d); g.Sv = Math.min(g.Sv, sp[2]);
+      var kk = S.q && S.q.p.type === 'cover' ? Math.max(Math.abs(X.img(S.q.p.st.f, S.q.p.st.d).m), Math.abs(X.img(S.q.p.after.f, S.q.p.after.d).m)) : 0; g.Sv = Math.max(4.7, 3.3 * kk); if(S.q && S.q.p.type === 'sharp') g.Sv = Math.max(4.7, 3.3 * S.q.p.key / S.st.d); g.Sv = Math.min(g.Sv, sp[2]);
       if(pn){ if(under){ var ih = g.ph - 34; g.scr = { h: ih, w: ih * 0.8 }; g.scr.x = w * 0.66 - g.scr.w / 2; g.scr.y = g.y1 + 8; g.fr = { r: Math.min(ih / 2, w * 0.17), x: w * 0.22, y: g.y1 + 8 + ih / 2 }; } else { var tot = h - g.y0 - 16, sh = Math.min((g.pw - 26) / 0.8, tot * 0.62 - 28); g.scr = { h: sh, w: sh * 0.8, x: g.x1 + (g.pw - sh * 0.8) / 2, y: h - sh - 34 }; var fh = g.scr.y - g.y0 - 40; g.fr = { r: clamp(fh / 2, 24, 74), x: g.x1 + g.pw / 2 }; g.fr.y = g.y0 + 6 + (g.scr.y - g.y0 - 34) / 2; } }
       var ex = 1; if(S.q && S.q.p.type === 'cover'){ var af = S.q.p.after; ex = 1 / Math.max(1, Math.pow((af.L || LR) / LR, 2)); } g.ex = ex;
       G = g; bg = null; SH.key = ''; if(fresh){ fresh = false; snap(); } put(); paint(); run();
@@ -157,7 +157,7 @@
     function obj(c, x, m, al){ c.save(); c.globalAlpha = al; c.translate(x, sy(0)); c.scale(m * G.ky, m * G.ky); house(c); c.restore(); }
     var DOT = {}; function dot(col){ var v = DOT[col + dpr], r = (G.nar ? 1.9 : 2.5) * dpr, c; if(v) return v; v = DOT[col + dpr] = document.createElement('canvas'); v.width = v.height = Math.ceil(2 * r + 2); c = v.getContext('2d'); c.fillStyle = col; c.beginPath(); c.arc(v.width / 2, v.height / 2, r, 0, 7); c.fill(); return v; }
     function lines(c, L, col, al){ // rays of one color: thin lines with light running along them, drawn in one go
-      var v = dot(col), w = v.width / dpr, gapD = G.nar ? 20 : 26; c.globalAlpha = al * 0.6; c.strokeStyle = col; c.lineWidth = G.nar ? 1.4 : 1.9; c.lineJoin = 'round'; c.beginPath(); L.forEach(function(q){ q.forEach(function(p, i){ if(i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); }); c.stroke(); c.globalAlpha = al;
+      var v = dot(col), w = v.width / dpr, gapD = G.nar ? 20 : 26; c.globalAlpha = al * 0.6; c.strokeStyle = col; c.lineWidth = G.nar ? 1.4 : 1.9; c.lineJoin = 'bevel'; c.beginPath(); L.forEach(function(q){ q.forEach(function(p, i){ if(i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); }); c.stroke(); c.globalAlpha = al;
       L.forEach(function(q){ var at = A.ph % gapD, i; for(i = 1; i < q.length; i++){ var a = q[i - 1], b = q[i], n = Math.hypot(b[0] - a[0], b[1] - a[1]); for(; at < n; at += gapD){ var x = mix(a[0], b[0], at / n), y = mix(a[1], b[1], at / n); if(x > G.x1 + 4 || y < G.y0 - 4 || y > G.rail) break; c.drawImage(v, x - w / 2, y - w / 2, w, w); } if(at < n) break; at -= n; } }); c.globalAlpha = 1;
     }
     function rays(c){
@@ -175,7 +175,7 @@
     function masked(c, w, h){ if(A.mask){ var m = Math.abs(A.mask) * h / 2; c.fillStyle = '#000'; c.fillRect(-w / 2 - 1, A.mask > 0 ? -h / 2 - 1 : h / 2 - m, w + 2, m + 1); } }
     function shot(){
       var f = A.p ? 1 / A.p : Infinity, q = X.spot(f, A.d, A.s), key = [q.k, q.b, A.c.k, A.c.y, A.c.h, A.L, A.mask, G.Sv, G.ex].join(); if(SH.key === key) return; SH.key = key; SH.free = X.share(A.c, A.L); SH.light = SH.free * A.L * A.L / LR / LR; SH.k = q.k; SH.b = q.b;
-      var rh = 100, rw = 80, u = rh / (2 * G.Sv), r = A.L * Math.abs(q.b) * u; SH.sharp = r < 0.7; if(SH.sharp) return;
+      var rh = 100, rw = 80, u = rh / (2 * G.Sv), r = A.L * Math.abs(q.b) * u; SH.sharp = r < 0.7; if(SH.sharp) return; if(r > 14){ rh = 50; rw = 40; u /= 2; r /= 2; } // a wide blur has no fine detail: a quarter of the cells
       var w = Math.max(2, Math.round(4 * Math.abs(q.k) * u)), h = Math.max(2, Math.round(6 * Math.abs(q.k) * u)), c; TM.width = w; TM.height = h; c = TM.getContext('2d', { willReadFrequently: true }); c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.translate(w / 2, h / 2); c.scale(-1, -1); c.drawImage(sprite(), -w / 2, -h / 2, w, h); masked(c, w, h); var D = c.getImageData(0, 0, w, h).data, L = new Float32Array(w * h * 3), O = new Float32Array(rw * rh * 3), i, j; for(i = 0, j = 0; i < D.length; i += 4){ L[j++] = LIN[D[i]]; L[j++] = LIN[D[i + 1]]; L[j++] = LIN[D[i + 2]]; }
       var n = r > 40 ? 900 : r > 14 ? 260 : r > 5 ? 130 : 40, W = [], a; for(a = 0; a < n; a++){ var ra = A.L * Math.sqrt((a + 0.5) / n), y = ra * Math.cos(a * 2.399963), z = ra * Math.sin(a * 2.399963); if(X.open(A.c, y, z, A.L)) W.push([Math.round(rw / 2 - w / 2 + q.b * z * u), Math.round(rh / 2 - h / 2 - q.b * y * u)]); }
       var g = W.length ? SH.light * G.ex / W.length : 0; // the count of spots is rough, the open area is not
@@ -191,7 +191,7 @@
     }
     function dim(c, a, b, t, col){ var y = G.rail - (G.nar ? 19 : 24), x0 = sx(a), x1 = sx(b); c.lineWidth = 2.4; c.strokeStyle = '#F2F6F8'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.moveTo(x0, y - 6); c.lineTo(x0, y + 6); c.moveTo(x1, y - 6); c.lineTo(x1, y + 6); c.stroke(); tag(c, (clamp(x0, G.x0, G.x1) + clamp(x1, G.x0, G.x1)) / 2, y, t, col); }
     function paint(){
-      if(!G) return; var c = cx, q = S.q, st = S.st, f = A.p ? 1 / A.p : Infinity, z = X.img(f, A.d), tabM = !G.pn, vis = A.show > 0.5, type = q && q.p.type, fr = G.nar ? 12.5 : 15; if(!bg) bg = drawBg(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); TAGS = []; SOLID = [];
+      if(!G) return; var c = cx, q = S.q, st = S.st, f = A.p ? 1 / A.p : Infinity, z = X.img(f, A.d), tabM = !G.pn, vis = A.show > 0.5, type = q && q.p.type, fr = G.nar ? 12.5 : 15; if(!bg) bg = drawBg(); c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false; c.drawImage(bg, 0, 0); c.imageSmoothingEnabled = true; c.setTransform(dpr, 0, 0, dpr, 0, 0); TAGS = []; SOLID = [];
       var ox = sx(-A.d); if(tabM && !z.real) image(); post(c, ox, sy(-3)); var gl = c.createRadialGradient(ox, sy(TOP), 2, ox, sy(TOP), 2.6 * G.ky); gl.addColorStop(0, 'rgba(255,224,120,.55)'); gl.addColorStop(1, 'rgba(255,224,120,0)'); c.fillStyle = gl; c.fillRect(ox - 3 * G.ky, sy(TOP) - 3 * G.ky, 6 * G.ky, 6 * G.ky); obj(c, ox, 1, 1);
       if(A.mask){ var mh = 3 * G.ky * Math.abs(A.mask); rr(c, ox - 2.3 * G.ky, A.mask > 0 ? sy(3.1) : sy(-3.1) - mh, 4.6 * G.ky, mh, 3); c.fillStyle = '#0C1318'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#F2F6F8'; c.stroke(); }
       var scr = G.pn || type === 'sharp'; if(scr) post(c, sx(A.s), sy(-G.Sv)); rays(c); lensArt(c); coverArt(c);
@@ -240,7 +240,7 @@
     function made(seed){ return { p: X.generate(M.rng(seed), Z.type || undefined), seed: seed, done: false, show: false, first: null }; }
     function newProblem(seed){ Z.cur = made(seed || 10000 + Math.floor(Math.random() * 89999)); S.q = Z.cur; openQ(); }
     function showSt(st){ S.st = st; fresh = true; bars(); names(); G = null; layout(true); words(); run(); }
-    var ROWS = [['a', 'Rays', [['real', 'Real'], ['virtual', 'Virtual']]], ['b', 'Way up', [['upright', 'Upright'], ['upside down', 'Upside down']]], ['c', 'Size', [['larger', 'Larger'], ['smaller', 'Smaller']]]];
+    var ROWS = [['a', 'Kind', [['real', 'Real'], ['virtual', 'Virtual']]], ['b', 'Way up', [['upright', 'Upright'], ['upside down', 'Upside down']]], ['c', 'Size', [['larger', 'Larger'], ['smaller', 'Smaller']]]];
     function openQ(){
       var q = S.q, p = q.p; q.show = false; if(!q.st) q.st = X.clone(p.st);
       s.done(false, 'quiz'); var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0]; s.task({ kicker: ty.label, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');

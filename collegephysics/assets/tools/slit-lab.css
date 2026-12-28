@@ -17,7 +17,7 @@
 .sw-why{flex:none;min-height:43px;} .sw-why .tk2-cz{background:var(--cz);}
 .sw-hs{position:absolute;inset:0;}
 .sw-h[hidden]{display:none;}
-:root[data-theme="dark"] .sw-seg,.sw-f{display:flex;align-items:center;overflow:hidden;} .sw-vt{min-width:98px;text-align:center;white-space:nowrap;}
+.sw-seg,.sw-f{display:flex;flex:none;align-items:center;overflow:hidden;} .sw-vt{min-width:98px;text-align:center;white-space:nowrap;}
 .sw-k{display:inline-flex;align-items:center;gap:6px;height:100%;margin:0;padding:0 14px;border:0;background:transparent;color:inherit;font:900 14.5px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;white-space:nowrap;} .sw-k + .sw-k{border-left:2px solid #4A5B68;}
 .sw-k svg{width:24px;height:24px;} .sw-k:hover{background:#E6EEF3;} .sw-k[aria-pressed="true"]{background:#FFE08A;} .sw-k:focus-visible{outline:3px solid #0B1B33;outline-offset:-5px;border-radius:999px;}
 .sw-h{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;transition:none !important;display:grid;place-items:center;z-index:2;} .sw-h.is-on{cursor:grabbing;}
@@ -62,4 +62,5 @@
 @media (min-width:1000px){ .ls-root .sw-scene{min-height:430px;} }
 @media (max-width:640px){ .sw-scene{border-radius:14px;min-height:0;} .sw-bar{left:6px;right:6px;gap:5px;} .sw-k{padding:0 9px;font-size:13px;gap:4px;} .sw-k svg{width:19px;height:19px;} .sw-seg.is-lens .sw-k svg{display:none;} .sw-vb{width:32px;} .sw-vt{min-width:78px;font-size:13px;} .sw-h{width:46px;height:46px;margin:-23px 0 0 -23px;} }
 @media (max-width:999.98px) and (max-height:540px){ .sw-bar{gap:5px;} .sw-seg,.sw-f{flex:none;} .sw-k{padding:0 8px;font-size:13px;gap:4px;} .sw-k svg{width:18px;height:18px;} .sw-vb{width:32px;} .sw-vt{min-width:80px;font-size:13px;} }
-@media (max-width:379px){ .ls-root .sw-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .sw-why .tk2-cause{gap:4px;} .sw-k{padding:0 6px;font-size:12px;} .sw-bar{gap:3px;} }
+@media (max-width:379px){ .ls-root .sw-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .sw-why .tk2-cause{gap:4px;} .sw-bar .sw-k{padding:0 4px;font-size:11.5px;gap:2px;} .sw-vb{width:26px;} .sw-vt{min-width:60px;font-size:11.5px;} .sw-bar{gap:3px;left:3px;right:3px;} }
+@media (max-width:339px){ .sw-bar .sw-k i{display:none;} .sw-ib{min-width:36px;} }

@@ -1,7 +1,7 @@
 # Tools v2: College Physics Slit Lab (brief and build notes)
 
 Status file for `collegephysics/tools/slit-lab.html` (Chapter 24, topic double-slit). Premium. Standard: `docs/tools-v2-standard.md`.
-Built 2026-12-28; waits for its independent review.
+Built 2026-12-28; reviewed 2026-12-28: PASS.
 
 ## The one main idea
 **The path difference, counted in wavelengths, decides bright or dark.**
@@ -63,3 +63,11 @@ L), Wide angles (θ, λ, d, number of beams). What gives the answer away is hidd
 ## Files
 `collegephysics/assets/tools/slit-lab.js`, `.css`, `math/slit-lab.js` (`CphMath.slitLab`), `collegephysics/data/tools/slit-lab.json`,
 `scripts/lib/collegephysics-tool-checks/slit-lab.mjs`, `scripts/test/collegephysics-tool-slit-lab.test.mjs`, the cover.
+
+## Independent review (2026-12-28): PASS
+Nothing blocks.
+- **Science.** Physics solved again from the problem text alone: 1,500 problems of five types and all bright or dark ones, no disagreement; "What changes the fringes?" and "Find the spot" by reading the code and by the validator.
+- **Looked at** in Explore at 390, 768, 1024 and 1440, light and dark (not every pair by eye), beside the flagship, and Test yourself, every type, wrong answer then answer shown, at 390 light and 1024 dark.
+- **Fixed.** The right answer of one problem read "1 λ, as before" and gave itself away; now "1 λ". The control row fits from 320 px up. Wave lines are cheaper to draw.
+- **Speed.** Drag at CPU x4, load 9 falling to 3, flagship in the same run just before (median 83 to 100 ms, p95 183 to 217): median 17 to 33 ms, p95 33 to 67. No real phone or slow laptop was tried.
+- **Rule 10.** Rule 10 parts a to d say plainly what was opened, only looked at or did not load, and why. The other tools were not reopened (no web access at the end of this review), so what parts b and c say about them rests on the builder. Not confirmed: Kryjevskaia 2013 (never opened by anyone here), Kocakulah and Kural, and the Wosilait numbers cited there.
