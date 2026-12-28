@@ -56,7 +56,7 @@
      ],
      [
       "Q",
-      "0.0150 M Ba(OH)<sub>2</sub>",
+      "0.0140 M Ba(OH)<sub>2</sub>",
       "300"
      ]
     ]
@@ -235,7 +235,7 @@
    "q": "What is the pH of stream Q before mixing?",
    "stimulus": "ph-strong-acids-bases-s2",
    "why": {
-    "correct": "Each Ba(OH)<sub>2</sub> gives two OH<sup>−</sup>: $[OH^-] = 0.0300\\ \\text{M}$, pOH = 1.52 and pH = 12.48."
+    "correct": "Each Ba(OH)<sub>2</sub> gives two OH<sup>−</sup>: $[OH^-] = 0.0280\\ \\text{M}$, pOH = 1.55 and pH = 12.45."
    },
    "numeric": {
     "from": {
@@ -245,7 +245,7 @@
       {
        "fn": "ph",
        "args": [
-        0.03
+        0.028
        ]
       }
      ]
@@ -261,7 +261,7 @@
         {
          "fn": "ph",
          "args": [
-          0.015
+          0.014
          ]
         }
        ]
@@ -272,7 +272,7 @@
       "from": {
        "fn": "ph",
        "args": [
-        0.03
+        0.028
        ]
       },
       "why": "That is the pOH. Subtract it from 14.00."
@@ -291,17 +291,17 @@
    "q": "Which ion is left over after mixing, and what is its molarity? Write the setup for the molarity of the ion in excess. Then give the value.",
    "stimulus": "ph-strong-acids-bases-s2",
    "why": {
-    "correct": "Acid: $250 \\times 0.0400 = 10.0\\ \\text{mol}$. Base: $2 \\times 300 \\times 0.0150 = 9.00\\ \\text{mol}$. So 1.0 mol of H<sub>3</sub>O<sup>+</sup> is left in 550 L: $1.8 \\times 10^{-3}\\ \\text{M}$."
+    "correct": "Acid: $250 \\times 0.0400 = 10.0\\ \\text{mol}$. Base: $2 \\times 300 \\times 0.0140 = 8.40\\ \\text{mol}$. So 1.6 mol of H<sub>3</sub>O<sup>+</sup> is left in 550 L: $2.9 \\times 10^{-3}\\ \\text{M}$."
    },
    "setup": {
-    "answer": "(250*0.0400 - 2*300*0.0150)/(250+300)",
+    "answer": "(250*0.0400 - 2*300*0.0140)/(250+300)",
     "mistakes": [
      {
-      "expr": "(250*0.0400 - 300*0.0150)/(250+300)",
+      "expr": "(250*0.0400 - 300*0.0140)/(250+300)",
       "why": "Each Ba(OH)<sub>2</sub> brings two hydroxide ions, so its moles of OH<sup>−</sup> are doubled."
      },
      {
-      "expr": "(250*0.0400 - 2*300*0.0150)/250",
+      "expr": "(250*0.0400 - 2*300*0.0140)/250",
       "why": "The two streams share one tank, so divide by the total volume."
      }
     ],
@@ -313,7 +313,7 @@
         "fn": "sub",
         "args": [
          10,
-         9
+         8.4
         ]
        },
        550
@@ -336,7 +336,7 @@
    "q": "What is the pH of the mixture?",
    "stimulus": "ph-strong-acids-bases-s2",
    "why": {
-    "correct": "$[H_3O^+] = \\frac{1.0\\ \\text{mol}}{550\\ \\text{L}} = 1.8 \\times 10^{-3}\\ \\text{M}$, so pH = 2.74."
+    "correct": "$[H_3O^+] = \\frac{1.6\\ \\text{mol}}{550\\ \\text{L}} = 2.9 \\times 10^{-3}\\ \\text{M}$, so pH = 2.54."
    },
    "numeric": {
     "from": {
@@ -345,7 +345,7 @@
       {
        "fn": "div",
        "args": [
-        1,
+        1.6,
         550
        ]
       }
@@ -371,7 +371,7 @@
           {
            "fn": "ph",
            "args": [
-            0.03
+            0.028
            ]
           }
          ]
@@ -394,14 +394,14 @@
    "q": "How many liters of stream Q in all would bring 250 L of stream P to exactly pH 7.00?",
    "stimulus": "ph-strong-acids-bases-s2",
    "why": {
-    "correct": "At pH 7.00 no strong acid or base is left. $\\frac{10.0\\ \\text{mol}}{2 \\times 0.0150\\ \\text{mol/L}} = 333\\ \\text{L}$."
+    "correct": "At pH 7.00 no strong acid or base is left. $\\frac{10.0\\ \\text{mol}}{2 \\times 0.0140\\ \\text{mol/L}} = 357\\ \\text{L}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       10,
-      0.03
+      0.028
      ]
     },
     "prob": false,
@@ -413,10 +413,10 @@
        "fn": "div",
        "args": [
         10,
-        0.015
+        0.014
        ]
       },
-      "why": "Each liter of Q holds 0.0150 mol of Ba(OH)<sub>2</sub> but 0.0300 mol of OH<sup>−</sup>."
+      "why": "Each liter of Q holds 0.0140 mol of Ba(OH)<sub>2</sub> but 0.0280 mol of OH<sup>−</sup>."
      }
     ]
    }

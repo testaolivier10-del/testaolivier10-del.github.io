@@ -21,10 +21,10 @@
       "209"
      ],
      [
-      "Tungsten",
+      "Niobium",
       "body-centered cubic",
-      "316.5",
-      "183.84"
+      "330.0",
+      "92.91"
      ],
      [
       "Copper",
@@ -149,118 +149,59 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the density of tungsten, in g/cm³? (6.022 × 10<sup>23</sup> per mole, 1 pm = 10<sup>−10</sup> cm)",
+   "q": "How many atoms are there in 1.00 cm³ of niobium? Give the answer in units of 10<sup>22</sup>. (1 pm = 10<sup>−10</sup> cm)",
    "stimulus": "unit-cells-s1",
    "why": {
-    "correct": "Mass of the cell: $\\frac{2 \\times 183.84}{6.022 \\times 10^{23}} = 6.106 \\times 10^{-22}\\ \\text{g}$. Volume: $(3.165 \\times 10^{-8}\\ \\text{cm})^3 = 3.170 \\times 10^{-23}\\ \\text{cm}^3$. Density: $19.3\\ \\text{g/cm}^3$."
+    "correct": "Volume of the cell: $(3.300 \\times 10^{-8}\\ \\text{cm})^3 = 3.594 \\times 10^{-23}\\ \\text{cm}^3$. So $\\frac{1.00}{3.594 \\times 10^{-23}} = 2.78 \\times 10^{22}$ cells fit into 1.00 cm³. Each body-centered cell holds 2 atoms: $5.57 \\times 10^{22}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
+      200,
       {
-       "fn": "mul",
+       "fn": "pow",
        "args": [
-        2,
-        183.84
-       ]
-      },
-      {
-       "fn": "mul",
-       "args": [
-        6.022e+23,
-        {
-         "fn": "pow",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            316.5,
-            1e-10
-           ]
-          },
-          3
-         ]
-        }
+        3.3,
+        3
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "g/cm3",
-    "units": [
-     "g/mL",
-     "g/cm^3"
-    ],
     "rel": 0.02,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
+        100,
         {
-         "fn": "mul",
+         "fn": "pow",
          "args": [
-          1,
-          183.84
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          6.022e+23,
-          {
-           "fn": "pow",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              316.5,
-              1e-10
-             ]
-            },
-            3
-           ]
-          }
+          3.3,
+          3
          ]
         }
        ]
       },
-      "why": "A body-centered cell holds 2 atoms, not 1."
+      "why": "That is the number of cells. Each one holds 2 atoms."
      },
      {
       "from": {
        "fn": "div",
        "args": [
+        400,
         {
-         "fn": "mul",
+         "fn": "pow",
          "args": [
-          4,
-          183.84
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          6.022e+23,
-          {
-           "fn": "pow",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              316.5,
-              1e-10
-             ]
-            },
-            3
-           ]
-          }
+          3.3,
+          3
          ]
         }
        ]
       },
-      "why": "4 atoms belong to a face-centered cell. Tungsten has 2."
+      "why": "4 atoms belong to a face-centered cell. Niobium has 2."
      }
     ]
    }

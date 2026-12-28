@@ -54,11 +54,11 @@
 - Review: keys that rest on values the reviewer could not open: Hanifin 2008, Pfennig 2001, Grant 2006, GBD 2024, Red List July 2026, Long 2025.
 - `genus-homo`: Yunxian has two conflicting ages (2025: 1 million, 2026: 1.77 million). Watch for a reply.
 
-## General Chemistry: acids and bases, buffers, free energy (2026-12-28)
-- Values typed from memory are listed under "Sources" in the three self reports. Check first: `Kf` of the silver thiosulfate complex, Ksp of
-  AgIO3, La(IO3)3 and PbCO3, Kb of morpholine, and the lime data in `free-energy-temperature`.
-- Tables disagree on several constants (H2SO3, HClO, PbI2, SrF2). Pick one source for the whole course if you want keys and tables to match exactly.
-- No item was solved independently by a second reader. One wrong key turned up on reading back, so a cold solve is worth the time.
+## General Chemistry: acids and bases, buffers, free energy (reviewed 2026-12-28)
+- Every item was solved again; no key was wrong. Each constant now has one value in these chapters (list in the three accuracy reports).
+- Still to check in a CRC Handbook: Kf of silver thiosulfate (2.9e13), Ksp of PbCO3 (7.4e-14; OpenStax has 1.5e-15) and La(IO3)3 (7.5e-12), Kb of
+  morpholine (3.2e-6; Wikipedia's pKa of 8.36 would make it 2.3e-6), pKa of tellurous acid (6.3 or 2.5).
+- Originality: web searches ran out before this review. None of the data sets and written problems of the three chapters were searched by the reviewer.
 
 ## General Chemistry: chapters 19 to 22 (2026-12-28)
 - Nuclear masses (Ni-62, Kr-92, Ba-141, H-3, He-3) and the curve of binding energies were typed from memory. Check them against AME2020.

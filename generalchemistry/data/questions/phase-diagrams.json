@@ -3,7 +3,7 @@
   "phase-diagrams-s1": {
    "kind": "visual",
    "title": "Methane on Titan",
-   "text": "Titan, the largest moon of Saturn, has lakes of liquid methane. At its surface it is about 94 K, and the pressure is about 1.5 atm.",
+   "text": "Titan, the largest moon of Saturn, has lakes that are mostly liquid methane, with some ethane and nitrogen. Treat them as pure methane here. At its surface it is about 94 K, and the pressure is about 1.5 atm.",
    "source": "Triple and critical point of methane from standard tables; curves between them calculated",
    "figure": "phase-diagrams-methane"
   },
@@ -546,9 +546,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A 10.0 L steel tank holds 1.50 kg of carbon dioxide (44.01 g/mol) at 298 K. What pressure, in atm, would the ideal gas law predict if all of it were gas? (<i>R</i> = 0.08206 L·atm/(mol·K))",
+   "q": "A 10.0 L steel tank holds 5.00 kg of carbon dioxide (44.01 g/mol) at 298 K. What pressure, in atm, would the ideal gas law predict if all of it were gas? (<i>R</i> = 0.08206 L·atm/(mol·K))",
    "why": {
-    "correct": "$n = \\frac{1500}{44.01} = 34.1\\ \\text{mol}$. $P = \\frac{34.1 \\times 0.08206 \\times 298}{10.0} = 83.3\\ \\text{atm}$. The vapor pressure at 298 K is 64 atm, so the gas cannot reach that value. Part of the carbon dioxide is liquid, and the gauge reads 64 atm."
+    "correct": "$n = \\frac{5000}{44.01} = 113.6\\ \\text{mol}$. $P = \\frac{113.6 \\times 0.08206 \\times 298}{10.0} = 278\\ \\text{atm}$. The vapor pressure at 298 K is only 64 atm, so most of the carbon dioxide is liquid, and the gauge reads 64 atm."
    },
    "numeric": {
     "from": {
@@ -557,7 +557,7 @@
       {
        "fn": "div",
        "args": [
-        1500,
+        5000,
         44.01
        ]
       },
@@ -576,7 +576,7 @@
         {
          "fn": "div",
          "args": [
-          1.5,
+          5,
           44.01
          ]
         },
@@ -584,7 +584,7 @@
         10
        ]
       },
-      "why": "Convert 1.50 kg to grams before you divide by the molar mass."
+      "why": "Convert 5.00 kg to grams before you divide by the molar mass."
      }
     ]
    }
