@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "momentum-impulse-s1": {
+   "kind": "quantitative",
+   "title": "Two ways to land",
+   "text": "A person of 60.0 kg jumps off a low wall and meets the ground at 3.40 m/s. In one landing the legs stay stiff, and in the other the knees bend. Take up as positive.",
+   "invented": true,
+   "table": {
+    "caption": "Two landings (invented data for practice)",
+    "cols": [
+     "Landing",
+     "Time to stop (s)"
+    ],
+    "rows": [
+     [
+      "Stiff legs",
+      "0.050"
+     ],
+     [
+      "Bent knees",
+      "0.250"
+     ]
+    ]
+   }
+  },
+  "momentum-impulse-s2": {
+   "kind": "visual",
+   "title": "A tennis serve",
+   "text": "The graph is a simple model of the force of the racket on a 57.7 g tennis ball during a serve. At the start, the ball is almost at rest.",
+   "invented": true,
+   "figure": "momentum-impulse-serve"
+  },
+  "momentum-impulse-s3": {
+   "kind": "quantitative",
+   "title": "A head in a crash",
+   "text": "In a test, the 4.80 kg head of a crash dummy moves at 15.0 m/s when the car stops. An airbag or the steering wheel brings it to rest.",
+   "invented": true,
+   "table": {
+    "caption": "Two tests (invented data for practice)",
+    "cols": [
+     "What stops the head",
+     "Time to stop (s)"
+    ],
+    "rows": [
+     [
+      "Airbag",
+      "0.120"
+     ],
+     [
+      "Steering wheel",
+      "0.0080"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-momentum-impulse-1",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the impulse of the net force on an object equal?",
+   "options": [
+    "The change in its kinetic energy",
+    "Its momentum at the end",
+    "The largest force that acts on it",
+    "The change in its momentum"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Force times time changes momentum. Force times distance changes kinetic energy.",
+    "options": [
+     "That is the net work, force times distance.",
+     "That is true just for a start from rest. In general it is the change.",
+     "Impulse also depends on how long the force acts.",
+     "Right: FΔt = mv − mv₀."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-2",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the change in the person's momentum during either landing, in kg·m/s?",
+   "stimulus": "momentum-impulse-s1",
+   "why": {
+    "correct": "Down is negative, so $v_0 = -3.40\\text{ m/s}$ and $v = 0$. $\\Delta p = 0 - (60.0\\text{ kg})(-3.40\\text{ m/s}) = +204\\text{ kg·m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "kg·m/s",
+    "units": [
+     "N·s"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": -204,
+      "why": "The person moves down at first. Stopping is a change in the upward direction."
+     },
+     {
+      "value": 347,
+      "why": "That is close to the kinetic energy, ½mv². Momentum is mv."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-3",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average <i>net</i> force during the stiff landing, in N?",
+   "stimulus": "momentum-impulse-s1",
+   "why": {
+    "correct": "$F_{net} = \\frac{\\Delta p}{\\Delta t} = \\frac{204\\text{ kg·m/s}}{0.050\\text{ s}} = 4080\\text{ N}$, upward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      204,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        204,
+        0.25
+       ]
+      },
+      "why": "That is for the landing with bent knees."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        204,
+        0.05
+       ]
+      },
+      "why": "Divide the change in momentum by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-4",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the average push of the <i>ground</i> during the landing with bent knees, in N?",
+   "stimulus": "momentum-impulse-s1",
+   "why": {
+    "correct": "The net force is the push of the ground minus the weight: $F_{ground} - mg = \\frac{204\\text{ kg·m/s}}{0.250\\text{ s}} = 816\\text{ N}$. So $F_{ground} = 816\\text{ N} + 588\\text{ N} = 1400\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        204,
+        0.25
+       ]
+      },
+      {
+       "fn": "weight",
+       "args": [
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 816,
+      "why": "That is the net force. The ground must also balance the weight."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        816,
+        588
+       ]
+      },
+      "why": "The weight points down. The ground has to supply the net force and the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-5",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does bending the knees protect the bones?",
+   "stimulus": "momentum-impulse-s1",
+   "options": [
+    "The weight of the person is smaller while the knees are bending",
+    "The impulse on the body is smaller, because the legs act like springs",
+    "The same change in momentum takes a longer time, so the force is smaller",
+    "The change in momentum is smaller, because the body stops more gently"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You cannot choose Δp. You can choose Δt.",
+    "options": [
+     "The weight is mg throughout.",
+     "The impulse equals the change in momentum, which is the same.",
+     "Right: five times the time means one fifth of the net force.",
+     "The start and end velocities are the same, so the change is the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-6",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the impulse on the ball, in N·s?",
+   "stimulus": "momentum-impulse-s2",
+   "why": {
+    "correct": "The area of the triangle is $\\frac{1}{2}(5.0 \\times 10^{-3}\\text{ s})(1500\\text{ N}) = 3.75\\text{ N·s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.005,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "N·s",
+    "units": [
+     "kg·m/s"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is a rectangle. The force rises from zero and falls back, so take half."
+     },
+     {
+      "value": 3750,
+      "why": "The time is in milliseconds: 5.0 ms is 0.0050 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-7",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the ball leave the racket, in m/s?",
+   "stimulus": "momentum-impulse-s2",
+   "why": {
+    "correct": "The ball starts at rest: $mv = 3.75\\text{ N·s}$. $v = \\frac{3.75\\text{ kg·m/s}}{0.0577\\text{ kg}} = 65.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.75,
+      0.0577
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.5,
+        0.0577
+       ]
+      },
+      "why": "The impulse is the area of the triangle, 3.75 N·s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-8",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a return, the ball arrives at 30.0 m/s and goes back the other way at 40.0 m/s. How large is the impulse from the racket, in N·s?",
+   "stimulus": "momentum-impulse-s2",
+   "why": {
+    "correct": "The velocity changes from −30.0 to +40.0 m/s, a change of 70.0 m/s. $J = (0.0577\\text{ kg})(70.0\\text{ m/s}) = 4.04\\text{ N·s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0577,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "N·s",
+    "units": [
+     "kg·m/s"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0577,
+        10
+       ]
+      },
+      "why": "The direction reverses, so the velocities have opposite signs: 40.0 − (−30.0) = 70.0 m/s."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0577,
+        40
+       ]
+      },
+      "why": "The racket also has to stop the incoming ball."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-9",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Looser strings keep the ball on the racket for 6.0 ms with the same impulse. How does the average force change?",
+   "stimulus": "momentum-impulse-s2",
+   "options": [
+    "It falls from 750 N to 125 N",
+    "It falls from 750 N to 625 N",
+    "It stays at 750 N, because the impulse is the same",
+    "It rises from 750 N to 900 N"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$F = \\frac{J}{\\Delta t}$.",
+    "options": [
+     "That divides by 6 instead of using the ratio 5.0/6.0.",
+     "Right: 3.75 N·s over 6.0 ms is 625 N.",
+     "The same impulse over a longer time needs less force.",
+     "A longer time means a smaller force for the same area."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-10",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average force of the airbag on the head, in N?",
+   "stimulus": "momentum-impulse-s3",
+   "why": {
+    "correct": "$F = \\frac{m\\Delta v}{\\Delta t} = \\frac{(4.80\\text{ kg})(15.0\\text{ m/s})}{0.120\\text{ s}} = \\frac{72.0\\text{ kg·m/s}}{0.120\\text{ s}} = 600\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72,
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the change in momentum. Divide by the time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        72,
+        0.008
+       ]
+      },
+      "why": "That is the force from the steering wheel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-11",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is the average force from the steering wheel?",
+   "stimulus": "momentum-impulse-s3",
+   "why": {
+    "correct": "The change in momentum is the same, so the force goes as $\\frac{1}{\\Delta t}$: $\\frac{0.120}{0.0080} = 15$ times, which is 9000 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.008
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 225,
+      "why": "The force goes as 1 over the time, not 1 over its square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-12",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a third test the head hits a hard, springy pad in 0.0080 s and bounces back at 5.0 m/s. How does the force compare with that of the steering wheel?",
+   "stimulus": "momentum-impulse-s3",
+   "options": [
+    "It is zero on average, because the head leaves again",
+    "It is the same, because the time is the same",
+    "It is smaller, because the pad is springy",
+    "It is larger, because the change in momentum is larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bouncing takes more impulse than stopping. Good padding crushes and does not throw the head back.",
+    "options": [
+     "Stopping it and throwing it back are pushes in the same direction. They add.",
+     "The change in velocity differs, so the impulse differs.",
+     "The time is the same here, and the head has to be turned around.",
+     "Right: the velocity changes by 20.0 m/s instead of 15.0 m/s."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-13",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fire hose sends 9.50 kg of water each second at 28.0 m/s against a wall. The water runs down the wall without splashing back. What is the average force on the wall, in N?",
+   "why": {
+    "correct": "In each second, 9.50 kg of water loses its forward velocity: $F = \\frac{\\Delta p}{\\Delta t} = (9.50\\text{ kg/s})(28.0\\text{ m/s}) = 266\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.5,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        9.5,
+        784
+       ]
+      },
+      "why": "That is the energy that arrives each second, in watts. Force is the momentum each second."
+     },
+     {
+      "value": 532,
+      "why": "That would be right if the water bounced straight back at the same speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-14",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 1150 kg car moves at 13.0 m/s. A steady net force of 2300 N then pushes it forward for 3.50 s. Write the setup for its final velocity, in m/s. Then give the number.",
+   "why": {
+    "correct": "$F\\Delta t = mv - mv_0$, so $v = v_0 + \\frac{F\\Delta t}{m} = 13.0\\text{ m/s} + \\frac{(2300\\text{ N})(3.50\\text{ s})}{1150\\text{ kg}} = 20.0\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "13.0 + 2300*3.50/1150",
+    "mistakes": [
+     {
+      "expr": "2300*3.50/1150",
+      "why": "That is the change in velocity. The car was already moving."
+     },
+     {
+      "expr": "13.0 - 2300*3.50/1150",
+      "why": "The force points forward, so the velocity grows."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       13,
+       7
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-15",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bowling ball and a tennis ball have the same momentum. Which has more kinetic energy?",
+   "options": [
+    "They have the same amount",
+    "The bowling ball",
+    "The tennis ball",
+    "It depends on their directions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tennis ball must be much faster to match the momentum. Speed counts twice in the energy.",
+    "options": [
+     "Same mv does not mean same ½mv².",
+     "It has more mass but moves far more slowly, and the speed is squared.",
+     "Right: K = p²/(2m), so the smaller mass has more energy at the same momentum.",
+     "Kinetic energy has no direction."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-16",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about momentum are right? Select all that apply.",
+   "options": [
+    "An object can speed up in one direction and have a negative momentum",
+    "Two objects with equal speeds and masses have equal momenta",
+    "Momentum is a kind of force that a moving object carries",
+    "A heavy object at rest has more momentum than a light one in motion"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "$p = mv$: mass, speed and direction all count.",
+    "options": [
+     "Right: the sign shows the direction along the axis you chose.",
+     "Not right: they may move in different directions, and momentum is a vector.",
+     "Not right: force is what changes momentum.",
+     "Not right: at rest the momentum is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-momentum-impulse-17",
+   "unit": "momentum",
+   "topic": "momentum-impulse",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A goalkeeper stops the same shot twice, first with stiff arms and then with arms that move back. Complete the comparison of the second stop with the first.",
+   "why": {
+    "correct": "$F = \\frac{\\Delta p}{\\Delta t}$ with a fixed Δp."
+   },
+   "specific": {
+    "frame": "The change in momentum of the ball is ___. The time to stop is ___. The average force on the ball is ___.",
+    "slots": {
+     "a": {
+      "label": "Change in momentum",
+      "options": [
+       "the same",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ball starts and ends with the same velocities both times."
+      }
+     },
+     "b": {
+      "label": "Time",
+      "options": [
+       "longer",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Arms that move back give the ball more time."
+      }
+     },
+     "c": {
+      "label": "Average force",
+      "options": [
+       "smaller",
+       "larger",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same change over more time takes less force.",
+       "2": "The force depends on the time as well."
+      }
+     }
+    },
+    "model": "The change in momentum of the ball is the same. The time to stop is longer. The average force on the ball is smaller."
+   }
+  }
+ ]
+}
