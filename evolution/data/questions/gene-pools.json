@@ -1,0 +1,774 @@
+{
+ "stimuli": {
+  "gene-pools-s1": {
+   "kind": "quantitative",
+   "title": "Scarlet tiger moths at Cothill",
+   "text": "A marsh near Oxford, England, has a colony of scarlet tiger moths. A gene for wing pattern has two alleles. Moths with none, one or two copies of the rarer allele, <i>medionigra</i>, look different, so all three genotypes can be counted.",
+   "source": "Fisher and Ford 1947, Heredity",
+   "table": {
+    "caption": "Moths caught by genotype",
+    "cols": [
+     "Year",
+     "No copies",
+     "One copy",
+     "Two copies"
+    ],
+    "rows": [
+     [
+      "1939",
+      "184",
+      "37",
+      "2"
+     ],
+     [
+      "1940",
+      "92",
+      "24",
+      "1"
+     ],
+     [
+      "1941",
+      "400",
+      "59",
+      "2"
+     ],
+     [
+      "1946",
+      "905",
+      "78",
+      "3"
+     ]
+    ]
+   }
+  },
+  "gene-pools-s2": {
+   "kind": "quantitative",
+   "title": "Three alleles in a reef shrimp",
+   "text": "A gene in a reef shrimp has three codominant alleles, <i>F</i>, <i>M</i> and <i>S</i>. All six genotypes can be told apart. The sample is 150 shrimp.",
+   "invented": true,
+   "table": {
+    "caption": "Genotypes of 150 shrimp (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Shrimp"
+    ],
+    "rows": [
+     [
+      "<i>FF</i>",
+      "30"
+     ],
+     [
+      "<i>FM</i>",
+      "42"
+     ],
+     [
+      "<i>FS</i>",
+      "18"
+     ],
+     [
+      "<i>MM</i>",
+      "24"
+     ],
+     [
+      "<i>MS</i>",
+      "28"
+     ],
+     [
+      "<i>SS</i>",
+      "8"
+     ]
+    ]
+   }
+  },
+  "gene-pools-s3": {
+   "kind": "quantitative",
+   "title": "A gene on the X chromosome",
+   "text": "In a hoverfly, females have two X chromosomes and males have one. A gene on the X has alleles <i>E</i> and <i>e</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Hoverflies caught in one meadow (invented data for practice)",
+    "cols": [
+     "Group",
+     "Genotype",
+     "Flies"
+    ],
+    "rows": [
+     [
+      "Females",
+      "<i>EE</i>",
+      "45"
+     ],
+     [
+      "Females",
+      "<i>Ee</i>",
+      "40"
+     ],
+     [
+      "Females",
+      "<i>ee</i>",
+      "15"
+     ],
+     [
+      "Males",
+      "<i>E</i>",
+      "36"
+     ],
+     [
+      "Males",
+      "<i>e</i>",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-gene-pools-1",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a population of 300 diploid toads, how many copies of an ordinary (not sex-linked) gene are in the gene pool?",
+   "options": [
+    "2, one for each kind of allele found in the toads",
+    "300, one for each of the toads in the population",
+    "600, two for each toad",
+    "150, since each copy is shared by a pair of toads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count copies, not animals. The bottom of an allele frequency is the number of copies.",
+    "options": [
+     "That counts kinds of allele, not copies.",
+     "Each toad has two copies.",
+     "Right: a diploid animal has one copy from each parent.",
+     "Copies are not shared between individuals."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-2",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the frequency of the <i>medionigra</i> allele in 1939?",
+   "stimulus": "gene-pools-s1",
+   "why": {
+    "correct": "223 moths have 446 copies. $\\frac{37 + 2 \\times 2}{446} = \\frac{41}{446} = 0.092$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alleleFreq",
+     "args": [
+      2,
+      37,
+      184
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39,
+        223
+       ]
+      },
+      "why": "That is the share of moths with at least one copy. Count copies: one for each heterozygote and two for each homozygote."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        41,
+        223
+       ]
+      },
+      "why": "The top is right. The bottom should be copies, 2 × 223."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-3",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was it in 1946?",
+   "stimulus": "gene-pools-s1",
+   "why": {
+    "correct": "986 moths have 1,972 copies. $\\frac{78 + 6}{1972} = 0.043$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alleleFreq",
+     "args": [
+      3,
+      78,
+      905
+     ]
+    },
+    "prob": false,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        81,
+        986
+       ]
+      },
+      "why": "That is the share of moths with the allele. Use copies on the top and the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-4",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the genotype frequency of heterozygotes in 1940?",
+   "stimulus": "gene-pools-s1",
+   "why": {
+    "correct": "Genotype frequencies count individuals: $\\frac{24}{117} = 0.205$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      117
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        234
+       ]
+      },
+      "why": "You divided by copies. A genotype belongs to a moth, so divide by moths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-5",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the 1939 and 1946 values show?",
+   "stimulus": "gene-pools-s1",
+   "options": [
+    "The colony evolved at this gene, for a cause not shown here",
+    "Selection removed the allele, since chance is too weak for this",
+    "Single moths lost the allele as they grew older",
+    "Nothing changed, since heterozygotes still outnumber the other rare type"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evolution is a change in allele frequencies across generations. Finding the change and finding its cause are two jobs.",
+    "options": [
+     "Right: the allele frequency fell by half. The counts do not say why.",
+     "Chance can change frequencies too. How much each did in this colony was argued over for decades.",
+     "Moths live for a few weeks. The population changed, not the moths.",
+     "Heterozygotes would outnumber them at both frequencies."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-6",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of allele <i>F</i>?",
+   "stimulus": "gene-pools-s2",
+   "why": {
+    "correct": "<i>FF</i> gives two copies each and <i>FM</i> and <i>FS</i> one each: $\\frac{60 + 42 + 18}{300} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        60,
+        42,
+        18
+       ]
+      },
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          30,
+          42,
+          18
+         ]
+        },
+        150
+       ]
+      },
+      "why": "That is the share of shrimp with an <i>F</i>. Each <i>FF</i> shrimp has two copies, and there are 300 copies in all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-7",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of allele <i>S</i>?",
+   "stimulus": "gene-pools-s2",
+   "why": {
+    "correct": "$\\frac{2 \\times 8 + 18 + 28}{300} = \\frac{62}{300} = 0.207$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        16,
+        18,
+        28
+       ]
+      },
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          8,
+          18,
+          28
+         ]
+        },
+        300
+       ]
+      },
+      "why": "Each <i>SS</i> shrimp has two copies of <i>S</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-8",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Without counting, what must the frequency of <i>M</i> be?",
+   "stimulus": "gene-pools-s2",
+   "options": [
+    "0.500, since <i>M</i> is the middle allele of three",
+    "0.333, since three alleles share the pool equally",
+    "0.607, since <i>F</i> and <i>S</i> add up to that",
+    "0.393, since the three add up to 1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The frequencies of all alleles of a gene add to 1. Counting the last one anyway is a good check.",
+    "options": [
+     "The name says nothing about its frequency.",
+     "They need not be equal. <i>F</i> has 0.40.",
+     "They do, so <i>M</i> is what is left of 1.",
+     "Right: $1 - 0.400 - 0.207 = 0.393$. A count gives $\\frac{48 + 42 + 28}{300}$, the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-9",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the frequency of <i>E</i> in the whole sample. Then give the number.",
+   "stimulus": "gene-pools-s3",
+   "why": {
+    "correct": "Females carry two copies and males one: $\\frac{90 + 40 + 36}{200 + 60} = \\frac{166}{260} = 0.638$."
+   },
+   "setup": {
+    "answer": "(2*45 + 40 + 36) / (2*100 + 60)",
+    "mistakes": [
+     {
+      "expr": "(2*45 + 40 + 36) / (2*160)",
+      "why": "You gave each male two copies. A male has a single X."
+     },
+     {
+      "expr": "(45 + 40 + 36) / 160",
+      "why": "That is the share of flies with an <i>E</i>. Count copies."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         90,
+         40,
+         36
+        ]
+       },
+       260
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "evo-gene-pools-10",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of <i>E</i> among males alone?",
+   "stimulus": "gene-pools-s3",
+   "why": {
+    "correct": "Each male has one copy: $\\frac{36}{60} = 0.60$. For males, the genotype frequency and the allele frequency are the same number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        120
+       ]
+      },
+      "why": "You divided by two copies per male. Males have one X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-11",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student averages the female value, 0.65, and the male value, 0.60, to get 0.625. Why is this not the frequency in the sample?",
+   "stimulus": "gene-pools-s3",
+   "options": [
+    "Female and male frequencies are not to be put together at a gene like this",
+    "The females hold 200 of the 260 copies, so they count for more",
+    "Males should count twice, since they have a single X",
+    "Averages work for genotypes but not for alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weight each group by how many gene copies it adds to the pool.",
+    "options": [
+     "They can, if each is weighted by its number of copies.",
+     "Right: $\\frac{200}{260} \\times 0.65 + \\frac{60}{260} \\times 0.60 = 0.638$.",
+     "They should count less, for the same reason.",
+     "They work for both if the weights are right."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-12",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One pond has 40 newts, with an allele at 0.90. A second has 160 newts, with the same allele at 0.40. What is the frequency in the two ponds together?",
+   "why": {
+    "correct": "$\\frac{40 \\times 0.90 + 160 \\times 0.40}{200} = \\frac{36 + 64}{200} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          0.9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          160,
+          0.4
+         ]
+        }
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.65,
+      "why": "That is the plain average. The second pond has four times as many newts, so it counts four times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-13",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A sample of 50 diploid fish gives an allele frequency of 0.20. The standard error is $\\sqrt{\\frac{p(1-p)}{2n}}$, with $n$ the number of fish. What is it?",
+   "why": {
+    "correct": "$\\sqrt{\\frac{0.20 \\times 0.80}{100}} = \\sqrt{0.0016} = 0.04$. So the true value is probably between about 0.12 and 0.28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.16,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.16,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the number of fish. The sample holds 100 copies."
+     },
+     {
+      "value": 0.0016,
+      "why": "Take the square root as the last step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-14",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In last year's sample of 25 birds an allele was at 0.30. This year, in 25 other birds, it is at 0.36. What should you conclude?",
+   "options": [
+    "The gap is small enough to be sampling error",
+    "The population is evolving fast at this gene",
+    "One of the samples was counted incorrectly",
+    "The allele is favored, since its frequency went up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before explaining a change, ask if there is one. Larger samples shrink the standard error.",
+    "options": [
+     "Right: with 50 copies, the standard error is about 0.065, so a gap of 0.06 is no surprise.",
+     "That would need a change larger than sampling error can explain.",
+     "Two honest samples nearly always differ a little.",
+     "A single small rise in a sample says very little."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-15",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these can you count allele frequencies directly from what you observe? Select all that apply.",
+   "options": [
+    "A codominant gene with three visible genotypes",
+    "A gene where the heterozygote looks like the dominant homozygote",
+    "A trait shaped by many genes and the weather",
+    "A gene read by DNA sequencing in each individual"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Direct counting needs all genotypes to be distinct. If two look alike, you need an assumption, which comes in the next topic.",
+    "options": [
+     "Right: each genotype tells you both alleles.",
+     "You cannot tell how many copies of the recessive allele the dominant group holds.",
+     "You see no single gene.",
+     "Right: sequencing shows both alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-pools-16",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 80 diploid crickets, 10 are <i>gg</i>, 20 are <i>Gg</i> and 50 are <i>GG</i>. Complete the statement.",
+   "why": {
+    "correct": "Two copies for each homozygote, one for each heterozygote, over twice the number of individuals."
+   },
+   "specific": {
+    "frame": "The pool has ___ copies, of which ___ are <i>g</i>, so the frequency of <i>g</i> is ___.",
+    "slots": {
+     "a": {
+      "label": "Copies",
+      "options": [
+       "160",
+       "80"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number of crickets. Each has two copies."
+      }
+     },
+     "b": {
+      "label": "Copies of g",
+      "options": [
+       "40",
+       "30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number of crickets with a <i>g</i>. The 10 <i>gg</i> crickets have two copies each."
+      }
+     },
+     "c": {
+      "label": "Frequency",
+      "options": [
+       "0.25",
+       "0.50",
+       "0.375"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That divides 40 by 80. The bottom is 160 copies.",
+       "2": "That is the share of crickets with a <i>g</i>."
+      }
+     }
+    },
+    "model": "The pool has 160 copies, of which 40 are <i>g</i>, so the frequency of <i>g</i> is 0.25."
+   }
+  },
+  {
+   "id": "evo-gene-pools-17",
+   "unit": "hardy-weinberg",
+   "topic": "gene-pools",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "All 60 plants of a rare orchid are heterozygous <i>Hh</i>. What are the genotype frequency of <i>Hh</i> and the allele frequency of <i>h</i>?",
+   "options": [
+    "0.5 and 0.5",
+    "1 and 1",
+    "1 and 0.5",
+    "0.5 and 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same plants give two different numbers, because one counts plants and the other counts copies.",
+    "options": [
+     "The first number should count plants. All 60 have this genotype.",
+     "The second number should count copies. Half of them are <i>H</i>.",
+     "Right: 60 of 60 plants, and 60 of 120 copies.",
+     "These are the wrong way round."
+    ]
+   }
+  }
+ ]
+}

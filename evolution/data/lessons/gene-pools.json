@@ -1,0 +1,71 @@
+{
+ "topic": "gene-pools",
+ "hook": "For decades, two of the most famous biologists of their time went back to one English marsh to catch the same species of moth. They wrote down one number each year: how common a certain wing allele was. Watching that number move is watching evolution.",
+ "prereq": [
+  {
+   "q": "A gene has alleles at 0.7 and 0.3. What is its heterozygosity, the chance that two random copies differ?",
+   "options": [
+    "0.42",
+    "0.21",
+    "0.58"
+   ],
+   "correct": 0,
+   "why": "$1 - (0.49 + 0.09) = 0.42$.",
+   "review": "measuring-variation"
+  },
+  {
+   "q": "Evolution in a population is a change over generations in",
+   "options": [
+    "how common inherited variants are",
+    "how old the individuals are",
+    "the traits an individual gains in life"
+   ],
+   "correct": 0,
+   "why": "Individuals do not evolve. Populations do.",
+   "review": "what-evolution-is"
+  }
+ ],
+ "figure": {
+  "figure": "gene-pools-snails",
+  "caption": "Six of the 20 copies are the orange allele. Five of the ten snails carry it."
+ },
+ "chain": [
+  {
+   "cause": "Each diploid individual holds two copies of a gene",
+   "effect": "a population of N individuals is a pool of 2N copies"
+  },
+  {
+   "cause": "Count the copies that are one allele",
+   "effect": "divide by all copies to get its frequency"
+  },
+  {
+   "cause": "Repeat the count in a later generation",
+   "effect": "a real change in the frequency is evolution"
+  },
+  {
+   "cause": "A sample holds few copies",
+   "effect": "the frequency can differ from the truth by chance"
+  }
+ ],
+ "ideas": [
+  "Allele frequency = (2 × homozygotes + heterozygotes) / (2 × individuals).",
+  "For a gene on the X, females add two copies and males one.",
+  "To combine groups, weight each by its number of copies.",
+  "Standard error of a frequency: $\\sqrt{p(1-p)/2n}$ for <i>n</i> diploid individuals."
+ ],
+ "misconception": {
+  "wrong": "If 20% of the animals carry an allele, its frequency is 0.20.",
+  "right": "Count copies, not carriers. If those 20% are all heterozygotes, the allele frequency is 0.10."
+ },
+ "check": [
+  "evo-gene-pools-1",
+  "evo-gene-pools-2",
+  "evo-gene-pools-3",
+  "evo-gene-pools-5",
+  "evo-gene-pools-6",
+  "evo-gene-pools-9",
+  "evo-gene-pools-12",
+  "evo-gene-pools-14"
+ ],
+ "summary": "The gene pool is all the gene copies in a population. An allele frequency is a share of copies, and a genotype frequency is a share of individuals. When all genotypes can be told apart, you simply count. A change in allele frequencies over generations is evolution, but check first that it is larger than sampling error."
+}
