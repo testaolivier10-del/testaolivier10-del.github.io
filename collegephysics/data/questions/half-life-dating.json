@@ -1,0 +1,928 @@
+{
+ "stimuli": {
+  "half-life-dating-s1": {
+   "kind": "quantitative",
+   "title": "A morning in nuclear medicine",
+   "text": "A hospital gets one vial of technetium-99m each morning for its scans. The half-life is 6.01 h.",
+   "invented": true,
+   "table": {
+    "caption": "A morning in nuclear medicine (invented data for practice)",
+    "cols": [
+     "Fact",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Activity at 6:00 a.m.",
+      "1200 MBq"
+     ],
+     [
+      "Needed for a bone scan",
+      "600 MBq"
+     ],
+     [
+      "Mass of one mole",
+      "99 g"
+     ]
+    ]
+   }
+  },
+  "half-life-dating-s2": {
+   "kind": "quantitative",
+   "title": "An unknown isotope",
+   "text": "A lab makes a small amount of an isotope and counts its decays for one minute at a time. The background of 40 counts a minute is already taken away.",
+   "invented": true,
+   "table": {
+    "caption": "An unknown isotope (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Net counts per minute"
+    ],
+    "rows": [
+     [
+      "0",
+      "3200"
+     ],
+     [
+      "20",
+      "2016"
+     ],
+     [
+      "40",
+      "1270"
+     ],
+     [
+      "60",
+      "800"
+     ],
+     [
+      "80",
+      "504"
+     ]
+    ]
+   }
+  },
+  "half-life-dating-s3": {
+   "kind": "quantitative",
+   "title": "Three finds from a dry cave",
+   "text": "A lab measures the share of carbon-14 that is left in three objects, compared with living things. The half-life is 5730 years.",
+   "invented": true,
+   "table": {
+    "caption": "Three finds from a dry cave (invented data for practice)",
+    "cols": [
+     "Find",
+     "Carbon-14 left"
+    ],
+    "rows": [
+     [
+      "Woven sandal",
+      "35%"
+     ],
+     [
+      "Charcoal from a fire pit",
+      "21%"
+     ],
+     [
+      "Basket",
+      "88%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-half-life-dating-1",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the half-life of a radioactive isotope?",
+   "options": [
+    "Half of the time in which its nuclei decay completely",
+    "The time in which half of its nuclei decay",
+    "The time in which a single nucleus loses half its mass",
+    "The time after which the sample is safe to handle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After two half-lives a quarter is left, not zero.",
+    "options": [
+     "There is no such time. The number keeps halving.",
+     "Right, no matter how many there are at the start.",
+     "A nucleus decays as a whole, at a random moment.",
+     "Safety depends on the activity and not on one half-life."
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-2",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the activity of the vial at 9:00 a.m., in MBq?",
+   "stimulus": "half-life-dating-s1",
+   "why": {
+    "correct": "3.00 h is $\\frac{3.00}{6.01} = 0.499$ half-lives. $R = (1200\\ \\text{MBq})(0.5)^{0.499} = 849$ MBq."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      1200,
+      6.01,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "MBq",
+    "rel": 0.015,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1200,
+        0.75
+       ]
+      },
+      "why": "The fall is a curve, not a straight line. Raise 0.5 to the power 0.499."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-3",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many hours is the activity 150 MBq?",
+   "stimulus": "half-life-dating-s1",
+   "why": {
+    "correct": "$\\frac{150}{1200} = \\frac{1}{8} = (0.5)^3$: three half-lives. $3(6.01\\ \\text{h}) = 18.0$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      1200,
+      150,
+      6.01
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.01,
+        8
+       ]
+      },
+      "why": "An eighth is three halvings, not eight half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-4",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many technetium-99m nuclei are in the vial at 6:00 a.m., in units of 10<sup>13</sup>?",
+   "stimulus": "half-life-dating-s1",
+   "why": {
+    "correct": "$N = \\frac{R}{\\lambda} = \\frac{R T_{1/2}}{\\ln 2} = \\frac{(1.2 \\times 10^{9}\\ \\text{s}^{-1})(6.01 \\times 3600\\ \\text{s})}{0.693} = 3.75 \\times 10^{13}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1200000000.0,
+            6.01
+           ]
+          },
+          3600
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      10000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1200000000.0,
+            6.01
+           ]
+          },
+          {
+           "fn": "ln",
+           "args": [
+            2
+           ]
+          }
+         ]
+        },
+        10000000000000.0
+       ]
+      },
+      "why": "1 Bq is one decay per <i>second</i>. Change the half-life to seconds."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1200000000.0,
+            6.01
+           ]
+          },
+          3600
+         ]
+        },
+        10000000000000.0
+       ]
+      },
+      "why": "λ is ln 2 divided by the half-life. The 0.693 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-5",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the mass of these nuclei, in nanograms? (<i>N</i><sub>A</sub> = 6.02 × 10<sup>23</sup> per mole)",
+   "stimulus": "half-life-dating-s1",
+   "why": {
+    "correct": "$\\frac{3.75 \\times 10^{13}}{6.02 \\times 10^{23}}(99\\ \\text{g}) = 6.2 \\times 10^{-9}$ g, or 6.2 ng. So little cannot act as a chemical in the body. Just its radiation is noticed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          37460000000000.0,
+          6.02e+23
+         ]
+        },
+        99
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "ng",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          37460000000000.0,
+          6.02e+23
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "That is in nanomoles. Multiply by 99 g for each mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-6",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the half-life, in minutes?",
+   "stimulus": "half-life-dating-s2",
+   "why": {
+    "correct": "After 60 min a quarter is left: $\\frac{800}{3200} = \\frac{1}{4}$. That is two half-lives, so one is 30 min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "At 60 min the count is a quarter of the start, not half."
+     },
+     {
+      "value": 37.5,
+      "why": "The fall is not a straight line. Look for a row with a half or a quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-7",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What count per minute should the lab find after 150 min, with the background taken away?",
+   "stimulus": "half-life-dating-s2",
+   "why": {
+    "correct": "$\\frac{150}{30} = 5$ half-lives. $\\frac{3200}{2^5} = \\frac{3200}{32} = 100$ counts per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      3200,
+      30,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "counts per minute",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3200,
+        5
+       ]
+      },
+      "why": "Five half-lives means five halvings: divide by 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-8",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the decay constant, in units of 10<sup>−4</sup> each second?",
+   "stimulus": "half-life-dating-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{\\ln 2}{T_{1/2}} = \\frac{0.693}{1800\\ \\text{s}} = 3.85 \\times 10^{-4}$ each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          60
+         ]
+        }
+       ]
+      },
+      10000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            30,
+            60
+           ]
+          }
+         ]
+        },
+        10000.0
+       ]
+      },
+      "why": "The decay constant is ln 2 over the half-life, not 1 over it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            2
+           ]
+          },
+          30
+         ]
+        },
+        10000.0
+       ]
+      },
+      "why": "Change 30 min to 1800 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-9",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another team forgets to take away the background of 40 counts. What do they find for the half-life?",
+   "stimulus": "half-life-dating-s2",
+   "options": [
+    "A value that is too short, since they count more decays than there are",
+    "The right value, since the background adds the same to each reading",
+    "A value that jumps up and down without a trend",
+    "A value that is too long, and that grows as the sample gets weaker"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With no decays left at all, they would still count 40 a minute.",
+    "options": [
+     "Extra counts that stay the same make the fall look slower.",
+     "It would drop out of a difference. A half-life comes from ratios.",
+     "The error goes one way: later readings are lifted more in proportion.",
+     "Right: a constant part does not halve, so the total seems to fall too slowly."
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-10",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How old is the sandal, in years?",
+   "stimulus": "half-life-dating-s3",
+   "why": {
+    "correct": "$t = T_{1/2}\\frac{\\ln(N_0/N)}{\\ln 2} = (5730)\\frac{\\ln(1/0.35)}{0.693} = (5730)(1.515) = 8680$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      100,
+      35,
+      5730
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.025,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        0.65
+       ]
+      },
+      "why": "The fall is not a straight line. Use the logarithm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            0.35
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide by ln 2 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-11",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rest of the fire pit was dug into an older layer. How much older is the charcoal than the basket, in years?",
+   "stimulus": "half-life-dating-s3",
+   "why": {
+    "correct": "The difference in age depends on the ratio alone: $(5730)\\frac{\\ln(0.88/0.21)}{0.693} = (5730)(2.067) = 11{,}800$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5730,
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.88,
+            0.21
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.025,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        {
+         "fn": "sub",
+         "args": [
+          0.88,
+          0.21
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the ages, not the percentages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-12",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A little modern plant root has grown into the charcoal and was not removed. How does that change the measured age?",
+   "stimulus": "half-life-dating-s3",
+   "options": [
+    "The charcoal seems older than it is",
+    "The charcoal seems younger than it is",
+    "The age stays the same, since decay does not depend on chemistry",
+    "The age stays the same, since roots contain no carbon-14"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For very old samples even 1% of modern carbon changes the age by thousands of years.",
+    "options": [
+     "That would need carbon without carbon-14, such as tar or coal.",
+     "Right: fresh carbon brings in new carbon-14.",
+     "Decay goes on as before, but the sample is now a mixture.",
+     "Living roots have the full share."
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-13",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Strontium-90 has a half-life of 28.9 years. A stock had an activity of 750 kBq when it was sealed. Write the setup for its activity in kBq after 100 years. Then give the number.",
+   "why": {
+    "correct": "$\\frac{100}{28.9} = 3.46$ half-lives. $750(0.5)^{3.46} = 68$ kBq."
+   },
+   "setup": {
+    "answer": "750 * 0.5^(100 / 28.9)",
+    "mistakes": [
+     {
+      "expr": "750 * 0.5^(28.9 / 100)",
+      "why": "The power is the number of half-lives: time divided by half-life."
+     },
+     {
+      "expr": "750 * 0.5 * (100 / 28.9)",
+      "why": "The 0.5 is raised to the number of half-lives, not multiplied by it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       750,
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         {
+          "fn": "div",
+          "args": [
+           100,
+           28.9
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kBq",
+     "rel": 0.03,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-half-life-dating-14",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Iodine-131 decays with a half-life of 8.0 days. In a certain patient the thyroid also loses iodine with a biological half-life of 72 days. After how many days has the activity in the thyroid fallen to half?",
+   "why": {
+    "correct": "$\\frac{1}{T_{\\text{eff}}} = \\frac{1}{8.0} + \\frac{1}{72} = 0.139$ per day, so $T_{\\text{eff}} = 7.2$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          8
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          72
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        8,
+        72
+       ]
+      },
+      "why": "Two ways to disappear make the time shorter, not longer. Add the reciprocals."
+     },
+     {
+      "value": 40,
+      "why": "An average would be longer than 8.0 days. With two losses it has to be shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-15",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two samples have the same number of nuclei. Sample X has a half-life of one hour, sample Y of one year. Which has the larger activity now?",
+   "options": [
+    "Y, since its nuclei stay radioactive for a longer time",
+    "Both are equal, since they have the same number of nuclei",
+    "X, since its nuclei have a larger chance to decay each second",
+    "Y, since a longer half-life means more energetic decays"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Short-lived means very active for a short time.",
+    "options": [
+     "They last longer because fewer decay each second.",
+     "The number is just one factor. The decay constant is the other.",
+     "Right: <i>R</i> = λ<i>N</i>, and λ is larger for a short half-life.",
+     "Activity counts decays. It says nothing about their energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-16",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A rock held no argon when it became solid. Today it holds 3 argon-40 atoms made by decay for every potassium-40 atom that would give argon and is still there. How many half-lives have passed?",
+   "why": {
+    "correct": "For each nucleus left, 3 have decayed, so there were 4 at the start: $\\frac{N_0}{N} = 4 = 2^2$. Two half-lives have passed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        4
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          3
+         ]
+        },
+        {
+         "fn": "log10",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The start is the nuclei left plus the ones that decayed: 1 + 3."
+     },
+     {
+      "value": 3,
+      "why": "Three decayed for each one left. That is the ratio, not the number of half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-half-life-dating-17",
+   "unit": "atomic-nuclear",
+   "topic": "half-life-dating",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small sample of cobalt-60 has an activity of 80 kBq. Which of these lowers its activity right away? Select all that apply.",
+   "options": [
+    "Cutting off half of it and taking that half away",
+    "Freezing it in liquid nitrogen",
+    "Grinding it to a fine powder",
+    "Turning it into another chemical compound"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "<i>R</i> = λ<i>N</i>. You can change <i>N</i>. You cannot change λ.",
+    "options": [
+     "Right: half as many nuclei give half as many decays.",
+     "Cold does not reach the nucleus. The chance to decay stays the same.",
+     "The nuclei stay the same, however small the grains are.",
+     "Chemistry changes the outer electrons and not the nucleus."
+    ]
+   }
+  }
+ ]
+}

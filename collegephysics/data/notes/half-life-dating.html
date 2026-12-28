@@ -1,0 +1,61 @@
+<p>Take 100 coins and toss them all. Put aside those that show heads. Toss the rest, and again put aside the heads. About 50 are left, then 25, then 12. You cannot say which coin goes next, but you can say how many. Nuclei behave just like this, with one difference: each has its own “time between tosses”.</p>
+
+<h2>Half and half again</h2>
+<p>The <b>half-life</b> <i>T</i><sub>1/2</sub> is the time in which half of the nuclei decay.</p>
+<figure id="fig-boxes" data-fig="half-life-dating-boxes"><figcaption>After three half-lives one eighth is left.</figcaption></figure>
+<p>After the time <i>t</i> there have been $\frac{t}{T_{1/2}}$ half-lives, so</p>
+<p>$$N = N_0\left(\frac{1}{2}\right)^{t/T_{1/2}}$$</p>
+<p>The law holds for any amount and from any moment on. A nucleus does not grow old. One that has lasted a thousand years has the same chance to decay in the next second as one that was made today. That is why the same fraction goes in each half-life.</p>
+<p>The number of half-lives need not be whole. You can also write this with <i>e</i>, as for a capacitor: $N = N_0e^{-\lambda t}$. Here λ is the <b>decay constant</b>, the chance for one nucleus to decay in each second:</p>
+<p>$$\lambda = \frac{\ln 2}{T_{1/2}} = \frac{0.693}{T_{1/2}}$$</p>
+<p>(The same letter stands for wavelength. The context tells you which is meant.)</p>
+
+<table class="compare">
+<thead><tr><th>Isotope</th><th>Half-life</th><th>Where you meet it</th></tr></thead>
+<tbody>
+<tr><td>Fluorine-18</td><td>110 minutes</td><td>PET scans</td></tr>
+<tr><td>Technetium-99m</td><td>6.01 hours</td><td>Bone and heart scans</td></tr>
+<tr><td>Iodine-131</td><td>8.02 days</td><td>Thyroid treatment</td></tr>
+<tr><td>Cobalt-60</td><td>5.27 years</td><td>Sterilizing instruments</td></tr>
+<tr><td>Carbon-14</td><td>5730 years</td><td>Dating things that lived</td></tr>
+<tr><td>Uranium-238</td><td>4.47 billion years</td><td>Dating rocks</td></tr>
+</tbody>
+</table>
+
+<h2>Activity</h2>
+<p>A counter does not see nuclei. It sees decays. The <b>activity</b> <i>R</i> is the number of decays per second:</p>
+<p>$$R = \lambda N$$</p>
+<p>The unit is the <b>becquerel</b>: 1 Bq is one decay per second. Older texts and many clinics in the United States use the curie, $1\ \text{Ci} = 3.7 \times 10^{10}\ \text{Bq}$. Since <i>R</i> is proportional to <i>N</i>, it falls with the same half-life.</p>
+<figure id="fig-curve" data-fig="half-life-dating-curve"><figcaption>Equal steps in time, equal factors in activity.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: ordering a dose.</b> A clinic needs 370 MBq of fluorine-18 at 2:00 p.m. The dose leaves the cyclotron at 9:30 a.m. How much must be sent? The half-life is 110 min.</p>
+<p><b>1. Time.</b> 4.5 h is 270 min, or $\frac{270}{110} = 2.45$ half-lives.</p>
+<p><b>2. Turn the law around.</b> $R_0 = R \times 2^{t/T_{1/2}} = (370\ \text{MBq})(2^{2.45}) = (370)(5.48) = 2030\ \text{MBq}$.</p>
+<p><b>3. Check.</b> A bit more than two halvings: 2030, 1015, 508, and then on to 370. It fits.</p>
+</div>
+<p>For <i>N</i> itself, use seconds for the half-life if the activity is in becquerels. The amounts are tiny: a dose for a scan weighs billionths of a gram or less.</p>
+<p>Notice what the formula says about two isotopes with equal numbers of nuclei. The one with the shorter half-life has the larger activity. It is hot now and gone soon. An isotope that lives for billions of years, such as uranium-238, is only weakly active. For scans, doctors want a half-life of hours: long enough to take the picture, short enough to be gone the next day.</p>
+
+<h2>A clock in everything that lived</h2>
+<p>Cosmic rays make a little carbon-14 in the air all the time. Plants take it up with carbon dioxide, and animals eat the plants. So living things have a steady share: about one carbon atom in a trillion. When they die, the supply stops and the carbon-14 decays. What is left tells the time since death. This is <b>radiocarbon dating</b>. Solve the law for <i>t</i>:</p>
+<p>$$t = T_{1/2}\frac{\ln(N_0/N)}{\ln 2}$$</p>
+<div class="worked">
+<p><b>Worked problem: a wooden bowl.</b> Carbon from a living tree gives 13.6 decays per minute for each gram. Carbon from an old bowl gives 9.1. How old is the bowl?</p>
+<p><b>1. Ratio.</b> $\frac{N_0}{N} = \frac{13.6}{9.1} = 1.495$.</p>
+<p><b>2. Half-lives.</b> $\frac{\ln 1.495}{\ln 2} = \frac{0.402}{0.693} = 0.580$.</p>
+<p><b>3. Age.</b> $t = 0.580(5730\ \text{years}) = 3320\ \text{years}$.</p>
+</div>
+<p>The share in the air has changed a little over time. Labs correct for it with tree rings and other samples of known age. After about 50,000 years too little is left to measure. For rocks, geologists use slower clocks such as potassium-40 and uranium.</p>
+
+<h2>In the body, two clocks run at once</h2>
+<p>A tracer in the body decays, and the body also gets rid of it. The time in which the body removes half is the <b>biological half-life</b>. Both losses add up, so the <b>effective half-life</b> is shorter than either:</p>
+<p>$$\frac{1}{T_{\text{eff}}} = \frac{1}{T_{\text{phys}}} + \frac{1}{T_{\text{bio}}}$$</p>
+<p>If the two are equal, say 6 hours each, the activity in the body halves every 3 hours. If one is far longer than the other, the shorter one decides.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the number of half-lives.</b> Three half-lives means ÷ 8, not ÷ 3.</li>
+<li><b>Using what has decayed for what is left.</b> If 30% has decayed, <i>N</i>/<i>N</i><sub>0</sub> is 0.70.</li>
+<li><b>Mixing units of time.</b> <i>t</i> and <i>T</i><sub>1/2</sub> need the same unit. Becquerels need seconds.</li>
+<li><b>Forgetting the background.</b> Subtract it before you compare counts.</li>
+</ul>
