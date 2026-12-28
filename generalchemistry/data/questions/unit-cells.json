@@ -38,10 +38,10 @@
   "unit-cells-s2": {
    "kind": "quantitative",
    "title": "How are the atoms stacked?",
-   "text": "Rhodium cleans the exhaust of cars. You know its density and the edge of its cubic unit cell, but not the type of cell.",
+   "text": "Thorium was once used in the glowing mantles of gas lanterns. You know its density and the edge of its cubic unit cell, but not the type of cell.",
    "source": "Handbook values",
    "table": {
-    "caption": "Data for rhodium",
+    "caption": "Data for thorium",
     "cols": [
      "Quantity",
      "Value"
@@ -49,15 +49,15 @@
     "rows": [
      [
       "Edge of the cubic cell",
-      "380.3 pm"
+      "508.4 pm"
      ],
      [
       "Density",
-      "12.4 g/cm³"
+      "11.7 g/cm³"
      ],
      [
       "Molar mass",
-      "102.9 g/mol"
+      "232.0 g/mol"
      ]
     ]
    }
@@ -345,7 +345,7 @@
    "q": "What is the volume of the unit cell, in units of 10<sup>−23</sup> cm³?",
    "stimulus": "unit-cells-s2",
    "why": {
-    "correct": "$380.3\\ \\text{pm} = 3.803 \\times 10^{-8}\\ \\text{cm}$. $(3.803 \\times 10^{-8})^3 = 5.500 \\times 10^{-23}\\ \\text{cm}^3$."
+    "correct": "$508.4\\ \\text{pm} = 5.084 \\times 10^{-8}\\ \\text{cm}$. $(5.084 \\times 10^{-8})^3 = 13.14 \\times 10^{-23}\\ \\text{cm}^3$."
    },
    "numeric": {
     "from": {
@@ -354,7 +354,7 @@
       {
        "fn": "pow",
        "args": [
-        3.803,
+        5.084,
         3
        ]
       },
@@ -362,20 +362,20 @@
      ]
     },
     "prob": false,
-    "tol": 0.08,
+    "tol": 0.2,
     "mistakes": [
      {
       "from": {
        "fn": "pow",
        "args": [
-        3.803,
+        5.084,
         3
        ]
       },
-      "why": "$(10^{-8})^3 = 10^{-24}$, so 55.0 × 10<sup>−24</sup> is 5.50 × 10<sup>−23</sup>."
+      "why": "$(10^{-8})^3 = 10^{-24}$, so 131.4 × 10<sup>−24</sup> is 13.14 × 10<sup>−23</sup>."
      },
      {
-      "value": 3.803,
+      "value": 5.084,
       "why": "Cube the edge to get a volume."
      }
     ]
@@ -392,7 +392,7 @@
    "q": "How many atoms does the unit cell hold? Calculate the number, then round it to a whole number.",
    "stimulus": "unit-cells-s2",
    "why": {
-    "correct": "Mass of a cell: $12.4 \\times 5.500 \\times 10^{-23} = 6.820 \\times 10^{-22}\\ \\text{g}$. Mass of an atom: $\\frac{102.9}{6.022 \\times 10^{23}} = 1.709 \\times 10^{-22}\\ \\text{g}$. Ratio: 3.99, so 4 atoms."
+    "correct": "Mass of a cell: $11.7 \\times 1.314 \\times 10^{-22} = 1.537 \\times 10^{-21}\\ \\text{g}$. Mass of an atom: $\\frac{232.0}{6.022 \\times 10^{23}} = 3.853 \\times 10^{-22}\\ \\text{g}$. Ratio: 3.99, so 4 atoms."
    },
    "numeric": {
     "from": {
@@ -404,18 +404,18 @@
         {
          "fn": "mul",
          "args": [
-          12.4,
+          11.7,
           {
            "fn": "pow",
            "args": [
-            3.803e-08,
+            5.084e-08,
             3
            ]
           },
           6.022e+23
          ]
         },
-        102.9
+        232.0
        ]
       }
      ]
