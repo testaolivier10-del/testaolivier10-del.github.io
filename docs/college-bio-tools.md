@@ -16,6 +16,10 @@ examples on this engine: `genetics/assets/tools/chi-square-lab.js` and `lac-oper
 | Cell Biology | `gel-lab` | 8, restriction maps and gels | Cut sites set the fragment lengths, and small fragments run farther | Built and reviewed 2026-12-27: PASS |
 | Cell Biology | `cell-cycle-lab` | 15, checkpoints | Cyclin builds up until it throws a switch, and checkpoints can hold the switch | Built and reviewed 2026-12-27: PASS |
 
+**All fifteen are live since 2026-12-28** (merged ff643100): eight tools in each of the three courses, two free in each
+(Replication Fork Lab is Cell and Molecular Biology's second free one). Every one passed an independent review; Fuel Map Lab was
+blocked once and passed on recheck. The site checks, 3,455 tests and all three content checks pass.
+
 ## Round two (owner 2026-12-27: "Build them all now"): five more per course, eight each like Genetics
 
 All are `"premium": "tools"` except `replication-fork-lab`, which is free (Cell and Molecular Biology had one free tool). The idea and the
