@@ -1,0 +1,72 @@
+{
+ "topic": "thin-films",
+ "hook": "Blow a soap bubble and watch the top. Colors slide down it and new ones follow. Then a dark spot opens at the very top, as if there were a hole, and a second later the bubble is gone. The soap is clear the whole time. You are watching its thickness.",
+ "prereq": [
+  {
+   "q": "Light of 600 nm goes from air into a film with n = 1.5. What is its wavelength there?",
+   "options": [
+    "400 nm",
+    "900 nm",
+    "600 nm"
+   ],
+   "correct": 0,
+   "why": "The wave is slower in the film, and its crests are closer together: λ/n.",
+   "review": "refraction-snell"
+  },
+  {
+   "q": "Two waves have a path difference of 1.5 wavelengths. What do they do?",
+   "options": [
+    "They cancel",
+    "They add up",
+    "They change color"
+   ],
+   "correct": 0,
+   "why": "A half wavelength too much puts crest on trough.",
+   "review": "double-slit"
+  }
+ ],
+ "figure": {
+  "figure": "thin-films-shifts",
+  "caption": "A filled dot marks a reflection with a half-wave shift, an open dot one without."
+ },
+ "chain": [
+  {
+   "cause": "Light meets a thin film",
+   "effect": "part reflects at the front, part goes on and reflects at the back"
+  },
+  {
+   "cause": "The second part travels 2<i>t</i> farther, inside the film",
+   "effect": "the path difference counts in wavelengths λ/<i>n</i>"
+  },
+  {
+   "cause": "A reflection from a larger index turns the wave over",
+   "effect": "it counts as half a wavelength more"
+  },
+  {
+   "cause": "The two parts leave together",
+   "effect": "they add up for some colors and cancel for others"
+  }
+ ],
+ "ideas": [
+  "<b>Step 1:</b> count half-wave shifts. A reflection toward a larger index has one.",
+  "<b>Step 2:</b> path difference = 2<i>t</i>, measured in $\\frac{\\lambda}{n_{film}}$.",
+  "<b>No shift or two shifts:</b> bright if $2t = m\\frac{\\lambda}{n}$.",
+  "<b>One shift:</b> bright if $2t = \\left(m + \\frac{1}{2}\\right)\\frac{\\lambda}{n}$, dark if $2t = m\\frac{\\lambda}{n}$.",
+  "<b>Thinnest coating against reflection:</b> $t = \\frac{\\lambda}{4n}$, with two shifts."
+ ],
+ "misconception": {
+  "wrong": "The colors of a soap bubble come from the soap, or from bending as in a prism.",
+  "right": "They come from interference. Clear water in a layer a few hundred nanometers thick shows them too. The color tells the thickness."
+ },
+ "check": [
+  "cph-thin-films-1",
+  "cph-thin-films-2",
+  "cph-thin-films-3",
+  "cph-thin-films-5",
+  "cph-thin-films-6",
+  "cph-thin-films-7",
+  "cph-thin-films-16",
+  "cph-thin-films-17"
+ ],
+ "summary": "A thin film sends back two reflections, one from each surface. The second travels 2t farther inside the film, where the wavelength is λ/n. A reflection toward a larger index adds half a wavelength. Count the shifts first, then compare the path with the wavelength in the film. This explains soap bubbles, oil on water, and the coatings on lenses."
+}

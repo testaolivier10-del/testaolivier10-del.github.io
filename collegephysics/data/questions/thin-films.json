@@ -1,0 +1,872 @@
+{
+ "stimuli": {
+  "thin-films-s1": {
+   "kind": "quantitative",
+   "title": "A soap film drains",
+   "text": "A soap film with <i>n</i> = 1.33 stands upright in air and drains, so that its top gets thinner. White light falls on it straight, and you look at the reflection.",
+   "invented": true,
+   "table": {
+    "caption": "Thickness at three heights (invented data for practice)",
+    "cols": [
+     "Height in the frame",
+     "Thickness (nm)"
+    ],
+    "rows": [
+     [
+      "very top",
+      "15"
+     ],
+     [
+      "upper part",
+      "110"
+     ],
+     [
+      "middle",
+      "320"
+     ]
+    ]
+   }
+  },
+  "thin-films-s2": {
+   "kind": "quantitative",
+   "title": "Coating a microscope lens",
+   "text": "The glass of a lens has <i>n</i> = 1.52. It is coated with a layer of magnesium fluoride, <i>n</i> = 1.38, to stop the reflection of green light of 550 nm that arrives straight.",
+   "invented": true,
+   "table": {
+    "caption": "The three materials (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Index"
+    ],
+    "rows": [
+     [
+      "Air",
+      "1.00"
+     ],
+     [
+      "Magnesium fluoride",
+      "1.38"
+     ],
+     [
+      "Lens glass",
+      "1.52"
+     ]
+    ]
+   }
+  },
+  "thin-films-s3": {
+   "kind": "quantitative",
+   "title": "How thick is a hair?",
+   "text": "Two flat glass plates, 90.0 mm long, touch at one end. At the other end a hair lies between them, so there is a thin wedge of air. Yellow light of 589 nm falls on the plates from above, and dark lines appear across them. The line at the touching edge is dark and counts as number 0.",
+   "invented": true,
+   "table": {
+    "caption": "The dark lines (invented data for practice)",
+    "cols": [
+     "What is counted",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Dark lines in the first 10.0 mm, after number 0",
+      "28"
+     ],
+     [
+      "Length of the plates",
+      "90.0 mm"
+     ],
+     [
+      "Wavelength",
+      "589 nm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-thin-films-1",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does light get a half-wave shift as it reflects?",
+   "options": [
+    "When it reflects from a material with a larger index",
+    "When it reflects from a material with a smaller index",
+    "Each time it reflects, whatever the material",
+    "When it passes through into the second material"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pulse on a rope does the same: it comes back upside down from a heavier rope.",
+    "options": [
+     "Right: air to water gives a shift, and water to air gives none.",
+     "Then the reflected wave is not turned over.",
+     "At half of the surfaces of a soap film there is no shift.",
+     "The light that passes on is not shifted at the surface."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-2",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the two reflections, from the front and from the back of the film, have a half-wave shift?",
+   "stimulus": "thin-films-s1",
+   "options": [
+    "Neither of them",
+    "The one at the front",
+    "The one at the back",
+    "Both of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One shift turns the rule around: a path difference of zero gives darkness.",
+    "options": [
+     "At the front, light goes from air (1.00) toward soap (1.33). That is a larger index.",
+     "Right: the back reflection goes from soap (1.33) toward air (1.00), which gives no shift.",
+     "Behind the film is air, with a smaller index. That gives no shift.",
+     "At the back the light meets air, with a smaller index."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-3",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which visible wavelength (in air) is reflected most strongly by the upper part, in nm?",
+   "stimulus": "thin-films-s1",
+   "why": {
+    "correct": "With one shift, light adds up if $2t = \\frac{1}{2}\\frac{\\lambda}{n}$. So $\\lambda = 4nt = 4(1.33)(110\\ \\text{nm}) = 585\\ \\text{nm}$, yellow. The next one, $\\frac{4nt}{3} = 195\\ \\text{nm}$, is not visible."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.33
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.33
+         ]
+        },
+        110
+       ]
+      },
+      "why": "That is the wavelength that cancels: with one shift a whole wavelength of path gives darkness."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        110
+       ]
+      },
+      "why": "Inside the film the wavelength is λ/<i>n</i>. Put in <i>n</i> = 1.33."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-4",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which visible wavelength (400 to 700 nm) is reflected most strongly by the middle part, in nm?",
+   "stimulus": "thin-films-s1",
+   "why": {
+    "correct": "$2t = \\left(m + \\frac{1}{2}\\right)\\frac{\\lambda}{n}$ gives $\\lambda = \\frac{4nt}{2m+1} = \\frac{1702\\ \\text{nm}}{1, 3, 5}$. That is 1702 nm, 567 nm and 340 nm. Only 567 nm, a yellow green, is visible."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.33
+         ]
+        },
+        320
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.33
+         ]
+        },
+        320
+       ]
+      },
+      "why": "That is infrared. Try the next odd number, 3."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.33
+         ]
+        },
+        320
+       ]
+      },
+      "why": "With one shift this wavelength does not add up. Use 4<i>nt</i> over an odd number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-5",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What color does the very top reflect?",
+   "stimulus": "thin-films-s1",
+   "options": [
+    "White, since the paths are nearly equal for each color",
+    "Violet, since the film is thinnest there",
+    "Red, since long waves need no thickness",
+    "Almost nothing: it looks black"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A soap film turns black at the top just before it breaks.",
+    "options": [
+     "Nearly equal paths would add up, but one of the two reflections is turned over.",
+     "Even for violet a path of 30 nm is almost nothing.",
+     "For red the path is an even smaller part of a wavelength.",
+     "Right: the path difference is close to zero, and the single shift makes the two reflections cancel."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-6",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the smallest thickness of the layer. Then give it in nm.",
+   "stimulus": "thin-films-s2",
+   "why": {
+    "correct": "Both reflections go toward a larger index, so both are shifted and the shifts cancel out. For darkness the path must be half a wavelength in the film: $2t = \\frac{1}{2}\\frac{\\lambda}{n}$. $t = \\frac{\\lambda}{4n} = \\frac{550\\ \\text{nm}}{4(1.38)} = 99.6\\ \\text{nm}$."
+   },
+   "setup": {
+    "answer": "550 / (4 * 1.38)",
+    "mistakes": [
+     {
+      "expr": "550 / (2 * 1.38)",
+      "why": "That gives a path of a full wavelength in the film. With two shifts the reflections then add up."
+     },
+     {
+      "expr": "550 / (4 * 1.52)",
+      "why": "Use the index of the layer in which the light makes its extra trip."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       550,
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         1.38
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-thin-films-7",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the next larger thickness that also stops this reflection, in nm?",
+   "stimulus": "thin-films-s2",
+   "why": {
+    "correct": "The path may also be 1.5 wavelengths in the film: $2t = \\frac{3}{2}\\frac{\\lambda}{n}$, so $t = \\frac{3(550\\ \\text{nm})}{4(1.38)} = 299\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        550
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          550
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.38
+         ]
+        }
+       ]
+      },
+      "why": "Twice the thickness gives a path of one full wavelength. That makes the reflection strong."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-8",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone uses a material with <i>n</i> = 2.40 for the layer instead, with a thickness of λ/(4<i>n</i>). What happens to the reflection of green light?",
+   "stimulus": "thin-films-s2",
+   "options": [
+    "It is stopped even better, since the index is higher",
+    "It stays as it was without a coating",
+    "It gets stronger",
+    "It is stopped, and so are red and violet light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same thickness makes a mirror for one color out of one material and a window out of the other.",
+    "options": [
+     "What counts first is the number of shifts.",
+     "The layer adds a second reflecting surface, so something must change.",
+     "Right: the back reflection now goes from 2.40 toward 1.52 and has no shift. One shift and half a wavelength of path add up to a full wave.",
+     "For other colors the path is not half a wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-9",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The coating is 99.6 nm thick. For which wavelength in air would the path difference 2<i>t</i> be exactly 0.60 of a wavelength in the film, in nm?",
+   "stimulus": "thin-films-s2",
+   "why": {
+    "correct": "$2t = 0.60\\frac{\\lambda}{n}$, so $\\lambda = \\frac{2nt}{0.60} = \\frac{2(1.38)(99.6\\ \\text{nm})}{0.60} = 458\\ \\text{nm}$. This blue light does not cancel completely, and that is why coated lenses shine purple or blue."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          99.6
+         ]
+        },
+        1.38
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          99.6
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "That is the wavelength inside the film. Multiply by <i>n</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-10",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does the thickness of the air grow from one dark line to the next, in nm?",
+   "stimulus": "thin-films-s3",
+   "why": {
+    "correct": "From line to line the path 2<i>t</i> grows by one wavelength. The gap is air, so the wavelength is 589 nm, and <i>t</i> grows by 589 nm/2 = 294.5 nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      589,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        589,
+        1
+       ]
+      },
+      "why": "The light crosses the gap twice, so the thickness grows by half a wavelength."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        589,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.52
+         ]
+        }
+       ]
+      },
+      "why": "The film is the air, not the glass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-11",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How thick is the hair, in μm?",
+   "stimulus": "thin-films-s3",
+   "why": {
+    "correct": "There are 28 lines in 10.0 mm, so 252 lines in 90.0 mm. $t = 252 \\times \\frac{0.589\\ \\text{μm}}{2} = 74.2\\ \\text{μm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          9.0
+         ]
+        },
+        0.589
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          0.589
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the thickness of the air 10.0 mm from the edge. The hair is at 90.0 mm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          9.0
+         ]
+        },
+        0.589
+       ]
+      },
+      "why": "The light goes down and back up. Each line stands for half a wavelength of thickness."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-12",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the line at the touching edge dark?",
+   "stimulus": "thin-films-s3",
+   "options": [
+    "No light gets into the gap at the line where the two glass plates touch each other",
+    "The path difference is zero, and one of the reflections has a half-wave shift",
+    "Both reflections have a half-wave shift",
+    "The glass takes in the light at the edge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One shift, no path: the two reflections cancel.",
+    "options": [
+     "Light passes through both plates there as well.",
+     "Right: at the top of the gap light meets air, with no shift. At the bottom it meets glass, with a shift.",
+     "Then the two would be in step, and the edge would be bright.",
+     "Clear glass takes in very little light, at the edge or elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-13",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A silicon chip (<i>n</i> = 3.9) has a layer of silicon dioxide with <i>n</i> = 1.46, 100.0 nm thick. In air it reflects least at one visible wavelength. Protein that sticks to it adds 4.0 nm, with about the same index. By how much does this wavelength shift, in nm?",
+   "why": {
+    "correct": "Both reflections are shifted, as on a coated lens, so the reflection is weakest at $\\lambda = 4nt$. The change is $4n\\Delta t = 4(1.46)(4.0\\ \\text{nm}) = 23.4\\ \\text{nm}$, from 584 nm to 607 nm. Such chips detect proteins without any dye."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.46
+       ]
+      },
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        4.0
+       ]
+      },
+      "why": "The path counts in wavelengths inside the layer. Multiply by <i>n</i> = 1.46."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.46
+         ]
+        },
+        104
+       ]
+      },
+      "why": "That is the new wavelength. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-14",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Oil with <i>n</i> = 1.47 lies on a puddle (<i>n</i> = 1.33). What is the smallest thickness, other than zero, at which red light of 640 nm from straight above is reflected most strongly, in nm?",
+   "why": {
+    "correct": "Air to oil has a shift, oil to water has none: one shift. Bright needs $2t = \\frac{1}{2}\\frac{\\lambda}{n}$, so $t = \\frac{640\\ \\text{nm}}{4(1.47)} = 109\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      640,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.47
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        640,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.47
+         ]
+        }
+       ]
+      },
+      "why": "With one shift this thickness makes the red light cancel."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        640,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.33
+         ]
+        }
+       ]
+      },
+      "why": "The extra path lies in the oil. Use its index."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-15",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water is drawn into the gap between two glass plates that form a wedge. What happens to the dark lines?",
+   "options": [
+    "They move farther apart",
+    "They disappear, since water is clear",
+    "They move closer together",
+    "They stay in place and turn bright"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The spacing falls to 1/1.33, or 75%, of its value in air.",
+    "options": [
+     "That would need a longer wavelength in the gap.",
+     "Water has a smaller index than glass, so both surfaces still reflect a little.",
+     "Right: the wavelength in water is λ/1.33, so a smaller step in thickness is enough for the next line.",
+     "There is still one half-wave shift, at the bottom of the gap, so the touching edge stays dark."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-16",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A layer of oil (<i>n</i> = 1.47) floats on water (<i>n</i> = 1.33). Light comes straight down from the air. Which statements are right? Select all that apply.",
+   "options": [
+    "Just the reflection at the top of the oil has a half-wave shift",
+    "A layer much thinner than a wavelength looks bright",
+    "The path difference is counted in wavelengths of light in water",
+    "The color you see is the same from each side"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Compare the two indices at each surface first. Then look at the path.",
+    "options": [
+     "Right: toward oil the index grows, and toward water it falls.",
+     "With one shift and almost no path the two reflections cancel, so it looks dark.",
+     "The extra path lies in the oil, so use λ/1.47.",
+     "At a slant the path in the oil is different, so the color changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-films-17",
+   "unit": "wave-optics",
+   "topic": "thin-films",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A film has a smaller index than the materials on both sides, such as a gap of air between glass plates. Complete the plan.",
+   "why": {
+    "correct": "An odd number of shifts swaps the conditions for bright and dark."
+   },
+   "specific": {
+    "frame": "The number of half-wave shifts is ___. The reflection is strongest where 2<i>t</i> is ___.",
+    "slots": {
+     "a": {
+      "label": "Shifts",
+      "options": [
+       "one",
+       "two",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the top of the gap the light goes from glass toward air. The index falls, and there is no shift.",
+       "2": "At the bottom of the gap the light goes from air toward glass. The index grows, so there is a shift."
+      }
+     },
+     "b": {
+      "label": "Path 2<i>t</i>",
+      "options": [
+       "half a wavelength, or one and a half, and so on",
+       "a whole number of wavelengths"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With one shift a whole number of wavelengths makes the two cancel."
+      }
+     }
+    },
+    "model": "The number of half-wave shifts is one. The reflection is strongest where 2t is half a wavelength, or one and a half, and so on."
+   }
+  }
+ ]
+}
