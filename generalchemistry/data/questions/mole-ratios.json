@@ -1,0 +1,808 @@
+{
+ "stimuli": {
+  "mole-ratios-s1": {
+   "kind": "quantitative",
+   "title": "A ceramic for engine parts",
+   "text": "Silicon nitride is a hard ceramic. One way to make it is to heat silicon powder in nitrogen: 3 Si + 2 N<sub>2</sub> → Si<sub>3</sub>N<sub>4</sub>. All the silicon reacts, and there is plenty of nitrogen.",
+   "source": "Molar masses from standard atomic weights",
+   "table": {
+    "caption": "A ceramic for engine parts",
+    "cols": [
+     "Substance",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "Si",
+      "28.09"
+     ],
+     [
+      "N<sub>2</sub>",
+      "28.01"
+     ],
+     [
+      "Si<sub>3</sub>N<sub>4</sub>",
+      "140.28"
+     ]
+    ]
+   }
+  },
+  "mole-ratios-s2": {
+   "kind": "quantitative",
+   "title": "Which carbonate is it?",
+   "text": "Three white powders are each a carbonate of the form MCO<sub>3</sub>. When heated strongly, each one loses CO<sub>2</sub>: MCO<sub>3</sub>(s) → MO(s) + CO<sub>2</sub>(g). A student heats 3.00 g of each until the mass stops falling.",
+   "invented": true,
+   "table": {
+    "caption": "Heating three carbonates (invented data for practice)",
+    "cols": [
+     "Powder",
+     "Mass before (g)",
+     "Mass after (g)"
+    ],
+    "rows": [
+     [
+      "P",
+      "3.00",
+      "1.95"
+     ],
+     [
+      "Q",
+      "3.00",
+      "1.43"
+     ],
+     [
+      "R",
+      "3.00",
+      "1.68"
+     ]
+    ]
+   }
+  },
+  "mole-ratios-s3": {
+   "kind": "quantitative",
+   "title": "From fool's gold to acid",
+   "text": "Pyrite, FeS<sub>2</sub>, can be a source of sulfuric acid. The steps are: 4 FeS<sub>2</sub> + 11 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub> + 8 SO<sub>2</sub>, then 2 SO<sub>2</sub> + O<sub>2</sub> → 2 SO<sub>3</sub>, then SO<sub>3</sub> + H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub>. Assume that every step uses up all of its sulfur compound.",
+   "source": "Known industrial reactions; molar masses from standard atomic weights",
+   "table": {
+    "caption": "From fool's gold to acid",
+    "cols": [
+     "Substance",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "FeS<sub>2</sub>",
+      "119.97"
+     ],
+     [
+      "Fe<sub>2</sub>O<sub>3</sub>",
+      "159.69"
+     ],
+     [
+      "H<sub>2</sub>SO<sub>4</sub>",
+      "98.07"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-mole-ratios-1",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the mole ratio in a stoichiometry problem come from?",
+   "options": [
+    "The coefficients of the equation",
+    "The subscripts inside the two formulas",
+    "The molar masses of the two substances",
+    "The masses you weigh out in the lab"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Balance first. No balanced equation means no mole ratio.",
+    "options": [
+     "Right: they give the numbers of moles that react and form.",
+     "Subscripts give the atoms within one formula. You need them for molar mass.",
+     "Molar mass turns grams into moles, one substance at a time.",
+     "Masses are where you start. The ratio is fixed by the reaction."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-2",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is it wrong to use the coefficients as a ratio of grams?",
+   "options": [
+    "Grams are not conserved when substances react",
+    "The coefficients change when the sample gets larger",
+    "The equation can be balanced in just one unit",
+    "Moles of different substances have different masses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Coefficients count particles. Convert grams to moles, use the ratio, and convert back.",
+    "options": [
+     "Total mass is conserved. It is the ratio between two substances that is not given by coefficients.",
+     "They stay the same at any size.",
+     "It is balanced in particles, which works for molecules, dozens and moles.",
+     "Right: 1 mol of H<sub>2</sub> is 2 g and 1 mol of O<sub>2</sub> is 32 g."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-3",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of N<sub>2</sub> react with 7.50 mol of Si?",
+   "stimulus": "mole-ratios-s1",
+   "why": {
+    "correct": "$7.50 \\text{ mol Si} \\times \\frac{2 \\text{ mol N}_{2}}{3 \\text{ mol Si}} = 5.00 \\text{ mol N}_{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7.5,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 11.25,
+      "why": "The ratio is upside down. Put mol Si on the bottom so that it cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-4",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of Si<sub>3</sub>N<sub>4</sub> forms from 84.0 g of Si?",
+   "stimulus": "mole-ratios-s1",
+   "why": {
+    "correct": "$\\frac{84.0 \\text{ g Si}}{28.09 \\text{ g/mol}} = 2.990 \\text{ mol Si}$. Then $2.990 \\text{ mol Si} \\times \\frac{1 \\text{ mol Si}_{3}\\text{N}_{4}}{3 \\text{ mol Si}} \\times 140.28 \\text{ g/mol} = 140 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          84,
+          "Si"
+         ]
+        },
+        3
+       ]
+      },
+      "Si3N4"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 419.5,
+      "why": "You left out the mole ratio. Three moles of Si make one mole of Si<sub>3</sub>N<sub>4</sub>."
+     },
+     {
+      "value": 28,
+      "why": "You divided the grams by 3. Go through moles first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-5",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mass of N<sub>2</sub> needed to make 100.0 g of Si<sub>3</sub>N<sub>4</sub>. Use the molar masses in the table. Then give the mass.",
+   "stimulus": "mole-ratios-s1",
+   "why": {
+    "correct": "$\\frac{100.0 \\text{ g Si}_{3}\\text{N}_{4}}{140.28 \\text{ g/mol}} \\times \\frac{2 \\text{ mol N}_{2}}{1 \\text{ mol Si}_{3}\\text{N}_{4}} \\times 28.01 \\text{ g/mol} = 39.9 \\text{ g N}_{2}$. Check: Si<sub>3</sub>N<sub>4</sub> is 39.9% nitrogen by mass."
+   },
+   "setup": {
+    "answer": "100.0 g / (140.28 g/mol) * (2 / 1) * 28.01 g/mol",
+    "mistakes": [
+     {
+      "expr": "100.0 / 140.28 * 28.01",
+      "why": "You left out the mole ratio. Each mole of Si<sub>3</sub>N<sub>4</sub> takes 2 mol of N<sub>2</sub>."
+     },
+     {
+      "expr": "100.0 / 28.01 * 2 * 140.28",
+      "why": "The molar masses are swapped. Divide by the one that belongs to the 100.0 g."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "grams",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           100,
+           "Si3N4"
+          ]
+         },
+         2
+        ]
+       },
+       "N2"
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-mole-ratios-6",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of CO<sub>2</sub> did powder Q give off?",
+   "stimulus": "mole-ratios-s2",
+   "why": {
+    "correct": "The lost mass is CO<sub>2</sub>: $3.00 \\text{ g} - 1.43 \\text{ g} = 1.57 \\text{ g}$. Then $\\frac{1.57 \\text{ g}}{44.01 \\text{ g/mol}} = 0.0357 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "moles",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1.43
+       ]
+      },
+      "CO2"
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0325,
+      "why": "That uses the mass left in the dish. The CO<sub>2</sub> is the mass that went away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-7",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the molar mass of powder Q?",
+   "stimulus": "mole-ratios-s2",
+   "why": {
+    "correct": "One mole of MCO<sub>3</sub> gives one mole of CO<sub>2</sub>, so 3.00 g is 0.0357 mol: $\\frac{3.00 \\text{ g}}{0.0357 \\text{ mol}} = 84.0 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      {
+       "fn": "moles",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3,
+          1.43
+         ]
+        },
+        "CO2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 40.1,
+      "why": "That is the molar mass of the solid left behind, MO. Use the 3.00 g you started with."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-8",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which metal is in powder Q?",
+   "stimulus": "mole-ratios-s2",
+   "options": [
+    "Barium",
+    "Magnesium",
+    "Calcium",
+    "Zinc"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtract the mass of CO<sub>3</sub> (60.01 g/mol) from the molar mass, then look for the metal.",
+    "options": [
+     "BaCO<sub>3</sub> is 197.3 g/mol, far too heavy.",
+     "Right: 84.0 less 60.0 for carbonate leaves 24, and Mg is 24.3 g/mol.",
+     "CaCO<sub>3</sub> is 100.1 g/mol. That fits powder R.",
+     "ZnCO<sub>3</sub> is 125.4 g/mol. That fits powder P."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-9",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Powder P lost the least CO<sub>2</sub>. What does that say about its metal?",
+   "stimulus": "mole-ratios-s2",
+   "options": [
+    "Its atoms are the heaviest of the three",
+    "Its ions carry the smallest charge",
+    "It holds fewer carbon atoms in each formula",
+    "It reacted with air to give a heavier oxide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "All give 1 mol of CO<sub>2</sub> per mole. The one with fewest moles in the same mass has the largest molar mass.",
+    "options": [
+     "Right: a heavier metal means fewer moles in 3.00 g, so less CO<sub>2</sub>.",
+     "All three are M<sup>2+</sup>, because the formula is MCO<sub>3</sub>.",
+     "Each formula holds one carbon.",
+     "The mass stopped falling, and all three become MO."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-10",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of H<sub>2</sub>SO<sub>4</sub> can come from 1 mol of FeS<sub>2</sub>?",
+   "stimulus": "mole-ratios-s3",
+   "why": {
+    "correct": "$1 \\text{ mol FeS}_{2} \\times \\frac{8 \\text{ mol SO}_{2}}{4 \\text{ mol FeS}_{2}} \\times \\frac{2 \\text{ mol SO}_{3}}{2 \\text{ mol SO}_{2}} \\times \\frac{1 \\text{ mol H}_{2}\\text{SO}_{4}}{1 \\text{ mol SO}_{3}} = 2 \\text{ mol H}_{2}\\text{SO}_{4}$. That matches the 2 S atoms in each FeS<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8,
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is for 4 mol of FeS<sub>2</sub>. Divide by 4."
+     },
+     {
+      "value": 1,
+      "why": "Each FeS<sub>2</sub> holds two sulfur atoms, and each acid molecule needs one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-11",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mass of H<sub>2</sub>SO<sub>4</sub>, in kg, can come from 1.00 kg of FeS<sub>2</sub>?",
+   "stimulus": "mole-ratios-s3",
+   "why": {
+    "correct": "$\\frac{1000 \\text{ g}}{119.97 \\text{ g/mol}} = 8.335 \\text{ mol FeS}_{2}$. Double it for the acid: $16.67 \\text{ mol} \\times 98.07 \\text{ g/mol} = 1635 \\text{ g}$, or 1.63 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            1000,
+            "FeS2"
+           ]
+          }
+         ]
+        },
+        "H2SO4"
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.817,
+      "why": "Each mole of FeS<sub>2</sub> gives two moles of acid. You used one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-12",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A ton of ore (1000 kg) is 38.0% FeS<sub>2</sub> by mass. What mass of Fe<sub>2</sub>O<sub>3</sub>, in kg, is left after the first step? Count only the Fe<sub>2</sub>O<sub>3</sub> made from FeS<sub>2</sub>.",
+   "stimulus": "mole-ratios-s3",
+   "why": {
+    "correct": "The ore holds 380 kg of FeS<sub>2</sub>. Each mole of Fe<sub>2</sub>O<sub>3</sub> takes 2 mol of FeS<sub>2</sub>: $380 \\text{ kg} \\times \\frac{159.69 \\text{ g/mol}}{2 \\times 119.97 \\text{ g/mol}} = 253 \\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      380,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "molarMass",
+           "args": [
+            "Fe2O3"
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "molarMass",
+         "args": [
+          "FeS2"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 506,
+      "why": "Four FeS<sub>2</sub> give two Fe<sub>2</sub>O<sub>3</sub>, so the ratio is 1 to 2."
+     },
+     {
+      "value": 665.6,
+      "why": "Only 38.0% of the ore is FeS<sub>2</sub>. Multiply by 0.380 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-13",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Potassium chlorate gives off oxygen when it is heated: 2 KClO<sub>3</sub> → 2 KCl + 3 O<sub>2</sub>. What mass of O<sub>2</sub> comes from 5.00 g of KClO<sub>3</sub>?",
+   "why": {
+    "correct": "$\\frac{5.00 \\text{ g}}{122.55 \\text{ g/mol}} = 0.04080 \\text{ mol KClO}_{3}$. Then $0.04080 \\text{ mol} \\times \\frac{3 \\text{ mol O}_{2}}{2 \\text{ mol KClO}_{3}} \\times 32.00 \\text{ g/mol} = 1.96 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "moles",
+         "args": [
+          5,
+          "KClO3"
+         ]
+        }
+       ]
+      },
+      "O2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.306,
+      "why": "That uses a ratio of 1 to 1. The equation gives 3 mol of O<sub>2</sub> for 2 mol of KClO<sub>3</sub>."
+     },
+     {
+      "value": 0.87,
+      "why": "The ratio is upside down. Put 2 mol KClO<sub>3</sub> on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-14",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sugar beets make sucrose, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, by the overall reaction 12 CO<sub>2</sub> + 11 H<sub>2</sub>O → C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + 12 O<sub>2</sub>. What mass of CO<sub>2</sub> does a beet take in to make 150 g of sucrose?",
+   "why": {
+    "correct": "$\\frac{150 \\text{ g}}{342.30 \\text{ g/mol}} = 0.4382 \\text{ mol}$. Then $0.4382 \\text{ mol} \\times 12 \\times 44.01 \\text{ g/mol} = 231 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        {
+         "fn": "moles",
+         "args": [
+          150,
+          "C12H22O11"
+         ]
+        }
+       ]
+      },
+      "CO2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 19.29,
+      "why": "Each mole of sucrose takes 12 mol of CO<sub>2</sub>. You used 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-15",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Octane is a liquid with density 0.703 g/mL. It burns by 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O. What mass of CO<sub>2</sub>, in kg, comes from burning 1.00 L of octane?",
+   "why": {
+    "correct": "1.00 L has a mass of 703 g. $\\frac{703 \\text{ g}}{114.23 \\text{ g/mol}} = 6.154 \\text{ mol}$, and $6.154 \\text{ mol} \\times \\frac{16 \\text{ mol CO}_{2}}{2 \\text{ mol C}_{8}\\text{H}_{18}} \\times 44.01 \\text{ g/mol} = 2167 \\text{ g}$, or 2.17 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          {
+           "fn": "moles",
+           "args": [
+            703,
+            "C8H18"
+           ]
+          }
+         ]
+        },
+        "CO2"
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3.08,
+      "why": "The density is 0.703 g/mL, so a liter is 703 g, not 1000 g."
+     },
+     {
+      "value": 4.33,
+      "why": "The ratio is 16 to 2, which is 8, not 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-16",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab makes copper from copper(II) oxide and hydrogen: CuO + H<sub>2</sub> → Cu + H<sub>2</sub>O. It collects 9.01 g of water. What mass of copper, in g, formed?",
+   "why": {
+    "correct": "$\\frac{9.01 \\text{ g H}_{2}\\text{O}}{18.02 \\text{ g/mol}} = 0.500 \\text{ mol H}_{2}\\text{O}$. The ratio is 1 to 1, so there is 0.500 mol of Cu: $0.500 \\text{ mol} \\times 63.55 \\text{ g/mol} = 31.8 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        9.01,
+        "H2O"
+       ]
+      },
+      "Cu"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 9.01,
+      "why": "A ratio of 1 to 1 is for moles. Equal moles of water and copper have different masses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-17",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Equal masses of CH<sub>4</sub> (16 g/mol) and H<sub>2</sub> (2 g/mol) burn completely. CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O and 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O. Which one uses more oxygen?",
+   "options": [
+    "Hydrogen, by a factor of 2",
+    "Methane, by a factor of 4",
+    "Methane, by a factor of 2",
+    "They use the same amount of oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pick an easy mass, such as 16 g, and turn both into moles.",
+    "options": [
+     "Right: 16 g is 8 mol of H<sub>2</sub>, which needs 4 mol of O<sub>2</sub>. The methane needs 2 mol.",
+     "That compares the coefficients per mole of fuel. Here the masses are equal, not the moles.",
+     "16 g of methane is only 1 mol, and it needs 2 mol of O<sub>2</sub>.",
+     "Test it with 16 g of each: 2 mol of O<sub>2</sub> for methane and 4 mol for hydrogen."
+    ]
+   }
+  },
+  {
+   "id": "gch-mole-ratios-18",
+   "unit": "stoichiometry",
+   "topic": "mole-ratios",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 4 Al + 3 O<sub>2</sub> → 2 Al<sub>2</sub>O<sub>3</sub>, which statements are true? Select all that apply.",
+   "options": [
+    "4 g of Al need 3 g of O<sub>2</sub>",
+    "1 mol of Al makes 2 mol of Al<sub>2</sub>O<sub>3</sub>",
+    "7 g of reactants make 2 g of product",
+    "4 mol of Al need 3 mol of O<sub>2</sub>"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Read the coefficients as moles or as particles.",
+    "options": [
+     "Coefficients are moles, not grams. In grams it is 108 g with 96 g.",
+     "1 mol of Al makes 0.5 mol.",
+     "Total mass does not change in a reaction.",
+     "Right: that is what the coefficients say."
+    ]
+   }
+  }
+ ]
+}
