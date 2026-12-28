@@ -32,3 +32,8 @@
 ## General Chemistry: solutions, kinetics, equilibrium (2026-12-28)
 - Values typed from memory are listed under "Sources" in the three self reports. Check first: lattice energies in `dissolving-energy`, the Fe(II)
   rate law in `rate-laws-initial-rates`, and the hot gas constants in `equilibrium-constant` and `reaction-quotient`.
+
+## Evolution: drift-gene-flow, quantitative-traits, molecular-evolution (2026-12-28)
+- `breeders-equation`: the finch values come from a university teaching text, not from the papers. Check them against Boag and Grant.
+- `correlated-traits-qtl`: check the unit of the monkeyflower visits (per 1,000 flowers per hour) in Table 1 of Bradshaw and Schemske 2003.
+- `polygenic-variation` and `correlated-traits-qtl`: read the paragraphs on human height for tone.
