@@ -1,0 +1,825 @@
+{
+ "stimuli": {
+  "electrolysis-s1": {
+   "kind": "quantitative",
+   "title": "A chlorine plant",
+   "text": "Salt water is split on a huge scale: 2NaCl(aq) + 2H<sub>2</sub>O(l) → Cl<sub>2</sub>(g) + H<sub>2</sub>(g) + 2NaOH(aq). One cell runs day and night.",
+   "invented": true,
+   "table": {
+    "caption": "One cell of the plant (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Current",
+      "1.50 × 10<sup>5</sup> A"
+     ],
+     [
+      "Voltage",
+      "3.2 V"
+     ],
+     [
+      "Molar mass of Cl<sub>2</sub>",
+      "70.90 g/mol"
+     ]
+    ]
+   }
+  },
+  "electrolysis-s2": {
+   "kind": "quantitative",
+   "title": "Two cells, one current",
+   "text": "A silver cell (Ag<sup>+</sup> + e<sup>−</sup> → Ag) and a cell with the ion X<sup>3+</sup> of an unknown metal are wired in a row, so the same current goes through both.",
+   "invented": true,
+   "table": {
+    "caption": "Masses after one run (invented data for practice)",
+    "cols": [
+     "Cathode",
+     "Mass gained (g)"
+    ],
+    "rows": [
+     [
+      "Silver",
+      "1.207"
+     ],
+     [
+      "Metal X",
+      "0.428"
+     ]
+    ]
+   }
+  },
+  "electrolysis-s3": {
+   "kind": "quantitative",
+   "title": "What comes off at each electrode?",
+   "text": "Solutions of 1 M salts are electrolyzed between graphite rods.",
+   "source": "CRC Handbook, rounded",
+   "table": {
+    "caption": "Potentials for the substances present",
+    "cols": [
+     "Half-reaction",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O",
+      "+1.23"
+     ],
+     [
+      "I<sub>2</sub> + 2e<sup>−</sup> → 2I<sup>−</sup>",
+      "+0.54"
+     ],
+     [
+      "Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu",
+      "+0.34"
+     ],
+     [
+      "2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup>",
+      "−0.83"
+     ],
+     [
+      "K<sup>+</sup> + e<sup>−</sup> → K",
+      "−2.93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-electrolysis-1",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens at the cathode?",
+   "stimulus": "electrolysis-s1",
+   "options": [
+    "Na<sup>+</sup> + e<sup>−</sup> → Na",
+    "2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup>",
+    "2Cl<sup>−</sup> → Cl<sub>2</sub> + 2e<sup>−</sup>",
+    "2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In water, the most easily reduced substance goes first.",
+    "options": [
+     "Na<sup>+</sup> is much harder to reduce than water.",
+     "Right: water is reduced at −0.83 V, far more easily than Na<sup>+</sup> at −2.71 V.",
+     "That is an oxidation, so it is the anode reaction.",
+     "That is an oxidation too. No O<sub>2</sub> is in the overall equation."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-2",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many metric tons (1 t = 10<sup>6</sup> g) of Cl<sub>2</sub> does the cell make in 24.0 h? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "electrolysis-s1",
+   "why": {
+    "correct": "$1.50 \\times 10^5 \\times 86400 = 1.296 \\times 10^{10}\\ \\text{C}$, or $1.343 \\times 10^{5}\\ \\text{mol}$ of electrons. Two for each Cl<sub>2</sub>: $6.72 \\times 10^4 \\times 70.90 = 4.76 \\times 10^{6}\\ \\text{g} = 4.76\\ \\text{t}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            150000.0,
+            86400
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            96485
+           ]
+          }
+         ]
+        },
+        70.9
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "t",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              150000.0,
+              86400
+             ]
+            },
+            96485
+           ]
+          },
+          70.9
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "Two Cl<sup>−</sup> lose 2 electrons to make one Cl<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-3",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much energy does the cell use in those 24.0 h, in kilowatt-hours? (Power in watts is volts × amperes.)",
+   "stimulus": "electrolysis-s1",
+   "why": {
+    "correct": "$3.2 \\times 1.50 \\times 10^5 = 4.8 \\times 10^5\\ \\text{W} = 480\\ \\text{kW}$. $480\\ \\text{kW} \\times 24.0\\ \\text{h} = 11{,}500\\ \\text{kWh}$. That is about what one American home uses in a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.2,
+        150000.0,
+        24
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kWh",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 480,
+      "why": "That is the power in kW. Multiply by the hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-4",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By the table, water needs a bit less voltage to be oxidized (1.23 V) than chloride (1.36 V). Why does the plant get Cl<sub>2</sub> and hardly any O<sub>2</sub>?",
+   "stimulus": "electrolysis-s1",
+   "options": [
+    "Making O<sub>2</sub> needs a large overvoltage",
+    "Chloride ions are pulled in, and water is pushed away",
+    "The oxygen that forms reacts with sodium metal",
+    "Chlorine is a heavier gas, so it leaves the cell first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Very salty water helps too: more Cl<sup>−</sup> lowers the voltage that chloride needs.",
+    "options": [
+     "Right: the reaction of water at the anode is slow, so chloride wins.",
+     "Water touches the anode as well. The speed of its reaction is the problem.",
+     "No sodium metal forms in water.",
+     "The mass of the gas does not decide which reaction happens."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-5",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many coulombs went through each cell? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "electrolysis-s2",
+   "why": {
+    "correct": "$\\frac{1.207}{107.87} = 0.01119\\ \\text{mol}$ of Ag, and as many electrons. $0.01119 \\times 96485 = 1.08 \\times 10^{3}\\ \\text{C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.207,
+        107.87
+       ]
+      },
+      96485
+     ]
+    },
+    "prob": false,
+    "unit": "C",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.207,
+        107.87
+       ]
+      },
+      "why": "That is the moles of electrons. Multiply by the charge of a mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-6",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the molar mass of metal X, in g/mol?",
+   "stimulus": "electrolysis-s2",
+   "why": {
+    "correct": "The same 0.01119 mol of electrons makes $\\frac{0.01119}{3} = 0.003730\\ \\text{mol}$ of X. $\\frac{0.428}{0.003730} = 115\\ \\text{g/mol}$. The metal is indium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.428,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.207,
+          107.87
+         ]
+        },
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.428,
+        {
+         "fn": "div",
+         "args": [
+          1.207,
+          107.87
+         ]
+        }
+       ]
+      },
+      "why": "Each X<sup>3+</sup> takes 3 electrons, so there are fewer moles of X than of Ag."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-7",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current was 0.600 A. How many minutes did the run last? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "electrolysis-s2",
+   "why": {
+    "correct": "$\\frac{1080\\ \\text{C}}{0.600\\ \\text{C/s}} = 1799\\ \\text{s} = 30.0\\ \\text{min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.207,
+          107.87
+         ]
+        },
+        96485
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1.207,
+            107.87
+           ]
+          },
+          96485
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-8",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What forms when KI(aq) is electrolyzed?",
+   "stimulus": "electrolysis-s3",
+   "options": [
+    "K at the cathode and I<sub>2</sub> at the anode",
+    "H<sub>2</sub> at the cathode and O<sub>2</sub> at the anode",
+    "I<sub>2</sub> at the cathode and H<sub>2</sub> at the anode",
+    "H<sub>2</sub> at the cathode and I<sub>2</sub> at the anode"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cathode: highest <i>E</i>° on the left side. Anode: lowest <i>E</i>° on the right side.",
+    "options": [
+     "K<sup>+</sup> needs −2.93 V. Water takes the electrons first.",
+     "I<sup>−</sup> gives electrons at 0.54 V, before water does at 1.23 V.",
+     "I<sub>2</sub> forms by oxidation, so it belongs to the anode.",
+     "Right: water is easier to reduce than K<sup>+</sup>, and I<sup>−</sup> is easier to oxidize than water."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-9",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the least voltage, in V, needed to electrolyze KI(aq), from these standard values? Give a positive number.",
+   "stimulus": "electrolysis-s3",
+   "why": {
+    "correct": "The cell potential is $-0.83 - 0.54 = -1.37\\ \\text{V}$, so at least 1.37 V must come from outside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.54,
+      -0.83
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.29,
+      "why": "Cathode minus anode: −0.83 − (+0.54). The two do not cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-10",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add phenolphthalein, which is pink in base, to the KI solution. Where does pink appear first?",
+   "stimulus": "electrolysis-s3",
+   "options": [
+    "Around the cathode",
+    "Around the anode",
+    "Everywhere at the same moment",
+    "Nowhere, since KI is a neutral salt"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup>.",
+    "options": [
+     "Right: OH<sup>−</sup> forms there with the H<sub>2</sub>.",
+     "Only I<sub>2</sub> forms there, which looks brown.",
+     "OH<sup>−</sup> forms at one electrode and takes time to spread.",
+     "It is neutral at the start. The reduction of water makes OH<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-11",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In CuSO<sub>4</sub>(aq), which substances form?",
+   "stimulus": "electrolysis-s3",
+   "options": [
+    "Cu at the cathode and O<sub>2</sub> at the anode",
+    "H<sub>2</sub> at the cathode and O<sub>2</sub> at the anode",
+    "Cu at the cathode and SO<sub>2</sub> at the anode",
+    "Cu at the cathode and H<sub>2</sub> at the anode"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With no better reducing agent around, water is oxidized: 2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup>.",
+    "options": [
+     "Right: Cu<sup>2+</sup> is reduced before water, and sulfate does not give electrons here.",
+     "Cu<sup>2+</sup> at +0.34 V takes electrons more easily than water.",
+     "SO<sub>2</sub> would be a reduction of sulfate, which cannot happen at the anode.",
+     "H<sub>2</sub> forms by reduction, at the cathode."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-12",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is the same in galvanic and electrolytic cells?",
+   "options": [
+    "The anode is the negative electrode",
+    "The free energy change is negative",
+    "The cell can light a lamp",
+    "Oxidation happens at the anode"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Definitions stay. Signs change.",
+    "options": [
+     "It is negative in a galvanic cell and positive in an electrolytic one.",
+     "In electrolysis it is positive, and the power supply pays for it.",
+     "An electrolytic cell takes in energy.",
+     "Right: that is what the word means in both."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-13",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A contact pin of 15 cm² gets a gold layer 2.0 × 10<sup>−4</sup> cm thick. Gold has a density of 19.3 g/cm³ and is present as Au<sup>+</sup>. How many minutes does this take at 0.050 A? (<i>F</i> = 96,485 C/mol)",
+   "why": {
+    "correct": "Mass: $15 \\times 2.0 \\times 10^{-4} \\times 19.3 = 0.0579\\ \\text{g}$, or $2.94 \\times 10^{-4}\\ \\text{mol}$. Charge: 28.4 C. Time: $\\frac{28.4}{0.050} = 567\\ \\text{s} = 9.5\\ \\text{min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            15,
+            0.0002,
+            19.3
+           ]
+          },
+          196.97
+         ]
+        },
+        96485
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              15,
+              0.0002,
+              19.3
+             ]
+            },
+            196.97
+           ]
+          },
+          96485
+         ]
+        },
+        0.05
+       ]
+      },
+      "why": "That is in seconds. Divide by 60 for minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-14",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A current of 2.00 A runs through dilute H<sub>2</sub>SO<sub>4</sub> for 2400 s and splits water. Write the setup for the moles of H<sub>2</sub> formed (<i>F</i> = 96,485 C/mol). Then give the number.",
+   "why": {
+    "correct": "$2.00\\ \\text{C/s} \\times 2400\\ \\text{s} = 4800\\ \\text{C}$. $\\frac{4800}{96485} = 0.0497\\ \\text{mol}$ of electrons, and half as much H<sub>2</sub>: 0.0249 mol."
+   },
+   "setup": {
+    "answer": "2.00 * 2400 / 96485 / 2",
+    "mistakes": [
+     {
+      "expr": "2.00 * 2400 / 96485",
+      "why": "Each H<sub>2</sub> takes 2 electrons."
+     },
+     {
+      "expr": "2.00 * 2400 / 96485 / 4",
+      "why": "Four electrons go with one O<sub>2</sub>. For H<sub>2</sub> it is two."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         2400
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         96485,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "rel": 0.02,
+     "units": [
+      "mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-electrolysis-15",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to plate a steel spoon with silver. Which steps are right? Select all that apply.",
+   "options": [
+    "Use a solution that contains silver ions",
+    "Let the current run backward now and then to thicken the layer",
+    "Make the spoon the anode",
+    "Connect the spoon to the negative side of the supply",
+    "Use pure water, so that nothing else can react"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A bar of silver as the anode keeps the solution full of Ag<sup>+</sup>.",
+    "options": [
+     "Right: they are the source of the layer.",
+     "Not right: that would dissolve the silver again.",
+     "Not right: then the spoon would lose metal.",
+     "Right: it becomes the cathode, where Ag<sup>+</sup> is reduced.",
+     "Not right: without ions there is almost no current and no silver."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-16",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solutions of these ions (1 M) are electrolyzed. In which one does a metal form at the cathode? Select all that apply.",
+   "options": [
+    "Ca<sup>2+</sup> (−2.87 V)",
+    "K<sup>+</sup> (−2.93 V)",
+    "Sn<sup>2+</sup> (−0.14 V)",
+    "Mg<sup>2+</sup> (−2.37 V)",
+    "Al<sup>3+</sup> (−1.66 V)"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Compare each value with −0.83 V.",
+    "options": [
+     "Not right: water is reduced first.",
+     "Not right: water is reduced first, and H<sub>2</sub> forms.",
+     "Right: it is easier to reduce than water (−0.83 V).",
+     "Not right: water is reduced first. Magnesium is made from a melt.",
+     "Not right: water is reduced first. Aluminum is made from a melt too."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolysis-17",
+   "unit": "electrochemistry",
+   "topic": "electrolysis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Molten MgCl<sub>2</sub> is electrolyzed to make magnesium. Complete the statement.",
+   "why": {
+    "correct": "In a melt only the two ions of the salt can react."
+   },
+   "specific": {
+    "frame": "Mg<sup>2+</sup> ions move to the ___ electrode. ___ forms at the anode. For each mole of Mg, ___ mol of electrons are needed.",
+    "slots": {
+     "a": {
+      "label": "Sign of the electrode",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions are pulled to the negative side, the cathode."
+      }
+     },
+     "b": {
+      "label": "Product at the anode",
+      "options": [
+       "Cl<sub>2</sub>",
+       "H<sub>2</sub>",
+       "O<sub>2</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no water in the melt, so no hydrogen.",
+       "2": "There is no oxygen in the melt."
+      }
+     },
+     "c": {
+      "label": "Moles of electrons",
+      "options": [
+       "2",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mg<sup>2+</sup> has to gain two electrons."
+      }
+     }
+    },
+    "model": "Mg<sup>2+</sup> ions move to the negative electrode. Cl<sub>2</sub> forms at the anode. For each mole of Mg, 2 mol of electrons are needed."
+   }
+  }
+ ]
+}
