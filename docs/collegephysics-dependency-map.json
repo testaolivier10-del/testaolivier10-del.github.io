@@ -4735,6 +4735,63 @@
    ]
   },
   {
+   "id": "orbit-radius-field",
+   "term": "radius of the path in a magnetic field",
+   "aliases": [],
+   "taughtIn": "charged-particle-circles",
+   "dependsOn": [
+    "magnetic-force",
+    "centripetal-force"
+   ]
+  },
+  {
+   "id": "mass-spectrometer",
+   "term": "mass spectrometer",
+   "aliases": [
+    "mass spectrometers",
+    "mass spectrometry"
+   ],
+   "taughtIn": "charged-particle-circles",
+   "dependsOn": [
+    "orbit-radius-field"
+   ]
+  },
+  {
+   "id": "cyclotron",
+   "term": "cyclotron",
+   "aliases": [
+    "cyclotrons"
+   ],
+   "taughtIn": "charged-particle-circles",
+   "dependsOn": [
+    "orbit-radius-field"
+   ]
+  },
+  {
+   "id": "cyclotron-frequency",
+   "term": "cyclotron frequency",
+   "aliases": [
+    "cyclotron period"
+   ],
+   "taughtIn": "charged-particle-circles",
+   "dependsOn": [
+    "cyclotron",
+    "period-circle"
+   ]
+  },
+  {
+   "id": "helical-path",
+   "term": "helical path",
+   "aliases": [
+    "helix",
+    "helical"
+   ],
+   "taughtIn": "charged-particle-circles",
+   "dependsOn": [
+    "orbit-radius-field"
+   ]
+  },
+  {
    "id": "light-ray",
    "term": "light ray",
    "aliases": [
@@ -5076,6 +5133,74 @@
    "dependsOn": [
     "positron",
     "rest-energy"
+   ]
+  },
+  {
+   "id": "photon",
+   "term": "photon",
+   "aliases": [
+    "photons"
+   ],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "joule"
+   ]
+  },
+  {
+   "id": "plancks-constant",
+   "term": "Planck's constant",
+   "aliases": [
+    "Planck’s constant"
+   ],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "photon"
+   ]
+  },
+  {
+   "id": "photoelectric-effect",
+   "term": "photoelectric effect",
+   "aliases": [],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "photon",
+    "kinetic-energy"
+   ]
+  },
+  {
+   "id": "work-function",
+   "term": "work function",
+   "aliases": [
+    "work functions"
+   ],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "photoelectric-effect"
+   ]
+  },
+  {
+   "id": "threshold-frequency",
+   "term": "threshold frequency",
+   "aliases": [
+    "threshold frequencies",
+    "threshold wavelength"
+   ],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "work-function"
+   ]
+  },
+  {
+   "id": "stopping-potential",
+   "term": "stopping potential",
+   "aliases": [
+    "stopping potentials",
+    "stopping voltage"
+   ],
+   "taughtIn": "photons-photoelectric",
+   "dependsOn": [
+    "photoelectric-effect",
+    "potential-difference"
    ]
   }
  ],
