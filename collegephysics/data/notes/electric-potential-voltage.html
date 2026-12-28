@@ -1,0 +1,57 @@
+<p>A static spark from a doorknob can reach 10,000 V and does no harm. A wall outlet has 120 V and can kill. To see why, you need to know what a volt counts.</p>
+
+<h2>Energy for each coulomb</h2>
+<p>Place a +1 nC charge at some point and suppose that it has 5 μJ of electric potential energy. A +2 nC charge at the same point has 10 μJ. The energy depends on the charge you bring, and the energy <i>divided by the charge</i> does not. That ratio is the <b>electric potential</b> <i>V</i> of the point:</p>
+<p>$$V = \frac{U}{q}$$</p>
+<p>The unit is the <b>volt</b>: 1 V = 1 J/C. Potential is a number with a sign, not a vector.</p>
+<p>What matters in practice is the <b>potential difference</b> between two points, also called <b>voltage</b>:</p>
+<p>$$\Delta U = q\Delta V \qquad \Delta V = V_{end} - V_{start}$$</p>
+<p>So a 9 V battery changes the energy of every coulomb that passes through it by 9 J. The doorknob spark carries well under a microcoulomb, so 10,000 V gives only a few millijoules.</p>
+<table class="compare">
+<thead><tr><th></th><th>Electric potential <i>V</i></th><th>Electric potential energy <i>U</i></th></tr></thead>
+<tbody>
+<tr><th>Belongs to</th><td>A point</td><td>A charge at that point</td></tr>
+<tr><th>Unit</th><td>Volt (J/C)</td><td>Joule</td></tr>
+<tr><th>If you double the charge placed there</th><td>Same</td><td>Doubles</td></tr>
+</tbody>
+</table>
+
+<h2>Which way do charges go?</h2>
+<p>A charge that is let go moves toward lower potential <i>energy</i>. For a positive charge that means lower potential. For a negative charge it means <i>higher</i> potential, because $U = qV$ and <i>q</i> is negative.</p>
+<figure id="fig-gap" data-fig="electric-potential-voltage-gap"><figcaption>Both particles lose potential energy, although they go in opposite directions.</figcaption></figure>
+<p>The field points from high potential to low potential. Going along the field is going downhill in volts.</p>
+
+<h2>The electron volt</h2>
+<p>For one electron, a joule is far too large. The <b>electron volt</b> (eV) is the energy change of one elementary charge that crosses 1 V:</p>
+<p>$$1\ \text{eV} = (1.60 \times 10^{-19}\ \text{C})(1\ \text{V}) = 1.60 \times 10^{-19}\ \text{J}$$</p>
+<p>It is a unit of energy, not of voltage. A proton that crosses 500 V changes its energy by 500 eV. A Ca<sup>2+</sup> ion that crosses 500 V changes it by 1000 eV.</p>
+<div class="worked">
+<p><b>Worked problem: electrons in an X-ray tube.</b> Electrons start at rest and cross 40 V in a test of the tube. How fast do they end up?</p>
+<p><b>1. Principle.</b> The potential energy lost becomes kinetic energy: $\frac{1}{2}mv^2 = e\Delta V$.</p>
+<p><b>2. Energy.</b> 40 eV, which is $40(1.60 \times 10^{-19}\ \text{J}) = 6.4 \times 10^{-18}\ \text{J}$.</p>
+<p><b>3. Speed.</b> $v = \sqrt{\frac{2(6.4 \times 10^{-18}\ \text{J})}{9.11 \times 10^{-31}\ \text{kg}}} = 3.7 \times 10^6\ \text{m/s}$.</p>
+<p><b>4. Why so low a voltage?</b> The real tube uses about 100,000 V. Electrons then move at more than half the speed of light, and this simple equation no longer works.</p>
+</div>
+
+<h2>The potential of point charges</h2>
+<p>Divide $U = \frac{kq_1q_2}{r}$ by one of the charges, and you have the potential made by the other:</p>
+<p>$$V = \frac{kq}{r}$$</p>
+<p>It is positive near a positive charge, negative near a negative one, and zero very far away.</p>
+<figure id="fig-point" data-fig="electric-potential-voltage-point"><figcaption>Twice as far, half the potential. The field would fall to a quarter.</figcaption></figure>
+<p>With several charges, add the numbers. There are no angles and no parts, and this makes potential easier to work with than the field.</p>
+<div class="worked">
+<p><b>Worked problem: moving a charge between two points.</b> Charges of +9.0 nC and −3.0 nC are fixed. Point P is 0.10 m from the first and 0.30 m from the second. Point S is 0.30 m from the first and 0.10 m from the second. How much work must you do to move +2.0 nC slowly from S to P?</p>
+<p><b>1. Potential at P.</b> $V_P = 8.99 \times 10^9 \left(\frac{9.0 \times 10^{-9}}{0.10} - \frac{3.0 \times 10^{-9}}{0.30}\right) = 809 - 90 = 719\ \text{V}$.</p>
+<p><b>2. Potential at S.</b> $V_S = 8.99 \times 10^9 \left(\frac{9.0 \times 10^{-9}}{0.30} - \frac{3.0 \times 10^{-9}}{0.10}\right) = 270 - 270 = 0\ \text{V}$.</p>
+<p><b>3. Work.</b> $W = q\Delta V = (2.0 \times 10^{-9}\ \text{C})(719\ \text{V} - 0\ \text{V}) = 1.4 \times 10^{-6}\ \text{J}$.</p>
+<p><b>4. Read it.</b> The work is positive: you push a positive charge up to a higher potential.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending electrons to low potential.</b> They speed up toward high potential.</li>
+<li><b>Squaring <i>r</i> in $\frac{kq}{r}$.</b> The square belongs to the field.</li>
+<li><b>Dropping the sign of a charge.</b> Potentials add with signs.</li>
+<li><b>Thinking that zero potential means zero field</b>, or the reverse.</li>
+<li><b>Calling eV a voltage.</b> It is an energy.</li>
+</ul>
