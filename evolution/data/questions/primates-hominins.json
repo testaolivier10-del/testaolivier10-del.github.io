@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "primates-hominins-s1": {
+   "kind": "quantitative",
+   "title": "Splits among the great apes",
+   "text": "Complete genomes of six ape species were compared in 2025. The table gives estimates of when lineages split.",
+   "source": "Yoo and others 2025, Nature 641:401",
+   "table": {
+    "caption": "Split times from complete genomes",
+    "cols": [
+     "Split",
+     "Million years ago"
+    ],
+    "rows": [
+     [
+      "Orangutans from the African apes and humans",
+      "18.2 to 19.6"
+     ],
+     [
+      "Gorillas from chimpanzees, bonobos and humans",
+      "10.6 to 10.9"
+     ],
+     [
+      "Humans from chimpanzees and bonobos",
+      "5.5 to 6.3"
+     ]
+    ]
+   }
+  },
+  "primates-hominins-s2": {
+   "kind": "quantitative",
+   "title": "Three partial skeletons",
+   "text": "A museum has bones of three extinct African primates. Notes on the bones are in the table.",
+   "invented": true,
+   "table": {
+    "caption": "Bones of three extinct primates (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Skeleton 1",
+     "Skeleton 2",
+     "Skeleton 3"
+    ],
+    "rows": [
+     [
+      "Opening for the spinal cord",
+      "at the back of the skull",
+      "under the skull",
+      "under the skull"
+     ],
+     [
+      "Upper leg bone",
+      "straight down from the hip",
+      "slants in to the knee",
+      "slants in to the knee"
+     ],
+     [
+      "Big toe",
+      "stands apart, can grip",
+      "stands apart, can grip",
+      "in line with the other toes"
+     ],
+     [
+      "Brain volume (cm³)",
+      "380",
+      "410",
+      "440"
+     ]
+    ]
+   }
+  },
+  "primates-hominins-s3": {
+   "kind": "quantitative",
+   "title": "Neighbors in Ethiopia",
+   "text": "A foot with a gripping big toe was found at Woranso-Mille in Ethiopia in 2009. In 2025 new jaws and teeth linked it to a species of its own.",
+   "source": "Haile-Selassie and others 2025, Nature; range of A. afarensis: general consensus",
+   "table": {
+    "caption": "Two hominins of the same region",
+    "cols": [
+     "Species",
+     "Million years ago",
+     "Big toe",
+     "Food, from carbon in the teeth"
+    ],
+    "rows": [
+     [
+      "<i>Australopithecus afarensis</i> (Lucy's species)",
+      "3.9 to 2.9",
+      "in line",
+      "mixed: trees, shrubs and grasses"
+     ],
+     [
+      "<i>Australopithecus deyiremeda</i>",
+      "about 3.5 to 3.3",
+      "stands apart, can grip",
+      "mostly trees and shrubs"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-primates-hominins-1",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which living animal is the closest relative of the chimpanzee among the gorilla, the human and the orangutan?",
+   "stimulus": "primates-hominins-s1",
+   "options": [
+    "The gorilla",
+    "The orangutan",
+    "The gorilla and the human are equally close",
+    "The human"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The youngest shared branch point decides, not looks.",
+    "options": [
+     "It looks more similar, but its line split off earlier, before 10 million years ago.",
+     "Its line split off first.",
+     "They would be if both had split off at the same point.",
+     "Right: chimpanzees and humans share the most recent branch point of these pairs."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-2",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Great apes\" is often used for orangutans, gorillas, chimpanzees and bonobos, without humans. What kind of group is that?",
+   "stimulus": "primates-hominins-s1",
+   "options": [
+    "A clade",
+    "A polyphyletic group",
+    "A paraphyletic group",
+    "An outgroup of humans"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Biologists now count humans among the great apes.",
+    "options": [
+     "A clade holds all descendants. Humans are missing.",
+     "Its members do share a recent common ancestor within the group.",
+     "Right: humans descend from the same common ancestor and are left out.",
+     "Chimpanzees are closer to us than to gorillas, so the group cannot lie outside of us as a whole."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-3",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take 5.9 million years for the split between humans and chimpanzees and a generation of 25 years. How many generations separate you from the last common ancestor?",
+   "stimulus": "primates-hominins-s1",
+   "why": {
+    "correct": "$\\frac{5{,}900{,}000}{25} = 236{,}000$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5900000,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "generations",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        236000
+       ]
+      },
+      "why": "That counts the path up one side and down the other. The question asks for one side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-4",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the same study, about 40% of the genome gives a gene tree that differs from the species tree. How can some of your genes be closer to those of a gorilla than to those of a chimpanzee?",
+   "stimulus": "primates-hominins-s1",
+   "options": [
+    "Old alleles were still mixed when the lines split, and chance sorted them",
+    "Humans and gorillas had offspring together after the split from chimpanzees",
+    "The species tree is wrong, and gorillas are in fact our closest relatives",
+    "Those genes evolved the same changes in humans and gorillas by selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gene trees and species trees are not the same thing.",
+    "options": [
+     "Right: this is incomplete lineage sorting. The ancestral population was large and the splits were close together.",
+     "Incomplete sorting explains the pattern without that.",
+     "Most of the genome supports chimpanzees and humans as sister groups.",
+     "That may happen now and then, but not for such a large share."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-5",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of them walked upright on the ground?",
+   "stimulus": "primates-hominins-s2",
+   "options": [
+    "Just skeleton 3",
+    "Just skeleton 1",
+    "Skeletons 1, 2 and 3 alike",
+    "Skeletons 2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the skull base, the knee and the foot.",
+    "options": [
+     "Skeleton 2 has the skull and the knees of an upright walker. Its toe shows that it also climbed.",
+     "Its skull hangs in front of the spine, and its knees are far apart.",
+     "Skeleton 1 has none of the signs.",
+     "Right: the skull sits on top of the spine, and the knees lie under the body."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-6",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was the way of life of skeleton 2, most likely?",
+   "stimulus": "primates-hominins-s2",
+   "options": [
+    "It walked on all fours and seldom left the ground",
+    "It walked upright on the ground and climbed in trees",
+    "It lived in the trees and never came to the ground",
+    "It ran long distances on open plains like people today"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Traits evolve one by one. This is a mosaic.",
+    "options": [
+     "The skull and the knees speak against four legs.",
+     "Right: a gripping toe is a tool for climbing.",
+     "Then an upright knee would be hard to explain.",
+     "A gripping toe makes a poor lever for running."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-7",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the brain volumes add?",
+   "stimulus": "primates-hominins-s2",
+   "options": [
+    "Upright walking came before large brains",
+    "Large brains came before upright walking",
+    "Upright walking makes brains larger within a lifetime",
+    "Brain volume tells you who walked upright"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People once expected the brain to have led the way. Fossils showed the reverse.",
+    "options": [
+     "Right: all three have brains of about ape size, and two of them walked upright.",
+     "No large brain is in the table. Humans average about 1,350 cm³.",
+     "Neither does the table show it, nor would it be inherited.",
+     "The differences between 380 and 440 are small compared with variation within a species."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-8",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the time around 3.4 million years ago?",
+   "stimulus": "primates-hominins-s3",
+   "options": [
+    "One hominin species changed slowly into the other",
+    "Hominins with gripping toes had already died out",
+    "Two hominin species lived in one region and used it differently",
+    "Hominins had not yet begun to walk on two legs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Our side of the tree had several branches at a time.",
+    "options": [
+     "Both were there at the same time.",
+     "One species still had such a toe.",
+     "Right: they overlapped in time and differed in feet and food.",
+     "Both walked upright, in different ways. Footprints in Tanzania are about 3.66 million years old."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-9",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does carbon in teeth tell us about food?",
+   "stimulus": "primates-hominins-s3",
+   "options": [
+    "Carbon in teeth decays at a rate that depends on the food",
+    "Grasses and trees in the tropics leave different carbon signatures",
+    "Animals that eat grass have more carbon in the teeth than others",
+    "Carbon turns teeth dark when an animal eats a lot of fruit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You are what you eat, down to the isotopes.",
+    "options": [
+     "That is about dating, and carbon-14 is long gone after 3 million years.",
+     "Right: the two use different forms of photosynthesis, and the mark ends up in the enamel.",
+     "The mix of the two stable kinds differs, not the amount.",
+     "Color is not what is measured."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-10",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with the picture of a line of figures, each more upright than the one before?",
+   "stimulus": "primates-hominins-s3",
+   "options": [
+    "It shows too few steps, and the line should be longer",
+    "It shows the right order, but the wrong dates",
+    "It leaves out the gorillas between apes and people",
+    "It shows a ladder, and the record shows a bush"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "We are the last twig of a branch that once had many.",
+    "options": [
+     "More steps on one line would still be a ladder.",
+     "The trouble is the single line.",
+     "Gorillas are a living side branch, not a step.",
+     "Right: many species overlapped, and most of them left no descendants."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-11",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a hominin?",
+   "options": [
+    "A member of any species of ape, living or extinct",
+    "A member of our own species and of no other",
+    "A member of our side of the split from the chimpanzee line",
+    "A member of the last species before the split from chimpanzees"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of a clade that starts right after a branch point.",
+    "options": [
+     "That is a much larger group.",
+     "Then the word would not be necessary. We are <i>Homo sapiens</i>.",
+     "Right: it includes us and our extinct relatives after that split.",
+     "That ancestor was neither a hominin nor a chimpanzee."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-12",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"If humans evolved from chimpanzees, why are there still chimpanzees?\" What is the best answer?",
+   "options": [
+    "Both descend from a shared ancestor that was neither of them",
+    "Chimpanzees have not had enough time to become human yet",
+    "Chimpanzees stopped evolving after the split from our line",
+    "Humans evolved from gorillas, which are now endangered"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Your cousin is not your grandmother.",
+    "options": [
+     "Right: that population split. One line led to us, the other to chimpanzees and bonobos.",
+     "They are not on the way to anything.",
+     "Their line has changed for just as long as ours.",
+     "Gorillas are living relatives too, not ancestors."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-13",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>Sahelanthropus</i> from Chad is about 7 million years old. Some experts see signs of upright walking in its thigh bone, and others do not. How does this fit a split at 5.5 to 6.3 million years?",
+   "options": [
+    "There is no conflict, since a fossil is always older than the split of its line",
+    "There is a conflict, which shows that dating by genes does not work at all",
+    "There is no conflict, since the fossil could be an ancestor of the split",
+    "There is a conflict, so the split may be older or the fossil may not be a hominin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Open questions are normal at the root of a branch, where the first members look alike.",
+    "options": [
+     "A member of a line has to be younger than its origin.",
+     "One difference of about a million years calls for better data, not for giving up the method.",
+     "It could be older than the split if it is not a hominin. Then it would not count as one.",
+     "Right: a hominin cannot be older than the split that made hominins. Both numbers have margins."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-14",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The last common ancestor of humans and gorillas lived about 10.75 million years ago, and that of humans and chimpanzees about 5.9 million years ago. For what percent of the time since the gorilla split did humans and chimpanzees share one lineage?",
+   "why": {
+    "correct": "$\\frac{10.75 - 5.9}{10.75} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          10.75,
+          5.9
+         ]
+        },
+        10.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          5.9,
+          10.75
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the time <i>after</i> humans and chimpanzees split."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-15",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new fossil jaw from Kenya is 3.0 million years old and looks like that of <i>Australopithecus afarensis</i>. What can you not tell from it?",
+   "options": [
+    "Whether hominins lived in Kenya at that time",
+    "Whether this species was our direct ancestor",
+    "Whether it is older than the oldest known <i>Homo</i>",
+    "Whether the animal belonged to the hominins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Paleontologists speak of close relatives. A direct ancestor is hard to prove.",
+    "options": [
+     "The jaw is the evidence that they did.",
+     "Right: age and likeness fit an ancestor and also a side branch.",
+     "The oldest <i>Homo</i> fossil is about 2.8 million years old, so it is.",
+     "Its likeness to a known hominin supports that."
+    ]
+   }
+  },
+  {
+   "id": "evo-primates-hominins-16",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Footprints of an upright walker are 22.5 cm long. In people, foot length is about 15% of height. Write the setup for the height in cm, if the same share holds. Then give the number.",
+   "why": {
+    "correct": "$\\frac{22.5}{0.15} = 150$ cm. The share may have been different in early hominins, so this is a rough estimate."
+   },
+   "setup": {
+    "answer": "22.5/(15/100)",
+    "mistakes": [
+     {
+      "expr": "22.5*(15/100)",
+      "why": "This gives 3.4 cm. Divide the foot length by its share of height."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       22.5,
+       0.15
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "evo-primates-hominins-17",
+   "unit": "human-evolution",
+   "topic": "primates-hominins",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which traits would you look for to tell whether a fossil belonged to an upright walker? Select all that apply.",
+   "options": [
+    "An opening for the spinal cord under the skull",
+    "A short, wide, bowl-shaped pelvis",
+    "A thigh bone that slants inward to the knee",
+    "A brain larger than that of a chimpanzee"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Several bones that agree are better than one.",
+    "options": [
+     "Right: the skull then balances on top of the spine.",
+     "Right: it holds the organs and anchors muscles that steady each step.",
+     "Right: it brings the feet under the center of the body.",
+     "Not a sign: upright walkers with small brains lived for millions of years."
+    ]
+   }
+  }
+ ]
+}
