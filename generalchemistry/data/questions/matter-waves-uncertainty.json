@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "matter-waves-uncertainty-s1": {
+   "kind": "quantitative",
+   "title": "Four things in flight",
+   "text": "Each object moves at the speed shown.",
+   "invented": true,
+   "table": {
+    "caption": "Masses and speeds (invented data for practice)",
+    "cols": [
+     "Object",
+     "Mass (kg)",
+     "Speed (m/s)"
+    ],
+    "rows": [
+     [
+      "Electron in a microscope",
+      "9.109 × 10<sup>−31</sup>",
+      "5.90 × 10<sup>6</sup>"
+     ],
+     [
+      "Slow neutron",
+      "1.675 × 10<sup>−27</sup>",
+      "2.20 × 10<sup>3</sup>"
+     ],
+     [
+      "C<sub>60</sub> molecule",
+      "1.197 × 10<sup>−24</sup>",
+      "210"
+     ],
+     [
+      "Golf ball",
+      "0.0459",
+      "70.0"
+     ]
+    ]
+   }
+  },
+  "matter-waves-uncertainty-s2": {
+   "kind": "quantitative",
+   "title": "How well can you pin it down?",
+   "text": "Each particle is known to be somewhere inside a region of width Δ<i>x</i>. Take the least uncertainty in momentum as <i>h</i>/(4πΔ<i>x</i>).",
+   "invented": true,
+   "table": {
+    "caption": "Three confined particles (invented data for practice)",
+    "cols": [
+     "Particle",
+     "Mass (kg)",
+     "Δ<i>x</i> (m)"
+    ],
+    "rows": [
+     [
+      "Electron in an atom",
+      "9.109 × 10<sup>−31</sup>",
+      "1.0 × 10<sup>−10</sup>"
+     ],
+     [
+      "Electron in a tiny crystal",
+      "9.109 × 10<sup>−31</sup>",
+      "5.0 × 10<sup>−9</sup>"
+     ],
+     [
+      "Grain of dust",
+      "1.0 × 10<sup>−12</sup>",
+      "1.0 × 10<sup>−9</sup>"
+     ]
+    ]
+   }
+  },
+  "matter-waves-uncertainty-s3": {
+   "kind": "quantitative",
+   "title": "Electrons sent one at a time",
+   "text": "Electrons are fired one by one at two narrow slits. Each lands as a single dot on a screen. The table counts the dots in five strips of the screen.",
+   "invented": true,
+   "table": {
+    "caption": "Where the electrons landed (invented data for practice)",
+    "cols": [
+     "Strip",
+     "First 20 electrons",
+     "After 10,000 electrons"
+    ],
+    "rows": [
+     [
+      "Far left",
+      "5",
+      "2190"
+     ],
+     [
+      "Left",
+      "0",
+      "160"
+     ],
+     [
+      "Center",
+      "9",
+      "5290"
+     ],
+     [
+      "Right",
+      "1",
+      "170"
+     ],
+     [
+      "Far right",
+      "5",
+      "2190"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-matter-waves-uncertainty-1",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the de Broglie wavelength of the electron, in nm? (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s)",
+   "stimulus": "matter-waves-uncertainty-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{h}{mv} = \\frac{6.626 \\times 10^{-34}}{(9.109 \\times 10^{-31})(5.90 \\times 10^6)} = 1.23 \\times 10^{-10}\\ \\text{m} = 0.123\\ \\text{nm}$. That is about the size of an atom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "deBroglie",
+       "args": [
+        9.109e-31,
+        5900000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "deBroglie",
+       "args": [
+        9.109e-31,
+        5900000.0
+       ]
+      },
+      "why": "That is in meters. One meter is 10<sup>9</sup> nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-2",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the de Broglie wavelength of the C<sub>60</sub> molecule, in pm? (1 m = 10<sup>12</sup> pm) (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s)",
+   "stimulus": "matter-waves-uncertainty-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{6.626 \\times 10^{-34}}{(1.197 \\times 10^{-24})(210)} = 2.64 \\times 10^{-12}\\ \\text{m} = 2.64\\ \\text{pm}$. A team in Vienna saw such molecules diffract in 1999."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000000.0,
+      {
+       "fn": "deBroglie",
+       "args": [
+        1.197e-24,
+        210
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        {
+         "fn": "deBroglie",
+         "args": [
+          1.197e-24,
+          210
+         ]
+        }
+       ]
+      },
+      "why": "That is in nanometers. One nanometer is 1000 pm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-3",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Atoms in a crystal are about 0.2 nm apart. Which two objects have wavelengths that suit the study of crystals?",
+   "stimulus": "matter-waves-uncertainty-s1",
+   "options": [
+    "The electron and the golf ball",
+    "The C<sub>60</sub> molecule and the neutron",
+    "The electron and the neutron",
+    "The golf ball and the C<sub>60</sub> molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diffraction is easy to see when the wavelength is close to the spacing.",
+    "options": [
+     "The wavelength of the golf ball is about 2 × 10<sup>−34</sup> m, far smaller than anything we can measure.",
+     "C<sub>60</sub> is at about 0.0026 nm, much shorter than the spacing.",
+     "Right: their wavelengths, 0.123 nm and 0.180 nm, are close to the spacing of the atoms.",
+     "Both wavelengths are far shorter than the gaps between atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-4",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast must a neutron move, in m/s, to have a wavelength of 0.100 nm? (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s)",
+   "stimulus": "matter-waves-uncertainty-s1",
+   "why": {
+    "correct": "$v = \\frac{h}{m\\lambda} = \\frac{6.626 \\times 10^{-34}}{(1.675 \\times 10^{-27})(1.00 \\times 10^{-10})} = 3.96 \\times 10^3\\ \\text{m/s}$. A shorter wave needs a faster neutron."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.62607015e-34,
+      {
+       "fn": "mul",
+       "args": [
+        1.675e-27,
+        1e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.62607015e-34,
+        {
+         "fn": "mul",
+         "args": [
+          9.109e-31,
+          1e-10
+         ]
+        }
+       ]
+      },
+      "why": "That uses the mass of an electron. A neutron is much heavier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-5",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the least uncertainty in the speed of the electron in the atom, in m/s? (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s)",
+   "stimulus": "matter-waves-uncertainty-s2",
+   "why": {
+    "correct": "$\\Delta v = \\frac{h}{4\\pi m\\Delta x} = \\frac{6.626 \\times 10^{-34}}{4\\pi(9.109 \\times 10^{-31})(1.0 \\times 10^{-10})} = 5.8 \\times 10^5\\ \\text{m/s}$. That is a large part of the electron's own speed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.62607015e-34,
+      {
+       "fn": "mul",
+       "args": [
+        12.566370614359172,
+        9.109e-31,
+        1e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.62607015e-34,
+        {
+         "fn": "mul",
+         "args": [
+          9.109e-31,
+          1e-10
+         ]
+        }
+       ]
+      },
+      "why": "Divide by 4π as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-6",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the least uncertainty in speed, in m/s, of the electron in the tiny crystal. Type <i>h</i> as 6.626e-34 and use pi. Then give the number.",
+   "stimulus": "matter-waves-uncertainty-s2",
+   "why": {
+    "correct": "$\\frac{6.626 \\times 10^{-34}}{4\\pi(9.109 \\times 10^{-31})(5.0 \\times 10^{-9})} = 1.2 \\times 10^4\\ \\text{m/s}$. A region 50 times wider gives an uncertainty 50 times smaller."
+   },
+   "setup": {
+    "answer": "6.626e-34 / (4 * pi * 9.109e-31 * 5.0e-9)",
+    "mistakes": [
+     {
+      "expr": "6.626e-34 / (4 * pi * 5.0e-9 * 1.0e-12)",
+      "why": "That uses the mass of the dust grain. This is an electron, 9.109 × 10<sup>−31</sup> kg."
+     },
+     {
+      "expr": "6.626e-34 * 4 * pi / (9.109e-31 * 5.0e-9)",
+      "why": "The 4π belongs in the denominator."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6.62607015e-34,
+       {
+        "fn": "mul",
+        "args": [
+         12.566370614359172,
+         9.109e-31,
+         5e-09
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.04
+    }
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-7",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dust grain has a least uncertainty of about 5 × 10<sup>−14</sup> m/s. What does this mean in practice?",
+   "stimulus": "matter-waves-uncertainty-s2",
+   "options": [
+    "Dust grains are not covered by the uncertainty principle",
+    "The limit is real but far too small to notice",
+    "The grain sits perfectly still",
+    "Its position is uncertain by several meters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large mass, tiny effect. That is why nobody noticed before electrons were studied.",
+    "options": [
+     "It covers everything. The mass in the denominator makes the effect tiny.",
+     "Right: no measurement of a dust grain comes near that precision.",
+     "The limit is about what can be known, and it is not zero.",
+     "The position is known to 10<sup>−9</sup> m here."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-8",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 10,000 electrons landed in the center strip?",
+   "stimulus": "matter-waves-uncertainty-s3",
+   "why": {
+    "correct": "$\\frac{5290}{10000} \\times 100 = 52.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5290,
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        20
+       ]
+      },
+      "why": "That is for the first 20 electrons, a very small sample."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-9",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the pattern after 10,000 electrons show?",
+   "stimulus": "matter-waves-uncertainty-s3",
+   "options": [
+    "Electrons are particles, since each one makes one dot",
+    "Electrons push each other apart in flight",
+    "Electrons travel as waves, since strips of many and few dots alternate",
+    "Electrons are drawn to the center by the screen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One electron gives a dot. Many dots reveal the wave.",
+    "options": [
+     "Each dot does look particle-like. The pattern of many dots cannot be explained that way.",
+     "They were sent one at a time, so no other electron was near.",
+     "Right: waves from two slits add up in some places and cancel in others.",
+     "That would give one heap in the middle, not separate strips."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-10",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can be said about where electron number 10,001 will land?",
+   "stimulus": "matter-waves-uncertainty-s3",
+   "options": [
+    "It will land in the center strip",
+    "It will land where the fewest have landed so far",
+    "Its landing place is beyond any prediction",
+    "The chances are known, but not the place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a single electron, physics gives a probability. That idea is the base of the modern atom.",
+    "options": [
+     "The center is most likely, but 47% of electrons landed elsewhere.",
+     "Each electron is independent. There is no evening out.",
+     "The pattern gives good odds for each strip.",
+     "Right: it has about a 53% chance of the center strip and a 2% chance of the left one."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-11",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The electrons are slowed to half their speed. How does the pattern change?",
+   "stimulus": "matter-waves-uncertainty-s3",
+   "options": [
+    "The strips move closer together",
+    "The strips move farther apart",
+    "The strips vanish and one heap is left",
+    "The strips stay where they are and get fainter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "λ = <i>h</i>/(<i>mv</i>): lower speed, longer wave.",
+    "options": [
+     "That is what faster electrons, with shorter waves, would do.",
+     "Right: half the speed doubles the wavelength, and longer waves spread more.",
+     "Slower electrons still have a wavelength, a longer one.",
+     "The spacing depends on the wavelength, which has changed."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-12",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two particles move at the same speed. Which has the longer de Broglie wavelength?",
+   "options": [
+    "The heavier one",
+    "Neither, since the speeds are equal",
+    "The lighter one",
+    "The one with a charge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Light and slow means a long wave.",
+    "options": [
+     "A larger mass makes the fraction smaller.",
+     "The mass counts as well as the speed.",
+     "Right: mass is in the denominator of λ = <i>h</i>/(<i>mv</i>).",
+     "Charge does not appear in the equation."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-13",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the Bohr model, the electron in <i>n</i> = 1 moves at 2.19 × 10<sup>6</sup> m/s on a circle of radius 0.0529 nm. How many of its wavelengths fit around the circle? (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s, electron mass 9.109 × 10<sup>−31</sup> kg)",
+   "why": {
+    "correct": "$\\lambda = \\frac{6.626 \\times 10^{-34}}{(9.109 \\times 10^{-31})(2.19 \\times 10^6)} = 0.332\\ \\text{nm}$. The circle is $2\\pi(0.0529) = 0.332\\ \\text{nm}$. The ratio is 1.00, so exactly one wave fits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6.283185307179586,
+        5.29e-11
+       ]
+      },
+      {
+       "fn": "deBroglie",
+       "args": [
+        9.109e-31,
+        2190000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.29e-11,
+        {
+         "fn": "deBroglie",
+         "args": [
+          9.109e-31,
+          2190000.0
+         ]
+        }
+       ]
+      },
+      "why": "Use the distance around the circle, 2π<i>r</i>, not the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-14",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An X-ray tube gives waves of 0.154 nm. How fast must an electron move, in m/s, to have the same wavelength? (<i>h</i> = 6.626 × 10<sup>−34</sup> kg·m²/s, electron mass 9.109 × 10<sup>−31</sup> kg)",
+   "why": {
+    "correct": "$v = \\frac{h}{m\\lambda} = \\frac{6.626 \\times 10^{-34}}{(9.109 \\times 10^{-31})(1.54 \\times 10^{-10})} = 4.72 \\times 10^6\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.62607015e-34,
+      {
+       "fn": "mul",
+       "args": [
+        9.109e-31,
+        1.54e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 299800000.0,
+      "why": "That is the speed of light. An X-ray moves that fast, but an electron with the same wavelength does not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-15",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the uncertainty principle is right? Select all that apply.",
+   "options": [
+    "It says that measurements of position are usually wrong",
+    "It is a limit set by nature, not by poor instruments",
+    "It says that the energy of an atom is impossible to measure",
+    "It applies to electrons but not to protons"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The product of the two uncertainties has a floor. One can be small if the other is large.",
+    "options": [
+     "Not right: position alone can be measured as sharply as you like.",
+     "Right: better tools cannot get around it, because it comes from the wave nature of matter.",
+     "Not right: it limits position and momentum together. Energy levels are known very precisely.",
+     "Not right: it covers all particles. The effect is smaller for heavier ones."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-16",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the uncertainty principle end the idea of electron orbits?",
+   "options": [
+    "An orbit needs more energy than an electron can have",
+    "An orbit works for particles without a charge",
+    "An orbit needs an exact position and an exact speed at every moment",
+    "An orbit would take the electron too close to the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In place of paths, chemists use maps of probability.",
+    "options": [
+     "Energy is not the obstacle. The energies of the Bohr model for hydrogen are right.",
+     "Planets and charged particles can both have orbits when they are heavy or far apart.",
+     "Right: the principle does not allow both, so a path cannot be drawn.",
+     "The Bohr orbits had sensible sizes. The trouble is that a path itself has no meaning."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-waves-uncertainty-17",
+   "unit": "quantum-atom",
+   "topic": "matter-waves-uncertainty",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An electron is squeezed into a smaller space. Complete the statement.",
+   "why": {
+    "correct": "Squeeze one, and the other spreads."
+   },
+   "specific": {
+    "frame": "Its position becomes ___ certain, so its momentum becomes ___ certain. For a heavier particle in the same space, the uncertainty in speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Position",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller space means that you know better where it is."
+      }
+     },
+     "b": {
+      "label": "Momentum",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The product of the two uncertainties has a lowest value, so one grows as the other shrinks."
+      }
+     },
+     "c": {
+      "label": "Speed of a heavier particle",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Δ<i>v</i> = Δ(<i>mv</i>)/<i>m</i>, so a larger mass makes it smaller."
+      }
+     }
+    },
+    "model": "Its position becomes more certain, so its momentum becomes less certain. For a heavier particle in the same space, the uncertainty in speed is smaller."
+   }
+  }
+ ]
+}
