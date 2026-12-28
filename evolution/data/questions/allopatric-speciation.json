@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "allopatric-speciation-s1": {
+   "kind": "quantitative",
+   "title": "Beetles on two kinds of flour",
+   "text": "Eight lines of flour beetles were started from one stock. Four were kept on wheat and four on millet for 30 generations. Then all were raised on the same food for one generation, and males and females were put together with a choice. The table counts the pairs that mated.",
+   "invented": true,
+   "table": {
+    "caption": "Who mated with whom (invented data for practice)",
+    "cols": [
+     "Test",
+     "Same food line mates",
+     "Different line mates"
+    ],
+    "rows": [
+     [
+      "Wheat line with millet line",
+      "62",
+      "38"
+     ],
+     [
+      "Wheat line with another wheat line",
+      "49",
+      "51"
+     ]
+    ]
+   }
+  },
+  "allopatric-speciation-s2": {
+   "kind": "quantitative",
+   "title": "How long does it take?",
+   "text": "For six pairs of related flies, researchers measured genetic distance, how strongly females refuse males of the other species, and how badly hybrids do. All pairs live in separate places.",
+   "invented": true,
+   "table": {
+    "caption": "Isolation in six pairs (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Genetic distance",
+     "Mating isolation",
+     "Hybrid problems"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.05",
+      "0.10",
+      "0.00"
+     ],
+     [
+      "2",
+      "0.12",
+      "0.25",
+      "0.25"
+     ],
+     [
+      "3",
+      "0.30",
+      "0.45",
+      "0.40"
+     ],
+     [
+      "4",
+      "0.55",
+      "0.70",
+      "0.60"
+     ],
+     [
+      "5",
+      "0.90",
+      "0.90",
+      "0.90"
+     ],
+     [
+      "6",
+      "1.30",
+      "0.95",
+      "1.00"
+     ]
+    ]
+   }
+  },
+  "allopatric-speciation-s3": {
+   "kind": "quantitative",
+   "title": "Meeting again",
+   "text": "A lake dried up 8,000 years ago, and streams on its two sides were joined again. Three pairs of small animals had been separated by the lake. The table shows what is found where they meet.",
+   "invented": true,
+   "table": {
+    "caption": "Three pairs after contact (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Sequence difference",
+     "Hybrids where they meet"
+    ],
+    "rows": [
+     [
+      "Newts",
+      "0.4%",
+      "most animals are mixed, over a wide area"
+     ],
+     [
+      "Crayfish",
+      "2.1%",
+      "a narrow strip of hybrids, few of them fertile"
+     ],
+     [
+      "Mussels",
+      "5.8%",
+      "none among 600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-allopatric-speciation-1",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the first test 50 and 50 pairs are expected if mating is random. What is chi-square?",
+   "stimulus": "allopatric-speciation-s1",
+   "why": {
+    "correct": "$\\frac{(62 - 50)^2}{50} + \\frac{(38 - 50)^2}{50} = 2.88 + 2.88 = 5.76$. With 1 degree of freedom the critical value is 3.84, so mating was not random."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       62,
+       38
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.88,
+      "why": "That is one of the two terms. Add both."
+     },
+     {
+      "value": 0.24,
+      "why": "You did not square the difference of 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-2",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second test add?",
+   "stimulus": "allopatric-speciation-s1",
+   "options": [
+    "Wheat beetles do not mate as readily as millet beetles do",
+    "Lines on the same food exchanged beetles with each other during the experiment",
+    "Preferences arise in each pair of lines after 30 generations",
+    "Time apart by itself did not cause a preference"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the control for drift and time.",
+    "options": [
+     "The test compares kinds of pairs and not readiness.",
+     "All lines were kept apart.",
+     "The second test shows 49 to 51, which is random.",
+     "Right: wheat lines were separated as long as the others and still mate at random. Different foods made the difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-3",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nobody selected the beetles for their choice of mates. How could a preference have evolved?",
+   "stimulus": "allopatric-speciation-s1",
+   "options": [
+    "As a way to keep the lines from mixing in the future",
+    "As a result of learning on the food of the last generation",
+    "As a by-product of adaptation to the food",
+    "As a sign that the beetles knew their own line"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is how most isolation in separate places is thought to begin.",
+    "options": [
+     "Selection has no view of the future, and the lines never met.",
+     "All were raised on the same food before the test.",
+     "Right: alleles that help with millet may also change scent or behavior. Isolation came along with them.",
+     "Then lines on the same food would have preferred their own as well."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-4",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why were all beetles raised on the same food before the test?",
+   "stimulus": "allopatric-speciation-s1",
+   "options": [
+    "To remove effects of the diet itself on scent and choice",
+    "To let the lines adapt to a common food before they met",
+    "To make sure that there were enough beetles for the test",
+    "To mix the lines before the final count was made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the guppies raised in the laboratory.",
+    "options": [
+     "Right: a beetle may smell of its food. What is left is inherited.",
+     "One generation is too short, and adapting would blur the result.",
+     "Any food would give enough beetles.",
+     "They were kept apart until the test."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-5",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the main pattern?",
+   "stimulus": "allopatric-speciation-s2",
+   "options": [
+    "Isolation appears at once when a pair is separated",
+    "Isolation is complete before genetic distance reaches 0.1",
+    "Isolation has no link to genetic distance",
+    "Isolation grows step by step as genetic distance grows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Speciation is mostly a gradual process.",
+    "options": [
+     "Pair 1 is separated and has little isolation.",
+     "At 0.12 it is one quarter.",
+     "Both columns rise steadily with it.",
+     "Right: both columns rise with distance, which stands in for time."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-6",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that a distance of 1.0 corresponds to 5 million years. About how long did it take pairs 3 and 4, on average, to reach their present state?",
+   "stimulus": "allopatric-speciation-s2",
+   "why": {
+    "correct": "The mean distance is $\\frac{0.30 + 0.55}{2} = 0.425$. Then $0.425 \\times 5 = 2.1$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.3,
+          0.55
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.425,
+      "why": "That is the distance. Multiply it by 5 million years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-7",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the mating barrier acts first and the hybrid barrier on what is left, what is the total isolation of pair 4?",
+   "stimulus": "allopatric-speciation-s2",
+   "why": {
+    "correct": "What gets through: $(1 - 0.70) \\times (1 - 0.60) = 0.30 \\times 0.40 = 0.12$. The total is $1 - 0.12 = 0.88$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1.3,
+      "why": "Strengths are not added. A total above 1 makes no sense."
+     },
+     {
+      "value": 0.65,
+      "why": "That is the mean. Multiply the shares that get through."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-8",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair is furthest along in speciation, by the evidence where they meet?",
+   "stimulus": "allopatric-speciation-s3",
+   "options": [
+    "Crayfish",
+    "Mussels",
+    "Newts",
+    "The three are alike, since the lake split them at one time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Contact is the test that separate places cannot give.",
+    "options": [
+     "They still form hybrids, although these do badly.",
+     "Right: they live together without hybrids.",
+     "They blend freely.",
+     "They differ in what happens now. The splits may also have different ages."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-9",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each lineage changes by 1% in a million years. How old is the split of the crayfish?",
+   "stimulus": "allopatric-speciation-s3",
+   "why": {
+    "correct": "Both lineages change, so the difference grows by 2% per million years: $\\frac{2.1}{2} = 1.05$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clockAge",
+     "args": [
+      2.1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "You divided by the rate of one lineage. Both sides collect changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-10",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the likely future of the newts?",
+   "stimulus": "allopatric-speciation-s3",
+   "options": [
+    "The two groups will merge into one",
+    "The two groups will become separate species soon",
+    "The hybrids will die out and leave the old groups",
+    "The wide zone will shrink to a narrow strip"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A period apart does not have to end in two species.",
+    "options": [
+     "Right: hybrids are common and seem to do well, so genes flow freely.",
+     "That would need barriers, and there is no sign of any.",
+     "Most animals are mixed already.",
+     "That happens where hybrids do badly."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-11",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first step in allopatric speciation?",
+   "options": [
+    "Hybrids between two populations become sterile",
+    "Females begin to prefer males of their own population",
+    "Gene flow between populations stops because they are in separate places",
+    "One population becomes larger than the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Allopatric\" means \"in other places\".",
+    "options": [
+     "That may come later.",
+     "That may evolve while they are apart.",
+     "Right: a barrier arises, or a few individuals cross one.",
+     "Size is not what starts the process."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-12",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A river cuts a population of 40,000 breeding mice in two halves. Before, 1 in 1,000 mice born on one side bred on the other. After, 1 in 2,000,000 does. How many mice cross per generation, counting both sides, before the change?",
+   "why": {
+    "correct": "$40{,}000 \\times 0.001 = 40$ mice per generation. After the change it is $40{,}000 \\times \\frac{1}{2{,}000{,}000} = 0.02$, one in 50 generations. Even a few migrants per generation keep neutral alleles alike. One in 50 generations does not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000,
+      0.001
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is for one side. Each side has 20,000 mice."
+     },
+     {
+      "value": 0.02,
+      "why": "That is the number after the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-13",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two groups of a land snail differ at 24 of 800 sites. Each lineage changes at 0.5% of sites in a million years. Write the setup for the age of the split in millions of years. Then give the number.",
+   "why": {
+    "correct": "The difference is $\\frac{24}{800} = 0.03$. Both lineages change, so divide by $2 \\times 0.005 = 0.01$: the split is 3.0 million years old."
+   },
+   "setup": {
+    "answer": "(24 / 800) / (2 * 0.005)",
+    "mistakes": [
+     {
+      "expr": "(24 / 800) / 0.005",
+      "why": "Both sides change, so the difference grows at twice the rate of one lineage."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         24,
+         800
+        ]
+       },
+       0.01
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-14",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A few finches from a large mainland population reach a small, dry island. Which cause of divergence is weakest there at the start?",
+   "options": [
+    "A sample of alleles that differs from the mainland by chance",
+    "Gene flow from the mainland",
+    "Selection by food that is not found on the mainland",
+    "Drift, since there are few birds in the first generations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Founders, drift and new selection all push in the direction of difference.",
+    "options": [
+     "Founders carry a small sample, so this acts at once.",
+     "Right: it does not cause divergence at all. It would work against it, and it is rare here.",
+     "A dry island favors different beaks from the first season on.",
+     "Drift is strong while numbers are small."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-15",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two populations of a lizard have been on separate islands for 200,000 years. Which would speed up their speciation? Select all that apply.",
+   "options": [
+    "The islands have different food and predators",
+    "Females on the two islands come to prefer different colors",
+    "A few lizards per generation are carried across by storms",
+    "The islands have the same climate, food and predators"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Separation is what allows it. Different selection makes it fast.",
+    "options": [
+     "Right: divergent selection builds differences faster than drift does.",
+     "Right: that is a barrier to mating in the making.",
+     "Not right: gene flow slows divergence.",
+     "Not right: then differences build up mostly by chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-16",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On a large island a kingfisher looks the same from coast to coast, over 2,000 km. On small islands close by, each population looks different. What does this fit best?",
+   "options": [
+    "Large islands have fewer mutations per bird than small islands have",
+    "Birds on small islands are much older species than those on the large island next to them",
+    "The climate differs more across small islands than across a large one",
+    "Small, separate populations diverge more than a large, connected one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ernst Mayr used such birds of New Guinea to argue for speciation at the edge of a range.",
+    "options": [
+     "The mutation rate does not depend on the size of an island.",
+     "Being different is not the same as being old.",
+     "A large island has more kinds of climate.",
+     "Right: gene flow holds the large one together. On the small islands there is none, and founders, drift and new conditions act."
+    ]
+   }
+  },
+  {
+   "id": "evo-allopatric-speciation-17",
+   "unit": "speciation",
+   "topic": "allopatric-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observation would best support the claim that a canyon caused the split of two squirrels?",
+   "options": [
+    "The squirrels on the two sides differ in the color of the tail",
+    "The canyon is deep, and squirrels have been seen near its edge",
+    "Several other animals with poor climbing skill also split there at about that time",
+    "The squirrels on the two sides eat the same kinds of seeds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for a pattern shared across species.",
+    "options": [
+     "That shows a difference and not its cause.",
+     "This makes it possible, not tested.",
+     "Right: one barrier should affect many species that cannot cross it.",
+     "That says nothing on when or why they split."
+    ]
+   }
+  }
+ ]
+}
