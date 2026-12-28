@@ -22,4 +22,4 @@ Checks clean. Every numeric key was compared by script with a value worked by ha
 ## Open points
 - The magnet in pipes set: invented times that follow the resistivities (terminal speed in proportion to resistivity).
 - The floating magnet remark in lenz-law ("part of the reason") leaves out the expulsion of the field from a superconductor.
-- Items were not searched one by one on the web for originality. Settings and numbers are invented.
+- Originality: a sample of settings was searched on the web (see the electromagnetic waves report). The rest were not. Numbers are invented.

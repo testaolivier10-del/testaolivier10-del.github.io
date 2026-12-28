@@ -21,4 +21,4 @@ Earth, solenoid) and the paths in the cyclotron and the spectrometer are compute
 
 ## Open points
 - The "scrap yard, doorbell, dialysis valve" examples of electromagnets are general knowledge.
-- Items were not searched one by one on the web for originality. Settings and numbers are invented.
+- Originality: a sample of settings was searched on the web (see the electromagnetic waves report). The rest were not. Numbers are invented.

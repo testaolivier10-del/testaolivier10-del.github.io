@@ -1,0 +1,310 @@
+{
+ "id": "frq-electromagnetic-waves-sugar-meter",
+ "type": "problem",
+ "points": 8,
+ "title": "Reading sugar with polarized light",
+ "units": [
+  "electromagnetic-waves"
+ ],
+ "topics": [
+  "em-energy-intensity",
+  "polarization"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A homemade sugar meter",
+  "invented": true,
+  "text": "A student sends a beam of yellow light through a polarizer, a tube of glucose solution and a second polarizer in front of a sensor. The beam is unpolarized at the start, with an intensity of 24 W/m². The tube is 2.0 dm long and absorbs almost no light. Glucose turns the direction of polarized light by 52.7° for each dm of length and each g/mL of concentration. Treat the polarizers as ideal.",
+  "table": {
+   "caption": "Angle of the second axis, measured from the first, at which the sensor reads zero (invented data for practice)",
+   "cols": [
+    "Tube",
+    "Angle for zero"
+   ],
+   "rows": [
+    [
+     "Pure water",
+     "90.0°"
+    ],
+    [
+     "Solution P",
+     "100.5°"
+    ],
+    [
+     "Solution Q",
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "With pure water in the tube the axes are at 30°. What does the sensor read?",
+   "rubric": [
+    {
+     "point": "12 W/m² behind the first polarizer",
+     "accept": [
+      "half of unpolarized light"
+     ]
+    },
+    {
+     "point": "9.0 W/m²",
+     "accept": [
+      "12 times cos squared of 30 degrees"
+     ]
+    }
+   ],
+   "sample": "The first polarizer passes half: 12 W/m². The second: $(12\\ \\text{W/m}^2)\\cos^2 30^{\\circ} = 9.0$ W/m².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         24,
+         2
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "cos",
+          "args": [
+           30
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "W/m²",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         24,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "cos",
+            "args": [
+             30
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       "why": "The first polarizer takes half of unpolarized light."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the concentration of solution P.",
+   "rubric": [
+    {
+     "point": "The sugar turned the light by 10.5°",
+     "accept": [
+      "100.5 minus 90.0"
+     ]
+    },
+    {
+     "point": "0.10 g/mL",
+     "accept": [
+      "0.0996"
+     ]
+    }
+   ],
+   "sample": "The angle for zero has moved by $100.5^{\\circ} - 90.0^{\\circ} = 10.5^{\\circ}$. $C = \\frac{10.5^{\\circ}}{(52.7)(2.0)} = 0.10$ g/mL.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       10.5,
+       {
+        "fn": "mul",
+        "args": [
+         52.7,
+         2.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "g/mL",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         100.5,
+         {
+          "fn": "mul",
+          "args": [
+           52.7,
+           2.0
+          ]
+         }
+        ]
+       },
+       "why": "Subtract the 90.0° that pure water needs."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Solution Q has 0.25 g/mL. The axes are set at 90.0°. What does the sensor read?",
+   "rubric": [
+    {
+     "point": "The light is turned by 26.4°",
+     "accept": [
+      "52.7 times 2.0 times 0.25"
+     ]
+    },
+    {
+     "point": "Uses the angle 63.6° between field and axis, or sin² of 26.4°",
+     "accept": [
+      "90 minus 26.4"
+     ]
+    },
+    {
+     "point": "2.4 W/m²",
+     "accept": [
+      "2.36"
+     ]
+    }
+   ],
+   "sample": "The sugar turns the light by $(52.7)(2.0)(0.25) = 26.4^{\\circ}$. The angle to the second axis is $90^{\\circ} - 26.4^{\\circ} = 63.6^{\\circ}$. $I = (12\\ \\text{W/m}^2)\\cos^2 63.6^{\\circ} = 2.4$ W/m².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         24,
+         2
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "sin",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               52.7,
+               2.0
+              ]
+             },
+             0.25
+            ]
+           }
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "W/m²",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           24,
+           2
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "cos",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 52.7,
+                 2.0
+                ]
+               },
+               0.25
+              ]
+             }
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That is for axes in line. They are at 90° here."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The lamp gets dimmer with age. Does this spoil the method of finding the angle at which the sensor reads zero? Explain.",
+   "rubric": [
+    {
+     "point": "No: the angle for zero does not depend on the intensity",
+     "accept": [
+      "I₀ cos² 90° is zero for any I₀"
+     ]
+    }
+   ],
+   "sample": "No. The reading $I_0\\cos^2\\theta$ is zero at θ = 90° whatever $I_0$ is. A dimmer lamp makes the zero harder to see, but it does not move it."
+  }
+ ]
+}
