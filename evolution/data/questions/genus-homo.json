@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "genus-homo-s1": {
+   "kind": "quantitative",
+   "title": "Species of <i>Homo</i>",
+   "text": "The table lists some species with the ages of their fossils and rounded brain volumes.",
+   "source": "Rizal 2020, Dirks 2017 and Sutikna 2016 for dates; other values: general consensus, rounded",
+   "table": {
+    "caption": "Some species of Homo",
+    "cols": [
+     "Species",
+     "Thousand years ago",
+     "Brain volume (cm³)",
+     "Where"
+    ],
+    "rows": [
+     [
+      "<i>Homo erectus</i>",
+      "about 2,000 to 110",
+      "600 to 1,200",
+      "Africa, Asia"
+     ],
+     [
+      "<i>Homo naledi</i>",
+      "about 335 to 236",
+      "about 460 to 610",
+      "South Africa"
+     ],
+     [
+      "<i>Homo floresiensis</i>",
+      "about 100 to 60",
+      "about 420",
+      "Flores, Indonesia"
+     ],
+     [
+      "Neanderthals",
+      "about 400 to 40",
+      "1,200 to 1,750",
+      "Europe, western Asia"
+     ],
+     [
+      "<i>Homo sapiens</i>",
+      "about 300 to today",
+      "1,000 to 2,000",
+      "first Africa, now worldwide"
+     ]
+    ]
+   }
+  },
+  "genus-homo-s2": {
+   "kind": "text",
+   "title": "Small people of an island",
+   "source": "LevlPrep summary; dates from Sutikna and others 2016, Nature, and van den Bergh and others 2016, Nature",
+   "passage": "<p><i>Homo floresiensis</i> was found on Flores in 2003. Adults were about 1.1 m tall. Their brains were as small as those of chimpanzees. They made stone tools. Flores was never joined to the mainland. Small jaws and teeth from another site on the island are about 700,000 years old, and stone tools there are about 1 million years old. Some researchers think that the ancestors were <i>Homo erectus</i> that became smaller on the island. Others think that a smaller and older kind of <i>Homo</i> arrived.</p>",
+   "text": "Read the passage, then answer."
+  },
+  "genus-homo-s3": {
+   "kind": "quantitative",
+   "title": "Where did our species begin?",
+   "text": "Three finds bear on the origin of <i>Homo sapiens</i>.",
+   "source": "Hublin and others 2026, Nature; Hublin and others 2017, Nature 546:289; Vidal and others 2022, Nature 601:579",
+   "table": {
+    "caption": "Three African finds",
+    "cols": [
+     "Site",
+     "Thousand years ago",
+     "What was found"
+    ],
+    "rows": [
+     [
+      "Casablanca, Morocco (reported in 2026)",
+      "about 773",
+      "jaws with old traits, without the special traits of Neanderthals"
+     ],
+     [
+      "Jebel Irhoud, Morocco",
+      "315 ± 34",
+      "modern face and teeth, long and low braincase"
+     ],
+     [
+      "Omo Kibish, Ethiopia",
+      "at least 233",
+      "high forehead, chin"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-genus-homo-1",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which species in the table were alive 100,000 years ago or within 10,000 years of that time?",
+   "stimulus": "genus-homo-s1",
+   "options": [
+    "Just <i>Homo sapiens</i>, since we replaced the others",
+    "Two of them, Neanderthals and <i>Homo sapiens</i>",
+    "Five of them, since each is a member of <i>Homo</i>",
+    "Four of them, all but <i>Homo naledi</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "We are alone today. That is the exception, not the rule.",
+    "options": [
+     "The others disappeared later than that.",
+     "Look at the end dates of <i>erectus</i> and <i>floresiensis</i> too.",
+     "The fossils of <i>Homo naledi</i> end about 236,000 years ago.",
+     "Right: <i>erectus</i> on Java, <i>floresiensis</i>, Neanderthals and <i>sapiens</i>."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-2",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone says that brains in <i>Homo</i> grew steadily larger over time. Which rows speak against it?",
+   "stimulus": "genus-homo-s1",
+   "options": [
+    "Neanderthals and <i>Homo sapiens</i>",
+    "<i>Homo naledi</i> and <i>Homo floresiensis</i>",
+    "<i>Homo erectus</i> and <i>Homo sapiens</i>",
+    "<i>Homo erectus</i> and Neanderthals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Brains grew in some branches and not in others.",
+    "options": [
+     "Both are late and have large brains, as the claim would predict.",
+     "Right: both had small brains and lived late, when large-brained species were around.",
+     "An early smaller brain and a late larger one fit the claim.",
+     "They also fit an increase over time."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-3",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For how many thousand years did <i>Homo erectus</i> last, by this table?",
+   "stimulus": "genus-homo-s1",
+   "why": {
+    "correct": "$2{,}000 - 110 = 1{,}890$ thousand years. That is about 6 times as long as our species so far."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2000,
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "thousand years",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000,
+        110
+       ]
+      },
+      "why": "Subtract the end from the start to get a length of time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-4",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Brain tissue uses about 11 W per kg. Take 1 cm³ of brain as 1.04 g. How many watts did the brain of <i>Homo floresiensis</i> use?",
+   "stimulus": "genus-homo-s1",
+   "why": {
+    "correct": "$420 \\times 1.04 = 437$ g $= 0.437$ kg. $0.437 \\times 11 = 4.8$ W. A brain of 1,350 cm³ uses about 15 W, near a fifth of all the energy of a body at rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      11,
+      {
+       "fn": "mul",
+       "args": [
+        420,
+        {
+         "fn": "div",
+         "args": [
+          1.04,
+          1000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11,
+        {
+         "fn": "mul",
+         "args": [
+          420,
+          1.04
+         ]
+        }
+       ]
+      },
+      "why": "Turn grams into kilograms first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11,
+        1.404
+       ]
+      },
+      "why": "That is for a brain of 1,350 cm³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-5",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can selection favor a smaller body on an island?",
+   "stimulus": "genus-homo-s2",
+   "options": [
+    "Food is short, and there are few large predators",
+    "Islands are warmer than the mainland at the same place",
+    "Small animals reach islands more easily by swimming",
+    "Animals shrink if they do not move over long distances"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fossil elephants on several islands became small too.",
+    "options": [
+     "Right: a small body lives on less, and size is less useful as a defense.",
+     "Not in general, and heat is not the reason given for other dwarfed island animals.",
+     "That would sort who arrives. The question is about change on the island.",
+     "That would not be inherited."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-6",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which find would best support the idea that <i>Homo erectus</i> became smaller on Flores?",
+   "stimulus": "genus-homo-s2",
+   "options": [
+    "More small skeletons from the time around 60,000 years ago",
+    "Stone tools of the same kind in other parts of Indonesia",
+    "Early fossils on Flores with the size and traits of <i>Homo erectus</i>",
+    "Small-bodied hominins of 2 million years ago in Africa"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what each idea predicts for the oldest layers.",
+    "options": [
+     "We know that they were small then. The start is in question.",
+     "Tools do not tell the size of the makers.",
+     "Right: large first and small later is what this idea predicts.",
+     "That would support the other idea, that a small kind arrived."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-7",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this species teach about small brains?",
+   "stimulus": "genus-homo-s2",
+   "options": [
+    "A brain of ape size shows that the bones belong to an ape",
+    "A brain of ape size was enough to make stone tools",
+    "A brain of ape size shows that the adults on Flores were ill",
+    "A brain of ape size cannot survive for long next to large ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size matters, and so does how a brain is built. Fossils show just the size.",
+    "options": [
+     "Teeth, wrists, legs and tools say hominin.",
+     "Right: tool making does not take a brain as large as ours.",
+     "Several individuals with the same traits speak against an illness.",
+     "The lineage lasted for hundreds of thousands of years."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-8",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Jebel Irhoud show?",
+   "stimulus": "genus-homo-s3",
+   "options": [
+    "The modern round braincase came before the modern face",
+    "The modern traits came together, in a single large step",
+    "Our species began in Europe and moved to Africa",
+    "The modern face came before the modern round braincase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Species do not switch from old to new in one night.",
+    "options": [
+     "The table says the reverse.",
+     "Then the braincase would be modern too.",
+     "Jebel Irhoud and Omo are in Africa.",
+     "Right: parts changed at different times. This is mosaic evolution."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-9",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sites are thousands of kilometers apart. Many researchers now think that our species arose from several linked populations across Africa. What would support this?",
+   "stimulus": "genus-homo-s3",
+   "options": [
+    "A single valley that holds each early fossil of our species",
+    "Older fossils of our species in Asia than anywhere in Africa",
+    "Early fossils across Africa, each with its own mix of traits",
+    "The same mix of traits at the same time in each part of Africa"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One species does not have to mean one birthplace.",
+    "options": [
+     "That would point to one place of origin.",
+     "That would point outside of Africa. No such fossils are known.",
+     "Right: that is the pattern so far, and genetic models with several linked populations fit it as well.",
+     "Then there would be no sign of separate populations."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-10",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the oldest age for Jebel Irhoud that lies within the stated margin, in thousand years?",
+   "stimulus": "genus-homo-s3",
+   "why": {
+    "correct": "$315 + 34 = 349$ thousand years. The youngest is 281."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      315,
+      34
+     ]
+    },
+    "prob": false,
+    "unit": "thousand years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        315,
+        34
+       ]
+      },
+      "why": "That is the youngest age."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-11",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about <i>Homo erectus</i>?",
+   "options": [
+    "It is the first hominin known from outside Africa",
+    "It is the first hominin that walked upright",
+    "It is the first hominin with a brain of modern size",
+    "It is the last common ancestor of apes and humans"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It had long legs and short arms, much like us.",
+    "options": [
+     "Right: fossils from Dmanisi in Georgia are about 1.8 million years old.",
+     "Upright walking is far older.",
+     "Its brain was between that of early hominins and ours.",
+     "That ancestor lived about 4 million years before it."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-12",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Homo naledi</i> had feet and hands much like ours, shoulders like a climber and a small brain. What is the term for this?",
+   "options": [
+    "Convergent evolution",
+    "Vestigial structures",
+    "Incomplete lineage sorting",
+    "Mosaic evolution"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Do not expect a species to be old or new in all of its parts.",
+    "options": [
+     "That compares unrelated lineages.",
+     "The small brain and the shoulders were working parts.",
+     "That is about gene trees.",
+     "Right: parts of the body changed at different speeds."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-13",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At a site in Kenya, hominin tools lie in 40 of the 160 layers of a lake bed that covers 320,000 years. If the layers formed at a steady rate, how many years does one layer stand for?",
+   "why": {
+    "correct": "$\\frac{320{,}000}{160} = 2{,}000$ years. So a \"camp\" in one layer may be a mix of visits many lifetimes apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      320000,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 30,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320000,
+        40
+       ]
+      },
+      "why": "Divide by all layers, not just by those with tools."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-14",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tools of one type are found at a site, but no bones. A report names the makers. What should you ask first?",
+   "options": [
+    "Whether the tools were made by a man or by a woman",
+    "Whether more than one species is known to have made such tools",
+    "Whether the tools are still sharp enough to cut meat today",
+    "Whether the site lies in the country where the species was found first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bones or DNA name a species. Tools show what somebody did.",
+    "options": [
+     "Tools do not tell that, and it is not the main gap in the claim.",
+     "Right: tool types are shared between species, so tools alone seldom name the maker.",
+     "That tells how well they were preserved.",
+     "A species can live far from the place of its first find."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-15",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Homo</i> reached Georgia, about 5,000 km from East Africa. Suppose groups moved their home range by 1 km per year on average in that direction. Write the setup for the time in generations of 25 years. Then give the number.",
+   "why": {
+    "correct": "$\\frac{5000}{1} = 5{,}000$ years, and $\\frac{5000}{25} = 200$ generations. On the scale of fossils that is an instant. No great journey is involved, just small moves that add up."
+   },
+   "setup": {
+    "answer": "5000/1/25",
+    "mistakes": [
+     {
+      "expr": "5000*25",
+      "why": "Divide the years by the length of a generation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5000,
+       25
+      ]
+     },
+     "prob": false,
+     "unit": "generations",
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "evo-genus-homo-16",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do experts disagree about how many species of <i>Homo</i> there were? Select all that apply.",
+   "options": [
+    "Fossils vary within a species as well as between species",
+    "Many finds are fragments without DNA",
+    "Groups that we call species had offspring with each other",
+    "Experts do not agree on whether humans evolved"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Names are tools. The branches and the bones are what we want to understand.",
+    "options": [
+     "Right: men, women, ages and regions differ, so a new shape may not be a new species.",
+     "Right: it is then hard to compare them.",
+     "Right: Neanderthals and our ancestors did, so one common definition does not fit.",
+     "Not right: that is settled. The debate is about branches."
+    ]
+   }
+  },
+  {
+   "id": "evo-genus-homo-17",
+   "unit": "human-evolution",
+   "topic": "genus-homo",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A skull from Harbin in China, at least 146,000 years old, was named <i>Homo longi</i> in 2021. In 2025 proteins and mitochondrial DNA from it matched the Denisovans, who had been known mostly from DNA. What did this change?",
+   "options": [
+    "A group known from DNA got a face",
+    "A group known from bones turned out to be ours",
+    "The skull turned out to be much younger",
+    "Denisovans turned out to be a myth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Which name to use for the group is still being discussed.",
+    "options": [
+     "Right: now other skulls in Asia can be compared with it.",
+     "The match is with Denisovans, not with <i>Homo sapiens</i>.",
+     "The study did not change the age in this way.",
+     "The match makes them better known."
+    ]
+   }
+  }
+ ]
+}
