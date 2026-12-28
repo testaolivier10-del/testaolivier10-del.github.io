@@ -1,0 +1,762 @@
+{
+ "stimuli": {
+  "limiting-reactants-s1": {
+   "kind": "visual",
+   "title": "A reaction in a box",
+   "text": "Carbon monoxide and hydrogen make methanol, CH<sub>3</sub>OH: CO + 2 H<sub>2</sub> → CH<sub>3</sub>OH. The boxes show a small sample before and after the reaction has gone as far as it can.",
+   "invented": true,
+   "figure": "limiting-reactants-methanol"
+  },
+  "limiting-reactants-s2": {
+   "kind": "quantitative",
+   "title": "Tin and iodine",
+   "text": "A student heats 2.00 g of tin with different masses of iodine. The reaction is Sn + 2 I<sub>2</sub> → SnI<sub>4</sub>. The graph shows the mass of SnI<sub>4</sub> that forms. Molar masses: Sn 118.71, I<sub>2</sub> 253.80 and SnI<sub>4</sub> 626.31 g/mol.",
+   "invented": true,
+   "figure": "limiting-reactants-tin-iodide"
+  },
+  "limiting-reactants-s3": {
+   "kind": "quantitative",
+   "title": "A welding torch",
+   "text": "A torch burns acetylene: 2 C<sub>2</sub>H<sub>2</sub> + 5 O<sub>2</sub> → 4 CO<sub>2</sub> + 2 H<sub>2</sub>O. A test chamber is filled with 13.0 g of C<sub>2</sub>H<sub>2</sub> and 32.0 g of O<sub>2</sub>. The mixture burns until one of them is gone.",
+   "invented": true,
+   "table": {
+    "caption": "What went into the chamber (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Molar mass (g/mol)",
+     "Amount put in (g)"
+    ],
+    "rows": [
+     [
+      "C<sub>2</sub>H<sub>2</sub>",
+      "26.04",
+      "13.0"
+     ],
+     [
+      "O<sub>2</sub>",
+      "32.00",
+      "32.0"
+     ],
+     [
+      "CO<sub>2</sub>",
+      "44.01",
+      "0"
+     ],
+     [
+      "H<sub>2</sub>O",
+      "18.02",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-limiting-reactants-1",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a reactant the limiting one?",
+   "options": [
+    "It runs out before the other does",
+    "It has the smaller mass in the flask",
+    "It has the smaller coefficient in the equation",
+    "It has the smaller number of moles in the flask"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Moles matter only next to the coefficients. Divide one by the other and compare.",
+    "options": [
+     "Right: once it is gone, the reaction stops.",
+     "A small mass can be many moles. Compare moles with the coefficients.",
+     "The coefficient alone does not tell you how much was put in.",
+     "Not on its own. Six moles can run out before four if the ratio is 2 to 1."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-2",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance limits the reaction, and how can you tell from the picture?",
+   "stimulus": "limiting-reactants-s1",
+   "options": [
+    "CO, because there are fewer CO molecules at the start",
+    "CO, because one CO molecule is left at the end",
+    "CH<sub>3</sub>OH, because the fewest molecules of it are seen",
+    "H<sub>2</sub>, because no H<sub>2</sub> is left after the reaction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the second box. The limiting reactant is the one that is missing.",
+    "options": [
+     "There are 4 CO and 6 H<sub>2</sub>, but each CO needs two H<sub>2</sub>.",
+     "A leftover molecule shows that CO was in excess.",
+     "It is the product. Only a reactant can limit.",
+     "Right: what runs out is what limits."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-3",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many CO molecules does it take to use up all 6 H<sub>2</sub>?",
+   "stimulus": "limiting-reactants-s1",
+   "why": {
+    "correct": "Each CO uses 2 H<sub>2</sub>: $6 \\text{ H}_{2} \\times \\frac{1 \\text{ CO}}{2 \\text{ H}_{2}} = 3 \\text{ CO}$. The box holds 4, so CO is in excess."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The ratio is upside down. Each CO uses two H<sub>2</sub>, so divide by 2."
+     },
+     {
+      "value": 4,
+      "why": "That is how many CO are there. Only some of them find enough hydrogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-4",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the smallest number of H<sub>2</sub> molecules you could add to the first box so that nothing is left over?",
+   "stimulus": "limiting-reactants-s1",
+   "why": {
+    "correct": "Four CO need $4 \\times 2 = 8$ H<sub>2</sub>. The box has 6, so add 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Eight is the total needed. Six are already there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-5",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the graph flat after about 8.5 g of iodine?",
+   "stimulus": "limiting-reactants-s2",
+   "options": [
+    "The tin has run out",
+    "The iodine has run out",
+    "The product is breaking down as fast as it forms",
+    "The coefficients of the equation have changed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A line that rises and then goes flat is the mark of a reactant that has run out.",
+    "options": [
+     "Right: more iodine finds no tin, so it stays unreacted.",
+     "Iodine is being added all along. It is left over on the flat part.",
+     "Nothing in the data suggests this. Running out of tin explains the flat part.",
+     "They describe the substances and stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-6",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of iodine just uses up the 2.00 g of tin?",
+   "stimulus": "limiting-reactants-s2",
+   "why": {
+    "correct": "$\\frac{2.00 \\text{ g Sn}}{118.71 \\text{ g/mol}} = 0.01685 \\text{ mol Sn}$. Then $0.01685 \\text{ mol} \\times \\frac{2 \\text{ mol I}_{2}}{1 \\text{ mol Sn}} \\times 253.80 \\text{ g/mol} = 8.55 \\text{ g}$. That is where the graph bends."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "moles",
+         "args": [
+          2,
+          "Sn"
+         ]
+        }
+       ]
+      },
+      "I2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4.276,
+      "why": "Each mole of tin takes 2 mol of I<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-7",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mass of iodine is left over in the run with 12.00 g?",
+   "stimulus": "limiting-reactants-s2",
+   "why": {
+    "correct": "The tin takes 8.55 g, so $12.00 \\text{ g} - 8.55 \\text{ g} = 3.45 \\text{ g}$ is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            2,
+            "Sn"
+           ]
+          }
+         ]
+        },
+        "I2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.45,
+      "why": "That is 12.00 g less the 10.55 g of product. The product also holds the tin. Subtract the iodine used, 8.55 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-8",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mass of SnI<sub>4</sub> would form with 5.00 g of iodine?",
+   "stimulus": "limiting-reactants-s2",
+   "why": {
+    "correct": "5.00 g is before the bend, so iodine limits: $\\frac{5.00 \\text{ g}}{253.80 \\text{ g/mol}} = 0.01970 \\text{ mol I}_{2}$. Then $0.01970 \\text{ mol} \\times \\frac{1 \\text{ mol SnI}_{4}}{2 \\text{ mol I}_{2}} \\times 626.31 \\text{ g/mol} = 6.17 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          5,
+          "I2"
+         ]
+        },
+        2
+       ]
+      },
+      "SnI4"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10.55,
+      "why": "That is the most the tin could make. Here the iodine runs out first."
+     },
+     {
+      "value": 12.34,
+      "why": "Two moles of I<sub>2</sub> make one mole of SnI<sub>4</sub>, so divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-9",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reactant is limiting, and why?",
+   "stimulus": "limiting-reactants-s3",
+   "options": [
+    "C<sub>2</sub>H<sub>2</sub>: it has fewer moles, 0.499 against 1.00",
+    "C<sub>2</sub>H<sub>2</sub>: it has the smaller mass, 13.0 g against 32.0 g",
+    "Neither: the masses match the coefficients of the equation",
+    "O<sub>2</sub>: its moles divided by 5 come to less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Divide the moles of each reactant by its own coefficient. The smallest result is the limiting one.",
+    "options": [
+     "Moles alone do not decide. The torch needs 2.5 mol of O<sub>2</sub> for each mole of C<sub>2</sub>H<sub>2</sub>.",
+     "Mass does not decide. Turn both into moles and compare with the coefficients.",
+     "The full amount of C<sub>2</sub>H<sub>2</sub> would need 1.25 mol of O<sub>2</sub>, and there is only 1.00 mol.",
+     "Right: 1.00/5 = 0.200, and 0.499/2 = 0.250."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-10",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of CO<sub>2</sub> forms?",
+   "stimulus": "limiting-reactants-s3",
+   "why": {
+    "correct": "Oxygen limits: $1.00 \\text{ mol O}_{2} \\times \\frac{4 \\text{ mol CO}_{2}}{5 \\text{ mol O}_{2}} \\times 44.01 \\text{ g/mol} = 35.2 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          32,
+          "O2"
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          4,
+          5
+         ]
+        }
+       ]
+      },
+      "CO2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 43.94,
+      "why": "That comes from the C<sub>2</sub>H<sub>2</sub>, which does not all burn. Start from the limiting reactant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-11",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What mass of C<sub>2</sub>H<sub>2</sub> is left?",
+   "stimulus": "limiting-reactants-s3",
+   "why": {
+    "correct": "Used: $1.00 \\text{ mol O}_{2} \\times \\frac{2 \\text{ mol C}_{2}\\text{H}_{2}}{5 \\text{ mol O}_{2}} \\times 26.04 \\text{ g/mol} = 10.4 \\text{ g}$. Left: $13.0 \\text{ g} - 10.4 \\text{ g} = 2.6 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            32,
+            "O2"
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            2,
+            5
+           ]
+          }
+         ]
+        },
+        "C2H2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "value": 10.42,
+      "why": "That is the mass that burned. Subtract it from 13.0 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-12",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Phosphorus is made in a furnace: 2 Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 6 SiO<sub>2</sub> + 10 C → P<sub>4</sub> + 6 CaSiO<sub>3</sub> + 10 CO. The furnace holds 100 mol of Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>, 240 mol of SiO<sub>2</sub> and 450 mol of C. How many moles of P<sub>4</sub> can form?",
+   "why": {
+    "correct": "Divide each by its coefficient: 100/2 = 50, 240/6 = 40 and 450/10 = 45. SiO<sub>2</sub> is the smallest, so 40 mol of P<sub>4</sub> can form."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        240,
+        6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        450,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is what the phosphate could make. The SiO<sub>2</sub> runs out before that."
+     },
+     {
+      "value": 100,
+      "why": "Divide by the coefficient 2, and then check the other two reactants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-13",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You mix 6.00 g of Mg (24.31 g/mol) with 12.0 g of Cl<sub>2</sub> (70.90 g/mol). They react by Mg + Cl<sub>2</sub> → MgCl<sub>2</sub> (95.21 g/mol). Write the setup for the mass of MgCl<sub>2</sub> that forms. Then give the mass.",
+   "why": {
+    "correct": "Mg: $\\frac{6.00 \\text{ g}}{24.31 \\text{ g/mol}} = 0.247 \\text{ mol}$. Cl<sub>2</sub>: $\\frac{12.0 \\text{ g}}{70.90 \\text{ g/mol}} = 0.169 \\text{ mol}$. The ratio is 1 to 1, so Cl<sub>2</sub> limits: $\\frac{12.0 \\text{ g}}{70.90 \\text{ g/mol}} \\times 95.21 \\text{ g/mol} = 16.1 \\text{ g}$."
+   },
+   "setup": {
+    "answer": "12.0 g / (70.90 g/mol) * 95.21 g/mol",
+    "mistakes": [
+     {
+      "expr": "6.00 / 24.31 * 95.21",
+      "why": "That starts from the magnesium. Chlorine has fewer moles and the ratio is 1 to 1, so chlorine limits."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "grams",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         12,
+         "Cl2"
+        ]
+       },
+       "MgCl2"
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-14",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In that mixture of 6.00 g of Mg and 12.0 g of Cl<sub>2</sub>, what mass of Mg is left at the end?",
+   "why": {
+    "correct": "The chlorine uses 0.169 mol of Mg: $0.1693 \\text{ mol} \\times 24.31 \\text{ g/mol} = 4.11 \\text{ g}$. Left: $6.00 \\text{ g} - 4.11 \\text{ g} = 1.89 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          12,
+          "Cl2"
+         ]
+        },
+        "Mg"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 4.11,
+      "why": "That is the magnesium that reacted. Subtract it from 6.00 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-15",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You mix 3.0 mol of N<sub>2</sub> with 6.0 mol of H<sub>2</sub>. Fill in the amounts after the reaction N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub> has used up the limiting reactant.",
+   "why": {
+    "correct": "6.0 mol of H<sub>2</sub> uses 2.0 mol of N<sub>2</sub> and makes 4.0 mol of NH<sub>3</sub>."
+   },
+   "specific": {
+    "frame": "N<sub>2</sub>: ___ mol. H<sub>2</sub>: ___ mol. NH<sub>3</sub>: ___ mol.",
+    "slots": {
+     "a": {
+      "label": "Nitrogen left",
+      "options": [
+       "1.0",
+       "2.0",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two moles are used up. What is left is 3.0 less 2.0.",
+       "2": "Nitrogen could use 9.0 mol of H<sub>2</sub>, and there is less than that."
+      }
+     },
+     "b": {
+      "label": "Hydrogen left",
+      "options": [
+       "0",
+       "3.0",
+       "4.0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hydrogen limits, so it is used up.",
+       "2": "The 2.0 mol of N<sub>2</sub> that react use 6.0 mol of H<sub>2</sub>."
+      }
+     },
+     "c": {
+      "label": "Ammonia made",
+      "options": [
+       "4.0",
+       "6.0",
+       "2.0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what 3.0 mol of N<sub>2</sub> would make with enough hydrogen.",
+       "2": "Each mole of N<sub>2</sub> used makes two moles of NH<sub>3</sub>."
+      }
+     }
+    },
+    "model": "N<sub>2</sub>: 1.0 mol. H<sub>2</sub>: 0 mol. NH<sub>3</sub>: 4.0 mol."
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-16",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ten grams of A and ten grams of B react by A + B → C, and A is used up. What do you know about their molar masses?",
+   "options": [
+    "The molar mass of C is the smallest",
+    "Nothing, because the masses are equal",
+    "The molar mass of A is the larger one",
+    "The molar mass of B is the larger one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With equal masses, moles go as 1 over the molar mass.",
+    "options": [
+     "C holds all of A and all of B, so it is the largest.",
+     "Equal masses and a 1 to 1 ratio make the molar masses decide.",
+     "Right: 10 g of A is fewer moles than 10 g of B.",
+     "Then B would have fewer moles and would run out first."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-17",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A flask of acid is fixed. A student adds zinc in portions of 1.0 g and measures the hydrogen gas made in total: 0.031 g, 0.062 g, 0.080 g, 0.080 g. During which portion did the acid run out?",
+   "options": [
+    "The first",
+    "The second",
+    "The third",
+    "The fourth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal steps mean zinc limits. A smaller step means the acid ran out partway.",
+    "options": [
+     "The second portion made just as much gas as the first, so there was still acid.",
+     "The third portion still made some gas, 0.018 g.",
+     "Right: it made less gas than a full portion, and the next one made no more.",
+     "The total did not change with this portion, so the acid was already gone."
+    ]
+   }
+  },
+  {
+   "id": "gch-limiting-reactants-18",
+   "unit": "stoichiometry",
+   "topic": "limiting-reactants",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2 A + B → 3 D, B is limiting. Which statements are true? Select all that apply.",
+   "options": [
+    "Adding more B would make more D",
+    "The amount of D is worked out from B",
+    "Adding more A would make more D",
+    "The mass of D equals the mass of B that reacted",
+    "No A is left when the reaction stops"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Only the limiting reactant controls the amount of product.",
+    "options": [
+     "Right: some A is waiting to react.",
+     "Right: the limiting reactant sets the product.",
+     "A is already in excess, so more of it stays unreacted.",
+     "D also holds the A that reacted.",
+     "A is in excess, so some of it is left."
+    ]
+   }
+  }
+ ]
+}
