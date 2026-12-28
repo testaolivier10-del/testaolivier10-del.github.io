@@ -191,7 +191,7 @@
     },
     {
       // A college course on the Genetics engine (docs/collegephysics-spec.md). Hidden, and unpaid until its launch.
-      key: 'collegephysics', short: 'Physics', name: 'College Physics', productName: 'College Physics',
+      key: 'collegephysics', short: 'College Physics', name: 'College Physics', productName: 'College Physics',
       path: '/collegephysics/', dir: 'collegephysics', storagePrefix: 'collegephysics_', rankLabel: 'College Physics rank',
       searchLabel: 'College Physics', aliases: ['college-physics', 'physics2', 'cph'], paid: false, status: 'hidden', order: 21,
     },

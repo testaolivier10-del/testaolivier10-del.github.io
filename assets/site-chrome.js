@@ -147,7 +147,7 @@
     { key: 'microbiology', short: 'Micro', dir: 'microbiology' },
     { key: 'cellbiology', short: 'Cell Biology', dir: 'cellbiology' },
     { key: 'generalchemistry', short: 'Gen Chem', dir: 'generalchemistry' },
-    { key: 'collegephysics', short: 'Physics', dir: 'collegephysics' },
+    { key: 'collegephysics', short: 'College Physics', dir: 'collegephysics' },
     { key: 'evolution', short: 'Evolution', dir: 'evolution' },
   ];
   // courses:end
