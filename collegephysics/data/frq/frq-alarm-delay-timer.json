@@ -1,0 +1,228 @@
+{
+ "id": "frq-alarm-delay-timer",
+ "type": "problem",
+ "points": 9,
+ "title": "A delay for an alarm",
+ "units": [
+  "electric-circuits"
+ ],
+ "topics": [
+  "rc-circuits",
+  "resistance-ohms-law"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An alarm that waits",
+  "invented": true,
+  "text": "A hospital pump should sound an alarm only if a fault lasts for about two seconds. When a fault begins, a 10.0 V source starts to charge an empty capacitor through a resistor. The alarm sounds when the capacitor reaches 6.5 V. If the fault ends earlier, the capacitor is emptied.",
+  "table": {
+   "caption": "The timer (invented data for practice)",
+   "cols": [
+    "Part",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Resistor",
+     "80 kΩ"
+    ],
+    [
+     "Capacitor",
+     "25 μF"
+    ],
+    [
+     "Source",
+     "10.0 V"
+    ],
+    [
+     "Alarm level",
+     "6.5 V"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the time constant, and the current just after a fault begins.",
+   "rubric": [
+    {
+     "point": "2.0 s",
+     "accept": [
+      "80e3 times 25e-6"
+     ]
+    },
+    {
+     "point": "0.125 mA, because the empty capacitor has no voltage",
+     "accept": [
+      "10.0 V across 80 kΩ"
+     ]
+    }
+   ],
+   "sample": "$\\tau = RC = (80 \\times 10^3\\ \\Omega)(25 \\times 10^{-6}\\ \\text{F}) = 2.0$ s. At first the capacitor has no voltage, so the resistor has all 10.0 V: $I = \\frac{10.0}{80 \\times 10^3} = 1.25 \\times 10^{-4}$ A."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A fault lasts 1.0 s. What voltage does the capacitor reach? Does the alarm sound?",
+   "rubric": [
+    {
+     "point": "3.9 V",
+     "accept": [
+      "10.0(1 − e^−0.5)"
+     ]
+    },
+    {
+     "point": "No, because that is below 6.5 V",
+     "accept": [
+      "does not reach the alarm level"
+     ]
+    }
+   ],
+   "sample": "$V = 10.0(1 - e^{-1.0/2.0}) = 10.0(1 - 0.607) = 3.9$ V. That is below 6.5 V, so the alarm stays silent.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "charging",
+      "args": [
+       10,
+       80000.0,
+       2.5e-05,
+       1
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "V",
+     "units": [
+      "volts"
+     ],
+     "mistakes": [
+      {
+       "from": {
+        "fn": "decaying",
+        "args": [
+         10,
+         80000.0,
+         2.5e-05,
+         1
+        ]
+       },
+       "why": "That is the voltage across the resistor. The capacitor has the rest."
+      },
+      {
+       "value": 5,
+       "why": "The voltage does not rise in a straight line."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "After how long does the alarm sound?",
+   "rubric": [
+    {
+     "point": "Sets 6.5 = 10.0(1 − e<sup>−<i>t</i>/2.0</sup>), so e<sup>−<i>t</i>/2.0</sup> = 0.35",
+     "accept": [
+      "solves for the exponential"
+     ]
+    },
+    {
+     "point": "2.1 s",
+     "accept": [
+      "2.0 ln(1/0.35)"
+     ]
+    }
+   ],
+   "sample": "$6.5 = 10.0(1 - e^{-t/2.0})$ gives $e^{-t/2.0} = 0.35$. Take the natural log: $t = -2.0\\ln(0.35) = 2.1$ s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           0.35
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "unit": "s",
+     "units": [
+      "sec",
+      "seconds"
+     ],
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             0.65
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "0.65 is the fraction reached. The exponential is what is left, 0.35."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The staff want the alarm to wait twice as long. An engineer can change the resistor or the source voltage. What should be done? Explain why the other choice is poor.",
+   "rubric": [
+    {
+     "point": "Use a 160 kΩ resistor: the time goes with <i>RC</i>",
+     "accept": [
+      "double the resistance"
+     ]
+    },
+    {
+     "point": "The voltage does not change the time constant",
+     "accept": [
+      "τ does not contain V"
+     ]
+    },
+    {
+     "point": "A lower source voltage would delay the alarm only by bringing 6.5 V closer to the final voltage, so small changes in the source would shift the time a lot",
+     "accept": [
+      "if the source falls below 6.5 V the alarm never sounds"
+     ]
+    }
+   ],
+   "sample": "Double the resistor to 160 kΩ. The time is a fixed number of time constants, and $\\tau = RC$ doubles. The source voltage is not in the time constant. A lower source would also delay the alarm, because 6.5 V would be a larger share of the final voltage, but the time would then depend strongly on the exact voltage. Below 6.5 V the alarm would never sound."
+  }
+ ]
+}
