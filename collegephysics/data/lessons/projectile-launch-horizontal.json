@@ -1,0 +1,71 @@
+{
+ "topic": "projectile-launch-horizontal",
+ "hook": "A fig slips from the mouth of a flying bat. Another falls from a branch at the same height, at the same moment. One travels 8 meters sideways and the other goes straight down. They hit the ground together.",
+ "prereq": [
+  {
+   "q": "How long does a stone take to fall 4.9 m from rest?",
+   "options": [
+    "1.0 s",
+    "0.5 s",
+    "2.0 s"
+   ],
+   "correct": 0,
+   "why": "½ × 9.80 m/s<sup>2</sup> × (1.0 s)<sup>2</sup> = 4.9 m.",
+   "review": "free-fall"
+  },
+  {
+   "q": "A velocity has components 3 m/s to the right and 4 m/s down. What is the speed?",
+   "options": [
+    "5 m/s",
+    "7 m/s",
+    "1 m/s"
+   ],
+   "correct": 0,
+   "why": "√(3<sup>2</sup> + 4<sup>2</sup>) = 5. Components at right angles do not simply add.",
+   "review": "vector-addition"
+  }
+ ],
+ "figure": {
+  "figure": "horizontal-launch-components",
+  "caption": "The level arrow keeps its length. The downward arrow grows evenly."
+ },
+ "chain": [
+  {
+   "cause": "Gravity pulls straight down",
+   "effect": "the horizontal velocity stays the same"
+  },
+  {
+   "cause": "The object starts with no vertical velocity",
+   "effect": "it falls exactly as if it had been dropped"
+  },
+  {
+   "cause": "The height is fixed",
+   "effect": "the time in the air is fixed too, whatever the launch speed"
+  },
+  {
+   "cause": "The object moves sideways during that time",
+   "effect": "the distance is speed times time"
+  }
+ ],
+ "ideas": [
+  "Write two lists, one for <i>x</i> and one for <i>y</i>. The time is the one thing they share.",
+  "The height gives the time: <i>t</i> = √(2<i>h</i>/<i>g</i>).",
+  "The time gives the distance: Δ<i>x</i> = <i>v</i><sub>0</sub><i>t</i>.",
+  "For the speed at impact, combine <i>v<sub>x</sub></i> and <i>v<sub>y</sub></i> with the Pythagorean theorem."
+ ],
+ "misconception": {
+  "wrong": "A ball thrown fast stays in the air longer than one thrown slowly from the same height.",
+  "right": "Thrown horizontally from the same height, both land at the same time. The fast one just lands farther away."
+ },
+ "check": [
+  "cph-projectile-launch-horizontal-1",
+  "cph-projectile-launch-horizontal-2",
+  "cph-projectile-launch-horizontal-3",
+  "cph-projectile-launch-horizontal-4",
+  "cph-projectile-launch-horizontal-6",
+  "cph-projectile-launch-horizontal-8",
+  "cph-projectile-launch-horizontal-12",
+  "cph-projectile-launch-horizontal-15"
+ ],
+ "summary": "A projectile does two things at once: steady motion across and free fall down. Launched horizontally, it starts with no vertical velocity, so the height alone sets the time of flight. Use that time to find the horizontal distance, and combine the two velocity components to find the speed."
+}

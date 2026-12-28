@@ -1,0 +1,935 @@
+{
+ "stimuli": {
+  "projectile-launch-horizontal-s1": {
+   "kind": "quantitative",
+   "title": "A bat loses a fig",
+   "text": "A fruit bat flies level at 6.50 m/s, 8.00 m above flat ground, when a fig slips from its mouth. Ignore the air.",
+   "invented": true,
+   "table": {
+    "caption": "The bat (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Velocity of the bat",
+      "6.50 m/s, level"
+     ],
+     [
+      "Height",
+      "8.00 m"
+     ]
+    ]
+   }
+  },
+  "projectile-launch-horizontal-s2": {
+   "kind": "quantitative",
+   "title": "Water from a level pipe",
+   "text": "Water leaves the end of a level pipe 1.10 m above the floor and lands 1.75 m from a point straight below the end. Ignore the air.",
+   "invented": true,
+   "table": {
+    "caption": "The stream (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Height of the pipe",
+      "1.10 m"
+     ],
+     [
+      "Horizontal distance",
+      "1.75 m"
+     ]
+    ]
+   }
+  },
+  "projectile-launch-horizontal-s3": {
+   "kind": "quantitative",
+   "title": "Testing a launcher",
+   "text": "A launcher shoots small balls horizontally from the same height at several speeds.",
+   "invented": true,
+   "table": {
+    "caption": "Landing points (invented data for practice)",
+    "cols": [
+     "Launch speed (m/s)",
+     "Horizontal distance (m)"
+    ],
+    "rows": [
+     [
+      "1.50",
+      "0.64"
+     ],
+     [
+      "3.00",
+      "1.29"
+     ],
+     [
+      "4.50",
+      "1.93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-projectile-launch-horizontal-1",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A projectile is launched horizontally. Ignore the air. What happens to its horizontal velocity?",
+   "options": [
+    "It stays the same until the object lands",
+    "It shrinks as the object falls",
+    "It grows as the object falls",
+    "It turns into vertical velocity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The acceleration is straight down, so just the vertical component changes.",
+    "options": [
+     "Right: gravity has no horizontal part, so nothing changes it.",
+     "That would need an acceleration against the motion. Without air there is none.",
+     "The vertical velocity grows. The horizontal one does not.",
+     "The two components do not trade with each other."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-2",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the fig take to reach the ground, in seconds?",
+   "stimulus": "projectile-launch-horizontal-s1",
+   "why": {
+    "correct": "Vertical part: it starts with $v_{0y} = 0$, so $t = \\sqrt{\\frac{2(8.00\\ \\text{m})}{9.80\\ \\text{m/s}^2}} = 1.28\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          8.0
+         ]
+        },
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.0204,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8.0,
+        6.5
+       ]
+      },
+      "why": "That divides a height by a horizontal speed. Keep the two directions apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-3",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does the fig travel horizontally before it lands, in meters?",
+   "stimulus": "projectile-launch-horizontal-s1",
+   "why": {
+    "correct": "Horizontal part: $\\Delta x = v_x t = (6.50\\ \\text{m/s})(1.28\\ \\text{s}) = 8.3\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.5,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            8.0
+           ]
+          },
+          9.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          9.8
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            8.0
+           ]
+          },
+          9.8
+         ]
+        }
+       ]
+      },
+      "why": "That is the height again. Use the level velocity and no acceleration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-4",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the fig move just before it lands, in m/s?",
+   "stimulus": "projectile-launch-horizontal-s1",
+   "why": {
+    "correct": "$v_y = \\sqrt{2gh} = 12.5\\ \\text{m/s}$ down and $v_x = 6.50\\ \\text{m/s}$. So $v = \\sqrt{(6.50\\ \\text{m/s})^2 + (12.5\\ \\text{m/s})^2} = 14.1\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          6.5,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          8.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          8.0
+         ]
+        }
+       ]
+      },
+      "why": "That is just the vertical component. Combine it with 6.50 m/s."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6.5,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              9.8
+             ]
+            },
+            8.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The two components are at right angles. Use the Pythagorean theorem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-5",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bat keeps flying level at 6.50 m/s. Where is it when the fig lands?",
+   "stimulus": "projectile-launch-horizontal-s1",
+   "options": [
+    "Ahead of the fig, since the fig lost its push",
+    "Straight above the fig",
+    "Behind the fig, since the fig fell faster",
+    "Above the point where it lost the fig"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seen from the bat, the fig falls straight down.",
+    "options": [
+     "Nothing slowed the fig sideways.",
+     "Right: both move 6.50 m to the side in each second.",
+     "Falling fast is a matter of the vertical part. Sideways they keep pace.",
+     "The bat did not stop."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-6",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the speed of the water as it leaves the pipe. Then give it in m/s.",
+   "stimulus": "projectile-launch-horizontal-s2",
+   "why": {
+    "correct": "A drop falls 1.10 m in $t = \\sqrt{\\frac{2(1.10\\ \\text{m})}{9.80\\ \\text{m/s}^2}} = 0.474\\ \\text{s}$, and in that time it goes 1.75 m sideways: $\\frac{1.75\\ \\text{m}}{0.474\\ \\text{s}} = 3.69\\ \\text{m/s}$."
+   },
+   "setup": {
+    "answer": "1.75 m / sqrt(2 * 1.10 m / (9.80 m/s^2))",
+    "mistakes": [
+     {
+      "expr": "sqrt(2 * 9.80 * 1.10)",
+      "why": "That is the vertical speed at the floor. The speed at the pipe is horizontal."
+     },
+     {
+      "expr": "1.75 * sqrt(2 * 1.10 / 9.80)",
+      "why": "Speed is distance divided by time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.75,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             1.1
+            ]
+           },
+           9.8
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-7",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pipe is raised to 4.40 m, and the water leaves at the same speed. How far does it land now, in meters?",
+   "stimulus": "projectile-launch-horizontal-s2",
+   "why": {
+    "correct": "The height is 4 times as large, so the fall takes $\\sqrt{4} = 2$ times as long. The water goes twice as far: 3.50 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.75,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.75,
+        4
+       ]
+      },
+      "why": "The time goes as the square root of the height."
+     },
+     {
+      "value": 1.75,
+      "why": "The fall now takes longer, so the water has more time to move sideways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-8",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The speed at the pipe is doubled, and the height stays at 1.10 m. What happens?",
+   "stimulus": "projectile-launch-horizontal-s2",
+   "options": [
+    "The water takes half the time to reach the floor",
+    "The water lands 4 times as far away",
+    "The water lands twice as far away after the same time",
+    "The water reaches the floor twice as fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Height sets the time. Speed and time together set the distance.",
+    "options": [
+     "The time comes from the height alone.",
+     "The distance is proportional to the speed, not to its square.",
+     "Right: same fall, twice the horizontal speed.",
+     "Its vertical speed there has not changed, so the total less than doubles."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-9",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fall time do the data show, in seconds?",
+   "stimulus": "projectile-launch-horizontal-s3",
+   "why": {
+    "correct": "Horizontally $t = \\frac{\\Delta x}{v_x}$: $\\frac{1.93\\ \\text{m}}{4.50\\ \\text{m/s}} = 0.43\\ \\text{s}$. The other rows give the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.93,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.5,
+        1.93
+       ]
+      },
+      "why": "That is upside down. Time is distance divided by speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-10",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From what height were the balls launched, in meters?",
+   "stimulus": "projectile-launch-horizontal-s3",
+   "why": {
+    "correct": "$h = \\frac{1}{2}gt^2 = \\frac{1}{2}(9.80\\ \\text{m/s}^2)(0.429\\ \\text{s})^2 = 0.90\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        9.8
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.93,
+          4.5
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1.93,
+            4.5
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "You left out the factor ½ in front of <i>g</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-11",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light foam balls of the same size replace the steel ones. At 4.50 m/s they land at 1.70 m. What is the best explanation?",
+   "stimulus": "projectile-launch-horizontal-s3",
+   "options": [
+    "Foam balls are lighter, so gravity gives them a smaller acceleration",
+    "Foam balls leave the launcher at a steeper angle",
+    "The height was smaller for the foam balls",
+    "Air resistance slows the light balls sideways as they fly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The simple model leaves out the air. It works for small, dense, slow objects.",
+    "options": [
+     "Without air, mass does not matter.",
+     "The launcher is level for both kinds.",
+     "Nothing about the setup was changed except the balls.",
+     "Right: the same push of the air changes the motion of a light ball far more."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-12",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One ball is dropped. At the same moment another is thrown horizontally from the same height. Ignore the air. Which statements are right? Select all that apply.",
+   "options": [
+    "They reach the ground at the same time",
+    "They reach the ground with the same speed",
+    "They have the same vertical velocity at each moment",
+    "They have the same displacement when they land"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Compare the vertical parts first, then the horizontal parts.",
+    "options": [
+     "Right: both start with no vertical velocity and have the same acceleration.",
+     "The thrown ball also has its horizontal velocity, so it is faster.",
+     "Right: the vertical motions are identical.",
+     "The thrown one has also moved sideways."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-13",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A stunt rider leaves a level roof and must land on a roof that is 3.2 m lower and 11 m away. What is the smallest speed that will do, in m/s? Ignore the air.",
+   "why": {
+    "correct": "The fall of 3.2 m takes $\\sqrt{\\frac{2(3.2\\ \\text{m})}{9.80\\ \\text{m/s}^2}} = 0.81\\ \\text{s}$. The rider must cover 11 m in that time: $\\frac{11\\ \\text{m}}{0.81\\ \\text{s}} = 14\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.2
+           ]
+          },
+          9.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.0315,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          3.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the vertical speed after the fall. The question is about the level speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-14",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drop leaves a sprinkler horizontally at 3.0 m/s. At what angle below the horizontal does it move 0.50 s later, in degrees? Ignore the air.",
+   "why": {
+    "correct": "$v_y = gt = 4.9\\ \\text{m/s}$ down and $v_x = 3.0\\ \\text{m/s}$, so $\\theta = \\arctan\\frac{4.9}{3.0} = 59^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          0.5
+         ]
+        },
+        3.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3.0,
+          {
+           "fn": "mul",
+           "args": [
+            9.8,
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the vertical. The horizontal component is next to the angle you want."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-15",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dart leaves the hand level at 18 m/s. The board is 2.37 m away. How many centimeters does the dart drop on the way? Ignore the air.",
+   "why": {
+    "correct": "The flight takes $\\frac{2.37\\ \\text{m}}{18\\ \\text{m/s}} = 0.132\\ \\text{s}$. In that time it falls $\\frac{1}{2}(9.80\\ \\text{m/s}^2)(0.132\\ \\text{s})^2 = 0.085\\ \\text{m} = 8.5\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          0.5
+         ]
+        },
+        9.8
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.37,
+          18
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          9.8
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2.37,
+            18
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. There are 100 cm in 1 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-16",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four stones are launched horizontally over level ground. Which one is in the air longest? Ignore the air.",
+   "options": [
+    "12 m/s from a height of 5 m",
+    "6 m/s from a height of 10 m",
+    "2 m/s from a height of 15 m",
+    "9 m/s from a height of 12 m"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rank by height for the time. Rank by speed × time for the distance.",
+    "options": [
+     "The high speed takes it far, but it falls just 5 m.",
+     "It falls 10 m. Another one falls farther.",
+     "Right: the time comes from the height alone.",
+     "It falls 12 m. Another one falls farther."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-launch-horizontal-17",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-launch-horizontal",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A marble rolls off a level shelf. Complete the statement about its flight, with the air ignored.",
+   "why": {
+    "correct": "Steady motion across and free fall down, at the same time."
+   },
+   "specific": {
+    "frame": "Its horizontal acceleration is ___, its vertical acceleration is ___, and its path is ___.",
+    "slots": {
+     "a": {
+      "label": "Horizontal",
+      "options": [
+       "zero",
+       "<i>g</i>",
+       "its launch speed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gravity points straight down. It has no horizontal part.",
+       "2": "A speed is not an acceleration."
+      }
+     },
+     "b": {
+      "label": "Vertical",
+      "options": [
+       "<i>g</i> downward",
+       "zero at first, then growing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The acceleration has its full value from the first instant. The velocity is what starts from zero."
+      }
+     },
+     "c": {
+      "label": "Path",
+      "options": [
+       "a parabola",
+       "a straight slanted line",
+       "level at first, then straight down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would need a steady vertical velocity.",
+       "2": "The horizontal motion never stops during the flight."
+      }
+     }
+    },
+    "model": "Its horizontal acceleration is zero, its vertical acceleration is <i>g</i> downward, and its path is a parabola."
+   }
+  }
+ ]
+}

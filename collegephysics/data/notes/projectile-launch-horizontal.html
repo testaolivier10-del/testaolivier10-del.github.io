@@ -1,0 +1,55 @@
+<p>A fruit bat flies level through the dark, 8 m above the ground, and loses its fig. Where will the fig land? Not straight below the point where it slipped. At that moment it was moving forward with the bat, and nothing takes this motion away. So it moves forward and falls, both at once.</p>
+
+<h2>Two motions that do not disturb each other</h2>
+<p>Once an object has been let go and only gravity acts on it, we call it a <b>projectile</b>. Its path through space is its <b>trajectory</b>. Set <i>x</i> level, in the direction of the launch, and <i>y</i> up.</p>
+<p>Gravity gives an acceleration that points straight down. It has no <i>x</i> component. So the two directions follow different rules:</p>
+<table class="compare">
+<thead><tr><th></th><th>Horizontal, <i>x</i></th><th>Vertical, <i>y</i></th></tr></thead>
+<tbody>
+<tr><th>Acceleration</th><td>0</td><td>−<i>g</i></td></tr>
+<tr><th>Velocity</th><td>stays the same</td><td>changes by −9.80 m/s in each second</td></tr>
+<tr><th>Which equations?</th><td>$\Delta x = v_xt$</td><td>all the free fall equations</td></tr>
+<tr><th>What they share</th><td colspan="2">the time <i>t</i></td></tr>
+</tbody>
+</table>
+<figure id="fig-launch" data-fig="horizontal-launch-components"><figcaption>A ball that leaves a ledge at 8.0 m/s. Dashed arrows are the components of the velocity, solid arrows the velocity itself.</figcaption></figure>
+<p>Follow the dashed arrows in the figure. The level one never changes. The downward one grows by the same amount in each step. The velocity, their sum, turns downward and gets longer.</p>
+
+<h2>A horizontal launch</h2>
+<p>In a <b>horizontal launch</b> the starting velocity is level. It has no vertical part: $v_{0y} = 0$. So vertically the object behaves like one that was simply dropped. For a fall through a height <i>h</i>:</p>
+<p>$$t = \sqrt{\frac{2h}{g}} \qquad \Delta x = v_0t$$</p>
+<p>The launch speed does not appear in the first formula. Throw harder and the object goes farther, but it does not stay up longer.</p>
+<div class="worked">
+<p><b>Worked problem: an airdrop.</b> A plane flies level at 55.0 m/s, 120 m above the snow, and releases a crate of supplies. Ignore the air. (a) How long does the crate fall? (b) How far ahead of the target must it be released? (c) How fast does it hit the snow, and at what angle?</p>
+<p><b>Lists.</b> <i>x</i>: $v_x = 55.0\ \text{m/s}$, constant. <i>y</i>: $v_{0y} = 0$, $\Delta y = -120\ \text{m}$, $a = -9.80\ \text{m/s}^2$.</p>
+<p><b>(a) From <i>y</i>:</b> $t = \sqrt{\frac{2(120\ \text{m})}{9.80\ \text{m/s}^2}} = 4.95\ \text{s}$.</p>
+<p><b>(b) From <i>x</i>:</b> $\Delta x = (55.0\ \text{m/s})(4.95\ \text{s}) = 272\ \text{m}$.</p>
+<p><b>(c)</b> $v_y = -gt = -48.5\ \text{m/s}$. The speed is $\sqrt{(55.0\ \text{m/s})^2 + (48.5\ \text{m/s})^2} = 73.3\ \text{m/s}$, at $\arctan\frac{48.5}{55.0} = 41^\circ$ below the horizontal.</p>
+<p><b>Check:</b> the crate and the plane share the same horizontal velocity, so the plane is right above the crate when it lands. A real crate meets so much air that it falls short, and it needs a parachute.</p>
+</div>
+
+<h2>Working backward from the landing point</h2>
+<p>If you can measure where something landed, you can find how fast it was launched. Investigators use this for cars that leave a road, and biologists for seeds that shoot out of a pod.</p>
+<div class="worked">
+<p><b>Worked problem: an exploding pod.</b> A pod 0.62 m above the ground shoots a seed out horizontally. The seed lands 2.4 m away. How fast did it leave?</p>
+<p><b>1. Time from the height:</b> $t = \sqrt{\frac{2(0.62\ \text{m})}{9.80\ \text{m/s}^2}} = 0.356\ \text{s}$.</p>
+<p><b>2. Speed from the distance:</b> $v_0 = \frac{2.4\ \text{m}}{0.356\ \text{s}} = 6.7\ \text{m/s}$.</p>
+<p><b>3. Is the model fair?</b> A small, light seed is slowed by the air. So the real launch speed was higher than 6.7 m/s.</p>
+</div>
+
+<h2>What changes what</h2>
+<ul>
+<li>Twice the launch speed, same height: same time, twice the distance.</li>
+<li>Four times the height, same speed: twice the time, twice the distance.</li>
+<li>Twice the mass: no change at all, as long as the air can be ignored.</li>
+</ul>
+<p>The path is a parabola. Put $t = \frac{\Delta x}{v_0}$ into the vertical equation, and the drop turns out to be proportional to the square of the horizontal distance. Twice as far out, the object has fallen four times as much.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the launch speed in the vertical list.</b> A level velocity has no vertical part.</li>
+<li><b>Using <i>g</i> in the horizontal list.</b></li>
+<li><b>Dividing the height by the launch speed.</b> That mixes the two directions.</li>
+<li><b>Giving <i>v<sub>y</sub></i> as "the speed at impact".</b> Combine both components.</li>
+<li><b>Thinking that the object must first run out of forward motion before it falls.</b> It starts to fall at once.</li>
+</ul>
