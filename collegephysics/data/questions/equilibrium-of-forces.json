@@ -34,7 +34,7 @@
   "equilibrium-of-forces-s2": {
    "kind": "visual",
    "title": "Three forces on a kneecap",
-   "text": "The knee is partly bent and still. The thigh muscle pulls the kneecap up and back, and the tendon to the shin pulls it down. In this simple model both pull with 800 N. The end of the thigh bone pushes the kneecap forward. Take forward as +x and up as +y, and ignore the small weight of the kneecap.",
+   "text": "The knee is partly bent and still. The thigh muscle pulls the kneecap up and back, and the tendon to the shin pulls it down. In this simple model the muscle pulls with 900 N and the tendon with 700 N. The end of the thigh bone pushes the kneecap forward. Take forward as +x and up as +y, and ignore the small weight of the kneecap.",
    "invented": true,
    "figure": "equilibrium-of-forces-kneecap"
   },
@@ -285,13 +285,13 @@
    "q": "What is the x component of the muscle's pull, in N? Include the sign.",
    "stimulus": "equilibrium-of-forces-s2",
    "why": {
-    "correct": "The pull points back and up, 30° above the horizontal: $F_x = -(800\\text{ N})\\cos 30° = -693\\text{ N}$."
+    "correct": "The pull points back and up, 30° above the horizontal: $F_x = -(900\\text{ N})\\cos 30° = -779\\text{ N}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      -800,
+      -900,
       {
        "fn": "cos",
        "args": [
@@ -302,14 +302,13 @@
     },
     "prob": false,
     "unit": "N",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        800,
+        900,
         {
          "fn": "cos",
          "args": [
@@ -324,7 +323,7 @@
       "from": {
        "fn": "mul",
        "args": [
-        -800,
+        -900,
         {
          "fn": "sin",
          "args": [
@@ -335,7 +334,8 @@
       },
       "why": "The angle is measured from the horizontal, so x takes the cosine."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -349,22 +349,74 @@
    "q": "How large is the push of the thigh bone, in N?",
    "stimulus": "equilibrium-of-forces-s2",
    "why": {
-    "correct": "Add the two pulls. x: $-800\\cos 30° - 800\\sin 10° = -693 - 139 = -832\\text{ N}$. y: $800\\sin 30° - 800\\cos 10° = 400 - 788 = -388\\text{ N}$. The bone must supply $+832$ and $+388$: $\\sqrt{832^2 + 388^2} = 918\\text{ N}$."
+    "correct": "Add the two pulls. x: $-900\\cos 30° - 700\\sin 10° = -779 - 122 = -901\\text{ N}$. y: $900\\sin 30° - 700\\cos 10° = 450 - 689 = -239\\text{ N}$. The bone must supply $+901$ and $+239$: $\\sqrt{901^2 + 239^2} = 932\\text{ N}$."
    },
    "numeric": {
     "from": {
-     "fn": "lawSum",
+     "fn": "hyp",
      "args": [
-      800,
-      150,
-      800,
-      260,
-      "size"
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          900,
+          {
+           "fn": "cos",
+           "args": [
+            30
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          700,
+          {
+           "fn": "sin",
+           "args": [
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          900,
+          {
+           "fn": "sin",
+           "args": [
+            30
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          700,
+          {
+           "fn": "cos",
+           "args": [
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      }
      ]
     },
     "prob": false,
     "unit": "N",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
@@ -372,25 +424,21 @@
       "why": "The two pulls are not in the same direction, so their sizes do not simply add."
      },
      {
-      "value": 0,
-      "why": "The two pulls have the same size, but they are not opposite."
+      "value": 200,
+      "why": "The two pulls are not opposite, so you cannot just subtract their sizes."
      },
      {
       "from": {
-       "fn": "mul",
+       "fn": "hyp",
        "args": [
-        800,
-        {
-         "fn": "sqrt",
-         "args": [
-          2
-         ]
-        }
+        900,
+        700
        ]
       },
       "why": "That would be right if the two pulls were at right angles. Here they are 110° apart."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -404,7 +452,7 @@
    "q": "At what angle above the forward horizontal does the bone push, in degrees?",
    "stimulus": "equilibrium-of-forces-s2",
    "why": {
-    "correct": "$\\theta = \\tan^{-1}\\left(\\frac{388}{832}\\right) = 25°$. This is halfway between the two pulls, turned around, as it should be for two equal pulls."
+    "correct": "$\\theta = \\tan^{-1}\\left(\\frac{239}{901}\\right) = 14.9°$. The stronger pull counts more, so the push is closer to the line of the muscle than to the line of the tendon."
    },
    "numeric": {
     "from": {
@@ -419,7 +467,7 @@
           {
            "fn": "mul",
            "args": [
-            800,
+            700,
             {
              "fn": "cos",
              "args": [
@@ -428,7 +476,18 @@
             }
            ]
           },
-          400
+          {
+           "fn": "mul",
+           "args": [
+            900,
+            {
+             "fn": "sin",
+             "args": [
+              30
+             ]
+            }
+           ]
+          }
          ]
         },
         {
@@ -437,7 +496,7 @@
           {
            "fn": "mul",
            "args": [
-            800,
+            900,
             {
              "fn": "cos",
              "args": [
@@ -449,7 +508,7 @@
           {
            "fn": "mul",
            "args": [
-            800,
+            700,
             {
              "fn": "sin",
              "args": [
@@ -466,18 +525,164 @@
     },
     "prob": false,
     "unit": "°",
-    "tol": 0.6,
     "askUnit": false,
     "mistakes": [
      {
-      "value": 65,
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "atan",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                700,
+                {
+                 "fn": "cos",
+                 "args": [
+                  10
+                 ]
+                }
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                900,
+                {
+                 "fn": "sin",
+                 "args": [
+                  30
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                900,
+                {
+                 "fn": "cos",
+                 "args": [
+                  30
+                 ]
+                }
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                700,
+                {
+                 "fn": "sin",
+                 "args": [
+                  10
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
       "why": "That is the angle from the vertical."
      },
      {
-      "value": 205,
+      "from": {
+       "fn": "add",
+       "args": [
+        180,
+        {
+         "fn": "atan",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                700,
+                {
+                 "fn": "cos",
+                 "args": [
+                  10
+                 ]
+                }
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                900,
+                {
+                 "fn": "sin",
+                 "args": [
+                  30
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                900,
+                {
+                 "fn": "cos",
+                 "args": [
+                  30
+                 ]
+                }
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                700,
+                {
+                 "fn": "sin",
+                 "args": [
+                  10
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
       "why": "That is the direction of the sum of the two pulls. The bone pushes the other way."
      }
-    ]
+    ],
+    "tol": 0.6
    }
   },
   {
@@ -488,11 +693,11 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The leg straightens until the two pulls point in nearly opposite directions, still 800 N each. What happens to the push of the thigh bone?",
+   "q": "The leg straightens until the two pulls point in nearly opposite directions, with the same sizes as before. What happens to the push of the thigh bone?",
    "stimulus": "equilibrium-of-forces-s2",
    "options": [
-    "It becomes very small",
-    "It stays near 918 N",
+    "It falls to about 200 N",
+    "It stays near 932 N",
     "It reverses and pulls the kneecap back",
     "It rises to about 1600 N"
    ],
@@ -500,9 +705,9 @@
    "why": {
     "correct": "A deeper bend turns the two pulls toward each other and makes the force on the joint larger. That is one reason deep squats load the kneecap more.",
     "options": [
-     "Right: two equal and opposite pulls nearly cancel, so little is left to balance.",
+     "Right: opposite pulls subtract, so only 900 N − 700 N is left to balance.",
      "The sizes stay the same, but the directions change, and so does their sum.",
-     "The bone can push but it cannot pull. Here it needs to do hardly anything.",
+     "The bone can push but it cannot pull.",
      "That would need the two pulls to point the same way."
     ]
    }

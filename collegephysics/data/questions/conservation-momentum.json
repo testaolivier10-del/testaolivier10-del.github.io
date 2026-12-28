@@ -601,40 +601,62 @@
    "practice": "4",
    "level": "apply",
    "diff": 3,
-   "q": "With each beat the heart throws about 0.070 kg of blood toward the head at about 0.50 m/s. A person of 70 kg lies on a very light table that floats on air. How fast do the body and the table recoil, in mm/s? (Take the moving body as 70 kg.)",
+   "q": "A drone hovers at rest in still air and fires a 0.150 kg dart that carries a light rescue line. The dart leaves level. Without the dart, the drone has a mass of 2.40 kg. A camera shows it moving backward at 1.30 m/s just after the shot. How fast does the dart leave, in m/s?",
    "why": {
-    "correct": "$(0.070\\text{ kg})(0.50\\text{ m/s}) = (70\\text{ kg})v$, so $v = 5.0 \\times 10^{-4}\\text{ m/s} = 0.50\\text{ mm/s}$. Sensitive tables can record this motion."
+    "correct": "Before the shot the total is 0. Afterward the two momenta are equal in size: $(0.150\\text{ kg})v = (2.40\\text{ kg})(1.30\\text{ m/s})$, so $v = \\frac{3.12\\text{ kg·m/s}}{0.150\\text{ kg}} = 20.8\\text{ m/s}$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      1000,
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        0.035,
-        70
+        2.4,
+        1.3
        ]
-      }
+      },
+      0.15
      ]
     },
     "prob": false,
-    "unit": "mm/s",
-    "rel": 0.02,
+    "unit": "m/s",
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        0.035,
-        70
+        {
+         "fn": "mul",
+         "args": [
+          0.15,
+          1.3
+         ]
+        },
+        2.4
        ]
       },
-      "why": "That is in m/s. Multiply by 1000."
+      "why": "That is upside down. The lighter object is the faster one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.55,
+          1.3
+         ]
+        },
+        0.15
+       ]
+      },
+      "why": "The dart has left, so it does not count with the mass that moves backward."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

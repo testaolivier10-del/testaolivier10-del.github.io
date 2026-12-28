@@ -598,32 +598,62 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Two skaters stand 6.00 m apart on smooth ice and hold a rope. One has a mass of 50.0 kg and the other 75.0 kg. They pull until they meet. How far does the lighter one move, in m?",
+   "q": "Two skaters stand 6.00 m apart on smooth ice and hold a rope. The first has a mass of 50.0 kg. They pull until they meet, 3.60 m from where the first one stood. What is the mass of the second skater, in kg?",
    "why": {
-    "correct": "No outside force acts along the ice, so the center of mass stays put. It is $\\frac{(75.0)(6.00\\text{ m})}{125} = 3.60\\text{ m}$ from the lighter skater. They meet there."
+    "correct": "No outside force acts along the ice, so the center of mass stays put, and they meet there. The first moved 3.60 m and the second $6.00 - 3.60 = 2.40\\text{ m}$. The two sides balance: $(50.0\\text{ kg})(3.60\\text{ m}) = m(2.40\\text{ m})$, so $m = 75.0\\text{ kg}$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      6,
-      0.6
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        3.6
+       ]
+      },
+      2.4
      ]
     },
     "prob": false,
-    "unit": "m",
-    "rel": 0.02,
+    "unit": "kg",
     "askUnit": false,
     "mistakes": [
      {
-      "value": 3,
-      "why": "They meet at the center of mass, not in the middle."
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          2.4
+         ]
+        },
+        3.6
+       ]
+      },
+      "why": "That is upside down. The skater who moved less has more mass."
      },
      {
-      "value": 2.4,
-      "why": "That is how far the heavier one moves."
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          6
+         ]
+        },
+        3.6
+       ]
+      },
+      "why": "The second skater moved 2.40 m, not the whole 6.00 m."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

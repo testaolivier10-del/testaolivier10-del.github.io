@@ -689,30 +689,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A gibbon with a mass of 6.00 kg swings from a branch by one arm. Its body moves on a circle with a radius of 0.900 m and passes the lowest point at 3.80 m/s. How hard does the arm pull at that moment, in N?",
+   "q": "Sensors in the ropes of a trapeze read 620 N in total while an acrobat hangs at rest. During a swing they read 1480 N at the lowest point. The body moves on a circle with a radius of 5.20 m. How fast does it move at that point, in m/s? (Ignore the mass of the trapeze.)",
    "why": {
-    "correct": "The center is above: $F_T - mg = \\frac{mv^2}{r}$. $F_T = (6.00\\text{ kg})\\left(9.80\\text{ m/s}^2 + \\frac{(3.80\\text{ m/s})^2}{0.900\\text{ m}}\\right) = 58.8\\text{ N} + 96.3\\text{ N} = 155\\text{ N}$."
+    "correct": "At rest the ropes balance the weight, so $m = \\frac{620\\text{ N}}{9.80\\text{ m/s}^2} = 63.3\\text{ kg}$. At the lowest point the center is above: $F_T - mg = \\frac{mv^2}{r}$. The net force is $1480\\text{ N} - 620\\text{ N} = 860\\text{ N}$, so $v = \\sqrt{\\frac{(860\\text{ N})(5.20\\text{ m})}{63.3\\text{ kg}}} = 8.41\\text{ m/s}$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sqrt",
      "args": [
-      6,
       {
-       "fn": "add",
+       "fn": "div",
        "args": [
-        9.8,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1480,
+            620
+           ]
+          },
+          5.2
+         ]
+        },
         {
          "fn": "div",
          "args": [
-          {
-           "fn": "mul",
-           "args": [
-            3.8,
-            3.8
-           ]
-          },
-          0.9
+          620,
+          9.8
          ]
         }
        ]
@@ -720,32 +725,66 @@
      ]
     },
     "prob": false,
-    "unit": "N",
-    "rel": 0.02,
+    "unit": "m/s",
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "sqrt",
        "args": [
-        6,
-        9.8
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1480,
+            5.2
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            620,
+            9.8
+           ]
+          }
+         ]
+        }
        ]
       },
-      "why": "That is the pull when it hangs at rest. Moving on a circle takes more."
+      "why": "That uses the whole pull of the ropes. Part of it balances the weight. Subtract 620 N first."
      },
      {
       "from": {
-       "fn": "centripetal",
+       "fn": "div",
        "args": [
-        6,
-        3.8,
-        0.9
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1480,
+            620
+           ]
+          },
+          5.2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          620,
+          9.8
+         ]
+        }
        ]
       },
-      "why": "That is the net force. The arm must also hold up the weight."
+      "why": "That is the speed squared. Take the square root."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

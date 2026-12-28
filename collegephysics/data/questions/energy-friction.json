@@ -76,69 +76,128 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much mechanical energy turns into thermal energy, in J?",
+   "q": "What percent of the mechanical energy at the top becomes thermal energy on the way down?",
    "stimulus": "energy-friction-s1",
    "why": {
-    "correct": "Before: $mgh = (22.0\\text{ kg})(9.80\\text{ m/s}^2)(2.40\\text{ m}) = 517\\text{ J}$. After: $\\frac{1}{2}(22.0\\text{ kg})(3.80\\text{ m/s})^2 = 159\\text{ J}$. The difference is 359 J."
+    "correct": "At the top: $mgh = (22.0\\text{ kg})(9.80\\text{ m/s}^2)(2.40\\text{ m}) = 517\\text{ J}$. At the bottom: $\\frac{1}{2}(22.0\\text{ kg})(3.80\\text{ m/s})^2 = 159\\text{ J}$. The other 359 J became thermal energy: $\\frac{359}{517} = 69\\%$. The mass cancels, so a child of any mass with this speed gives the same percent."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "mul",
      "args": [
+      100,
       {
-       "fn": "pe",
+       "fn": "sub",
        "args": [
-        22,
-        2.4
-       ]
-      },
-      {
-       "fn": "ke",
-       "args": [
-        22,
-        3.8
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            3.8,
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              9.8
+             ]
+            },
+            2.4
+           ]
+          }
+         ]
+        }
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "J",
-    "rel": 0.02,
+    "unit": "%",
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "pe",
-       "args": [
-        22,
-        2.4
-       ]
-      },
-      "why": "That is all the energy at the start. Some of it is still there as motion."
-     },
-     {
-      "from": {
-       "fn": "add",
+       "fn": "div",
        "args": [
         {
-         "fn": "pe",
+         "fn": "mul",
          "args": [
-          22,
-          2.4
+          100,
+          {
+           "fn": "pow",
+           "args": [
+            3.8,
+            2
+           ]
+          }
          ]
         },
         {
-         "fn": "ke",
+         "fn": "mul",
          "args": [
-          22,
-          3.8
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          2.4
          ]
         }
        ]
       },
-      "why": "The kinetic energy at the bottom came out of the potential energy. Subtract it."
+      "why": "That is the share that is still motion at the bottom."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            3.8,
+            {
+             "fn": "sqrt",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  9.8
+                 ]
+                },
+                2.4
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That compares speeds. Energy goes as the square of the speed."
      }
-    ]
+    ],
+    "tol": 1.2
    }
   },
   {

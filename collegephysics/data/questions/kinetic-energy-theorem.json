@@ -186,55 +186,38 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "How fast would the arrow have to fly to have as much kinetic energy as the sprinter, in m/s?",
+   "q": "The whale speeds up until its kinetic energy is twice the cruising value. How fast does it swim then, in m/s?",
    "stimulus": "kinetic-energy-theorem-s1",
    "why": {
-    "correct": "$v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(4000\\text{ J})}{0.0250\\text{ kg}}} = 566\\text{ m/s}$, faster than sound in air."
+    "correct": "$K$ goes as $v^2$, so $v$ goes as $\\sqrt{K}$. Twice the energy takes $\\sqrt{2}$ times the speed: $1.414(2.00\\text{ m/s}) = 2.83\\text{ m/s}$. The mass is not needed."
    },
    "numeric": {
     "from": {
-     "fn": "sqrt",
+     "fn": "mul",
      "args": [
+      2,
       {
-       "fn": "div",
+       "fn": "sqrt",
        "args": [
-        8000,
-        0.025
+        2
        ]
       }
      ]
     },
     "prob": false,
     "unit": "m/s",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
-      "from": {
-       "fn": "sqrt",
-       "args": [
-        {
-         "fn": "div",
-         "args": [
-          4000,
-          0.025
-         ]
-        }
-       ]
-      },
-      "why": "Solve ½mv² = K for v: the 2 moves to the top."
+      "value": 4,
+      "why": "Twice the speed would give four times the kinetic energy."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        8000,
-        0.025
-       ]
-      },
-      "why": "That is the speed squared."
+      "value": 8,
+      "why": "The energy goes as the square of the speed. Take a square root, do not square."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

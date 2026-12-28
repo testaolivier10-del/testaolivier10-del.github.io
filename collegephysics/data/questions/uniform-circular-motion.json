@@ -529,51 +529,67 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "The falcon can stand an acceleration of 5.0 times g. What is the smallest radius it can turn in at 40.0 m/s, in m?",
+   "q": "Suppose the falcon can stand an acceleration of 5.0 times g. How fast could it fly around the tight turn of the swallow, in m/s?",
    "stimulus": "uniform-circular-motion-s3",
    "why": {
-    "correct": "$r = \\frac{v^2}{a_c} = \\frac{(40.0\\text{ m/s})^2}{5.0(9.80\\text{ m/s}^2)} = 32.7\\text{ m}$."
+    "correct": "The turn of the swallow has a radius of 4.00 m. $a_c = \\frac{v^2}{r}$, so $v = \\sqrt{a_c r} = \\sqrt{5.0(9.80\\text{ m/s}^2)(4.00\\text{ m})} = 14.0\\text{ m/s}$. That is about a third of its speed in the table."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sqrt",
      "args": [
-      1600,
       {
        "fn": "mul",
        "args": [
-        5,
-        9.8
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          9.8
+         ]
+        },
+        4
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "m",
-    "rel": 0.02,
+    "unit": "m/s",
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "sqrt",
        "args": [
-        1600,
-        5
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          4
+         ]
+        }
        ]
       },
       "why": "5.0 times g is 49 m/s², not 5.0 m/s²."
      },
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        40,
-        49
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          9.8
+         ]
+        },
+        4
        ]
       },
-      "why": "The speed is squared."
+      "why": "That is the speed squared. Take the square root."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

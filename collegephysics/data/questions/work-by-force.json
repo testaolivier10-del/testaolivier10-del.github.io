@@ -38,10 +38,10 @@
   },
   "work-by-force-s2": {
    "kind": "visual",
-   "title": "Drawing a compound bow",
-   "text": "A compound bow has wheels that change the force as the string is drawn. The graph shows the force of the hand along the motion.",
+   "title": "One pull on a rowing machine",
+   "text": "A person pulls the handle of a rowing machine through 1.25 m. The graph shows the force of the hands along the motion.",
    "invented": true,
-   "figure": "work-by-force-bow"
+   "figure": "work-by-force-rowing"
   },
   "work-by-force-s3": {
    "kind": "quantitative",
@@ -296,30 +296,35 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "How much work does the hand do in part 1, from 0 to 0.20 m, in J?",
+   "q": "How much work do the hands do in part 1, from 0 to 0.50 m, in J?",
    "stimulus": "work-by-force-s2",
    "why": {
-    "correct": "The area of the triangle is $\\frac{1}{2}(0.20\\text{ m})(160\\text{ N}) = 16\\text{ J}$."
+    "correct": "The area of the triangle is $\\frac{1}{2}(0.50\\text{ m})(600\\text{ N}) = 150\\text{ J}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      0.5,
-      0.2,
-      160
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.5
+       ]
+      },
+      600
      ]
     },
     "prob": false,
     "unit": "J",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
-      "value": 32,
+      "value": 300,
       "why": "That is the area of a rectangle. The force starts at zero, so take half."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -330,53 +335,69 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "How much work does the hand do over the whole draw, in J?",
+   "q": "How much work do the hands do over the whole pull, in J?",
    "stimulus": "work-by-force-s2",
    "why": {
-    "correct": "Part 1: 16 J. Part 2: $(160\\text{ N})(0.30\\text{ m}) = 48\\text{ J}$. Part 3: the average force is $\\frac{160 + 60}{2} = 110\\text{ N}$ over 0.15 m, which gives 16.5 J. The total is 80.5 J."
+    "correct": "Part 1: 150 J. Part 2: the average force is $\\frac{600 + 120}{2} = 360\\text{ N}$ over 0.75 m, which gives 270 J. The total is 420 J."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      16,
-      48,
+      150,
       {
        "fn": "mul",
        "args": [
-        0.5,
-        0.15,
-        220
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.75
+         ]
+        },
+        720
        ]
       }
      ]
     },
     "prob": false,
     "unit": "J",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        160,
-        0.65
+        600,
+        1.25
        ]
       },
-      "why": "That uses 160 N all the way. The force is smaller at both ends."
+      "why": "That uses 600 N all the way. The force is smaller at every other point."
      },
      {
       "from": {
-       "fn": "mul",
+       "fn": "add",
        "args": [
-        60,
-        0.65
+        150,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            0.75
+           ]
+          },
+          600
+         ]
+        }
        ]
       },
-      "why": "That uses just the force at the end."
+      "why": "Part 2 is not a triangle. The force ends at 120 N, not at zero."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -387,22 +408,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What steady force would do the same work over the same 0.65 m, in N?",
+   "q": "What steady force would do the same work over the same 1.25 m, in N?",
    "stimulus": "work-by-force-s2",
    "why": {
-    "correct": "$F = \\frac{W}{d} = \\frac{80.5\\text{ J}}{0.65\\text{ m}} = 124\\text{ N}$. This is the average force over the distance."
+    "correct": "$F = \\frac{W}{d} = \\frac{420\\text{ J}}{1.25\\text{ m}} = 336\\text{ N}$. This is the average force over the distance."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      80.5,
-      0.65
+      420,
+      1.25
      ]
     },
     "prob": false,
     "unit": "N",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
@@ -412,21 +432,27 @@
         {
          "fn": "add",
          "args": [
-          0,
-          160,
-          60
+          {
+           "fn": "add",
+           "args": [
+            0,
+            600
+           ]
+          },
+          120
          ]
         },
         3
        ]
       },
-      "why": "You averaged three readings. The force stays at 160 N for a longer stretch, so weigh by distance: use the area."
+      "why": "You averaged three readings. The force is large over most of the distance, so weigh by distance: use the area."
      },
      {
-      "value": 110,
-      "why": "That is the average in part 3 alone."
+      "value": 360,
+      "why": "That is the average in part 2 alone."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -442,8 +468,8 @@
    "options": [
     "The force points against the motion, and its work is negative",
     "The force has a size below zero",
-    "The hand has let go of the string",
-    "The string moves with a negative speed"
+    "The hands have let go of the handle",
+    "The handle moves with a negative speed"
    ],
    "correct": 0,
    "why": {

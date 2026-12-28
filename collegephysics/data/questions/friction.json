@@ -3,7 +3,7 @@
   "friction-s1": {
    "kind": "quantitative",
    "title": "A cart with its wheels locked",
-   "text": "A 45.0 kg linen cart stands on a level hospital floor with its wheels locked. A worker pushes horizontally, a little harder each time. The friction is worked out from a force sensor and the motion.",
+   "text": "A 52.0 kg linen cart stands on a level hospital floor with its wheels locked. A worker pushes horizontally, a little harder each time. The friction is worked out from a force sensor and the motion.",
    "invented": true,
    "table": {
     "caption": "Push and friction (invented data for practice)",
@@ -155,7 +155,7 @@
    "q": "What is the coefficient of static friction?",
    "stimulus": "friction-s1",
    "why": {
-    "correct": "The floor is level and the push is horizontal, so $F_N = mg = (45.0\\text{ kg})(9.80\\text{ m/s}^2) = 441\\text{ N}$. Then $\\mu_s = \\frac{176\\text{ N}}{441\\text{ N}} = 0.399$."
+    "correct": "The floor is level and the push is horizontal, so $F_N = mg = (52.0\\text{ kg})(9.80\\text{ m/s}^2) = 510\\text{ N}$. Then $\\mu_s = \\frac{176\\text{ N}}{510\\text{ N}} = 0.345$."
    },
    "numeric": {
     "from": {
@@ -163,15 +163,15 @@
      "args": [
       176,
       {
-       "fn": "weight",
+       "fn": "mul",
        "args": [
-        45
+        52,
+        9.8
        ]
       }
      ]
     },
     "prob": false,
-    "rel": 0.02,
     "mistakes": [
      {
       "from": {
@@ -179,9 +179,10 @@
        "args": [
         132,
         {
-         "fn": "weight",
+         "fn": "mul",
          "args": [
-          45
+          52,
+          9.8
          ]
         }
        ]
@@ -193,12 +194,13 @@
        "fn": "div",
        "args": [
         176,
-        45
+        52
        ]
       },
       "why": "Divide by the normal force in newtons, not by the mass."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {
@@ -212,19 +214,18 @@
    "q": "What is the acceleration of the cart when the push is 190 N, in m/s²?",
    "stimulus": "friction-s1",
    "why": {
-    "correct": "The cart slides, so friction is 132 N. $a = \\frac{190\\text{ N} - 132\\text{ N}}{45.0\\text{ kg}} = 1.29\\text{ m/s}^2$."
+    "correct": "The cart slides, so friction is 132 N. $a = \\frac{190\\text{ N} - 132\\text{ N}}{52.0\\text{ kg}} = 1.12\\text{ m/s}^2$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       58,
-      45
+      52
      ]
     },
     "prob": false,
     "unit": "m/s²",
-    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
@@ -232,7 +233,7 @@
        "fn": "div",
        "args": [
         14,
-        45
+        52
        ]
       },
       "why": "You subtracted 176 N, the largest static friction. Once the cart slides, use 132 N."
@@ -242,12 +243,13 @@
        "fn": "div",
        "args": [
         190,
-        45
+        52
        ]
       },
       "why": "That leaves friction out of the net force."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

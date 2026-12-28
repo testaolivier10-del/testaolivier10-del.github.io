@@ -2,7 +2,7 @@
  "id": "frq-work-energy-climbing-rope",
  "type": "problem",
  "points": 9,
- "title": "A climbing rope catches a fall",
+ "title": "Designing a climbing rope",
  "units": [
   "work-energy"
  ],
@@ -18,9 +18,9 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A climbing rope catches a fall",
+  "title": "Designing a climbing rope",
   "invented": true,
-  "text": "A climber falls from rest. After 5.00 m the slack is gone and the rope begins to stretch. Treat the rope as an ideal spring that obeys F = kx, and ignore drag and the mass of the rope. Use g = 9.80 m/s².",
+  "text": "A rope maker plans for a hard fall. A climber falls from rest. After 5.00 m the slack is gone and the rope begins to stretch. Its pull must never pass the limit in the table. Treat the rope as an ideal spring that obeys F = kx, and ignore drag and the mass of the rope. Use g = 9.80 m/s².",
   "table": {
    "caption": "The climber and the rope (invented data for practice)",
    "cols": [
@@ -37,8 +37,8 @@
      "5.00 m"
     ],
     [
-     "Spring constant of the rope",
-     "3200 N/m"
+     "Largest pull allowed",
+     "6000 N"
     ]
    ]
   }
@@ -88,56 +88,121 @@
   {
    "label": "b",
    "points": 3,
-   "prompt": "Find the largest stretch x of the rope.",
+   "prompt": "Suppose the rope just reaches the limit at the lowest point. How far has it stretched?",
    "rubric": [
     {
-     "point": "Compares the start with the lowest point, where the speed is zero.",
+     "point": "Compares the start with the lowest point, where the speed is zero, and includes the extra drop: the energy lost is $mg(5.00\\text{ m} + x)$.",
      "accept": [
-      "K = 0 at both moments"
+      "K = 0 at both moments, with the drop 5.00 m + x"
      ]
     },
     {
-     "point": "Includes the extra drop: $mg(5.00\\text{ m} + x) = \\frac{1}{2}kx^2$.",
+     "point": "Writes the stored energy with the largest pull: $\\frac{1}{2}kx^2 = \\frac{1}{2}Fx$, since $F = kx$.",
      "accept": [
-      "½mv² + mgx = ½kx² with the speed from part (a)"
+      "uses k = F/x in ½kx²",
+      "the area of the triangle under the force graph"
      ]
     },
     {
-     "point": "$x = 1.72\\text{ m}$.",
+     "point": "$x = 1.54\\text{ m}$.",
      "accept": [
-      "any value from 1.70 to 1.74 m"
+      "any value from 1.52 to 1.56 m"
      ]
     }
    ],
-   "sample": "At the start and at the lowest point the climber is at rest. The potential energy lost is stored in the rope: $mg(5.00 + x) = \\frac{1}{2}kx^2$. With numbers in SI units, $1600x^2 - 706x - 3528 = 0$. The positive root is $x = 1.72\\text{ m}$.",
+   "sample": "At the start and at the lowest point the climber is at rest, so the potential energy lost is stored in the rope: $mg(5.00\\text{ m} + x) = \\frac{1}{2}kx^2$. The pull at that point is $F = kx$, so $\\frac{1}{2}kx^2 = \\frac{1}{2}Fx$. Then $(706\\text{ N})(5.00\\text{ m} + x) = (3000\\text{ N})x$, and $x = \\frac{3528\\text{ J}}{3000\\text{ N} - 706\\text{ N}} = 1.54\\text{ m}$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "quad",
+      "fn": "div",
       "args": [
-       1600,
-       -705.6,
-       -3528
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           72,
+           9.8
+          ]
+         },
+         5
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         3000,
+         {
+          "fn": "mul",
+          "args": [
+           72,
+           9.8
+          ]
+         }
+        ]
+       }
       ]
      },
      "prob": false,
-     "rel": 0.012,
+     "rel": 0.015,
      "mistakes": [
       {
        "from": {
-        "fn": "sqrt",
+        "fn": "div",
         "args": [
          {
-          "fn": "div",
+          "fn": "mul",
           "args": [
-           3528,
-           1600
+           {
+            "fn": "mul",
+            "args": [
+             72,
+             9.8
+            ]
+           },
+           5
+          ]
+         },
+         3000
+        ]
+       },
+       "why": "That leaves out the extra drop x while the rope stretches."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             72,
+             9.8
+            ]
+           },
+           5
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           6000,
+           {
+            "fn": "mul",
+            "args": [
+             72,
+             9.8
+            ]
+           }
           ]
          }
         ]
        },
-       "why": "That leaves out the drop x while the rope stretches."
+       "why": "The pull grows from zero to 6000 N, so the stored energy is ½Fx, not Fx."
       }
      ],
      "unit": "m",
@@ -148,35 +213,59 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "Find the largest force of the rope on the climber, and compare it with the climber's weight.",
+   "prompt": "Find the largest spring constant this rope may have. Then find the size of the climber's acceleration at the lowest point.",
    "rubric": [
     {
-     "point": "$F = kx = 5510\\text{ N}$.",
+     "point": "$k = \\frac{F}{x} = \\frac{6000\\text{ N}}{1.54\\text{ m}} = 3900\\text{ N/m}$.",
      "accept": [
-      "any value from 5400 to 5600 N"
+      "any value from 3820 to 3980 N/m"
      ]
     },
     {
-     "point": "About 7.8 times the weight of 706 N.",
+     "point": "$a = \\frac{6000\\text{ N} - 706\\text{ N}}{72.0\\text{ kg}} = 73.5\\text{ m/s}^2$, upward.",
      "accept": [
-      "7.7 to 7.9 times"
+      "7.5 times g",
+      "any value from 73 to 74 m/s²"
      ]
     }
    ],
-   "sample": "$F = kx = (3200\\text{ N/m})(1.722\\text{ m}) = 5510\\text{ N}$. The weight is $(72.0\\text{ kg})(9.80\\text{ m/s}^2) = 706\\text{ N}$, so the rope pulls with 7.8 times the weight.",
+   "sample": "$k = \\frac{F}{x} = \\frac{6000\\text{ N}}{1.538\\text{ m}} = 3900\\text{ N/m}$. The net force at the lowest point is the pull minus the weight: $a = \\frac{6000\\text{ N} - 706\\text{ N}}{72.0\\text{ kg}} = 73.5\\text{ m/s}^2$, upward. That is 7.5 times g, although the speed is zero at that moment.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "mul",
+      "fn": "div",
       "args": [
-       3200,
+       6000,
        {
-        "fn": "quad",
+        "fn": "div",
         "args": [
-         1600,
-         -705.6,
-         -3528
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             72,
+             9.8
+            ]
+           },
+           5
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           3000,
+           {
+            "fn": "mul",
+            "args": [
+             72,
+             9.8
+            ]
+           }
+          ]
+         }
         ]
        }
       ]
@@ -185,11 +274,35 @@
      "rel": 0.02,
      "mistakes": [
       {
-       "value": 705.6,
-       "why": "That is the weight. At the lowest point the forces do not balance: the climber is about to move up again."
+       "from": {
+        "fn": "div",
+        "args": [
+         6000,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               72,
+               9.8
+              ]
+             },
+             5
+            ]
+           },
+           3000
+          ]
+         }
+        ]
+       },
+       "why": "The stretch is too small. The climber also loses height while the rope stretches."
       }
      ],
-     "unit": "N",
+     "unit": "N/m",
      "askUnit": false
     }
    }
