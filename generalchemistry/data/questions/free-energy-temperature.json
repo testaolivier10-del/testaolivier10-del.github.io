@@ -9,11 +9,11 @@
   },
   "free-energy-temperature-s2": {
    "kind": "quantitative",
-   "title": "Refining nickel with a gas",
-   "text": "Nickel is purified by letting it react with carbon monoxide: Ni(s) + 4CO(g) ⇌ Ni(CO)<sub>4</sub>(g). The product is a very poisonous gas, handled only in sealed plants. It leaves the impurities behind and is broken down again elsewhere.",
+   "title": "Saving sunshine in lime",
+   "text": "Heat from solar mirrors can be stored in lime and used at night. The store runs on one reaction in both directions: CaO(s) + H<sub>2</sub>O(g) ⇌ Ca(OH)<sub>2</sub>(s).",
    "source": "Calculated from published standard thermodynamic data at 25 °C",
    "table": {
-    "caption": "Data for the nickel reaction",
+    "caption": "Data for the lime reaction",
     "cols": [
      "Quantity",
      "Value"
@@ -21,11 +21,11 @@
     "rows": [
      [
       "Δ<i>H</i>°",
-      "−160.8 kJ"
+      "−108.5 kJ"
      ],
      [
       "Δ<i>S</i>°",
-      "−410.1 J/K"
+      "−143.5 J/K"
      ]
     ]
    }
@@ -112,7 +112,7 @@
     "options": [
      "It is spontaneous at each temperature shown.",
      "Right: it takes in heat and loses entropy, so both terms work against it.",
-     "It is spontaneous below its crossover at 392 K.",
+     "It is spontaneous below its crossover at 756 K.",
      "It is spontaneous above its crossover at 468 K."
     ]
    }
@@ -173,22 +173,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does line Q have the steepest slope?",
+   "q": "Lines Q and S run nearly side by side. What does this say about the two reactions?",
    "stimulus": "free-energy-temperature-s1",
    "options": [
-    "Its Δ<i>H</i>° has the largest size",
-    "Its Δ<i>S</i>° has the largest size",
-    "It is the fastest of the four reactions",
-    "It crosses zero at the lowest temperature"
+    "Their Δ<i>H</i>° values are nearly equal",
+    "Their Δ<i>S</i>° values are nearly equal",
+    "Their rates are nearly equal",
+    "Their crossover temperatures are nearly equal"
    ],
    "correct": 1,
    "why": {
     "correct": "In Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°, Δ<i>S</i>° multiplies <i>T</i>. It is the slope with its sign changed.",
     "options": [
-     "Δ<i>H</i>° sets where the line would start at 0 K, not how steep it is.",
-     "Right: four moles of gas become one, a fall of 410 J/K.",
+     "Δ<i>H</i>° is the value each line would have at 0 K. Those two are almost 400 kJ apart.",
+     "Right: the slope of each line is −Δ<i>S</i>°.",
      "A graph of Δ<i>G</i>° says nothing about speed.",
-     "The crossing depends on both Δ<i>H</i>° and Δ<i>S</i>°."
+     "Q crosses zero at 756 K. S never does."
     ]
    }
   },
@@ -200,23 +200,23 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is Δ<i>G</i>°, in kJ, at 330 K (57 °C)?",
+   "q": "What is Δ<i>G</i>°, in kJ, at 600 K?",
    "stimulus": "free-energy-temperature-s2",
    "why": {
-    "correct": "$-160.8 - 330(-0.4101) = -160.8 + 135.3 = -25.5\\ \\text{kJ}$. The gas forms."
+    "correct": "$-108.5 - 600(-0.1435) = -108.5 + 86.1 = -22.4\\ \\text{kJ}$. At this temperature lime takes up steam and gives off heat."
    },
    "numeric": {
     "from": {
      "fn": "gibbs",
      "args": [
-      -160.8,
-      -0.4101,
-      330
+      -108.5,
+      -0.1435,
+      600
      ]
     },
     "prob": false,
     "unit": "kJ",
-    "tol": 0.5,
+    "tol": 0.4,
     "units": [
      "kilojoules"
     ],
@@ -225,11 +225,11 @@
       "from": {
        "fn": "sub",
        "args": [
-        -160.8,
-        135.3
+        -108.5,
+        86.1
        ]
       },
-      "why": "Δ<i>S</i>° is negative, so −<i>T</i>Δ<i>S</i>° is positive. Add 135.3."
+      "why": "Δ<i>S</i>° is negative, so −<i>T</i>Δ<i>S</i>° is positive. Add 86.1."
      }
     ]
    }
@@ -242,23 +242,23 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is Δ<i>G</i>°, in kJ, at 500 K (227 °C)?",
+   "q": "What is Δ<i>G</i>°, in kJ, at 850 K?",
    "stimulus": "free-energy-temperature-s2",
    "why": {
-    "correct": "$-160.8 + 500(0.4101) = -160.8 + 205.1 = +44.3\\ \\text{kJ}$. Now the reverse reaction is favored, and the gas falls apart into nickel and CO."
+    "correct": "$-108.5 + 850(0.1435) = -108.5 + 122.0 = +13.5\\ \\text{kJ}$. Now the reverse is favored: Ca(OH)<sub>2</sub> gives off steam and takes in heat."
    },
    "numeric": {
     "from": {
      "fn": "gibbs",
      "args": [
-      -160.8,
-      -0.4101,
-      500
+      -108.5,
+      -0.1435,
+      850
      ]
     },
     "prob": false,
     "unit": "kJ",
-    "tol": 0.6,
+    "tol": 0.4,
     "units": [
      "kilojoules"
     ],
@@ -267,12 +267,12 @@
       "from": {
        "fn": "gibbs",
        "args": [
-        -160.8,
-        -0.4101,
-        227
+        -108.5,
+        -0.1435,
+        577
        ]
       },
-      "why": "That puts 227 °C into the equation. Use kelvin: 500 K."
+      "why": "That puts 577 °C into the equation. Use kelvin: 850 K."
      }
     ]
    }
@@ -288,13 +288,13 @@
    "q": "Write the setup for the crossover temperature. Then give the value in K.",
    "stimulus": "free-energy-temperature-s2",
    "why": {
-    "correct": "$T = \\frac{-160{,}800\\ \\text{J}}{-410.1\\ \\text{J/K}} = 392\\ \\text{K}$, or 119 °C. The two minus signs cancel."
+    "correct": "$T = \\frac{-108{,}500\\ \\text{J}}{-143.5\\ \\text{J/K}} = 756\\ \\text{K}$, or 483 °C. The two minus signs cancel."
    },
    "setup": {
-    "answer": "160.8 * 1000 / 410.1",
+    "answer": "108.5 * 1000 / 143.5",
     "mistakes": [
      {
-      "expr": "410.1 / (160.8 * 1000)",
+      "expr": "143.5 / (108.5 * 1000)",
       "why": "Upside down. The temperature is Δ<i>H</i>° over Δ<i>S</i>°."
      }
     ],
@@ -302,8 +302,8 @@
      "from": {
       "fn": "div",
       "args": [
-       160800,
-       410.1
+       108500,
+       143.5
       ]
      },
      "prob": false,
@@ -320,22 +320,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "How does the plant use this to purify nickel?",
+   "q": "How does the plant store heat by day and get it back at night? Take steam at 1 bar.",
    "stimulus": "free-energy-temperature-s2",
    "options": [
-    "Form the gas in a hotter place and break it down in a cooler one",
-    "Keep both steps at 392 K, so that the two reactions balance",
-    "Form the gas in a cooler place and break it down in a hotter one",
-    "Use a catalyst that makes Δ<i>G</i>° negative in both steps"
+    "Break Ca(OH)<sub>2</sub> down below 756 K, and let CaO take up steam above 756 K",
+    "Hold the store at exactly 756 K, so that it can take in and give off heat at once",
+    "Break Ca(OH)<sub>2</sub> down above 756 K, and let CaO take up steam below 756 K",
+    "Heat the lime as far as it will go, and let the hot solid cool down during the night"
    ],
    "correct": 2,
    "why": {
-    "correct": "One reaction, two temperatures, two directions.",
+    "correct": "One reaction, two temperatures, two directions. As long as the lime is kept dry, the heat stays stored.",
     "options": [
-     "That has the two sides of the crossover mixed up.",
-     "At balance there would be no strong push in either direction.",
-     "Right: below 392 K the forward reaction is favored, above it the reverse.",
-     "A catalyst cannot change Δ<i>G</i>°, and it cannot be negative in both directions."
+     "That has the two sides of the crossover mixed up. Neither step would run.",
+     "At balance there would be no push in either direction, and no heat would move.",
+     "Right: heat goes in on the hot side of the crossover and comes out on the cooler side.",
+     "That stores some heat too, but it makes no use of the reaction."
     ]
    }
   },
