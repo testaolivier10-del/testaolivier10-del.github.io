@@ -60,3 +60,6 @@
 - Nuclear masses (Ni-62, Kr-92, Ba-141, H-3, He-3) and the curve of binding energies were typed from memory. Check them against AME2020.
 - Electrochemistry potentials for vanadium, palladium, indium and gallium are from memory; the rest come from a CRC style table.
 - Coordination chemistry: the splitting for [Co(NH3)6]2+, the pairing energy of iron(II) and the EDTA constants are from memory.
+
+## College Physics: magnetism, induction-ac, electromagnetic-waves (review, 2026-12-28)
+- Originality is still open: the shared web search budget ran out before this review. The sets and written problems left to search are listed in the three accuracy reports.

@@ -576,15 +576,15 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A laser used in eye surgery has a wavelength of 193 nm. Write the setup for its frequency in hertz. Then give the number. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "q": "A lamp used to treat the skin disease psoriasis sends out waves of 308 nm. Write the setup for their frequency in hertz. Then give the number. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
    "why": {
-    "correct": "$f = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{193 \\times 10^{-9}\\ \\text{m}} = 1.55 \\times 10^{15}$ Hz, in the ultraviolet."
+    "correct": "$f = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{308 \\times 10^{-9}\\ \\text{m}} = 9.74 \\times 10^{14}$ Hz. At 308 nm this is UVB, so the dose has to be kept small."
    },
    "setup": {
-    "answer": "3.00*10^8 / (193*10^-9)",
+    "answer": "3.00*10^8 / (308*10^-9)",
     "mistakes": [
      {
-      "expr": "3.00*10^8 * 193*10^-9",
+      "expr": "3.00*10^8 * 308*10^-9",
       "why": "Divide: <i>f</i> = <i>c</i>/λ."
      }
     ],
@@ -593,13 +593,13 @@
       "fn": "div",
       "args": [
        300000000.0,
-       1.93e-07
+       3.08e-07
       ]
      },
      "prob": false,
      "unit": "Hz",
      "askUnit": false,
-     "rel": 0.0323
+     "rel": 0.02
     }
    }
   }
