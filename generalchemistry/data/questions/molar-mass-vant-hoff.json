@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "molar-mass-vant-hoff-s1": {
+   "kind": "quantitative",
+   "title": "Expected and measured",
+   "text": "Each solution holds 0.050 mol of solute in 1.00 kg of water. The measured <i>i</i> comes from the freezing point. <i>K</i><sub>f</sub> is 1.86 °C/m.",
+   "source": "OpenStax-based General Chemistry 3e, section 11.6 (0.050 m solutions)",
+   "table": {
+    "caption": "Van 't Hoff factors at 0.050 m",
+    "cols": [
+     "Solute",
+     "<i>i</i> if every unit splits",
+     "Measured <i>i</i>"
+    ],
+    "rows": [
+     [
+      "Sucrose",
+      "1",
+      "1.0"
+     ],
+     [
+      "NaCl",
+      "2",
+      "1.9"
+     ],
+     [
+      "MgCl<sub>2</sub>",
+      "3",
+      "2.7"
+     ],
+     [
+      "FeCl<sub>3</sub>",
+      "4",
+      "3.4"
+     ],
+     [
+      "MgSO<sub>4</sub>",
+      "2",
+      "1.3"
+     ]
+    ]
+   }
+  },
+  "molar-mass-vant-hoff-s2": {
+   "kind": "visual",
+   "title": "What is the solid?",
+   "text": "A chemist purifies a nonpolar solid from tree bark. She dissolves 0.800 g of it in 20.0 g of cyclohexane and records the cooling curve. <i>K</i><sub>f</sub> is 20.0 °C/m, and the solid does not form ions.",
+   "invented": true,
+   "figure": "molar-mass-vant-hoff-cooling"
+  },
+  "molar-mass-vant-hoff-s3": {
+   "kind": "quantitative",
+   "title": "Melting ice on a bridge",
+   "text": "Two salts are on offer. Compare 1.00 kg of each, and assume that every unit splits into ions.",
+   "invented": true,
+   "table": {
+    "caption": "Two salts for the road (invented data for practice)",
+    "cols": [
+     "Salt",
+     "Molar mass (g/mol)",
+     "Price for 1 kg"
+    ],
+    "rows": [
+     [
+      "NaCl",
+      "58.44",
+      "US 8 cents"
+     ],
+     [
+      "CaCl<sub>2</sub>",
+      "110.98",
+      "US 40 cents"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-molar-mass-vant-hoff-1",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the van 't Hoff factor, <i>i</i>, count?",
+   "options": [
+    "The moles of solute that go with each kilogram of solvent",
+    "The atoms in one formula unit of the solute",
+    "The charge on each ion of the solute",
+    "The particles that one formula unit makes in solution"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Multiply the molality or molarity of the formula by <i>i</i> to count all the particles.",
+    "options": [
+     "That is the molality.",
+     "Nitrate has four atoms and counts as one particle.",
+     "It counts particles. Their charges do not enter.",
+     "Right: 1 for sugar and up to 3 for CaCl<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-2",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what temperature, in °C, does the MgCl<sub>2</sub> solution freeze? Use the measured value.",
+   "stimulus": "molar-mass-vant-hoff-s1",
+   "why": {
+    "correct": "$2.7 \\times 1.86 \\times 0.050 = 0.251 \\text{ °C}$. It freezes at −0.25 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "elev",
+       "args": [
+        1.86,
+        0.05,
+        2.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.006,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": -0.093,
+      "why": "That leaves out the factor for the ions."
+     },
+     {
+      "value": -0.279,
+      "why": "That uses 3. Use the measured value, 2.7."
+     },
+     {
+      "value": 0.251,
+      "why": "It freezes below 0 °C, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-3",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "NaCl and MgSO<sub>4</sub> both split into two ions. Why is the measured value so much lower for MgSO<sub>4</sub>?",
+   "stimulus": "molar-mass-vant-hoff-s1",
+   "options": [
+    "SO<sub>4</sub><sup>2−</sup> splits further into smaller ions",
+    "Its 2+ and 2− ions pair up more often",
+    "Its molar mass is about twice that of NaCl",
+    "MgSO<sub>4</sub> hardly dissolves, so few ions form"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each ion pair counts as one particle where two were expected.",
+    "options": [
+     "That would raise the value.",
+     "Right: larger charges attract more strongly, so more ion pairs form.",
+     "The molalities are equal, so the masses do not matter.",
+     "At 0.050 m all of it is dissolved."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-4",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The MgSO<sub>4</sub> solution is diluted a hundredfold. What happens to its <i>i</i>?",
+   "stimulus": "molar-mass-vant-hoff-s1",
+   "options": [
+    "It falls slowly toward 1",
+    "It stays at 1.3",
+    "It rises toward 6",
+    "It rises toward 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In very dilute solution, each ion moves on its own.",
+    "options": [
+     "That would mean more pairing, which goes with stronger solutions.",
+     "The value depends on concentration.",
+     "There are six atoms in MgSO<sub>4</sub>, but sulfate stays in one piece.",
+     "Right: far apart, the ions pair up less often."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-5",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the graph, what is the freezing point depression, in °C?",
+   "stimulus": "molar-mass-vant-hoff-s2",
+   "why": {
+    "correct": "The solution begins to freeze at 5.19 °C, where the dashed line meets the cooling line. The drop from 6.55 °C is $6.55 - 5.19 = 1.36 \\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.55,
+      5.19
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.2,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 5.19,
+      "why": "That is the freezing point. Subtract it from the value for the pure solvent."
+     },
+     {
+      "value": 2.25,
+      "why": "That is the end of the graph. By then much of the solvent has frozen and the liquid is stronger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-6",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The computer reports a depression of 1.36 °C. What is the molar mass of the solid, in g/mol?",
+   "stimulus": "molar-mass-vant-hoff-s2",
+   "why": {
+    "correct": "Molality: $\\frac{1.36 \\text{ °C}}{20.0 \\text{ °C/m}} = 0.0680 \\text{ mol/kg}$. Moles: $0.0680 \\text{ mol/kg} \\times 0.0200 \\text{ kg} = 0.00136 \\text{ mol}$. Molar mass: $\\frac{0.800 \\text{ g}}{0.00136 \\text{ mol}} = 588 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.8,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.36,
+          20
+         ]
+        },
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 9,
+    "mistakes": [
+     {
+      "value": 11.8,
+      "why": "The molality is moles per kilogram. Multiply by 0.0200 kg to get moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-7",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some of the solid never dissolved and was left at the bottom unnoticed. How does this affect the molar mass she finds?",
+   "stimulus": "molar-mass-vant-hoff-s2",
+   "options": [
+    "It is unchanged, since molar mass is a constant",
+    "It is unchanged, since the constant is for the solvent",
+    "It comes out too high",
+    "It comes out too low"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the error: smaller drop, fewer moles, larger grams per mole.",
+    "options": [
+     "The true value is. Her result uses 0.800 g that was not all dissolved.",
+     "The measured drop still changes.",
+     "Right: fewer particles give a smaller drop, and grams are divided by too few moles.",
+     "A smaller drop gives fewer moles. Dividing by a smaller number gives more."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-8",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of ions does 1.00 kg of CaCl<sub>2</sub> give?",
+   "stimulus": "molar-mass-vant-hoff-s3",
+   "why": {
+    "correct": "$\\frac{1000 \\text{ g}}{110.98 \\text{ g/mol}} = 9.01 \\text{ mol}$, and each gives three ions: $9.01 \\text{ mol} \\times 3 = 27.0 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "moles",
+       "args": [
+        1000,
+        "CaCl2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 9.01,
+      "why": "Each formula unit splits into one Ca2+ and two Cl−."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-9",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as many moles of ions does 1.00 kg of NaCl give, compared with 1.00 kg of CaCl<sub>2</sub>?",
+   "stimulus": "molar-mass-vant-hoff-s3",
+   "why": {
+    "correct": "NaCl: $\\frac{1000 \\text{ g}}{58.44 \\text{ g/mol}} \\times 2 = 34.2 \\text{ mol}$. $\\frac{34.2 \\text{ mol}}{27.0 \\text{ mol}} = 1.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "moles",
+         "args": [
+          1000,
+          "NaCl"
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "moles",
+         "args": [
+          1000,
+          "CaCl2"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "Count ions: two for NaCl and three for CaCl<sub>2</sub>."
+     },
+     {
+      "value": 0.79,
+      "why": "That is upside down. NaCl gives more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-10",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "NaCl gives more ions per kilogram and costs less. Why do crews still buy CaCl<sub>2</sub> for very cold days?",
+   "stimulus": "molar-mass-vant-hoff-s3",
+   "options": [
+    "Its constant for the freezing point of water is larger",
+    "Its solutions can stay liquid at far lower temperatures",
+    "It adds no chloride to the soil and streams",
+    "Its ions are larger, so each one lowers the freezing point more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How low you can go depends on how much salt dissolves. CaCl<sub>2</sub> also releases heat as it dissolves.",
+    "options": [
+     "The constant belongs to water, so it is the same.",
+     "Right: enough CaCl<sub>2</sub> dissolves to reach about −50 °C. NaCl stops near −21 °C.",
+     "It holds two chlorides per calcium.",
+     "A colligative property counts particles, not sizes."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-11",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A saline drip holds 9.00 g of NaCl (58.44 g/mol) per liter. Take <i>i</i> = 1.9 and 310 K, and use 0.08206 for <i>R</i>. Write the setup for the osmotic pressure in atm. Then give the number.",
+   "why": {
+    "correct": "$\\frac{9.00 \\text{ g}}{58.44 \\text{ g/mol}} = 0.154 \\text{ mol}$ in 1 L. $1.9 \\times 0.154 \\times 0.08206 \\times 310 = 7.4 \\text{ atm}$."
+   },
+   "setup": {
+    "answer": "1.9 * 9.00 / 58.44 * 0.08206 * 310",
+    "mistakes": [
+     {
+      "expr": "9.00 / 58.44 * 0.08206 * 310",
+      "why": "NaCl gives ions. Multiply by the van 't Hoff factor."
+     },
+     {
+      "expr": "1.9 * 9.00 / 58.44 * 0.08206 * 37",
+      "why": "The temperature must be in kelvins. Use 310 K."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "osmotic",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         9,
+         "NaCl"
+        ]
+       },
+       310,
+       1.9
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-12",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "2.50 g of a protein is dissolved in water to make 100.0 mL of solution. At 25 °C the osmotic pressure is 0.00920 atm. What is the molar mass of the protein, in g/mol?",
+   "why": {
+    "correct": "$\\frac{0.00920 \\text{ atm}}{0.08206 \\text{ L·atm/(mol·K)} \\times 298 \\text{ K}} = 3.76 \\times 10^{-4} \\text{ M}$. Moles: $3.76 \\times 10^{-4} \\text{ mol/L} \\times 0.1000 \\text{ L} = 3.76 \\times 10^{-5} \\text{ mol}$. $\\frac{2.50 \\text{ g}}{3.76 \\times 10^{-5} \\text{ mol}} = 66500 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.5,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        {
+         "fn": "div",
+         "args": [
+          0.0092,
+          {
+           "fn": "mul",
+           "args": [
+            0.08206,
+            298.15
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 1000,
+    "mistakes": [
+     {
+      "value": 6650,
+      "why": "The volume is 0.1000 L, so there are fewer moles than the molarity says."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-13",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.100 m solution of a weak acid HA freezes at −0.217 °C. HA splits into H<sub>3</sub>O<sup>+</sup> and A<sup>−</sup> only in part. What percent of it has split? <i>K</i><sub>f</sub> is 1.86 °C/m.",
+   "why": {
+    "correct": "$i = \\frac{0.217}{1.86 \\times 0.100} = 1.167$. If a fraction <i>f</i> splits, there are (1 − <i>f</i>) + 2@f = 1 + <i>f</i> particles per HA. So <i>f</i> = 0.167, or 16.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.217,
+          0.186
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 117,
+      "why": "Subtract 1 first. A solute that does not split at all already has a factor of 1."
+     },
+     {
+      "value": 58,
+      "why": "Dividing by 2 is not right here. Each HA that splits adds one extra particle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-14",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 25 °C, 0.0200 M K<sub>2</sub>SO<sub>4</sub> has an osmotic pressure of 1.23 atm. What is its van 't Hoff factor?",
+   "why": {
+    "correct": "Without splitting: $0.0200 \\text{ mol/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 298 \\text{ K} = 0.489 \\text{ atm}$. $\\frac{1.23 \\text{ atm}}{0.489 \\text{ atm}} = 2.5$. Three ions are possible, so some of them travel in pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.23,
+      {
+       "fn": "osmotic",
+       "args": [
+        0.02,
+        298.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the count from the formula. The measured pressure tells you the real number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-15",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A solid has the empirical formula C<sub>5</sub>H<sub>4</sub> (64.09 g/mol). 0.641 g of it lowers the freezing point of 25.0 g of cyclohexane by 4.00 °C (<i>K</i><sub>f</sub> = 20.0 °C/m). How many carbon atoms are in one molecule?",
+   "why": {
+    "correct": "Molality: $\\frac{4.00}{20.0} = 0.200$ mol/kg. Moles: $0.200 \\times 0.0250 = 0.00500 \\text{ mol}$. $\\frac{0.641 \\text{ g}}{0.00500 \\text{ mol}} = 128 \\text{ g/mol}$. That is twice 64.09, so the molecule is C<sub>10</sub>H<sub>8</sub>, with 10 carbon atoms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.641,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                4,
+                20
+               ]
+              },
+              0.025
+             ]
+            }
+           ]
+          },
+          64.087
+         ]
+        },
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the empirical formula. Compare its mass with the measured molar mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-16",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four solutions, each 0.10 m in water. Assume full splitting for salts. Which one boils at the highest temperature? Select all that apply.",
+   "options": [
+    "Al(NO<sub>3</sub>)<sub>3</sub>",
+    "Na<sub>2</sub>SO<sub>4</sub>",
+    "Ethylene glycol, C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>",
+    "KNO<sub>3</sub>"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Count the ions in the formula. Polyatomic ions stay in one piece.",
+    "options": [
+     "Right: four ions, so 0.40 m of particles.",
+     "Three ions, so 0.30 m of particles.",
+     "One particle, so 0.10 m.",
+     "Two ions, so 0.20 m of particles."
+    ]
+   }
+  },
+  {
+   "id": "gch-molar-mass-vant-hoff-17",
+   "unit": "solutions-colligative",
+   "topic": "molar-mass-vant-hoff",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Acetic acid is dissolved in benzene, a nonpolar solvent. The molar mass from the freezing point comes out near 120 g/mol, but the formula gives 60 g/mol. Which statements fit? Select all that apply.",
+   "options": [
+    "The molecules split into ions",
+    "The solvent has reacted and doubled its mass",
+    "The molecules stick together in pairs",
+    "The van 't Hoff factor is close to 0.5"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Fewer particles than expected make the molar mass look too large. Hydrogen bonds hold each pair together.",
+    "options": [
+     "That would make more particles and a molar mass that is too low.",
+     "Nothing here points to that.",
+     "Right: two molecules act as one particle of twice the mass.",
+     "Right: there is half a particle for each molecule added."
+    ]
+   }
+  }
+ ]
+}

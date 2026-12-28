@@ -1,0 +1,289 @@
+{
+ "id": "frq-molar-mass-vant-hoff-desalting",
+ "type": "problem",
+ "points": 8,
+ "title": "Drinking water from the sea",
+ "units": [
+  "solutions-colligative"
+ ],
+ "topics": [
+  "concentration-units",
+  "boiling-freezing-osmosis",
+  "molar-mass-vant-hoff"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A reverse osmosis plant",
+  "invented": true,
+  "text": "A plant on a dry coast pumps sea water against a membrane that lets water through and holds the ions back. Treat the sea water as a solution of NaCl alone (58.44 g/mol) that is 3.50% NaCl by mass. Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+  "table": {
+   "caption": "Sea water at the plant (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Density",
+     "1.025 g/mL"
+    ],
+    [
+     "Temperature",
+     "18 °C"
+    ],
+    [
+     "Measured van 't Hoff factor",
+     "1.85"
+    ],
+    [
+     "@Kf of water",
+     "1.86 °C/m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the molarity of NaCl in the sea water.",
+   "rubric": [
+    {
+     "point": "Uses the density to go from 1 L to 1025 g of solution, or an equal step.",
+     "accept": [
+      "35.9 g of NaCl per liter"
+     ]
+    },
+    {
+     "point": "Gets about 0.614 M.",
+     "accept": [
+      "0.61 M"
+     ]
+    }
+   ],
+   "sample": "One liter has a mass of $1000 \\text{ mL} \\times 1.025 \\text{ g/mL} = 1025 \\text{ g}$. It holds $1025 \\text{ g} \\times 0.0350 = 35.9 \\text{ g}$ of NaCl. $\\frac{35.9 \\text{ g}}{58.44 \\text{ g/mol}} = 0.614 \\text{ mol}$, so 0.614 M.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1025,
+           0.035
+          ]
+         },
+         "NaCl"
+        ]
+       },
+       1
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "units": [
+      "mol/L"
+     ],
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 0.599,
+       "why": "That is for 1000 g of sea water. A liter has a mass of 1025 g."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the osmotic pressure of the sea water at 18 °C.",
+   "rubric": [
+    {
+     "point": "Uses <i>Π</i> = <i>i</i>@M@R@T with the factor 1.85.",
+     "accept": [
+      "1.85 × 0.614 M"
+     ]
+    },
+    {
+     "point": "Uses 291 K and gets about 27 atm.",
+     "accept": [
+      "26.5 to 27.5 atm"
+     ]
+    }
+   ],
+   "sample": "$1.85 \\times 0.614 \\text{ mol/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 291 \\text{ K} = 27.1 \\text{ atm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "osmotic",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1025,
+           0.035
+          ]
+         },
+         "NaCl"
+        ]
+       },
+       291.15,
+       1.85
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 14.7,
+       "why": "NaCl splits into ions. Multiply by the van 't Hoff factor."
+      },
+      {
+       "value": 1.68,
+       "why": "Use kelvins: 18 °C is 291 K."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "As fresh water passes through, the salt stays behind. What osmotic pressure does the pump have to beat once half of the water in a batch has passed through? Assume that the volume of the solution halves and <i>i</i> stays the same. Then explain why plants throw away a strong salt solution and do not try to recover all the water.",
+   "rubric": [
+    {
+     "point": "Doubles the concentration, so about 54 atm.",
+     "accept": [
+      "twice the answer to part b"
+     ]
+    },
+    {
+     "point": "Says that the osmotic pressure keeps rising as the remaining solution gets stronger, so the last part of the water needs an ever larger pressure and more energy.",
+     "accept": [
+      "the pressure needed grows without limit"
+     ]
+    }
+   ],
+   "sample": "The same salt is in half the volume, so the molarity doubles and so does the osmotic pressure: about 54 atm. If still more water is removed, the concentration and the pressure keep climbing. The last part of the water would take more pressure than the pump and the membrane can stand, so the strong solution is let go.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "osmotic",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1025,
+             0.035
+            ]
+           },
+           "NaCl"
+          ]
+         },
+         291.15,
+         1.85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "tol": 1.2,
+     "mistakes": [
+      {
+       "value": 13.5,
+       "why": "The solution gets stronger, not weaker, as water leaves."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The plant could instead freeze sea water, since the ice that forms is almost pure water. At what temperature does this sea water begin to freeze?",
+   "rubric": [
+    {
+     "point": "Finds the molality from the mass of water, about 0.621 m.",
+     "accept": [
+      "0.599 mol in 0.965 kg of water"
+     ]
+    },
+    {
+     "point": "Uses <i>i</i>@Kf@m and gives a temperature below zero, about −2.1 °C.",
+     "accept": [
+      "−2.1 °C"
+     ]
+    }
+   ],
+   "sample": "In 1000 g of sea water there are 35.0 g of NaCl, or 0.599 mol, and 965 g of water. $\\frac{0.599 \\text{ mol}}{0.965 \\text{ kg}} = 0.621 \\text{ mol/kg}$. $1.85 \\times 1.86 \\times 0.621 = 2.14 \\text{ °C}$, so it begins to freeze at −2.14 °C.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -1,
+       {
+        "fn": "elev",
+        "args": [
+         1.86,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "moles",
+            "args": [
+             35,
+             "NaCl"
+            ]
+           },
+           0.965
+          ]
+         },
+         1.85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°C",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 2.14,
+       "why": "The freezing point goes down, so the temperature is below 0 °C."
+      },
+      {
+       "value": -1.15,
+       "why": "Multiply by the van 't Hoff factor."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

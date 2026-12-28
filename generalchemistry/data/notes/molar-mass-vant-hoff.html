@@ -1,0 +1,82 @@
+<p>A chemist has a vial of white crystals and no idea what they are. One useful number is the molar mass. Colligative properties can give it, because they count particles. Count the particles in a sample you have weighed, and you can work out the mass of a mole.</p>
+
+<h2>Molar mass from a freezing point</h2>
+
+<p>The path is always the same:</p>
+
+<ol>
+<li>Find the change, ΔT, from the pure solvent.</li>
+<li>Divide by the constant to get the molality.</li>
+<li>Multiply by the kilograms of solvent to get moles.</li>
+<li>Divide the grams of solute by the moles.</li>
+</ol>
+
+<figure id="fig-r-mass-vant-hoff-cooling" data-fig="molar-mass-vant-hoff-cooling"><figcaption>As solvent freezes out, the liquid that is left gets stronger, so the red line keeps sloping down. The first moment of freezing is the reading you want.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: a painkiller in camphor.</b> Camphor has a very large constant, 40 °C/m. A mixture of 0.0500 g of a solid with 1.000 g of camphor melts 13.2 °C lower than pure camphor. What is the molar mass?</p>
+<p><b>1. Molality.</b> $\frac{13.2 \text{ °C}}{40 \text{ °C/m}} = 0.330 \text{ mol/kg}$</p>
+<p><b>2. Moles.</b> $0.330 \text{ mol/kg} \times 0.001000 \text{ kg} = 3.30 \times 10^{-4} \text{ mol}$</p>
+<p><b>3. Molar mass.</b> $\frac{0.0500 \text{ g}}{3.30 \times 10^{-4} \text{ mol}} = 152 \text{ g/mol}$</p>
+<p><b>4. Compare.</b> Acetaminophen, C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>, is 151.2 g/mol, so it is a good candidate.</p>
+</div>
+
+<p>A large constant makes a larger change, which is easier to read well.</p>
+
+<h2>Large molecules: use osmotic pressure</h2>
+
+<p>A protein or a plastic has a huge molar mass, so even several grams hold very few moles. The change in the freezing point is far too small to read. The osmotic pressure is not.</p>
+
+<div class="worked">
+<p><b>Worked problem: a polymer.</b> 1.80 g of a polymer in 250.0 mL of solution has an osmotic pressure of 3.50 mmHg at 27 °C (300 K). What is its molar mass?</p>
+<p><b>1. Pressure in atm.</b> $\frac{3.50 \text{ mmHg}}{760} = 0.00461 \text{ atm}$</p>
+<p><b>2. Molarity.</b> $M = \frac{0.00461 \text{ atm}}{0.08206 \text{ L·atm/(mol·K)} \times 300 \text{ K}} = 1.87 \times 10^{-4} \text{ mol/L}$</p>
+<p><b>3. Moles.</b> $1.87 \times 10^{-4} \text{ mol/L} \times 0.2500 \text{ L} = 4.68 \times 10^{-5} \text{ mol}$</p>
+<p><b>4. Molar mass.</b> $\frac{1.80 \text{ g}}{4.68 \times 10^{-5} \text{ mol}} = 38500 \text{ g/mol}$</p>
+</div>
+
+<p>In water, the same solution would freeze less than 0.001 °C below pure water.</p>
+
+<h2>Salts count more than once</h2>
+
+<p>One formula unit of NaCl gives two particles. The <b>van 't Hoff factor</b>, <i>i</i>, is the number of particles in solution for each unit you dissolved. Put it into all three equations:</p>
+
+<p>$$\Delta T_{\text{f}} = iK_{\text{f}}m \qquad \Delta T_{\text{b}} = iK_{\text{b}}m \qquad \Pi = iMRT$$</p>
+
+<figure id="fig-mass-vant-hoff-particles" data-fig="molar-mass-vant-hoff-particles"><figcaption>Two pairs of ions stay together in the last beaker, so twelve ions act as ten particles.</figcaption></figure>
+
+<table class="compare">
+<thead><tr><th>Solute</th><th>Ions</th><th><i>i</i> expected</th><th><i>i</i> measured at 0.050 m</th></tr></thead>
+<tbody>
+<tr><th>Sucrose</th><td>none</td><td>1</td><td>1.0</td></tr>
+<tr><th>NaCl</th><td>Na<sup>+</sup>, Cl<sup>−</sup></td><td>2</td><td>1.9</td></tr>
+<tr><th>MgCl<sub>2</sub></th><td>Mg<sup>2+</sup>, 2 Cl<sup>−</sup></td><td>3</td><td>2.7</td></tr>
+<tr><th>FeCl<sub>3</sub></th><td>Fe<sup>3+</sup>, 3 Cl<sup>−</sup></td><td>4</td><td>3.4</td></tr>
+<tr><th>MgSO<sub>4</sub></th><td>Mg<sup>2+</sup>, SO<sub>4</sub><sup>2−</sup></td><td>2</td><td>1.3</td></tr>
+</tbody>
+</table>
+
+<p>The measured values are lower than the count from the formula. Ions of opposite charge attract each other, so at any moment some of them travel as <b>ion pairs</b>. Pairing is strongest for ions with large charges and in stronger solutions. If a problem gives no measured value, use the count from the formula.</p>
+
+<div class="worked">
+<p><b>Worked problem: sea water.</b> Sea water holds about 1.12 mol of dissolved ions in each kilogram of water, counted together. Near what temperature does it begin to freeze?</p>
+<p><b>1. Particles.</b> The ions are already counted, so do not multiply by <i>i</i> again.</p>
+<p><b>2. Depression.</b> $1.86 \text{ °C/m} \times 1.12 \text{ m} = 2.08 \text{ °C}$</p>
+<p><b>3. Result.</b> The estimate is −2.1 °C. The measured value is −1.9 °C, since the ions do not act fully on their own.</p>
+</div>
+
+<h2>Factors between 1 and 2, and below 1</h2>
+
+<p>A weak acid splits only in part. If a fraction <i>f</i> of HA splits, each unit gives 1 + <i>f</i> particles. So <i>i</i> = 1.05 means that 5% has split.</p>
+
+<p>Some molecules do the reverse and stick together. In benzene, acetic acid forms <b>dimers</b>, pairs held by two hydrogen bonds. There are half as many particles as expected, so <i>i</i> is close to 0.5, and the molar mass seems to be doubled.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Leaving out <i>i</i> for a salt</b>, or splitting a polyatomic ion. (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> gives three ions.</li>
+<li><b>Multiplying by <i>i</i> when the ions are already counted.</b></li>
+<li><b>Stopping at the molality.</b> Multiply by the kilograms of solvent before you find grams per mole.</li>
+<li><b>Using the mass of the solution</b> as the mass of the solvent.</li>
+<li><b>Reversing the direction of an error.</b> Too small a change gives too few moles, and too large a molar mass.</li>
+</ul>
