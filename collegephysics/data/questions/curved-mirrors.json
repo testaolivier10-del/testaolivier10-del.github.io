@@ -1,0 +1,1042 @@
+{
+ "stimuli": {
+  "curved-mirrors-s1": {
+   "kind": "quantitative",
+   "title": "An ear doctor's head mirror",
+   "text": "Before small lamps, ear doctors wore a concave mirror on the forehead. It took light from a lamp beside the patient and focused it into the ear. This one has a radius of curvature of 36.0 cm. The bulb of the lamp is 3.0 cm tall.",
+   "invented": true,
+   "table": {
+    "caption": "Two positions of the lamp (invented data for practice)",
+    "cols": [
+     "Lamp to mirror",
+     "Mirror to sharp image of the bulb"
+    ],
+    "rows": [
+     [
+      "90.0 cm",
+      "?"
+     ],
+     [
+      "?",
+      "24.0 cm"
+     ]
+    ]
+   }
+  },
+  "curved-mirrors-s2": {
+   "kind": "quantitative",
+   "title": "A mirror over a hospital corridor",
+   "text": "A convex mirror hangs where two corridors meet, so that nobody runs a bed into someone else. Its radius of curvature is 1.10 m. A nurse who is 1.68 m tall stands 4.20 m from it.",
+   "invented": true,
+   "table": {
+    "caption": "The mirror and the nurse (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Radius of curvature",
+      "1.10 m"
+     ],
+     [
+      "Distance of the nurse",
+      "4.20 m"
+     ],
+     [
+      "Height of the nurse",
+      "1.68 m"
+     ]
+    ]
+   }
+  },
+  "curved-mirrors-s3": {
+   "kind": "quantitative",
+   "title": "Measuring a focal length",
+   "text": "A student moves a small lamp along the axis of a concave mirror and catches its image on a paper strip.",
+   "invented": true,
+   "table": {
+    "caption": "Lamp and image distances (invented data for practice)",
+    "cols": [
+     "Trial",
+     "<i>d</i><sub>o</sub> (cm)",
+     "<i>d</i><sub>i</sub> (cm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "60.0",
+      "30.1"
+     ],
+     [
+      "2",
+      "48.0",
+      "34.2"
+     ],
+     [
+      "3",
+      "30.0",
+      "59.8"
+     ],
+     [
+      "4",
+      "15.0",
+      "no image on the strip"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-curved-mirrors-1",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Rays arrive parallel to the axis of a concave mirror. Where do they go?",
+   "options": [
+    "Back along the paths on which they came",
+    "Through the focal point, half a radius from the mirror",
+    "Through the center of curvature, one radius from the mirror",
+    "Off in many directions, as from a rough wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is how a dish collects sunlight or a radio signal.",
+    "options": [
+     "That happens to rays along the normal, such as those through the center of curvature.",
+     "Right: <i>f</i> = <i>R</i>/2.",
+     "They meet at half that distance.",
+     "The surface is smooth, so the rays stay ordered."
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-2",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the focal length of the mirror, in cm? Give its sign.",
+   "stimulus": "curved-mirrors-s1",
+   "why": {
+    "correct": "$f = \\frac{R}{2} = \\frac{36.0\\ \\text{cm}}{2} = 18.0\\ \\text{cm}$. It is positive, because a concave mirror brings parallel rays together."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36.0,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        36.0,
+        1
+       ]
+      },
+      "why": "That is the radius. The focal point lies halfway."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -18.0,
+        1
+       ]
+      },
+      "why": "The mirror is concave, so <i>f</i> is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-3",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lamp is 90.0 cm away. How far from the mirror is the image of the bulb, in cm?",
+   "stimulus": "curved-mirrors-s1",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{f} - \\frac{1}{d_o} = \\frac{1}{18.0\\ \\text{cm}} - \\frac{1}{90.0\\ \\text{cm}} = 0.04444\\ \\text{cm}^{-1}$, so $d_i = 22.5\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          18.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          90.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.0252,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          18.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          90.0
+         ]
+        }
+       ]
+      },
+      "why": "That is 1/<i>d</i><sub>i</sub>. Turn it over."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            18.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            90.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Solve for 1/<i>d</i><sub>i</sub>: subtract 1/<i>d</i><sub>o</sub> from 1/<i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-4",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the height of that image, in cm? Give its sign.",
+   "stimulus": "curved-mirrors-s1",
+   "why": {
+    "correct": "$m = -\\frac{d_i}{d_o} = -\\frac{22.5}{90.0} = -0.250$, and $h_i = mh_o = -0.250(3.0\\ \\text{cm}) = -0.75\\ \\text{cm}$. The minus sign says that the image is upside down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -3.0,
+        22.5
+       ]
+      },
+      90.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.75,
+        1
+       ]
+      },
+      "why": "The size is right. The image is real and upside down, so the height is negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -3.0,
+          90.0
+         ]
+        },
+        22.5
+       ]
+      },
+      "why": "That is upside down as a fraction: use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-5",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the second row, how far from the mirror must the lamp be, in cm?",
+   "stimulus": "curved-mirrors-s1",
+   "why": {
+    "correct": "$\\frac{1}{d_o} = \\frac{1}{18.0\\ \\text{cm}} - \\frac{1}{24.0\\ \\text{cm}} = 0.01389\\ \\text{cm}^{-1}$, so $d_o = 72.0\\ \\text{cm}$. A nearer lamp gives a farther image."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          18.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          24.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          90.0,
+          24.0
+         ]
+        },
+        22.5
+       ]
+      },
+      "why": "The distances are not in proportion. Use the mirror equation."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            18.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            24.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Subtract 1/<i>d</i><sub>i</sub> from 1/<i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-6",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the image distance. Then give it in m, with its sign.",
+   "stimulus": "curved-mirrors-s2",
+   "why": {
+    "correct": "The mirror is convex, so $f = -\\frac{1.10\\ \\text{m}}{2} = -0.550\\ \\text{m}$. $\\frac{1}{d_i} = \\frac{1}{-0.550\\ \\text{m}} - \\frac{1}{4.20\\ \\text{m}} = -2.056\\ \\text{m}^{-1}$ and $d_i = -0.486\\ \\text{m}$. The image is virtual, 48.6 cm behind the mirror."
+   },
+   "setup": {
+    "answer": "1/(1/(-0.550 m) - 1/(4.20 m))",
+    "mistakes": [
+     {
+      "expr": "1/(1/(0.550 m) - 1/(4.20 m))",
+      "why": "A convex mirror has a negative focal length."
+     },
+     {
+      "expr": "1/(1/(-1.10 m) - 1/(4.20 m))",
+      "why": "The focal length is half the radius of curvature."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           -0.55
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           4.2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-7",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How tall is the image of the nurse, in cm?",
+   "stimulus": "curved-mirrors-s2",
+   "why": {
+    "correct": "$m = -\\frac{d_i}{d_o} = -\\frac{-0.486\\ \\text{m}}{4.20\\ \\text{m}} = +0.116$. The height is $0.116(168\\ \\text{cm}) = 19.5\\ \\text{cm}$, upright."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        168,
+        0.4863
+       ]
+      },
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.0262,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          168,
+          4.2
+         ]
+        },
+        0.4863
+       ]
+      },
+      "why": "A convex mirror makes things smaller. Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-8",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nurse walks up to the mirror. What happens to the image?",
+   "stimulus": "curved-mirrors-s2",
+   "options": [
+    "It turns upside down when the nurse passes the focal length",
+    "It moves away behind the mirror and shrinks",
+    "It stays the same size, as in a flat mirror",
+    "It grows and moves toward the glass, still upright"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A convex mirror gives an upright, smaller, virtual image for each distance of a real object.",
+    "options": [
+     "The focal point of a convex mirror is behind the glass. Nobody can pass it from the front.",
+     "As the object comes closer, the image does too.",
+     "The mirror is curved, so the size depends on the distance.",
+     "Right: 1/<i>d</i><sub>i</sub> becomes more negative, so the image comes closer to the mirror."
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-9",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a convex mirror chosen for such a corner, and not a flat one?",
+   "stimulus": "curved-mirrors-s2",
+   "options": [
+    "It shows a wider part of the corridors",
+    "It shows people at their true size",
+    "It makes people look closer than they are",
+    "It throws a real image onto the wall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The price is that distances are hard to judge. That is why car mirrors of this kind carry a warning.",
+    "options": [
+     "Right: the images are smaller, so more of the surroundings fits into the same glass.",
+     "A flat mirror does that. A convex one makes them smaller.",
+     "They look smaller, so people judge them to be farther away.",
+     "A convex mirror cannot bring light from a real object to a focus."
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-10",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use trial 2 to find the focal length, in cm.",
+   "stimulus": "curved-mirrors-s3",
+   "why": {
+    "correct": "$\\frac{1}{f} = \\frac{1}{48.0\\ \\text{cm}} + \\frac{1}{34.2\\ \\text{cm}} = 0.05007\\ \\text{cm}^{-1}$, so $f = 20.0\\ \\text{cm}$. The other trials agree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          48.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          34.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          48.0,
+          34.2
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The two distances do not average to the focal length. Add their reciprocals."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          48.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          34.2
+         ]
+        }
+       ]
+      },
+      "why": "That is 1/<i>f</i>. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-11",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare trials 1 and 3. What do they show?",
+   "stimulus": "curved-mirrors-s3",
+   "options": [
+    "The mirror has two focal lengths",
+    "The image stays closer than the lamp",
+    "Lamp and image can trade places",
+    "The size of the image is the same in both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Any path of a ray can be run in the opposite direction.",
+    "options": [
+     "Both trials give 20 cm.",
+     "In trial 3 the image is farther away than the lamp.",
+     "Right: the mirror equation is the same if <i>d</i><sub>o</sub> and <i>d</i><sub>i</sub> are swapped, because light can run the path backward.",
+     "In trial 1 it is half as large as the lamp, and in trial 3 it is twice as large."
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-12",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In trial 4 the strip shows nothing. What does the mirror equation give for <i>d</i><sub>i</sub>, in cm, with its sign? Use <i>f</i> = 20.0 cm.",
+   "stimulus": "curved-mirrors-s3",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{20.0\\ \\text{cm}} - \\frac{1}{15.0\\ \\text{cm}} = -0.01667\\ \\text{cm}^{-1}$, so $d_i = -60.0\\ \\text{cm}$. The image is virtual, behind the mirror. No strip can catch it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          15.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60.0,
+        1
+       ]
+      },
+      "why": "The negative sign carries the news: the image is virtual and lies behind the mirror."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            20.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Subtract 1/<i>d</i><sub>o</sub> from 1/<i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-13",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A concave mirror for removing a splinter should show the skin upright and 2.50 times larger when it is held 14.0 cm away. What focal length does it need, in cm?",
+   "why": {
+    "correct": "Upright means $m = +2.50$, so $d_i = -md_o = -35.0\\ \\text{cm}$. Then $\\frac{1}{f} = \\frac{1}{14.0\\ \\text{cm}} + \\frac{1}{-35.0\\ \\text{cm}} = 0.04286\\ \\text{cm}^{-1}$ and $f = 23.3\\ \\text{cm}$. The skin is inside the focal length, as it must be."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          14.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          35.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            14.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            35.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That puts a real, upside down image in front. An upright one has a negative <i>d</i><sub>i</sub>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14.0,
+        2.5
+       ]
+      },
+      "why": "That is the size of <i>d</i><sub>i</sub>, not <i>f</i>. Put both distances into the mirror equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-14",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An object is moved along the axis of a concave mirror, but never through it. Which images can the mirror make? Select all that apply.",
+   "options": [
+    "Real, inverted, smaller",
+    "Real, upright, larger",
+    "Real, inverted, larger",
+    "Virtual, upright, larger",
+    "Virtual, upright, smaller"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "For one mirror and a real object: real goes with inverted, virtual goes with upright.",
+    "options": [
+     "Right: with the object beyond the center of curvature.",
+     "A single mirror gives real images of real objects upside down.",
+     "Right: with the object between the focal point and the center of curvature.",
+     "Right: with the object inside the focal length.",
+     "That is the image in a convex mirror."
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-15",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "An object stands inside the focal length of a concave mirror. Complete the signs.",
+   "why": {
+    "correct": "The image is virtual, so $d_i$ is negative. Then $m = -\\frac{d_i}{d_o}$ is positive, which means upright."
+   },
+   "specific": {
+    "frame": "The focal length is ___, the image distance is ___, and the magnification is ___.",
+    "slots": {
+     "a": {
+      "label": "Focal length",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Negative focal lengths belong to convex mirrors."
+      }
+     },
+     "b": {
+      "label": "Image distance",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive value means a real image. Inside the focal length the rays do not meet."
+      }
+     },
+     "c": {
+      "label": "Magnification",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A negative value means upside down. Here you see yourself upright."
+      }
+     }
+    },
+    "model": "The focal length is positive, the image distance is negative, and the magnification is positive."
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-16",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dentist wants a mirror that shows a tooth upright and 1.80 times larger. The mirror on hand has a focal length of +4.50 cm. How far from the tooth must it be held, in cm?",
+   "why": {
+    "correct": "With $d_i = -1.80d_o$ the mirror equation reads $\\frac{1}{4.50\\ \\text{cm}} = \\frac{1}{d_o} - \\frac{1}{1.80d_o} = \\frac{0.4444}{d_o}$, so $d_o = 0.4444(4.50\\ \\text{cm}) = 2.00\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.5,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          1.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.5,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the place for an image 1.80 times larger that is upside down."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.5,
+        1.8
+       ]
+      },
+      "why": "The distance is not the focal length over the magnification. Put <i>d</i><sub>i</sub> = −1.80<i>d</i><sub>o</sub> into the mirror equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-curved-mirrors-17",
+   "unit": "geometric-optics",
+   "topic": "curved-mirrors",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish focuses sunlight onto a pot. Its radius of curvature is 2.4 m. How far from the middle of the dish should the pot hang?",
+   "options": [
+    "2.4 m",
+    "1.2 m",
+    "4.8 m",
+    "0.6 m"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a very distant object the image forms at the focal point.",
+    "options": [
+     "That is the center of curvature. Rays from the Sun arrive nearly parallel and meet at half that distance.",
+     "Right: the Sun is so far away that 1/<i>d</i><sub>o</sub> is practically zero, and <i>d</i><sub>i</sub> = <i>f</i> = <i>R</i>/2.",
+     "That is twice the radius. The focal point is at half the radius.",
+     "That is a quarter of the radius. The focal point is at half."
+    ]
+   }
+  }
+ ]
+}
