@@ -1,0 +1,71 @@
+{
+ "topic": "phase-changes-latent-heat",
+ "hook": "Step out of a pool on a warm, breezy day and you shiver. The air is warmer than the water was. Yet drop by drop, the water on your skin is leaving, and it takes your energy with it.",
+ "prereq": [
+  {
+   "q": "How much heat warms 0.10 kg of water by 10 °C?",
+   "options": [
+    "4186 J",
+    "419 J",
+    "41,860 J"
+   ],
+   "correct": 0,
+   "why": "Q = mcΔT.",
+   "review": "specific-heat-calorimetry"
+  },
+  {
+   "q": "What does the temperature of a gas measure?",
+   "options": [
+    "The average kinetic energy of its molecules",
+    "The number of its molecules",
+    "The potential energy of its molecules"
+   ],
+   "correct": 0,
+   "why": "(3/2)kT for each molecule.",
+   "review": "ideal-gas-kinetic-theory"
+  }
+ ],
+ "figure": {
+  "figure": "phase-heating-curve",
+  "caption": "On the flat parts energy goes in and the temperature stands still."
+ },
+ "chain": [
+  {
+   "cause": "Heat flows into ice at 0 °C",
+   "effect": "molecules break free, and the temperature stays at 0 °C"
+  },
+  {
+   "cause": "The last ice has melted",
+   "effect": "the temperature begins to rise"
+  },
+  {
+   "cause": "The water reaches its boiling point",
+   "effect": "the energy now tears molecules out of the liquid"
+  },
+  {
+   "cause": "A liquid evaporates below its boiling point",
+   "effect": "the fastest molecules leave, and the rest is cooler"
+  }
+ ],
+ "ideas": [
+  "<b>Phase change:</b> $Q = mL$. There is no $\\Delta T$ in it.",
+  "<b>Water:</b> 334 kJ/kg to melt, 2256 kJ/kg to boil.",
+  "In a problem, go step by step: warm, melt, warm, boil. Add the energies.",
+  "<b>Evaporation</b> cools at any temperature. <b>Boiling</b> needs the boiling point, which depends on the pressure."
+ ],
+ "misconception": {
+  "wrong": "Boiling water gets hotter if you turn up the flame.",
+  "right": "It boils away faster, but it stays at the boiling point. The extra energy goes into making steam."
+ },
+ "check": [
+  "cph-phase-changes-latent-heat-1",
+  "cph-phase-changes-latent-heat-2",
+  "cph-phase-changes-latent-heat-3",
+  "cph-phase-changes-latent-heat-5",
+  "cph-phase-changes-latent-heat-6",
+  "cph-phase-changes-latent-heat-9",
+  "cph-phase-changes-latent-heat-12",
+  "cph-phase-changes-latent-heat-13"
+ ],
+ "summary": "A phase change takes in or gives off Q = mL at a fixed temperature. For water, boiling takes far more than melting or warming. Problems that mix phases are solved in steps, with one energy for each step. Evaporating sweat carries off energy and keeps the body cool."
+}

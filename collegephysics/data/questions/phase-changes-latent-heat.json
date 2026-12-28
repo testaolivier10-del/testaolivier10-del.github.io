@@ -1,0 +1,862 @@
+{
+ "stimuli": {
+  "phase-changes-latent-heat-s1": {
+   "kind": "visual",
+   "title": "From ice to steam",
+   "text": "The graph follows 1 kg of water that starts as ice at −20 °C and is warmed steadily at normal air pressure.",
+   "invented": true,
+   "figure": "phase-heating-curve"
+  },
+  "phase-changes-latent-heat-s2": {
+   "kind": "quantitative",
+   "title": "Cooling a drink",
+   "text": "A cup holds 0.300 kg of tea at 85.0 °C. Ice cubes at 0 °C go in. Tea has the specific heat of water, 4186 J/(kg·°C), and ice needs 3.34 × 10<sup>5</sup> J/kg to melt. Ignore the cup and the room.",
+   "invented": true,
+   "table": {
+    "caption": "Iced tea (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of tea",
+      "0.300 kg"
+     ],
+     [
+      "Tea at the start",
+      "85.0 °C"
+     ],
+     [
+      "Mass of ice",
+      "0.0800 kg"
+     ]
+    ]
+   }
+  },
+  "phase-changes-latent-heat-s3": {
+   "kind": "quantitative",
+   "title": "Sweat on a hot day",
+   "text": "A worker in the shade makes thermal energy at 350 W. The air is as warm as the skin, so nearly all of it must leave with evaporating sweat. At skin temperature this takes 2.43 × 10<sup>6</sup> J/kg.",
+   "invented": true,
+   "table": {
+    "caption": "The worker (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Thermal power to get rid of",
+      "350 W"
+     ],
+     [
+      "Mass of the worker",
+      "75.0 kg"
+     ],
+     [
+      "Specific heat of the body",
+      "3500 J/(kg·°C)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-phase-changes-latent-heat-1",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Ice at 0 °C melts in a glass of water. What happens to the energy that flows into the ice?",
+   "options": [
+    "It pulls molecules out of their fixed places",
+    "It speeds the molecules up",
+    "It is lost while the ice melts",
+    "It flows back out at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "During a phase change the energy goes into the bonds between molecules.",
+    "options": [
+     "Right: it goes into separating them, not into faster motion, so the temperature stays at 0 °C.",
+     "Then the temperature would rise. It stays at 0 °C until the ice is gone.",
+     "Energy is never lost. You get it back when the water freezes.",
+     "The ice keeps it as potential energy between the molecules."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-2",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which part does the sample contain ice and liquid water at the same time?",
+   "stimulus": "phase-changes-latent-heat-s1",
+   "options": [
+    "On the first slope, from −20 to 0 °C",
+    "On the slope from 0 to 100 °C",
+    "On the flat part at 0 °C",
+    "On the flat part at 100 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A flat part means two phases side by side at a fixed temperature.",
+    "options": [
+     "Here it is all ice, getting warmer.",
+     "Here it is all liquid.",
+     "Right: both phases are there until the last ice is gone.",
+     "Here liquid and steam are present together."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-3",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much energy does it take to boil away the water as to warm it from 0 to 100 °C?",
+   "stimulus": "phase-changes-latent-heat-s1",
+   "why": {
+    "correct": "Warming takes $(1\\text{ kg})(4.186\\text{ kJ/(kg·°C)})(100\\text{ °C}) = 419\\text{ kJ}$. $\\frac{2256}{419} = 5.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2256,
+      {
+       "fn": "mul",
+       "args": [
+        4.186,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2256,
+        334
+       ]
+      },
+      "why": "That compares boiling with melting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-4",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A burner gives the sample 500 J each second. How long does the ice take to melt once it has reached 0 °C, in minutes?",
+   "stimulus": "phase-changes-latent-heat-s1",
+   "why": {
+    "correct": "$t = \\frac{Q}{P} = \\frac{(1\\text{ kg})(3.34 \\times 10^5\\text{ J/kg})}{500\\text{ W}} = 668\\text{ s} = 11.1\\text{ min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        334000,
+        500
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        334000,
+        500
+       ]
+      },
+      "why": "That is in seconds. Divide by 60."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            334000,
+            41800
+           ]
+          },
+          500
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That includes the time to warm the ice. The question starts at 0 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-5",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy does it take to melt all of the ice, in kJ?",
+   "stimulus": "phase-changes-latent-heat-s2",
+   "why": {
+    "correct": "$Q = mL_f = (0.0800\\text{ kg})(334\\text{ kJ/kg}) = 26.7\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.08,
+      334
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        334
+       ]
+      },
+      "why": "The ice melts, not the tea. Use 0.0800 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-6",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the end temperature, in °C?",
+   "stimulus": "phase-changes-latent-heat-s2",
+   "why": {
+    "correct": "The tea loses what the ice takes in to melt and what the melted ice takes in to warm up: $(0.300)(4186)(85.0 - T) = 26{,}720 + (0.0800)(4186)T$. So $106{,}700 - 26{,}700 = 1591T$ and $T = 50.3\\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            4186
+           ]
+          },
+          85.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.08,
+          334000.0
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.3,
+          0.08
+         ]
+        },
+        4186
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.8,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          85.0
+         ]
+        },
+        0.38
+       ]
+      },
+      "why": "This leaves out the energy that melts the ice."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.3,
+              4186
+             ]
+            },
+            85.0
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.08,
+            334000.0
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          4186
+         ]
+        }
+       ]
+      },
+      "why": "The melted ice also has to warm up from 0 °C. Its mass belongs below too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-7",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much ice at 0 °C would bring the tea all the way to 0 °C with no ice left over, in kg?",
+   "stimulus": "phase-changes-latent-heat-s2",
+   "why": {
+    "correct": "All of the heat from the tea goes into melting: $m = \\frac{(0.300)(4186)(85.0)\\text{ J}}{3.34 \\times 10^5\\text{ J/kg}} = 0.320\\text{ kg}$, more ice than tea."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          4186
+         ]
+        },
+        85.0
+       ]
+      },
+      334000.0
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          85.0
+         ]
+        },
+        334
+       ]
+      },
+      "why": "The specific heat of the tea is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-8",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone puts 0.0800 kg of water at 0 °C into the tea instead of the ice. How does the end temperature compare?",
+   "stimulus": "phase-changes-latent-heat-s2",
+   "options": [
+    "It is the same, since both start at 0 °C",
+    "It is higher, about 67 °C",
+    "It is lower, since water mixes faster",
+    "It is higher, about 84 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ice cools so well because of the energy it takes to melt.",
+    "options": [
+     "The water does not have to melt, so it takes in far less energy.",
+     "Right: without melting, the mix ends at 0.300 × 85.0 / 0.380 = 67 °C.",
+     "Mixing speed does not change the energy balance.",
+     "The added water still has to warm up, and that cools the tea by more than a degree."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-9",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much sweat must evaporate in one hour, in kg?",
+   "stimulus": "phase-changes-latent-heat-s3",
+   "why": {
+    "correct": "$Q = (350\\text{ W})(3600\\text{ s}) = 1.26 \\times 10^6\\text{ J}$. $m = \\frac{Q}{L_v} = \\frac{1.26 \\times 10^6\\text{ J}}{2.43 \\times 10^6\\text{ J/kg}} = 0.519\\text{ kg}$, about half a liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        350,
+        3600
+       ]
+      },
+      2430000.0
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          350,
+          3600
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          75.0,
+          3500
+         ]
+        }
+       ]
+      },
+      "why": "That is how much the body would warm in an hour without sweating, in °C."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          350,
+          60
+         ]
+        },
+        2430000.0
+       ]
+      },
+      "why": "An hour has 3600 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-10",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If no sweat evaporated, by how much would the body warm in an hour, in °C?",
+   "stimulus": "phase-changes-latent-heat-s3",
+   "why": {
+    "correct": "$\\Delta T = \\frac{Q}{mc} = \\frac{1.26 \\times 10^6\\text{ J}}{(75.0\\text{ kg})(3500\\text{ J/(kg·°C)})} = 4.8\\text{ °C}$. That would be deadly heat stroke."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        350,
+        3600
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        75.0,
+        3500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          350,
+          3600
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          75.0,
+          4186
+         ]
+        }
+       ]
+      },
+      "why": "The specific heat of the body is 3500, a little below that of water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-11",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a hot day with humid air feel so much worse than a dry one at the same temperature?",
+   "stimulus": "phase-changes-latent-heat-s3",
+   "options": [
+    "Humid air is much denser and presses on the skin",
+    "Humid air is hotter than a thermometer shows",
+    "Sweat boils at a higher temperature in humid air",
+    "Water molecules return to the skin nearly as fast as they leave"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What cools you is net evaporation. Sweat that drips off takes almost no energy with it.",
+    "options": [
+     "Humid air is even slightly less dense than dry air.",
+     "A thermometer is right about the temperature. The difference is in the evaporation.",
+     "Sweat does not boil. It evaporates.",
+     "Right: then little water leaves in the end, so little energy is carried away."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-12",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steam iron turns 0.0150 kg of water at 100 °C into steam each minute. Write the setup for the power this takes, with L = 2.256 × 10<sup>6</sup> J/kg. Then give the number in W.",
+   "why": {
+    "correct": "$P = \\frac{mL_v}{t} = \\frac{(0.0150\\text{ kg})(2.256 \\times 10^6\\text{ J/kg})}{60\\text{ s}} = 564\\text{ W}$."
+   },
+   "setup": {
+    "answer": "0.0150*2.256e6/60",
+    "mistakes": [
+     {
+      "expr": "0.0150*2.256e6",
+      "why": "That is the energy for a minute, in joules. Divide by 60 s."
+     },
+     {
+      "expr": "0.0150*3.34e5/60",
+      "why": "That is the latent heat for melting. Water turns to steam here."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.015,
+         2256000.0
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-13",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water boils at about 90 °C in a mountain town. Why do potatoes take longer to cook there?",
+   "options": [
+    "The water boils away too fast to cook them",
+    "The boiling water is cooler than at sea level",
+    "Boiling water holds less heat, since there is less air",
+    "The flame is colder at a lower air pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A lower air pressure lowers the boiling point. A pressure cooker does the opposite.",
+    "options": [
+     "The pot can be kept full. The time would still be longer.",
+     "Right: it cannot get above 90 °C while it boils, however hot the flame is.",
+     "What matters to the potato is the temperature around it.",
+     "A stronger flame does not help either. The water stays at 90 °C."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-14",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A burn from 5 g of steam at 100 °C is much worse than one from 5 g of water at 100 °C. Suppose both end at 37 °C on the skin. About how many times as much energy does the steam give?",
+   "options": [
+    "1.5 times",
+    "5.4 times",
+    "9.6 times",
+    "63 times"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The steam first condenses, which gives 2256 kJ/kg, and then cools like the water.",
+    "options": [
+     "The latent heat is far larger than the energy from cooling by 63 °C.",
+     "That compares the latent heat with warming by 100 °C, and it leaves out the cooling.",
+     "Right: 2256 + 4.186 × 63 = 2520 kJ/kg against 264 kJ/kg.",
+     "63 °C is the drop in temperature, not a ratio of energies."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-15",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes give off energy to the surroundings? Select all that apply.",
+   "options": [
+    "Dew that dries off the grass",
+    "Water vapor that turns to frost on a window",
+    "Dry ice that turns straight into a gas",
+    "Wax that melts in the sun"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Solid to liquid to gas takes energy in. The way back gives the same amount off.",
+    "options": [
+     "Takes in energy: a liquid turns into a gas.",
+     "Right: the molecules settle into fixed places and give off energy.",
+     "Takes in energy: this change is called sublimation.",
+     "Takes in energy: a solid turns into a liquid."
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-16",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does it take to turn 1.50 kg of ice at −10.0 °C into water at 0 °C, in kJ? For ice, c = 2090 J/(kg·°C) and L = 334 kJ/kg.",
+   "why": {
+    "correct": "Warm the ice: $(1.50\\text{ kg})(2.090\\text{ kJ/(kg·°C)})(10.0\\text{ °C}) = 31\\text{ kJ}$. Melt it: $(1.50\\text{ kg})(334\\text{ kJ/kg}) = 501\\text{ kJ}$. Together 532 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          2.09
+         ]
+        },
+        10.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        334
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        334
+       ]
+      },
+      "why": "The ice first has to warm from −10.0 to 0 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          2.09
+         ]
+        },
+        10.0
+       ]
+      },
+      "why": "That just warms the ice to 0 °C. Melting takes far more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-phase-changes-latent-heat-17",
+   "unit": "temperature-heat",
+   "topic": "phase-changes-latent-heat",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the pressure on Mars, about 0.6 kPa, a block of water ice is slowly warmed from −40 °C. What will mostly happen near 0 °C?",
+   "options": [
+    "It turns into gas, with little or no liquid",
+    "It melts and stays liquid up to 100 °C",
+    "It stays solid up to 100 °C",
+    "It melts at a much lower temperature than on Earth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the phase diagram along a horizontal line at 0.6 kPa. It runs from solid to gas.",
+    "options": [
+     "Right: this pressure is close to that of the triple point, below which liquid water does not last.",
+     "That needs the air pressure of the Earth.",
+     "No pressure this low keeps ice solid far above 0 °C.",
+     "The melting line is almost vertical, so pressure hardly moves it."
+    ]
+   }
+  }
+ ]
+}

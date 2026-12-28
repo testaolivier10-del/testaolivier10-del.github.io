@@ -1,0 +1,55 @@
+<p>Put a pot of ice on a stove and stir it with a thermometer. The flame pours in energy, minute after minute. The reading stays at 0 °C. Then the last ice disappears and the temperature begins to climb. Where did the energy go in the meantime?</p>
+
+<h2>Energy without a change in temperature</h2>
+<p>In ice each molecule is held in place by its neighbors. To melt, molecules must be pulled out of those places. That takes energy, but it does not make them faster. So the temperature stays fixed until the change is complete. The same is true for boiling, where molecules are pulled apart entirely.</p>
+<p>The energy for each kilogram is the <b>latent heat</b> $L$:</p>
+<p>$$Q = mL$$</p>
+<p>There is one value for melting, the latent heat of <b>fusion</b> $L_f$, and one for boiling, the latent heat of <b>vaporization</b> $L_v$. On the way back, freezing and condensing give off the same amounts.</p>
+<table class="compare">
+<thead><tr><th>Material</th><th>Melts at (°C)</th><th><i>L</i><sub>f</sub> (kJ/kg)</th><th>Boils at (°C)</th><th><i>L</i><sub>v</sub> (kJ/kg)</th></tr></thead>
+<tbody>
+<tr><th>Water</th><td>0</td><td>334</td><td>100</td><td>2256</td></tr>
+<tr><th>Ethyl alcohol</th><td>−114</td><td>104</td><td>78</td><td>854</td></tr>
+<tr><th>Nitrogen</th><td>−210</td><td>25.5</td><td>−196</td><td>201</td></tr>
+<tr><th>Lead</th><td>327</td><td>24.5</td><td>1750</td><td>871</td></tr>
+</tbody>
+</table>
+<figure id="fig-curve" data-fig="phase-heating-curve"><figcaption>Most of the energy goes into the flat parts. Boiling takes more than all the rest together.</figcaption></figure>
+
+<h2>Work in steps</h2>
+<p>Each slope of the curve needs $mc\Delta T$, with the $c$ of that phase (2090 J/(kg·°C) for ice, 4186 for water). Each flat part needs $mL$. Go through them in order and add.</p>
+<div class="worked">
+<p><b>Worked problem: melting snow for water.</b> Climbers melt 2.0 kg of snow at −15 °C and heat the water to 60 °C. How much energy does that take? How much fuel, if the stove passes on 1.5 × 10<sup>7</sup> J for each kilogram?</p>
+<p><b>1. Warm the snow to 0 °C.</b> $(2.0\text{ kg})(2090\text{ J/(kg·°C)})(15\text{ °C}) = 63\text{ kJ}$.</p>
+<p><b>2. Melt it.</b> $(2.0\text{ kg})(334\text{ kJ/kg}) = 668\text{ kJ}$.</p>
+<p><b>3. Warm the water.</b> $(2.0\text{ kg})(4186\text{ J/(kg·°C)})(60\text{ °C}) = 502\text{ kJ}$.</p>
+<p><b>4. Add.</b> $1233\text{ kJ}$. Fuel: $\frac{1.233 \times 10^6\text{ J}}{1.5 \times 10^7\text{ J/kg}} = 0.082\text{ kg}$. More than half of it goes just into melting.</p>
+</div>
+
+<h2>Mixing problems: does all of the ice melt?</h2>
+<p>When ice meets warm water, check first. Compare the energy that the water can give on its way to 0 °C with the energy that melting needs. If the water can give more, all of the ice melts, and the end is above 0 °C. If not, some ice is left, and the end is 0 °C exactly.</p>
+<div class="worked">
+<p><b>Worked problem: ice in a cooler.</b> 0.50 kg of ice at 0 °C goes into 1.0 kg of water at 25 °C. Find the end state.</p>
+<p><b>1. The water can give</b> $(1.0)(4186)(25) = 105\text{ kJ}$ by cooling to 0 °C.</p>
+<p><b>2. Melting all the ice needs</b> $(0.50\text{ kg})(334\text{ kJ/kg}) = 167\text{ kJ}$. That is more than there is.</p>
+<p><b>3. So the end is 0 °C,</b> and $\frac{105\text{ kJ}}{334\text{ kJ/kg}} = 0.31\text{ kg}$ of ice melts. 0.19 kg is left.</p>
+<p>A formula that assumes "all melted" would give a temperature below zero here. That is the sign to go back.</p>
+</div>
+
+<h2>Evaporation</h2>
+<p>Water disappears from a wet shirt at 20 °C, far below boiling. In any liquid some molecules are much faster than the average. At the surface the fastest ones escape: <b>evaporation</b>. Those that stay behind have a lower average energy, so the liquid cools and draws heat from whatever it touches.</p>
+<p>At body temperature this takes about 2430 kJ for each kilogram of sweat. One liter an hour carries off some 675 W. It works just if the water really leaves. In humid air many molecules from the air land on your skin, and the net loss is small. The <b>relative humidity</b> tells how close the air is to that balance: at 100% nothing evaporates in the end.</p>
+
+<p>A wind helps, because it carries the damp air away from the skin. A dog pants for the same reason: air rushes over a wet tongue. Condensation is the reverse. Vapor that settles on a cold bottle gives off its latent heat there and warms the drink faster than dry air would.</p>
+
+<h2>Pressure matters</h2>
+<figure id="fig-diagram" data-fig="phase-diagram-water"><figcaption>Follow the dashed line to the right: ice, water, steam. At lower pressure the boiling line is crossed at a lower temperature.</figcaption></figure>
+<p>A liquid boils when bubbles of its own vapor can hold out against the pressure around it. So the boiling point falls with the air pressure: about 90 °C at 3000 m. A <b>phase diagram</b> shows this for all pressures. At the <b>triple point</b> all three phases exist together. Below that pressure there is no liquid at all, and ice turns straight into gas. Freeze-dried food is made this way.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Skipping a step.</b> Ice below 0 °C must warm before it melts.</li>
+<li><b>Using the wrong mass.</b> Just the part that changes phase goes into $mL$.</li>
+<li><b>Forgetting that melted ice still has to warm up.</b></li>
+<li><b>Accepting an end temperature below 0 °C.</b> It means that not all of the ice melted.</li>
+</ul>
