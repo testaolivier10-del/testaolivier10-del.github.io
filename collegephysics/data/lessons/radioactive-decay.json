@@ -1,0 +1,67 @@
+{
+ "topic": "radioactive-decay",
+ "hook": "A smoke detector, a banana and the granite of a kitchen counter have something in common: in all of them nuclei fall apart every second. In 1896 Henri Becquerel found it by accident, when a uranium salt fogged a photographic plate in a dark drawer.",
+ "prereq": [
+  {
+   "q": "A nucleus has the mass number 238 and the atomic number 92. How many neutrons does it have?",
+   "options": [
+    "146",
+    "92",
+    "238"
+   ],
+   "correct": 0,
+   "why": "238 − 92. Decays are counted with these same numbers.",
+   "review": "nucleus-binding-energy"
+  },
+  {
+   "q": "An object at rest breaks into two parts. What is true of their momenta?",
+   "options": [
+    "They are equal and opposite",
+    "They are equal and in the same direction",
+    "The heavier part has more"
+   ],
+   "correct": 0,
+   "why": "The total stays zero. This decides who gets the energy in alpha decay.",
+   "review": "conservation-momentum"
+  }
+ ],
+ "figure": {
+  "figure": "radioactive-decay-chain",
+  "caption": "Each step makes the nucleus lighter or shifts it toward balance."
+ },
+ "chain": [
+  {
+   "cause": "A nucleus has too many protons and neutrons, or the wrong mix",
+   "effect": "a state with less mass is within reach"
+  },
+  {
+   "cause": "It decays by alpha, beta or gamma",
+   "effect": "charge and the number of nucleons are conserved"
+  },
+  {
+   "cause": "The mass that is lost becomes energy",
+   "effect": "the particles fly out with up to several MeV"
+  }
+ ],
+ "ideas": [
+  "<b>Alpha:</b> <i>A</i> − 4, <i>Z</i> − 2. Stopped by paper.",
+  "<b>Beta minus:</b> <i>Z</i> + 1. <b>Beta plus</b> and <b>electron capture:</b> <i>Z</i> − 1. <i>A</i> stays the same.",
+  "<b>Gamma:</b> a photon from the nucleus. <i>A</i> and <i>Z</i> stay the same.",
+  "<b>Decay energy:</b> $(m_{\\text{before}} - m_{\\text{after}}) \\times 931.5$ MeV/u. It must be positive."
+ ],
+ "misconception": {
+  "wrong": "The electron in beta decay was inside the nucleus, or came from the atom’s cloud.",
+  "right": "It is made at the moment of the decay, when a neutron becomes a proton. It leaves the nucleus at once."
+ },
+ "check": [
+  "cph-radioactive-decay-1",
+  "cph-radioactive-decay-2",
+  "cph-radioactive-decay-3",
+  "cph-radioactive-decay-4",
+  "cph-radioactive-decay-6",
+  "cph-radioactive-decay-10",
+  "cph-radioactive-decay-14",
+  "cph-radioactive-decay-17"
+ ],
+ "summary": "Unstable nuclei change by themselves. Alpha decay throws out a helium nucleus, beta decay turns a neutron into a proton or the other way around, and gamma decay sends out a photon. Charge and the number of nucleons are conserved, and the lost mass shows up as energy. Alpha stops in paper, beta in a few millimeters of metal, and gamma goes far."
+}
