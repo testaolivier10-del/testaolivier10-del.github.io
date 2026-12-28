@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "balancing-equations-s1": {
+   "kind": "visual",
+   "title": "A gas burns, molecule by molecule",
+   "text": "The boxes show a small sample of hydrogen sulfide gas burning in oxygen. Every molecule in the first box reacts.",
+   "invented": true,
+   "figure": "balancing-equations-hydrogen-sulfide"
+  },
+  "balancing-equations-s2": {
+   "kind": "quantitative",
+   "title": "Metals from their compounds",
+   "text": "These reactions free a metal from one of its compounds. None of the equations is balanced yet.",
+   "source": "Known reactions of extractive metallurgy, written as unbalanced equations",
+   "table": {
+    "caption": "Metals from their compounds",
+    "cols": [
+     "Metal",
+     "Unbalanced equation"
+    ],
+    "rows": [
+     [
+      "Titanium",
+      "TiCl<sub>4</sub> + Na → Ti + NaCl"
+     ],
+     [
+      "Manganese",
+      "Mn<sub>3</sub>O<sub>4</sub> + Al → Mn + Al<sub>2</sub>O<sub>3</sub>"
+     ],
+     [
+      "Bismuth",
+      "Bi<sub>2</sub>O<sub>3</sub> + C → Bi + CO"
+     ]
+    ]
+   }
+  },
+  "balancing-equations-s3": {
+   "kind": "quantitative",
+   "title": "Burning fuels",
+   "text": "Each fuel burns completely, so its only products are CO<sub>2</sub> and H<sub>2</sub>O. The equations are written for one molecule of fuel.",
+   "source": "Counted from the molecular formulas",
+   "table": {
+    "caption": "Molecules made from one molecule of each fuel",
+    "cols": [
+     "Fuel",
+     "Formula",
+     "CO<sub>2</sub> made",
+     "H<sub>2</sub>O made"
+    ],
+    "rows": [
+     [
+      "Butane",
+      "C<sub>4</sub>H<sub>10</sub>",
+      "4",
+      "5"
+     ],
+     [
+      "Isooctane",
+      "C<sub>8</sub>H<sub>18</sub>",
+      "8",
+      "9"
+     ],
+     [
+      "Dimethyl ether",
+      "C<sub>2</sub>H<sub>6</sub>O",
+      "2",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-balancing-equations-1",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which numbers may you change to balance an equation?",
+   "options": [
+    "The state symbols, after the formulas",
+    "The coefficients in front",
+    "The subscripts, inside the formulas",
+    "The charges, at the top right of the ions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Formulas are fixed by the substances. Only the amounts can be adjusted.",
+    "options": [
+     "They say solid, liquid, gas or dissolved. They do not count atoms.",
+     "Right: a coefficient only says how many of each unit take part.",
+     "That turns the substance into a different one. H<sub>2</sub>O would become H<sub>2</sub>O<sub>2</sub>.",
+     "The charge belongs to the ion. Changing it names a different ion."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-2",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does (aq) after a formula mean?",
+   "options": [
+    "It is a pure liquid",
+    "It is made from water",
+    "It reacts with water",
+    "Dissolved in water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "(s), (l), (g) and (aq) stand for solid, liquid, gas and dissolved in water.",
+    "options": [
+     "A pure liquid is marked (l).",
+     "The symbol gives the state, not where the substance came from.",
+     "The equation shows what reacts. The symbol only gives the state.",
+     "Right: aq is short for aqueous."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-3",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many oxygen atoms are in the box before the reaction?",
+   "stimulus": "balancing-equations-s1",
+   "why": {
+    "correct": "There are 6 O<sub>2</sub> molecules with 2 atoms each: $6 \\times 2 = 12$. The hydrogen sulfide has none."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That counts molecules. Each O<sub>2</sub> molecule holds two atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-4",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation describes the reaction, in the smallest whole numbers?",
+   "stimulus": "balancing-equations-s1",
+   "options": [
+    "2 H<sub>2</sub>S + 2 O<sub>2</sub> → 2 SO<sub>2</sub> + 2 H<sub>2</sub>O",
+    "2 H<sub>2</sub>S + 3 O<sub>2</sub> → 2 SO<sub>2</sub> + 2 H<sub>2</sub>O",
+    "4 H<sub>2</sub>S + 6 O<sub>2</sub> → 4 SO<sub>2</sub> + 4 H<sub>2</sub>O",
+    "H<sub>2</sub>S + O<sub>2</sub> → SO<sub>2</sub> + H<sub>2</sub>O"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count each kind of molecule, then divide by the largest number that goes into every count.",
+    "options": [
+     "Oxygen gives 4 on the left and 6 on the right.",
+     "Right: the picture shows 4 : 6 : 4 : 4, which divides by 2.",
+     "The atoms balance, but every coefficient can still be divided by 2.",
+     "Oxygen does not balance: 2 atoms on the left and 3 on the right."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-5",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second sample starts with 10 H<sub>2</sub>S molecules. How many O<sub>2</sub> molecules does it need?",
+   "stimulus": "balancing-equations-s1",
+   "why": {
+    "correct": "The ratio is 3 O<sub>2</sub> for every 2 H<sub>2</sub>S: $10 \\text{ H}_{2}\\text{S} \\times \\frac{3 \\text{ O}_{2}}{2 \\text{ H}_{2}\\text{S}} = 15 \\text{ O}_{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The two are not used one for one. Look at the coefficients, 2 and 3."
+     },
+     {
+      "value": 12,
+      "why": "That adds 2 more, the gap in the picture. The ratio 3 to 2 stays the same, not the gap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-6",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which count is the same in both boxes?",
+   "stimulus": "balancing-equations-s1",
+   "options": [
+    "The number of molecules holding sulfur and hydrogen together",
+    "The number of oxygen atoms",
+    "The number of molecules",
+    "The number of oxygen molecules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A reaction keeps every atom. The number of molecules can go up, go down or stay the same.",
+    "options": [
+     "There are 4 before and 0 after.",
+     "Right: atoms are rearranged, not made or lost.",
+     "There are 10 before and 8 after.",
+     "All 6 are used up, so 0 are left."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-7",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Balance the titanium equation with the smallest whole numbers. What is the coefficient of Na?",
+   "stimulus": "balancing-equations-s2",
+   "why": {
+    "correct": "TiCl<sub>4</sub> holds 4 Cl, so 4 NaCl form, and they need 4 Na: TiCl<sub>4</sub> + 4 Na → Ti + 4 NaCl."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Then only 1 NaCl could form, and 3 Cl atoms would be missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-8",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Balance the manganese equation with the smallest whole numbers. What is the coefficient of Al?",
+   "stimulus": "balancing-equations-s2",
+   "why": {
+    "correct": "Oxygen comes in 4s and 3s, so use 12: 3 Mn<sub>3</sub>O<sub>4</sub> and 4 Al<sub>2</sub>O<sub>3</sub>. Four Al<sub>2</sub>O<sub>3</sub> hold 8 Al. The equation is 3 Mn<sub>3</sub>O<sub>4</sub> + 8 Al → 9 Mn + 4 Al<sub>2</sub>O<sub>3</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That matches one Al<sub>2</sub>O<sub>3</sub>, but then oxygen is 4 on the left and 3 on the right."
+     },
+     {
+      "value": 4,
+      "why": "Four is the coefficient of Al<sub>2</sub>O<sub>3</sub>. Each one holds two Al atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-9",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Balance the bismuth equation with the smallest whole numbers. What is the sum of all four coefficients?",
+   "stimulus": "balancing-equations-s2",
+   "why": {
+    "correct": "Bi<sub>2</sub>O<sub>3</sub> + 3 C → 2 Bi + 3 CO, so the sum is $1 + 3 + 2 + 3 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      3,
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "A formula with no number in front counts as 1. Add it too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-10",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate balances the bismuth equation as Bi<sub>2</sub>O<sub>3</sub> + C → 2 Bi + CO<sub>3</sub>. What went wrong?",
+   "stimulus": "balancing-equations-s2",
+   "options": [
+    "They left out the coefficient of Bi<sub>2</sub>O<sub>3</sub>",
+    "They used 2 Bi where the left side has 3",
+    "They have different numbers of atoms on the two sides",
+    "They changed a subscript, so the gas is not CO"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Write correct formulas first. After that, touch only the coefficients.",
+    "options": [
+     "A missing coefficient means 1, which is right here.",
+     "Bi<sub>2</sub>O<sub>3</sub> holds 2 bismuth atoms, so 2 Bi is right.",
+     "The atoms do match. The trouble is the formula of the product.",
+     "Right: the atoms now match, but the equation describes a substance that does not form."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-11",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many O<sub>2</sub> molecules does one molecule of butane need?",
+   "stimulus": "balancing-equations-s3",
+   "why": {
+    "correct": "The products hold $4 \\times 2 + 5 = 13$ oxygen atoms, all from O<sub>2</sub>: $\\frac{13 \\text{ O}}{2} = 6.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          2
+         ]
+        },
+        5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the number of oxygen atoms. Each O<sub>2</sub> brings two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-12",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many O<sub>2</sub> molecules does one molecule of dimethyl ether need?",
+   "stimulus": "balancing-equations-s3",
+   "why": {
+    "correct": "The products hold $2 \\times 2 + 3 = 7$ oxygen atoms. The fuel brings 1 of them, so O<sub>2</sub> supplies 6: $\\frac{6}{2} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            2
+           ]
+          },
+          3
+         ]
+        },
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "The fuel holds one oxygen atom of its own. Subtract it before you divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-13",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the isooctane equation with whole numbers only. What is the coefficient of O<sub>2</sub>?",
+   "stimulus": "balancing-equations-s3",
+   "why": {
+    "correct": "One molecule needs $\\frac{( 8 \\times 2 + 9 )}{2} = 12.5$ O<sub>2</sub>. Doubling everything clears the half: 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        2
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is right for one molecule of fuel. Double every coefficient to clear the half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-14",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Phosphoric acid reacts with calcium hydroxide: H<sub>3</sub>PO<sub>4</sub> + Ca(OH)<sub>2</sub> → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + H<sub>2</sub>O. With the smallest whole numbers, what is the coefficient of water?",
+   "why": {
+    "correct": "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> needs 3 Ca(OH)<sub>2</sub> and 2 H<sub>3</sub>PO<sub>4</sub>. Their 6 OH and 6 H make 6 water: 2 H<sub>3</sub>PO<sub>4</sub> + 3 Ca(OH)<sub>2</sub> → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 6 H<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Each Ca(OH)<sub>2</sub> brings two OH groups, so three of them make six water molecules."
+     },
+     {
+      "value": 5,
+      "why": "Match the H from the acid (6) with the OH from the base (6)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-15",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation is balanced?",
+   "options": [
+    "Fe<sub>2</sub>O<sub>3</sub> + 3 H<sub>2</sub> → 2 Fe + 3 H<sub>2</sub>O",
+    "4 NH<sub>3</sub> + 3 O<sub>2</sub> → 4 NO + 6 H<sub>2</sub>O",
+    "Al + 3 HCl → AlCl<sub>3</sub> + H<sub>2</sub>",
+    "2 KClO<sub>3</sub> → 2 KCl + 2 O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check one element at a time, and multiply each subscript by its coefficient.",
+    "options": [
+     "Right: 2 Fe, 3 O and 6 H on each side.",
+     "Oxygen is 6 on the left and 10 on the right.",
+     "Hydrogen is 3 on the left and 2 on the right.",
+     "Oxygen is 6 on the left and 4 on the right."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-16",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many oxygen atoms are shown by 3 Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>?",
+   "why": {
+    "correct": "Each sulfate has 4 O, each formula has 3 sulfates, and there are 3 formula units: $3 \\times 3 \\times 4 = 36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is one formula unit. The coefficient 3 multiplies all of it."
+     },
+     {
+      "value": 9,
+      "why": "Each sulfate holds four oxygen atoms, so multiply by 4 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-17",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An equation is correctly balanced. Which of these must be equal on its two sides? Select all that apply.",
+   "options": [
+    "The number of different formulas",
+    "The number of atoms of each element",
+    "The total mass",
+    "The number of moles of substance"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Atoms, and so mass, are kept. The number of particles need not be.",
+    "options": [
+     "Two substances can become one, or one can become three.",
+     "Right: no atom is made or lost.",
+     "Right: the same atoms have the same total mass.",
+     "N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub> goes from 4 mol to 2 mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-equations-18",
+   "unit": "stoichiometry",
+   "topic": "balancing-equations",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Balance the reaction of ammonia with oxygen: NH<sub>3</sub> + O<sub>2</sub> → NO + H<sub>2</sub>O.",
+   "why": {
+    "correct": "Hydrogen fixes ammonia at 4, nitrogen fixes NO at 4, and then oxygen is 10 atoms, or 5 O<sub>2</sub>."
+   },
+   "specific": {
+    "frame": "___ NH<sub>3</sub> + ___ O<sub>2</sub> -> ___ NO + 6 H<sub>2</sub>O",
+    "slots": {
+     "a": {
+      "label": "Ammonia",
+      "options": [
+       "4",
+       "2",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Six water molecules hold 12 H, and each NH<sub>3</sub> brings 3.",
+       "2": "Three NH<sub>3</sub> bring only 9 H, but the water holds 12."
+      }
+     },
+     "b": {
+      "label": "Oxygen",
+      "options": [
+       "5",
+       "3",
+       "10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The right side holds 4 + 6 = 10 oxygen atoms, so 5 molecules are needed.",
+       "2": "Ten is the number of atoms. Each O<sub>2</sub> molecule brings two."
+      }
+     },
+     "c": {
+      "label": "Nitrogen monoxide",
+      "options": [
+       "4",
+       "6",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrogen must match the 4 NH<sub>3</sub> on the left.",
+       "2": "Nitrogen must match the 4 NH<sub>3</sub> on the left."
+      }
+     }
+    },
+    "model": "The balanced equation is 4 NH<sub>3</sub> + 5 O<sub>2</sub> → 4 NO + 6 H<sub>2</sub>O."
+   }
+  }
+ ]
+}
