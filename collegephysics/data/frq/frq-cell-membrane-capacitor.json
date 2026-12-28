@@ -1,0 +1,296 @@
+{
+ "id": "frq-cell-membrane-capacitor",
+ "type": "problem",
+ "points": 9,
+ "title": "A round cell as a capacitor",
+ "units": [
+  "electric-potential"
+ ],
+ "topics": [
+  "capacitors-dielectrics",
+  "capacitor-energy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A round cell",
+  "invented": true,
+  "text": "A resting cell is a sphere. Its membrane is a thin insulator between two salty liquids, so it acts as a capacitor. Because the membrane is so thin, its area is that of the sphere, 4π<i>r</i><sup>2</sup>. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+  "table": {
+   "caption": "The cell (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Radius",
+     "8.0 μm (8.0 × 10<sup>−4</sup> cm)"
+    ],
+    [
+     "Capacitance for each cm² of membrane",
+     "0.90 μF"
+    ],
+    [
+     "Voltage across the membrane",
+     "70 mV, inside negative"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the capacitance of the whole membrane, in pF.",
+   "rubric": [
+    {
+     "point": "Area 8.0 × 10<sup>−6</sup> cm²",
+     "accept": [
+      "4πr² in cm²"
+     ]
+    },
+    {
+     "point": "7.2 pF",
+     "accept": [
+      "7.2e-12 F"
+     ]
+    }
+   ],
+   "sample": "$A = 4\\pi(8.0 \\times 10^{-4}\\ \\text{cm})^2 = 8.04 \\times 10^{-6}$ cm². $C = (0.90\\ \\mu\\text{F/cm}^2)(8.04 \\times 10^{-6}\\ \\text{cm}^2) = 7.2 \\times 10^{-6}$ μF, which is 7.2 pF.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         9e-07,
+         {
+          "fn": "mul",
+          "args": [
+           4,
+           3.141592653589793,
+           {
+            "fn": "pow",
+            "args": [
+             0.0008,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "pF",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1000000000000.0,
+         9e-07,
+         3.141592653589793,
+         {
+          "fn": "pow",
+          "args": [
+           0.0008,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "The area of a sphere is 4π<i>r</i><sup>2</sup>, not π<i>r</i><sup>2</sup>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many ions with charge +<i>e</i> would have to cross the membrane to bring the voltage from zero to 70 mV?",
+   "rubric": [
+    {
+     "point": "<i>Q</i> = <i>CV</i> = 5.1 × 10<sup>−13</sup> C",
+     "accept": [
+      "7.24 pF times 0.070 V"
+     ]
+    },
+    {
+     "point": "3.2 × 10<sup>6</sup> ions",
+     "accept": [
+      "Q divided by e"
+     ]
+    }
+   ],
+   "sample": "$Q = CV = (7.24 \\times 10^{-12}\\ \\text{F})(0.070\\ \\text{V}) = 5.1 \\times 10^{-13}$ C. Divide by <i>e</i>: $\\frac{5.1 \\times 10^{-13}}{1.60 \\times 10^{-19}} = 3.2 \\times 10^6$ ions. A cell this size holds around 10<sup>11</sup> ions, so this is a tiny share.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           9e-07,
+           {
+            "fn": "mul",
+            "args": [
+             4,
+             3.141592653589793,
+             {
+              "fn": "pow",
+              "args": [
+               0.0008,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         0.07
+        ]
+       },
+       1.6e-19
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "askUnit": false,
+     "unit": "ions",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             9e-07,
+             {
+              "fn": "mul",
+              "args": [
+               4,
+               3.141592653589793,
+               {
+                "fn": "pow",
+                "args": [
+                 0.0008,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           70
+          ]
+         },
+         1.6e-19
+        ]
+       },
+       "why": "Change 70 mV to 0.070 V."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much energy is stored in the charged membrane?",
+   "rubric": [
+    {
+     "point": "Uses ½<i>CV</i><sup>2</sup> or ½<i>QV</i>",
+     "accept": [
+      "either form"
+     ]
+    },
+    {
+     "point": "1.8 × 10<sup>−14</sup> J",
+     "accept": [
+      "1.77e-14 J"
+     ]
+    }
+   ],
+   "sample": "$U = \\frac{1}{2}CV^2 = \\frac{1}{2}(7.24 \\times 10^{-12}\\ \\text{F})(0.070\\ \\text{V})^2 = 1.8 \\times 10^{-14}$ J."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The cell swells until its radius is 10% larger, by adding more membrane of the same kind. No charge crosses the membrane. Find the new voltage and explain.",
+   "rubric": [
+    {
+     "point": "The area and the capacitance grow by 1.10<sup>2</sup> = 1.21",
+     "accept": [
+      "capacitance goes with area"
+     ]
+    },
+    {
+     "point": "The charge is fixed, so <i>V</i> = <i>Q</i>/<i>C</i> falls",
+     "accept": [
+      "same Q, larger C"
+     ]
+    },
+    {
+     "point": "58 mV",
+     "accept": [
+      "70/1.21"
+     ]
+    }
+   ],
+   "sample": "The capacitance goes with the area, so it grows by $1.10^2 = 1.21$. The charge is trapped, so the voltage falls by the same factor: $\\frac{70\\ \\text{mV}}{1.21} = 58$ mV.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       70,
+       1.21
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "mV",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         70,
+         1.1
+        ]
+       },
+       "why": "The area goes with the square of the radius."
+      },
+      {
+       "value": 84.7,
+       "why": "With the charge fixed, a larger capacitance lowers the voltage."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

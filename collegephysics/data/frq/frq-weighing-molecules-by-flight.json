@@ -1,0 +1,252 @@
+{
+ "id": "frq-weighing-molecules-by-flight",
+ "type": "problem",
+ "points": 9,
+ "title": "Weighing molecules by their flight time",
+ "units": [
+  "electric-potential"
+ ],
+ "topics": [
+  "electric-potential-voltage",
+  "equipotentials",
+  "potential-energy-charges"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A flight tube",
+  "invented": true,
+  "text": "An instrument weighs molecules by timing them. A peptide ion starts at rest at the first of two flat grids, crosses 1.0 cm to the second grid, and then drifts at a steady speed through an empty tube with no field. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+  "table": {
+   "caption": "The run (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Charge of the ion",
+     "+<i>e</i>"
+    ],
+    [
+     "Mass of the ion",
+     "2.49 × 10<sup>−24</sup> kg"
+    ],
+    [
+     "Potential of the first grid",
+     "+2000 V"
+    ],
+    [
+     "Potential of the second grid",
+     "0 V"
+    ],
+    [
+     "Length of the drift tube",
+     "1.20 m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the kinetic energy of the ion as it passes the second grid, in electron volts and in joules.",
+   "rubric": [
+    {
+     "point": "2000 eV",
+     "accept": [
+      "one elementary charge through 2000 V"
+     ]
+    },
+    {
+     "point": "3.2 × 10<sup>−16</sup> J",
+     "accept": [
+      "2000 times 1.60e-19"
+     ]
+    }
+   ],
+   "sample": "The potential energy lost becomes kinetic energy: $K = e\\Delta V = 2000$ eV, which is $(1.60 \\times 10^{-19}\\ \\text{C})(2000\\ \\text{V}) = 3.2 \\times 10^{-16}$ J."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find its speed there.",
+   "rubric": [
+    {
+     "point": "Sets ½<i>mv</i><sup>2</sup> equal to <i>e</i>Δ<i>V</i>",
+     "accept": [
+      "energy conservation"
+     ]
+    },
+    {
+     "point": "1.6 × 10<sup>4</sup> m/s",
+     "accept": [
+      "1.60e4 m/s"
+     ]
+    }
+   ],
+   "sample": "$v = \\sqrt{\\frac{2(3.2 \\times 10^{-16}\\ \\text{J})}{2.49 \\times 10^{-24}\\ \\text{kg}}} = 1.60 \\times 10^4$ m/s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           1.6e-19,
+           2000
+          ]
+         },
+         2.49e-24
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "m/s",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.6e-19,
+             2000
+            ]
+           },
+           2.49e-24
+          ]
+         }
+        ]
+       },
+       "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so there is a 2 on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "How long does it take to cross the drift tube? A second ion has the same mass and a charge of +2<i>e</i>. Compare its time, and explain.",
+   "rubric": [
+    {
+     "point": "75 μs",
+     "accept": [
+      "1.20 m divided by the speed from part b"
+     ]
+    },
+    {
+     "point": "The +2<i>e</i> ion arrives sooner: its time is 1/√2 as long, 53 μs",
+     "accept": [
+      "shorter by a factor of 1.41"
+     ]
+    },
+    {
+     "point": "It gains twice the energy, so its speed is √2 times as large",
+     "accept": [
+      "speed goes with the square root of the charge"
+     ]
+    }
+   ],
+   "sample": "$t = \\frac{1.20\\ \\text{m}}{1.60 \\times 10^4\\ \\text{m/s}} = 7.5 \\times 10^{-5}$ s, or 75 μs. The second ion gains twice the energy from the same voltage. With the same mass, its speed is $\\sqrt{2}$ times as large, so its time is $\\frac{75}{\\sqrt{2}} = 53$ μs.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000.0,
+       {
+        "fn": "div",
+        "args": [
+         1.2,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               2,
+               1.6e-19,
+               2000
+              ]
+             },
+             2.49e-24
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "μs",
+     "units": [
+      "us"
+     ],
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1000000.0,
+         {
+          "fn": "div",
+          "args": [
+           1.21,
+           20000.0
+          ]
+         }
+        ]
+       },
+       "why": "Use the speed from part b and the length of the drift tube."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the size and direction of the field between the grids. Where, measured from the first grid, is the equipotential of 500 V?",
+   "rubric": [
+    {
+     "point": "2.0 × 10<sup>5</sup> V/m, from the first grid to the second",
+     "accept": [
+      "toward the lower potential"
+     ]
+    },
+    {
+     "point": "0.75 cm from the first grid",
+     "accept": [
+      "three quarters of the way across"
+     ]
+    }
+   ],
+   "sample": "$E = \\frac{2000\\ \\text{V}}{0.010\\ \\text{m}} = 2.0 \\times 10^5$ V/m, pointing toward the second grid, where the potential is lower. The potential falls evenly. It has dropped by 1500 of the 2000 V at three quarters of the way, 0.75 cm from the first grid."
+  }
+ ]
+}
