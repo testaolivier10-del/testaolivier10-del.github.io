@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "kirchhoffs-rules-s1": {
+   "kind": "visual",
+   "title": "Two batteries, three branches",
+   "text": "The arrows show the directions that were <i>chosen</i> for the currents. The batteries have no resistance of their own.",
+   "invented": true,
+   "figure": "kirchhoffs-rules-two-loops"
+  },
+  "kirchhoffs-rules-s2": {
+   "kind": "quantitative",
+   "title": "Once around a loop",
+   "text": "A 9.0 V battery drives 0.50 A around one loop with three resistors. A student touches one lead of a voltmeter to the negative side of the battery, called 0 V, and moves the other lead around the loop.",
+   "invented": true,
+   "table": {
+    "caption": "Once around a loop (invented data for practice)",
+    "cols": [
+     "Point",
+     "Potential (V)"
+    ],
+    "rows": [
+     [
+      "A, negative side of the battery",
+      "0"
+     ],
+     [
+      "B, positive side of the battery",
+      "9.0"
+     ],
+     [
+      "C, after the first resistor",
+      "6.0"
+     ],
+     [
+      "D, after the second resistor",
+      "1.5"
+     ],
+     [
+      "A again, after the third resistor",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-kirchhoffs-rules-1",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which conservation laws are behind the junction rule and the loop rule?",
+   "options": [
+    "Energy for junctions, charge for loops",
+    "Momentum for junctions, energy for loops",
+    "Charge for junctions, energy for loops",
+    "Charge for both rules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Junctions count amps. Loops count volts.",
+    "options": [
+     "They are the other way around.",
+     "Momentum plays no part here. A junction is about charge.",
+     "Right: charge does not pile up, and a coulomb that goes around ends with the energy it started with.",
+     "The loop rule adds potentials, and potential is energy for each coulomb."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-2",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the junction rule give at J?",
+   "stimulus": "kirchhoffs-rules-s1",
+   "options": [
+    "<i>I</i><sub>1</sub> = <i>I</i><sub>2</sub> + <i>I</i><sub>3</sub>",
+    "<i>I</i><sub>1</sub> + <i>I</i><sub>2</sub> + <i>I</i><sub>3</sub> = 0",
+    "<i>I</i><sub>1</sub> + <i>I</i><sub>2</sub> = <i>I</i><sub>3</sub>",
+    "<i>I</i><sub>1</sub> = <i>I</i><sub>2</sub> = <i>I</i><sub>3</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Current in equals current out, going by the arrows.",
+    "options": [
+     "That fits if <i>I</i><sub>2</sub> were drawn away from J.",
+     "That needs all three arrows to point the same way, in or out.",
+     "Right: two arrows point in and one points out.",
+     "The branches are separate paths, so their currents can differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-3",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation comes from going clockwise around the left loop, starting at the bottom left?",
+   "stimulus": "kirchhoffs-rules-s1",
+   "options": [
+    "12 − 2.0<i>I</i><sub>1</sub> + 8.0<i>I</i><sub>3</sub> = 0",
+    "12 + 2.0<i>I</i><sub>1</sub> − 8.0<i>I</i><sub>3</sub> = 0",
+    "12 − 2.0<i>I</i><sub>1</sub> − 8.0<i>I</i><sub>3</sub> = 0",
+    "12 − 6.0 − 2.0<i>I</i><sub>1</sub> = 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With the current, a resistor is a drop. From − to +, a battery is a rise.",
+    "options": [
+     "You cross R<sub>3</sub> along <i>I</i><sub>3</sub>, so the potential falls there.",
+     "You cross R<sub>1</sub> along <i>I</i><sub>1</sub>, so the potential falls there too.",
+     "Right: up through the battery, then down in potential across both resistors, along the currents.",
+     "The 6.0 V battery is not in this loop, and R<sub>3</sub> is."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-4",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solve the circuit. What is <i>I</i><sub>3</sub>?",
+   "stimulus": "kirchhoffs-rules-s1",
+   "why": {
+    "correct": "Left loop: $I_1 = \\frac{12 - 8.0I_3}{2.0} = 6.0 - 4.0I_3$. Right loop: $I_2 = \\frac{6.0 - 8.0I_3}{2.0} = 3.0 - 4.0I_3$. Junction: $I_3 = I_1 + I_2 = 9.0 - 8.0I_3$, so $I_3 = 1.0$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          6,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          8,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is 12 V/8.0 Ω. R<sub>1</sub> takes part of the 12 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-5",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is <i>I</i><sub>2</sub>, with its sign?",
+   "stimulus": "kirchhoffs-rules-s1",
+   "why": {
+    "correct": "$I_2 = \\frac{6.0 - 8.0(1.0)}{2.0} = -1.0$ A. The minus sign means that the real current is opposite to the arrow: down through the 6.0 V battery."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Keep the sign. 6.0 − 8.0 is negative."
+     },
+     {
+      "value": 2,
+      "why": "That is <i>I</i><sub>1</sub>, the current in the left branch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-6",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is happening to the 6.0 V battery?",
+   "stimulus": "kirchhoffs-rules-s1",
+   "options": [
+    "It delivers energy to R<sub>2</sub>",
+    "Nothing, since its current is zero",
+    "It supplies half of the current in R<sub>3</sub>",
+    "It is being charged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Current out of the + side: the battery delivers. Current into the + side: it is charged.",
+    "options": [
+     "The current through it is backward, so it takes energy in.",
+     "Its current is 1.0 A, in the direction opposite to the arrow.",
+     "All of the 1.0 A in R<sub>3</sub> comes from the 12 V battery, which gives 2.0 A.",
+     "Right: current goes into its positive side, so it takes in 6.0 J with each coulomb."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-7",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of the second resistor?",
+   "stimulus": "kirchhoffs-rules-s2",
+   "why": {
+    "correct": "The potential falls from 6.0 V to 1.5 V, a drop of 4.5 V. $R = \\frac{4.5\\ \\text{V}}{0.50\\ \\text{A}} = 9.0$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That uses the potential at D. Use the drop across the resistor, 6.0 − 1.5."
+     },
+     {
+      "value": 12,
+      "why": "That uses the potential at C. Use the drop across the resistor, 6.0 − 1.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-8",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 3.0 V battery is added to the loop, facing the other way. What is the current now?",
+   "stimulus": "kirchhoffs-rules-s2",
+   "why": {
+    "correct": "The resistances add to $\\frac{9.0\\ \\text{V}}{0.50\\ \\text{A}} = 18$ Ω. Loop rule: $9.0 - 3.0 - 18I = 0$, so $I = 0.33$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        18
+       ]
+      },
+      "why": "The second battery is turned around, so its 3.0 V counts as a drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-9",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the first circuit, what would the voltmeter read between B and D, and how can you check it?",
+   "stimulus": "kirchhoffs-rules-s2",
+   "options": [
+    "10.5 V, the sum of the two potentials",
+    "1.5 V, the potential at D",
+    "7.5 V, the sum of the drops across the first two resistors",
+    "9.0 V, the voltage of the battery"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A voltage is a difference between two points, whichever path you take.",
+    "options": [
+     "A voltmeter reads a difference, not a sum.",
+     "That is the reading across the third resistor.",
+     "Right: 9.0 − 1.5 = 7.5, and 3.0 + 4.5 = 7.5.",
+     "The third resistor lies between D and the battery, and it has 1.5 V across it."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-10",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At a junction, 2.5 A and 1.2 A flow in through two wires, and 0.9 A flows out through a third. What is the current out through the fourth wire?",
+   "why": {
+    "correct": "In equals out: $2.5 + 1.2 = 0.9 + I$, so $I = 2.8$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.7,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4.6,
+      "why": "The 0.9 A flows out, so it is subtracted from what comes in."
+     },
+     {
+      "value": 2.2,
+      "why": "Both 2.5 A and 1.2 A flow in. Add them first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-11",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charger with 14.2 V is connected to a car battery with 12.0 V, plus to plus. The wires and the battery together have a resistance of 0.11 Ω. Write the setup for the charging current. Then give the number.",
+   "why": {
+    "correct": "Around the loop: $14.2 - 0.11I - 12.0 = 0$. The two voltages oppose each other, so $I = \\frac{14.2 - 12.0}{0.11} = 20$ A."
+   },
+   "setup": {
+    "answer": "(14.2 - 12.0) / 0.11",
+    "mistakes": [
+     {
+      "expr": "(14.2 + 12.0) / 0.11",
+      "why": "Plus to plus means that the voltages oppose each other. Subtract them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         14.2,
+         12
+        ]
+       },
+       0.11
+      ]
+     },
+     "prob": false,
+     "unit": "amps",
+     "rel": 0.02
+    },
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-12",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A strain sensor sits in a bridge. Two paths are joined side by side to 5.00 V. On path 1 the current passes 100 Ω and then 100 Ω. On path 2 it passes 120 Ω and then 100 Ω. What is the size of the voltage between the two midpoints?",
+   "why": {
+    "correct": "Midpoint 1 is at $5.00\\frac{100}{200} = 2.50$ V. Midpoint 2 is at $5.00\\frac{100}{220} = 2.27$ V. The difference is 0.23 V. With no strain, all four are 100 Ω and the voltage is zero."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.5,
+      {
+       "fn": "div",
+       "args": [
+        500,
+        220
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "It would be zero with four equal resistors. Here one is 120 Ω."
+     },
+     {
+      "value": 2.27,
+      "why": "That is the potential of one midpoint. Subtract it from the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-13",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pick a direction for a current, solve the equations, and get −0.4 A. What should you do?",
+   "options": [
+    "Start over with the arrow turned around",
+    "Drop the minus sign, because a current is positive",
+    "Keep it: 0.4 A flows the other way",
+    "Look for a mistake, because the loop rule failed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A first guess of the direction is free. The mathematics fixes it.",
+    "options": [
+     "You would get +0.4 A. The minus sign already told you that.",
+     "Then the direction would be wrong.",
+     "Right: the sign corrects your first guess.",
+     "Nothing failed. A guess of the direction may be wrong."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-14",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You go around a loop and cross a resistor <i>against</i> the direction of the current. How does the potential change?",
+   "options": [
+    "It falls by <i>IR</i>",
+    "It rises by <i>IR</i>",
+    "It does not change",
+    "It rises or falls, depending on the battery"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Current in a resistor flows downhill. Against it, you climb.",
+    "options": [
+     "That is the change when you go with the current.",
+     "Right: current runs from high to low potential, and you go the other way.",
+     "There is a voltage across a resistor that carries a current.",
+     "The direction of the current settles it."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-15",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flashlight needs three 1.5 V batteries in a row. Someone puts one of them in backward. The lamp has 5.0 Ω. What current flows? (Ignore any resistance of the batteries.)",
+   "why": {
+    "correct": "Loop rule: $1.5 + 1.5 - 1.5 - 5.0I = 0$, so $I = \\frac{1.5\\ \\text{V}}{5.0\\ \\Omega} = 0.30$ A, a third of the usual 0.90 A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "One battery is backward, so its 1.5 V is subtracted."
+     },
+     {
+      "value": 0.6,
+      "why": "The backward battery does more than drop out. It takes away 1.5 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-16",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student solves a circuit in which two currents enter a junction and one leaves. The answers are 1.4 A in, 0.7 A in and 1.8 A out. What do you conclude?",
+   "options": [
+    "They are right, since some current is lost in the wires",
+    "There is a mistake, since 1.4 + 0.7 is not 1.8",
+    "They are right, since the largest current leaves",
+    "There is a mistake, since the three should be equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The junction rule is also a quick check at the end.",
+    "options": [
+     "Current is not lost along the way. Energy is.",
+     "Right: 2.1 A would have to leave.",
+     "The sizes also have to match: in equals out.",
+     "Branches can carry different currents. The sums must match."
+    ]
+   }
+  },
+  {
+   "id": "cph-kirchhoffs-rules-17",
+   "unit": "electric-circuits",
+   "topic": "kirchhoffs-rules",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A circuit has two batteries and three branches between two junctions. Which statements about solving it are right? Select all that apply.",
+   "options": [
+    "You need three independent equations for the three currents",
+    "You need to know the real directions of the currents first",
+    "The equation for the second junction gives new information",
+    "A loop has to contain a battery"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "As many equations as unknown currents: here one junction and two loops.",
+    "options": [
+     "Right: one junction equation and two loop equations.",
+     "Any choice works. A minus sign tells you if it was the wrong way.",
+     "It is the first one again, with its sides exchanged.",
+     "Any closed path will do, with or without a battery."
+    ]
+   }
+  }
+ ]
+}
