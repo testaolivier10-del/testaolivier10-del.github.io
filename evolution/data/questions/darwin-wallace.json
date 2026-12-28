@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "darwin-wallace-s1": {
+   "kind": "quantitative",
+   "title": "Three ways to count a family",
+   "text": "Darwin worked out how fast the slowest breeders he knew of, elephants, could multiply if every one of them survived. The table does the same for three invented animals. Each starts with one pair. Every pair has the number of young shown in its life and then dies, and all young survive and breed.",
+   "invented": true,
+   "table": {
+    "caption": "Growth with no deaths before breeding (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Young per pair in a lifetime",
+     "Years per generation"
+    ],
+    "rows": [
+     [
+      "P",
+      "4",
+      "2"
+     ],
+     [
+      "Q",
+      "6",
+      "30"
+     ],
+     [
+      "R",
+      "40",
+      "1"
+     ]
+    ]
+   }
+  },
+  "darwin-wallace-s2": {
+   "kind": "text",
+   "title": "What Wallace noticed on a map",
+   "text": "The passage describes an argument that Alfred Russel Wallace made in a paper written on Borneo in 1855, three years before he wrote to Darwin.",
+   "source": "Summary of A. R. Wallace, \"On the Law Which Has Regulated the Introduction of New Species\", 1855",
+   "passage": "<p>Wallace had collected animals in the Amazon for four years and was now collecting in Southeast Asia. He put two patterns side by side. On the map, closely related species tend to live near each other. In the rocks, closely related species tend to lie in layers of similar age. He drew one conclusion from both. Each new species, he wrote, came into being where and when a closely related species already existed. He compared the relationships among species to a branching tree. The paper did not say how one species gives rise to another.</p>"
+  },
+  "darwin-wallace-s3": {
+   "kind": "quantitative",
+   "title": "Longer feathers in ten generations",
+   "text": "A pigeon breeder starts with a flock whose crest feathers average 14 mm. Each generation the breeder lets the 20% with the longest crests breed. A second flock from the same stock breeds freely. Both flocks get the same food.",
+   "invented": true,
+   "table": {
+    "caption": "Two pigeon flocks (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Chosen flock: mean crest (mm)",
+     "Free flock: mean crest (mm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "14",
+      "14"
+     ],
+     [
+      "2",
+      "18",
+      "14"
+     ],
+     [
+      "5",
+      "23",
+      "15"
+     ],
+     [
+      "10",
+      "31",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-darwin-wallace-1",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the population of animal Q grow in one generation?",
+   "stimulus": "darwin-wallace-s1",
+   "why": {
+    "correct": "Two parents are replaced by 6 young: $\\frac{6}{2} = 3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number of young. They replace two parents, so divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-2",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many individuals of animal Q are there after 300 years, starting from one pair?",
+   "stimulus": "darwin-wallace-s1",
+   "why": {
+    "correct": "300 years is 10 generations, each a factor of 3: $2 \\times 3^{10} = 118{,}098$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        3,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "pow",
+         "args": [
+          6,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by 6 each time. Six young replace two parents, which is a factor of 3."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        3,
+        10
+       ]
+      },
+      "why": "That is the growth factor. The population began with 2 animals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-3",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Animal P holds steady at 5,000 individuals in nature. What percent of its young must die before breeding?",
+   "stimulus": "darwin-wallace-s1",
+   "why": {
+    "correct": "To hold steady, each pair leaves 2 breeding young. Of 4 born, 2 breed and 2 do not: $\\frac{2}{4} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Two must survive, not three. A pair has two members to replace."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-4",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Real populations of R stay about the same size. What does that tell you?",
+   "stimulus": "darwin-wallace-s1",
+   "options": [
+    "Pairs of R have about 2 young when food is short",
+    "About 38 of 40 young die or fail to breed",
+    "R lives in places with no limit on its food supply",
+    "About 20 of 40 young live long enough to breed in their turn"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many are born and few leave offspring. That gap is the struggle for existence.",
+    "options": [
+     "The table gives 40 for each pair. The limit acts on survival and breeding.",
+     "Right: two of the 40 replace the two parents. The rest leave no offspring.",
+     "With no limits the population would grow 20 times each generation.",
+     "Then the population would grow 10 times in each generation."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-5",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which claim did Wallace make in this paper?",
+   "stimulus": "darwin-wallace-s2",
+   "options": [
+    "New species arise near older, similar ones",
+    "New species arise when breeders pick the best animals to be parents",
+    "Species with more offspring replace those with fewer",
+    "Species near the equator are older than those far from it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Wallace had the pattern in 1855. He did not yet have the cause.",
+    "options": [
+     "Right: that is his conclusion from the map and from the rocks.",
+     "That is artificial selection, which the paper does not use.",
+     "That belongs to the mechanism he proposed later, in 1858.",
+     "The passage says nothing about age and distance from the equator."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-6",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding would have counted against his conclusion?",
+   "stimulus": "darwin-wallace-s2",
+   "options": [
+    "Two closely related beetles living on opposite banks of one river",
+    "A shell found in one rock layer and a similar shell found in the next layer up",
+    "A species whose closest relatives are far off in space and time",
+    "An island bird that looks much like a bird on the nearest coast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A useful claim says what should not be seen.",
+    "options": [
+     "They are neighbors, which is what he expected.",
+     "Close in the rocks and close in form fits his claim.",
+     "Right: it would have appeared far from any close relative in both space and time.",
+     "That is one more example of relatives living near each other."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-7",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was missing from the 1855 paper that the 1858 essay supplied?",
+   "stimulus": "darwin-wallace-s2",
+   "options": [
+    "The idea that species are related by descent",
+    "A process that could turn one species into another",
+    "Evidence from places other than England",
+    "A list of species with their locations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pattern tells you that something happened. A mechanism tells you how.",
+    "options": [
+     "The branching tree already points to it in 1855.",
+     "Right: in 1858 he explained how inherited variants that help survival spread.",
+     "He used his own collecting in the tropics.",
+     "He already relied on where species live."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-8",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many mm did the chosen flock gain in an average generation?",
+   "stimulus": "darwin-wallace-s3",
+   "why": {
+    "correct": "$\\frac{31 - 14}{10} = 1.7$ mm per generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        14
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.1,
+      "why": "You divided the final length. Subtract the starting length first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-9",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the free flock for?",
+   "stimulus": "darwin-wallace-s3",
+   "options": [
+    "It supplies long-crested birds to add to the chosen flock",
+    "It shows how large the crest can get without a breeder",
+    "It raises the number of birds measured in the chosen flock",
+    "It shows that food and time did not cause the change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two flocks differ in one thing: who is allowed to breed.",
+    "options": [
+     "Mixing the flocks would spoil the comparison.",
+     "It hardly changed, so it does not show a limit.",
+     "The two flocks are measured separately.",
+     "Right: it had the same food for as long, and its crests did not grow."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-10",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How is what the breeder did different from natural selection?",
+   "stimulus": "darwin-wallace-s3",
+   "options": [
+    "The variation in crest length was made by the breeder",
+    "The birds passed on traits they gained during life",
+    "A person decided which birds would breed",
+    "The flock changed as a whole over the generations"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Variation and inheritance are the same in both. The difference is what decides who breeds.",
+    "options": [
+     "The birds already differed. The breeder sorted what was there.",
+     "Neither process works that way.",
+     "Right: in nature, differences in survival and breeding do the sorting, and nobody chooses.",
+     "Populations change in both."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-11",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In generation 10 the longest crest is 38 mm. In generation 0 the longest was 21 mm. What does this show?",
+   "stimulus": "darwin-wallace-s3",
+   "options": [
+    "Selection can carry a trait past the range it started with",
+    "The breeder has brought in birds from another flock",
+    "Each bird grew a longer crest than its parents had expected",
+    "The free flock has lost its variation in crest length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Darwin leaned on this point. If breeders can do so much in decades, nature has far longer.",
+    "options": [
+     "Right: new combinations of alleles, and some new mutations, keep adding variation as the mean shifts.",
+     "Nothing in the data calls for that.",
+     "Parents expect nothing, and birds do not lengthen crests by intent.",
+     "The question gives no data on that flock's range."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-12",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Darwin call the idea that species share ancestors and change over time?",
+   "options": [
+    "Uniformitarianism",
+    "Artificial selection",
+    "Spontaneous generation",
+    "Descent with modification"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Descent gives the shared features. Modification gives the differences.",
+    "options": [
+     "That is the idea that slow processes seen today also shaped the Earth in the past.",
+     "That is what breeders do.",
+     "That is the old idea that living things arise from nonliving matter.",
+     "Right: he used this phrase far more than the word evolution."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-13",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did Charles Lyell's geology matter for Darwin?",
+   "options": [
+    "It showed that the Earth is a few thousand years old",
+    "Slow changes can add up over an immense time",
+    "It explained how traits pass from parents to offspring",
+    "It proved that species change by natural selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lyell gave Darwin time, and a way of thinking about small causes with large effects.",
+    "options": [
+     "Lyell argued for a very old Earth.",
+     "Right: if rivers carve canyons grain by grain, small changes in species can add up too.",
+     "That is genetics, which neither man had.",
+     "Lyell wrote about rocks, and he doubted that species change when Darwin first read him."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-14",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Darwin read Malthus on human population in September 1838. Which idea did he take from the book?",
+   "options": [
+    "Populations can outgrow their food supply",
+    "Species on islands resemble those on the nearest mainland",
+    "Breeders change animals by picking the parents",
+    "Lower rock layers are older than the ones on top"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Malthus supplied the pressure. Darwin added inherited variation and saw what would follow.",
+    "options": [
+     "Right: so many must die or fail to breed, and differences among individuals begin to matter.",
+     "He got that from his own collections and from the experts who studied them.",
+     "He learned this from breeders.",
+     "That comes from geology."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-15",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ornithologist John Gould told Darwin in 1837 that mockingbirds from different Galápagos islands were separate species, each most like mockingbirds of the American mainland. What did this suggest?",
+   "options": [
+    "Each island was colonized by a different kind of bird from Africa",
+    "The mockingbirds of the mainland came from the Galápagos",
+    "A mainland form reached the islands and changed there",
+    "Mockingbirds change species when they are moved to a museum"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The labels on the specimens mattered. Only birds marked with their island could show the pattern.",
+    "options": [
+     "The likeness is to American birds.",
+     "The islands are young volcanoes, and the group is widespread in America.",
+     "Right: shared ancestry explains the likeness, and separate islands explain the differences.",
+     "The differences were in birds collected on the islands."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-16",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about Darwin and Wallace are accurate? Select all that apply.",
+   "options": [
+    "Each reached natural selection without knowing that the other had",
+    "Darwin worked out natural selection while he was on the Galápagos",
+    "Their ideas were first presented together, in July 1858",
+    "Both could explain how traits are inherited"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two people with wide field experience and one shared book, Malthus, arrived at one idea.",
+    "options": [
+     "Right: Wallace's 1858 essay surprised Darwin, who had written out his own version in 1844.",
+     "Not right: the idea came in 1838, two years after he was back in England.",
+     "Right: papers by both were read at the Linnean Society on July 1.",
+     "Not right: neither knew of genes. That gap was filled in the 1900s."
+    ]
+   }
+  },
+  {
+   "id": "evo-darwin-wallace-17",
+   "unit": "evidence-evolution",
+   "topic": "darwin-wallace",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant makes 60 seeds in its one year of life and then dies. Every seed grows and does the same. Write the setup for the number of plants after 4 years, starting from one. Then give the number. You may type it as 1.3e7.",
+   "why": {
+    "correct": "$1 \\times 60^4 = 1.3 \\times 10^7$, or about 13 million plants."
+   },
+   "setup": {
+    "answer": "1 * 60^4",
+    "mistakes": [
+     {
+      "expr": "60 * 4",
+      "why": "That adds 60 each year. Every plant multiplies, so raise 60 to the power of 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       60,
+       4
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}
