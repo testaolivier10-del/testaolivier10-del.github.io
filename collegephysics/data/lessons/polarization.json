@@ -1,0 +1,71 @@
+{
+ "topic": "polarization",
+ "hook": "Put on polarizing sunglasses at the beach, and the glare on the water is gone. You can see the fish. Tilt your head, and the glare comes back. The glasses do more than darken. They sort light by a property that your eyes cannot see.",
+ "prereq": [
+  {
+   "q": "Which way does the electric field of a light wave point, compared with the direction of travel?",
+   "options": [
+    "At right angles to it",
+    "Along it",
+    "Opposite to it"
+   ],
+   "correct": 0,
+   "why": "It is transverse. That leaves many directions to choose from.",
+   "review": "em-wave-nature"
+  },
+  {
+   "q": "The electric field of a wave is halved. What happens to the intensity?",
+   "options": [
+    "It falls to a quarter",
+    "It falls to a half",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Intensity goes with the field squared. This gives the square in Malus’s law.",
+   "review": "em-energy-intensity"
+  }
+ ],
+ "figure": {
+  "figure": "polarization-filters",
+  "caption": "Watch the length of the green arrow: half the field, a quarter of the intensity."
+ },
+ "chain": [
+  {
+   "cause": "Light from a lamp swings in all directions",
+   "effect": "a polarizer lets through just the part along its axis"
+  },
+  {
+   "cause": "Half of the intensity gets through",
+   "effect": "the light is now polarized along that axis"
+  },
+  {
+   "cause": "A second polarizer is turned by θ",
+   "effect": "the field drops by cos θ and the intensity by cos<sup>2</sup> θ"
+  },
+  {
+   "cause": "The axes are at 90°",
+   "effect": "no light gets through"
+  }
+ ],
+ "ideas": [
+  "Unpolarized light through one polarizer: $I = \\frac{1}{2}I_0$, whatever its angle.",
+  "Polarized light through a polarizer: $I = I_0\\cos^2\\theta$ (Malus’s law).",
+  "After each filter, the light is polarized along <i>that</i> filter’s axis. Start again from there.",
+  "Glare off water and light from the blue sky are partly polarized."
+ ],
+ "misconception": {
+  "wrong": "Three filters always stop more light than two.",
+  "right": "With two filters at 90°, a third one at 45° <i>between</i> them lets light through again, because it turns the direction of the field."
+ },
+ "check": [
+  "cph-polarization-1",
+  "cph-polarization-2",
+  "cph-polarization-3",
+  "cph-polarization-4",
+  "cph-polarization-5",
+  "cph-polarization-10",
+  "cph-polarization-12",
+  "cph-polarization-15"
+ ],
+ "summary": "In polarized light the electric field swings along one line. A polarizer lets through the component along its axis. It halves unpolarized light. For light that is already polarized, the intensity behind it is I₀ cos² θ, and crossed filters let nothing through. Glare and skylight are partly polarized, and sugar solutions turn the direction of polarized light."
+}

@@ -1,0 +1,58 @@
+<p>Shake a rope up and down, and the wave swings up and down. Shake it sideways, and it swings sideways. Both waves travel along the same rope. Light offers the same choice. Your eyes cannot tell the difference, but a simple filter can.</p>
+
+<h2>Which way does it swing?</h2>
+<p>The electric field of light is at right angles to the beam. That still leaves many directions: up and down, side to side, or anything between. If the field keeps to one line, the light is <b>polarized</b> along that line.</p>
+<p>The atoms in a lamp or in the Sun do not work together. Each sends out its own short wave with its own direction. The mix has no preferred direction. This is <b>unpolarized light</b>.</p>
+
+<h2>Polarizers</h2>
+<p>A <b>polarizer</b> is a filter that lets through the part of the field along one direction, its <b>transmission axis</b>. The part at right angles is absorbed. A common type is a plastic sheet with long molecules, all lined up. Electrons can move along the molecules, so the field along them is absorbed. The transmission axis is at right angles to the molecules.</p>
+<figure id="fig-filters" data-fig="polarization-filters"><figcaption>You look along the beam. The lines on each filter show its axis.</figcaption></figure>
+<p>Two rules cover almost every problem.</p>
+<ol>
+<li><b>Unpolarized light through a polarizer:</b> half the intensity gets through, however you turn the filter: $I = \frac{1}{2}I_0$.</li>
+<li><b>Polarized light through a polarizer:</b> <b>Malus's law</b>,</li>
+</ol>
+<p>$$I = I_0\cos^2\theta$$</p>
+<p>Here θ is the angle between the light's electric field and the axis. Why the square? The filter keeps the component $E_0\cos\theta$ of the field. The intensity goes with the field squared.</p>
+<p>In both cases, the light that comes out is polarized along the axis of the filter. It has forgotten its old direction.</p>
+<figure id="fig-malus" data-fig="polarization-malus"><figcaption>At 90° the axes are crossed, and no light gets through.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two filters.</b> Unpolarized light of 500 W/m² falls on a polarizer with a vertical axis, then on one whose axis is 40° from the vertical. What comes out?</p>
+<p><b>1. First filter.</b> $I_1 = \frac{1}{2}(500\ \text{W/m}^2) = 250\ \text{W/m}^2$, polarized up and down.</p>
+<p><b>2. Second filter.</b> $I_2 = (250\ \text{W/m}^2)\cos^2 40^{\circ} = (250)(0.587) = 150\ \text{W/m}^2$, polarized at 40° from the vertical.</p>
+</div>
+
+<h2>The surprise with three filters</h2>
+<p>Two crossed filters stop everything. Slide a third one between them, at an angle, and light comes through. The middle filter does not just take light away. It also turns the direction of the field.</p>
+<div class="worked">
+<p><b>Worked problem: 30° in between.</b> The first axis is at 0° and the last at 90°. A middle filter is set at 30°. Unpolarized light of intensity <i>I</i><sub>0</sub> comes in. What fraction gets out?</p>
+<p><b>1. First.</b> $\frac{1}{2}I_0$, at 0°.</p>
+<p><b>2. Middle.</b> The angle is 30°: $\frac{1}{2}I_0\cos^2 30^{\circ} = 0.375I_0$, now at 30°.</p>
+<p><b>3. Last.</b> The angle from 30° to 90° is 60°: $0.375I_0\cos^2 60^{\circ} = 0.094I_0$.</p>
+<p><b>4. Read it.</b> About 9% gets through. Without the middle filter it was zero.</p>
+</div>
+
+<h2>Polarized light around you</h2>
+<ul>
+<li><b>Glare.</b> Light that bounces off water, glass or a wet road is partly polarized, level with the surface. At one certain angle it is completely polarized. Sunglasses with a vertical axis stop it.</li>
+<li><b>The blue sky.</b> Molecules of the air send sunlight off to the side, and that polarizes it. The effect is strongest at 90° from the Sun. Bees and some ants can see the pattern and steer by it.</li>
+<li><b>Screens.</b> In a liquid crystal display, each dot sits between two crossed polarizers. The liquid crystal turns the light so that it gets through. A voltage switches this off, and the dot goes dark.</li>
+<li><b>Sugar.</b> Some molecules turn the direction of polarized light. This is <b>optical activity</b>. The angle grows with the concentration and with the length of the tube. Laboratories use it to measure sugars.</li>
+</ul>
+<table class="compare">
+<thead><tr><th>What comes in</th><th>Intensity behind one polarizer</th><th>Direction afterward</th></tr></thead>
+<tbody>
+<tr><td>Unpolarized</td><td>½<i>I</i><sub>0</sub></td><td>Along the axis</td></tr>
+<tr><td>Polarized along the axis</td><td><i>I</i><sub>0</sub></td><td>Along the axis</td></tr>
+<tr><td>Polarized at θ to the axis</td><td><i>I</i><sub>0</sub> cos<sup>2</sup> θ</td><td>Along the axis</td></tr>
+<tr><td>Polarized at 90° to the axis</td><td>0</td><td>No light</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the first half.</b> Unpolarized light loses half at the first filter.</li>
+<li><b>Taking half again at the second filter.</b> By then the light is polarized.</li>
+<li><b>Measuring every angle from the first filter.</b> Use the angle between neighbors.</li>
+<li><b>Leaving out the square.</b> The field goes with cos θ, the intensity with cos<sup>2</sup> θ.</li>
+</ul>
