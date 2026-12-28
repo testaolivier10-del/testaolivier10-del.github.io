@@ -34,6 +34,7 @@ _U = r'(?<=[\d.)])\s*(?:km/h|m/s\^2|m/s|cm/s|mm/s|km/s|kg|mg|km|cm\^[23]|m\^[23]
 def bare(s): return re.sub(_U, '', s)
 def loose(x, n):
     """2%, or wider where an answer rounded to two significant figures would fall outside."""
+    if 'unit' in n: n['unit'] = n['unit'].replace('^2', '²').replace('^3', '³').replace('deg', '°')
     if 'tol' in n or 'rel' in n: return n
     v = abs(value(x)); two = [float(f'{v:.1e}')] if v else [0]; n['rel'] = max(0.02, round(max(abs(t - v) for t in two) / v + 0.003, 4) if v else 0); return n
 class Physics(Topic):
