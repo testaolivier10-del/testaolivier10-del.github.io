@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "hybrid-zones-s1": {
+   "kind": "quantitative",
+   "title": "Toads across a border",
+   "text": "In southern Poland, two fire-bellied toads meet. One lives in lowland ponds and the other in puddles in the hills. The table gives the frequency of lowland alleles along a line across the border. The zone is $w = 6$ km wide, and a toad moves about 1 km per generation, on average.",
+   "source": "After J. M. Szymura and N. H. Barton, Evolution, 1991 (width and movement as reported; frequencies computed from a smooth curve)",
+   "table": {
+    "caption": "A line across the zone",
+    "cols": [
+     "Distance from the center (km)",
+     "−8",
+     "−4",
+     "−1",
+     "0",
+     "1",
+     "4",
+     "8"
+    ],
+    "rows": [
+     [
+      "Frequency of lowland alleles",
+      "0.995",
+      "0.93",
+      "0.66",
+      "0.50",
+      "0.34",
+      "0.07",
+      "0.005"
+     ]
+    ]
+   }
+  },
+  "hybrid-zones-s2": {
+   "kind": "quantitative",
+   "title": "Flowers in Texas",
+   "text": "<i>Phlox drummondii</i> has light blue flowers. Where it grows together with <i>P. cuspidata</i>, also light blue, most plants have dark red flowers. Hybrids between the two are almost sterile. Butterflies tend to stay with one color. Researchers estimated how many seeds would be hybrids.",
+   "source": "R. Hopkins and M. D. Rausher, Nature, 2011, as reported by Duke University",
+   "table": {
+    "caption": "Hybrid seeds",
+    "cols": [
+     "Plants of <i>P. drummondii</i> in the shared area",
+     "Seeds that are hybrids"
+    ],
+    "rows": [
+     [
+      "Dark red, as found there",
+      "about 11%"
+     ],
+     [
+      "If they were light blue",
+      "about 28%"
+     ]
+    ]
+   }
+  },
+  "hybrid-zones-s3": {
+   "kind": "quantitative",
+   "title": "Mating choice in 40 pairs of flies",
+   "text": "Researchers compared pairs of fly species with a similar, short genetic distance. Some pairs live in the same region and some do not. Females were tested with males of the other species.",
+   "invented": true,
+   "table": {
+    "caption": "Isolation in young pairs (invented data for practice)",
+    "cols": [
+     "Pairs of species",
+     "Mean isolation by choice of mate",
+     "Mean isolation by weak hybrids"
+    ],
+    "rows": [
+     [
+      "In separate regions",
+      "0.30",
+      "0.28"
+     ],
+     [
+      "In the same region",
+      "0.72",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-hybrid-zones-1",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the slope at the center, between −1 and 1 km, as change in frequency per km?",
+   "stimulus": "hybrid-zones-s1",
+   "why": {
+    "correct": "$\\frac{0.66 - 0.34}{2} = 0.16$ per km. The width of a cline is defined as 1 divided by the steepest slope: $\\frac{1}{0.16} = 6$ km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.66,
+        0.34
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.32,
+      "why": "That is the change over 2 km. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-2",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "If moving toads were the only force, the cline would spread to a width of about $2.5 \\times 1 \\times \\sqrt{t}$ km after $t$ generations. How wide would it be after 2,500 generations (some 8,000 years)?",
+   "stimulus": "hybrid-zones-s1",
+   "why": {
+    "correct": "$2.5 \\times \\sqrt{2500} = 2.5 \\times 50 = 125$ km. The real zone is 6 km wide."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5,
+      {
+       "fn": "sqrt",
+       "args": [
+        2500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 6250,
+      "why": "You left out the square root."
+     },
+     {
+      "value": 50,
+      "why": "That is the square root. Multiply it by 2.5 km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-3",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the narrow zone?",
+   "stimulus": "hybrid-zones-s1",
+   "options": [
+    "The two toads met for the first time a few generations ago",
+    "Hybrids survive less well, so mixing is removed as fast as it forms",
+    "Toads do not move, so their genes stay in one place",
+    "The two toads do not mate with each other in this region of Poland, or do so once in a while"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a tension zone.",
+    "options": [
+     "They met after the last ice age, thousands of generations ago.",
+     "Right: selection steepens the cline and movement flattens it. The estimate for hybrids at the center is about 58% of the fitness of pure toads.",
+     "They move about 1 km per generation.",
+     "Hybrids are common at the center. That takes many mixed matings."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-4",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to the width if toads moved 2 km per generation, with the same selection?",
+   "stimulus": "hybrid-zones-s1",
+   "options": [
+    "It would halve",
+    "It would stay the same",
+    "It would grow without limit",
+    "It would double"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Width is about the distance moved divided by the square root of selection.",
+    "options": [
+     "More movement spreads alleles further and does not sharpen the zone.",
+     "Movement is one of the two forces that set the width.",
+     "Selection would still hold it at a new width.",
+     "Right: in a tension zone the width is proportional to the distance moved per generation."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-5",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the red color cut the share of hybrid seeds?",
+   "stimulus": "hybrid-zones-s2",
+   "why": {
+    "correct": "$\\frac{28 - 11}{28} \\times 100 = 61\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        17,
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the difference in points. Divide by 28."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          11,
+          28
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-6",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose hybrid seeds leave no offspring and all plants make the same number of seeds. What is the fitness of a blue plant relative to a red one in the shared area?",
+   "stimulus": "hybrid-zones-s2",
+   "why": {
+    "correct": "Red plants make $1 - 0.11 = 0.89$ useful seeds and blue ones $1 - 0.28 = 0.72$. The ratio is $\\frac{0.72}{0.89} = 0.81$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.72,
+      0.89
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.28,
+        0.11
+       ]
+      },
+      "why": "Compare the useful seeds, not the wasted ones."
+     },
+     {
+      "value": 0.72,
+      "why": "Divide by the value for red plants, 0.89."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-7",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this called reinforcement?",
+   "stimulus": "hybrid-zones-s2",
+   "options": [
+    "Weak hybrids get stronger from generation to generation",
+    "The red color makes the hybrids sterile",
+    "Weak hybrids give an advantage to plants that avoid them",
+    "Red color helps the plant wherever it happens to grow in Texas"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A barrier after the zygote leads to a barrier before it.",
+    "options": [
+     "The hybrids do not improve. The barrier does.",
+     "The hybrids are nearly sterile for other reasons.",
+     "Right: selection against hybrids strengthens a barrier that acts before the zygote.",
+     "Where the other species is absent, the plants are blue."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-8",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does it add that plants are blue where the other species is absent?",
+   "stimulus": "hybrid-zones-s2",
+   "options": [
+    "It shows that red pays because of the other species",
+    "It shows that red is unable to grow outside the shared area",
+    "It shows that the two species had not met before",
+    "It shows that drift has made the flowers red"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern in space can show the cause.",
+    "options": [
+     "Right: with no risk of hybrids, butterflies even favor the usual blue.",
+     "Red plants can grow elsewhere. They are not favored there.",
+     "They grow together in part of the range.",
+     "Drift would not match the border of the other species."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-9",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which result fits reinforcement?",
+   "stimulus": "hybrid-zones-s3",
+   "options": [
+    "Hybrids do equally badly in both kinds of pairs, those apart and those together",
+    "Females refuse males even if the species are apart",
+    "Hybrids do better if the species share a region",
+    "Females refuse more often if the species share a region"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real fly data by Coyne and Orr show this pattern.",
+    "options": [
+     "This makes the comparison fair, and is not the sign itself.",
+     "That is the by-product of divergence.",
+     "The values are the same, 0.28 and 0.30.",
+     "Right: 0.72 against 0.30, at the same genetic distance."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-10",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What else could give the same pattern?",
+   "stimulus": "hybrid-zones-s3",
+   "options": [
+    "Pairs in the same region have more offspring each year than pairs that live apart",
+    "Pairs without strong mating barriers merged when they met",
+    "Pairs in separate regions have had more time to diverge",
+    "Pairs in the same region are more closely related"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To tell them apart, look inside one species: do females from shared regions refuse more than those from elsewhere?",
+    "options": [
+     "The number of offspring does not change how females choose.",
+     "Right: then only pairs with strong barriers are left to be counted in the same region.",
+     "They have the same genetic distance.",
+     "The distances are similar."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-11",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For pairs in the same region, combine the two barriers. What is the total isolation?",
+   "stimulus": "hybrid-zones-s3",
+   "why": {
+    "correct": "$1 - (1 - 0.72) \\times (1 - 0.30) = 1 - 0.28 \\times 0.70 = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.28,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.02,
+      "why": "Strengths are not added. Multiply what gets through."
+     },
+     {
+      "value": 0.216,
+      "why": "You multiplied the two strengths. Multiply the shares that get through."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-12",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is introgression?",
+   "options": [
+    "Alleles pass from one species into another through hybrids",
+    "Hybrids replace both of their parent species",
+    "A species moves into the range of another one",
+    "Two species become more similar by natural selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It needs hybrids that can breed.",
+    "options": [
+     "Right: hybrids mate with one parent species, and some alleles stay.",
+     "That can happen and is a different outcome.",
+     "That is a change of range.",
+     "That is convergence."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-13",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hybrid and its descendants breed back with species 1 in each generation. What share of the genome is expected to come from species 2 in the third generation of such crosses? (The first hybrid has one half.)",
+   "why": {
+    "correct": "Each cross halves it: $\\frac{1}{2} \\rightarrow \\frac{1}{4} \\rightarrow \\frac{1}{8} \\rightarrow \\frac{1}{16} = 0.0625$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.125,
+      "why": "That is after two crosses. The question asks for three."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      "why": "Halve it in each cross. Do not divide by the number of crosses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-14",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a tension zone with one gene, the cost to heterozygotes is $s = \\frac{8 \\sigma^2}{w^2}$. A cricket moves $\\sigma = 0.15$ km per generation, and the zone is 3 km wide. Write the setup for $s$. Then give the number.",
+   "why": {
+    "correct": "$\\frac{8 \\times 0.0225}{9} = 0.020$. A cost of 2% to hybrids is enough to hold a zone 3 km wide."
+   },
+   "setup": {
+    "answer": "8 * 0.15^2 / 3^2",
+    "mistakes": [
+     {
+      "expr": "8 * 0.15 / 3",
+      "why": "Square both the distance moved and the width."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         8,
+         0.15,
+         0.15
+        ]
+       },
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.0004
+    }
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-15",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You think that weak hybrids have made female frogs choosier in ponds that two species share. Which comparison tests this best?",
+   "options": [
+    "Females and males of one species, both taken from the ponds that two species share",
+    "Females of two species that have been kept apart in the laboratory for one generation",
+    "Females of one species from shared ponds and from ponds without the other species",
+    "Hybrids and pure frogs from the ponds that two species share"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Within one species the time since the split is the same for all females.",
+    "options": [
+     "That compares the sexes and not the places.",
+     "Both could be choosy for other reasons.",
+     "Right: reinforcement predicts stronger refusal where hybrids are a risk.",
+     "That measures how hybrids do, which is one part of the story."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-16",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two species of mice meet in a zone. An allele of species 1 that resists a poison enters species 2. Which statements fit? Select all that apply.",
+   "options": [
+    "The allele can spread far beyond the zone in species 2",
+    "Alleles near genes that harm hybrids cross less easily",
+    "The two species have to merge if one allele crosses",
+    "The allele crosses because species 2 needs it"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "This has happened in house mice in Europe with resistance to rat poison.",
+    "options": [
+     "Right: helpful alleles cross a zone that stops most others.",
+     "Right: they are removed along with the harmful ones.",
+     "Not right: one stretch of genome can cross while the rest stays apart.",
+     "Not right: it crosses by chance through hybrids and spreads by selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-hybrid-zones-17",
+   "unit": "speciation",
+   "topic": "hybrid-zones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two birds meet after a long time apart. Hybrids are as fit as their parents, and birds pair without regard to type. What do you expect?",
+   "options": [
+    "The zone stays narrow for thousands of years",
+    "The zone widens, and the two types blend",
+    "The birds evolve stronger choice of mates",
+    "The birds become two species with a clear border"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fate of a contact depends on how hybrids do.",
+    "options": [
+     "That needs selection against hybrids or a sharp border in the habitat.",
+     "Right: nothing stops the flow of genes.",
+     "There is no gain in avoiding healthy hybrids.",
+     "No barrier is present."
+    ]
+   }
+  }
+ ]
+}
