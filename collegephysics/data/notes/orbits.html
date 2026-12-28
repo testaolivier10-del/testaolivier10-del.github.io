@@ -1,0 +1,58 @@
+<p>Stand on a very tall tower and throw a ball sideways. It lands some distance away. Throw it harder and it lands farther. The Earth is round, so the ground drops away as the ball flies. Throw it hard enough, with no air in the way, and the ground curves down as fast as the ball falls. The ball never lands. It is in <b>orbit</b>.</p>
+<figure id="fig-fall" data-fig="orbits-falling-around"><figcaption>Four throws from the same tower, worked out from the law of gravitation. The fourth has the orbital speed. All four are falling.</figcaption></figure>
+
+<h2>One equation runs the orbit</h2>
+<p>In a <b>circular orbit</b> gravity is the only force, and it points to the center. So gravity is the centripetal force:</p>
+<p>$$\frac{GMm}{r^2} = \frac{mv^2}{r}$$</p>
+<p>Here $M$ is the body in the middle, $m$ is the satellite, and $r$ is the distance between their centers. The mass $m$ cancels. Solve for the speed:</p>
+<p>$$v = \sqrt{\frac{GM}{r}}$$</p>
+<p>This is the <b>orbital speed</b>. Each radius has exactly one. A bolt that comes loose from a station keeps going around next to it. Close orbits are fast and far orbits are slow.</p>
+<div class="worked">
+<p><b>Worked problem: the Space Station.</b> The International Space Station flies about 400 km above the ground. Find its speed and its period. Use $GM = 3.986 \times 10^{14}\text{ m}^3/\text{s}^2$.</p>
+<p><b>1. Radius of the orbit.</b> $r = 6.371 \times 10^6\text{ m} + 0.400 \times 10^6\text{ m} = 6.771 \times 10^6\text{ m}$.</p>
+<p><b>2. Speed.</b> $v = \sqrt{\frac{3.986 \times 10^{14}}{6.771 \times 10^6}} = 7670\text{ m/s}$.</p>
+<p><b>3. Period.</b> $T = \frac{2\pi r}{v} = \frac{2\pi(6.771 \times 10^6\text{ m})}{7670\text{ m/s}} = 5550\text{ s}$, or 92 minutes.</p>
+<p><b>4. Make sense of it.</b> The crew sees a sunrise about every hour and a half.</p>
+</div>
+
+<h2>Kepler's third law</h2>
+<p>Put $v = \frac{2\pi r}{T}$ into the speed equation and square it:</p>
+<p>$$T^2 = \frac{4\pi^2}{GM}\,r^3$$</p>
+<p>The square of the period is proportional to the cube of the radius. Johannes Kepler found this pattern for the planets in 1619, decades before Newton explained it. For two bodies around the same center, the constants cancel:</p>
+<p>$$\left(\frac{T_2}{T_1}\right)^2 = \left(\frac{r_2}{r_1}\right)^3$$</p>
+<p>In this form you may use any units, such as days and kilometers, as long as both bodies use the same ones.</p>
+<figure id="fig-three" data-fig="orbits-three-satellites"><figcaption>Three orbits to scale. The high satellites have farther to go and move more slowly.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>If the radius becomes</th><th>The speed becomes</th><th>The period becomes</th></tr></thead>
+<tbody>
+<tr><th>4 times larger</th><td>½</td><td>8 times longer</td></tr>
+<tr><th>9 times larger</th><td>⅓</td><td>27 times longer</td></tr>
+<tr><th>¼ as large</th><td>2 times higher</td><td>⅛ as long</td></tr>
+</tbody>
+</table>
+<p>At 6.6 Earth radii the period is one turn of the Earth, 23.9 hours. A satellite there, above the equator, stays over one spot. This is the <b>geostationary orbit</b>, used for weather pictures and television.</p>
+
+<h2>How to weigh a planet</h2>
+<p>Turn the equation around and a moon becomes a scale: $M = \frac{4\pi^2 r^3}{GT^2}$. You need the size of the orbit and the time it takes. You do not need the mass of the moon.</p>
+<div class="worked">
+<p><b>Worked problem: the mass of a star.</b> A planet circles a distant star once every 84.0 days at a distance of $5.20 \times 10^{10}$ m. What is the mass of the star?</p>
+<p><b>1. Units.</b> $T = 84.0 \times 86{,}400\text{ s} = 7.26 \times 10^6\text{ s}$.</p>
+<p><b>2. Solve.</b> $M = \frac{4\pi^2(5.20 \times 10^{10}\text{ m})^3}{(6.674 \times 10^{-11}\text{ N·m}^2/\text{kg}^2)(7.26 \times 10^6\text{ s})^2} = 1.58 \times 10^{30}\text{ kg}$.</p>
+<p><b>3. Compare.</b> The Sun has $1.99 \times 10^{30}$ kg. This star has about 0.8 of that.</p>
+</div>
+
+<h2>Floating is falling</h2>
+<p>A bathroom scale does not measure gravity. It shows how hard it has to push on you. In a lift that speeds up, the scale reads more than your weight. If the cable broke, you and the scale would fall together, and it would read zero.</p>
+<p>In orbit this goes on for months. The station, the crew and their pens all have the same acceleration, $\frac{GM}{r^2}$, toward the Earth. Nothing presses on anything. This is <b>apparent weightlessness</b>. Gravity is still at 89% of its strength on the ground. If it were gone, the station would fly off in a straight line.</p>
+<p>The body notices. With no load, bones lose calcium and muscles shrink, so crews train about two hours a day against straps and springs.</p>
+
+<h2>Real orbits</h2>
+<p>Most orbits are slightly stretched circles called ellipses. The body moves faster where it is closer. The equations here work for circles, and the rule for T² and r³ also works for ellipses if $r$ is the average of the closest and farthest distances.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the height as r.</b> Add the radius of the planet.</li>
+<li><b>Putting the satellite's mass where M belongs.</b> M is the body in the middle.</li>
+<li><b>Thinking that high satellites are fast.</b> They are slow. It is the launch that is hard.</li>
+<li><b>Mixing days and seconds</b> when G is in the equation.</li>
+</ul>

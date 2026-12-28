@@ -1,0 +1,72 @@
+{
+ "topic": "orbits",
+ "hook": "The Space Station is only about 400 km up, closer than many people drive on a holiday. Gravity there is almost as strong as in your kitchen. The people inside float anyway, because the whole station has been falling, without a break, since 1998. It just keeps missing the ground.",
+ "prereq": [
+  {
+   "q": "What supplies the centripetal force on the Moon?",
+   "options": [
+    "The gravity of the Earth",
+    "The speed of the Moon",
+    "A centrifugal force"
+   ],
+   "correct": 0,
+   "why": "Gravity is the only sizable force on it, and it points to the Earth.",
+   "review": "centripetal-force"
+  },
+  {
+   "q": "How strong is gravity 2 Earth radii from the center of the Earth, compared with the ground?",
+   "options": [
+    "One quarter",
+    "One half",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "The distance doubles, so the pull falls by 2².",
+   "review": "universal-gravitation"
+  }
+ ],
+ "figure": {
+  "figure": "orbits-falling-around",
+  "caption": "Every path here is a fall. The fastest one curves just as the ground curves away."
+ },
+ "chain": [
+  {
+   "cause": "Gravity pulls on a satellite",
+   "effect": "the satellite falls toward the center"
+  },
+  {
+   "cause": "It also moves sideways, fast",
+   "effect": "the ground curves away as it falls"
+  },
+  {
+   "cause": "Speed and radius fit: v = √(GM/r)",
+   "effect": "the path is a circle"
+  },
+  {
+   "cause": "Everything on board falls alike",
+   "effect": "nothing presses on anything: apparent weightlessness"
+  }
+ ],
+ "ideas": [
+  "<b>Start here every time:</b> $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$.",
+  "<b>Speed:</b> $v = \\sqrt{\\frac{GM}{r}}$. Closer means faster. The mass of the satellite cancels.",
+  "<b>Period:</b> $T^2 = \\frac{4\\pi^2}{GM}r^3$ (Kepler's third law).",
+  "<b>Compare two orbits</b> around the same body: $\\left(\\frac{T_2}{T_1}\\right)^2 = \\left(\\frac{r_2}{r_1}\\right)^3$.",
+  "<b>Weigh a planet</b> with any moon: $M = \\frac{4\\pi^2 r^3}{GT^2}$."
+ ],
+ "misconception": {
+  "wrong": "A satellite stays up because gravity is weak out there, or because its speed cancels gravity.",
+  "right": "Gravity is the one force that acts on it, and it is what makes the path a circle. Without gravity the satellite would leave in a straight line."
+ },
+ "check": [
+  "cph-orbits-1",
+  "cph-orbits-2",
+  "cph-orbits-3",
+  "cph-orbits-4",
+  "cph-orbits-6",
+  "cph-orbits-7",
+  "cph-orbits-10",
+  "cph-orbits-14"
+ ],
+ "summary": "In an orbit gravity supplies the centripetal force. That fixes the speed for each radius, √(GM/r), and the period through T² ∝ r³. The mass of the satellite never matters. People on board float because they fall along with their ship."
+}
