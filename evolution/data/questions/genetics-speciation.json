@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "genetics-speciation-s1": {
+   "kind": "quantitative",
+   "title": "Rescue of dead sons",
+   "text": "When females of the fly <i>Drosophila melanogaster</i> mate with males of <i>D. simulans</i>, their sons die as larvae. Researchers repeated the cross with flies that carried a broken copy of a gene.",
+   "source": "N. J. Brideau and others, Science, 2006 (summary)",
+   "table": {
+    "caption": "Sons from four kinds of cross",
+    "cols": [
+     "Cross",
+     "Sons"
+    ],
+    "rows": [
+     [
+      "Both species normal",
+      "die"
+     ],
+     [
+      "Gene <i>Hmr</i> of <i>D. melanogaster</i> broken",
+      "live"
+     ],
+     [
+      "Gene <i>Lhr</i> of <i>D. simulans</i> broken",
+      "live"
+     ],
+     [
+      "Within either species, genes normal",
+      "live"
+     ]
+    ]
+   }
+  },
+  "genetics-speciation-s2": {
+   "kind": "quantitative",
+   "title": "Counting clashes",
+   "text": "Two pairs of fly species were searched for genes that kill hybrids. The number of substitutions between species grows in proportion to time.",
+   "source": "D. R. Matute, I. A. Butler, D. A. Turissini and J. A. Coyne, Science, 2010",
+   "table": {
+    "caption": "Incompatibilities in two pairs",
+    "cols": [
+     "Pair",
+     "Age of the split (million years)",
+     "Genes that kill hybrids, estimate"
+    ],
+    "rows": [
+     [
+      "Younger pair",
+      "5.4",
+      "10"
+     ],
+     [
+      "Older pair",
+      "12.8",
+      "65"
+     ]
+    ]
+   }
+  },
+  "genetics-speciation-s3": {
+   "kind": "quantitative",
+   "title": "Which sex suffers?",
+   "text": "Researchers collected crosses in which hybrids of one sex die or are sterile more often than the other. The table counts cases reported between about 1996 and 2011.",
+   "source": "M. Schilthuizen, M. C. W. G. Giesbers and L. W. Beukeboom, Heredity, 2011",
+   "table": {
+    "caption": "Hybrids of one sex",
+    "cols": [
+     "Group",
+     "Sex with two different sex chromosomes",
+     "That sex worse off",
+     "Other sex worse off"
+    ],
+    "rows": [
+     [
+      "Mammals",
+      "male (XY)",
+      "13",
+      "0"
+     ],
+     [
+      "Flies and mosquitoes",
+      "male (XY)",
+      "21",
+      "1"
+     ],
+     [
+      "Birds",
+      "female (ZW)",
+      "218",
+      "3"
+     ],
+     [
+      "Butterflies and moths",
+      "female (ZW)",
+      "10",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-genetics-speciation-1",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table show about the cause of death?",
+   "stimulus": "genetics-speciation-s1",
+   "options": [
+    "It takes the <i>Hmr</i> gene by itself, whatever the other species brings",
+    "It takes both genes together, one from each species",
+    "It takes a broken gene from one of the species",
+    "It takes a missing chromosome in the sons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each gene is harmless at home.",
+    "options": [
+     "Then breaking <i>Lhr</i> would not help.",
+     "Right: breaking either one saves the sons.",
+     "Broken genes save the sons here.",
+     "The sons that live have the same chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-2",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the two genes called in terms of speciation?",
+   "stimulus": "genetics-speciation-s1",
+   "options": [
+    "A pair of harmful alleles kept by selection",
+    "A pair of duplicated genes",
+    "A polyploid genome",
+    "A Dobzhansky-Muller incompatibility"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Theodosius Dobzhansky and Hermann Muller worked out the idea in the 1930s and 1940s.",
+    "options": [
+     "Neither is harmful in its own species.",
+     "They sit in the two species and are not copies of one another.",
+     "The number of chromosome sets has not changed.",
+     "Right: two changes, each fine in its own species, that clash in a hybrid."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-3",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both genes show signs of having changed fast under selection in each species. What does this suggest about how hybrid death evolved?",
+   "stimulus": "genetics-speciation-s1",
+   "options": [
+    "As a direct result of selection that favored the death of sons in mixed crosses",
+    "As a result of drift in very small populations",
+    "As a by-product of changes that were useful for other reasons",
+    "As a result of a single mutation in a common ancestor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Postzygotic barriers are mostly side effects.",
+    "options": [
+     "Dead sons are a loss for both parents.",
+     "The signs point to selection.",
+     "Right: each change was favored at home. The clash was never tested by selection until the species met.",
+     "Then both species would share it."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-4",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the number of clashes grew in proportion to time, how many would the older pair have, given 10 in the younger?",
+   "stimulus": "genetics-speciation-s2",
+   "why": {
+    "correct": "$10 \\times \\frac{12.8}{5.4} = 24$. The count is 65, far more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        12.8,
+        5.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 17.4,
+      "why": "You added the difference in age. Proportional means multiplied by the ratio of ages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-5",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If it grew with the square of time, how many would the older pair have?",
+   "stimulus": "genetics-speciation-s2",
+   "why": {
+    "correct": "$10 \\times \\left(\\frac{12.8}{5.4}\\right)^2 = 10 \\times 5.6 = 56$. That is much closer to 65."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12.8,
+          5.4
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          12.8,
+          5.4
+         ]
+        }
+       ]
+      },
+      "why": "That is growth in proportion to time. Square the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-6",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two lineages differ by 12 substitutions in all. Any two of them might clash. How many pairs are there?",
+   "stimulus": "genetics-speciation-s2",
+   "why": {
+    "correct": "$\\frac{12 \\times 11}{2} = 66$ pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 144,
+      "why": "A substitution is not paired with itself, and each pair counts once."
+     },
+     {
+      "value": 132,
+      "why": "Each pair was counted twice. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-7",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The number of substitutions doubles from 12 to 24. What happens to the expected number of clashes?",
+   "stimulus": "genetics-speciation-s2",
+   "options": [
+    "It grows about fourfold",
+    "It doubles, like the substitutions",
+    "It grows by 12 clashes",
+    "It stays the same, since most are harmless"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the snowball effect.",
+    "options": [
+     "Right: $\\frac{24 \\times 23}{2} = 276$ pairs against 66.",
+     "Each new substitution can clash with all earlier ones, so growth is faster.",
+     "That counts substitutions and not pairs.",
+     "The share that clashes is small and stays the same. The number of pairs grows."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-8",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of all these cases does the sex with two different sex chromosomes suffer?",
+   "stimulus": "genetics-speciation-s3",
+   "why": {
+    "correct": "Worse off: $13 + 21 + 218 + 10 = 262$. All cases: $262 + 6 = 268$. $\\frac{262}{268} \\times 100 = 98\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        262,
+        268
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          218,
+          221
+         ]
+        }
+       ]
+      },
+      "why": "That is for birds alone. Add the four groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-9",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the birds so useful for finding the cause?",
+   "stimulus": "genetics-speciation-s3",
+   "options": [
+    "The rule fails in birds, which shows that it has limits",
+    "Birds have far more species than the insects and the mammals put together",
+    "Birds lack sex chromosomes, so other causes are at work",
+    "The rule holds although females are the ones who suffer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two causes go together in most groups, look for a group that separates them.",
+    "options": [
+     "It holds in 218 of 221 cases.",
+     "Insects have far more species.",
+     "They have Z and W chromosomes.",
+     "Right: so the cause lies in the sex chromosomes and not in being male."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-10",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many clashes involve a recessive allele on the X. How does this explain the rule in mammals?",
+   "stimulus": "genetics-speciation-s3",
+   "options": [
+    "A male hybrid has more recessive alleles than a female",
+    "A male hybrid has one X, so its recessive alleles show",
+    "A male hybrid gets both of his X chromosomes from one parent",
+    "A male hybrid makes many more new mutations when he makes sperm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called the dominance theory. Fast change in male genes adds to it in some groups.",
+    "options": [
+     "He has fewer X-linked alleles in total. What matters is that none is masked.",
+     "Right: a female hybrid has a second X, from the other species, that can mask them.",
+     "He has a single X.",
+     "The clash is present from the start."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-11",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two moths hybridize, and one sex of the hybrids is sterile. Moths have the same sex chromosomes as birds. What can still cross between the species?",
+   "stimulus": "genetics-speciation-s3",
+   "options": [
+    "Nuclear genes, through fertile sons",
+    "Mitochondrial DNA, through fertile sons",
+    "Mitochondrial DNA, through fertile daughters",
+    "Nothing, since one sterile sex blocks gene flow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One fertile sex keeps the door open.",
+    "options": [
+     "Right: the daughters (ZW) are expected to be sterile. Sons can breed back with either species.",
+     "Mitochondria pass through mothers. Sons do not pass them on.",
+     "The daughters are the ones expected to be sterile.",
+     "The other sex is fertile and can breed."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-12",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why could a single gene with two alleles hardly cause sterile hybrids?",
+   "options": [
+    "A single gene has too little DNA to affect fertility",
+    "A single gene is lost whenever two species meet and mate",
+    "The first carriers of the new allele would be sterile heterozygotes",
+    "A single gene does not mutate more than once in a species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the puzzle that the two-gene model solves.",
+    "options": [
+     "Single genes can cause sterility.",
+     "Nothing of that kind happens.",
+     "Right: the allele could not spread. With two genes, each change can spread at home without harm.",
+     "It can, and that is not the obstacle."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-13",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the greenhouse, one allele for flower color was moved from the pink into the red monkeyflower. In the wild, bees then visited it about 74 times as often as before. What does this show?",
+   "options": [
+    "One gene explains the whole difference between the species",
+    "One gene can change much of a barrier between species",
+    "One gene makes the hybrids of the two species sterile",
+    "One gene was the first to change when the species split"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "H. D. Bradshaw and Douglas Schemske published this in 2003.",
+    "options": [
+     "They differ in shape, nectar and place as well.",
+     "Right: the swap at one gene altered which pollinator came.",
+     "The test was about visits.",
+     "What a gene can do now does not prove what happened first."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-14",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two beans give healthy hybrids. A clash arises in plants with two copies of a recessive allele from species 1 at one gene and two copies of a recessive allele from species 2 at another, unlinked gene. What share of the offspring shows it when hybrids are crossed with each other?",
+   "why": {
+    "correct": "Each gene gives the recessive type in $\\frac{1}{4}$ of the offspring: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16} = 0.0625$. The first hybrids are heterozygous at both genes and are fine. This is one cause of hybrid breakdown."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.25,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is for one gene. Both have to be recessive at once."
+     },
+     {
+      "value": 0.5,
+      "why": "You added the two chances. For both together, multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-15",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two sunflowers differ in many genes. How could one find the regions that make hybrids sterile?",
+   "options": [
+    "Compare the two parents, and take the regions that differ most in sequence",
+    "Count the chromosomes of the parents, and take the pair that differs in size",
+    "Grow the parents in many places, and see where each of them does best",
+    "Cross hybrids back to a parent, and see which regions the sterile plants share"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is QTL mapping with sterility as the trait.",
+    "options": [
+     "Most differences have nothing to do with sterility.",
+     "Size does not tell what the genes do.",
+     "That is about adaptation to places.",
+     "Right: a region that turns up in sterile plants more often than by chance is likely to hold such a gene."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-16",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two crows of Europe, one black and one gray and black, meet in a narrow zone and mate mostly with birds that look like themselves. Their genomes are nearly the same, apart from a few regions, one with genes for color. Which statements fit? Select all that apply.",
+   "options": [
+    "Gene flow has mixed most of the genome",
+    "Selection or choice of mates keeps the few regions apart",
+    "The crows have been separated without gene flow for a long time",
+    "The few regions have the highest mutation rate"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The case was published by Jelmer Poelstra and colleagues in 2014.",
+    "options": [
+     "Right: that is why it is nearly the same.",
+     "Right: alleles there that cross over are removed. These regions are called genomic islands.",
+     "Not right: then differences would be spread over the genome.",
+     "Not right: that would raise variation within each kind as well."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetics-speciation-17",
+   "unit": "speciation",
+   "topic": "genetics-speciation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two lizard lineages differ by 40 substitutions, and 0.5% of all pairs clash. Write the setup for the expected number of clashes. Then give the number.",
+   "why": {
+    "correct": "There are $\\frac{40 \\times 39}{2} = 780$ pairs, and $0.005 \\times 780 = 3.9$."
+   },
+   "setup": {
+    "answer": "0.005 * 40 * 39 / 2",
+    "mistakes": [
+     {
+      "expr": "0.005 * 40",
+      "why": "Count pairs and not substitutions."
+     },
+     {
+      "expr": "0.005 * 40 * 39",
+      "why": "Each pair is counted twice here. Divide by 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.005,
+       780
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  }
+ ]
+}

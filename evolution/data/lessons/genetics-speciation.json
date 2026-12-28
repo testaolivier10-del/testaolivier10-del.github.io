@@ -1,0 +1,72 @@
+{
+ "topic": "genetics-speciation",
+ "hook": "Cross two kinds of fly and all the sons die. Break one gene in one parent, and the sons live. Break a different gene in the other parent, and they live as well. Each gene alone does no harm at all.",
+ "prereq": [
+  {
+   "q": "What is hybrid inviability?",
+   "options": [
+    "Hybrids die early",
+    "Hybrids make no gametes",
+    "Hybrids are never formed"
+   ],
+   "correct": 0,
+   "why": "It is a postzygotic barrier.",
+   "review": "reproductive-isolation"
+  },
+  {
+   "q": "What happens to an allele that makes its heterozygous carriers sterile?",
+   "options": [
+    "It is lost",
+    "It becomes fixed",
+    "It is held at one half"
+   ],
+   "correct": 0,
+   "why": "Rare alleles sit mostly in heterozygotes.",
+   "review": "heterozygote-advantage"
+  }
+ ],
+ "figure": {
+  "figure": "genetics-speciation-clash",
+  "caption": "Neither lineage ever carried the harmful pair. It appears in the hybrid."
+ },
+ "chain": [
+  {
+   "cause": "Two lineages stop exchanging genes",
+   "effect": "each gets its own new alleles"
+  },
+  {
+   "cause": "Each new allele is tested at home",
+   "effect": "it works with the genes it lives with"
+  },
+  {
+   "cause": "A hybrid brings the two sets together",
+   "effect": "some pairs have never met, and a few clash"
+  },
+  {
+   "cause": "More changes pile up",
+   "effect": "the number of possible clashes grows with the square"
+  }
+ ],
+ "ideas": [
+  "Incompatibilities need two genes or more, one change in each lineage.",
+  "Each change was neutral or helpful at home. The clash is a by-product.",
+  "Pairs grow as $\\frac{k(k-1)}{2}$: the snowball effect.",
+  "Haldane's rule: the sex with two different sex chromosomes suffers first.",
+  "With gene flow, species can differ in a few genomic islands and be alike elsewhere."
+ ],
+ "misconception": {
+  "wrong": "A gene for making new species switches on, and hybrids become sterile.",
+  "right": "There is no such gene. Barriers arise from ordinary changes in ordinary genes that happen to clash or to alter mating."
+ },
+ "check": [
+  "evo-genetics-speciation-1",
+  "evo-genetics-speciation-2",
+  "evo-genetics-speciation-3",
+  "evo-genetics-speciation-4",
+  "evo-genetics-speciation-5",
+  "evo-genetics-speciation-8",
+  "evo-genetics-speciation-9",
+  "evo-genetics-speciation-10"
+ ],
+ "summary": "Hybrids fail when alleles that never lived together meet. Two changes in two lineages are enough, and the number of possible clashes grows with the square of the changes. The sex with two different sex chromosomes suffers first. Single genes can shift a barrier to mating. Genomes show that species can stay apart while much of their DNA mixes."
+}
