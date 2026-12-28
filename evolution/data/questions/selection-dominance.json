@@ -33,31 +33,31 @@
   },
   "selection-dominance-s2": {
    "kind": "quantitative",
-   "title": "Resistance in a cotton pest",
-   "text": "Some cotton makes a protein from the bacterium <i>Bacillus thuringiensis</i> that kills caterpillars. Suppose an allele <i>R</i> for resistance starts at 0.01. In plan 1 the dose is so high that heterozygotes die like the susceptible type. In plan 2 the dose is lower. All fields have the insect-killing cotton.",
+   "title": "Moths from two fields",
+   "text": "Some cotton makes a protein from the bacterium <i>Bacillus thuringiensis</i> that kills caterpillars. The dose is so high that nearly all caterpillars with one copy of a resistance allele, <i>R</i>, die like the susceptible type. Next to it lies a small refuge of ordinary cotton, where all types survive alike. In the eggs on both fields, <i>R</i> has a frequency of 0.02. The table counts the adult moths that come out of each field.",
    "invented": true,
    "table": {
-    "caption": "Survival of caterpillars (invented data for practice)",
+    "caption": "Adult moths by field and genotype (invented data for practice)",
     "cols": [
      "Genotype",
-     "Survival, plan 1",
-     "Survival, plan 2"
+     "Insect-killing cotton",
+     "Refuge"
     ],
     "rows": [
      [
       "<i>RR</i>",
-      "1.00",
-      "1.00"
+      "400",
+      "20"
      ],
      [
       "<i>RS</i>",
-      "0.05",
-      "0.50"
+      "400",
+      "1,960"
      ],
      [
       "<i>SS</i>",
-      "0.05",
-      "0.05"
+      "9,600",
+      "48,020"
      ]
     ]
    }
@@ -65,7 +65,7 @@
   "selection-dominance-s3": {
    "kind": "quantitative",
    "title": "Losing a harmful allele",
-   "text": "Four harmful alleles are each at 0.01 in a large population. When an allele is rare, the share of its copies removed in one generation is about $hs + sq$: the loss through heterozygotes plus the loss through homozygotes.",
+   "text": "Four harmful alleles are each at 0.01 in a large population. Fitness is relative to individuals without the allele, set at 1. When an allele is rare, the share of its copies removed in one generation is about $hs + sq$: the loss through heterozygotes plus the loss through homozygotes.",
    "invented": true,
    "table": {
     "caption": "Four harmful alleles (invented data for practice)",
@@ -260,39 +260,32 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In plan 2, what is the frequency of <i>R</i> after one generation?",
+   "q": "What is the frequency of <i>R</i> among the moths from the insect-killing cotton?",
    "stimulus": "selection-dominance-s2",
    "why": {
-    "correct": "Top: $0.0001 \\times 1 + 0.0099 \\times 0.50 = 0.00505$. Mean fitness: $0.0001 + 0.0198 \\times 0.50 + 0.9801 \\times 0.05 = 0.0590$. $\\frac{0.00505}{0.0590} = 0.086$."
+    "correct": "10,400 moths have 20,800 copies. $\\frac{2 \\times 400 + 400}{20800} = \\frac{1200}{20800} = 0.058$. In one generation without a refuge, <i>R</i> would go from 0.02 to nearly three times that."
    },
    "numeric": {
     "from": {
-     "fn": "selectNext",
+     "fn": "alleleFreq",
      "args": [
-      0.01,
-      [
-       1,
-       0.5,
-       0.05
-      ]
+      400,
+      400,
+      9600
      ]
     },
     "prob": false,
-    "tol": 0.002,
+    "tol": 0.001,
     "mistakes": [
      {
       "from": {
-       "fn": "selectNext",
+       "fn": "div",
        "args": [
-        0.01,
-        [
-         1,
-         0.05,
-         0.05
-        ]
+        800,
+        10400
        ]
       },
-      "why": "That is plan 1. In plan 2, half of the heterozygotes survive."
+      "why": "That is the share of moths with at least one <i>R</i>. Count copies: two for each <i>RR</i> and one for each <i>RS</i>."
      }
     ]
    }
@@ -305,39 +298,45 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In plan 1, what is it after one generation?",
+   "q": "Moths from both fields mix and mate at random. What is the frequency of <i>R</i> in the mixed group?",
    "stimulus": "selection-dominance-s2",
    "why": {
-    "correct": "Top: $0.0001 + 0.0099 \\times 0.05 = 0.000595$. Mean fitness: $0.0001 + 0.9999 \\times 0.05 = 0.0501$. $\\frac{0.000595}{0.0501} = 0.0119$."
+    "correct": "Add the fields: 420 <i>RR</i>, 2,360 <i>RS</i> and 57,620 <i>SS</i>, or 60,400 moths. $\\frac{2 \\times 420 + 2360}{120800} = \\frac{3200}{120800} = 0.026$. The refuge holds <i>R</i> close to its old 0.02."
    },
    "numeric": {
     "from": {
-     "fn": "selectNext",
+     "fn": "alleleFreq",
      "args": [
-      0.01,
-      [
-       1,
-       0.05,
-       0.05
-      ]
+      420,
+      2360,
+      57620
      ]
     },
     "prob": false,
-    "tol": 0.0003,
+    "tol": 0.0007,
     "mistakes": [
      {
       "from": {
-       "fn": "selectNext",
+       "fn": "div",
        "args": [
-        0.01,
-        [
-         1,
-         0.5,
-         0.05
-        ]
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "alleleFreq",
+           "args": [
+            400,
+            400,
+            9600
+           ]
+          },
+          0.02
+         ]
+        },
+        2
        ]
       },
-      "why": "That is plan 2. With the high dose, heterozygotes die like <i>SS</i>."
+      "why": "That is the plain average of the two fields. The refuge sends out almost five times as many moths, so it counts for more."
      }
     ]
    }
@@ -350,22 +349,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Growers now also plant some ordinary cotton nearby, a refuge, where all caterpillars survive. How does this slow resistance under plan 1?",
+   "q": "The refuge adds many susceptible moths to the mix. What does that do to the <i>R</i> copies in the 400 <i>RR</i> survivors?",
    "stimulus": "selection-dominance-s2",
    "options": [
-    "Caterpillars learn to feed in the refuge",
-    "The few <i>RR</i> survivors mostly mate with <i>SS</i> moths",
-    "The refuge gives <i>RR</i> caterpillars a lower fitness",
-    "The refuge stops new resistance mutations"
+    "They are lost, since <i>RR</i> moths cannot mate with <i>SS</i> moths",
+    "They mostly pass into <i>RS</i> young, which the high dose kills",
+    "They become harmful, since the refuge has no insect-killing cotton",
+    "They stop mutating, since the moths now live in two fields"
    ],
    "correct": 1,
    "why": {
     "correct": "The plan works only while resistance is recessive. That is what the high dose is for.",
     "options": [
-     "No learning is involved, and it would not be inherited.",
-     "Right: their young are <i>RS</i>, and the high dose kills those.",
-     "They survive there like the others.",
-     "Mutation goes on in both places."
+     "They mate freely. That is the point of having the refuge close by.",
+     "Right: about 95 of 100 possible partners are <i>SS</i>, so most of their young have a single <i>R</i>.",
+     "In the refuge all types survive alike.",
+     "Mutation goes on in both fields."
     ]
    }
   },

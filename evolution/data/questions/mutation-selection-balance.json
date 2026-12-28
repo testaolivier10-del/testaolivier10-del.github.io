@@ -3,7 +3,7 @@
   "mutation-selection-balance-s1": {
    "kind": "quantitative",
    "title": "Three harmful alleles",
-   "text": "In a very large, randomly mating population, three genes each mutate to a harmful allele at a rate of $\\mu = 1 \\times 10^{-6}$ per gamete. For a fully recessive allele, $q = \\sqrt{\\mu / s}$. If heterozygotes are affected, $q = \\frac{\\mu}{hs}$.",
+   "text": "In a very large, randomly mating population, three genes each mutate to a harmful allele (fitness without it is set at 1) at a rate of $\\mu = 1 \\times 10^{-6}$ per gamete. For a fully recessive allele, $q = \\sqrt{\\mu / s}$. If heterozygotes are affected, $q = \\frac{\\mu}{hs}$.",
    "invented": true,
    "table": {
     "caption": "Three alleles with the same mutation rate (invented data for practice)",
@@ -34,8 +34,8 @@
   "mutation-selection-balance-s2": {
    "kind": "quantitative",
    "title": "Achondroplasia",
-   "text": "Achondroplasia is a dominant form of short stature. A 2020 analysis put it at 4.73 per 100,000 births. About 80% of people with it are born to two parents of average height, so the change in the gene is new. Treat the numbers as a population at balance.",
-   "source": "Reviewed in StatPearls, \"Achondroplasia\" (NCBI Bookshelf)",
+   "text": "Achondroplasia is a dominant condition that causes short stature. A 2020 review of many studies put it at 4.6 per 100,000 births. About 80% of people with it are born to two parents of average height, so the change in the gene is new. Treat the numbers as a population at balance.",
+   "source": "Foreman and colleagues 2020, American Journal of Medical Genetics Part A",
    "table": {
     "caption": "Figures used here",
     "cols": [
@@ -45,7 +45,7 @@
     "rows": [
      [
       "Births with achondroplasia",
-      "4.73 per 100,000"
+      "4.6 per 100,000"
      ],
      [
       "Share due to a new mutation",
@@ -246,13 +246,13 @@
    "q": "What fraction of all births has achondroplasia from a new mutation? You may type it as 1.2e-5.",
    "stimulus": "mutation-selection-balance-s2",
    "why": {
-    "correct": "$4.73 \\times 10^{-5} \\times 0.80 = 3.8 \\times 10^{-5}$."
+    "correct": "$4.6 \\times 10^{-5} \\times 0.80 = 3.7 \\times 10^{-5}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      4.73e-05,
+      4.6e-05,
       0.8
      ]
     },
@@ -260,7 +260,7 @@
     "rel": 0.03,
     "mistakes": [
      {
-      "value": 4.73e-05,
+      "value": 4.6e-05,
       "why": "That includes children who inherited the allele."
      }
     ]
@@ -277,7 +277,7 @@
    "q": "Each child comes from two gametes. What is the mutation rate per gamete?",
    "stimulus": "mutation-selection-balance-s2",
    "why": {
-    "correct": "$\\frac{3.78 \\times 10^{-5}}{2} = 1.9 \\times 10^{-5}$. That is very high for a change at a single base."
+    "correct": "$\\frac{3.68 \\times 10^{-5}}{2} = 1.8 \\times 10^{-5}$. That is very high for a change at a single base."
    },
    "numeric": {
     "from": {
@@ -286,7 +286,7 @@
       {
        "fn": "mul",
        "args": [
-        4.73e-05,
+        4.6e-05,
         0.8
        ]
       },
@@ -300,7 +300,7 @@
       "from": {
        "fn": "mul",
        "args": [
-        4.73e-05,
+        4.6e-05,
         0.8
        ]
       },
@@ -317,7 +317,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "At balance, the share of cases that are new equals $s$ for a dominant allele. By this reading, how many children do people with achondroplasia have, relative to others?",
+   "q": "At balance, the share of cases that are new equals $s$ for a dominant allele. By this reading, what is the relative fitness of people with achondroplasia: their average number of children, with people without it set at 1?",
    "stimulus": "mutation-selection-balance-s2",
    "why": {
     "correct": "$s = 0.80$, so the relative fitness is $1 - 0.80 = 0.20$."
@@ -351,10 +351,10 @@
    "q": "What does a relative fitness of 0.20 mean in this setting?",
    "stimulus": "mutation-selection-balance-s2",
    "options": [
-    "It shows that the health of most people with achondroplasia is poor",
+    "It is a measure of how healthy people with achondroplasia are",
     "It is an average number of children, shaped by society as well",
     "It is fixed by the gene and will be the same in the future",
-    "It measures how much value the population puts on people"
+    "It is the share of people with achondroplasia who have children"
    ],
    "correct": 1,
    "why": {
@@ -363,7 +363,7 @@
      "Fitness here counts children. It says nothing direct about health.",
      "Right: partners, medical care and social barriers all enter, and they change over time.",
      "If circumstances change, so does the number.",
-     "Fitness is a count of offspring. It is not a measure of worth."
+     "It is an average over everyone with the condition. Many have children, and some have none, as in any group."
     ]
    }
   },

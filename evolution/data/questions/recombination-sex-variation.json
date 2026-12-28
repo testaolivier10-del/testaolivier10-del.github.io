@@ -428,10 +428,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Now take mites without sex, with <i>R</i> and <i>S</i> in different mites. Say that 2,000 mites have one copy of <i>R</i> and none of these has <i>S</i>. How many generations must pass, on average, until one of these 2,000 gains <i>S</i> by mutation? Count both copies of the gene in each mite, and keep the number of mites the same.",
+   "q": "Now take mites without sex, with <i>R</i> and <i>S</i> in different mites. At a frequency of 0.02 there are 4,000 copies of <i>R</i>. Say that they sit singly in 4,000 mites, and that none of these has <i>S</i>. How many generations must pass, on average, until one of these 4,000 gains <i>S</i> by mutation? Count both copies of the gene in each mite, and keep the number of mites the same.",
    "stimulus": "recombination-sex-variation-s3",
    "why": {
-    "correct": "New double types per generation: $2000 \\times 2 \\times 10^{-6} = 0.004$. The wait is $\\frac{1}{0.004} = 250$ generations."
+    "correct": "New double types per generation: $4000 \\times 2 \\times 10^{-6} = 0.008$. The wait is $\\frac{1}{0.008} = 125$ generations."
    },
    "numeric": {
     "from": {
@@ -441,7 +441,7 @@
       {
        "fn": "mul",
        "args": [
-        2000,
+        4000,
         2,
         1e-06
        ]
@@ -449,7 +449,7 @@
      ]
     },
     "prob": false,
-    "tol": 5,
+    "tol": 3,
     "mistakes": [
      {
       "from": {
@@ -459,7 +459,7 @@
         {
          "fn": "mul",
          "args": [
-          2000,
+          4000,
           1e-06
          ]
         }
@@ -475,7 +475,7 @@
         1e-06
        ]
       },
-      "why": "That is the wait for one single copy. There are 4,000 copies trying."
+      "why": "That is the wait for one single copy. There are 8,000 copies trying."
      }
     ]
    }

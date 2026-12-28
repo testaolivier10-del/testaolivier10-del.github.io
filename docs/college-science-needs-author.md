@@ -4,8 +4,7 @@
 - Engine: `gradeSetup` compared tiny keys absolutely; fixed 2026-12-28 in these three courses. Genetics, Biochemistry, Microbiology and Cell Biology still have the old line.
 
 ## Evolution: genetic-variation, hardy-weinberg, selection-models (2026-12-27)
-- `testing-hardy-weinberg`: the white bear case (2012, 2017 and 2020 papers disagree). Keep it as a lesson in caution, or swap it for a settled case?
-- `mutation-selection-balance`: read the achondroplasia set for tone (relative fitness as a count of children).
+- Reviewed 2026-12-28. The bears were replaced by the Bunnersjöarna trout and the achondroplasia set was reworded; nothing is waiting for a person.
 - College Physics, electric circuits: `CphGrade.normUnit` reads the unit "A" (ampere) as "per", so a key in A is refused. Worked around with
   "amps"; the engine needs a small fix (also for A/m² and A·h).
 - College Physics: potential energy is <i>U</i> in Part 1 and Part 2. The first law chapter needs to keep internal energy apart from it.
