@@ -48,3 +48,6 @@ authors). Do not run page builds, do not push, do not start other agents.
 - Look up real values (constants, radii, dates, body data) while writing and name the source in the self report. "From memory" is for the
   reviewer to redo, so keep that list short.
 - Search each data set and written problem by setting and numbers. The first authors found and replaced five that matched published problems.
+- Evolution authors draw every tree with `scripts/college_tree.py` (its header is the guide). Topic 2.2 teaches relative fitness against the best
+  type and against the mean, so say which one is used.
+- The unit A (amps) used to be read as "per"; fixed 2026-12-28.
