@@ -1,0 +1,225 @@
+{
+ "id": "frq-wave-optics-membrane-thickness",
+ "type": "problem",
+ "points": 8,
+ "title": "Measuring a thin membrane with colors",
+ "units": [
+  "wave-optics"
+ ],
+ "topics": [
+  "thin-films",
+  "refraction-snell"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Measuring a thin membrane with colors",
+  "invented": true,
+  "text": "A dialysis lab makes a flat polymer membrane with an index of 1.50. White light falls on it straight, and a spectrometer records which wavelengths between 420 nm and 700 nm are reflected most strongly. First the membrane is held in air. Then it is laid flat on a block of dense glass with an index of 1.75.",
+  "table": {
+   "caption": "Measuring a thin membrane with colors (invented data for practice)",
+   "cols": [
+    "Reflection in air",
+    "Wavelength (nm)"
+   ],
+   "rows": [
+    [
+     "strongest",
+     "640"
+    ],
+    [
+     "strongest",
+     "457"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many half-wave shifts are there for the membrane in air? Write the condition for a strong reflection.",
+   "rubric": [
+    {
+     "point": "One: at the front (1.00 to 1.50), and none at the back (1.50 to 1.00).",
+     "accept": [
+      "one shift with the correct surface"
+     ]
+    },
+    {
+     "point": "$2t = \\left(m + \\frac{1}{2}\\right)\\frac{\\lambda}{n}$ with $n = 1.50$.",
+     "accept": [
+      "$4nt = (2m+1)\\lambda$"
+     ]
+    }
+   ],
+   "sample": "At the front the light goes from 1.00 toward 1.50, so that reflection is shifted by half a wavelength. At the back it goes from 1.50 toward 1.00, so there is no shift. With one shift the reflection is strong if $2t = \\left(m + \\frac{1}{2}\\right)\\frac{\\lambda}{n}$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "The two wavelengths belong to neighboring values of <i>m</i>. Find both values and the thickness of the membrane.",
+   "rubric": [
+    {
+     "point": "Sets $\\left(m + \\frac{1}{2}\\right)(640) = \\left(m + \\frac{3}{2}\\right)(457)$ or an equal condition.",
+     "accept": [
+      "tries whole numbers for m and compares the thickness"
+     ]
+    },
+    {
+     "point": "$m = 2$ for 640 nm and $m = 3$ for 457 nm.",
+     "accept": [
+      "2.5 and 3.5 half-odd orders"
+     ]
+    },
+    {
+     "point": "$t = \\frac{2.5(640\\ \\text{nm})}{2(1.50)} = 533\\ \\text{nm}$.",
+     "accept": [
+      "any value from 530 to 537 nm"
+     ]
+    }
+   ],
+   "sample": "The thickness is the same for both, so $\\left(m + \\frac{1}{2}\\right)(640\\ \\text{nm}) = \\left(m + \\frac{3}{2}\\right)(457\\ \\text{nm})$. This gives $m + \\frac{1}{2} = \\frac{457}{183} = 2.50$, so $m = 2$ for 640 nm and $m = 3$ for 457 nm. $t = \\frac{2.5(640\\ \\text{nm})}{2(1.50)} = 533\\ \\text{nm}$. Check: $\\frac{3.5(457\\ \\text{nm})}{3.00} = 533\\ \\text{nm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2.5,
+         640
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           640
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           1.5
+          ]
+         }
+        ]
+       },
+       "why": "With one shift the path is a half-odd number of wavelengths, 2.5 and not 2."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2.5,
+           640
+          ]
+         },
+         2
+        ]
+       },
+       "why": "The path lies in the membrane. Divide by its index."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The membrane is laid on the dense glass. Which wavelength between 420 nm and 700 nm is now reflected most strongly?",
+   "rubric": [
+    {
+     "point": "Now both reflections are shifted, so a strong reflection needs $2t = \\frac{m\\lambda}{n}$.",
+     "accept": [
+      "two shifts, or shifts cancel"
+     ]
+    },
+    {
+     "point": "$\\lambda = \\frac{2nt}{m} = \\frac{1600\\ \\text{nm}}{m}$: 533 nm, for $m = 3$.",
+     "accept": [
+      "any value from 530 to 537 nm"
+     ]
+    }
+   ],
+   "sample": "The back reflection now goes from 1.50 toward 1.75 and is shifted as well. Two shifts cancel, so the path must be a whole number of wavelengths: $\\lambda = \\frac{2nt}{m} = \\frac{2(1.50)(533\\ \\text{nm})}{m} = \\frac{1600\\ \\text{nm}}{m}$. That is 800, 533 and 400 nm for $m$ = 2, 3 and 4. Of these only 533 nm lies between 420 nm and 700 nm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2.5,
+         640
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         640,
+         1
+        ]
+       },
+       "why": "With two shifts the bright and dark wavelengths swap. 640 nm is now weak."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The membrane in air swells a little, and its index hardly changes. In which direction do the two strong wavelengths move? Explain.",
+   "rubric": [
+    {
+     "point": "To longer wavelengths, because $\\lambda = \\frac{2nt}{m + \\frac{1}{2}}$ grows with $t$ while $m$ stays the same.",
+     "accept": [
+      "proportional to the thickness"
+     ]
+    }
+   ],
+   "sample": "For each peak $m$ stays the same, and $\\lambda = \\frac{2nt}{m + 1/2}$ is proportional to the thickness. A thicker membrane moves both peaks toward longer waves, toward red."
+  }
+ ]
+}

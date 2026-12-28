@@ -1,0 +1,299 @@
+{
+ "id": "frq-wave-optics-star-spectrograph",
+ "type": "problem",
+ "points": 9,
+ "title": "A small telescope and a grating",
+ "units": [
+  "wave-optics"
+ ],
+ "topics": [
+  "diffraction-grating",
+  "single-slit-resolution"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A small telescope and a grating",
+  "invented": true,
+  "text": "A school observatory has a telescope with a round mirror 0.350 m wide. Behind it, light can be sent straight onto a grating with 500 lines per millimeter and then onto a flat camera chip. The chip stands 60.0 mm from the grating, parallel to it. The students look at two close stars and at the light of hydrogen, which has a red line at 656.3 nm and a blue green line at 486.1 nm.",
+  "table": {
+   "caption": "A small telescope and a grating (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Width of the mirror",
+     "0.350 m"
+    ],
+    [
+     "Lines on the grating",
+     "500 per mm"
+    ],
+    [
+     "Grating to chip",
+     "60.0 mm"
+    ],
+    [
+     "Hydrogen lines",
+     "656.3 nm and 486.1 nm"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the smallest angle between two stars that the mirror can separate at 550 nm, and say whether it can separate two stars that are 4.0 × 10<sup>−6</sup> rad apart.",
+   "rubric": [
+    {
+     "point": "$\\theta_{min} = \\frac{1.22\\lambda}{D}$.",
+     "accept": [
+      "Rayleigh criterion for a round opening"
+     ]
+    },
+    {
+     "point": "$1.92 \\times 10^{-6}\\ \\text{rad}$, so yes, by the diffraction limit.",
+     "accept": [
+      "1.9 microradians is smaller than 4.0"
+     ]
+    }
+   ],
+   "sample": "$\\theta_{min} = \\frac{1.22(550 \\times 10^{-9}\\ \\text{m})}{0.350\\ \\text{m}} = 1.92 \\times 10^{-6}\\ \\text{rad}$. The stars are 4.0 × 10<sup>−6</sup> rad apart, about twice as much. Diffraction does not stop the telescope from separating them, though moving air might.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000000.0,
+           1.22
+          ]
+         },
+         5.5e-07
+        ]
+       },
+       0.35
+      ]
+     },
+     "prob": false,
+     "unit": "μrad",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000000.0,
+           5.5e-07
+          ]
+         },
+         0.35
+        ]
+       },
+       "why": "A round mirror needs the factor 1.22."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "At what angles do the two hydrogen lines leave the grating in the first order?",
+   "rubric": [
+    {
+     "point": "$d = \\frac{1}{500}\\ \\text{mm} = 2.00\\ \\text{μm}$.",
+     "accept": [
+      "2000 nm"
+     ]
+    },
+    {
+     "point": "Red: $\\sin\\theta = \\frac{656.3}{2000}$, so 19.16°.",
+     "accept": [
+      "19.1 to 19.2°"
+     ]
+    },
+    {
+     "point": "Blue green: $\\sin\\theta = \\frac{486.1}{2000}$, so 14.07°.",
+     "accept": [
+      "14.0 to 14.1°"
+     ]
+    }
+   ],
+   "sample": "$d = \\frac{1\\ \\text{mm}}{500} = 2.00\\ \\text{μm} = 2000\\ \\text{nm}$. With $\\sin\\theta = \\frac{\\lambda}{d}$: red at $\\sin^{-1}(0.3282) = 19.16°$, blue green at $\\sin^{-1}(0.2431) = 14.07°$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         656.3,
+         2000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "tol": 0.1,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "asin",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           486.1,
+           2000
+          ]
+         }
+        ]
+       },
+       "why": "That is the blue green line. Enter the red one here."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How far apart are the two lines on the chip?",
+   "rubric": [
+    {
+     "point": "$y = L\\tan\\theta$ for each line: 20.84 mm and 15.03 mm.",
+     "accept": [
+      "uses the tangent, not the sine"
+     ]
+    },
+    {
+     "point": "The distance is 5.81 mm.",
+     "accept": [
+      "any value from 5.7 to 5.9 mm"
+     ]
+    }
+   ],
+   "sample": "On a flat chip $y = L\\tan\\theta$. Red: $(60.0\\ \\text{mm})\\tan 19.16° = 20.85\\ \\text{mm}$. Blue green: $(60.0\\ \\text{mm})\\tan 14.07° = 15.03\\ \\text{mm}$. They are 5.81 mm apart.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       60.0,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "tan",
+          "args": [
+           {
+            "fn": "asin",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               656.3,
+               2000
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "tan",
+          "args": [
+           {
+            "fn": "asin",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               486.1,
+               2000
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           60.0,
+           {
+            "fn": "sub",
+            "args": [
+             656.3,
+             486.1
+            ]
+           }
+          ]
+         },
+         2000
+        ]
+       },
+       "why": "The places on a flat chip go with the tangent of the angle. The sine is good for small angles only."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student wants to improve both results by using light of longer wavelength. For which of the two would that help, and for which would it hurt? Explain.",
+   "rubric": [
+    {
+     "point": "Stars: it would hurt, because $\\theta_{min}$ grows with λ.",
+     "accept": [
+      "blurrier spots"
+     ]
+    },
+    {
+     "point": "Grating: longer waves leave at larger angles, so the lines spread farther apart, since equal ratios of wavelength give larger differences.",
+     "accept": [
+      "the spread on the chip grows with wavelength"
+     ]
+    }
+   ],
+   "sample": "The smallest angle $\\frac{1.22\\lambda}{D}$ grows with the wavelength, so the stars would be harder to separate. For the grating, $\\sin\\theta = \\frac{\\lambda}{d}$: longer waves leave at larger angles, and two lines with the same ratio of wavelengths land farther apart on the chip. The same spreading of waves is a nuisance in one instrument and the working principle of the other."
+  }
+ ]
+}
