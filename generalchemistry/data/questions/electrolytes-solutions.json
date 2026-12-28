@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "electrolytes-solutions-s1": {
+   "kind": "quantitative",
+   "title": "Six solutions tested",
+   "text": "Each solution holds 0.10 mol of solute in 1.0 L at 25 °C. A higher conductivity means that charge moves through the solution more easily.",
+   "source": "Worked out from standard tables of molar conductivity at 25 °C, rounded",
+   "table": {
+    "caption": "Conductivity at 25 °C",
+    "cols": [
+     "Solute",
+     "Conductivity (mS/cm)"
+    ],
+    "rows": [
+     [
+      "NaCl",
+      "10.7"
+     ],
+     [
+      "KCl",
+      "12.9"
+     ],
+     [
+      "CaCl<sub>2</sub>",
+      "20.5"
+     ],
+     [
+      "HCl",
+      "39.1"
+     ],
+     [
+      "Acetic acid, CH<sub>3</sub>COOH",
+      "0.52"
+     ],
+     [
+      "Sucrose, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>",
+      "less than 0.01"
+     ]
+    ]
+   }
+  },
+  "electrolytes-solutions-s2": {
+   "kind": "visual",
+   "title": "Three boxes",
+   "text": "Each box shows the solute particles in a tiny sample of a solution. The water is not drawn.",
+   "invented": true,
+   "figure": "electrolytes-solutions-three-boxes"
+  },
+  "electrolytes-solutions-s3": {
+   "kind": "quantitative",
+   "title": "A drink that saves lives",
+   "text": "People who lose water to severe diarrhea are given a simple solution to drink. The table shows what goes into 1 L of the version recommended by the WHO.",
+   "source": "WHO and UNICEF, reduced osmolarity oral rehydration salts, 2006",
+   "table": {
+    "caption": "Oral rehydration solution, for 1 L",
+    "cols": [
+     "Ingredient",
+     "Mass (g)",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "NaCl",
+      "2.6",
+      "58.44"
+     ],
+     [
+      "KCl",
+      "1.5",
+      "74.55"
+     ],
+     [
+      "Sodium citrate, Na<sub>3</sub>C<sub>6</sub>H<sub>5</sub>O<sub>7</sub>·2H<sub>2</sub>O",
+      "2.9",
+      "294.10"
+     ],
+     [
+      "Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
+      "13.5",
+      "180.16"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-electrolytes-solutions-1",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a solution need in order to conduct electricity?",
+   "options": [
+    "Water molecules that are close together",
+    "A large amount of dissolved substance",
+    "Electrons that travel through the water",
+    "Charged particles that are free to move"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a wire the moving charges are electrons. In a solution they are ions.",
+    "options": [
+     "Pure water hardly conducts, though its molecules are close.",
+     "A lot of sugar can dissolve, and the solution still does not conduct.",
+     "Electrons move in the wires. In the solution, ions move.",
+     "Right: ions carry the charge through the liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-2",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do water molecules sit around a K<sup>+</sup> ion?",
+   "options": [
+    "With their hydrogen atoms toward it",
+    "With no order, since water has no charge",
+    "With half of them facing each way",
+    "With their oxygen atoms toward it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Opposite charges attract. The slightly negative oxygen end faces the positive ion.",
+    "options": [
+     "The hydrogen ends are slightly positive. They face negative ions.",
+     "The molecule as a whole has no charge, but its two ends do.",
+     "Each molecule turns its slightly negative end toward the positive ion.",
+     "Right: the oxygen end is slightly negative."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-3",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which solute is a weak electrolyte?",
+   "stimulus": "electrolytes-solutions-s1",
+   "options": [
+    "KCl",
+    "Acetic acid",
+    "Sucrose",
+    "CaCl<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same amount of solute, but about 20 times less conducting than NaCl: only a small part is ions.",
+    "options": [
+     "It is an ionic compound that separates fully into ions.",
+     "Right: it conducts a little, so only a few ions form.",
+     "It makes no ions at all.",
+     "It conducts well. It separates fully into ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-4",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of ions, in total, are in the CaCl<sub>2</sub> solution?",
+   "stimulus": "electrolytes-solutions-s1",
+   "why": {
+    "correct": "Each CaCl<sub>2</sub> gives one Ca<sup>2+</sup> and two Cl<sup>−</sup>: $0.10 \\text{ mol} \\times 3 = 0.30 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the chloride alone. Add the calcium ions."
+     },
+     {
+      "value": 0.1,
+      "why": "That is the moles of formula units. Each one gives three ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-5",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "NaCl and HCl both give 0.20 mol of ions in 1.0 L. What must be true for HCl to conduct almost four times as well?",
+   "stimulus": "electrolytes-solutions-s1",
+   "options": [
+    "Its ions carry larger charges",
+    "Its ions move faster through water",
+    "It gives more ions from each formula",
+    "More of it separates into ions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Conductivity depends on how many ions there are, on their charge and on how fast they move. Here only the speed can differ.",
+    "options": [
+     "They are 1+ and 1−, as in NaCl.",
+     "Right: H<sup>+</sup> is passed from one water molecule to the next, so it travels quickly.",
+     "Both give two ions: one positive and one negative.",
+     "Both separate fully in water."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-6",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it better to test the solutions at the same number of moles per liter?",
+   "stimulus": "electrolytes-solutions-s1",
+   "options": [
+    "So that the solutions have the same conductivity",
+    "So a difference comes from the solute, not from how much there is",
+    "So that the solutions have equal masses of solute",
+    "So that the solutions have equal numbers of ions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fair test changes one thing at a time.",
+    "options": [
+     "Then there would be nothing to compare.",
+     "Right: more ions of any kind would raise the reading.",
+     "Equal moles have different masses.",
+     "CaCl<sub>2</sub> gives three ions and sucrose gives none."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-7",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance could be in solution P?",
+   "stimulus": "electrolytes-solutions-s2",
+   "options": [
+    "AlCl<sub>3</sub>",
+    "Na<sub>2</sub>SO<sub>4</sub>",
+    "MgSO<sub>4</sub>",
+    "BaCl<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There are three 2+ ions and six 1− ions, a ratio of 1 to 2.",
+    "options": [
+     "Aluminum is 3+, with three 1− ions for each.",
+     "It would give two 1+ ions for each 2− ion.",
+     "It would give equal numbers of 2+ and 2− ions.",
+     "Right: one 2+ ion for every two 1− ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-8",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In solution Q, what percent of the solute molecules have turned into ions?",
+   "stimulus": "electrolytes-solutions-s2",
+   "why": {
+    "correct": "One pair of ions came from one molecule. Five are whole, so there were 6: $\\frac{1}{6} \\times 100 \\% = 16.7 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Divide by all the molecules there were at the start, 5 + 1, not by the 5 that are left."
+     },
+     {
+      "value": 28.6,
+      "why": "The two ions came from one molecule, so count them once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-9",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the three solutions in order, from the best conductor to the worst.",
+   "stimulus": "electrolytes-solutions-s2",
+   "options": [
+    "Q, P, R",
+    "P, R, Q",
+    "P, Q, R",
+    "R, Q, P"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count the ions, not the particles.",
+    "options": [
+     "Q has only two ions, and P has nine.",
+     "R has no ions, so it cannot beat Q.",
+     "Right: 9 ions, 2 ions and no ions.",
+     "That is the reverse. Whole molecules carry no charge."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-10",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many millimoles of Cl<sup>−</sup> are in 1 L?",
+   "stimulus": "electrolytes-solutions-s3",
+   "why": {
+    "correct": "NaCl gives $\\frac{2.6 \\text{ g}}{58.44 \\text{ g/mol}} = 0.0445 \\text{ mol}$ and KCl gives $\\frac{1.5 \\text{ g}}{74.55 \\text{ g/mol}} = 0.0201 \\text{ mol}$. The sum is 0.0646 mol, or 65 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          2.6,
+          "NaCl"
+         ]
+        },
+        {
+         "fn": "moles",
+         "args": [
+          1.5,
+          "KCl"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 44.5,
+      "why": "KCl brings chloride too. Add it."
+     },
+     {
+      "value": 20.1,
+      "why": "NaCl brings chloride too. Add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-11",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many millimoles of Na<sup>+</sup> are in 1 L? Each sodium citrate gives three Na<sup>+</sup>.",
+   "stimulus": "electrolytes-solutions-s3",
+   "why": {
+    "correct": "NaCl gives 44.5 mmol. Sodium citrate gives $3 \\times \\frac{2.9 \\text{ g}}{294.10 \\text{ g/mol}} = 0.0296 \\text{ mol}$, or 29.6 mmol. The sum is 74 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          2.6,
+          "NaCl"
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          {
+           "fn": "moles",
+           "args": [
+            2.9,
+            "Na3C6H5O7.2H2O"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1.6,
+    "mistakes": [
+     {
+      "value": 54.4,
+      "why": "Each sodium citrate brings three sodium ions, not one."
+     },
+     {
+      "value": 44.5,
+      "why": "Sodium citrate brings sodium too. Add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-12",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ingredient does not add to the conductivity of the drink?",
+   "stimulus": "electrolytes-solutions-s3",
+   "options": [
+    "NaCl",
+    "Glucose",
+    "Sodium citrate",
+    "KCl"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glucose is a nonelectrolyte. It is in the drink because it helps the gut take up sodium.",
+    "options": [
+     "It separates into Na<sup>+</sup> and Cl<sup>−</sup>.",
+     "Right: it dissolves as whole molecules.",
+     "It is ionic: it gives Na<sup>+</sup> and citrate ions.",
+     "It separates into K<sup>+</sup> and Cl<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-13",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You dissolve 0.15 mol of Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> in water. How many moles of ions form, in total?",
+   "why": {
+    "correct": "Each formula unit gives 2 Al<sup>3+</sup> and 3 SO<sub>4</sub><sup>2−</sup>, which is 5 ions: $0.15 \\text{ mol} \\times 5 = 0.75 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.15,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2.55,
+      "why": "Sulfate stays in one piece. Count it as one ion, not as five atoms."
+     },
+     {
+      "value": 0.45,
+      "why": "That is the sulfate alone. Add the two aluminum ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-14",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of Cl<sup>−</sup> are in a solution made from 19.0 g of MgCl<sub>2</sub>?",
+   "why": {
+    "correct": "$\\frac{19.0 \\text{ g}}{95.21 \\text{ g/mol}} = 0.1996 \\text{ mol MgCl}_{2}$, and each gives two Cl<sup>−</sup>: $0.1996 \\text{ mol} \\times 2 = 0.399 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "moles",
+       "args": [
+        19,
+        "MgCl2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.1996,
+      "why": "That is the moles of MgCl<sub>2</sub>. Each one holds two chloride ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-15",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A solution holds 0.30 mol of Na<sup>+</sup> and 0.10 mol of SO<sub>4</sub><sup>2−</sup>. The one other ion in it is Cl<sup>−</sup>. How many moles of Cl<sup>−</sup> are there?",
+   "why": {
+    "correct": "Charges must balance. Positive: 0.30 mol. Negative from sulfate: $2 \\times 0.10 \\text{ mol} = 0.20 \\text{ mol}$. Chloride supplies the rest: $0.30 \\text{ mol} - 0.20 \\text{ mol} = 0.10 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.3,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "Each sulfate carries two negative charges, so 0.10 mol of it balances 0.20 mol of sodium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-16",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You dissolve 0.10 mol of each solid in its own beaker of water. Which beaker holds the most ions?",
+   "options": [
+    "Na<sub>2</sub>CO<sub>3</sub>",
+    "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
+    "KNO<sub>3</sub>",
+    "(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count ions, not atoms: 2, 4, 3 and 0.",
+    "options": [
+     "It gives 3 ions: two sodium and one carbonate.",
+     "It has 24 atoms in a molecule but makes 0 ions.",
+     "It gives 2 ions from each formula unit.",
+     "Right: 3 ammonium ions and 1 phosphate make 4."
+    ]
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-17",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the equation for iron(III) nitrate dissolving in water.",
+   "why": {
+    "correct": "Ions that stay together, such as nitrate, keep their formula. A subscript outside the bracket turns into a coefficient."
+   },
+   "specific": {
+    "frame": "Fe(NO<sub>3</sub>)<sub>3</sub>(s) → ___ + ___ (aq)",
+    "slots": {
+     "a": {
+      "label": "Positive ion",
+      "options": [
+       "Fe<sup>3+</sup>(aq)",
+       "Fe<sup>2+</sup>(aq)",
+       "3 Fe<sup>+</sup>(aq)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The name says iron(III), and three nitrates need a 3+ ion.",
+       "2": "There is one iron in the formula, with a charge of 3+."
+      }
+     },
+     "b": {
+      "label": "Negative ion",
+      "options": [
+       "3 NO<sub>3</sub><sup>−</sup>",
+       "NO<sub>9</sub><sup>3−</sup>",
+       "3 N<sup>3−</sup> + 9 O<sup>2−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nitrates separate from each other. The 3 becomes a coefficient.",
+       "2": "Nitrate is one ion. It does not fall apart in water."
+      }
+     }
+    },
+    "model": "Fe(NO<sub>3</sub>)<sub>3</sub>(s) → Fe<sup>3+</sup>(aq) + 3 NO<sub>3</sub><sup>−</sup>(aq)"
+   }
+  },
+  {
+   "id": "gch-electrolytes-solutions-18",
+   "unit": "aqueous-reactions",
+   "topic": "electrolytes-solutions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are strong electrolytes? Select all that apply.",
+   "options": [
+    "K<sub>2</sub>CO<sub>3</sub>",
+    "HNO<sub>3</sub>",
+    "Ethanol, C<sub>2</sub>H<sub>5</sub>OH",
+    "Ammonia, NH<sub>3</sub>",
+    "Acetic acid, CH<sub>3</sub>COOH"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ionic compounds that dissolve are strong. So are a few acids. Most molecules are weak or make no ions.",
+    "options": [
+     "Right: it is ionic and it dissolves, so it is there as ions.",
+     "Right: it is one of the few acids that turn fully into ions.",
+     "It dissolves as whole molecules.",
+     "Only about 1% of it turns into ions in a typical solution, so it is weak.",
+     "Most of it stays as molecules, so it is weak."
+    ]
+   }
+  }
+ ]
+}
