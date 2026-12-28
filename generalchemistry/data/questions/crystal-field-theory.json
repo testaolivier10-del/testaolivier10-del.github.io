@@ -537,36 +537,48 @@
    "type": "setup",
    "practice": "4",
    "level": "analyze",
-   "diff": 2,
-   "q": "The ion [Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> absorbs best at 493 nm. Write the setup for the splitting of one ion in J, using <i>hc</i> = 1.986 × 10<sup>−25</sup> J·m. Then give the number.",
+   "diff": 3,
+   "q": "A laser flash of 0.0120 J at 650 nm is absorbed completely by a complex whose gap matches this light. Write the setup for the moles of electrons that are lifted across the gap. Use <i>hc</i> = 1.986 × 10<sup>−25</sup> J·m and 6.022 × 10<sup>23</sup> per mole. Then give the number.",
    "why": {
-    "correct": "$\\frac{1.986 \\times 10^{-25}}{493 \\times 10^{-9}} = 4.03 \\times 10^{-19}\\ \\text{J}$. Green light is absorbed, and red with violet is left: the solution is purple."
+    "correct": "One photon has $\\frac{1.986 \\times 10^{-25}}{650 \\times 10^{-9}} = 3.06 \\times 10^{-19}\\ \\text{J}$ and lifts one electron. $\\frac{0.0120}{3.06 \\times 10^{-19}} = 3.93 \\times 10^{16}$ electrons, which is $6.52 \\times 10^{-8}\\ \\text{mol}$."
    },
    "setup": {
-    "answer": "1.986*10^(-25) / (493*10^(-9))",
+    "answer": "0.0120 / (1.986*10^(-25) / (650*10^(-9))) / (6.022*10^23)",
     "mistakes": [
      {
-      "expr": "1.986*10^(-25) / 493",
+      "expr": "0.0120 / (1.986*10^(-25) / 650) / (6.022*10^23)",
       "why": "Turn nm into m first."
      },
      {
-      "expr": "1.986*10^(-25) * (493*10^(-9))",
-      "why": "Energy is <i>hc</i> divided by the wavelength."
+      "expr": "0.0120 / (1.986*10^(-25) / (650*10^(-9)))",
+      "why": "That is the number of electrons. Divide by 6.022 × 10<sup>23</sup> to get moles."
      }
     ],
     "then": {
      "from": {
       "fn": "div",
       "args": [
-       1.986e-25,
-       4.93e-07
+       {
+        "fn": "div",
+        "args": [
+         0.012,
+         {
+          "fn": "div",
+          "args": [
+           1.986e-25,
+           6.5e-07
+          ]
+         }
+        ]
+       },
+       6.022e+23
       ]
      },
      "prob": false,
-     "unit": "J",
+     "unit": "mol",
      "rel": 0.02,
      "units": [
-      "joules"
+      "mole"
      ]
     }
    }

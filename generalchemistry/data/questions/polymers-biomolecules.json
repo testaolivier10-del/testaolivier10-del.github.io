@@ -613,56 +613,52 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Hemoglobin is 0.340% iron (55.85 g/mol) by mass, and each molecule holds four iron ions. What is its molar mass, in g/mol?",
+   "q": "Carbonic anhydrase, an enzyme in red blood cells, has a molar mass of about 2.9 × 10<sup>4</sup> g/mol and holds one zinc ion (65.38 g/mol) in each molecule. What mass of zinc, in milligrams, is in 0.500 g of the pure enzyme?",
    "why": {
-    "correct": "One mole holds $4 \\times 55.85 = 223.4\\ \\text{g}$ of iron. That is 0.340% of the whole: $\\frac{223.4}{0.00340} = 6.57 \\times 10^4\\ \\text{g/mol}$."
+    "correct": "$\\frac{0.500}{2.9 \\times 10^4} = 1.72 \\times 10^{-5}\\ \\text{mol}$ of enzyme, and as many zinc ions. $1.72 \\times 10^{-5} \\times 65.38 = 1.13 \\times 10^{-3}\\ \\text{g} = 1.1\\ \\text{mg}$. One ion among thousands of atoms does the work."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
       {
        "fn": "mul",
        "args": [
-        4,
-        55.845
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          29000
+         ]
+        },
+        65.38
        ]
       },
-      0.0034
+      1000
      ]
     },
     "prob": false,
-    "unit": "g/mol",
-    "rel": 0.02,
+    "unit": "mg",
+    "rel": 0.03,
     "units": [
-     "g/mole"
+     "milligrams"
     ],
     "mistakes": [
      {
       "from": {
-       "fn": "div",
-       "args": [
-        55.845,
-        0.0034
-       ]
-      },
-      "why": "That is the mass for one iron ion. There are four in each molecule."
-     },
-     {
-      "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          4,
-          55.845
+          0.5,
+          29000
          ]
         },
-        0.34
+        65.38
        ]
       },
-      "why": "0.340% is 0.00340 as a fraction."
+      "why": "That is in grams. Multiply by 1000 for milligrams."
      }
     ]
    }
@@ -675,7 +671,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Two pieces of DNA have the same length. One is 60% G and C, the other 40%. Which needs a higher temperature to come apart into single strands, and why?",
+   "q": "Two pieces of DNA have the same length. One is 60% G and C, the other 40%. Which needs a higher temperature to come apart into single strands?",
    "options": [
     "The one with 60% G and C",
     "The one with 40% G and C",

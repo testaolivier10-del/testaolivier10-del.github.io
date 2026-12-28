@@ -451,19 +451,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The free Cu<sup>2+</sup> in a solution is 2.0 × 10<sup>−15</sup> M, with 0.50 M NH<sub>3</sub> and 0.010 M [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Write the setup for the formation constant of Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Then give the number.",
+   "q": "The free Cu<sup>2+</sup> in a solution is 9.4 × 10<sup>−15</sup> M, with 0.50 M NH<sub>3</sub> and 0.010 M [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Write the setup for the formation constant of Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Then give the number.",
    "why": {
-    "correct": "$K_f = \\frac{[\\text{complex}]}{[\\text{Cu}^{2+}][\\text{NH}_3]^4} = \\frac{0.010}{(2.0 \\times 10^{-15})(0.50)^4} = 8.0 \\times 10^{13}$."
+    "correct": "$K_f = \\frac{[\\text{complex}]}{[\\text{Cu}^{2+}][\\text{NH}_3]^4} = \\frac{0.010}{(9.4 \\times 10^{-15})(0.50)^4} = 1.7 \\times 10^{13}$."
    },
    "setup": {
-    "answer": "0.010 / (2.0*10^(-15) * 0.50^4)",
+    "answer": "0.010 / (9.4*10^(-15) * 0.50^4)",
     "mistakes": [
      {
-      "expr": "0.010 / (2.0*10^(-15) * 0.50 * 4)",
+      "expr": "0.010 / (9.4*10^(-15) * 0.50 * 4)",
       "why": "The coefficient 4 is an exponent."
      },
      {
-      "expr": "2.0*10^(-15) * 0.50^4 / 0.010",
+      "expr": "9.4*10^(-15) * 0.50^4 / 0.010",
       "why": "The product goes on top."
      }
     ],
@@ -475,7 +475,7 @@
        {
         "fn": "mul",
         "args": [
-         2e-15,
+         9.4e-15,
          {
           "fn": "pow",
           "args": [

@@ -62,10 +62,11 @@
   morpholine (3.2e-6; Wikipedia's pKa of 8.36 would make it 2.3e-6), pKa of tellurous acid (6.3 or 2.5).
 - Originality: web searches ran out before this review. None of the data sets and written problems of the three chapters were searched by the reviewer.
 
-## General Chemistry: chapters 19 to 22 (2026-12-28)
-- Nuclear masses (Ni-62, Kr-92, Ba-141, H-3, He-3) and the curve of binding energies were typed from memory. Check them against AME2020.
-- Electrochemistry potentials for vanadium, palladium, indium and gallium are from memory; the rest come from a CRC style table.
-- Coordination chemistry: the splitting for [Co(NH3)6]2+, the pairing energy of iron(II) and the EDTA constants are from memory.
+## General Chemistry: chapters 19 to 22 (reviewed 2026-12-28)
+- Not confirmed: the splitting of [Co(NH3)6]2+ (122 kJ/mol), the pairing energy of iron(II) (210 kJ/mol) and the three EDTA constants. Check them in an inorganic and an analytical textbook.
+- Nuclear masses and the curve agree with NIST and other published tables. The AME2020 table itself could not be opened from here.
+- Stable nuclides by even and odd: Wikipedia's list counts to 144 and 54 (used here), but its summary table prints 145 and 53.
+- Originality of these four chapters was not searched (the web search limit ran out). Search the written problems and data sets before launch.
 
 ## College Physics: magnetism, induction-ac, electromagnetic-waves (review, 2026-12-28)
 - Originality is still open: the shared web search budget ran out before this review. The sets and written problems left to search are listed in the three accuracy reports.

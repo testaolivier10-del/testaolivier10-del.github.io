@@ -222,10 +222,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What moment, in Bohr magnetons, do you expect for V<sup>3+</sup>?",
+   "q": "What moment, in Bohr magnetons, do you expect for Cr<sup>2+</sup> in a simple salt?",
    "stimulus": "transition-metals-s1",
    "why": {
-    "correct": "Vanadium has 4s<sup>2</sup> 3d<sup>3</sup>, so V<sup>3+</sup> is 3d<sup>2</sup> with 2 unpaired electrons: $\\sqrt{2 \\times 4} = 2.83$."
+    "correct": "Chromium has 4s<sup>1</sup> 3d<sup>5</sup>, so Cr<sup>2+</sup> is 3d<sup>4</sup>. In a simple salt the four electrons sit in four orbitals: $\\sqrt{4 \\times 6} = 4.90$."
    },
    "numeric": {
     "from": {
@@ -234,8 +234,8 @@
       {
        "fn": "mul",
        "args": [
-        2,
-        4
+        4,
+        6
        ]
       }
      ]
@@ -247,10 +247,19 @@
       "from": {
        "fn": "sqrt",
        "args": [
+        35
+       ]
+      },
+      "why": "That is for 5 unpaired electrons. Cr<sup>2+</sup> has lost its one 4s electron and one 3d electron."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
         15
        ]
       },
-      "why": "That is for 3 unpaired electrons. V<sup>3+</sup> has lost both 4s electrons and one 3d electron."
+      "why": "That is for 3 unpaired electrons, as in Cr<sup>3+</sup>."
      }
     ]
    }
