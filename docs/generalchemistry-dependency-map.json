@@ -4600,6 +4600,55 @@
    "dependsOn": []
   },
   {
+   "id": "boiling-point-elevation",
+   "term": "boiling point elevation",
+   "aliases": [],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
+   "id": "freezing-point-depression",
+   "term": "freezing point depression",
+   "aliases": [],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
+   "id": "osmosis",
+   "term": "osmosis",
+   "aliases": [],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
+   "id": "semipermeable-membrane",
+   "term": "semipermeable membrane",
+   "aliases": [
+    "semipermeable membranes"
+   ],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
+   "id": "osmotic-pressure",
+   "term": "osmotic pressure",
+   "aliases": [
+    "osmotic pressures"
+   ],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
+   "id": "tonicity",
+   "term": "isotonic",
+   "aliases": [
+    "hypertonic",
+    "hypotonic"
+   ],
+   "taughtIn": "boiling-freezing-osmosis",
+   "dependsOn": []
+  },
+  {
    "id": "bronsted-lowry-acid",
    "term": "Brønsted-Lowry acid",
    "aliases": [
@@ -4882,6 +4931,74 @@
    "taughtIn": "standard-potentials",
    "dependsOn": [
     "standard-reduction-potential"
+   ]
+  },
+  {
+   "id": "faraday-constant",
+   "term": "Faraday constant",
+   "aliases": [],
+   "taughtIn": "cell-potential-free-energy",
+   "dependsOn": [
+    "mole",
+    "electron"
+   ]
+  },
+  {
+   "id": "maximum-electrical-work",
+   "term": "maximum electrical work",
+   "aliases": [
+    "electrical work"
+   ],
+   "taughtIn": "cell-potential-free-energy",
+   "dependsOn": [
+    "cell-potential",
+    "faraday-constant"
+   ]
+  },
+  {
+   "id": "latimer-sum",
+   "term": "adding half-reactions through free energy",
+   "aliases": [
+    "free energy ladder"
+   ],
+   "taughtIn": "cell-potential-free-energy",
+   "dependsOn": [
+    "standard-reduction-potential",
+    "maximum-electrical-work"
+   ]
+  },
+  {
+   "id": "nernst-equation",
+   "term": "Nernst equation",
+   "aliases": [],
+   "taughtIn": "nernst-equation",
+   "dependsOn": [
+    "cell-potential",
+    "standard-cell-potential",
+    "faraday-constant"
+   ]
+  },
+  {
+   "id": "concentration-cell",
+   "term": "concentration cell",
+   "aliases": [
+    "concentration cells"
+   ],
+   "taughtIn": "nernst-equation",
+   "dependsOn": [
+    "nernst-equation",
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "ph-electrode",
+   "term": "pH electrode",
+   "aliases": [
+    "glass electrode"
+   ],
+   "taughtIn": "nernst-equation",
+   "dependsOn": [
+    "nernst-equation"
    ]
   }
  ],

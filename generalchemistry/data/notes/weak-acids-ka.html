@@ -1,0 +1,57 @@
+<p>Ants defend themselves by spraying formic acid. A 0.10 M solution of it has a pH of 2.4. Hydrochloric acid of the same molarity has a pH of 1.0, with 24 times as much H<sub>3</sub>O<sup>+</sup>. The bottles hold equal amounts of acid. In one of them, most of the molecules are keeping their protons.</p>
+
+<h2>An equilibrium with water</h2>
+<p>Write any weak acid with one proton as HA. In water it reacts like this:</p>
+<p>HA(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + A<sup>−</sup>(aq)</p>
+<p>Its equilibrium constant is the <b>acid ionization constant</b>, <i>K</i><sub>a</sub>:</p>
+<p>$$K_a = \frac{[H_3O^+][A^-]}{[HA]}$$</p>
+<p>Water is the solvent, so it is left out. A larger <i>K</i><sub>a</sub> means that more of the acid ionizes, so the acid is stronger. Because the values run over many powers of ten, they are often given as <b>p<i>K</i><sub>a</sub></b> = −log <i>K</i><sub>a</sub>. The minus sign turns the order around: a <i>lower</i> p<i>K</i><sub>a</sub> is a <i>stronger</i> acid.</p>
+<table class="compare">
+<thead><tr><th>Acid</th><th>Where you meet it</th><th><i>K</i><sub>a</sub> at 25 °C</th><th>p<i>K</i><sub>a</sub></th></tr></thead>
+<tbody>
+<tr><th>Hydrofluoric, HF</th><td>etching glass</td><td>6.4 × 10<sup>−4</sup></td><td>3.19</td></tr>
+<tr><th>Formic, HCOOH</th><td>ants</td><td>1.8 × 10<sup>−4</sup></td><td>3.74</td></tr>
+<tr><th>Benzoic, C<sub>6</sub>H<sub>5</sub>COOH</th><td>preserving soft drinks</td><td>6.3 × 10<sup>−5</sup></td><td>4.20</td></tr>
+<tr><th>Hypochlorous, HClO</th><td>disinfecting pools</td><td>2.9 × 10<sup>−8</sup></td><td>7.54</td></tr>
+</tbody>
+</table>
+<p>Tables differ a little in the second digit. Use the value you are given.</p>
+
+<h2>From Ka to pH</h2>
+<p>This is an ICE table problem, and you know how to do those. Each HA that ionizes makes one H<sub>3</sub>O<sup>+</sup> and one A<sup>−</sup>, so both are <i>x</i>. The H<sub>3</sub>O<sup>+</sup> from water itself is so small that you can start from zero.</p>
+<div class="worked">
+<p><b>Worked problem: the pH of a weak acid.</b> What is the pH of 0.200 M nitrous acid, HNO<sub>2</sub> (<i>K</i><sub>a</sub> = 4.6 × 10<sup>−4</sup>)?</p>
+<p><b>1. Equilibrium amounts.</b> [H<sub>3</sub>O<sup>+</sup>] = <i>x</i>, [NO<sub>2</sub><sup>−</sup>] = <i>x</i>, [HNO<sub>2</sub>] = 0.200 − <i>x</i>.</p>
+<p><b>2. Try the shortcut.</b> Treat 0.200 − <i>x</i> as 0.200: $\frac{x^2}{0.200} = 4.6 \times 10^{-4}$, so $x = \sqrt{9.2 \times 10^{-5}} = 9.6 \times 10^{-3}$.</p>
+<p><b>3. Check it.</b> $\frac{0.0096}{0.200} = 4.8\%$. That is just inside the 5% rule.</p>
+<p><b>4. Take the log.</b> $pH = -\log(9.6 \times 10^{-3}) = 2.02$. The quadratic formula gives 2.03, so the shortcut cost almost nothing.</p>
+</div>
+<figure id="fig-bars" data-fig="weak-acids-ka-bars"><figcaption>The same solution, drawn to scale from the exact answer. About 95% of the acid is still whole.</figcaption></figure>
+<p>When the check comes out above 5%, go back and solve $x^2 + K_a x - K_a C = 0$ with the quadratic formula. That happens when the acid is fairly strong, very dilute, or both.</p>
+
+<h2>From pH to Ka</h2>
+<p>The other direction is easier. The pH hands you <i>x</i>.</p>
+<div class="worked">
+<p><b>Worked problem: finding Ka.</b> A 0.120 M solution of a weak acid with one proton has a pH of 3.35. What is its <i>K</i><sub>a</sub>?</p>
+<p><b>1. Find <i>x</i>.</b> $x = 10^{-3.35} = 4.47 \times 10^{-4}\ \text{M}$. This is both [H<sub>3</sub>O<sup>+</sup>] and [A<sup>−</sup>].</p>
+<p><b>2. Find what is left.</b> $0.120 - 0.000447 = 0.1196\ \text{M}$</p>
+<p><b>3. Put them in.</b> $K_a = \frac{(4.47 \times 10^{-4})^2}{0.1196} = 1.67 \times 10^{-6}$</p>
+<p><b>4. As a p<i>K</i><sub>a</sub>.</b> $-\log(1.67 \times 10^{-6}) = 5.78$</p>
+</div>
+
+<h2>Percent ionization</h2>
+<p>The <b>percent ionization</b> is the share of the acid that has given up its proton:</p>
+<p>$$\text{percent ionization} = \frac{[H_3O^+]}{\text{starting molarity}} \times 100\%$$</p>
+<p>For the 0.120 M acid above it is $\frac{4.47 \times 10^{-4}}{0.120} \times 100\% = 0.37\%$.</p>
+<p>Unlike <i>K</i><sub>a</sub>, this number depends on how concentrated the acid is. Dilute the acid and the share goes <i>up</i>.</p>
+<figure id="fig-dilution" data-fig="weak-acids-ka-dilution"><figcaption>From A to B, formic acid is diluted a thousandfold. The share that is ionized grows from 4% to 71%, but [H<sub>3</sub>O<sup>+</sup>] still falls about 58 times.</figcaption></figure>
+<p>Why? One particle of HA becomes two dissolved ions. In a dilute solution the two ions find each other less often, so fewer of them join up again. The pH still rises on dilution. It just rises by about half a unit for each tenfold dilution, not by a whole one.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking −log of the molarity.</b> That is for strong acids only.</li>
+<li><b>Forgetting the square root.</b> <i>x</i><sup>2</sup> equals <i>K</i><sub>a</sub> times the molarity.</li>
+<li><b>Skipping the 5% check.</b> It takes ten seconds and tells you if the answer can be trusted.</li>
+<li><b>Comparing <i>K</i><sub>a</sub> values by their front numbers.</b> Look at the power of ten first.</li>
+<li><b>Thinking a weak acid needs less base.</b> Base takes all of the protons in the end, so moles are what count.</li>
+</ul>

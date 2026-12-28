@@ -1,0 +1,788 @@
+{
+ "stimuli": {
+  "weak-acids-ka-s1": {
+   "kind": "quantitative",
+   "title": "Keeping stored grain dry of mold",
+   "text": "Propanoic acid is sprayed on grain and hay to stop mold. The table compares it with two other weak acids at 25 °C.",
+   "source": "Published constants at 25 °C",
+   "table": {
+    "caption": "Three weak acids",
+    "cols": [
+     "Acid",
+     "Formula",
+     "<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Nitrous",
+      "HNO<sub>2</sub>",
+      "4.6 × 10<sup>−4</sup>"
+     ],
+     [
+      "Propanoic",
+      "CH<sub>3</sub>CH<sub>2</sub>COOH",
+      "1.3 × 10<sup>−5</sup>"
+     ],
+     [
+      "Hypochlorous",
+      "HClO",
+      "2.9 × 10<sup>−8</sup>"
+     ]
+    ]
+   }
+  },
+  "weak-acids-ka-s2": {
+   "kind": "quantitative",
+   "title": "An acid from a lichen",
+   "text": "A chemist extracts a new acid, HL, from a lichen. It has one proton to give. A 0.0850 M solution of it has a pH of 2.61 at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Data for acid HL (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Starting molarity of HL",
+      "0.0850 M"
+     ],
+     [
+      "Measured pH",
+      "2.61"
+     ]
+    ]
+   }
+  },
+  "weak-acids-ka-s3": {
+   "kind": "visual",
+   "title": "Ionization on a graph",
+   "text": "The curves are calculated from <i>K</i><sub>a</sub> = 1.8 × 10<sup>−4</sup> (formic acid) and 1.8 × 10<sup>−5</sup> (acetic acid).",
+   "invented": true,
+   "figure": "weak-acids-ka-dilution"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-weak-acids-ka-1",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of 0.250 M propanoic acid?",
+   "stimulus": "weak-acids-ka-s1",
+   "why": {
+    "correct": "$\\frac{x^2}{0.250} = 1.3 \\times 10^{-5}$ gives $x = 1.8 \\times 10^{-3}\\ \\text{M}$, so pH = 2.74. Check: $\\frac{0.0018}{0.250} = 0.7\\%$, so the shortcut is safe."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      0.25,
+      1.3e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.25
+       ]
+      },
+      "why": "That treats it as a strong acid. Fewer than 1% of the molecules have given up a proton."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          1.3e-05
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of <i>K</i><sub>a</sub> × molarity before you take the log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-2",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the propanoic acid is ionized in that 0.250 M solution?",
+   "stimulus": "weak-acids-ka-s1",
+   "why": {
+    "correct": "$\\frac{1.8 \\times 10^{-3}\\ \\text{M}}{0.250\\ \\text{M}} \\times 100\\% = 0.72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "acidH",
+         "args": [
+          0.25,
+          1.3e-05
+         ]
+        },
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "acidH",
+         "args": [
+          0.25,
+          1.3e-05
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting molarity, 0.250 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-3",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "All three acids are made up at 0.10 M. Which order runs from lowest to highest pH?",
+   "stimulus": "weak-acids-ka-s1",
+   "options": [
+    "Hypochlorous, propanoic, nitrous",
+    "Propanoic, nitrous, hypochlorous",
+    "Nitrous, propanoic, hypochlorous",
+    "The three have equal pH values"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At the same molarity, larger <i>K</i><sub>a</sub> means lower pH.",
+    "options": [
+     "That is the order of rising acid strength. The strongest acid has the lowest pH.",
+     "Compare the exponents: 10<sup>−4</sup> is larger than 10<sup>−5</sup>.",
+     "Right: the largest <i>K</i><sub>a</sub> makes the most H<sub>3</sub>O<sup>+</sup> and so the lowest pH.",
+     "Equal molarity gives equal pH only if the acids are equally strong."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-4",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What molarity of nitrous acid has the same pH as 0.250 M propanoic acid, which is 2.746?",
+   "stimulus": "weak-acids-ka-s1",
+   "why": {
+    "correct": "$x = 10^{-2.746} = 1.79 \\times 10^{-3}$. From $\\frac{x^2}{C - x} = 4.6 \\times 10^{-4}$, $C - x = 6.99 \\times 10^{-3}$, so $C = 8.8 \\times 10^{-3}\\ \\text{M}$. A much smaller amount of the stronger acid does the same job."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        2.746
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            2.746
+           ]
+          },
+          2
+         ]
+        },
+        0.00046
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            2.746
+           ]
+          },
+          2
+         ]
+        },
+        0.00046
+       ]
+      },
+      "why": "That is the HNO<sub>2</sub> left at equilibrium. Add back the part that ionized."
+     },
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        2.746
+       ]
+      },
+      "why": "That would be right for a strong acid. Nitrous acid is only partly ionized."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-5",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>K</i><sub>a</sub> of HL. Then give the value.",
+   "stimulus": "weak-acids-ka-s2",
+   "why": {
+    "correct": "$x = 10^{-2.61} = 2.45 \\times 10^{-3}\\ \\text{M}$. Then $\\frac{(2.45 \\times 10^{-3})^2}{0.0850 - 0.00245} = 7.3 \\times 10^{-5}$."
+   },
+   "setup": {
+    "answer": "(10^-2.61)^2 / (0.0850 - 10^-2.61)",
+    "mistakes": [
+     {
+      "expr": "(10^-2.61)^2 / 0.0850^2",
+      "why": "The bottom holds only [HL], to the first power."
+     },
+     {
+      "expr": "10^-2.61 / (0.0850 - 10^-2.61)",
+      "why": "The top holds two concentrations, H<sub>3</sub>O<sup>+</sup> and L<sup>−</sup>. They are equal, so <i>x</i> is squared."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "hFromPh",
+          "args": [
+           2.61
+          ]
+         },
+         2
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         0.085,
+         {
+          "fn": "hFromPh",
+          "args": [
+           2.61
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.04
+    }
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-6",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is p<i>K</i><sub>a</sub> of HL?",
+   "stimulus": "weak-acids-ka-s2",
+   "why": {
+    "correct": "$-\\log(7.3 \\times 10^{-5}) = 4.14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            2.61
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.085,
+          {
+           "fn": "hFromPh",
+           "args": [
+            2.61
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.61,
+      "why": "That is the pH of one solution. p<i>K</i><sub>a</sub> comes from <i>K</i><sub>a</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-7",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The solution is diluted to 0.0100 M HL. What percent of the acid is now ionized? Use <i>K</i><sub>a</sub> = 7.3 × 10<sup>−5</sup> and check the 5% rule.",
+   "stimulus": "weak-acids-ka-s2",
+   "why": {
+    "correct": "The shortcut gives 8.5%, which breaks the 5% rule. The quadratic $x^2 + 7.3 \\times 10^{-5}x - 7.3 \\times 10^{-7} = 0$ gives $x = 8.2 \\times 10^{-4}\\ \\text{M}$, or 8.2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "acidH",
+         "args": [
+          0.01,
+          7.3e-05
+         ]
+        },
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            2.61
+           ]
+          },
+          0.085
+         ]
+        }
+       ]
+      },
+      "why": "That is the share before the dilution. A dilute weak acid is ionized to a larger share."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sqrt",
+           "args": [
+            7.3e-07
+           ]
+          },
+          0.01
+         ]
+        }
+       ]
+      },
+      "why": "That is the shortcut answer. It is above 5%, so solve the quadratic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-8",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to the <i>K</i><sub>a</sub> of HL if the 0.0850 M solution were diluted?",
+   "stimulus": "weak-acids-ka-s2",
+   "options": [
+    "It would rise, since a larger share of HL ionizes",
+    "Nothing",
+    "It would fall, since [H<sub>3</sub>O<sup>+</sup>] falls",
+    "It would double when the volume doubles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Percent ionization changes with concentration. <i>K</i><sub>a</sub> does not.",
+    "options": [
+     "The share does rise. The concentrations also fall, and the ratio in <i>K</i><sub>a</sub> stays fixed.",
+     "Right: <i>K</i><sub>a</sub> is an equilibrium constant, and the temperature has not changed.",
+     "Both L<sup>−</sup> and HL become more dilute as well.",
+     "Volume does not appear in the value of an equilibrium constant."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-9",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which point has the lower pH, and why?",
+   "stimulus": "weak-acids-ka-s3",
+   "options": [
+    "Point B, because a larger share of the acid is ionized",
+    "Point B, because it lies higher on the graph",
+    "Neither, because both points are the same acid",
+    "Point A, because [H<sub>3</sub>O<sup>+</sup>] there is larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "pH follows the amount of H<sub>3</sub>O<sup>+</sup>, not the percent ionized.",
+    "options": [
+     "A large share of a tiny amount is still a tiny amount.",
+     "The graph shows percent, not acidity.",
+     "The acid is the same, but the molarities differ a thousandfold.",
+     "Right: 4% of 0.1 M is 0.004 M, while 71% of 0.0001 M is 0.00007 M."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-10",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 71% of the formic acid is ionized at point B, where the starting molarity is 1.0 × 10<sup>−4</sup> M. What is the pH?",
+   "stimulus": "weak-acids-ka-s3",
+   "why": {
+    "correct": "$[H_3O^+] = 0.71 \\times 1.0 \\times 10^{-4} = 7.1 \\times 10^{-5}\\ \\text{M}$, so pH = 4.15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      0.0001,
+      0.00018
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That would be 100% ionized."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          1.8e-08
+         ]
+        }
+       ]
+      },
+      "why": "That comes from the shortcut, which gives more H<sub>3</sub>O<sup>+</sup> than there was acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-11",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does dilution raise the percent ionized?",
+   "stimulus": "weak-acids-ka-s3",
+   "options": [
+    "Adding water makes the acid a stronger acid",
+    "With fewer ions per liter, H<sub>3</sub>O<sup>+</sup> and A<sup>−</sup> meet less often",
+    "Adding water brings in more H<sub>3</sub>O<sup>+</sup> from the water itself",
+    "In a dilute solution the acid molecules collide with each other more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two dissolved particles form from one. Dilution always favors the side with more dissolved particles.",
+    "options": [
+     "Its <i>K</i><sub>a</sub> is the same. Only the position of the equilibrium moves.",
+     "Right: the reverse reaction slows more than the forward one, so more HA is split at equilibrium.",
+     "That is about 10<sup>−7</sup> M, too little to matter here.",
+     "They are farther apart, and HA does not need another HA to ionize."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-12",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which acid is the strongest?",
+   "options": [
+    "An acid with p<i>K</i><sub>a</sub> 4.8",
+    "An acid with <i>K</i><sub>a</sub> = 2 × 10<sup>−5</sup>",
+    "An acid with <i>K</i><sub>a</sub> = 1 × 10<sup>−9</sup>",
+    "An acid with p<i>K</i><sub>a</sub> 2.1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put them all on one scale. p<i>K</i><sub>a</sub> 2.1 means <i>K</i><sub>a</sub> = 8 × 10<sup>−3</sup>.",
+    "options": [
+     "Its <i>K</i><sub>a</sub> is about 500 times smaller than that of an acid with p<i>K</i><sub>a</sub> 2.1.",
+     "That is a p<i>K</i><sub>a</sub> of 4.7.",
+     "That is a p<i>K</i><sub>a</sub> of 9.0, a very weak acid.",
+     "Right: the lowest p<i>K</i><sub>a</sub> belongs to the largest <i>K</i><sub>a</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-13",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chlorous acid, HClO<sub>2</sub>, has <i>K</i><sub>a</sub> = 1.1 × 10<sup>−2</sup>. What is the pH of a 0.050 M solution?",
+   "why": {
+    "correct": "The shortcut gives 0.023 M, which is 47% of 0.050 M, so it fails. Solve $x^2 + 0.011x - 5.5 \\times 10^{-4} = 0$: $x = 0.0186\\ \\text{M}$ and pH = 1.73."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      0.05,
+      0.011
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          0.00055
+         ]
+        }
+       ]
+      },
+      "why": "The shortcut fails here: <i>x</i> is close to half of 0.050 M. Use the quadratic formula."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.05
+       ]
+      },
+      "why": "It is not a strong acid. About 37% is ionized."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-14",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A picture of 0.10 M HF shows 25 particles that began as HF. About how many should be drawn as F<sup>−</sup>? (<i>K</i><sub>a</sub> = 6.4 × 10<sup>−4</sup>)",
+   "options": [
+    "0",
+    "2",
+    "12",
+    "25"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a picture of a weak acid, most particles stay whole.",
+    "options": [
+     "A few percent of the molecules are ionized, enough to show in 25.",
+     "Right: <i>x</i> is 0.0077 M, which is about 8% of 0.10 M, and 8% of 25 is 2.",
+     "That would be half ionized, which needs a far more dilute solution.",
+     "That picture would show a strong acid."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-15",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare 0.10 M HCl with 0.10 M HClO (<i>K</i><sub>a</sub> = 2.9 × 10<sup>−8</sup>). Complete the statement.",
+   "why": {
+    "correct": "Strength sets the pH. Moles set how much base is needed."
+   },
+   "specific": {
+    "frame": "[H<sub>3</sub>O<sup>+</sup>] is higher in the ___ solution. To neutralize 25 mL of each, you need ___ NaOH. The main chlorine particle in the HClO solution is ___.",
+    "slots": {
+     "a": {
+      "label": "Higher [H<sub>3</sub>O<sup>+</sup>]",
+      "options": [
+       "HCl",
+       "HClO"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a weak acid, so only a tiny share of it makes H<sub>3</sub>O<sup>+</sup>."
+      }
+     },
+     "b": {
+      "label": "NaOH needed",
+      "options": [
+       "the same amount of",
+       "much less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Base pulls every proton off, one after another. Moles of acid count, not strength."
+      }
+     },
+     "c": {
+      "label": "Main particle",
+      "options": [
+       "HClO",
+       "ClO<sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less than 0.1% of the acid has lost its proton."
+      }
+     }
+    },
+    "model": "[H<sub>3</sub>O<sup>+</sup>] is higher in the HCl solution. To neutralize 25 mL of each, you need the same amount of NaOH. The main chlorine particle in the HClO solution is HClO."
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-16",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You double the molarity of a weak acid from 0.10 M to 0.20 M. Its <i>K</i><sub>a</sub> is about 10<sup>−5</sup>. What changes? Select all that apply.",
+   "options": [
+    "<i>K</i><sub>a</sub> doubles",
+    "[H<sub>3</sub>O<sup>+</sup>] grows by a factor of about 1.4",
+    "The pH falls by 1.0",
+    "The percent ionized doubles"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "$x = \\sqrt{K_a C}$ explains all four lines.",
+    "options": [
+     "Not right: it stays the same at a fixed temperature.",
+     "Right: it follows the square root of the molarity, and √2 = 1.4.",
+     "Not right: that needs a tenfold rise in [H<sub>3</sub>O<sup>+</sup>]. The pH falls by only 0.15.",
+     "Not right: it falls, because the acid is less dilute."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "weak-acids-ka",
+ "hook": "Bee stings, vinegar and fizzy water all hold acids you can put on your skin and wash off. The same molarity of hydrochloric acid is a different matter. The difference is how many of the molecules actually let go of a proton.",
+ "prereq": [
+  {
+   "q": "What does a pH of 3.0 tell you?",
+   "options": [
+    "[H<sub>3</sub>O<sup>+</sup>] is 1 × 10<sup>−3</sup> M",
+    "[H<sub>3</sub>O<sup>+</sup>] is 3 M",
+    "The acid is a strong one"
+   ],
+   "correct": 0,
+   "why": "pH gives the hydronium concentration. It does not say whether the acid is strong or weak.",
+   "review": "ph-strong-acids-bases"
+  },
+  {
+   "q": "When may you leave out <i>x</i> in 0.10 − <i>x</i>?",
+   "options": [
+    "When <i>x</i> turns out below 5% of 0.10",
+    "When <i>x</i> is below 5",
+    "For every weak acid"
+   ],
+   "correct": 0,
+   "why": "You make the approximation, then check it.",
+   "review": "small-x-approximation"
+  }
+ ],
+ "figure": {
+  "figure": "weak-acids-ka-bars",
+  "caption": "Most of the acid is still whole. Only the two small bars set the pH and the current it carries."
+ },
+ "chain": [
+  {
+   "cause": "A weak acid meets water",
+   "effect": "a small share of its molecules pass a proton on"
+  },
+  {
+   "cause": "Forward and reverse reactions balance",
+   "effect": "the ratio [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] settles at <i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "<i>K</i><sub>a</sub> is larger",
+   "effect": "more H<sub>3</sub>O<sup>+</sup> forms and the pH is lower"
+  },
+  {
+   "cause": "The solution is diluted",
+   "effect": "a larger share ionizes, yet the pH still rises"
+  }
+ ],
+ "ideas": [
+  "$K_a = \\frac{[H_3O^+][A^-]}{[HA]}$. Larger <i>K</i><sub>a</sub>, lower p<i>K</i><sub>a</sub>, stronger acid.",
+  "Shortcut: $[H_3O^+] = \\sqrt{K_a C}$, if the result is under 5% of <i>C</i>.",
+  "Above 5%, solve $x^2 + K_a x - K_a C = 0$.",
+  "From a measured pH: <i>x</i> = 10<sup>−pH</sup>, then put it into <i>K</i><sub>a</sub>.",
+  "Percent ionized depends on the molarity. <i>K</i><sub>a</sub> does not."
+ ],
+ "misconception": {
+  "wrong": "A weak acid is a dilute acid.",
+  "right": "Weak means that few of its molecules ionize. You can have 10 M acetic acid, which is concentrated and weak."
+ },
+ "check": [
+  "gch-weak-acids-ka-1",
+  "gch-weak-acids-ka-2",
+  "gch-weak-acids-ka-5",
+  "gch-weak-acids-ka-6",
+  "gch-weak-acids-ka-7",
+  "gch-weak-acids-ka-9",
+  "gch-weak-acids-ka-12",
+  "gch-weak-acids-ka-13"
+ ],
+ "summary": "A weak acid sets up an equilibrium with water. <i>K</i><sub>a</sub> tells you how far it goes, an ICE table turns it into a pH, and the 5% rule tells you when the short way is good enough."
+}
