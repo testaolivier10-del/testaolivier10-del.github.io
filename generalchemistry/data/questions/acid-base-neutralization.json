@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "acid-base-neutralization-s1": {
+   "kind": "visual",
+   "title": "Two acids up close",
+   "text": "Six molecules of each acid were put in the same volume of water. The water is not drawn. Each molecule has one proton to give.",
+   "invented": true,
+   "figure": "acid-base-neutralization-two-acids"
+  },
+  "acid-base-neutralization-s2": {
+   "kind": "quantitative",
+   "title": "Sweetening the soil",
+   "text": "Farmers spread powdered rock on soil that is too acidic. Each of these uses up two H<sup>+</sup> for each formula unit.",
+   "source": "Known reactions; molar masses from standard atomic weights",
+   "table": {
+    "caption": "Three compounds that neutralize acid soil",
+    "cols": [
+     "Compound",
+     "Molar mass (g/mol)",
+     "Reaction"
+    ],
+    "rows": [
+     [
+      "CaCO<sub>3</sub>",
+      "100.09",
+      "CaCO<sub>3</sub> + 2 H<sup>+</sup> → Ca<sup>2+</sup> + H<sub>2</sub>O + CO<sub>2</sub>"
+     ],
+     [
+      "Ca(OH)<sub>2</sub>",
+      "74.09",
+      "Ca(OH)<sub>2</sub> + 2 H<sup>+</sup> → Ca<sup>2+</sup> + 2 H<sub>2</sub>O"
+     ],
+     [
+      "MgO",
+      "40.30",
+      "MgO + 2 H<sup>+</sup> → Mg<sup>2+</sup> + H<sub>2</sub>O"
+     ]
+    ]
+   }
+  },
+  "acid-base-neutralization-s3": {
+   "kind": "quantitative",
+   "title": "Acid meets base",
+   "text": "Three mixtures are made. All the acids and bases are strong. Take H<sub>2</sub>SO<sub>4</sub> as giving up both protons, and assume that the volumes add up.",
+   "invented": true,
+   "table": {
+    "caption": "What was mixed (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Acid",
+     "Base"
+    ],
+    "rows": [
+     [
+      "1",
+      "50.0 mL of 0.200 M HCl",
+      "40.0 mL of 0.300 M KOH"
+     ],
+     [
+      "2",
+      "25.0 mL of 0.150 M H<sub>2</sub>SO<sub>4</sub>",
+      "50.0 mL of 0.150 M NaOH"
+     ],
+     [
+      "3",
+      "30.0 mL of 0.200 M HNO<sub>3</sub>",
+      "10.0 mL of 0.150 M Ba(OH)<sub>2</sub>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-acid-base-neutralization-1",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"weak\" mean in \"weak acid\"?",
+   "options": [
+    "It is safe to touch or to drink",
+    "Few of its molecules give up a proton in water",
+    "There is little of the acid in each liter",
+    "It reacts with few kinds of base"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong and weak are about the share that forms ions. Concentrated and dilute are about how much there is.",
+    "options": [
+     "HF is a weak acid and is very dangerous.",
+     "Right: most of them stay whole.",
+     "That is a dilute acid. Weak acids can be concentrated.",
+     "Weak acids react with strong bases to the end."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-2",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list holds only strong acids?",
+   "options": [
+    "HCl, HF, HBr",
+    "H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub>, HI",
+    "CH<sub>3</sub>COOH, HCl, HNO<sub>3</sub>",
+    "HBr, HNO<sub>3</sub>, HClO<sub>4</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Learn the short list of strong acids. Treat any other acid as weak.",
+    "options": [
+     "HF is weak, though its neighbors in group 17 make strong acids.",
+     "Phosphoric acid is weak.",
+     "Acetic acid is weak.",
+     "Right: all three give up their protons fully."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-3",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which acid is weak, and what shows it?",
+   "stimulus": "acid-base-neutralization-s1",
+   "options": [
+    "Acid S: it has more ions in the box",
+    "Acid W: most of its molecules are whole",
+    "Acid W: it was added in a smaller amount",
+    "Acid S: it has no whole molecules left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare how many molecules split, not how many were added.",
+    "options": [
+     "More ions from the same number of molecules means stronger.",
+     "Right: one in six has given up its proton.",
+     "Six molecules of each were added.",
+     "That is the mark of a strong acid."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-4",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many OH<sup>−</sup> ions does it take to neutralize all of acid W in the box?",
+   "stimulus": "acid-base-neutralization-s1",
+   "why": {
+    "correct": "OH<sup>−</sup> takes the proton from the one H<sub>3</sub>O<sup>+</sup> and also from each whole molecule: $1 + 5 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "As H<sub>3</sub>O+ is used up, hydroxide also takes protons from the whole molecules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-5",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which net ionic equation fits acid W (written HA) with NaOH?",
+   "stimulus": "acid-base-neutralization-s1",
+   "options": [
+    "HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O",
+    "H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O",
+    "HA + NaOH → NaA + H<sub>2</sub>O",
+    "H<sup>+</sup> + A<sup>−</sup> + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Split only what is really split in the solution.",
+    "options": [
+     "Right: a weak acid is written whole, since most of it is whole.",
+     "That is right for acid S, which is all ions.",
+     "NaOH and NaA are strong electrolytes. Split them and take out Na<sup>+</sup>.",
+     "Weak acids are not written as ions, and A<sup>−</sup> would cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-6",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of H<sup>+</sup> does 1.00 kg of CaCO<sub>3</sub> neutralize?",
+   "stimulus": "acid-base-neutralization-s2",
+   "why": {
+    "correct": "$\\frac{1000 \\text{ g}}{100.09 \\text{ g/mol}} = 9.991 \\text{ mol}$, and $9.991 \\text{ mol} \\times 2 = 20.0 \\text{ mol}$ of H<sup>+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "moles",
+       "args": [
+        1000,
+        "CaCO3"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 9.99,
+      "why": "Each CaCO<sub>3</sub> uses up two H+."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-7",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mass of Ca(OH)<sub>2</sub>, in kg, neutralizes as much acid as 1.00 kg of CaCO<sub>3</sub>?",
+   "stimulus": "acid-base-neutralization-s2",
+   "why": {
+    "correct": "Both take 2 H<sup>+</sup>, so equal moles do the same job: $1.00 \\text{ kg} \\times \\frac{74.09}{100.09} = 0.740 \\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "molarMass",
+       "args": [
+        "Ca(OH)2"
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "CaCO3"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.351,
+      "why": "The lighter compound has more moles in each kilogram, so you need less of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-8",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which compound neutralizes the most acid per kilogram?",
+   "stimulus": "acid-base-neutralization-s2",
+   "options": [
+    "CaCO<sub>3</sub>, because it has the largest molar mass",
+    "Ca(OH)<sub>2</sub>, because it contains two OH<sup>−</sup> ions",
+    "CaCO<sub>3</sub>, because it also gives off a gas",
+    "MgO, because it has the smallest molar mass"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With the same 2 H<sup>+</sup> each, only the moles per kilogram differ.",
+    "options": [
+     "A large molar mass means fewer moles in a kilogram.",
+     "The other two also take two H<sup>+</sup> each.",
+     "Giving off CO<sub>2</sub> does not raise the number of H<sup>+</sup> taken.",
+     "Right: more moles in a kilogram, and each takes 2 H<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-9",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the molarity of the OH<sup>−</sup> left in mixture 1?",
+   "stimulus": "acid-base-neutralization-s3",
+   "why": {
+    "correct": "OH<sup>−</sup>: 0.0120 mol. H<sup>+</sup>: 0.0100 mol. Left: 0.0020 mol of OH<sup>−</sup> in 90.0 mL: $\\frac{0.0020 \\text{ mol}}{0.0900 \\text{ L}} = 0.022 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          0.3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.05,
+          0.2
+         ]
+        }
+       ]
+      },
+      0.09
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "Divide by the total volume, 90.0 mL, not by 40.0 mL."
+     },
+     {
+      "value": 0.1333,
+      "why": "Some of the hydroxide has reacted. Subtract the moles of H+ first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-10",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the molarity of the H<sup>+</sup> left in mixture 3?",
+   "stimulus": "acid-base-neutralization-s3",
+   "why": {
+    "correct": "H<sup>+</sup>: 0.00600 mol. OH<sup>−</sup>: $2 \\times 0.0100 \\text{ L} \\times 0.150 \\text{ mol/L} = 0.00300 \\text{ mol}$. Left: $\\frac{0.00300 \\text{ mol}}{0.0400 \\text{ L}} = 0.0750 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.03,
+          0.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.01,
+          0.15
+         ]
+        }
+       ]
+      },
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.1125,
+      "why": "Each Ba(OH)<sub>2</sub> gives two OH− ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-11",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is left of the acid and the base in mixture 2?",
+   "stimulus": "acid-base-neutralization-s3",
+   "options": [
+    "Neither one: the amounts match",
+    "Base: its volume is twice as large",
+    "Acid: it gives two protons from each molecule",
+    "Base: its molarity is the same but it reacts faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$2 \\times 0.0250 \\text{ L} \\times 0.150 \\text{ mol/L} = 0.00750 \\text{ mol}$ of H<sup>+</sup> and $0.0500 \\text{ L} \\times 0.150 \\text{ mol/L} = 0.00750 \\text{ mol}$ of OH<sup>−</sup>.",
+    "options": [
+     "Right: 0.00750 mol of H<sup>+</sup> and 0.00750 mol of OH<sup>−</sup>.",
+     "The acid gives two protons, which makes up for the volume.",
+     "The base volume is twice as large, which makes up for that.",
+     "Speed does not decide what is left. Compare moles."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-12",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone spills 20.0 mL of 18.0 M H<sub>2</sub>SO<sub>4</sub>. What mass of baking soda, NaHCO<sub>3</sub> (84.01 g/mol), neutralizes it? H<sub>2</sub>SO<sub>4</sub> + 2 NaHCO<sub>3</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O + 2 CO<sub>2</sub>",
+   "why": {
+    "correct": "$0.0200 \\text{ L} \\times 18.0 \\text{ mol/L} = 0.360 \\text{ mol H}_{2}\\text{SO}_{4}$. It takes 0.720 mol of NaHCO<sub>3</sub>: $0.720 \\text{ mol} \\times 84.01 \\text{ g/mol} = 60.5 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.02,
+        18
+       ]
+      },
+      "NaHCO3"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 30.2,
+      "why": "Each H<sub>2</sub>SO<sub>4</sub> needs two NaHCO<sub>3</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-13",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Citric acid has three protons to give. Write the setup for the volume of 0.250 M NaOH, in mL, that neutralizes 0.0100 mol of it. Then give the volume.",
+   "why": {
+    "correct": "$0.0100 \\text{ mol} \\times 3 = 0.0300 \\text{ mol OH}^{-}$, and $\\frac{0.0300 \\text{ mol}}{0.250 \\text{ mol/L}} = 0.120 \\text{ L}$, or 120 mL."
+   },
+   "setup": {
+    "answer": "0.0100 mol * 3 / (0.250 mol/L) * 1000 mL/L",
+    "mistakes": [
+     {
+      "expr": "0.0100 / 0.250 * 1000",
+      "why": "Each citric acid takes three hydroxide ions."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           0.01
+          ]
+         },
+         0.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-14",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A heartburn tablet holds 750 mg of CaCO<sub>3</sub> (100.09 g/mol). What volume of 0.10 M HCl, in mL, can it neutralize?",
+   "why": {
+    "correct": "$\\frac{0.750 \\text{ g}}{100.09 \\text{ g/mol}} = 0.00749 \\text{ mol}$. Each CaCO<sub>3</sub> takes 2 H<sup>+</sup>: 0.0150 mol. Then $\\frac{0.0150 \\text{ mol}}{0.10 \\text{ mol/L}} = 0.150 \\text{ L}$, or 150 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            0.75,
+            "CaCO3"
+           ]
+          }
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 74.9,
+      "why": "Carbonate takes two protons, so double the moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-15",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ammonia is a base, though its formula, NH<sub>3</sub>, has no OH. Where does the OH<sup>−</sup> in its solution come from?",
+   "options": [
+    "From NH<sub>3</sub> that has picked up oxygen from the air",
+    "From NH<sub>3</sub> that has given its own proton away",
+    "From water that has taken a proton from NH<sub>3</sub>",
+    "From water that has lost a proton to NH<sub>3</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A water molecule without one of its protons is a hydroxide ion.",
+    "options": [
+     "No oxygen from the air is needed.",
+     "Then it would act as an acid.",
+     "That would make H<sub>3</sub>O<sup>+</sup>, not OH<sup>−</sup>.",
+     "Right: NH<sub>3</sub> + H<sub>2</sub>O gives a little NH<sub>4</sub><sup>+</sup> and OH<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-16",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nitric acid reacts with solid magnesium hydroxide, which does not dissolve in water. Complete the net ionic equation.",
+   "why": {
+    "correct": "The solid stays whole because it is not dissolved. The strong acid is split."
+   },
+   "specific": {
+    "frame": "Mg(OH)<sub>2</sub>(s) + ___ → ___ + 2 H<sub>2</sub>O(l)",
+    "slots": {
+     "a": {
+      "label": "Second reactant",
+      "options": [
+       "2 H<sup>+</sup>(aq)",
+       "2 HNO<sub>3</sub>(aq)",
+       "H<sup>+</sup>(aq)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a strong acid, so it is written as ions. Nitrate is a spectator.",
+       "2": "Two hydroxides need two protons."
+      }
+     },
+     "b": {
+      "label": "First product",
+      "options": [
+       "Mg<sup>2+</sup>(aq)",
+       "Mg(NO<sub>3</sub>)<sub>2</sub>(aq)",
+       "Mg(s)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It dissolves, so it is written as ions, and nitrate drops out.",
+       "2": "Magnesium keeps its 2+ charge. It does not turn into the metal."
+      }
+     }
+    },
+    "model": "Mg(OH)<sub>2</sub>(s) + 2 H<sup>+</sup>(aq) → Mg<sup>2+</sup>(aq) + 2 H<sub>2</sub>O(l)"
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-17",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which salt forms when KOH neutralizes sulfuric acid completely?",
+   "options": [
+    "K<sub>2</sub>SO<sub>4</sub>",
+    "K<sub>2</sub>S",
+    "KHSO<sub>4</sub>",
+    "KSO<sub>4</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The positive ion comes from the base and the negative ion from the acid.",
+    "options": [
+     "Right: two K<sup>+</sup> balance one SO<sub>4</sub><sup>2−</sup>.",
+     "Sulfate stays in one piece. It does not become sulfide.",
+     "That forms when just one of the two protons is taken.",
+     "Sulfate is 2−, so it needs two K<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-acid-base-neutralization-18",
+   "unit": "aqueous-reactions",
+   "topic": "acid-base-neutralization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is true of 0.10 M HCl and 0.10 M acetic acid, 100 mL of each? Select all that apply.",
+   "options": [
+    "They conduct electricity equally well",
+    "They hold the same number of H<sub>3</sub>O<sup>+</sup> ions",
+    "They both have a net ionic equation of H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O with NaOH",
+    "They need the same amount of NaOH to neutralize them"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Strength sets how many ions there are now. The total number of protons sets how much base is needed.",
+    "options": [
+     "HCl is all ions. Acetic acid is mostly molecules.",
+     "HCl has about 75 times more.",
+     "Acetic acid is weak, so it is written whole.",
+     "Right: each holds 0.010 mol of protons to give."
+    ]
+   }
+  }
+ ]
+}
