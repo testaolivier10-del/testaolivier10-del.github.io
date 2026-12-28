@@ -1,0 +1,48 @@
+<p>Goldenrod stems carry round swellings the size of a marble or larger. Inside each lives the larva of a small fly. A wasp drills into the thin walls of small galls and kills the larva. In winter, woodpeckers and chickadees peck open the large ones. Flies whose galls are middle-sized leave the most offspring. This is one of the best studied cases of selection on a trait's middle.</p>
+
+<h2>Three shapes</h2>
+<p>Draw the trait on the horizontal axis and fitness on the vertical axis. The line you get is the <b>fitness function</b>, and its shape names the mode of selection.</p>
+<figure id="fig-shapes" data-fig="modes-selection-shapes"><figcaption>Computed from three fitness functions acting on the same starting population.</figcaption></figure><table class="compare">
+<thead><tr><th>Mode</th><th>Who does best</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><th><b>Directional</b></th><td>One end</td><td>Moves</td><td>Often shrinks a little</td></tr>
+<tr><th><b>Stabilizing</b></th><td>The middle</td><td>Stays, if it sits at the best value</td><td>Shrinks</td></tr>
+<tr><th><b>Disruptive</b></th><td>Both ends</td><td>Stays, if the ends do equally well</td><td>Grows</td></tr>
+</tbody>
+</table>
+<p>Real fitness functions are not always so clean. A population whose mean is a little below the best value feels stabilizing and directional selection together: the spread shrinks and the mean creeps up.</p>
+
+<h2>Finding the mode from data</h2>
+<p>The method is always the same. Turn counts into a rate for each trait value. Look at the shape. Then check it with the mean and the variance.</p>
+<div class="worked">
+<p><b>Worked problem: which mode?.</b> Beetles are sorted by horn length. Short: 12 of 60 males fathered young. Middle: 30 of 100. Long: 24 of 40. What kind of selection is this?</p>
+<p><b>1. Rates:</b> 12/60 = 20%, 30/100 = 30%, 24/40 = 60%.</p>
+<p><b>2. Shape:</b> it rises from one end to the other.</p>
+<p><b>3. Name it:</b> directional, toward long horns.</p>
+<p><b>4. Do not be fooled by counts.</b> The middle group had the most successful males, 30, but only because it was the largest group.</p>
+</div><div class="worked">
+<p><b>Worked problem: mean and variance.</b> Ten fish have fin lengths of 2, 3, 3, 4, 4, 4, 4, 5, 5 and 6 cm. After a flood the survivors are 3, 4, 4, 4, 4 and 5. What changed?</p>
+<p><b>1. Mean before:</b> 40 / 10 = 4.0 cm. <b>After:</b> 24 / 6 = 4.0 cm. No shift.</p>
+<p><b>2. Variance before:</b> (4 + 1 + 1 + 0 + 0 + 0 + 0 + 1 + 1 + 4) / 10 = 1.2 cm².</p>
+<p><b>3. Variance after:</b> (1 + 0 + 0 + 0 + 0 + 1) / 6 = 0.33 cm².</p>
+<p><b>4. Conclusion:</b> same mean, smaller spread, so the pattern is stabilizing. Six fish are too few to be sure. A real study needs many more.</p>
+</div>
+
+<h2>Where each mode turns up</h2>
+<p><b>Directional</b> selection is common when conditions have just changed: a new predator, a drought, a pesticide. It cannot go on forever, because a trait pushed far enough begins to cost more than it brings.</p>
+<p><b>Stabilizing</b> selection often comes from two pressures that pull against each other, as in the galls.</p>
+<figure id="fig-galls" data-fig="modes-selection-galls"><figcaption>Invented data that follow the pattern in the goldenrod gall fly. Take the birds away, and the green line would keep rising to the right.</figcaption></figure>
+<p>In some years birds are few and the wasp dominates. Then selection on gall size turns directional. The mode belongs to a place and a year, not to a species.</p>
+<p><b>Disruptive</b> selection calls for two good ways to live and a poor middle. The black-bellied seedcracker of Central Africa has birds with small bills and birds with large bills. Small bills handle soft sedge seeds well, large bills crack hard ones, and young birds with bills in between survive less often (Smith, <i>Nature</i>, 1993).</p>
+
+<h2>What stays hidden</h2>
+<p>Suppose that a fossil shell keeps the same mean width for two million years. It is tempting to say that nothing happened. Yet stabilizing selection may have removed the widest and the narrowest shells in every generation. Mutation kept making new extremes, and selection kept taking them out. Steady form can be the work of steady selection. To find out, you would need living populations in which you can follow individuals of each width and count their offspring.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Naming the mode from the population.</b> A bell curve is what most traits show with or without stabilizing selection. You need fitness.</li>
+<li><b>Using counts.</b> The biggest group often has the most survivors.</li>
+<li><b>Looking at the mean alone.</b> Two of the three modes can leave it unchanged.</li>
+<li><b>Taking "stabilizing" to mean "weak".</b> It can kill most of a generation.</li>
+<li><b>Thinking that disruptive selection always splits a species.</b> It widens the spread. Whether two species form depends on who mates with whom.</li>
+</ul>

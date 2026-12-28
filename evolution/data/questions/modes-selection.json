@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "modes-selection-s1": {
+   "kind": "quantitative",
+   "title": "Eggs in a cold spring",
+   "text": "Researchers weighed 260 eggs of a ground-nesting bird and noted which ones gave a chick that lived to leave the nest.",
+   "invented": true,
+   "table": {
+    "caption": "Egg mass and success (invented data for practice)",
+    "cols": [
+     "Egg mass (g)",
+     "Eggs laid",
+     "Chicks that left the nest"
+    ],
+    "rows": [
+     [
+      "4",
+      "20",
+      "4"
+     ],
+     [
+      "5",
+      "60",
+      "36"
+     ],
+     [
+      "6",
+      "100",
+      "80"
+     ],
+     [
+      "7",
+      "60",
+      "36"
+     ],
+     [
+      "8",
+      "20",
+      "4"
+     ]
+    ]
+   }
+  },
+  "modes-selection-s2": {
+   "kind": "quantitative",
+   "title": "Two enemies of a gall fly",
+   "text": "A fly larva lives inside a round swelling, a gall, on a plant stem. Small galls are pierced by a wasp that kills the larva. In winter, birds peck open large galls. The data are invented but follow the pattern found in the goldenrod gall fly.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of larvae by gall size (invented data for practice)",
+    "cols": [
+     "Gall diameter (mm)",
+     "Killed by wasps (%)",
+     "Killed by birds (%)",
+     "Alive in spring (%)"
+    ],
+    "rows": [
+     [
+      "14",
+      "70",
+      "0",
+      "30"
+     ],
+     [
+      "18",
+      "45",
+      "2",
+      "53"
+     ],
+     [
+      "22",
+      "20",
+      "10",
+      "70"
+     ],
+     [
+      "26",
+      "5",
+      "35",
+      "60"
+     ],
+     [
+      "30",
+      "0",
+      "60",
+      "40"
+     ]
+    ]
+   }
+  },
+  "modes-selection-s3": {
+   "kind": "quantitative",
+   "title": "Shore snails on two backgrounds",
+   "text": "A bay has patches of white shell sand and patches of black rock. Snails wander over both. Shell shade runs from 1 (white) to 5 (black). Researchers released 50 marked snails of each shade and counted those alive after a month of attacks by oystercatchers.",
+   "invented": true,
+   "table": {
+    "caption": "Snail shade and survival (invented data for practice)",
+    "cols": [
+     "Shade",
+     "Released",
+     "Alive after a month"
+    ],
+    "rows": [
+     [
+      "1",
+      "50",
+      "35"
+     ],
+     [
+      "2",
+      "50",
+      "20"
+     ],
+     [
+      "3",
+      "50",
+      "10"
+     ],
+     [
+      "4",
+      "50",
+      "22"
+     ],
+     [
+      "5",
+      "50",
+      "38"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-modes-selection-1",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 7 g eggs gave a chick that left the nest?",
+   "stimulus": "modes-selection-s1",
+   "why": {
+    "correct": "$\\frac{36}{60} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        36,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          36,
+          160
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of 7 g eggs among the successes. Divide by the 7 g eggs that were laid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-2",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of selection acts on egg mass here?",
+   "stimulus": "modes-selection-s1",
+   "options": [
+    "Directional selection toward heavy eggs",
+    "Stabilizing selection",
+    "Directional selection toward light eggs",
+    "Disruptive selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work out the rate for each size, then look at its shape: 20%, 60%, 80%, 60%, 20%.",
+    "options": [
+     "Eggs of 8 g do worse than eggs of 6 g.",
+     "Right: success is highest at 6 g and falls off on both sides.",
+     "Eggs of 4 g do worse than eggs of 6 g.",
+     "Then the extremes would do best, and here they do worst."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-3",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The variance of egg mass at the start is 1.08 g². What is it among the 160 successful eggs, in g²? Their mean is 6.0 g. Use $\\frac{\\sum n (x - 6)^2}{\\sum n}$.",
+   "stimulus": "modes-selection-s1",
+   "why": {
+    "correct": "$\\frac{4(4) + 36(1) + 80(0) + 36(1) + 4(4)}{160} = \\frac{104}{160} = 0.65$ g². The spread shrank by 40% and the mean did not move."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          36,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          36,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          4
+         ]
+        }
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        280,
+        260
+       ]
+      },
+      "why": "That is the variance at the start. Use the counts of successful eggs."
+     },
+     {
+      "value": 104,
+      "why": "That is the sum of squares. Divide it by the number of eggs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-4",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher measures only the mean egg mass before and after. What would the conclusion be?",
+   "stimulus": "modes-selection-s1",
+   "options": [
+    "No selection, since the mean stays at 6.0 g",
+    "Strong selection, since 100 eggs of 260 failed",
+    "Directional selection, since most eggs weigh 6 g",
+    "Disruptive selection, since both ends lost eggs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The selection differential misses selection that acts on the spread.",
+    "options": [
+     "Right, and that would be a mistake: the spread shrank a lot.",
+     "A failure rate says nothing about the trait unless it differs by size.",
+     "The most common size is not evidence of a direction.",
+     "Losing the ends is stabilizing selection, and the mean would not show it."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-5",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With both enemies present, which size has the highest fitness?",
+   "stimulus": "modes-selection-s2",
+   "options": [
+    "14 mm",
+    "26 mm",
+    "22 mm",
+    "30 mm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fitness here is survival to spring, the last column.",
+    "options": [
+     "Wasps kill 70% of these.",
+     "Close, with 60%, but not the highest.",
+     "Right: 70% are alive in spring.",
+     "Wasps cannot reach these, but birds take 60%."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-6",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of selection would act on gall size in a place without birds?",
+   "stimulus": "modes-selection-s2",
+   "options": [
+    "Stabilizing selection around 22 mm",
+    "Directional selection toward large galls",
+    "Directional selection toward small galls",
+    "Disruptive selection for 14 and 30 mm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Stabilizing selection can be two directional pressures that pull against each other.",
+    "options": [
+     "It takes birds to bring down the survival of large galls.",
+     "Right: the wasps alone kill 70% at 14 mm and none at 30 mm.",
+     "Small galls are the ones wasps get into.",
+     "Larvae in 14 mm galls would do worst of the five groups."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-7",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the place without birds, what is the fitness of larvae in 18 mm galls relative to larvae in 30 mm galls?",
+   "stimulus": "modes-selection-s2",
+   "why": {
+    "correct": "Without birds, $100 - 45 = 55\\%$ survive at 18 mm and 100% survive at 30 mm: $\\frac{0.55}{1.00} = 0.55$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        45
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        53,
+        40
+       ]
+      },
+      "why": "That uses the last column, which includes the birds."
+     },
+     {
+      "value": 0.45,
+      "why": "That is the share killed. Fitness uses the share that lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-8",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which experiment would show that birds cause the loss of large galls?",
+   "stimulus": "modes-selection-s2",
+   "options": [
+    "Count the birds in the field each week through the winter",
+    "Measure galls on more plants to get a better average size",
+    "Remove the small galls in autumn and count large ones in spring",
+    "Put bird netting over some plants and compare losses by gall size"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take the suspected agent away from half of the plants.",
+    "options": [
+     "That tells you that birds are there, not what they do.",
+     "Better averages do not show a cause.",
+     "That changes what is there and leaves the birds in place.",
+     "Right: if birds are the cause, large galls should survive as well as middle ones under the net."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-9",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of selection is this?",
+   "stimulus": "modes-selection-s3",
+   "options": [
+    "Stabilizing selection",
+    "Directional selection toward black",
+    "Disruptive selection",
+    "Directional selection toward white"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Survival is 70%, 40%, 20%, 44% and 76%.",
+    "options": [
+     "Then shade 3 would do best.",
+     "White snails do nearly as well as black ones.",
+     "Right: both ends do well, and the middle does worst.",
+     "Black snails do a little better than white ones."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-10",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean shade of the survivors? The mean at release was 3.0.",
+   "stimulus": "modes-selection-s3",
+   "why": {
+    "correct": "$\\frac{1(35) + 2(20) + 3(10) + 4(22) + 5(38)}{125} = \\frac{383}{125} = 3.06$. The mean hardly moved."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        35,
+        40,
+        30,
+        88,
+        190
+       ]
+      },
+      125
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the mean at release. Weight each shade by its survivors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-11",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A storm covers the black rock with white sand for good. What should happen to shell shade over many generations, if shade is heritable?",
+   "stimulus": "modes-selection-s3",
+   "options": [
+    "The mean moves toward white, because selection is now directional",
+    "The middle shades take over, because selection is now stabilizing",
+    "The two extremes stay, because the snails got used to both",
+    "Nothing changes, because the birds stay the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mode is a feature of the trait in its surroundings. Change the surroundings and the mode can change.",
+    "options": [
+     "Right: with one background left, survival falls steadily from white to black.",
+     "Gray snails stand out on white sand.",
+     "Snails do not get used to being seen. Black ones are now easy to spot.",
+     "The birds are the same, but which snails they can see is not."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-12",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pattern of fitness defines directional selection?",
+   "options": [
+    "It is highest in the middle of the range",
+    "It is lowest in the middle of the range",
+    "It is the same across the range of the trait",
+    "It rises or falls across the whole range of the trait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Name the mode from the shape of the fitness function, not from the shape of the population.",
+    "options": [
+     "That is stabilizing selection.",
+     "That is disruptive selection.",
+     "Then there is no selection on the trait.",
+     "Right: one end does best, and the mean moves toward it."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-13",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trait has two peaks in a population, with few individuals in between. Does this prove disruptive selection?",
+   "options": [
+    "No, since disruptive selection gives a single peak",
+    "No, since other causes can give two peaks",
+    "Yes, since stabilizing selection gives one peak",
+    "Yes, since the ones in between have died"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A distribution shows what is there. A fitness function shows selection.",
+    "options": [
+     "It can favor two peaks.",
+     "Right: two sexes, two age groups or one gene with large effect can do it. You need fitness by trait value.",
+     "That does not rule out other causes of two.",
+     "They may never have existed."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-14",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A population of moths has a mean wing length of 20 mm. Complete the predictions for one generation of selection.",
+   "why": {
+    "correct": "Mean for direction, variance for the other two."
+   },
+   "specific": {
+    "frame": "If the longest wings do best, the mean ___. If middle wings do best, the variance ___. If both extremes do best, the variance ___.",
+    "slots": {
+     "a": {
+      "label": "Mean",
+      "options": [
+       "rises",
+       "stays at 20 mm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Directional selection moves the mean."
+      }
+     },
+     "b": {
+      "label": "Middle does best",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Losing both ends narrows the spread."
+      }
+     },
+     "c": {
+      "label": "Extremes do best",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Losing the middle widens the spread."
+      }
+     }
+    },
+    "model": "If the longest wings do best, the mean rises. If middle wings do best, the variance falls. If both extremes do best, the variance rises."
+   }
+  },
+  {
+   "id": "evo-modes-selection-15",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about stabilizing selection are right? Select all that apply.",
+   "options": [
+    "It can hold a trait steady for a very long time while selection is strong",
+    "It stops mutation in the genes that affect the trait",
+    "It takes the population to a better design with each generation",
+    "It tends to reduce the spread of a trait"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Long stretches with no change in the fossil record can come from steady selection of this kind.",
+    "options": [
+     "Right: no visible change does not mean no selection.",
+     "Not right: mutation goes on, and selection removes extreme forms.",
+     "Not right: it keeps the mean near a value that already does well.",
+     "Right: both extremes leave fewer offspring."
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-16",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a drought the mean root length of a grass is 14.0 cm. Survivors average 16.4 cm. What is the selection differential, in cm?",
+   "why": {
+    "correct": "$S = 16.4 - 14.0 = +2.4$ cm. A clear shift of the mean points to directional selection."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16.4,
+      14.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16.4,
+        14.0
+       ]
+      },
+      "why": "That is a ratio. Subtract the mean before selection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-modes-selection-17",
+   "unit": "natural-selection",
+   "topic": "modes-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a hospital data set from the 1930s and 1940s, newborn babies of about 3.5 kg had the lowest death rate, and both very small and very large babies died more often. In later decades death rates fell sharply at both ends. What happened to selection on birth weight?",
+   "options": [
+    "Stabilizing selection became weaker",
+    "Stabilizing selection turned into directional selection",
+    "Disruptive selection took over once the ends improved",
+    "Selection stayed the same, since birth weight still varies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection is a relation between a trait and its surroundings, and medicine is part of ours.",
+    "options": [
+     "Right: medical care raised survival at both ends, so weight now makes less difference.",
+     "Survival improved on both sides, not on one.",
+     "The ends caught up. They did not become better than the middle.",
+     "Selection depends on differences in survival, and those shrank."
+    ]
+   }
+  }
+ ]
+}
