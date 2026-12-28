@@ -1,0 +1,347 @@
+{
+ "id": "frq-relativity-quantum-night-vision",
+ "type": "problem",
+ "points": 10,
+ "title": "Seeing in the dark",
+ "units": [
+  "relativity-quantum"
+ ],
+ "topics": [
+  "photons-photoelectric",
+  "matter-waves",
+  "relativistic-energy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A night vision tube",
+  "invented": true,
+  "text": "In a night vision tube faint light falls on a thin coating and frees electrons. A voltage speeds each electron up toward a screen. The screen turns part of the electron’s energy into green light. Use <i>hc</i> = 1240 eV·nm, <i>h</i> = 6.63 × 10<sup>−34</sup> J·s, 1 eV = 1.60 × 10<sup>−19</sup> J, and the mass 9.11 × 10<sup>−31</sup> kg and rest energy 511 keV of an electron.",
+  "table": {
+   "caption": "A night vision tube (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Wavelength of the faint light",
+     "780 nm"
+    ],
+    [
+     "Work function of the coating",
+     "1.35 eV"
+    ],
+    [
+     "Voltage",
+     "6.0 kV"
+    ],
+    [
+     "Wavelength of the green light",
+     "530 nm"
+    ],
+    [
+     "Share of the energy that becomes green light",
+     "20%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the largest kinetic energy of an electron as it leaves the coating, in eV. Then find the longest wavelength to which the tube responds.",
+   "rubric": [
+    {
+     "point": "Energy of the photon: 1.59 eV",
+     "accept": [
+      "1240/780"
+     ]
+    },
+    {
+     "point": "$K_{\\text{max}} = 0.24$ eV",
+     "accept": [
+      "0.23 to 0.25 eV"
+     ]
+    },
+    {
+     "point": "Longest wavelength 919 nm",
+     "accept": [
+      "918 to 920 nm, or 1240/1.35"
+     ]
+    }
+   ],
+   "sample": "$hf = \\frac{1240}{780} = 1.59$ eV. $K_{\\text{max}} = hf - \\phi = 1.59 - 1.35 = 0.24$ eV. At the threshold the photon has just 1.35 eV: $\\lambda = \\frac{1240}{1.35} = 919$ nm, in the infrared.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1240,
+         780
+        ]
+       },
+       1.35
+      ]
+     },
+     "prob": false,
+     "unit": "eV",
+     "tol": 0.012,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1240,
+         780
+        ]
+       },
+       "why": "That is the energy of the photon. Take away the work function."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the speed of an electron when it hits the screen. Say why you may use $K = \\frac{1}{2}mv^2$.",
+   "rubric": [
+    {
+     "point": "Uses $K = eV = 6000$ eV $= 9.6 \\times 10^{-16}$ J",
+     "accept": [
+      "the 0.24 eV may be left out"
+     ]
+    },
+    {
+     "point": "Speed 4.6 × 10<sup>7</sup> m/s",
+     "accept": [
+      "0.15<i>c</i>"
+     ]
+    },
+    {
+     "point": "6.0 keV is about 1% of the rest energy, 511 keV, so relativity changes little",
+     "accept": [
+      "γ is 1.01"
+     ]
+    }
+   ],
+   "sample": "The electron gains 6000 eV, and the 0.24 eV it had at first does not matter. $K = 6000(1.60 \\times 10^{-19}) = 9.6 \\times 10^{-16}$ J. $v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(9.6 \\times 10^{-16})}{9.11 \\times 10^{-31}}} = 4.6 \\times 10^{7}$ m/s. The kinetic energy is just 1.2% of the rest energy, so ½<i>mv</i>² is good to about 1%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             6000
+            ]
+           },
+           1.6e-19
+          ]
+         },
+         9.11e-31
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             6000,
+             1.6e-19
+            ]
+           },
+           9.11e-31
+          ]
+         }
+        ]
+       },
+       "why": "From <i>K</i> = ½<i>mv</i>², <i>v</i>² = 2<i>K</i>/<i>m</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A designer worries that the electrons spread by diffraction as they pass openings 10 μm wide in the tube. Find the de Broglie wavelength of the 6.0 keV electrons, in pm, and answer the worry.",
+   "rubric": [
+    {
+     "point": "16 pm",
+     "accept": [
+      "15.8 to 16.0 pm"
+     ]
+    },
+    {
+     "point": "The openings are over 600,000 times wider than the wave, so the spread is far too small to matter",
+     "accept": [
+      "compares λ with 10 μm"
+     ]
+    }
+   ],
+   "sample": "$p = mv = (9.11 \\times 10^{-31})(4.59 \\times 10^{7}) = 4.18 \\times 10^{-23}$ kg·m/s. $\\lambda = \\frac{6.63 \\times 10^{-34}}{4.18 \\times 10^{-23}} = 1.6 \\times 10^{-11}$ m, or 16 pm. An opening of 10 μm is more than 600,000 times as wide, so diffraction can be ignored.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6.63e-34,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 2,
+                 9.11e-31
+                ]
+               },
+               6000
+              ]
+             },
+             1.6e-19
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       1000000000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "pm",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1240,
+           6000
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "That is the wavelength of a photon of 6.0 keV. For an electron use <i>h</i>/<i>p</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How many green photons does one electron make?",
+   "rubric": [
+    {
+     "point": "Energy that becomes light: 1200 eV",
+     "accept": [
+      "20% of 6000 eV"
+     ]
+    },
+    {
+     "point": "About 510 photons",
+     "accept": [
+      "1200/2.34"
+     ]
+    }
+   ],
+   "sample": "20% of 6000 eV is 1200 eV. A green photon has $\\frac{1240}{530} = 2.34$ eV. $\\frac{1200}{2.34} = 513$ photons. One infrared photon that nobody can see has become about 500 green ones.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.2,
+         6000
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         1240,
+         530
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "photons",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         6000,
+         {
+          "fn": "div",
+          "args": [
+           1240,
+           530
+          ]
+         }
+        ]
+       },
+       "why": "Just 20% of the energy becomes green light."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

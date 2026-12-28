@@ -1,0 +1,400 @@
+{
+ "id": "frq-atomic-nuclear-lutetium-dose",
+ "type": "problem",
+ "points": 10,
+ "title": "A radioactive medicine",
+ "units": [
+  "atomic-nuclear"
+ ],
+ "topics": [
+  "radioactive-decay",
+  "half-life-dating",
+  "radiation-dose-imaging"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Lutetium-177 against a tumor",
+  "invented": true,
+  "text": "Lutetium-177 (<i>Z</i> = 71) is bound to a molecule that sticks to certain tumor cells. It decays by beta minus, and its electrons travel less than 2 mm in tissue. Some decays also give off a gamma ray of 208 keV.",
+  "table": {
+   "caption": "Lutetium-177 against a tumor (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Half-life of lutetium-177",
+     "6.65 days"
+    ],
+    [
+     "Activity given to the patient",
+     "7.40 GBq"
+    ],
+    [
+     "Share of it that the tumor takes up",
+     "1.5%"
+    ],
+    [
+     "Biological half-life in the tumor",
+     "4.00 days"
+    ],
+    [
+     "Mass of the tumor",
+     "12 g"
+    ],
+    [
+     "Energy left in the tumor by each decay",
+     "0.147 MeV"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the mass number and the atomic number of the nucleus that is left after the decay. Say why both change or stay as they do.",
+   "rubric": [
+    {
+     "point": "<i>A</i> = 177 and <i>Z</i> = 72",
+     "accept": [
+      "hafnium-177"
+     ]
+    },
+    {
+     "point": "A neutron becomes a proton, so the number of nucleons stays and the charge rises by 1",
+     "accept": [
+      "the electron carries away −1"
+     ]
+    }
+   ],
+   "sample": "${}^{177}_{71}\\text{Lu} \\rightarrow {}^{177}_{72}\\text{Hf} + e^- + \\bar{\\nu}$. A neutron turns into a proton. The number of nucleons stays 177, and the charge rises from 71 to 72. This is hafnium-177."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How many lutetium-177 nuclei are in the dose, and what is their mass in micrograms? (<i>N</i><sub>A</sub> = 6.02 × 10<sup>23</sup> per mole)",
+   "rubric": [
+    {
+     "point": "Uses $N = \\frac{RT_{1/2}}{\\ln 2}$ with the half-life in seconds",
+     "accept": [
+      "5.75 × 10<sup>5</sup> s"
+     ]
+    },
+    {
+     "point": "6.1 × 10<sup>15</sup> nuclei",
+     "accept": [
+      "6.1 to 6.2 in these units"
+     ]
+    },
+    {
+     "point": "1.8 μg",
+     "accept": [
+      "6.13 × 10<sup>15</sup>/6.02 × 10<sup>23</sup> times 177 g"
+     ]
+    }
+   ],
+   "sample": "$T_{1/2} = (6.65)(86{,}400\\ \\text{s}) = 5.75 \\times 10^{5}$ s. $N = \\frac{(7.40 \\times 10^{9})(5.75 \\times 10^{5})}{0.693} = 6.13 \\times 10^{15}$. Mass: $\\frac{6.13 \\times 10^{15}}{6.02 \\times 10^{23}}(177\\ \\text{g}) = 1.8 \\times 10^{-6}$ g, or 1.8 μg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 7400000000.0,
+                 6.65
+                ]
+               },
+               86400
+              ]
+             },
+             {
+              "fn": "ln",
+              "args": [
+               2
+              ]
+             }
+            ]
+           },
+           6.02e+23
+          ]
+         },
+         177
+        ]
+       },
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "μg",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 7400000000.0,
+                 6.65
+                ]
+               },
+               {
+                "fn": "ln",
+                "args": [
+                 2
+                ]
+               }
+              ]
+             },
+             6.02e+23
+            ]
+           },
+           177
+          ]
+         },
+         1000000.0
+        ]
+       },
+       "why": "A becquerel is one decay per second, so change the half-life to seconds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the effective half-life in the tumor, in days.",
+   "rubric": [
+    {
+     "point": "Adds reciprocals",
+     "accept": [
+      "1/6.65 + 1/4.00"
+     ]
+    },
+    {
+     "point": "2.50 days",
+     "accept": [
+      "2.45 to 2.55 days"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1}{T_{\\text{eff}}} = \\frac{1}{6.65} + \\frac{1}{4.00} = 0.400$ per day, so $T_{\\text{eff}} = 2.50$ days.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           6.65
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           6.65,
+           4
+          ]
+         },
+         2
+        ]
+       },
+       "why": "Two losses at once make the half-life shorter than either one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The number of decays in the tumor in all is its first activity times <i>T</i><sub>eff</sub>/ln 2. Find the absorbed dose to the tumor, in grays. (1 MeV = 1.60 × 10<sup>−13</sup> J)",
+   "rubric": [
+    {
+     "point": "First activity in the tumor: 0.111 GBq",
+     "accept": [
+      "1.5% of 7.40 GBq"
+     ]
+    },
+    {
+     "point": "3.5 × 10<sup>13</sup> decays",
+     "accept": [
+      "0.111 × 10<sup>9</sup> times 2.16 × 10<sup>5</sup> s over 0.693"
+     ]
+    },
+    {
+     "point": "68 Gy",
+     "accept": [
+      "66 to 70 Gy"
+     ]
+    }
+   ],
+   "sample": "The tumor starts with $0.015(7.40 \\times 10^{9}) = 1.11 \\times 10^{8}$ Bq. Decays in all: $\\frac{(1.11 \\times 10^{8})(2.50)(86{,}400)}{0.693} = 3.46 \\times 10^{13}$. Energy: $(3.46 \\times 10^{13})(0.147)(1.60 \\times 10^{-13}) = 0.813$ J. Dose: $\\frac{0.813\\ \\text{J}}{0.012\\ \\text{kg}} = 68$ Gy.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   0.015,
+                   7400000000.0
+                  ]
+                 },
+                 2.4977
+                ]
+               },
+               86400
+              ]
+             },
+             {
+              "fn": "ln",
+              "args": [
+               2
+              ]
+             }
+            ]
+           },
+           0.147
+          ]
+         },
+         1.6e-13
+        ]
+       },
+       0.012
+      ]
+     },
+     "prob": false,
+     "unit": "Gy",
+     "rel": 0.04,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   7400000000.0,
+                   2.4977
+                  ]
+                 },
+                 86400
+                ]
+               },
+               {
+                "fn": "ln",
+                "args": [
+                 2
+                ]
+               }
+              ]
+             },
+             0.147
+            ]
+           },
+           1.6e-13
+          ]
+         },
+         0.012
+        ]
+       },
+       "why": "Just 1.5% of the activity goes to the tumor."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

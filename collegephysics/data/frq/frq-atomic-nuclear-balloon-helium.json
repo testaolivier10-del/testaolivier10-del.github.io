@@ -1,0 +1,339 @@
+{
+ "id": "frq-atomic-nuclear-balloon-helium",
+ "type": "problem",
+ "points": 10,
+ "title": "Where balloon helium comes from",
+ "units": [
+  "atomic-nuclear"
+ ],
+ "topics": [
+  "radioactive-decay",
+  "half-life-dating",
+  "nucleus-binding-energy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Helium from granite",
+  "invented": true,
+  "text": "Nearly all helium on Earth was made by alpha decay in rock. In granite, uranium-238 decays through a long chain of alpha and beta minus decays to stable lead-206. The half-life of uranium-238 is far longer than all the others in the chain, so in old rock each step happens as often as the decay of uranium-238 itself. One u is worth 931.5 MeV, 1 u = 1.66 × 10<sup>−27</sup> kg, 1 year = 3.16 × 10<sup>7</sup> s.",
+  "table": {
+   "caption": "Helium from granite (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Uranium-238 (<i>Z</i> = 92), atomic mass",
+     "238.050787 u"
+    ],
+    [
+     "Lead-206 (<i>Z</i> = 82), atomic mass",
+     "205.974465 u"
+    ],
+    [
+     "Helium-4, atomic mass",
+     "4.002603 u"
+    ],
+    [
+     "Half-life of uranium-238",
+     "4.47e9 years"
+    ],
+    [
+     "Uranium-238 in 1000 kg of this granite",
+     "3.0 g"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "How many alpha decays and how many beta minus decays lead from uranium-238 to lead-206? Explain how you know.",
+   "rubric": [
+    {
+     "point": "8 alpha decays",
+     "accept": [
+      "32/4"
+     ]
+    },
+    {
+     "point": "6 beta minus decays",
+     "accept": [
+      "82 − 76"
+     ]
+    },
+    {
+     "point": "Uses the mass number for the alpha decays and the charge for the beta decays",
+     "accept": [
+      "only alpha decay changes <i>A</i>"
+     ]
+    }
+   ],
+   "sample": "Just alpha decay changes the mass number, by 4 each time: $\\frac{238 - 206}{4} = 8$ alpha decays. They would lower the charge from 92 to $92 - 16 = 76$. Lead has 82, so 6 beta minus decays must have raised it by 1 each."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much energy does the whole chain set free for each uranium nucleus, in MeV? With atomic masses the electrons are already counted.",
+   "rubric": [
+    {
+     "point": "Mass lost: 0.055498 u",
+     "accept": [
+      "238.050787 − 205.974465 − 8(4.002603)"
+     ]
+    },
+    {
+     "point": "51.7 MeV",
+     "accept": [
+      "51 to 52 MeV"
+     ]
+    }
+   ],
+   "sample": "$\\Delta m = 238.050787 - 205.974465 - 8(4.002603) = 0.055498$ u. $E = (0.055498)(931.5) = 51.7$ MeV.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           238.050787,
+           205.974465
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           8,
+           4.002603
+          ]
+         }
+        ]
+       },
+       931.5
+      ]
+     },
+     "prob": false,
+     "unit": "MeV",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             238.050787,
+             205.974465
+            ]
+           },
+           4.002603
+          ]
+         },
+         931.5
+        ]
+       },
+       "why": "The chain gives off 8 helium nuclei."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the number of uranium-238 nuclei in 1000 kg of this granite, and the number of them that decay each second.",
+   "rubric": [
+    {
+     "point": "7.6 × 10<sup>21</sup> nuclei",
+     "accept": [
+      "3.0 × 10<sup>−3</sup> kg divided by 238 u"
+     ]
+    },
+    {
+     "point": "Uses λ = ln 2/<i>T</i><sub>1/2</sub> with the half-life in seconds",
+     "accept": [
+      "1.41 × 10<sup>17</sup> s"
+     ]
+    },
+    {
+     "point": "3.7 × 10<sup>4</sup> decays each second",
+     "accept": [
+      "37 kBq"
+     ]
+    }
+   ],
+   "sample": "$N = \\frac{3.0 \\times 10^{-3}\\ \\text{kg}}{238(1.66 \\times 10^{-27}\\ \\text{kg})} = 7.59 \\times 10^{21}$. $T_{1/2} = (4.47 \\times 10^{9})(3.16 \\times 10^{7}) = 1.41 \\times 10^{17}$ s. $R = \\frac{0.693}{1.41 \\times 10^{17}}(7.59 \\times 10^{21}) = 3.7 \\times 10^{4}$ decays each second.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "ln",
+            "args": [
+             2
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             4470000000.0,
+             31600000.0
+            ]
+           }
+          ]
+         },
+         0.003
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         238.05,
+         1.66e-27
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "Bq",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           0.003,
+           {
+            "fn": "mul",
+            "args": [
+             238.05,
+             1.66e-27
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           4470000000.0,
+           31600000.0
+          ]
+         }
+        ]
+       },
+       "why": "The decay constant is ln 2 over the half-life, not 1 over it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A party balloon holds 2.5 × 10<sup>23</sup> helium atoms. How many years would one cubic kilometer of this granite, 2.7 × 10<sup>12</sup> kg, need to make that much helium?",
+   "rubric": [
+    {
+     "point": "Each uranium decay means 8 helium atoms in the end, so 9.4 × 10<sup>12</sup> a year from 1000 kg",
+     "accept": [
+      "8 times 3.7 × 10<sup>4</sup> times 3.16 × 10<sup>7</sup>"
+     ]
+    },
+    {
+     "point": "About 10 years",
+     "accept": [
+      "9.5 to 10.5 years"
+     ]
+    }
+   ],
+   "sample": "In 1000 kg, $8(3.72 \\times 10^{4})(3.16 \\times 10^{7}) = 9.4 \\times 10^{12}$ helium atoms are made each year. The cubic kilometer has $2.7 \\times 10^{9}$ times as much rock: $2.5 \\times 10^{22}$ atoms a year. $\\frac{2.5 \\times 10^{23}}{2.5 \\times 10^{22}} = 10$ years. The helium in one balloon took a mountain about ten years to make. That is one reason to use it with care.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2.5e+23,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             8,
+             37200.0
+            ]
+           },
+           31600000.0
+          ]
+         },
+         2700000000.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "years",
+     "rel": 0.05,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2.5e+23,
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             37200.0,
+             31600000.0
+            ]
+           },
+           2700000000.0
+          ]
+         }
+        ]
+       },
+       "why": "Each uranium nucleus gives 8 helium atoms on its way to lead."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
