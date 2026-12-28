@@ -1,0 +1,51 @@
+<p>Sixty tanks are stocked from one pond. An allele has a frequency of 0.20 in the pond. Two hundred generations later, 49 tanks have lost it. In 11 tanks it is the only allele left. That is close to one tank in five, and it is no accident. Chance has rules, and this page is about them.</p>
+
+<h2>Who wins?</h2>
+<p>An allele that is the only one left has reached <b>fixation</b>. Sooner or later drift takes each gene there, unless new alleles arrive. For a neutral allele, the <b>probability of fixation</b> equals its frequency now.</p>
+<p>Why? In the end, one of the $2N$ copies present today will be the ancestor of all copies. With no differences in fitness, each copy has the same chance, $\frac{1}{2N}$. If 20% of the copies are this allele, the winner is this allele with a chance of 20%.</p>
+<p>A new mutation is one copy, so its chance is $\frac{1}{2N}$. In a population of 500 that is 1 in 1,000. The few that make it need a long time: about $4N$ generations on average.</p>
+
+<h2>Following the copies back</h2>
+<figure id="fig-tree" data-fig="fixation-loss-genealogy"><figcaption>Invented population of 6 individuals (12 copies). Read it from the bottom up to go back in time.</figcaption></figure>
+<p>Take two copies of a gene and follow each back through its parents. In the generation before, they come from the same copy with a chance of $\frac{1}{2N}$. If not, go one step further back. The meeting of two lines is called <b>coalescence</b>. On average, two copies meet $2N$ generations ago. All copies of a large sample meet about $4N$ generations ago.</p>
+<p>This gives a fresh view of variation. In a large population, two copies are separated by a long time, so many mutations lie between them. In a small one they are close relatives and nearly alike.</p>
+<p>The common ancestor of a gene was not the only individual alive. Others lived beside it, and their lines have ended since. Each gene has its own ancestor at its own time.</p>
+
+<h2>How fast does variation go?</h2>
+<p>Each generation, a share $\frac{1}{2N}$ of the heterozygosity is lost:</p>
+<p>$$H_t = H_0 (1 - \frac{1}{2N})^t$$</p>
+<figure id="fig-decay" data-fig="fixation-loss-heterozygosity"><figcaption>Computed from the formula. These are averages over many genes. A single gene moves in jumps.</figcaption></figure><div class="worked">
+<p><b>Worked problem: half of the variation.</b> A population of parrots has kept 25 breeding birds. How long until half of its heterozygosity is gone?</p>
+<p><b>1. Share kept.</b> $1 - \frac{1}{50} = 0.98$ per generation.</p>
+<p><b>2. Set up.</b> $0.98^t = 0.5$.</p>
+<p><b>3. Take logs.</b> $t = \frac{\ln 0.5}{\ln 0.98} = \frac{-0.693}{-0.0202} = 34$ generations.</p>
+<p><b>4. Shortcut.</b> About $1.4N$, here 35. With 2,500 birds it would take 3,500 generations.</p>
+</div>
+
+<h2>When the allele also helps</h2>
+<p>Suppose heterozygotes for a new allele have a fitness of $1 + s$, and the old homozygotes 1. J. B. S. Haldane showed in 1927 that such an allele is fixed with a chance of about $2s$. With an advantage of 1%, that is 2 in 100. The other 98 are lost, mostly within a few generations, while there are only a handful of copies.</p>
+<p>Two per cent sounds poor. Compare it with a neutral copy in a population of 5,000: 1 in 10,000. The advantage has improved the odds 200 times.</p>
+<p>In small populations, chance drowns small differences. As a guide, look at $4Ns$:</p>
+<table class="compare">
+<thead><tr><th>$4Ns$</th><th>Who decides?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Far below 1</th><td>Drift. The allele behaves almost as if it were neutral.</td><td>$N = 100$, $s = 0.0002$: 0.08</td></tr>
+<tr><th>Near 1</th><td>Both</td><td>$N = 100$, $s = 0.002$: 0.8</td></tr>
+<tr><th>Far above 1</th><td>Selection, once the allele has passed the first risky generations</td><td>$N = 100{,}000$, $s = 0.002$: 800</td></tr>
+</tbody>
+</table><div class="worked">
+<p><b>Worked problem: the same advantage in two populations.</b> An allele has $s = 0.002$. How much better than neutral is a new copy, with $N = 100$ and with $N = 10{,}000$? Use $\frac{1 - e^{-2s}}{1 - e^{-4Ns}}$.</p>
+<p><b>1. Small population.</b> $\frac{1 - e^{-0.004}}{1 - e^{-0.8}} = \frac{0.00399}{0.551} = 0.0072$. Neutral: $\frac{1}{200} = 0.005$. Ratio 1.4.</p>
+<p><b>2. Large population.</b> $\frac{0.00399}{1 - e^{-80}} = 0.0040$. Neutral: $\frac{1}{20000} = 0.00005$. Ratio 80.</p>
+<p><b>3. Read it.</b> In the small population the helpful allele does little better than a useless one. In the large population it does 80 times as well.</p>
+</div>
+<p>The reverse holds for harmful alleles. In a large population, selection keeps a slightly harmful allele rare. In a small one it can drift to fixation. Small populations can therefore collect harmful alleles, one after the other.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving a new mutation a chance of $\frac{1}{N}$.</b> A diploid population has $2N$ copies.</li>
+<li><b>Reading 2s as the final frequency.</b> It is the chance that the allele ever gets to 1.</li>
+<li><b>Thinking that the ancestor of a gene lived alone.</b> Its neighbors have no copies of that gene left today. They may be ancestors at other genes.</li>
+<li><b>Subtracting $\frac{1}{2N}$ each generation.</b> It is a share of what is left, so multiply.</li>
+<li><b>Forgetting the sign.</b> For a harmful allele, put a negative $s$ into the formula.</li>
+</ul>

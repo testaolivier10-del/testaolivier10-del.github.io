@@ -1,0 +1,779 @@
+{
+ "stimuli": {
+  "fixation-loss-s1": {
+   "kind": "quantitative",
+   "title": "Sixty tanks of rice fish",
+   "text": "Sixty tanks were stocked with 12 rice fish each from one large pond. A neutral allele had a frequency of 0.20 in the pond. Each tank was then bred for 200 generations with 12 parents each time, all with an equal chance to breed.",
+   "invented": true,
+   "table": {
+    "caption": "Outcome in the tanks (invented data for practice)",
+    "cols": [
+     "Result after 200 generations",
+     "Tanks"
+    ],
+    "rows": [
+     [
+      "Allele lost",
+      "49"
+     ],
+     [
+      "Allele fixed",
+      "11"
+     ],
+     [
+      "Both alleles present",
+      "0"
+     ]
+    ]
+   }
+  },
+  "fixation-loss-s2": {
+   "kind": "quantitative",
+   "title": "A helpful allele, three lakes",
+   "text": "A new allele arises as one copy in each of three lakes. Heterozygotes for it have a fitness of $1 + s$, with $s = 0.01$, against 1 for the old homozygotes. For such an allele, theory gives a probability of fixation of about $2s$ when the population is not very small.",
+   "invented": true,
+   "table": {
+    "caption": "Chance of fixation of a single new copy (invented data for practice)",
+    "cols": [
+     "Lake",
+     "Breeding fish, $N$",
+     "Neutral allele, $\\frac{1}{2N}$"
+    ],
+    "rows": [
+     [
+      "Small",
+      "200",
+      "0.0025"
+     ],
+     [
+      "Medium",
+      "5,000",
+      "0.0001"
+     ],
+     [
+      "Large",
+      "100,000",
+      "?"
+     ]
+    ]
+   }
+  },
+  "fixation-loss-s3": {
+   "kind": "quantitative",
+   "title": "Looking back in a bat colony",
+   "text": "A closed colony of cave bats has kept 75 breeding adults for a very long time. One generation takes 6 years. Take two copies of a neutral gene from two bats. Going back one generation, they come from the same parent copy with a chance of $\\frac{1}{2N}$. On average they coalesce $2N$ generations back.",
+   "invented": true,
+   "table": {
+    "caption": "The colony (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Breeding adults, $N$",
+      "75"
+     ],
+     [
+      "Copies of the gene, $2N$",
+      "150"
+     ],
+     [
+      "Years per generation",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-fixation-loss-1",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A neutral allele has a frequency of 0.15. What is its probability of fixation?",
+   "options": [
+    "0.50",
+    "0.85",
+    "0.15",
+    "Close to 0, because it is the rarer allele"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All copies now in the population have the same chance of being the ancestor of all later copies.",
+    "options": [
+     "That holds for an allele at a frequency of one half.",
+     "That is the chance that it is lost in the end.",
+     "Right: for a neutral allele it equals the present frequency.",
+     "Rare alleles win less often, but 15 times in 100 is far from zero."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-2",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In how many of the 60 tanks did you expect the allele to become fixed?",
+   "stimulus": "fixation-loss-s1",
+   "why": {
+    "correct": "Each tank fixes it with a chance of 0.20. $60 \\times 0.20 = 12$. The 11 tanks seen are close to that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the number of tanks expected to lose it."
+     },
+     {
+      "value": 30,
+      "why": "The chance is 0.20 and not one half, because the allele started at 0.20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-3",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the pond, heterozygosity at this gene is 0.32. What is the average heterozygosity over the tanks after 10 generations?",
+   "stimulus": "fixation-loss-s1",
+   "why": {
+    "correct": "Each generation keeps $1 - \\frac{1}{24} = 0.958$ of it. $0.32 \\times 0.958^{10} = 0.21$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "driftHet",
+     "args": [
+      0.32,
+      12,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.32,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "div",
+             "args": [
+              1,
+              12
+             ]
+            }
+           ]
+          },
+          10
+         ]
+        }
+       ]
+      },
+      "why": "Use $2N = 24$, not 12."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.32,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "The loss is a share of what is left, so multiply 10 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-4",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After 200 generations each tank has one allele. What is true of the variation?",
+   "stimulus": "fixation-loss-s1",
+   "options": [
+    "It is gone inside tanks but present across the set",
+    "It is gone inside tanks and gone across the set of tanks",
+    "It is still present inside tanks, hidden in heterozygotes",
+    "It has grown inside tanks, since the tanks now differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drift turns variation within populations into differences between them.",
+    "options": [
+     "Right: 11 tanks have one allele and 49 have the other. Together the frequency is 0.18.",
+     "Pool the tanks and both alleles are there.",
+     "A tank with one allele has no heterozygotes for it.",
+     "Differences between tanks are not variation inside them."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-5",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance that a new neutral allele becomes fixed in the large lake?",
+   "stimulus": "fixation-loss-s2",
+   "why": {
+    "correct": "$\\frac{1}{2 \\times 100000} = 0.000005$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      200000
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        100000
+       ]
+      },
+      "why": "There are two copies of the gene in each fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-6",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The helpful allele has a chance of about 0.02 in all three lakes. What does this say?",
+   "stimulus": "fixation-loss-s2",
+   "options": [
+    "Selection is too weak to act on this allele in any of the lakes",
+    "The allele will be fixed in about 2% of the fish of a lake",
+    "Large lakes give a helpful copy a better chance than small ones",
+    "Most helpful new copies are lost by chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A single copy sits in a single fish. That fish may simply have no young.",
+    "options": [
+     "Compare with the neutral chances: 0.02 is 8 to 4,000 times larger.",
+     "Fixation is about the whole population, not a share of the fish.",
+     "The chance per copy is about the same here. Large lakes have more new copies.",
+     "Right: even with an advantage, 98 of 100 disappear, usually in the first generations."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-7",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the medium lake, such helpful mutations arise 25 separate times over the years. What is the chance that at least one of them becomes fixed?",
+   "stimulus": "fixation-loss-s2",
+   "why": {
+    "correct": "All 25 fail with a chance of $0.98^{25} = 0.603$. So at least one succeeds with a chance of $1 - 0.603 = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.02,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        0.02
+       ]
+      },
+      "why": "Adding the chances counts the cases with two or more successes twice."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.98,
+        25
+       ]
+      },
+      "why": "That is the chance that all of them are lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-8",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which lake is likely to be the first to get such an allele and fix it?",
+   "stimulus": "fixation-loss-s2",
+   "options": [
+    "The small one, since drift is strongest there",
+    "The large one, since it has the most new mutations each year",
+    "The small one, since a new copy starts at a higher frequency",
+    "No lake in particular, since the chance is 0.02 in each"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adaptation needs the mutation to arise and then to survive its first risky generations.",
+    "options": [
+     "Strong drift removes helpful alleles as readily as others.",
+     "Right: the chance per copy is alike, so the number of copies decides.",
+     "That matters for neutral alleles. For this one the chance is about 0.02 in each lake.",
+     "That is the chance per mutation. The lakes differ in how many mutations arise."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-9",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years ago did the common ancestor of the two copies live, on average?",
+   "stimulus": "fixation-loss-s3",
+   "why": {
+    "correct": "$2N = 150$ generations, and $150 \\times 6 = 900$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 450,
+      "why": "The average is $2N$ generations, not $N$."
+     },
+     {
+      "value": 150,
+      "why": "That is in generations. Multiply by 6 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-10",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the two copies have not yet met 100 generations back?",
+   "stimulus": "fixation-loss-s3",
+   "why": {
+    "correct": "In each generation they stay apart with a chance of $1 - \\frac{1}{150}$. $(\\frac{149}{150})^{100} = 0.51$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          150
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        150
+       ]
+      },
+      "why": "Chances over many generations multiply. They do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-11",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second colony is just like this one but has 750 breeding adults. How would two copies of a gene from there compare?",
+   "stimulus": "fixation-loss-s3",
+   "options": [
+    "They differ at more sites, since their ancestor is older",
+    "They differ at fewer sites, since selection works better there",
+    "They differ at just as many sites, since mutation is the same",
+    "They differ at fewer sites, since more bats share the gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large populations have long family trees of genes. That is why they hold more variation.",
+    "options": [
+     "Right: ten times as many generations leave ten times as much time for mutations.",
+     "The gene is neutral, so selection does not act on it.",
+     "The rate is the same, but the time is ten times as long.",
+     "More bats means that two copies are less closely related."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-12",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sample, all the copies of a gene trace back to one copy that lived 3,000 generations ago. What follows?",
+   "options": [
+    "The population consisted of a single individual at that time",
+    "The other genes trace back to that same individual",
+    "Other copies existed then, but their lines have died out",
+    "The gene arose by mutation in that individual"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lines of descent end by chance in each generation. Look back far enough and one is left.",
+    "options": [
+     "The population could have been any size. Each gene has its own last common ancestor.",
+     "Each gene has its own path, so the ancestors lived at different times.",
+     "Right: that generation had many copies. One of them happens to be the ancestor of all copies today.",
+     "The copy was inherited from still older copies."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-13",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these happen to a small population over time if drift is the only force? Select all that apply.",
+   "options": [
+    "Average heterozygosity goes down",
+    "One allele at each gene is fixed in the end",
+    "Harmful alleles are cleared out",
+    "New alleles appear at a higher rate"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Drift alone uses up variation.",
+    "options": [
+     "Right: by a share of $\\frac{1}{2N}$ per generation.",
+     "Right: 0 and 1 are the points of no return.",
+     "That is selection. Drift can fix a harmful allele.",
+     "Mutation supplies them. Drift removes alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-14",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many generations does it take for a population of 40 breeding birds to lose half of its heterozygosity by drift?",
+   "why": {
+    "correct": "$(1 - \\frac{1}{80})^t = 0.5$ gives $t = \\frac{\\ln 0.5}{\\ln 0.9875} = 55$ generations. A quick rule: about $1.4N$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            80
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "At a loss of $\\frac{1}{80}$ per generation, 40 generations remove about 40%."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          0.5
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "div",
+             "args": [
+              1,
+              40
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use $2N = 80$ in the bottom of the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-15",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drift decides the fate of an allele when $4Ns$ is far below 1. In which case is that so?",
+   "options": [
+    "$N = 500$ and $s = 0.02$",
+    "$N = 500$ and $s = 0.00005$",
+    "$N = 50{,}000$ and $s = 0.001$",
+    "$N = 5{,}000$ and $s = 0.002$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same small advantage can be invisible in one population and decisive in a larger one.",
+    "options": [
+     "$4Ns = 40$. Selection has the upper hand once the allele is not too rare.",
+     "Right: $4 \\times 500 \\times 0.00005 = 0.1$.",
+     "$4Ns = 200$.",
+     "$4Ns = 40$."
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-16",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new mutation is neutral. In which size of population, given as the number of breeding individuals, does it have a chance of 1 in 600 of becoming fixed?",
+   "why": {
+    "correct": "$\\frac{1}{2N} = \\frac{1}{600}$, so $2N = 600$ and $N = 300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "600 is the number of gene copies. Each individual has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fixation-loss-17",
+   "unit": "drift-gene-flow",
+   "topic": "fixation-loss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The full formula for a single new copy is $\\frac{1 - e^{-2s}}{1 - e^{-4Ns}}$. Find the probability of fixation of a slightly harmful allele with $s = -0.005$ in a population of 50.",
+   "why": {
+    "correct": "$\\frac{1 - e^{0.01}}{1 - e^{1}} = \\frac{-0.01005}{-1.718} = 0.0058$. A neutral allele has 0.01, so this harmful one is fixed more than half as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          0.01
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "That is $\\frac{1}{2N}$, the value for a neutral allele."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "exp",
+           "args": [
+            -0.01
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "exp",
+           "args": [
+            -1
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Keep the minus sign of $s$. This is the value for an allele that helps."
+     }
+    ]
+   }
+  }
+ ]
+}
