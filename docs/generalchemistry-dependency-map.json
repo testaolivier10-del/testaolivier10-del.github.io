@@ -4780,6 +4780,67 @@
    ]
   },
   {
+   "id": "surface-tension",
+   "term": "surface tension",
+   "aliases": [
+    "surface tensions"
+   ],
+   "taughtIn": "liquid-properties",
+   "dependsOn": [
+    "intermolecular-force"
+   ]
+  },
+  {
+   "id": "viscosity",
+   "term": "viscosity",
+   "aliases": [
+    "viscosities",
+    "viscous"
+   ],
+   "taughtIn": "liquid-properties",
+   "dependsOn": [
+    "intermolecular-force"
+   ]
+  },
+  {
+   "id": "cohesion-adhesion",
+   "term": "cohesive forces",
+   "aliases": [
+    "cohesive force",
+    "adhesive force",
+    "adhesive forces",
+    "adhesion",
+    "cohesion"
+   ],
+   "taughtIn": "liquid-properties",
+   "dependsOn": [
+    "intermolecular-force"
+   ]
+  },
+  {
+   "id": "meniscus",
+   "term": "meniscus",
+   "aliases": [
+    "menisci"
+   ],
+   "taughtIn": "liquid-properties",
+   "dependsOn": [
+    "cohesion-adhesion",
+    "surface-tension"
+   ]
+  },
+  {
+   "id": "capillary-action",
+   "term": "capillary action",
+   "aliases": [
+    "capillary rise"
+   ],
+   "taughtIn": "liquid-properties",
+   "dependsOn": [
+    "meniscus"
+   ]
+  },
+  {
    "id": "enthalpy-of-solution",
    "term": "enthalpy of solution",
    "aliases": [
@@ -5707,6 +5768,30 @@
    "taughtIn": "strong-titrations",
    "dependsOn": [
     "titration-curve"
+   ]
+  },
+  {
+   "id": "half-equivalence-point",
+   "term": "half-equivalence point",
+   "aliases": [
+    "half-equivalence points"
+   ],
+   "taughtIn": "weak-titrations",
+   "dependsOn": [
+    "equivalence-point",
+    "buffer"
+   ]
+  },
+  {
+   "id": "buffer-region",
+   "term": "buffer region",
+   "aliases": [
+    "buffer regions"
+   ],
+   "taughtIn": "weak-titrations",
+   "dependsOn": [
+    "titration-curve",
+    "buffer"
    ]
   },
   {

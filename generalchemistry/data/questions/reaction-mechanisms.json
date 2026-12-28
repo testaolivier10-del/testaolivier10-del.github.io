@@ -1,0 +1,577 @@
+{
+ "stimuli": {
+  "reaction-mechanisms-s1": {
+   "kind": "quantitative",
+   "title": "A pollutant loses its chlorine",
+   "text": "In water, 2-chloro-2-methylpropane, written RCl here, turns into an alcohol, ROH. A proposed mechanism has three steps.",
+   "source": "Accepted mechanism for the hydrolysis of tertiary alkyl halides, simplified",
+   "table": {
+    "caption": "A proposed mechanism",
+    "cols": [
+     "Step",
+     "Equation",
+     "Speed"
+    ],
+    "rows": [
+     [
+      "1",
+      "RCl → R<sup>+</sup> + Cl<sup>−</sup>",
+      "slow"
+     ],
+     [
+      "2",
+      "R<sup>+</sup> + H<sub>2</sub>O → ROH<sub>2</sub><sup>+</sup>",
+      "fast"
+     ],
+     [
+      "3",
+      "ROH<sub>2</sub><sup>+</sup> + H<sub>2</sub>O → ROH + H<sub>3</sub>O<sup>+</sup>",
+      "fast"
+     ]
+    ]
+   }
+  },
+  "reaction-mechanisms-s2": {
+   "kind": "visual",
+   "title": "Two steps on an energy profile",
+   "text": "The curve belongs to a reaction with two steps.",
+   "invented": true,
+   "figure": "reaction-mechanisms-profile"
+  },
+  "reaction-mechanisms-s3": {
+   "kind": "quantitative",
+   "title": "How Cl<sub>2</sub> and CO combine",
+   "text": "Cl<sub>2</sub>(g) + CO(g) → COCl<sub>2</sub>(g) has the measured rate law rate = <i>k</i>[CO][Cl<sub>2</sub>]<sup>3/2</sup>. A proposed mechanism fits it.",
+   "source": "Mechanism from the kinetics literature, simplified",
+   "table": {
+    "caption": "A mechanism that explains a power of 3/2",
+    "cols": [
+     "Step",
+     "Equation",
+     "Speed"
+    ],
+    "rows": [
+     [
+      "1",
+      "Cl<sub>2</sub> ⇌ 2 Cl",
+      "fast both ways, constants <i>k</i><sub>1</sub> and <i>k</i><sub>−1</sub>"
+     ],
+     [
+      "2",
+      "Cl + CO ⇌ COCl",
+      "fast both ways, constants <i>k</i><sub>2</sub> and <i>k</i><sub>−2</sub>"
+     ],
+     [
+      "3",
+      "COCl + Cl<sub>2</sub> → COCl<sub>2</sub> + Cl",
+      "slow, constant <i>k</i><sub>3</sub>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-reaction-mechanisms-1",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a reaction intermediate?",
+   "options": [
+    "A product that forms before the others do",
+    "A species that is there at the start and at the end",
+    "A species that one step makes and a later step uses",
+    "The arrangement of atoms at the top of an energy hill"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add up the steps. Anything that cancels because it is made and then used is an intermediate.",
+    "options": [
+     "It would still be there at the end.",
+     "That fits a catalyst.",
+     "Right: it cancels when you add the steps.",
+     "That is a transition state. It cannot be collected."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-2",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the overall equation?",
+   "stimulus": "reaction-mechanisms-s1",
+   "options": [
+    "RCl + R<sup>+</sup> → ROH + Cl<sup>−</sup>",
+    "RCl → R<sup>+</sup> + Cl<sup>−</sup>",
+    "RCl + H<sub>2</sub>O → ROH + HCl",
+    "RCl + 2 H<sub>2</sub>O → ROH + H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Add all the left sides and all the right sides. Then cross out what is on both.",
+    "options": [
+     "R<sup>+</sup> is made and used, so it cancels.",
+     "That is step 1 alone.",
+     "HCl is a strong acid, so in water it is there as ions. Count the water too.",
+     "Right: R<sup>+</sup> and ROH<sub>2</sub><sup>+</sup> cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-3",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which species are intermediates? Select all that apply.",
+   "stimulus": "reaction-mechanisms-s1",
+   "options": [
+    "ROH<sub>2</sub><sup>+</sup>",
+    "Cl<sup>−</sup>",
+    "H<sub>2</sub>O",
+    "R<sup>+</sup>"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Made first, used later.",
+    "options": [
+     "Right: made in step 2 and used in step 3.",
+     "It is made and never used, so it is a product.",
+     "It is used and never made, so it is a reactant.",
+     "Right: made in step 1 and used in step 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-4",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rate law does the mechanism predict?",
+   "stimulus": "reaction-mechanisms-s1",
+   "options": [
+    "rate = <i>k</i>[RCl][H<sub>2</sub>O]",
+    "rate = <i>k</i>[RCl][H<sub>2</sub>O]<sup>2</sup>",
+    "rate = <i>k</i>[R<sup>+</sup>][H<sub>2</sub>O]",
+    "rate = <i>k</i>[RCl]"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the first step is slow, its rate law is the rate law of the whole reaction.",
+    "options": [
+     "Water comes in after the slow step.",
+     "These are the coefficients of the overall equation, not of the slow step.",
+     "That is the rate law of step 2, which is fast.",
+     "Right: only RCl takes part in the slow step."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-5",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemist adds NaOH, which reacts very fast with R<sup>+</sup>. What happens to the rate at which RCl is used up?",
+   "stimulus": "reaction-mechanisms-s1",
+   "options": [
+    "It hardly changes, since OH<sup>−</sup> is not in step 1",
+    "It goes down, since OH<sup>−</sup> competes with water for R<sup>+</sup>",
+    "It goes to zero, since OH<sup>−</sup> stops step 2",
+    "It goes up, since OH<sup>−</sup> uses up R<sup>+</sup> faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only the slowest step limits the rate.",
+    "options": [
+     "Right: speeding up a fast step does nothing for the total.",
+     "That can change what forms, not how fast RCl is lost.",
+     "Step 1 goes on either way.",
+     "R<sup>+</sup> was already used up fast. Its formation sets the pace."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-6",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step sets the pace, and how can you tell?",
+   "stimulus": "reaction-mechanisms-s2",
+   "options": [
+    "Step 1, since the first step of a mechanism is the slow one",
+    "Step 2, since it releases the most energy",
+    "Step 1, since its climb is higher",
+    "Step 2, since it is the last step before the products"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Measure each hill from the valley just before it.",
+    "options": [
+     "It can be any step. Look at the hills.",
+     "The drop after the hill does not affect the speed.",
+     "Right: a larger activation energy means a smaller rate constant.",
+     "Order in the path does not decide this."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-7",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many transition states and how many intermediates does this reaction have?",
+   "stimulus": "reaction-mechanisms-s2",
+   "options": [
+    "Two and one",
+    "One and two",
+    "Two and two",
+    "One and one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tops are transition states. Valleys between tops are intermediates.",
+    "options": [
+     "Right: two tops and one valley between them.",
+     "It is the other way round.",
+     "The two ends are the reactants and the products, not intermediates.",
+     "There are two hilltops."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-8",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A change of solvent lowers the second hill by half and leaves the first one alone. What happens to the overall rate?",
+   "stimulus": "reaction-mechanisms-s2",
+   "options": [
+    "Hardly anything",
+    "It doubles",
+    "It goes up by the square root of 2",
+    "It falls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the bottleneck first. Then ask whether the change touches it.",
+    "options": [
+     "Right: step 1 still limits the reaction.",
+     "The second step was not holding the reaction back.",
+     "No step in this mechanism gives such a dependence.",
+     "A lower hill never slows a reaction in the forward direction."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-9",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In step 1 the two directions are equally fast. How does [Cl] depend on [Cl<sub>2</sub>]?",
+   "stimulus": "reaction-mechanisms-s3",
+   "options": [
+    "[Cl] is proportional to [Cl<sub>2</sub>]<sup>1/2</sup>",
+    "[Cl] does not depend on [Cl<sub>2</sub>]",
+    "[Cl] is proportional to [Cl<sub>2</sub>]",
+    "[Cl] is proportional to [Cl<sub>2</sub>]<sup>2</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Set the forward rate equal to the reverse rate and solve for the intermediate.",
+    "options": [
+     "Right: <i>k</i><sub>1</sub>[Cl<sub>2</sub>] = <i>k</i><sub>−1</sub>[Cl]<sup>2</sup>, so take the root.",
+     "More Cl<sub>2</sub> makes more atoms.",
+     "Two Cl atoms meet to go back, so [Cl] is squared.",
+     "It is the square root, not the square."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-10",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both [CO] and [Cl<sub>2</sub>] are doubled. How many times as fast does the reaction go?",
+   "stimulus": "reaction-mechanisms-s3",
+   "why": {
+    "correct": "CO gives a factor of 2. Cl<sub>2</sub> gives 2<sup>3/2</sup> = 2.83. $2 \\times 2.83 = 5.66$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "The order in Cl<sub>2</sub> is 3/2, not 2."
+     },
+     {
+      "value": 3,
+      "why": "Multiply the factors. Do not add the orders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-11",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a certain temperature, step 1 has <i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub> = 4.0 × 10<sup>−14</sup> M. What is [Cl], in M, when [Cl<sub>2</sub>] = 0.010 M?",
+   "stimulus": "reaction-mechanisms-s3",
+   "why": {
+    "correct": "[Cl]<sup>2</sup> = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[Cl<sub>2</sub>]: $\\sqrt{4.0 \\times 10^{-14} \\times 0.010} = 2.0 \\times 10^{-8}$ M. There are few atoms, but they carry the reaction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4e-14,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 4e-16,
+      "why": "That is [Cl] squared. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-12",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "An elementary step is 2 X + Y → Z. What is its rate law?",
+   "options": [
+    "rate = <i>k</i>[Z]",
+    "It has to be measured",
+    "rate = <i>k</i>[X][Y]",
+    "rate = <i>k</i>[X]<sup>2</sup>[Y]"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An elementary step is a real event, so its equation shows what has to meet.",
+    "options": [
+     "Rate laws of a forward step use the reactants.",
+     "That is true for an overall reaction, not for a single step.",
+     "Two X take part, so [X] is squared.",
+     "Right: for an elementary step, the coefficients are the orders."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-13",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are steps with three molecules rare?",
+   "options": [
+    "Three molecules have too little energy between them",
+    "Three molecules are unable to form a transition state",
+    "The rate law would need a third order",
+    "Three molecules seldom meet at the same moment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why chemists look for steps with one or two molecules.",
+    "options": [
+     "More molecules bring more energy, not less.",
+     "They are able to. It just hardly ever happens.",
+     "Third order rate laws exist, mostly from two smaller steps.",
+     "Right: most collisions are between two."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-14",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), step 1 is 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast both ways) and step 2 is N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub> (slow). Which rate law follows?",
+   "options": [
+    "rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]",
+    "rate = <i>k</i>[NO]<sup>2</sup>",
+    "rate = <i>k</i>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]",
+    "rate = <i>k</i>[NO][O<sub>2</sub>]"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write the slow step, then replace the intermediate by using the fast step before it.",
+    "options": [
+     "Right: [N<sub>2</sub>O<sub>2</sub>] is proportional to [NO]<sup>2</sup>.",
+     "That would follow if step 1 were slow.",
+     "Correct for step 2, but an intermediate should not stay in the final rate law.",
+     "Two NO are needed to make one N<sub>2</sub>O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-15",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For that mechanism, one laboratory finds an overall <i>k</i> of 6.9 × 10<sup>3</sup> M<sup>−2</sup> s<sup>−1</sup>. At the same temperature <i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub> is 1.5 × 10<sup>−4</sup> M<sup>−1</sup>. What is the rate constant of the slow step, in M<sup>−1</sup> s<sup>−1</sup>?",
+   "why": {
+    "correct": "The measured constant is <i>k</i> = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>). $\\frac{6.9 \\times 10^{3}}{1.5 \\times 10^{-4}} = 4.6 \\times 10^{7}$ M<sup>−1</sup> s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6900.0,
+      0.00015
+     ]
+    },
+    "prob": false,
+    "unit": "M⁻¹ s⁻¹",
+    "rel": 0.02,
+    "units": [
+     "L/(mol s)"
+    ],
+    "mistakes": [
+     {
+      "value": 1.035,
+      "why": "The overall constant is k2 times the ratio. Divide by the ratio to get k2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-16",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bleach and iodide react by (1) OCl<sup>−</sup> + H<sub>2</sub>O ⇌ HOCl + OH<sup>−</sup>, fast both ways, then (2) I<sup>−</sup> + HOCl → HOI + Cl<sup>−</sup>, slow, then a fast step. What order in OH<sup>−</sup> does this predict?",
+   "why": {
+    "correct": "Step 1 gives [HOCl] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[OCl<sup>−</sup>]/[OH<sup>−</sup>], with water left out as the solvent. Put this into rate = <i>k</i><sub>2</sub>[I<sup>−</sup>][HOCl]. [OH<sup>−</sup>] ends up on the bottom, so its order is −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "OH− is a product of step 1. When you solve for [HOCl], it goes on the bottom."
+     },
+     {
+      "value": 0,
+      "why": "OH− is not in the slow step, but it controls how much HOCl there is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-reaction-mechanisms-17",
+   "unit": "kinetics",
+   "topic": "reaction-mechanisms",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mechanism adds up to the right equation and predicts the measured rate law. What can you say? Select all that apply.",
+   "options": [
+    "It is wrong if it has an intermediate that nobody has seen",
+    "It has as many steps as there are reactants",
+    "It is possible, but other mechanisms may fit too",
+    "It is proved, since both tests are passed"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Both tests are needed. Passing them makes a mechanism reasonable, not certain.",
+    "options": [
+     "Many intermediates are too short lived to see easily.",
+     "The number of steps does not follow from the equation.",
+     "Right: data can rule a mechanism out, but they do not prove one.",
+     "Two different mechanisms can pass both tests."
+    ]
+   }
+  }
+ ]
+}
