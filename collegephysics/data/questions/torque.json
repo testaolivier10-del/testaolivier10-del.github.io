@@ -1,0 +1,904 @@
+{
+ "stimuli": {
+  "torque-s1": {
+   "kind": "visual",
+   "title": "Pushing down on a pedal",
+   "text": "A cyclist pushes straight down on the pedal with 250 N. The crank is 0.170 m long, from the axis to the pedal. The drawing shows three positions of the crank.",
+   "invented": true,
+   "figure": "torque-pedal"
+  },
+  "torque-s2": {
+   "kind": "quantitative",
+   "title": "A push on a wheelchair wheel",
+   "text": "A person moves a wheelchair forward. The table lists what acts on one large wheel to turn it. The hand pulls along the hand rim and the floor pushes back on the tire, both along the edge. Take the direction of rolling forward as positive.",
+   "invented": true,
+   "table": {
+    "caption": "One wheel during a push (invented data for practice)",
+    "cols": [
+     "What acts",
+     "Size",
+     "Distance from the axle",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "Hand on the hand rim",
+      "62.0 N",
+      "0.260 m",
+      "forward (+)"
+     ],
+     [
+      "Floor on the tire",
+      "18.0 N",
+      "0.305 m",
+      "backward (−)"
+     ],
+     [
+      "Rubbing in the axle",
+      "torque of 0.45 N·m",
+      "",
+      "backward (−)"
+     ]
+    ]
+   }
+  },
+  "torque-s3": {
+   "kind": "visual",
+   "title": "Measuring leg strength",
+   "text": "A patient tries to straighten the knee and pushes against a padded sensor. The pad pushes back on the shin with 180 N, at a right angle to the shin and 0.34 m from the knee. The lower leg weighs 38 N, and its center of mass is 0.20 m from the knee. The shin is held 30° below the horizontal.",
+   "invented": true,
+   "figure": "torque-shin"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-torque-1",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A force acts on an object that can turn about a fixed axis. What does the lever arm of the force measure?",
+   "options": [
+    "The perpendicular distance from the axis to the line of the force",
+    "The distance from the axis to the point where the force acts",
+    "The length of the object, measured from end to end",
+    "The distance that the point moves while the force acts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Draw the line of the force, extend it, and drop a perpendicular from the axis.",
+    "options": [
+     "Right: that shortest distance is what multiplies the force.",
+     "That is r. It equals the lever arm if the force is perpendicular to it.",
+     "The object may be much longer than the part that matters.",
+     "That belongs to work, not to torque."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-2",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the torque about the axis when the crank is level, in N·m?",
+   "stimulus": "torque-s1",
+   "why": {
+    "correct": "The push is perpendicular to the crank, so the lever arm is the whole crank: $\\tau = rF = (0.170\\text{ m})(250\\text{ N}) = 42.5\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      0.17
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        0.17
+       ]
+      },
+      "why": "Torque is force times distance. A longer crank gives more torque, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-3",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the torque when the crank is 45° from the top, in N·m?",
+   "stimulus": "torque-s1",
+   "why": {
+    "correct": "The angle between the crank and the push is 45°. $\\tau = rF\\sin\\theta = (0.170\\text{ m})(250\\text{ N})\\sin 45° = 30.1\\text{ N·m}$. In other words, the lever arm is 0.120 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        0.17
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        250,
+        0.17
+       ]
+      },
+      "why": "That needs a push at a right angle to the crank."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          250,
+          0.17
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "The factor is sin 45° = 0.707, not one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-4",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what angle from the top does the push give half of its largest torque, in degrees?",
+   "stimulus": "torque-s1",
+   "why": {
+    "correct": "The torque is $rF\\sin\\theta$, and its largest value is $rF$. Half of it needs $\\sin\\theta = 0.50$, so $\\theta = 30°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        1
+       ]
+      },
+      "why": "At 45° the torque is still 71% of its largest value. The sine does not grow evenly."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        1
+       ]
+      },
+      "why": "That is cos⁻¹(0.50). The angle from the crank to the vertical push takes a sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-5",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With the crank at the top, the cyclist wants some torque. Which push helps, for the same size of force?",
+   "stimulus": "torque-s1",
+   "options": [
+    "Straight down, but with the heel",
+    "Straight up, by pulling on the shoe",
+    "Down along the crank, then along the frame",
+    "Forward, at a right angle to the crank"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trained cyclists push forward over the top of the stroke. This is one reason.",
+    "options": [
+     "The line of the force would still pass through the axis.",
+     "That line passes through the axis as well.",
+     "Any force along the crank has no lever arm.",
+     "Right: now the lever arm is the whole crank."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-6",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the net torque on the wheel about the axle, in N·m. Then give the number.",
+   "stimulus": "torque-s2",
+   "why": {
+    "correct": "Each torque gets a sign: $\\tau_{net} = (62.0\\text{ N})(0.260\\text{ m}) - (18.0\\text{ N})(0.305\\text{ m}) - 0.45\\text{ N·m} = 16.12 - 5.49 - 0.45 = 10.2\\text{ N·m}$."
+   },
+   "setup": {
+    "answer": "62.0*0.260 - 18.0*0.305 - 0.45",
+    "mistakes": [
+     {
+      "expr": "62.0*0.260 + 18.0*0.305 + 0.45",
+      "why": "The floor and the axle turn the wheel the other way. Give them a minus sign."
+     },
+     {
+      "expr": "(62.0 - 18.0)*0.260 - 0.45",
+      "why": "The two forces act at different distances. Find each torque before you add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           62.0,
+           0.26
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           18.0,
+           0.305
+          ]
+         }
+        ]
+       },
+       0.45
+      ]
+     },
+     "prob": false,
+     "unit": "N·m",
+     "rel": 0.0207,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-torque-7",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the smallest pull on the hand rim that would keep the wheel turning at a steady rate against the same floor force and rubbing, in N?",
+   "stimulus": "torque-s2",
+   "why": {
+    "correct": "At a steady rate the net torque is zero: $F(0.260\\text{ m}) = 5.49\\text{ N·m} + 0.45\\text{ N·m} = 5.94\\text{ N·m}$. $F = 22.8\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          18.0,
+          0.305
+         ]
+        },
+        0.45
+       ]
+      },
+      0.26
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18.0,
+        1
+       ]
+      },
+      "why": "The hand works at a smaller distance than the floor, and it also has to beat the rubbing in the axle."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          18.0,
+          0.305
+         ]
+        },
+        0.26
+       ]
+      },
+      "why": "Add the 0.45 N·m from the axle before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-8",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A racing wheelchair has a much smaller hand rim. What does this change for the same pull of the hand?",
+   "stimulus": "torque-s2",
+   "options": [
+    "More torque, and more distance rolled per arm stroke",
+    "Less torque, and less distance rolled per arm stroke",
+    "Less torque, but more distance rolled per arm stroke",
+    "The same torque, because the pull is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is like a high gear on a bicycle: hard to start, and good at high speed.",
+    "options": [
+     "A smaller distance from the axle gives less torque.",
+     "The same arc on a smaller circle is a larger angle.",
+     "Right: the lever arm is shorter, and a short arc on the rim now turns the wheel farther.",
+     "Torque also depends on the distance from the axle."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-9",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the size of the torque of the pad about the knee, in N·m?",
+   "stimulus": "torque-s3",
+   "why": {
+    "correct": "The push is perpendicular to the shin: $\\tau = (0.34\\text{ m})(180\\text{ N}) = 61.2\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      0.34
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          0.34
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The 180 N acts at a right angle to the shin. The 30° does not matter here."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        0.2
+       ]
+      },
+      "why": "That is the distance to the center of mass. The pad acts at 0.34 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-10",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the size of the torque of the weight of the lower leg about the knee, in N·m?",
+   "stimulus": "torque-s3",
+   "why": {
+    "correct": "The weight points straight down. Its lever arm is the horizontal distance from the knee: $(0.20\\text{ m})\\cos 30° = 0.173\\text{ m}$. $\\tau = (38\\text{ N})(0.173\\text{ m}) = 6.58\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        38,
+        0.2
+       ]
+      },
+      {
+       "fn": "cos",
+       "args": [
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        38,
+        0.2
+       ]
+      },
+      "why": "That is right for a level shin. Here the lever arm is shorter."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          38,
+          0.2
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The 30° is measured from the horizontal. The horizontal part of 0.20 m takes the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-11",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The leg is at rest, so the net torque about the knee is zero. How large is the torque of the thigh muscles, in N·m?",
+   "stimulus": "torque-s3",
+   "why": {
+    "correct": "The pad and the weight both turn the leg down. The muscles must match their sum: $61.2\\text{ N·m} + 6.6\\text{ N·m} = 67.8\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        180,
+        0.34
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          38,
+          0.2
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        0.34
+       ]
+      },
+      "why": "The muscles also have to hold up the lower leg itself."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          0.34
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            38,
+            0.2
+           ]
+          },
+          {
+           "fn": "cos",
+           "args": [
+            30
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The pad and the weight turn the leg the same way, so their torques add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-12",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The test is repeated with the shin hanging straight down, and the pad again reads 180 N. How does the torque of the muscles compare?",
+   "stimulus": "torque-s3",
+   "options": [
+    "It is larger, because the weight now pulls straight down",
+    "It is smaller, because the weight now has no lever arm",
+    "It is the same, because the pad reads 180 N in both",
+    "It is zero, because a hanging leg needs no muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good test corrects for the weight of the leg at each angle.",
+    "options": [
+     "The weight points straight down in both cases. What changes is the lever arm.",
+     "Right: the line of the weight passes through the knee, so 61.2 N·m is enough.",
+     "The pad gives the same torque. The torque of the weight has gone.",
+     "The muscles still have to match the 61.2 N·m of the pad."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-13",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gardener turns a tap with a cross-shaped handle. Two fingers push on opposite ends of the handle, 2.8 cm from the axis, each with 15 N and both in the direction that closes the tap. What is the total torque, in N·m?",
+   "why": {
+    "correct": "Both turn the tap the same way, so they add: $\\tau = 2(0.028\\text{ m})(15\\text{ N}) = 0.84\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.028
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.028,
+        15
+       ]
+      },
+      "why": "That is the torque of one finger. The other one adds the same amount."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2.8
+         ]
+        },
+        15
+       ]
+      },
+      "why": "Change centimeters to meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-14",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sailor pulls on a rope tied to the top of a hinged mast 6.0 m tall that stands straight up. The rope runs down to the deck at 35° to the mast and is pulled with 400 N. What is the size of the torque about the foot of the mast, in N·m?",
+   "why": {
+    "correct": "The rope makes 35° with the mast, and the mast is the line from the axis to the point of the pull. $\\tau = rF\\sin\\theta = (6.0\\text{ m})(400\\text{ N})\\sin 35° = 1380\\text{ N·m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6.0,
+        400
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.0,
+          400
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          35
+         ]
+        }
+       ]
+      },
+      "why": "The part of the pull along the mast is F cos 35°. It gives no torque. The part across it is F sin 35°."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.0,
+        400
+       ]
+      },
+      "why": "Just the part of the pull across the mast turns it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-15",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Torque and work have the same units, newtons times meters. What is the difference?",
+   "options": [
+    "Torque uses the distance along the force; work uses the distance across it",
+    "Torque needs motion; work can be done on an object at rest",
+    "There is no difference: a torque of 5 N·m is the same as 5 J of energy",
+    "Torque uses the distance across the force; work uses the distance along it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A torque can act for hours on a stuck bolt and do no work.",
+    "options": [
+     "It is the other way around.",
+     "A torque can act on an object that does not move. Work needs a displacement.",
+     "They measure different things. We write N·m for torque and J for work.",
+     "Right: a lever arm is perpendicular to the force, and a displacement counts along it."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-16",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A single force acts on a wheel with a fixed axle. Which changes, made one at a time, would make its torque larger? Select all that apply.",
+   "options": [
+    "Let the same force act for a longer time",
+    "Move the point where it acts farther from the axle, along the same spoke",
+    "Slide the force along its own line of action",
+    "Turn the force so that it points at the axle"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Force, distance and angle set the torque. Nothing else does.",
+    "options": [
+     "Not right: torque does not depend on time. The wheel would just turn for longer.",
+     "Right: with the same direction of the force, the lever arm grows.",
+     "Not right: the lever arm stays the same, so the torque does too.",
+     "Not right: then the line passes through the axle and the torque is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-torque-17",
+   "unit": "rotation",
+   "topic": "torque",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people push on opposite edges of a revolving glass door panel, each with 40 N at a right angle to it, 0.90 m from the axis. Both push so that the door turns counterclockwise, which is positive. Complete the statement.",
+   "why": {
+    "correct": "Zero net force does not mean zero net torque. The two have to be checked one by one."
+   },
+   "specific": {
+    "frame": "The net torque is ___. The net force on the door from the two people is ___. The door ___.",
+    "slots": {
+     "a": {
+      "label": "Net torque",
+      "options": [
+       "+72 N·m",
+       "zero",
+       "+36 N·m"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both pushes turn the door the same way, so the torques add.",
+       "2": "That is the torque of one person."
+      }
+     },
+     "b": {
+      "label": "Net force of the two",
+      "options": [
+       "zero",
+       "80 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They push in opposite directions on opposite sides."
+      }
+     },
+     "c": {
+      "label": "What happens",
+      "options": [
+       "starts to turn without moving off",
+       "stays at rest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The net force is zero, but the net torque is not."
+      }
+     }
+    },
+    "model": "The net torque is +72 N·m. The net force on the door from the two people is zero. The door starts to turn without moving off."
+   }
+  }
+ ]
+}
