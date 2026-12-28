@@ -2084,6 +2084,92 @@
    ]
   },
   {
+   "id": "proton",
+   "term": "proton",
+   "aliases": [],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "nucleus"
+   ]
+  },
+  {
+   "id": "atomic-number",
+   "term": "atomic number",
+   "aliases": [],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "proton"
+   ]
+  },
+  {
+   "id": "mass-number",
+   "term": "mass number",
+   "aliases": [],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "proton",
+    "neutron"
+   ]
+  },
+  {
+   "id": "isotope",
+   "term": "isotope",
+   "aliases": [
+    "isotopic"
+   ],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "atomic-number",
+    "mass-number"
+   ]
+  },
+  {
+   "id": "atomic-mass-unit",
+   "term": "atomic mass unit",
+   "aliases": [
+    "amu"
+   ],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": []
+  },
+  {
+   "id": "natural-abundance",
+   "term": "natural abundance",
+   "aliases": [
+    "natural abundances",
+    "percent abundance"
+   ],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "isotope"
+   ]
+  },
+  {
+   "id": "atomic-mass",
+   "term": "atomic mass",
+   "aliases": [
+    "average atomic mass",
+    "atomic weight"
+   ],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "natural-abundance",
+    "atomic-mass-unit"
+   ]
+  },
+  {
+   "id": "mass-spectrum",
+   "term": "mass spectrum",
+   "aliases": [
+    "mass spectra",
+    "mass spectrometer"
+   ],
+   "taughtIn": "isotopes-atomic-mass",
+   "dependsOn": [
+    "isotope"
+   ]
+  },
+  {
    "id": "chemical-equation",
    "term": "chemical equation",
    "aliases": [

@@ -1,0 +1,858 @@
+{
+ "stimuli": {
+  "enthalpies-formation-s1": {
+   "kind": "quantitative",
+   "title": "A thruster that runs on one liquid",
+   "text": "Small thrusters on spacecraft pass liquid hydrazine, N<sub>2</sub>H<sub>4</sub>, over a catalyst. It breaks down into hot gases with no need for oxygen.",
+   "source": "Standard thermodynamic tables (25 °C), rounded",
+   "table": {
+    "caption": "Enthalpies of formation",
+    "cols": [
+     "Substance",
+     "Δ<i>H</i>°<sub>f</sub> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "N<sub>2</sub>H<sub>4</sub>(l)",
+      "+50.6"
+     ],
+     [
+      "NH<sub>3</sub>(g)",
+      "−45.9"
+     ],
+     [
+      "H<sub>2</sub>O(g)",
+      "−241.8"
+     ],
+     [
+      "N<sub>2</sub>(g), H<sub>2</sub>(g), O<sub>2</sub>(g)",
+      "0"
+     ]
+    ]
+   }
+  },
+  "enthalpies-formation-s2": {
+   "kind": "quantitative",
+   "title": "From white pigment to titanium metal",
+   "text": "Titanium dioxide is the white in many paints. To get the metal, it is first turned into titanium tetrachloride and then treated with magnesium.",
+   "source": "Standard thermodynamic tables (25 °C), rounded",
+   "table": {
+    "caption": "Enthalpies of formation",
+    "cols": [
+     "Substance",
+     "Δ<i>H</i>°<sub>f</sub> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "TiO<sub>2</sub>(s)",
+      "−944.0"
+     ],
+     [
+      "TiCl<sub>4</sub>(l)",
+      "−804.2"
+     ],
+     [
+      "CO(g)",
+      "−110.5"
+     ],
+     [
+      "MgCl<sub>2</sub>(s)",
+      "−641.3"
+     ]
+    ]
+   }
+  },
+  "enthalpies-formation-s3": {
+   "kind": "quantitative",
+   "title": "Three solids burned in a lab",
+   "text": "Each solid was burned completely to CO<sub>2</sub>(g) and H<sub>2</sub>O(l), plus N<sub>2</sub>(g) if it contains nitrogen. Use −393.5 kJ/mol for CO<sub>2</sub>(g) and −285.8 kJ/mol for H<sub>2</sub>O(l).",
+   "source": "Values that agree with standard thermodynamic tables (25 °C)",
+   "table": {
+    "caption": "Heats of burning",
+    "cols": [
+     "Solid",
+     "Formula",
+     "Δ<i>H</i>° of burning (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Citric acid",
+      "C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>",
+      "−1960.6"
+     ],
+     [
+      "Urea",
+      "CO(NH<sub>2</sub>)<sub>2</sub>",
+      "−632.1"
+     ],
+     [
+      "Benzoic acid",
+      "C<sub>7</sub>H<sub>6</sub>O<sub>2</sub>",
+      "−3226.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-enthalpies-formation-1",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find Δ<i>H</i>°, in kJ, for 3N<sub>2</sub>H<sub>4</sub>(l) → 4NH<sub>3</sub>(g) + N<sub>2</sub>(g).",
+   "stimulus": "enthalpies-formation-s1",
+   "why": {
+    "correct": "Products: $4(-45.9) + 0 = -183.6\\ \\text{kJ}$. Reactants: $3(+50.6) = +151.8\\ \\text{kJ}$. $\\Delta H^\\circ = -183.6 - 151.8 = -335.4\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        -45.9
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        50.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -183.6,
+        151.8
+       ]
+      },
+      "why": "Subtract the reactants. Hydrazine is +50.6, so subtracting it makes the result more negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -45.9,
+        50.6
+       ]
+      },
+      "why": "Multiply each value by its coefficient in the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-2",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some of the ammonia then breaks down: 2NH<sub>3</sub>(g) → N<sub>2</sub>(g) + 3H<sub>2</sub>(g). Write the setup for Δ<i>H</i>° and give the value in kJ.",
+   "stimulus": "enthalpies-formation-s1",
+   "why": {
+    "correct": "The products are elements, so their sum is 0. $0 - 2(-45.9) = +91.8\\ \\text{kJ}$."
+   },
+   "setup": {
+    "answer": "0 - 2 * (-45.9)",
+    "mistakes": [
+     {
+      "expr": "2 * (-45.9) - 0",
+      "why": "That is reactants minus products. Turn it around."
+     },
+     {
+      "expr": "0 - (-45.9) * 1",
+      "why": "The equation uses 2 mol of ammonia."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -2,
+       -45.9
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02,
+     "units": [
+      "kilojoules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-3",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A designer wants the hottest gas. Should more or less of the ammonia be allowed to break down?",
+   "stimulus": "enthalpies-formation-s1",
+   "options": [
+    "More, because each step of the process gives off heat",
+    "More, because hydrogen has a value of zero, the highest there is",
+    "It makes no difference, because energy is conserved",
+    "Less, because breaking down ammonia takes in heat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real thrusters are built to limit this second step when heat matters most.",
+    "options": [
+     "The first step does. The second one is endothermic, at +91.8 kJ.",
+     "Zero is the reference for elements. Hydrazine itself is above it.",
+     "Energy is conserved, but how much ends as heat depends on which products form.",
+     "Right: that step has a positive Δ<i>H</i>°, so it uses up some of the heat from the first one."
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-4",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If hydrazine burns in oxygen instead, N<sub>2</sub>H<sub>4</sub>(l) + O<sub>2</sub>(g) → N<sub>2</sub>(g) + 2H<sub>2</sub>O(g), what is Δ<i>H</i>° in kJ?",
+   "stimulus": "enthalpies-formation-s1",
+   "why": {
+    "correct": "$2(-241.8) - (+50.6) = -534.2\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        -241.8
+       ]
+      },
+      50.6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -483.6,
+        50.6
+       ]
+      },
+      "why": "The sign of the reactant term has to flip: subtract +50.6."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -241.8,
+        50.6
+       ]
+      },
+      "why": "Two moles of water vapor form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-5",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find Δ<i>H</i>°, in kJ, for TiO<sub>2</sub>(s) + 2C(s) + 2Cl<sub>2</sub>(g) → TiCl<sub>4</sub>(l) + 2CO(g).",
+   "stimulus": "enthalpies-formation-s2",
+   "why": {
+    "correct": "Products: $-804.2 + 2(-110.5) = -1025.2\\ \\text{kJ}$. Reactants: $-944.0 + 0 + 0$. $-1025.2 + 944.0 = -81.2\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -804.2,
+        -221
+       ]
+      },
+      -944
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -804.2,
+        -110.5,
+        944
+       ]
+      },
+      "why": "Two moles of CO form, so its value counts twice."
+     },
+     {
+      "value": 81.2,
+      "why": "Products minus reactants: −1025.2 − (−944.0) is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-6",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find Δ<i>H</i>°, in kJ, for TiCl<sub>4</sub>(l) + 2Mg(s) → Ti(s) + 2MgCl<sub>2</sub>(s).",
+   "stimulus": "enthalpies-formation-s2",
+   "why": {
+    "correct": "Magnesium and titanium are elements, so they count as 0. $2(-641.3) - (-804.2) = -478.4\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        -641.3
+       ]
+      },
+      -804.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -1282.6,
+        804.2
+       ]
+      },
+      "why": "Subtracting −804.2 is the same as adding 804.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-7",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much heat, in kJ, does that magnesium step release for each 1.00 kg of titanium made? Give a positive number. (Molar mass 47.87 g/mol)",
+   "stimulus": "enthalpies-formation-s2",
+   "why": {
+    "correct": "$\\frac{1000\\ \\text{g}}{47.87\\ \\text{g/mol}} = 20.9\\ \\text{mol}$, and $20.9\\ \\text{mol} \\times 478.4\\ \\text{kJ/mol} = 9.99 \\times 10^3\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        1000,
+        "Ti"
+       ]
+      },
+      478.4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 478.4,
+      "why": "That is for 1 mol of titanium, which is 47.87 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-8",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Splitting TiO<sub>2</sub>(s) straight into Ti(s) and O<sub>2</sub>(g) would need how much heat for each mole?",
+   "stimulus": "enthalpies-formation-s2",
+   "options": [
+    "0 kJ, since both products are elements with a value of 0",
+    "944.0 kJ, the reverse of its formation",
+    "472.0 kJ, because there are two oxygen atoms to share it",
+    "862.8 kJ, once the 81.2 kJ of the carbon route is taken off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Very negative values mean that a compound lies far below its elements. That is why this ore is hard to break down.",
+    "options": [
+     "The products are at zero, but TiO<sub>2</sub> is 944.0 kJ below them.",
+     "Right: turning the formation equation around changes −944.0 to +944.0 kJ.",
+     "The value is for one mole of TiO<sub>2</sub> as a whole.",
+     "The two reactions are different. The direct split does not involve carbon or chlorine."
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-9",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "When the burning of 1 mol of benzoic acid is balanced, how many moles of O<sub>2</sub> are used?",
+   "stimulus": "enthalpies-formation-s3",
+   "options": [
+    "8.5 mol",
+    "15 mol",
+    "10 mol",
+    "7.5 mol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Balance C, then H, then O last.",
+    "options": [
+     "That forgets the two oxygen atoms already in benzoic acid.",
+     "15 is the number of O atoms. Each O<sub>2</sub> brings two.",
+     "That adds up the 7 mol of CO<sub>2</sub> and 3 mol of H<sub>2</sub>O, not the oxygen in them.",
+     "Right: 14 O in 7CO<sub>2</sub> plus 3 O in 3H<sub>2</sub>O is 17. The acid brings 2, so 15 O, or 7.5 O<sub>2</sub>, are needed."
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-10",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find Δ<i>H</i>°<sub>f</sub> of citric acid, in kJ/mol.",
+   "stimulus": "enthalpies-formation-s3",
+   "why": {
+    "correct": "C<sub>6</sub>H<sub>8</sub>O<sub>7</sub> + 9/2O<sub>2</sub> → 6CO<sub>2</sub> + 4H<sub>2</sub>O. $-1960.6 = [6(-393.5) + 4(-285.8)] - \\Delta H^\\circ_f$. The bracket is −3504.2, so $\\Delta H^\\circ_f = -3504.2 + 1960.6 = -1543.6\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          -393.5
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          -285.8
+         ]
+        }
+       ]
+      },
+      -1960.6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -3504.2,
+        -1960.6
+       ]
+      },
+      "why": "Solve for the unknown with care: the unknown is products minus Δ<i>H</i>°, so subtract −1960.6."
+     },
+     {
+      "value": 1543.6,
+      "why": "The products sum to −3504.2, which is more negative than −1960.6, so the difference is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-11",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find Δ<i>H</i>°<sub>f</sub> of urea, in kJ/mol.",
+   "stimulus": "enthalpies-formation-s3",
+   "why": {
+    "correct": "CO(NH<sub>2</sub>)<sub>2</sub> + 3/2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O + N<sub>2</sub>. The products sum to $-393.5 + 2(-285.8) + 0 = -965.1\\ \\text{kJ}$. $\\Delta H^\\circ_f = -965.1 + 632.1 = -333.0\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -393.5,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          -285.8
+         ]
+        }
+       ]
+      },
+      -632.1
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -393.5,
+        -285.8,
+        632.1
+       ]
+      },
+      "why": "Urea has four H atoms, so 2 mol of water form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-12",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which equation goes with Δ<i>H</i>°<sub>f</sub> of NaHCO<sub>3</sub>(s)?",
+   "options": [
+    "2Na(s) + H<sub>2</sub>(g) + 2C(graphite) + 3O<sub>2</sub>(g) → 2NaHCO<sub>3</sub>(s)",
+    "Na(s) + 1/2H<sub>2</sub>(g) + C(graphite) + 3/2O<sub>2</sub>(g) → NaHCO<sub>3</sub>(s)",
+    "NaOH(s) + CO<sub>2</sub>(g) → NaHCO<sub>3</sub>(s)",
+    "Na(g) + H(g) + C(g) + 3O(g) → NaHCO<sub>3</sub>(s)"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One mole of product, elements only, each in its usual form at 25 °C. Fractions on the left are fine.",
+    "options": [
+     "This makes 2 mol. A formation equation makes 1.",
+     "Right: 1 mol of the compound forms from elements in their standard states.",
+     "The reactants here are compounds. They have to be elements.",
+     "Separate gas atoms are not the standard states of these elements."
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-13",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 25 °C, which of these have Δ<i>H</i>°<sub>f</sub> = 0? Select all that apply.",
+   "options": [
+    "I<sub>2</sub>(g)",
+    "C(graphite)",
+    "O<sub>3</sub>(g)",
+    "Br<sub>2</sub>(l)",
+    "H<sub>2</sub>O(l)"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Zero is for elements, and only in the form that is standard at that temperature.",
+    "options": [
+     "Not right: iodine is a solid at 25 °C, so the gas is above zero.",
+     "Right: graphite is the reference form of carbon.",
+     "Not right: the standard state of oxygen is O<sub>2</sub>(g). Ozone is +142.7 kJ/mol.",
+     "Right: bromine is a liquid of Br<sub>2</sub> molecules at 25 °C and 1 bar.",
+     "Not right: it is a compound, at −285.8 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-14",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g) has Δ<i>H</i>° = −184.6 kJ. What is Δ<i>H</i>°<sub>f</sub> of HCl(g), in kJ/mol?",
+   "why": {
+    "correct": "The equation makes 2 mol. For 1 mol, $\\frac{-184.6}{2} = -92.3\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -184.6,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": -184.6,
+      "why": "That is for 2 mol of HCl. Formation is defined for 1 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-15",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Baking soda breaks down in a hot oven: 2NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O(g). Find Δ<i>H</i>° in kJ. Values of Δ<i>H</i>°<sub>f</sub> in kJ/mol: NaHCO<sub>3</sub>(s) −950.8, Na<sub>2</sub>CO<sub>3</sub>(s) −1130.7, CO<sub>2</sub>(g) −393.5, H<sub>2</sub>O(g) −241.8.",
+   "why": {
+    "correct": "Products: $-1130.7 - 393.5 - 241.8 = -1766.0\\ \\text{kJ}$. Reactants: $2(-950.8) = -1901.6\\ \\text{kJ}$. $\\Delta H^\\circ = -1766.0 + 1901.6 = +135.6\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -1130.7,
+        -393.5,
+        -241.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        -950.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -135.6,
+      "why": "Take products minus reactants. The reactants are lower, so the change is positive."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -1766,
+        950.8
+       ]
+      },
+      "why": "Two moles of NaHCO<sub>3</sub> break down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-16",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Yeast turns sugar into ethanol: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) → 2C<sub>2</sub>H<sub>5</sub>OH(l) + 2CO<sub>2</sub>(g). Find Δ<i>H</i>° in kJ. Values of Δ<i>H</i>°<sub>f</sub> in kJ/mol: glucose −1273.3, ethanol −277.6, CO<sub>2</sub>(g) −393.5.",
+   "why": {
+    "correct": "$2(-277.6) + 2(-393.5) = -1342.2$, and $-1342.2 - (-1273.3) = -68.9\\ \\text{kJ}$. That is why a large tank of fermenting juice has to be cooled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          -277.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          -393.5
+         ]
+        }
+       ]
+      },
+      -1273.3
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -277.6,
+        -393.5,
+        1273.3
+       ]
+      },
+      "why": "Both products have a coefficient of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-enthalpies-formation-17",
+   "unit": "thermochemistry",
+   "topic": "enthalpies-formation",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compound X has Δ<i>H</i>°<sub>f</sub> = +90 kJ/mol. Compound Y has Δ<i>H</i>°<sub>f</sub> = −90 kJ/mol. Complete the statement.",
+   "why": {
+    "correct": "The elements are the zero line. The sign says which side of it a compound is on."
+   },
+   "specific": {
+    "frame": "X lies ___ its elements in enthalpy. Breaking X down into its elements ___ heat. Breaking down Y ___ heat.",
+    "slots": {
+     "a": {
+      "label": "Position of X",
+      "options": [
+       "above",
+       "below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive value means that forming it takes energy in."
+      }
+     },
+     "b": {
+      "label": "Breaking down X",
+      "options": [
+       "releases",
+       "takes in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The reverse of forming X has Δ<i>H</i>° = −90 kJ/mol."
+      }
+     },
+     "c": {
+      "label": "Breaking down Y",
+      "options": [
+       "takes in",
+       "releases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The reverse of forming Y has Δ<i>H</i>° = +90 kJ/mol."
+      }
+     }
+    },
+    "model": "X lies above its elements in enthalpy. Breaking X down into its elements releases heat. Breaking down Y takes in heat."
+   }
+  }
+ ]
+}

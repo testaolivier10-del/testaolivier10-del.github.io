@@ -1,0 +1,72 @@
+{
+ "topic": "enthalpies-formation",
+ "hook": "A table with a few hundred numbers can give you the heat of many thousands of reactions, including ones nobody has ever run. The trick is to measure every compound from the same starting line.",
+ "prereq": [
+  {
+   "q": "Two known equations add up to a target. What is Δ<i>H</i> of the target?",
+   "options": [
+    "The sum of the two Δ<i>H</i> values",
+    "The larger of the two values",
+    "Their average"
+   ],
+   "correct": 0,
+   "why": "That is Hess's law.",
+   "review": "hess-law"
+  },
+  {
+   "q": "What do you do with Δ<i>H</i> when you triple an equation?",
+   "options": [
+    "Multiply it by 3",
+    "Leave it as it is",
+    "Change its sign"
+   ],
+   "correct": 0,
+   "why": "Δ<i>H</i> belongs to the amounts in the equation.",
+   "review": "enthalpy-reactions"
+  }
+ ],
+ "figure": {
+  "figure": "enthalpies-formation-levels",
+  "caption": "Each arrow is one enthalpy of formation. Most compounds lie below their elements."
+ },
+ "chain": [
+  {
+   "cause": "Elements in their standard states are set at zero",
+   "effect": "every compound gets one number, its Δ<i>H</i>°<sub>f</sub>"
+  },
+  {
+   "cause": "You imagine taking the reactants apart into elements",
+   "effect": "this costs minus the sum of their Δ<i>H</i>°<sub>f</sub> values"
+  },
+  {
+   "cause": "You imagine building the products from those elements",
+   "effect": "this adds the sum of their Δ<i>H</i>°<sub>f</sub> values"
+  },
+  {
+   "cause": "Enthalpy ignores the route",
+   "effect": "products minus reactants gives the real Δ<i>H</i>°"
+  }
+ ],
+ "ideas": [
+  "Δ<i>H</i>° = sum of Δ<i>H</i>°<sub>f</sub> (products) − sum of Δ<i>H</i>°<sub>f</sub> (reactants), each times its coefficient.",
+  "Δ<i>H</i>°<sub>f</sub> is for making exactly 1 mol from elements in their standard states.",
+  "Elements in their standard states count as 0: O<sub>2</sub>(g), Br<sub>2</sub>(l), C(graphite), Fe(s).",
+  "Check states. H<sub>2</sub>O(l) is −285.8 and H<sub>2</sub>O(g) is −241.8 kJ/mol.",
+  "You can run the formula backward to find a missing Δ<i>H</i>°<sub>f</sub> from a heat of burning."
+ ],
+ "misconception": {
+  "wrong": "Elements have no energy, because their enthalpy of formation is zero.",
+  "right": "Zero is a chosen starting line, like sea level. It says nothing about how much energy an element contains."
+ },
+ "check": [
+  "gch-enthalpies-formation-1",
+  "gch-enthalpies-formation-3",
+  "gch-enthalpies-formation-5",
+  "gch-enthalpies-formation-7",
+  "gch-enthalpies-formation-10",
+  "gch-enthalpies-formation-12",
+  "gch-enthalpies-formation-13",
+  "gch-enthalpies-formation-15"
+ ],
+ "summary": "Every compound is measured from its elements. To find the heat of any reaction, add up the values for the products, subtract those for the reactants, and use the coefficients. Elements in their standard states count as zero."
+}

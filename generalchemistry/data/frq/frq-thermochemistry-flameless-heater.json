@@ -1,0 +1,264 @@
+{
+ "id": "frq-thermochemistry-flameless-heater",
+ "type": "problem",
+ "points": 8,
+ "title": "A heater with no flame",
+ "units": [
+  "thermochemistry"
+ ],
+ "topics": [
+  "enthalpies-formation",
+  "enthalpy-reactions",
+  "calorimetry",
+  "energy-heat-work"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A flameless heater",
+  "source": "Enthalpies of formation from standard thermodynamic tables; the heater amounts are rounded for practice",
+  "text": "Some packaged field meals come with a pouch of magnesium powder. Adding salty water starts this reaction: Mg(s) + 2H<sub>2</sub>O(l) → Mg(OH)<sub>2</sub>(s) + H<sub>2</sub>(g).",
+  "table": {
+   "caption": "Enthalpies of formation at 25 °C",
+   "cols": [
+    "Substance",
+    "Δ<i>H</i>°<sub>f</sub> (kJ/mol)"
+   ],
+   "rows": [
+    [
+     "H<sub>2</sub>O(l)",
+     "−285.8"
+    ],
+    [
+     "Mg(OH)<sub>2</sub>(s)",
+     "−924.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate Δ<i>H</i>° for the reaction as written.",
+   "rubric": [
+    {
+     "point": "Uses products minus reactants, with 0 for Mg and H<sub>2</sub> and a factor of 2 for water.",
+     "accept": [
+      "−924.5 − 2(−285.8)"
+     ]
+    },
+    {
+     "point": "−352.9 kJ, with the sign.",
+     "accept": [
+      "−353 kJ"
+     ]
+    }
+   ],
+   "sample": "$\\Delta H^\\circ = [-924.5 + 0] - [0 + 2(-285.8)] = -924.5 + 571.6 = -352.9\\ \\text{kJ}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       -924.5,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         -285.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         -924.5,
+         285.8
+        ]
+       },
+       "why": "Two moles of water react, so its value counts twice."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The pouch holds 8.0 g of magnesium and more than enough water. How much heat is released?",
+   "rubric": [
+    {
+     "point": "0.33 mol of Mg.",
+     "accept": [
+      "8.0/24.31"
+     ]
+    },
+    {
+     "point": "About 116 kJ released.",
+     "accept": [
+      "120 kJ",
+      "their moles times their value from part a"
+     ]
+    }
+   ],
+   "sample": "$\\frac{8.0\\ \\text{g}}{24.31\\ \\text{g/mol}} = 0.329\\ \\text{mol}$. $0.329\\ \\text{mol} \\times 352.9\\ \\text{kJ/mol} = 116\\ \\text{kJ}$, or 120 kJ to two figures.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         8,
+         "Mg"
+        ]
+       },
+       352.9
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "value": 352.9,
+       "why": "That is for one mole of magnesium. The pouch holds about a third of a mole."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The meal has a mass of 230 g and a specific heat of 3.6 J/(g °C). Only 45% of the heat reaches it. By how many °C does it warm?",
+   "rubric": [
+    {
+     "point": "Takes 45% of the heat: about 52 kJ.",
+     "accept": [
+      "0.45 times the answer to part b"
+     ]
+    },
+    {
+     "point": "Divides by <i>mc</i>: about 63 °C.",
+     "accept": [
+      "60 to 65 °C"
+     ]
+    }
+   ],
+   "sample": "The meal gets $0.45 \\times 116\\ \\text{kJ} = 52.3\\ \\text{kJ}$. $\\Delta T = \\frac{52300\\ \\text{J}}{(230\\ \\text{g})(3.6\\ \\text{J/(g °C)})} = 63\\ \\text{°C}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.45,
+         1000,
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "moles",
+            "args": [
+             8,
+             "Mg"
+            ]
+           },
+           352.9
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         230,
+         3.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°C",
+     "units": [
+      "C"
+     ],
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000,
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "moles",
+              "args": [
+               8,
+               "Mg"
+              ]
+             },
+             352.9
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           230,
+           3.6
+          ]
+         }
+        ]
+       },
+       "why": "That uses all of the heat. Only 45% reaches the meal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The pouch is open to the air. Is Δ<i>U</i> for the reaction more negative or less negative than Δ<i>H</i>°? Explain with the sign of the work.",
+   "rubric": [
+    {
+     "point": "The hydrogen gas pushes back the air, so the system does work and <i>w</i> is negative.",
+     "accept": [
+      "moles of gas increase, so <i>P</i>Δ<i>V</i> is positive"
+     ]
+    },
+    {
+     "point": "Δ<i>U</i> = Δ<i>H</i>° − <i>P</i>Δ<i>V</i> is more negative, by about 2.5 kJ per mole.",
+     "accept": [
+      "Δ<i>U</i> = <i>q</i> + <i>w</i> with both terms negative"
+     ]
+    }
+   ],
+   "sample": "One mole of hydrogen gas forms and pushes back the air, so <i>w</i> is negative. Δ<i>U</i> = <i>q</i> + <i>w</i>, and <i>q</i> at constant pressure is Δ<i>H</i>°. Adding a negative <i>w</i> makes Δ<i>U</i> more negative than Δ<i>H</i>°, by about 2.5 kJ for each mole of hydrogen."
+  }
+ ]
+}
