@@ -42,8 +42,8 @@ slope and the picture in the same second, and the force, the ATP and the carrier
 - **The main control is the Add row**: ADP, rotenone, antimycin A, cyanide, oligomycin, DNP. A chamber cannot be un-poisoned,
   so additions only go in, and "Fresh mitochondria" starts a new one (rule 8: reset always there). The fuel switch
   (NADH / succinate) is the quiet second control.
-- **The oxygen trace** draws itself along the foot: O₂ left against time, with a dashed mark and a name at every addition and
-  the rate written at the pen. The chamber has already been running half a minute when the student arrives, so the line has a
+- **The oxygen trace** draws itself along the foot: O₂ left against time on an axis that holds the stretch on screen (both ends
+  numbered, at least 45 nmol apart), with a dashed mark and a name at every addition and the rate written at the pen. The chamber has already been running half a minute when the student arrives, so the line has a
   slope at first sight. ADP is a dose of 300 nmol and runs out, which gives the state 3 to state 4 step for free.
 - **The force panel** shows one number (mV) with the bar split into its charge part and its pH part, and the ATP rate under it.
   On a phone it becomes a slim strip; on a short screen it keeps to the right half and the Add row moves under the picture.
@@ -124,11 +124,13 @@ the sweep could not see because the scene is a canvas (see "Fixed in review").
   into "NADH". Where the matrix band is short it is now one line on its own plate, clear of the complexes' feet and of the fuel.
 - In a question on a narrow stage the force strip covered "Between the membranes"; the side labels now sit under the strip.
 
-**Not fixed, for the owner or a later pass (not blocking):** the live trace in Explore is drawn against the whole chamber of O₂
-(480 nmol) over 150 seconds, so the slope differences that are the point of a trace read weakly at a glance (state 4 drops about
-2 per cent of the panel in a minute, state 3 about 19). The rate is printed at the pen, the marks are named and the quiz traces
-(drawn stretch by stretch) are clear, so nothing is wrong or unreadable; but if the trace is revisited, a tighter O₂ axis or a
-per-stretch rate would make "which stretch is fastest" visible without reading.
+**The live trace now reads at a glance (second review pass, 2026-12-28).** It was drawn against the whole chamber (480 nmol
+over 150 s), so a slow stretch and a fast one looked almost alike. The O₂ axis now holds the stretch on screen instead, never
+less than 45 nmol, and follows the window gently so the line does not jump; both ends of the axis carry their real numbers and
+the axis is named "nmol O₂ left", so the height of the line still says how much O₂ is left and nothing shown is untrue. Within one
+screen the stretches keep their true relative slopes, so fuel only, ADP, ADP used up, oligomycin and DNP are told apart by slope
+alone, as on a real oxygen electrode. The rate at the pen and the named marks are unchanged; the rate now sits a row higher at
+the right edge so it never touches "time". A fresh chamber and reduced motion snap the axis instead of easing it.
 
 ## Open
 - No real phone, screen reader or students.

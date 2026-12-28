@@ -87,7 +87,7 @@
     }
     function reset(){
       var f = S.st.fuel; S.st = X.fresh(f); S.t = 0; S.o2Left = O2_FULL; S.adpLeft = 0; S.hist = []; S.marks = []; S.dead = false;
-      A.e = []; A.h = []; A.atp = []; A.w = [];
+      A.e = []; A.h = []; A.atp = []; A.w = []; trTop = null;
       Q = X.steady(S.st); warm(); changed(true); syncChips();
     }
     // the chamber has been running with its fuel for half a minute when the student arrives, so the line already has a slope
@@ -320,7 +320,7 @@
       shownDp += clamp(Q.dp - shownDp, -dt * 180, dt * 180);
       shownO2 += clamp(Q.o2 - shownO2, -dt * 160, dt * 160);
     }
-    function snapAnim(){ shownDp = Q.dp; shownO2 = Q.o2; }
+    function snapAnim(){ shownDp = Q.dp; shownO2 = Q.o2; trTop = null; }
 
     /* ---- the clock of the chamber: O2 is used up, ADP is spent */
     function stepChamber(dt){
@@ -510,15 +510,29 @@
       txt(c, mxx, y2 + 118, atpOn ? 'ATP ' + X.fmt(Q.atp) + '/min' : 'No ATP made', { s: 13.5, w: 900, halo: false, fg: atpOn ? P.atp : P.soft });
     }
     /* the oxygen trace of this chamber */
+    /* The O₂ axis of the live trace: it holds the stretch now on screen, never less than MIN_SPAN nmol, so the line always has
+       somewhere to fall and two stretches on the same screen keep their true relative slopes. Both ends are numbered, so the
+       height of the line still says how much O₂ is left. It follows the window gently, so the line does not jump. */
+    var MIN_SPAN = 45, trTop = null, trBot = null;
+    function winRange(t0){
+      var lo = S.o2Left, hi = S.o2Left;
+      S.hist.forEach(function(p){ if(p.t < t0 - 1) return; if(p.o2 < lo) lo = p.o2; if(p.o2 > hi) hi = p.o2; });
+      var span = Math.max(hi - lo, MIN_SPAN), mid = (hi + lo) / 2, top = mid + span * 0.62, bot = mid - span * 0.62;
+      if(top > O2_FULL){ bot -= top - O2_FULL; top = O2_FULL; }
+      if(bot < 0){ top = Math.min(O2_FULL, top - bot); bot = 0; }
+      top = Math.ceil(top / 5) * 5; bot = Math.max(0, Math.floor(bot / 5) * 5);
+      if(top - bot < MIN_SPAN) top = Math.min(O2_FULL, bot + MIN_SPAN);
+      if(trTop == null || K.reduced()){ trTop = top; trBot = bot; }
+      else { trTop += (top - trTop) * 0.08; trBot += (bot - trBot) * 0.08; }
+      return { top: top, bot: bot };
+    }
     function trace(c, data2){
       var nar = G.nar, x0 = nar ? 34 : 46, x1 = G.W - (nar ? 8 : 14), y0 = G.trT + (nar ? 16 : 20) + (data2 ? (nar ? 22 : 26) : 0), y1 = G.trT + G.trH - (nar ? 18 : 22), i;
       var pr = data2 || null, lets = 'ABCDEFG';
       c.save(); rr(c, nar ? 4 : 8, G.trT + 2, G.W - (nar ? 8 : 16), G.trH - 6, nar ? 10 : 13); c.fillStyle = P.panel; c.globalAlpha = 0.96; c.fill(); c.globalAlpha = 1; c.lineWidth = 1.5; c.strokeStyle = P.pS; c.stroke(); c.restore();
       if(!pr){ // a question's trace draws its own axis, once its key is laid out
         c.lineWidth = 1.6; c.strokeStyle = P.tick; c.beginPath(); c.moveTo(x0, y0 - 4); c.lineTo(x0, y1); c.lineTo(x1, y1); c.stroke();
-        txt(c, x0 - 4, y0, 'O₂', { al: 'right', s: nar ? 10.5 : 12, w: 800, halo: false, fg: P.soft });
-      }
-      txt(c, x0 - 4, y1 - 2, '0', { al: 'right', s: nar ? 10.5 : 12, w: 700, halo: false, fg: P.soft });
+      } else txt(c, x0 - 4, y1 - 2, '0', { al: 'right', s: nar ? 10.5 : 12, w: 700, halo: false, fg: P.soft });
       txt(c, x1, y1 + (nar ? 9 : 11), 'time', { al: 'right', s: nar ? 10.5 : 12, w: 700, halo: false, fg: P.soft, bl: 'alphabetic' });
       if(pr){ // a trace given by a question: equal stretches, one per addition, with what each one is under the title
         var fs2 = nar ? 11.5 : 13, gapX = nar ? 12 : 18, lines = [[]], lw = 0;
@@ -543,8 +557,14 @@
         });
         return;
       }
-      // the live trace: O2 left against time, the last WIN seconds
-      var t1 = Math.max(S.t, WIN * 0.35), t0 = Math.max(0, t1 - WIN), xt = function(t){ return mix(x0, x1, clamp((t - t0) / (t1 - t0), 0, 1)); }, yv = function(v){ return mix(y1, y0, clamp(v / O2_FULL, 0, 1)); };
+      // the live trace: O2 left against time, the last WIN seconds. The axis follows the stretch on screen (never the whole
+      // chamber), so a slow stretch and a fast one differ as plainly as they do on a real oxygen trace; both ends are numbered.
+      var t1 = Math.max(S.t, WIN * 0.35), t0 = Math.max(0, t1 - WIN), xt = function(t){ return mix(x0, x1, clamp((t - t0) / (t1 - t0), 0, 1)); };
+      winRange(t0);
+      var yv = function(v){ return mix(y1, y0, clamp((v - trBot) / Math.max(1, trTop - trBot), 0, 1)); };
+      txt(c, x0 - 4, y0, String(Math.round(trTop)), { al: 'right', s: nar ? 10.5 : 12, w: 700, halo: false, fg: P.soft });
+      txt(c, x0 - 4, y1 - 2, String(Math.round(trBot)), { al: 'right', s: nar ? 10.5 : 12, w: 700, halo: false, fg: P.soft });
+      txt(c, x0 + (nar ? 2 : 4), G.trT + (nar ? 11 : 13), 'nmol O₂ left', { al: 'left', s: nar ? 10.5 : 12, w: 800, halo: false, fg: P.soft });
       c.lineWidth = nar ? 2.2 : 2.8; c.strokeStyle = P.trace; c.lineJoin = 'round'; c.beginPath();
       var started = false;
       S.hist.forEach(function(p){ if(p.t < t0 - 1) return; var px = xt(p.t), py = yv(p.o2); if(!started){ c.moveTo(px, py); started = true; } else c.lineTo(px, py); });
@@ -564,7 +584,7 @@
       var rx = xt(S.t), ry = yv(S.o2Left);
       ball(c, rx, ry, nar ? 3.6 : 4.4, '#fff', P.trace, P.trace, 1.2);
       var lab = S.dead ? 'O₂ used up' : X.fmt(shownO2) + ' nmol O₂/min', right = rx > x0 + (x1 - x0) * 0.45;
-      txt(c, right ? rx - 6 : rx + 7, clamp(ry + (nar ? 13 : 15), y0 + 8, y1 - 6), lab, { al: right ? 'right' : 'left', s: nar ? 11 : 13, w: 900, fg: S.dead ? P.block : P.trace });
+      txt(c, right ? rx - 6 : rx + 7, clamp(ry + (nar ? 13 : 15), y0 + 8, y1 - (right ? (nar ? 13 : 16) : 6)), lab, { al: right ? 'right' : 'left', s: nar ? 11 : 13, w: 900, fg: S.dead ? P.block : P.trace });
     }
 
     /* ---- the words under the picture */
