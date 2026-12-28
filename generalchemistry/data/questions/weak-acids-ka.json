@@ -708,6 +708,78 @@
    "id": "gch-weak-acids-ka-15",
    "unit": "acids-bases",
    "topic": "weak-acids-ka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You need 500 mL of formic acid (46.03 g/mol, <i>K</i><sub>a</sub> = 1.8 × 10<sup>−4</sup>) with a pH of 2.50. How many grams do you weigh out?",
+   "why": {
+    "correct": "$x = 10^{-2.50} = 3.16 \\times 10^{-3}\\ \\text{M}$. $C = x + \\frac{x^2}{K_a} = 0.0032 + 0.0556 = 0.0587\\ \\text{M}$. $0.500\\ \\text{L} \\times 0.0587\\ \\text{M} \\times 46.03\\ \\text{g/mol} = 1.35\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      46.03,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.5
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "hFromPh",
+             "args": [
+              2.5
+             ]
+            },
+            2
+           ]
+          },
+          0.00018
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        46.03,
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.5
+         ]
+        }
+       ]
+      },
+      "why": "That amount would do for a strong acid. Only about 5% of the formic acid ionizes, so you need far more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-acids-ka-16",
+   "unit": "acids-bases",
+   "topic": "weak-acids-ka",
    "type": "specific",
    "practice": "1",
    "level": "apply",
@@ -757,7 +829,7 @@
    }
   },
   {
-   "id": "gch-weak-acids-ka-16",
+   "id": "gch-weak-acids-ka-17",
    "unit": "acids-bases",
    "topic": "weak-acids-ka",
    "type": "multi",
