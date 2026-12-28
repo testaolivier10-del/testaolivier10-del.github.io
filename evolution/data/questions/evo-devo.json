@@ -469,9 +469,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "In a snake embryo, a new body segment is cut off every 60 minutes for 13 days. In a mouse embryo it is every 120 minutes for 5.4 days. How many times as many segments does the snake form?",
+   "q": "In a snake embryo, a new body segment is cut off every 100 minutes for 21.9 days. In a mouse embryo it is every 120 minutes for 5.4 days. How many times as many segments does the snake form?",
    "why": {
-    "correct": "Snake: $\\frac{13 \\times 24}{1} = 312$. Mouse: $\\frac{5.4 \\times 24}{2} = 65$. The ratio is $\\frac{312}{65} = 4.8$."
+    "correct": "A day has 1,440 minutes. Snake: $\\frac{21.9 \\times 1440}{100} = 315$. Mouse: $\\frac{5.4 \\times 1440}{120} = 65$. The ratio is $\\frac{315}{65} = 4.9$."
    },
    "numeric": {
     "from": {
@@ -483,11 +483,11 @@
         {
          "fn": "mul",
          "args": [
-          13,
-          24
+          21.9,
+          1440
          ]
         },
-        1
+        100
        ]
       },
       {
@@ -497,10 +497,10 @@
          "fn": "mul",
          "args": [
           5.4,
-          24
+          1440
          ]
         },
-        2
+        120
        ]
       }
      ]
@@ -512,15 +512,21 @@
       "from": {
        "fn": "div",
        "args": [
-        13,
+        21.9,
         5.4
        ]
       },
-      "why": "That compares the time alone. The snake also cuts segments off twice as fast."
+      "why": "That compares the time alone. The snake also cuts segments off a little faster."
      },
      {
-      "value": 2,
-      "why": "That compares the speed alone. The snake also goes on for longer."
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        100
+       ]
+      },
+      "why": "That compares the speed alone. The snake also goes on for much longer."
      }
     ]
    }
@@ -616,7 +622,7 @@
     "options": [
      "Snakes do not have hundreds of new rib genes.",
      "Ribs belong to vertebrae and are not changed legs.",
-     "Right: segments are cut off faster in the embryo, and the region that builds ribs is longer.",
+     "Right: segments are cut off fast for the pace at which the embryo grows, and the region that builds ribs is longer.",
      "The number is set in the embryo."
     ]
    }

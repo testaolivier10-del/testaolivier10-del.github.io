@@ -50,6 +50,9 @@
 - `human-variation` and `recent-human-evolution`: read both for tone (race as a social category, polygenic scores, skin color).
 - `recent-human-evolution`: TYK2 frequencies come from the 2024 preprint. Check them against Akbari and others, Nature 2026.
 - `archaic-admixture`: check the 2026 claims (unknown African group) again before each school year. This field moves fast.
+- Review 2026-12-28: the web search limit ran out, so no data set or written problem of these three chapters was searched for lookalikes.
+- Review: keys that rest on values the reviewer could not open: Hanifin 2008, Pfennig 2001, Grant 2006, GBD 2024, Red List July 2026, Long 2025.
+- `genus-homo`: Yunxian has two conflicting ages (2025: 1 million, 2026: 1.77 million). Watch for a reply.
 
 ## General Chemistry: acids and bases, buffers, free energy (2026-12-28)
 - Values typed from memory are listed under "Sources" in the three self reports. Check first: `Kf` of the silver thiosulfate complex, Ksp of
