@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "covalent-electronegativity-s1": {
+   "kind": "visual",
+   "title": "Two curves, two bonds",
+   "text": "The graph shows how the energy changes as two hydrogen atoms, or two chlorine atoms, come together. Zero is two separate atoms.",
+   "source": "Curves computed from measured bond lengths and bond energies (Morse function)",
+   "figure": "covalent-electronegativity-curves"
+  },
+  "covalent-electronegativity-s2": {
+   "kind": "quantitative",
+   "title": "Bonds inside an anesthetic",
+   "text": "Isoflurane, C<sub>3</sub>H<sub>2</sub>ClF<sub>5</sub>O, keeps patients asleep during surgery. Its bonds join these pairs of atoms. The numbers are Pauling electronegativities.",
+   "source": "Pauling electronegativities, standard table",
+   "table": {
+    "caption": "Electronegativities of the bonded atoms",
+    "cols": [
+     "Bond",
+     "First atom",
+     "Second atom"
+    ],
+    "rows": [
+     [
+      "C–F",
+      "2.55",
+      "3.98"
+     ],
+     [
+      "C–Cl",
+      "2.55",
+      "3.16"
+     ],
+     [
+      "C–O",
+      "2.55",
+      "3.44"
+     ],
+     [
+      "C–H",
+      "2.55",
+      "2.20"
+     ],
+     [
+      "C–C",
+      "2.55",
+      "2.55"
+     ]
+    ]
+   }
+  },
+  "covalent-electronegativity-s3": {
+   "kind": "quantitative",
+   "title": "Where the rule of thumb breaks",
+   "text": "A common guide says: a difference under about 0.4 is nonpolar, 0.4 to about 1.8 is polar covalent, and above that is ionic. Here are four compounds with their measured behavior.",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Four compounds",
+    "cols": [
+     "Compound",
+     "Difference in electronegativity",
+     "State at 25 °C",
+     "Does the melt conduct?"
+    ],
+    "rows": [
+     [
+      "HF",
+      "1.78",
+      "gas (just above its boiling point)",
+      "no"
+     ],
+     [
+      "LiI",
+      "1.68",
+      "solid, melts at 469 °C",
+      "yes"
+     ],
+     [
+      "SnCl<sub>4</sub>",
+      "1.20",
+      "liquid",
+      "no"
+     ],
+     [
+      "CsBr",
+      "2.17",
+      "solid, melts at 636 °C",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-covalent-electronegativity-1",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the bond length in Cl<sub>2</sub>?",
+   "stimulus": "covalent-electronegativity-s1",
+   "options": [
+    "About 100 pm",
+    "About 74 pm",
+    "About 400 pm",
+    "About 200 pm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The bond length is the distance with the lowest energy.",
+    "options": [
+     "At that distance two chlorine nuclei repel strongly, and the energy is off the top of the graph.",
+     "That is the bond length in H<sub>2</sub>.",
+     "There the atoms hardly attract each other yet.",
+     "Right: the lowest point of the curve lies there."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-2",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in kJ, does it take to go from the bottom of the H<sub>2</sub> curve (−458 kJ/mol) to separate atoms, for 0.350 mol of H<sub>2</sub>?",
+   "stimulus": "covalent-electronegativity-s1",
+   "why": {
+    "correct": "From −458 up to 0 is 458 kJ for each mole. $0.350 \\times 458 = 160\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.35,
+      458
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 458,
+      "why": "That is for a full mole. You have 0.350 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-3",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the energy shoot up when the atoms come closer than the bond length?",
+   "stimulus": "covalent-electronegativity-s1",
+   "options": [
+    "The electrons leave the bond and move to the outside",
+    "The two atoms run out of electrons that they can share",
+    "The attraction between the atoms and the air increases",
+    "The two nuclei repel each other strongly at short distance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both effects are Coulomb's law: attraction wins at first, then repulsion.",
+    "options": [
+     "The electrons stay near both nuclei. The repulsion between nuclei takes over.",
+     "The number of electrons does not change with distance.",
+     "The curve describes two atoms alone.",
+     "Right: they are no longer well screened by the electrons between them."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-4",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the two bonds agrees with the graph?",
+   "stimulus": "covalent-electronegativity-s1",
+   "options": [
+    "The bond in H<sub>2</sub> is shorter and takes more energy to break",
+    "The bond in Cl<sub>2</sub> is longer and takes more energy to break",
+    "The bond in H<sub>2</sub> is shorter and takes less energy to break",
+    "The two bonds are equal, since both share one electron pair"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Depth gives the energy. Position gives the length.",
+    "options": [
+     "Right: its lowest point lies farther left and deeper.",
+     "It is longer, but its well is only about half as deep.",
+     "It is shorter, and its well is deeper.",
+     "Both share one pair, but the atoms differ in size."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-5",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the difference in electronegativity for the C–F bond?",
+   "stimulus": "covalent-electronegativity-s2",
+   "why": {
+    "correct": "$3.98 - 2.55 = 1.43$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.98,
+      2.55
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3.98,
+        2.55
+       ]
+      },
+      "why": "Subtract. The polarity depends on the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-6",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list puts the bonds in order from least to most polar?",
+   "stimulus": "covalent-electronegativity-s2",
+   "options": [
+    "C–C, C–H, C–Cl, C–O, C–F",
+    "C–H, C–C, C–Cl, C–O, C–F",
+    "C–C, C–H, C–O, C–Cl, C–F",
+    "C–F, C–O, C–Cl, C–H, C–C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Subtract for each pair, ignoring the sign, and sort.",
+    "options": [
+     "Right: the differences are 0, 0.35, 0.61, 0.89 and 1.43.",
+     "C–C has a difference of zero, so it comes first.",
+     "C–O differs by 0.89 and C–Cl by 0.61.",
+     "That runs from most to least polar."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-7",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which bond does the carbon atom carry a partial negative charge?",
+   "stimulus": "covalent-electronegativity-s2",
+   "options": [
+    "C–H",
+    "C–F",
+    "C–O",
+    "C–Cl"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The atom with the higher electronegativity gets δ−.",
+    "options": [
+     "Right: carbon is a little more electronegative than hydrogen.",
+     "Fluorine is far more electronegative, so carbon is δ+.",
+     "Oxygen pulls harder than carbon, so carbon is δ+.",
+     "Chlorine pulls harder than carbon, so carbon is δ+."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-8",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One carbon in isoflurane is bonded to three fluorine atoms, another to three atoms: H, Cl and O (plus the first carbon). Which carbon has the larger positive partial charge?",
+   "stimulus": "covalent-electronegativity-s2",
+   "options": [
+    "The one with H, Cl and O",
+    "They are equal, since both have four bonds",
+    "Neither, since carbon shares its electrons",
+    "The one with three fluorines"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Add up the pulls of all the partners.",
+    "options": [
+     "Those three pull less: the differences are smaller, and H gives a little back.",
+     "The number of bonds is equal, but the partners differ.",
+     "Sharing is unequal here, so partial charges appear.",
+     "Right: three strong pulls take more electron density away."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-9",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which compound is ionic although the guide would call it polar covalent?",
+   "stimulus": "covalent-electronegativity-s3",
+   "options": [
+    "HF",
+    "SnCl<sub>4</sub>",
+    "CsBr",
+    "LiI"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trust the measured behavior over the cutoff.",
+    "options": [
+     "It is a gas of molecules, and its melt does not conduct.",
+     "It is a liquid made of molecules, although tin is a metal.",
+     "It is ionic, and the guide says so too.",
+     "Right: a high melting point and a melt that conducts are signs of ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-10",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tin is a metal and chlorine is a nonmetal. What do the data say about SnCl<sub>4</sub>?",
+   "stimulus": "covalent-electronegativity-s3",
+   "options": [
+    "It is an ionic solid that happens to have melted",
+    "It is made of molecules with nonpolar bonds",
+    "It is a mixture of tin and chlorine, not a compound",
+    "It is made of molecules with polar covalent bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Metal plus nonmetal is ionic\" is a good first guess, not a law.",
+    "options": [
+     "A melted ionic solid would conduct.",
+     "A difference of 1.20 gives a clearly polar bond.",
+     "It has a fixed formula and its own properties.",
+     "Right: a liquid that does not conduct has no free ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-11",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "HF and LiI have nearly the same difference. What is the best lesson to draw?",
+   "stimulus": "covalent-electronegativity-s3",
+   "options": [
+    "Electronegativity has no use in telling how a compound will behave",
+    "The value for HF is probably wrong, since its bond has to be ionic",
+    "A compound of two nonmetals becomes ionic when its difference is large",
+    "The difference shows how unequal the sharing is, with no sharp line at ionic"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bonds run from equal sharing to nearly complete transfer.",
+    "options": [
+     "It still ranks bonds well: CsBr is ionic and C–H is almost nonpolar.",
+     "Other scales also give H and F a large difference. HF is still a molecule.",
+     "HF has a large difference for two nonmetals, and it is made of molecules.",
+     "Right: other factors, such as the size of the ions and the lattice, matter too."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-12",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds the two atoms together in a covalent bond?",
+   "options": [
+    "One atom gives an electron to the other and they attract",
+    "The two nuclei attract each other across the gap",
+    "The electrons of one atom attract those of the other",
+    "Both nuclei attract the shared electrons between them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shared electrons lower the energy because they feel two nuclei.",
+    "options": [
+     "That describes ions.",
+     "Nuclei are both positive, so they repel.",
+     "Electrons repel each other.",
+     "Right: each electron in the middle is pulled by two nuclei."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-13",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs have the more electronegative atom written first? Select all that apply.",
+   "options": [
+    "Mg, Al",
+    "Br, Cl",
+    "O, S",
+    "N, C",
+    "Si, P"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Up and to the right means a stronger pull. Fluorine is at the top.",
+    "options": [
+     "Not right: aluminum lies to the right of magnesium.",
+     "Not right: chlorine is above bromine in group 17.",
+     "Right: electronegativity falls going down a group.",
+     "Right: it rises across a period.",
+     "Not right: phosphorus lies to the right of silicon."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-14",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement compares electronegativity and electron affinity correctly? Select all that apply.",
+   "options": [
+    "Both are energies measured in kJ/mol for atoms in the gas state",
+    "Electronegativity describes an atom inside a bond, and electron affinity describes a separate gas atom",
+    "Electronegativity describes a gain of a full electron, as electron affinity does",
+    "Chlorine has the highest value of both quantities in the periodic table"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "They follow similar trends, but they answer different questions.",
+    "options": [
+     "Not right: electronegativity on the Pauling scale has no unit.",
+     "Right: one is a relative scale, the other a measured energy.",
+     "Not right: it describes the pull on shared electrons.",
+     "Not right: fluorine has the highest electronegativity."
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-15",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The HCl molecule has an electron density that puts a charge of about 0.18 of an electron charge on each end. Write the setup for the energy, in kJ/mol, of attraction between charges of +0.18 and −0.18 that are 127 pm apart. Use $E = \\frac{138{,}900\\ Q_1 Q_2}{d}$ in kJ/mol.",
+   "why": {
+    "correct": "$\\frac{138{,}900 \\times 0.18 \\times (-0.18)}{127} = -35.4\\ \\text{kJ/mol}$. The bond energy is 431 kJ/mol, so sharing does most of the work in HCl."
+   },
+   "setup": {
+    "answer": "138900 * 0.18 * (-0.18) / 127",
+    "mistakes": [
+     {
+      "expr": "138900 * 0.18 / 127",
+      "why": "Both charges belong in the product: 0.18 times −0.18."
+     },
+     {
+      "expr": "138900 * 1 * (-1) / 127",
+      "why": "That treats HCl as H<sup>+</sup> and Cl<sup>−</sup>. The charges are only partial."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         138900,
+         0.18,
+         -0.18
+        ]
+       },
+       127
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02,
+     "units": [
+      "kJ/mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-16",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Put one electron exactly halfway between two protons that are 74 pm apart. Coulomb energies go as $\\frac{Q_1 Q_2}{d}$. How many times as large is the total attraction of the electron to both protons as the repulsion between the protons?",
+   "why": {
+    "correct": "Attraction: two terms, each $\\frac{1}{37}$, so $\\frac{2}{37}$. Repulsion: $\\frac{1}{74}$. Ratio: $\\frac{2/37}{1/74} = 4$. That is why an electron in the middle holds the nuclei together."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        37
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        74
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The electron is only 37 pm from each proton, half the distance between the protons."
+     },
+     {
+      "value": 1,
+      "why": "Count both protons, and use half the distance for each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-covalent-electronegativity-17",
+   "unit": "chemical-bonding",
+   "topic": "covalent-electronegativity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In sodium hydride, NaH, the values are 0.93 for Na and 2.20 for H. Which atom carries the negative charge?",
+   "options": [
+    "Hydrogen, which exists there as the ion H<sup>−</sup>",
+    "Sodium, because hydrogen has to form H<sup>+</sup>",
+    "Sodium, because it has more electrons in total",
+    "Neither, because hydrogen is a nonmetal and shares"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The oxidation number of H in metal hydrides is −1 for this reason.",
+    "options": [
+     "Right: it is the more electronegative of the two.",
+     "Hydrogen is positive with nonmetals. Beside an active metal it is negative.",
+     "The pull on the bonding electrons matters, not the total number.",
+     "A difference of 1.27 with an active metal gives strong transfer."
+    ]
+   }
+  }
+ ]
+}
