@@ -1,0 +1,401 @@
+{
+ "id": "frq-temperature-heat-snow-shelter",
+ "type": "problem",
+ "points": 9,
+ "title": "A night in a snow shelter",
+ "units": [
+  "temperature-heat"
+ ],
+ "topics": [
+  "heat-transfer",
+  "specific-heat-calorimetry",
+  "phase-changes-latent-heat",
+  "ideal-gas-kinetic-theory"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A night in a snow shelter",
+  "invented": true,
+  "text": "Two hikers build a snow shelter for the night. Inside, the snow wall is at −2 °C. Outside it is at −26 °C. The air inside is kept near +2 °C by the bodies of the hikers and a candle. Use 2090 J/(kg·°C) for ice, 3.34 × 10⁵ J/kg to melt it, 4186 J/(kg·°C) for water and R = 8.31 J/(mol·K).",
+  "table": {
+   "caption": "A night in a snow shelter (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Area of the wall",
+     "9.0 m²"
+    ],
+    [
+     "Thickness of the snow",
+     "0.30 m"
+    ],
+    [
+     "Thermal conductivity of packed snow",
+     "0.25 W/(m·K)"
+    ],
+    [
+     "Thermal power of each hiker at rest",
+     "95 W"
+    ],
+    [
+     "Volume of air inside",
+     "3.2 m³"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the rate at which heat is conducted through the snow wall.",
+   "rubric": [
+    {
+     "point": "Uses $P = \\frac{kA\\Delta T}{d}$ with $\\Delta T = 24\\text{ K}$.",
+     "accept": [
+      "the difference from −2 to −26 °C"
+     ]
+    },
+    {
+     "point": "180 W.",
+     "accept": [
+      "any value from 175 to 185 W"
+     ]
+    }
+   ],
+   "sample": "The two faces differ by $-2 - (-26) = 24\\text{ K}$. $P = \\frac{kA\\Delta T}{d} = \\frac{(0.25\\text{ W/(m·K)})(9.0\\text{ m}^2)(24\\text{ K})}{0.30\\text{ m}} = 180\\text{ W}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.25,
+           9.0
+          ]
+         },
+         24
+        ]
+       },
+       0.3
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.25,
+             9.0
+            ]
+           },
+           28
+          ]
+         },
+         0.3
+        ]
+       },
+       "why": "The wall itself goes from −2 to −26 °C. The +2 °C belongs to the air."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Can the two hikers alone make up for this loss? How thick would the wall have to be if just one of them were inside?",
+   "rubric": [
+    {
+     "point": "Yes: $2(95\\text{ W}) = 190\\text{ W}$ is a little more than 180 W.",
+     "accept": [
+      "190 W > 180 W"
+     ]
+    },
+    {
+     "point": "$d = \\frac{kA\\Delta T}{P} = 0.57\\text{ m}$ for 95 W.",
+     "accept": [
+      "any value from 0.55 to 0.59 m"
+     ]
+    }
+   ],
+   "sample": "Together they give $190\\text{ W}$, slightly more than the 180 W that is lost. For one hiker, the loss must be 95 W: $d = \\frac{(0.25)(9.0)(24)}{95}\\text{ m} = 0.57\\text{ m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.25,
+           9.0
+          ]
+         },
+         24
+        ]
+       },
+       95
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.3,
+           95
+          ]
+         },
+         180
+        ]
+       },
+       "why": "A smaller loss calls for a thicker wall, so the ratio must be above 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "For breakfast the hikers melt 1.2 kg of snow at −26 °C and warm the water to 40 °C. Find the energy they need.",
+   "rubric": [
+    {
+     "point": "Three steps: $(1.2)(2090)(26) = 65\\text{ kJ}$, $(1.2)(334) = 401\\text{ kJ}$, $(1.2)(4186)(40) = 201\\text{ kJ}$.",
+     "accept": [
+      "at least two of the three terms correct"
+     ]
+    },
+    {
+     "point": "Sum: 667 kJ.",
+     "accept": [
+      "any value from 655 to 680 kJ"
+     ]
+    }
+   ],
+   "sample": "Warm the snow to 0 °C: $(1.2\\text{ kg})(2090\\text{ J/(kg·°C)})(26\\text{ °C}) = 65\\text{ kJ}$. Melt it: $(1.2\\text{ kg})(334\\text{ kJ/kg}) = 401\\text{ kJ}$. Warm the water: $(1.2\\text{ kg})(4186\\text{ J/(kg·°C)})(40\\text{ °C}) = 201\\text{ kJ}$. The sum is 667 kJ.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               1.2,
+               2090
+              ]
+             },
+             26
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             1.2,
+             334000.0
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.2,
+             4186
+            ]
+           },
+           40
+          ]
+         }
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               1.2,
+               2090
+              ]
+             },
+             26
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               1.2,
+               4186
+              ]
+             },
+             40
+            ]
+           }
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "The energy to melt the snow is missing, and it is the largest part."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The entrance is closed while the air inside is at −26 °C and 9.0 × 10⁴ Pa. It then warms to +2 °C. The shelter leaks a little, so the pressure stays the same. What percent of the air leaves?",
+   "rubric": [
+    {
+     "point": "At constant P and V, $n$ goes as $\\frac{1}{T}$ in kelvins: $\\frac{247}{275} = 0.898$.",
+     "accept": [
+      "calculates both amounts with PV = nRT"
+     ]
+    },
+    {
+     "point": "About 10% leaves.",
+     "accept": [
+      "any value from 9.5 to 10.7%"
+     ]
+    }
+   ],
+   "sample": "$n = \\frac{PV}{RT}$. With $P$ and $V$ fixed, the amount goes as $\\frac{1}{T}$: $\\frac{247\\text{ K}}{275\\text{ K}} = 0.898$. So 89.8% stays and 10.2% leaves.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           247.15,
+           275.15
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             275.15,
+             247.15
+            ]
+           },
+           1
+          ]
+         }
+        ]
+       },
+       "why": "Compare with the amount at the start: the share that is left is 247/275."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A hiker suggests hanging a thin shiny foil on the inside of the wall, with a gap of air behind it. Explain two ways in which this lowers the loss of heat.",
+   "rubric": [
+    {
+     "point": "The foil has a low emissivity: it reflects the radiation of the bodies and radiates little to the wall. The trapped air conducts badly, which adds a thermal resistance.",
+     "accept": [
+      "one point for both reasons, radiation and trapped air"
+     ]
+    }
+   ],
+   "sample": "Shiny foil reflects most of the thermal radiation that comes from the bodies, and it radiates little itself, since its emissivity is low. The still air behind it is a poor conductor, so it adds a thermal resistance in line with the snow."
+  }
+ ]
+}
