@@ -3670,6 +3670,61 @@
    ]
   },
   {
+   "id": "mass-density",
+   "term": "density (mass per volume)",
+   "aliases": [],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": []
+  },
+  {
+   "id": "specific-gravity",
+   "term": "specific gravity",
+   "aliases": [
+    "relative density"
+   ],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": [
+    "mass-density"
+   ]
+  },
+  {
+   "id": "fluid-state",
+   "term": "fluid (liquid or gas)",
+   "aliases": [],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": []
+  },
+  {
+   "id": "pressure-mechanics",
+   "term": "pressure (force per area)",
+   "aliases": [],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": [
+    "pascal-unit"
+   ]
+  },
+  {
+   "id": "hydrostatic-pressure",
+   "term": "hydrostatic pressure",
+   "aliases": [],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": [
+    "pressure-mechanics",
+    "mass-density"
+   ]
+  },
+  {
+   "id": "atmosphere-unit",
+   "term": "atmosphere (unit)",
+   "aliases": [
+    "atm"
+   ],
+   "taughtIn": "density-pressure-depth",
+   "dependsOn": [
+    "pressure-mechanics"
+   ]
+  },
+  {
    "id": "oscillation",
    "term": "oscillation",
    "aliases": [
