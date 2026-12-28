@@ -30,11 +30,11 @@ test('the map is the clash test: 6,000 pairs against atoms turned as whole plate
   for (const k of ['A', 'G', 'P']) for (let i = -180; i <= 180; i += 5) { assert.equal(X.open(k, -180, i), X.open(k, 180, i)); assert.equal(X.open(k, i, -180), X.open(k, i, 180)); }
 });
 
-test('it agrees with the map in the notes: same areas, nearly the same shares', () => {
+test('the map and the shares in the notes and the question set come from this model', () => {
   const svg = read('figures/ramachandran-map.svg'), paths = [...svg.matchAll(/ d="(M[^"]+z)"/g)].map(m => m[1]).filter(d => /^M[\d.]+ [\d.]+h[\d.]+v1\.88/.test(d)); assert.equal(paths.length, 2);
-  [['A', 44, 0.06], ['G', 236, 0.03]].forEach(([k, x0, most], j) => { const on = new Set(), c = 156 / 90; for (const m of paths[j].matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)v/g)) for (let i = 0, a = Math.round((m[1] - x0) / c), b = Math.round((m[2] - 56) / c); i < Math.round(m[3] / c); i++) on.add(b * 90 + a + i);
+  [['A', 44, 0], ['G', 236, 0]].forEach(([k, x0, most], j) => { const on = new Set(), c = 156 / 90; for (const m of paths[j].matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)v/g)) for (let i = 0, a = Math.round((m[1] - x0) / c), b = Math.round((m[2] - 56) / c); i < Math.round(m[3] / c); i++) on.add(b * 90 + a + i);
     let diff = 0; for (let b = 0; b < 90; b++) for (let a = 0; a < 90; a++) if (X.open(k, -178 + 4 * a, 178 - 4 * b) !== on.has(b * 90 + a)) diff++; assert.ok(diff / 8100 <= most, `${k}: ${diff} of 8100 cells differ`); });
-  near(X.share('A'), 32, 2); near(X.share('G'), 64, 3); assert.ok(X.share('P') < X.share('A') / 3);
+  const say = read('data/notes/ramachandran.html'), set = JSON.parse(read('data/questions/ramachandran.json')).stimuli['ramachandran-s3'].table.rows, A = X.share('A').toFixed(0), G = X.share('G').toFixed(0); assert.ok(say.includes(`about ${A}% of the map to alanine`) && say.includes(`about ${G}% of the map is open to it`)); assert.deepEqual(set.slice(0, 2).map(r => r[1]), [G, A]); assert.ok(X.share('P') < X.share('A') / 3);
   for (const [k, f, s, v] of [['A', -60, -45, true], ['A', -120, 130, true], ['A', 60, 45, true], ['A', 70, -60, false], ['G', 85, 10, true], ['A', 85, 10, false], ['P', -65, -40, true], ['P', -65, 145, true], ['P', -120, 130, false], ['A', 0, 0, false], ['G', 0, 0, false]]) assert.equal(X.open(k, f, s), v, `${k} ${f} ${s}`);
   let a = 0, b = 0; for (let f = -180; f <= 180; f++) if (X.closes(f)) { a = a || f; b = f; } near((a + b) / 2, -65, 8, 'proline ring'); 
 });

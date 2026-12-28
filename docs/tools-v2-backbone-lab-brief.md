@@ -1,13 +1,13 @@
 # Tools v2: Biochemistry Backbone Lab (brief and build notes)
 
 Status file for `biochemistry/tools/backbone-lab.html` (Chapter 3, topic ramachandran, also secondary-structure; Premium).
-Standard: `docs/tools-v2-standard.md`. Neighbour: Peptide Charge Lab (same frame). Built 2026-12-27; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Neighbour: Peptide Charge Lab (same frame). Built 2026-12-27; reviewed 2026-12-28: PASS.
 
 ## The one main idea
 **Two angles set the backbone, clashes rule most pairs out, and repeating one pair makes a helix or a strand.**
 
 **Why students struggle:** they recognise helices and sheets, but their drawings show the hydrogen bonding is not understood (Harle and Towns
-2013, BAMBED 41:369, from the plan; not reopened here). We found no study on φ and ψ themselves. Two we opened do not cover them: a BioMolViz
+2013, BAMBED 41:369; read in full by the reviewer, see below). We found no study on φ and ψ themselves. Two we opened do not cover them: a BioMolViz
 abstract (par.nsf.gov 10341487) and a 2025 bioRxiv preprint on protein misconceptions (2025.06.05.657987; read through a summary).
 
 ## Rule 10: the best existing tools
@@ -48,8 +48,8 @@ The map, the glow or the angles are hidden until answered, as each needs. `?seed
 
 ## Model and accuracy
 - Atoms from average bond lengths and angles (Engh and Huber 1991, rounded); N-Cα-C is 110°. Peptide groups flat and trans; L residues.
-- A clash: two atoms three or more bonds apart, closer than the limit for their pair. Limits: Ramachandran's 1963 outer limits eased by 0.1 Å,
-  as in the course's map. Against that map 4.3% (alanine) and 1.2% (glycine) of the cells differ.
+- A clash: two atoms three or more bonds apart, closer than the limit for their pair. Limits: Ramachandran's 1963 outer limits eased by 0.1 Å.
+  The course's map, notes and question set carry this same model since the review.
 - Proline: φ is open only where its ring can close with an angle of 109° or less at Cγ. With the clashes, φ is open from −84 to −50, around the −65 of the notes.
 - −60, −45 gives 3.6 residues and 5.4 Å a turn, right-handed, with six n to n + 4 bonds in ten residues. −120, +130 gives 3.4 Å a residue.
 - The second strand is found by a search for the most hydrogen bonds: four at −120, +130, strands 4.8 Å apart, no clash there.
@@ -63,9 +63,30 @@ The map, the glow or the angles are hidden until answered, as each needs. `?seed
   every button, and 21 problems wrong then right at each size. Reduced motion and dark in some of them. No console errors, no sideways scroll.
 - Frames: 17 ms (median) while dragging two strands; 33 ms at 1024 in one run on the shared machine.
 
+## Independent review (2026-12-28): PASS
+- **Geometry, rebuilt with separate code.** Signs follow the IUPAC rule and the residue is L. −60, −45: 3.61 residues, 1.50 Å, 5.43 Å a turn,
+  right-handed, n to n + 4 at 1.95 Å. 3₁₀ (−60, −30): 3.3 residues, n to n + 3. +60, +45 is the left-handed mirror of α. −120, +130: 3.35 Å a
+  residue; −139, +135: 3.45 Å; no bonds inside. Antiparallel partner: 4 to 8 bonds of 1.9 to 2.2 Å, strands about 4.4 to 5.2 Å apart.
+- **Limits.** Table II of Ramakrishnan and Ramachandran 1965 (Biophys J 5:909, opened as a scan), which says it is essentially the 1963 set. Its
+  outer limits less 0.1 Å are this tool's ten limits. (It allows 2.90 Å between two carbonyl carbons, where the tool uses one C and C limit.)
+  The 1963 paper itself was not opened. Without the easing my model opens 19% (alanine) and 53% (glycine); the paper's Table IV has 20.3 and 57.4%.
+- **Maps** have the accepted areas: α, β and a narrow αL for alanine, the near point symmetry of glycine, proline held near φ −65.
+- **One number for the student.** 110° is kept: the 1965 paper calculates with it, and −60, −45 gives the 5.4 Å turn the notes teach, against
+  5.7 Å at 112°. (Real chains average about 111°.) The notes, the notes' map and the question set now carry this model: 33 and 62%, valine 30%
+  (was 32, 64 and 28). The test fails if they part again.
+- **Harle and Towns 2013, read in full.** Interviews with 21 students at one university. Of 19 who drew an α helix, 3 placed the hydrogen bonds and
+  named the atoms; 3 did for β sheets, and some drew one strand alone. It supports tab 2: which atoms pair, and that a strand needs a partner. It says
+  nothing on φ, ψ, clashes or the Ramachandran map, tests no tool, and recommends that students draw. So tab 1 rests on no study of struggle.
+- **Fixed:** bonds hid the letters on the atoms (now on top, unless a nearer atom covers them); O and H are lettered at each hydrogen bond where
+  there is room; the strand line names C=O and N–H; "Drag to look around" appears after the first move until the view is turned; Reset view covered
+  a label on a phone on its side; "tight helix" is now "3₁₀ helix".
+- **Driven:** all seven problem kinds, blank, wrong and right, at 1440 (dark), 1024, 390, 844 by 390 (reduced motion) and 320 (dark); 90 random actions
+  at three sizes; no errors, no sideways scroll. Rule 10's a to d are there, and the tool does what (d) says.
+- **Not blocking:** on a phone a vertical drag scrolls the page, so the view turns sideways only; on its side, the picture needs one scroll; in the
+  strands on a phone the atoms are too small for letters.
+
 ## Open
-- Far atoms can hide behind near ones; turning the view is the remedy, and some students may not find it.
-- No real phone, screen reader program or students yet. The two contact tables were not checked against the 1963 paper itself.
+- No real phone, screen reader program or students yet.
 - The course home's tool line (`scripts/lib/course-homes.json`) is left to the lead.
 
 ## Files

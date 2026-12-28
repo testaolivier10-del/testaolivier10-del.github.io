@@ -1,7 +1,8 @@
 /* Backbone Lab model: BchMath.backboneLab (docs/tools-v2-backbone-lab-brief.md). OWNED BY THIS TOOL ONLY. Pure functions, no DOM: the
    page, the validator (scripts/lib/biochemistry-tool-checks/backbone-lab.mjs) and the test run this code. Angles in degrees, lengths in Å.
    Every atom is placed from bond lengths, bond angles and twists; a clash is two atoms at least three bonds apart that are closer than the
-   limit for their pair. Limits: the outer limits of Ramachandran and colleagues (1963), eased by 0.1 Å, as in the course's own map.
+   limit for their pair. Limits: the outer limits of Ramachandran and colleagues (1963; table II of Ramakrishnan and Ramachandran 1965), eased by 0.1 Å.
+   The course's own map (biochemistry/figures/ramachandran-map.svg) is this model's map.
    Signs: the IUPAC rule. Looking along the middle bond, near end first, a clockwise turn of the far part is positive.
 
      residue(k, phi, psi)   { atom: [x, y, z] }: one residue ('A', 'G' or 'P') between two flat peptide groups. N, CA and C never move
@@ -134,14 +135,14 @@
   var AREA = { alpha: 'α helix area', beta: 'β strand area', left: 'left-handed area', '': 'open' };
   var SAY = { N: 'its own N', CA: 'its α-carbon', C: 'its own C', O: 'its own O', H: 'its own N–H', HA: 'the H on the α-carbon', HA2: 'the H on the α-carbon', CB: 'the side chain', CD: 'the proline ring', C0: 'the C before it', CA0: 'the α-carbon before it', O0: 'the O before it', N2: 'the next N', CA2: 'the next α-carbon', H2: 'the next N–H' };
   function clashText(c){ return c.ring ? 'the proline ring cannot close' : SAY[c.a] + ' hits ' + SAY[c.b]; }
-  var FORM = { alpha: 'right-handed α helix', left: 'left-handed helix', beta: 'β strand', stretch: 'stretched spiral', coil: 'loose coil', ten: 'tight helix' };
+  var FORM = { alpha: 'right-handed α helix', left: 'left-handed helix', beta: 'β strand', stretch: 'stretched spiral', coil: 'loose coil', ten: '3₁₀ helix' };
   function cause(phi, psi, k, rep, two){ // parts for the line under the picture
     var a = [{ t: 'φ ' + deg(phi), role: 'phi' }, { t: 'ψ ' + deg(psi), role: 'psi', join: '+' }], ok = open(k, phi, psi), c = ok ? null : clashes(k, phi, psi)[0], f, b;
     if(!ok) return a.concat([{ t: c ? clashText(c) : 'atoms too close', role: 'clash' }, { t: rep ? 'no real chain does this' : 'closed', role: 'clash' }]);
     if(!rep) return a.concat([{ t: 'no atoms too close', role: 'ok' }, { t: area(phi, psi) ? 'open: ' + AREA[area(phi, psi)] : 'open', role: 'ok' }]);
     if(selfHit(chain('A', phi, psi, 10))) return a.concat([{ t: 'each residue is fine', role: 'ok' }, { t: 'the chain runs into itself', role: 'clash' }]);
     f = form(phi, psi); b = hbonds(chain('A', phi, psi, 10)); a.push({ t: FORM[f], role: 'ok' });
-    a.push(b.length ? { t: 'each C=O pairs with the N–H ' + (b[0].h - b[0].o) + ' residues on', role: 'hb' } : f === 'beta' ? (two ? { t: 'the two strands pair up', role: 'hb' } : { t: 'its N–H and C=O need a second strand', role: 'hb' }) : { t: 'no hydrogen bonds inside it', role: 'no' }); return a;
+    a.push(b.length ? { t: 'each C=O pairs with the N–H ' + (b[0].h - b[0].o) + ' residues on', role: 'hb' } : f === 'beta' ? (two ? { t: 'C=O and N–H pair across the two strands', role: 'hb' } : { t: 'its N–H and C=O need a second strand', role: 'hb' }) : { t: 'no hydrogen bonds inside it', role: 'no' }); return a;
   }
 
   /* ---- problems, seeded and without end */
