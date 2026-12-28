@@ -4236,6 +4236,78 @@
    ]
   },
   {
+   "id": "temperature-physics",
+   "term": "temperature (physics)",
+   "aliases": [],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": []
+  },
+  {
+   "id": "thermal-equilibrium",
+   "term": "thermal equilibrium",
+   "aliases": [],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "temperature-physics"
+   ]
+  },
+  {
+   "id": "kelvin-scale",
+   "term": "kelvin",
+   "aliases": [
+    "kelvins",
+    "Kelvin scale",
+    "absolute temperature"
+   ],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "temperature-physics"
+   ]
+  },
+  {
+   "id": "absolute-zero",
+   "term": "absolute zero",
+   "aliases": [],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "kelvin-scale"
+   ]
+  },
+  {
+   "id": "thermal-expansion",
+   "term": "thermal expansion",
+   "aliases": [
+    "coefficient of linear expansion",
+    "linear expansion"
+   ],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "temperature-physics"
+   ]
+  },
+  {
+   "id": "volume-expansion",
+   "term": "volume expansion",
+   "aliases": [
+    "coefficient of volume expansion"
+   ],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "thermal-expansion"
+   ]
+  },
+  {
+   "id": "thermal-stress",
+   "term": "thermal stress",
+   "aliases": [
+    "thermal stresses"
+   ],
+   "taughtIn": "temperature-expansion",
+   "dependsOn": [
+    "thermal-expansion"
+   ]
+  },
+  {
    "id": "electric-charge",
    "term": "electric charge",
    "aliases": [
@@ -6521,6 +6593,97 @@
    "dependsOn": [
     "stimulated-emission",
     "metastable-state"
+   ]
+  },
+  {
+   "id": "nucleon",
+   "term": "nucleon",
+   "aliases": [
+    "nucleons"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "elementary-charge"
+   ]
+  },
+  {
+   "id": "atomic-number",
+   "term": "atomic number",
+   "aliases": [
+    "atomic numbers"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "nucleon"
+   ]
+  },
+  {
+   "id": "mass-number",
+   "term": "mass number",
+   "aliases": [
+    "mass numbers"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "nucleon"
+   ]
+  },
+  {
+   "id": "isotope",
+   "term": "isotope",
+   "aliases": [
+    "isotopes"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "atomic-number",
+    "mass-number"
+   ]
+  },
+  {
+   "id": "strong-nuclear-force",
+   "term": "strong nuclear force",
+   "aliases": [
+    "strong force"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "nucleon",
+    "coulombs-law"
+   ]
+  },
+  {
+   "id": "atomic-mass-unit",
+   "term": "atomic mass unit",
+   "aliases": [
+    "atomic mass units"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "mass-energy-equivalence"
+   ]
+  },
+  {
+   "id": "mass-defect",
+   "term": "mass defect",
+   "aliases": [
+    "mass defects"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "atomic-mass-unit",
+    "rest-energy"
+   ]
+  },
+  {
+   "id": "nuclear-binding-energy",
+   "term": "nuclear binding energy",
+   "aliases": [
+    "binding energy per nucleon"
+   ],
+   "taughtIn": "nucleus-binding-energy",
+   "dependsOn": [
+    "mass-defect"
    ]
   }
  ],

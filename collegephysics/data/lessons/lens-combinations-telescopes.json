@@ -1,0 +1,72 @@
+{
+ "topic": "lens-combinations-telescopes",
+ "hook": "Point binoculars at a bird and it jumps toward you. Turn them around and look in at the wrong end: the room shrinks and moves far away. The same lenses do both. What matters is which one the light meets first.",
+ "prereq": [
+  {
+   "q": "A converging lens has f = 10 cm. An object is 20 cm away. Where is the image?",
+   "options": [
+    "20 cm behind the lens",
+    "10 cm behind the lens",
+    "20 cm in front of the lens"
+   ],
+   "correct": 0,
+   "why": "1/10 − 1/20 = 1/20, and the positive sign means a real image on the far side.",
+   "review": "thin-lenses"
+  },
+  {
+   "q": "An objective gives −10 times and the eyepiece +5 times. What is the total magnification?",
+   "options": [
+    "−50",
+    "−5",
+    "+15"
+   ],
+   "correct": 0,
+   "why": "The magnifications multiply, with their signs.",
+   "review": "magnifiers-microscopes"
+  }
+ ],
+ "figure": {
+  "figure": "lens-combinations-two-steps",
+  "caption": "Finish the first lens before you start on the second. Its image is all you need to keep."
+ },
+ "chain": [
+  {
+   "cause": "The first lens makes an image",
+   "effect": "the light goes on from there as if from an object"
+  },
+  {
+   "cause": "The second lens has its own object distance",
+   "effect": "measure it from the second lens to the first image"
+  },
+  {
+   "cause": "The lens equation is used a second time",
+   "effect": "it gives the final image"
+  },
+  {
+   "cause": "Each step has its own m",
+   "effect": "the total magnification is the product"
+  }
+ ],
+ "ideas": [
+  "<b>One lens at a time.</b> Image 1 is object 2: $d_{o2} = L - d_{i1}$, with $L$ the distance between the lenses.",
+  "<b>If $d_{o2}$ comes out negative,</b> the light was still on its way to image 1. Keep the sign and go on.",
+  "<b>Total magnification:</b> $m = m_1 m_2$.",
+  "<b>Thin lenses in contact:</b> the powers add, $P = P_1 + P_2$.",
+  "<b>Telescope:</b> $M = -\\frac{f_o}{f_e}$, and the length is $f_o + f_e$."
+ ],
+ "misconception": {
+  "wrong": "A telescope with a higher magnification always shows more.",
+  "right": "A strong eyepiece spreads the same light over a larger picture and enlarges every blur along with it. What brings in more light and finer detail is a wider objective."
+ },
+ "check": [
+  "cph-lens-combinations-telescopes-1",
+  "cph-lens-combinations-telescopes-2",
+  "cph-lens-combinations-telescopes-3",
+  "cph-lens-combinations-telescopes-4",
+  "cph-lens-combinations-telescopes-5",
+  "cph-lens-combinations-telescopes-9",
+  "cph-lens-combinations-telescopes-10",
+  "cph-lens-combinations-telescopes-14"
+ ],
+ "summary": "With several lenses, work through them in the order in which the light meets them. The image of one is the object of the next, and the magnifications multiply. In a telescope a long objective makes a real image of a distant scene, and a short eyepiece magnifies it. The angle grows by the ratio of the two focal lengths."
+}

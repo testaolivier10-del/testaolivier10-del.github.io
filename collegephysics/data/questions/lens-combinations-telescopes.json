@@ -1,0 +1,957 @@
+{
+ "stimuli": {
+  "lens-combinations-telescopes-s1": {
+   "kind": "quantitative",
+   "title": "Two lenses on a rail",
+   "text": "A small lamp stands at the 0 cm mark of a rail. A lens with <i>f</i> = +10.0 cm is at 15.0 cm, and a lens with <i>f</i> = +8.0 cm is at 57.0 cm.",
+   "invented": true,
+   "table": {
+    "caption": "The rail (invented data for practice)",
+    "cols": [
+     "Part",
+     "Mark on the rail"
+    ],
+    "rows": [
+     [
+      "Lamp, 1.2 cm tall",
+      "0 cm"
+     ],
+     [
+      "First lens, <i>f</i> = +10.0 cm",
+      "15.0 cm"
+     ],
+     [
+      "Second lens, <i>f</i> = +8.0 cm",
+      "57.0 cm"
+     ]
+    ]
+   }
+  },
+  "lens-combinations-telescopes-s2": {
+   "kind": "quantitative",
+   "title": "A long lens in a short tube",
+   "text": "A camera lens for distant birds has a converging lens in front and a diverging lens 9.0 cm behind it. The bird is very far away.",
+   "invented": true,
+   "table": {
+    "caption": "The two parts of the lens (invented data for practice)",
+    "cols": [
+     "Part",
+     "Focal length"
+    ],
+    "rows": [
+     [
+      "Front lens",
+      "+12.0 cm"
+     ],
+     [
+      "Rear lens, 9.0 cm behind it",
+      "−5.0 cm"
+     ]
+    ]
+   }
+  },
+  "lens-combinations-telescopes-s3": {
+   "kind": "quantitative",
+   "title": "Three telescopes",
+   "text": "Each of these telescopes is a pair of lenses set for a relaxed eye and a very distant object.",
+   "invented": true,
+   "table": {
+    "caption": "Focal lengths (invented data for practice)",
+    "cols": [
+     "Telescope",
+     "Objective <i>f</i><sub>o</sub>",
+     "Eyepiece <i>f</i><sub>e</sub>"
+    ],
+    "rows": [
+     [
+      "Travel telescope",
+      "+400 mm",
+      "+20 mm"
+     ],
+     [
+      "Garden telescope",
+      "+910 mm",
+      "+26 mm"
+     ],
+     [
+      "Galileo's type",
+      "+600 mm",
+      "−30 mm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-lens-combinations-telescopes-1",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Light passes through two lenses in a row. What serves as the object of the second lens?",
+   "options": [
+    "The original object, seen past the first lens",
+    "The first lens itself",
+    "The focal point of the first lens",
+    "The image made by the first lens"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One lens at a time, in the order in which the light meets them.",
+    "options": [
+     "The rays no longer come from there. The first lens has bent them.",
+     "A lens bends the light. It is not the source of the rays.",
+     "That is right just for a very distant object.",
+     "Right: the rays that reach the second lens spread from that image, or head for it."
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-2",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which mark on the rail is the image made by the first lens, in cm?",
+   "stimulus": "lens-combinations-telescopes-s1",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{10.0\\ \\text{cm}} - \\frac{1}{15.0\\ \\text{cm}}$, so $d_i = 30.0\\ \\text{cm}$. The image is at 15.0 cm + 30.0 cm = 45.0 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15.0,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            10.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            10.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance from the first lens. Its mark is 15.0 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-3",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the object distance for the second lens, in cm?",
+   "stimulus": "lens-combinations-telescopes-s1",
+   "why": {
+    "correct": "The first image, at 45.0 cm, is the object of the second lens at 57.0 cm: $d_{o2} = 12.0\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      57.0,
+      45.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        57.0,
+        1
+       ]
+      },
+      "why": "That is the distance from the lamp. The second lens works with the first image."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42.0,
+        1
+       ]
+      },
+      "why": "That is the distance between the lenses. Subtract the 30.0 cm to the first image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-4",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far behind the second lens is the final image, in cm?",
+   "stimulus": "lens-combinations-telescopes-s1",
+   "why": {
+    "correct": "$\\frac{1}{d_{i2}} = \\frac{1}{8.0\\ \\text{cm}} - \\frac{1}{12.0\\ \\text{cm}} = 0.04167\\ \\text{cm}^{-1}$, so $d_{i2} = 24.0\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          8.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          12.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            8.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            42.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The object distance is not the distance between the lenses. Use the first image, 12.0 cm away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-5",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How tall is the final image, in cm? Give a positive value for upright and a negative value for upside down.",
+   "stimulus": "lens-combinations-telescopes-s1",
+   "why": {
+    "correct": "$m_1 = -\\frac{30.0}{15.0} = -2.00$ and $m_2 = -\\frac{24.0}{12.0} = -2.00$. The product is $+4.00$, so the image is $4.00(1.2\\ \\text{cm}) = 4.8\\ \\text{cm}$ tall and upright."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1.2,
+        4
+       ]
+      },
+      "why": "Two turns upside down give an upright image: (−2)(−2) = +4."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1.2,
+        2
+       ]
+      },
+      "why": "That is the image made by the first lens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-6",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the object distance for the rear lens, in cm? Give its sign.",
+   "stimulus": "lens-combinations-telescopes-s2",
+   "why": {
+    "correct": "The front lens would form its image 12.0 cm behind itself. That is 3.0 cm <i>behind</i> the rear lens. The light has not met yet when it reaches the rear lens, so the object is virtual: $d_o = 9.0\\ \\text{cm} - 12.0\\ \\text{cm} = -3.0\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.0,
+      12.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.0,
+        1
+       ]
+      },
+      "why": "The size is right. An object behind the lens, on the way out, counts as negative."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.0,
+        1
+       ]
+      },
+      "why": "That is the distance between the lenses. The first image is 12.0 cm from the front lens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-7",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the distance from the rear lens to the sensor. Then give it in cm.",
+   "stimulus": "lens-combinations-telescopes-s2",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{f} - \\frac{1}{d_o} = \\frac{1}{-5.0\\ \\text{cm}} - \\frac{1}{-3.0\\ \\text{cm}} = +0.1333\\ \\text{cm}^{-1}$, so $d_i = +7.5\\ \\text{cm}$: a real image on the sensor."
+   },
+   "setup": {
+    "answer": "1/(1/(-5.0 cm) - 1/(-3.0 cm))",
+    "mistakes": [
+     {
+      "expr": "1/(1/(-5.0 cm) - 1/(3.0 cm))",
+      "why": "The object of the rear lens is virtual, so its distance is negative."
+     },
+     {
+      "expr": "1/(1/(5.0 cm) - 1/(-3.0 cm))",
+      "why": "The rear lens is diverging, so its focal length is negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           -5.0
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           -3.0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-8",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rear lens enlarges the first image by <i>m</i><sub>2</sub> = −<i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>. So the pair gives an image as large as that of one lens with a longer focal length. How long, in cm?",
+   "stimulus": "lens-combinations-telescopes-s2",
+   "why": {
+    "correct": "$m_2 = -\\frac{7.5\\ \\text{cm}}{-3.0\\ \\text{cm}} = +2.5$. For distant things the image size is proportional to the focal length, so the pair acts like one lens of $2.5(12.0\\ \\text{cm}) = 30\\ \\text{cm}$. Yet the tube is 9.0 + 7.5 = 16.5 cm long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12.0,
+        7.5
+       ]
+      },
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        9.0,
+        7.5
+       ]
+      },
+      "why": "That is the length of the tube from front lens to sensor."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.0,
+        1
+       ]
+      },
+      "why": "The front lens alone would do that. The rear lens enlarges its image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-9",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the size of the angular magnification of the garden telescope?",
+   "stimulus": "lens-combinations-telescopes-s3",
+   "why": {
+    "correct": "$|M| = \\frac{f_o}{f_e} = \\frac{910\\ \\text{mm}}{26\\ \\text{mm}} = 35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      910,
+      26
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        26
+       ]
+      },
+      "why": "That is the eyepiece as a magnifier on its own. For a telescope divide the two focal lengths."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26,
+        910
+       ]
+      },
+      "why": "That would make things smaller. The long focal length goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-10",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jupiter has an angular size of 0.012°. What is its angular size seen through the travel telescope, in degrees?",
+   "stimulus": "lens-combinations-telescopes-s3",
+   "why": {
+    "correct": "$|M| = \\frac{400}{20} = 20$, so the angle becomes $20(0.012°) = 0.24°$. That is half of what the full Moon fills for the naked eye."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.012,
+        400
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.012,
+        20
+       ]
+      },
+      "why": "The telescope makes the angle larger, not smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-11",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far apart are the two lenses of the Galileo type, in mm?",
+   "stimulus": "lens-combinations-telescopes-s3",
+   "why": {
+    "correct": "The lenses share one focal point, so their distance is $f_o + f_e = 600\\ \\text{mm} + (-30\\ \\text{mm}) = 570\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      600,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        630,
+        1
+       ]
+      },
+      "why": "The eyepiece has a negative focal length. The telescope gets shorter, not longer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-12",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With <i>M</i> = −<i>f</i><sub>o</sub>/<i>f</i><sub>e</sub>, what is special about the Galileo type?",
+   "stimulus": "lens-combinations-telescopes-s3",
+   "options": [
+    "Its image is upright",
+    "Its image is dimmer than in the other two",
+    "It magnifies the least of the three",
+    "It needs an eye that works hard to focus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Opera glasses are built this way: short, and the picture is the right way up.",
+    "options": [
+     "Right: the eyepiece has a negative <i>f</i>, so <i>M</i> = −(600)/(−30) = +20.",
+     "The brightness depends on the width of the objective, which is not given.",
+     "It gives 20, the same as the travel telescope.",
+     "With the shared focal point the rays leave parallel, as in the others."
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-13",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A thin close-up lens of +3.0 D is screwed right onto a camera lens with <i>f</i> = 50.0 mm. What is the focal length of the two together, in mm?",
+   "why": {
+    "correct": "The powers add: $\\frac{1}{0.0500\\ \\text{m}} + 3.0\\ \\text{D} = 23.0\\ \\text{D}$. $f = \\frac{1}{23.0\\ \\text{D}} = 0.0435\\ \\text{m} = 43.5\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.05
+         ]
+        },
+        3.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        50.0,
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          3.0
+         ]
+        }
+       ]
+      },
+      "why": "Focal lengths do not add. Powers do."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          23.0
+         ]
+        },
+        50.0
+       ]
+      },
+      "why": "The 23.0 D already includes the camera lens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-14",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A laser beam 2.0 mm wide enters a diverging lens with <i>f</i> = −25 mm. A converging lens with <i>f</i> = +150 mm stands where the two share a focal point, so the beam leaves parallel. How wide is it now, in mm?",
+   "why": {
+    "correct": "The rays spread as if from the shared focal point, 25 mm in front of the first lens and 150 mm in front of the second. By similar triangles the width grows by $\\frac{150}{25} = 6.0$: $6.0(2.0\\ \\text{mm}) = 12\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.0,
+        150
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.0,
+          125
+         ]
+        },
+        25
+       ]
+      },
+      "why": "The 125 mm is the distance between the lenses. Measure from the shared focal point."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.0,
+          25
+         ]
+        },
+        150
+       ]
+      },
+      "why": "Light that runs from the short focal length to the long one gets wider."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-15",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Through binoculars marked 8×, a heron 240 m away fills a certain angle. From what distance would the naked eye see the heron at the same angle, in m?",
+   "why": {
+    "correct": "The angular size is $\\frac{h}{d}$. Eight times the angle is what you get at one eighth of the distance: 240 m/8 = 30 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        8
+       ]
+      },
+      "why": "From farther away the heron would look smaller."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        240,
+        8
+       ]
+      },
+      "why": "The factor 8 divides the distance. It is not subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-16",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do large telescopes use a concave mirror and not a lens as objective? Select all that apply.",
+   "options": [
+    "A mirror sends all colors to the same focal point",
+    "A mirror can be held up from behind over its whole area",
+    "A mirror magnifies more than a lens of the same focal length",
+    "Light does not have to pass through the glass"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The largest lens telescope in use has an objective about 1.0 m wide. Mirrors today are wider than 10 m.",
+    "options": [
+     "Right: the law of reflection does not depend on the wavelength. A lens has dispersion.",
+     "Right: a large lens is held at its rim and sags under its weight.",
+     "The magnification is <i>f</i><sub>o</sub>/<i>f</i><sub>e</sub> for both.",
+     "Right: the glass need not be perfectly clear, and just one surface must be polished well."
+    ]
+   }
+  },
+  {
+   "id": "cph-lens-combinations-telescopes-17",
+   "unit": "optical-instruments",
+   "topic": "lens-combinations-telescopes",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You exchange the eyepiece of a telescope for one with a shorter focal length. The objective stays. Complete the statement.",
+   "why": {
+    "correct": "The same light is spread over a larger picture, so it looks dimmer."
+   },
+   "specific": {
+    "frame": "The angular magnification gets ___, the tube gets ___, and the light collected ___.",
+    "slots": {
+     "a": {
+      "label": "Magnification",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The focal length of the eyepiece is below the fraction bar in <i>f</i><sub>o</sub>/<i>f</i><sub>e</sub>."
+      }
+     },
+     "b": {
+      "label": "Tube",
+      "options": [
+       "slightly shorter",
+       "slightly longer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The length is <i>f</i><sub>o</sub> + <i>f</i><sub>e</sub>."
+      }
+     },
+     "c": {
+      "label": "Light collected",
+      "options": [
+       "stays the same",
+       "grows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The width of the objective sets how much light comes in."
+      }
+     }
+    },
+    "model": "The angular magnification gets larger, the tube gets slightly shorter, and the light collected stays the same."
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+<p>Glasses have one lens for each eye. Nearly every other instrument has several. A phone camera has six or seven behind its tiny window. You need no new equation for them. You need the lens equation, used more than once, and careful bookkeeping.</p>
+
+<h2>One lens at a time</h2>
+<p>Take a <b>lens combination</b> of two lenses a distance $L$ apart.</p>
+<ol>
+<li>Forget the second lens. Find the image of the first: $d_{i1}$ and $m_1$.</li>
+<li>That image is the object of the second lens. Its distance from the second lens is $d_{o2} = L - d_{i1}$.</li>
+<li>Use the lens equation again to get $d_{i2}$ and $m_2$.</li>
+<li>Multiply: $m = m_1 m_2$.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: two converging lenses.</b> An object is 20.0 cm in front of a lens with $f_1 = +12.0\ \text{cm}$. A second lens with $f_2 = +10.0\ \text{cm}$ stands 45.0 cm behind the first. Find the final image.</p>
+<p><b>1. First lens.</b> $\frac{1}{d_{i1}} = \frac{1}{12.0\ \text{cm}} - \frac{1}{20.0\ \text{cm}}$, so $d_{i1} = 30.0\ \text{cm}$ and $m_1 = -\frac{30.0}{20.0} = -1.50$.</p>
+<p><b>2. New object distance.</b> $d_{o2} = 45.0\ \text{cm} - 30.0\ \text{cm} = 15.0\ \text{cm}$.</p>
+<p><b>3. Second lens.</b> $\frac{1}{d_{i2}} = \frac{1}{10.0\ \text{cm}} - \frac{1}{15.0\ \text{cm}}$, so $d_{i2} = 30.0\ \text{cm}$ and $m_2 = -\frac{30.0}{15.0} = -2.00$.</p>
+<p><b>4. Together.</b> $m = (-1.50)(-2.00) = +3.00$. The final image is real, upright and three times as tall, 30.0 cm behind the second lens.</p>
+</div>
+<figure id="fig-two" data-fig="lens-combinations-two-steps"><figcaption>The worked problem as a drawing. Three rays from the tip of the object, followed through both lenses.</figcaption></figure>
+<p>A real image that is upright: one lens alone cannot make it from a real object. Two can, because the second lens turns the picture over again.</p>
+
+<h2>When the light has not met yet</h2>
+<p>Sometimes the second lens stands in the way before the first image has formed. Then $d_{o2} = L - d_{i1}$ is negative. The second lens has a <b>virtual object</b>: the light heads for a point behind it. This is the one case in which an object distance is negative. Put the negative number into the lens equation, and the equation does the rest.</p>
+<div class="worked">
+<p><b>Worked problem: catching the light early.</b> A lens would focus sunlight 25 cm behind itself. A diverging lens with $f = -30\ \text{cm}$ is placed 15 cm behind the first lens. Where does the light meet now?</p>
+<p><b>1. Object distance.</b> $d_{o2} = 15\ \text{cm} - 25\ \text{cm} = -10\ \text{cm}$.</p>
+<p><b>2. Lens equation.</b> $\frac{1}{d_{i2}} = \frac{1}{-30\ \text{cm}} - \frac{1}{-10\ \text{cm}} = +0.0667\ \text{cm}^{-1}$.</p>
+<p><b>3. Result.</b> $d_{i2} = +15\ \text{cm}$. The light still meets, but 15 cm behind the second lens and not 10 cm.</p>
+</div>
+
+<h2>Lenses that touch</h2>
+<p>For thin <b>lenses in contact</b>, the steps above give a simple result: the powers add.</p>
+<p>$$P = P_1 + P_2 \qquad\text{or}\qquad \frac{1}{f} = \frac{1}{f_1} + \frac{1}{f_2}$$</p>
+<p>A +5.0 D lens against a −2.0 D lens acts like one of +3.0 D. An eye doctor uses this when stacking test lenses in front of your eye until the letters are sharp. A contact lens and the eye work the same way.</p>
+
+<h2>Telescopes</h2>
+<p>A microscope looks at something small and near. A telescope looks at something huge and far away. The Moon fills an angle of half a degree, and we want that angle to be larger.</p>
+<figure id="fig-telescope" data-fig="lens-combinations-telescope"><figcaption>A small telescope with <i>f</i><sub>o</sub> = 4<i>f</i><sub>e</sub>. The incoming rays belong to one point of the distant scene.</figcaption></figure>
+<p>In a <b>refracting telescope</b> the objective is a lens with a long focal length. Light from far away is nearly parallel, so its image lies at the focal point of the objective. The eyepiece is placed so that this image also lies at its own focal point. It works as a magnifier, and the rays leave it parallel, for a relaxed eye.</p>
+<p>If the scene fills a small angle $\theta$, the image is $f_o\theta$ tall. Seen through the eyepiece it fills the angle $\frac{f_o\theta}{f_e}$. So the angular magnification is</p>
+<p>$$M = -\frac{f_o}{f_e}$$</p>
+<p>and the tube is $f_o + f_e$ long. The minus sign means upside down. That does not bother an astronomer. Binoculars turn the picture upright with prisms. Galileo used a diverging eyepiece. With a negative $f_e$ the magnification is positive and the tube shorter.</p>
+<p>In the microscope a short objective gave a large magnification. In the telescope a <i>long</i> one does. The reason is the object: a microscope can go close to it, and a telescope cannot.</p>
+
+<h2>Why the biggest telescopes use mirrors</h2>
+<p>Stars are faint, and a wide objective collects more light. The widest lens telescope in use, at Yerkes Observatory in Wisconsin, has a lens 1.02 m across with a focal length of 19 m. No one has put a larger one to work for long. Glass that thick absorbs light, sags under its own weight, and brings each color to a slightly different focal point. A <b>reflecting telescope</b> uses a concave mirror as its objective. The mirror sends all colors to the same point, and it can be supported from behind. The Hubble Space Telescope has a mirror 2.4 m wide, and the largest mirrors on the ground are over 10 m.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Microscope</th><th>Telescope</th></tr></thead>
+<tbody>
+<tr><th>Object</th><td>just outside the focal point of the objective</td><td>very far away</td></tr>
+<tr><th>Objective</th><td>short focal length</td><td>long focal length</td></tr>
+<tr><th>First image</th><td>larger than the object</td><td>far smaller than the object, but close by</td></tr>
+<tr><th>Magnification</th><td><i>m</i><sub>o</sub> × 25 cm/<i>f</i><sub>e</sub></td><td><i>f</i><sub>o</sub>/<i>f</i><sub>e</sub></td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the distance between the lenses as the second object distance.</b> Subtract $d_{i1}$ first.</li>
+<li><b>Adding the magnifications.</b> Multiply them, with signs.</li>
+<li><b>Adding focal lengths of lenses in contact.</b> Add powers.</li>
+<li><b>Swapping the focal lengths of a telescope.</b> The long one goes on top.</li>
+</ul>
