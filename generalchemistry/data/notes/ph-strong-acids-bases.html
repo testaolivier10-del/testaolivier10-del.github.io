@@ -1,0 +1,57 @@
+<p>The H<sub>3</sub>O<sup>+</sup> in lemon juice is about 0.006 M. In seawater it is about 0.000000008 M. Numbers like these are hard to say, hard to compare and easy to copy wrongly. In 1909 the Danish chemist Søren Sørensen, who ran a laboratory at a brewery, suggested using the power of ten instead.</p>
+
+<h2>pH and pOH</h2>
+<p>The <b>pH</b> of a solution is the negative log of its hydronium concentration:</p>
+<p>$$pH = -\log[H_3O^+] \qquad [H_3O^+] = 10^{-pH}$$</p>
+<p>The minus sign makes most values positive, and it also turns the scale around. <b>Low pH means a lot of acid.</b> Each step of 1 is a factor of 10.</p>
+<figure id="fig-scale" data-fig="ph-strong-acids-bases-scale"><figcaption>Lemon juice and milk are 4.4 steps apart, so lemon juice has about 25,000 times as much H<sub>3</sub>O<sup>+</sup>.</figcaption></figure>
+<p>You can do the same with hydroxide: <b>pOH</b> = −log[OH<sup>−</sup>]. Take the negative log of both sides of [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = <i>K</i><sub>w</sub> and you get</p>
+<p>$$pH + pOH = pK_w = 14.00 \text{ at } 25\ \text{°C}$$</p>
+<p>Two checks catch most mistakes. First, find the two whole numbers the pH must lie between. For 7.4 × 10<sup>−5</sup> M that is 4 and 5. Second, ask whether acid or base should win, and see whether the pH is on that side of 7.</p>
+<p><b>Digits.</b> In a pH, the number before the point only tells you the power of ten. The digits after it are the significant ones. So 2.5 × 10<sup>−4</sup> M, with two figures, becomes pH 3.60, with two decimals.</p>
+
+<h2>Strong acids and bases: read the formula</h2>
+<p>Strong acids and bases ionize completely. You need no equilibrium table. Just ask how many ions each formula unit releases.</p>
+<table class="compare">
+<thead><tr><th>0.020 M solution</th><th>Ion you get directly</th><th>First log</th><th>pH at 25 °C</th></tr></thead>
+<tbody>
+<tr><th>HCl</th><td>H<sub>3</sub>O<sup>+</sup>, 0.020 M</td><td>pH = 1.70</td><td>1.70</td></tr>
+<tr><th>KOH</th><td>OH<sup>−</sup>, 0.020 M</td><td>pOH = 1.70</td><td>12.30</td></tr>
+<tr><th>Sr(OH)<sub>2</sub></th><td>OH<sup>−</sup>, 0.040 M</td><td>pOH = 1.40</td><td>12.60</td></tr>
+</tbody>
+</table>
+<p>Sulfuric acid is the odd one out. Its first proton comes off completely and its second only partly. It gets its own treatment later in this chapter.</p>
+<div class="worked">
+<p><b>Worked problem: from grams to pH.</b> You dissolve 0.300 g of NaOH (40.00 g/mol) in water and make it up to 250.0 mL. What is the pH?</p>
+<p><b>1. Moles.</b> $\frac{0.300\ \text{g}}{40.00\ \text{g/mol}} = 0.00750\ \text{mol}$</p>
+<p><b>2. Molarity of OH<sup>−</sup>.</b> $\frac{0.00750\ \text{mol}}{0.2500\ \text{L}} = 0.0300\ \text{M}$</p>
+<p><b>3. pOH.</b> $-\log(0.0300) = 1.523$</p>
+<p><b>4. pH.</b> $14.000 - 1.523 = 12.477$. It is a base, so a high number makes sense.</p>
+</div>
+
+<h2>Mixing: go back to moles</h2>
+<p>A pH is a log, so you cannot add or average pH values. Turn everything into moles of H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup>, subtract, and see what is left.</p>
+<div class="worked">
+<p><b>Worked problem: mixing acid and base.</b> 40.0 mL of 0.150 M HI is mixed with 60.0 mL of 0.120 M NaOH. What is the pH?</p>
+<p><b>1. Moles.</b> $H_3O^+$: $0.0400\ \text{L} \times 0.150\ \text{M} = 0.00600\ \text{mol}$. $OH^-$: $0.0600\ \text{L} \times 0.120\ \text{M} = 0.00720\ \text{mol}$.</p>
+<p><b>2. Subtract.</b> 0.00120 mol of OH<sup>−</sup> is left over.</p>
+<p><b>3. Divide by the total volume.</b> $\frac{0.00120\ \text{mol}}{0.1000\ \text{L}} = 0.0120\ \text{M}$</p>
+<p><b>4. Logs.</b> pOH = 1.921, so pH = 12.079.</p>
+</div>
+
+<h2>Diluting, and where it stops</h2>
+<p>Dilute a strong acid tenfold and its pH rises by 1. Do it again, and again. Does the pH go past 7? It cannot. Water always makes some H<sub>3</sub>O<sup>+</sup> of its own.</p>
+<figure id="fig-dilution" data-fig="ph-strong-acids-bases-dilution"><figcaption>Point P, at 10<sup>−3</sup> M, lies on the straight part. Point Q, at 10<sup>−8</sup> M, has a pH of 6.98 and not 8.</figcaption></figure>
+<p>At 10<sup>−8</sup> M, the acid adds less H<sub>3</sub>O<sup>+</sup> than the water does. You then have to count both sources, as one of the practice problems asks. Above about 10<sup>−6</sup> M you can ignore the water.</p>
+
+<h2>Other temperatures</h2>
+<p>At 50 °C, p<i>K</i><sub>w</sub> is 13.26, so neutral water has a pH of 6.63. It is not acidic. The middle of the scale has moved. A pH probe in a hot tank has to be read with this in mind.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping at pOH.</b> For a base, the first log is the pOH. Check that a base ends above 7.</li>
+<li><b>Forgetting the 2</b> in Ca(OH)<sub>2</sub>, Sr(OH)<sub>2</sub> and Ba(OH)<sub>2</sub>.</li>
+<li><b>Averaging pH values.</b> Equal volumes of pH 1 and pH 3 acid give pH 1.3.</li>
+<li><b>Using the wrong key.</b> Undo a log with 10<sup>x</sup>, not with <i>e</i><sup>x</sup>.</li>
+<li><b>Dropping the total volume.</b> The leftover ion spreads through everything in the flask.</li>
+</ul>

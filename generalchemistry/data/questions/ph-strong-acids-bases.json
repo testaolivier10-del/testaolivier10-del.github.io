@@ -1,0 +1,786 @@
+{
+ "stimuli": {
+  "ph-strong-acids-bases-s1": {
+   "kind": "quantitative",
+   "title": "Cleaning a milk tank",
+   "text": "A dairy washes a tank with sodium hydroxide, rinses it, washes it with nitric acid and rinses it again. A probe records the pH at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "pH during cleaning (invented data for practice)",
+    "cols": [
+     "Step",
+     "Liquid",
+     "pH"
+    ],
+    "rows": [
+     [
+      "1",
+      "NaOH wash",
+      "13.18"
+     ],
+     [
+      "2",
+      "First rinse",
+      "9.40"
+     ],
+     [
+      "3",
+      "HNO<sub>3</sub> wash",
+      "0.92"
+     ],
+     [
+      "4",
+      "Last rinse",
+      "6.10"
+     ]
+    ]
+   }
+  },
+  "ph-strong-acids-bases-s2": {
+   "kind": "quantitative",
+   "title": "Two waste streams",
+   "text": "A factory lets two streams run into one tank at 25 °C. Both volumes are for one hour. Treat the volumes as additive.",
+   "invented": true,
+   "table": {
+    "caption": "Streams entering the tank (invented data for practice)",
+    "cols": [
+     "Stream",
+     "Contents",
+     "Volume (L)"
+    ],
+    "rows": [
+     [
+      "P",
+      "0.0400 M HNO<sub>3</sub>",
+      "250"
+     ],
+     [
+      "Q",
+      "0.0150 M Ba(OH)<sub>2</sub>",
+      "300"
+     ]
+    ]
+   }
+  },
+  "ph-strong-acids-bases-s3": {
+   "kind": "visual",
+   "title": "What dilution does",
+   "text": "The graph shows calculated pH values at 25 °C. The dashed line is pH 7.",
+   "invented": true,
+   "figure": "ph-strong-acids-bases-dilution"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-ph-strong-acids-bases-1",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molarity of the nitric acid wash?",
+   "stimulus": "ph-strong-acids-bases-s1",
+   "why": {
+    "correct": "Nitric acid is strong, so its molarity equals [H<sub>3</sub>O<sup>+</sup>]: $10^{-0.92} = 0.12\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hFromPh",
+     "args": [
+      0.92
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -1,
+          0.92
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the minus sign. [H<sub>3</sub>O<sup>+</sup>] is 10 to the power of <i>minus</i> pH."
+     },
+     {
+      "value": 0.92,
+      "why": "That is the pH. Turn it back into a concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-2",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of the NaOH wash?",
+   "stimulus": "ph-strong-acids-bases-s1",
+   "why": {
+    "correct": "$pOH = 14.00 - 13.18 = 0.82$, and $[OH^-] = 10^{-0.82} = 0.15\\ \\text{M}$. NaOH gives one OH<sup>−</sup> for each formula unit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hFromPh",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14,
+        13.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        13.18
+       ]
+      },
+      "why": "That is [H<sub>3</sub>O<sup>+</sup>]. The question is about the base, so go through pOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-3",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor did [OH<sup>−</sup>] fall between the NaOH wash and the first rinse?",
+   "stimulus": "ph-strong-acids-bases-s1",
+   "why": {
+    "correct": "The pH fell by $13.18 - 9.40 = 3.78$, so [OH<sup>−</sup>] fell by a factor of $10^{3.78} = 6.0 \\times 10^{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        13.18,
+        9.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 3.78,
+      "why": "That is the change in pH. Each unit is a factor of 10, so raise 10 to this power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-4",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rule is that the last rinse must run until the pH is within 0.5 of pure water. The tap water itself, before it enters the tank, has a pH of 6.1. What should the dairy do?",
+   "stimulus": "ph-strong-acids-bases-s1",
+   "options": [
+    "Compare the rinse with the tap water, not with pH 7",
+    "Keep rinsing, since more water will bring the pH to 7.0",
+    "Rinse with weak NaOH, since a pH of 6.1 is unsafe",
+    "Stop, since a pH of 6.1 already counts as within 0.5 of 7.0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tap water often holds dissolved substances that shift its pH a little. A blank reading tells you what \"clean\" looks like.",
+    "options": [
+     "Right: the rinse has reached the pH of the water used, so no more acid is coming off the tank.",
+     "Water of pH 6.1 can never rinse the tank to 7.0.",
+     "A pH of 6.1 is close to that of rain or milk. Adding base would leave a residue.",
+     "The gap is 0.9, and that is a factor of 8 in [H<sub>3</sub>O<sup>+</sup>]."
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-5",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pH of stream Q before mixing?",
+   "stimulus": "ph-strong-acids-bases-s2",
+   "why": {
+    "correct": "Each Ba(OH)<sub>2</sub> gives two OH<sup>−</sup>: $[OH^-] = 0.0300\\ \\text{M}$, pOH = 1.52 and pH = 12.48."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        0.03
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          0.015
+         ]
+        }
+       ]
+      },
+      "why": "That uses one OH<sup>−</sup> for each formula unit. Barium hydroxide gives two."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.03
+       ]
+      },
+      "why": "That is the pOH. Subtract it from 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-6",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which ion is left over after mixing, and what is its molarity? Write the setup for the molarity of the ion in excess. Then give the value.",
+   "stimulus": "ph-strong-acids-bases-s2",
+   "why": {
+    "correct": "Acid: $250 \\times 0.0400 = 10.0\\ \\text{mol}$. Base: $2 \\times 300 \\times 0.0150 = 9.00\\ \\text{mol}$. So 1.0 mol of H<sub>3</sub>O<sup>+</sup> is left in 550 L: $1.8 \\times 10^{-3}\\ \\text{M}$."
+   },
+   "setup": {
+    "answer": "(250*0.0400 - 2*300*0.0150)/(250+300)",
+    "mistakes": [
+     {
+      "expr": "(250*0.0400 - 300*0.0150)/(250+300)",
+      "why": "Each Ba(OH)<sub>2</sub> brings two hydroxide ions, so its moles of OH<sup>−</sup> are doubled."
+     },
+     {
+      "expr": "(250*0.0400 - 2*300*0.0150)/250",
+      "why": "The two streams share one tank, so divide by the total volume."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         10,
+         9
+        ]
+       },
+       550
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-7",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of the mixture?",
+   "stimulus": "ph-strong-acids-bases-s2",
+   "why": {
+    "correct": "$[H_3O^+] = \\frac{1.0\\ \\text{mol}}{550\\ \\text{L}} = 1.8 \\times 10^{-3}\\ \\text{M}$, so pH = 2.74."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        550
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        {
+         "fn": "ph",
+         "args": [
+          0.04
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          14,
+          {
+           "fn": "ph",
+           "args": [
+            0.03
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the average of the two pH values. Find the moles left over first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-8",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many liters of stream Q in all would bring 250 L of stream P to exactly pH 7.00?",
+   "stimulus": "ph-strong-acids-bases-s2",
+   "why": {
+    "correct": "At pH 7.00 no strong acid or base is left. $\\frac{10.0\\ \\text{mol}}{2 \\times 0.0150\\ \\text{mol/L}} = 333\\ \\text{L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      0.03
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        0.015
+       ]
+      },
+      "why": "Each liter of Q holds 0.0150 mol of Ba(OH)<sub>2</sub> but 0.0300 mol of OH<sup>−</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-9",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At point P, 10 mL of the acid is made up to 1000 mL with pure water. What is the new pH?",
+   "stimulus": "ph-strong-acids-bases-s3",
+   "options": [
+    "3.2",
+    "4.0",
+    "5.0",
+    "7.0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "As long as the acid gives far more H<sub>3</sub>O<sup>+</sup> than water does, each tenfold dilution adds 1 to the pH.",
+    "options": [
+     "A change of 0.2 would be a dilution of less than twofold.",
+     "That is one step of 10. Here the dilution is a hundredfold.",
+     "Right: a hundredfold dilution is two steps of 10, so the pH rises by 2.",
+     "The acid is still a hundred times above the level of pure water."
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-10",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the red line level off near pH 7?",
+   "stimulus": "ph-strong-acids-bases-s3",
+   "options": [
+    "Hydrochloric acid turns into a weak acid",
+    "Water's own ions take over",
+    "The acid is neutralized by the glass",
+    "The chloride ions begin to react as a base"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adding an acid can never make water basic.",
+    "options": [
+     "HCl still ionizes completely. There is just very little of it.",
+     "Right: far below 10<sup>−7</sup> M, the acid adds little to what water already makes.",
+     "The graph is a calculation. It has no glass in it.",
+     "Chloride does not take protons in water."
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-11",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Point Q is 1.0 × 10<sup>−8</sup> M HCl. Let <i>x</i> be the OH<sup>−</sup> made by water, so [H<sub>3</sub>O<sup>+</sup>] = 1.0 × 10<sup>−8</sup> + <i>x</i>. Solve for the pH.",
+   "stimulus": "ph-strong-acids-bases-s3",
+   "why": {
+    "correct": "$(1.0 \\times 10^{-8} + x)x = 1.0 \\times 10^{-14}$ gives $x = 9.5 \\times 10^{-8}$. Then $[H_3O^+] = 1.05 \\times 10^{-7}\\ \\text{M}$ and pH = 6.98."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1e-08,
+        {
+         "fn": "quad",
+         "args": [
+          1,
+          1e-08,
+          -1e-14
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "A pH of 8 would make this acid solution basic. Water supplies most of the H<sub>3</sub>O<sup>+</sup> here."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        1.1e-07
+       ]
+      },
+      "why": "Adding 10<sup>−7</sup> and 10<sup>−8</sup> ignores the shift: the acid pushes the autoionization back a little."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-12",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A solution goes from pH 5 to pH 3. What happened to [H<sub>3</sub>O<sup>+</sup>]?",
+   "options": [
+    "It became 2 times larger",
+    "It became 100 times smaller",
+    "It became 100 times larger",
+    "It fell by 2 mol/L"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "pH = −log[H<sub>3</sub>O<sup>+</sup>].",
+    "options": [
+     "Each unit is a factor of 10, not one step on a ruler.",
+     "The minus sign in the log reverses the order. Lower pH means more H<sub>3</sub>O<sup>+</sup>.",
+     "Right: two pH units down is 10 × 10.",
+     "The change is a ratio, not a difference."
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-13",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pH of a solution with [H<sub>3</sub>O<sup>+</sup>] = 7.4 × 10<sup>−5</sup> M?",
+   "why": {
+    "correct": "$-\\log(7.4 \\times 10^{-5}) = 4.13$. It must lie between 4 and 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      7.4e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5.87,
+      "why": "The log of 7.4 is 0.87 and it is taken away from 5: 5 − 0.87 = 4.13."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-14",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student dissolves 0.185 g of Ca(OH)<sub>2</sub> (74.09 g/mol) in water and makes the volume up to 500.0 mL. All of it dissolves. What is the pH at 25 °C?",
+   "why": {
+    "correct": "$\\frac{0.185}{74.09} = 0.00250\\ \\text{mol}$, which is 0.00499 M. $[OH^-] = 2 \\times 0.00499 = 0.00999\\ \\text{M}$, pOH = 2.00 and pH = 12.00."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "moles",
+             "args": [
+              0.185,
+              "Ca(OH)2"
+             ]
+            },
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "moles",
+             "args": [
+              0.185,
+              "Ca(OH)2"
+             ]
+            },
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Each formula unit gives two hydroxide ions."
+     },
+     {
+      "value": 2.0,
+      "why": "That is the pOH. A solution of a strong base has a high pH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-15",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water at 50 °C has <i>K</i><sub>w</sub> = 5.5 × 10<sup>−14</sup>. What is the pH of 0.010 M NaOH at this temperature?",
+   "why": {
+    "correct": "$pK_w = 13.26$ and pOH = 2.00, so pH = 11.26."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ph",
+       "args": [
+        5.5e-14
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That uses 14.00, which is right only at 25 °C. At 50 °C the sum is 13.26."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-16",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are right for water solutions at 25 °C? Select all that apply.",
+   "options": [
+    "A 2 M HCl solution has a negative pH",
+    "Solutions with pH 8 and pH 6 are equally far from neutral",
+    "Mixing equal volumes of pH 2 and pH 4 acids gives pH 3",
+    "A pH of 0 means that [H<sub>3</sub>O<sup>+</sup>] is zero",
+    "A solution with a pOH of 3 is acidic"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Turn pH values into concentrations before you add, average or compare.",
+    "options": [
+     "Right: −log 2 = −0.30. The scale does not stop at 0.",
+     "Right: one has ten times more OH<sup>−</sup> than pure water, the other ten times more H<sub>3</sub>O<sup>+</sup>.",
+     "Not right: the pH 2 acid holds 100 times more H<sub>3</sub>O<sup>+</sup>. The mixture is close to pH 2.3.",
+     "Not right: a pH of 0 means 1 M H<sub>3</sub>O<sup>+</sup>.",
+     "Not right: a pOH of 3 means a pH of 11, which is basic."
+    ]
+   }
+  },
+  {
+   "id": "gch-ph-strong-acids-bases-17",
+   "unit": "acids-bases",
+   "topic": "ph-strong-acids-bases",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You have 0.050 M solutions of HBr and of LiOH at 25 °C. Complete the statement.",
+   "why": {
+    "correct": "Both are strong and give one ion for each formula unit, so the two logs are the same."
+   },
+   "specific": {
+    "frame": "The HBr solution has a pH of ___. The LiOH solution has a pOH of ___ and a pH of ___.",
+    "slots": {
+     "a": {
+      "label": "pH of HBr",
+      "options": [
+       "1.30",
+       "12.70",
+       "0.050"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the pH of a strong base of this molarity.",
+       "2": "That is the molarity. Take its negative log."
+      }
+     },
+     "b": {
+      "label": "pOH of LiOH",
+      "options": [
+       "1.30",
+       "12.70"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is its pH. pOH comes straight from the hydroxide concentration."
+      }
+     },
+     "c": {
+      "label": "pH of LiOH",
+      "options": [
+       "12.70",
+       "1.30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make a strong base acidic. Subtract the pOH from 14.00."
+      }
+     }
+    },
+    "model": "The HBr solution has a pH of 1.30. The LiOH solution has a pOH of 1.30 and a pH of 12.70."
+   }
+  }
+ ]
+}

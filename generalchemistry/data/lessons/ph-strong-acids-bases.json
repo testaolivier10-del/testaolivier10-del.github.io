@@ -1,0 +1,72 @@
+{
+ "topic": "ph-strong-acids-bases",
+ "hook": "A swimming pool at pH 7.4 is pleasant. At pH 4.4 it would eat away its own plaster. Only three steps on the scale separate the two, and they stand for a thousand times more acid.",
+ "prereq": [
+  {
+   "q": "At 25 °C, [OH<sup>−</sup>] = 1 × 10<sup>−4</sup> M. What is [H<sub>3</sub>O<sup>+</sup>]?",
+   "options": [
+    "1 × 10<sup>−10</sup> M",
+    "1 × 10<sup>−4</sup> M",
+    "1 × 10<sup>10</sup> M"
+   ],
+   "correct": 0,
+   "why": "The two multiply to 1.0 × 10<sup>−14</sup>.",
+   "review": "bronsted-lowry-water"
+  },
+  {
+   "q": "How many moles of OH<sup>−</sup> come from 0.10 mol of Ba(OH)<sub>2</sub> in water?",
+   "options": [
+    "0.20 mol",
+    "0.10 mol",
+    "0.050 mol"
+   ],
+   "correct": 0,
+   "why": "Each formula unit releases two hydroxide ions.",
+   "review": "electrolytes-solutions"
+  }
+ ],
+ "figure": {
+  "figure": "ph-strong-acids-bases-scale",
+  "caption": "Typical values. Real samples vary by a few tenths."
+ },
+ "chain": [
+  {
+   "cause": "A strong acid ionizes completely",
+   "effect": "[H<sub>3</sub>O<sup>+</sup>] equals the molarity of the acid"
+  },
+  {
+   "cause": "You take the negative log",
+   "effect": "a number from tiny to large turns into a pH between about 0 and 14"
+  },
+  {
+   "cause": "The concentration changes tenfold",
+   "effect": "the pH changes by 1"
+  },
+  {
+   "cause": "pH and pOH add up to 14.00 at 25 °C",
+   "effect": "one of them gives you the other"
+  }
+ ],
+ "ideas": [
+  "pH = −log[H<sub>3</sub>O<sup>+</sup>] and [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup>.",
+  "Strong acid with one proton: [H<sub>3</sub>O<sup>+</sup>] = molarity.",
+  "Strong base: count the OH<sup>−</sup> in the formula, find pOH, then pH = 14.00 − pOH.",
+  "Mixture: moles first, subtract, divide by the total volume, then take the log.",
+  "The digits after the point in a pH are its significant figures."
+ ],
+ "misconception": {
+  "wrong": "Halving the pH halves the acid.",
+  "right": "pH is a log. Going from pH 4 to pH 2 makes the solution 100 times more acidic."
+ },
+ "check": [
+  "gch-ph-strong-acids-bases-1",
+  "gch-ph-strong-acids-bases-2",
+  "gch-ph-strong-acids-bases-3",
+  "gch-ph-strong-acids-bases-5",
+  "gch-ph-strong-acids-bases-6",
+  "gch-ph-strong-acids-bases-9",
+  "gch-ph-strong-acids-bases-12",
+  "gch-ph-strong-acids-bases-14"
+ ],
+ "summary": "pH packs a huge range of concentrations into small numbers. For strong acids and bases, the molarity gives you the ion directly. Then it is one log, and 14.00 to switch between acid and base."
+}
