@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "evo-devo-s1": {
+   "kind": "quantitative",
+   "title": "A snake switch in a mouse",
+   "text": "A gene called <i>Shh</i> is active in limb buds. An enhancer called ZRS switches it on there. Researchers replaced the ZRS of mice with that of other animals. The mice kept their own <i>Shh</i> gene.",
+   "source": "Kvon and others 2016, Cell 167:633",
+   "table": {
+    "caption": "Mice with enhancers of other animals",
+    "cols": [
+     "Source of the enhancer",
+     "Limbs of the mice"
+    ],
+    "rows": [
+     [
+      "Mouse (own)",
+      "normal"
+     ],
+     [
+      "Human",
+      "normal"
+     ],
+     [
+      "Coelacanth, a fish",
+      "normal"
+     ],
+     [
+      "Python, has tiny leg remains",
+      "short, few toes"
+     ],
+     [
+      "Cobra, no trace of legs",
+      "hardly any"
+     ],
+     [
+      "Python, with 17 missing bases put back",
+      "normal"
+     ]
+    ]
+   }
+  },
+  "evo-devo-s2": {
+   "kind": "text",
+   "title": "Spines lost in lakes",
+   "source": "LevlPrep summary of Chan and others 2010, Science 327:302",
+   "passage": "<p>Threespine sticklebacks in the sea have a pair of spines on the hip. After the ice age, many populations settled in lakes. In several lakes the hip spines were lost, each time separately. Sea and lake fish have the same protein from the gene <i>Pitx1</i>. In lake fish without spines, a stretch of DNA next to the gene is missing. It normally switches <i>Pitx1</i> on in the hip. When researchers put this stretch from sea fish together with <i>Pitx1</i> into eggs of lake fish, some of them grew hip spines.</p>",
+   "text": "Read the passage, then answer."
+  },
+  "evo-devo-s3": {
+   "kind": "quantitative",
+   "title": "Growing a wing",
+   "text": "In early embryos, the third finger of a mouse and that of a bat are both 0.5 mm long. The growth of the finger follows $L = L_0 e^{rt}$ for the next 10 days.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of the third finger (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Growth rate <i>r</i> per day",
+     "Days of fast growth"
+    ],
+    "rows": [
+     [
+      "Mouse",
+      "0.12",
+      "10"
+     ],
+     [
+      "Bat",
+      "0.30",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-evo-devo-1",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result with the fish enhancer show?",
+   "stimulus": "evo-devo-s1",
+   "options": [
+    "The coelacanth has legs like a mouse at an early stage of its life",
+    "Any piece of DNA would switch the gene on in the limbs of mice",
+    "The switch has worked in much the same way for 400 million years",
+    "Mice are more closely related to the coelacanth than to snakes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A part that can be swapped after so long has been kept by selection.",
+    "options": [
+     "It has fins. The same switch works in fins and legs.",
+     "The cobra enhancer hardly did.",
+     "Right: the last common ancestor of mice and coelacanths lived over 400 million years ago, and the switch still fits.",
+     "Mice and snakes are amniotes. The coelacanth is far more distant."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-2",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Snakes have a working <i>Shh</i> gene. Why did they keep it although they have no legs?",
+   "stimulus": "evo-devo-s1",
+   "options": [
+    "The gene is waiting to be used again when legs come back",
+    "The gene has other jobs, for example in the brain and the gut",
+    "The gene is on a chromosome that is safe from mutations",
+    "The gene is new in snakes and was not there in their ancestors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Changes in switches can alter one part of the body and leave the rest alone.",
+    "options": [
+     "Selection cannot keep a gene for a future use.",
+     "Right: breaking the gene would be fatal. Breaking one switch affects the limbs alone.",
+     "No chromosome is free of mutations.",
+     "It is far older than snakes."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-3",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row shows that the 17 missing bases matter, and not some other difference between python and mouse?",
+   "stimulus": "evo-devo-s1",
+   "options": [
+    "Cobra, an enhancer with no trace of legs",
+    "Human, an enhancer that gives normal limbs",
+    "Python, an enhancer that gives short limbs",
+    "Python, with 17 bases put back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take away, then put back. A rescue is stronger evidence than a loss.",
+    "options": [
+     "Cobra differs from mouse at many more places than these 17.",
+     "Human shows that the switch is shared. It does not single out the 17 bases.",
+     "That shows that the python switch is weak, but not which bases make it weak.",
+     "Right: just these bases were changed, and the limbs came back."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-4",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of change removed the spines?",
+   "stimulus": "evo-devo-s2",
+   "options": [
+    "A new protein that dissolves the spines soon after they grow",
+    "Loss of the whole <i>Pitx1</i> gene from the genome",
+    "Loss of an enhancer, with the protein unchanged",
+    "Loss of calcium from the water of the lakes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same protein, different switch.",
+    "options": [
+     "The protein is the same in sea and lake fish.",
+     "The gene is there. Losing it would harm the head and other parts.",
+     "Right: the gene is no longer switched on in the hip.",
+     "The difference is inherited. Lack of calcium may be one reason why the change was favored."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-5",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same stretch was lost separately in several lakes. What does this suggest?",
+   "stimulus": "evo-devo-s2",
+   "options": [
+    "The loss was favored, and few other changes do this without harm",
+    "The fish of these lakes descend from one lake population that had lost its spines",
+    "The mutation happens when a fish has no use for its spines any longer",
+    "The lakes were joined to each other until a short time ago"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parallel evolution at the same gene is a hint of selection.",
+    "options": [
+     "Right: repeated evolution of the same kind points to selection and to a limited set of workable changes.",
+     "The text says that the losses were separate.",
+     "Use does not cause a mutation.",
+     "Then the losses would not be separate."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-6",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was it important to add the sea stretch to lake fish?",
+   "stimulus": "evo-devo-s2",
+   "options": [
+    "It shows that lake fish are a separate species",
+    "It shows how the lake fish lost their spines step by step",
+    "It shows that spines help lake fish to survive",
+    "It shows that the stretch can bring the spines back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Missing in fish without spines is a correlation. Restoring it is an experiment.",
+    "options": [
+     "The test says nothing about species.",
+     "It shows the cause and not the history.",
+     "No survival was measured.",
+     "Right: this is a direct test of the cause."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-7",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as long as the finger of the mouse is that of the bat after 10 days?",
+   "stimulus": "evo-devo-s3",
+   "why": {
+    "correct": "$\\frac{e^{0.30 \\times 10}}{e^{0.12 \\times 10}} = e^{1.8} = 6.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        0.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the ratio of the rates. The rates are in the exponent."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the exponent. Raise e to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-8",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the finger of the bat after 10 days, in mm?",
+   "stimulus": "evo-devo-s3",
+   "why": {
+    "correct": "$0.5 \\times e^{3} = 0.5 \\times 20.1 = 10$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "exp",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        3
+       ]
+      },
+      "why": "Multiply by the starting length of 0.5 mm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      "why": "The exponent is 3. Raise e to it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-9",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this say about how a wing can evolve?",
+   "stimulus": "evo-devo-s3",
+   "options": [
+    "A wing takes new bones that other mammals do not have",
+    "A change in growth speed can reshape an old part",
+    "A wing takes a new set of genes for flying",
+    "A wing appears if the embryo grows for a longer time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Changing when, where or how fast is often simpler than inventing something.",
+    "options": [
+     "Bat wings have the same bones as your hand.",
+     "Right: the bat uses the same bones as the mouse. Fingers grew faster.",
+     "The table shows a change in rate. No new gene is involved.",
+     "The time is the same here. The rate differs."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-10",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do Hox genes do?",
+   "options": [
+    "They tell cells where they are along the head to tail axis",
+    "They code for the bones, muscles and skin of the body",
+    "They make sure that each body part grows at the same speed",
+    "They are found in vertebrates and set them apart from insects"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of an address system, not of a blueprint.",
+    "options": [
+     "Right: the same cells build a rib or a leg depending on which Hox genes are on.",
+     "They code for proteins that switch other genes on and off.",
+     "They mark position. Growth differs from part to part.",
+     "Insects have them too. They were first found in fruit flies."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-11",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice without a working <i>Pax6</i> gene have no eyes. If the mouse gene is switched on in the leg of a fruit fly, a small fly eye grows there. Which statements follow? Select all that apply.",
+   "options": [
+    "The gene acts as a switch for eye building in both animals",
+    "Flies and mice inherited this gene from a common ancestor",
+    "The common ancestor had an eye like that of a mouse",
+    "The mouse gene holds the plan of a mouse eye"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Old shared switch, separately built organs: this is deep homology.",
+    "options": [
+     "Right: it starts the program, and the fly's own genes do the rest.",
+     "Right: the proteins are so alike that one can replace the other.",
+     "Not shown: it may have had a few light-sensitive cells. The two kinds of eye arose later.",
+     "Not right: then a mouse eye would have grown on the leg."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-12",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation in the coding part of a toolkit gene is usually deadly. A mutation in one of its enhancers often is not. Why?",
+   "options": [
+    "An enhancer is repaired by the cell, and the coding part is not",
+    "An enhancer is not DNA, so it is not passed on to the young",
+    "An enhancer affects one place, the protein affects many",
+    "An enhancer has no effect on the body until the animal is adult"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why much of the evolution of form runs through switches.",
+    "options": [
+     "Both are repaired by the same systems.",
+     "It is DNA and is inherited.",
+     "Right: the protein is used in many parts of the body.",
+     "Many act in the embryo."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-13",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two beetle species differ in horn length. You suspect the switch of one gene and not its protein. Which test fits best?",
+   "options": [
+    "Compare the protein of the two species in a test tube",
+    "Swap just the switch between the species and measure the horns",
+    "Remove the whole gene from both and measure the horns",
+    "Measure horns in many more beetles of both species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change the one part you suspect and keep the rest.",
+    "options": [
+     "That tests the protein. You suspect the switch.",
+     "Right: if horn length follows the switch, the cause is there.",
+     "That shows that the gene matters, but not which part differs.",
+     "More horns describe the difference. They do not explain it."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-14",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a snake embryo, a new body segment is cut off every 60 minutes for 13 days. In a mouse embryo it is every 120 minutes for 5.4 days. How many times as many segments does the snake form?",
+   "why": {
+    "correct": "Snake: $\\frac{13 \\times 24}{1} = 312$. Mouse: $\\frac{5.4 \\times 24}{2} = 65$. The ratio is $\\frac{312}{65} = 4.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          13,
+          24
+         ]
+        },
+        1
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.4,
+          24
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13,
+        5.4
+       ]
+      },
+      "why": "That compares the time alone. The snake also cuts segments off twice as fast."
+     },
+     {
+      "value": 2,
+      "why": "That compares the speed alone. The snake also goes on for longer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-15",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ancestor of vertebrates had one cluster of 13 kinds of Hox gene. Two rounds of whole genome duplication made four clusters. Humans have 39 Hox genes today. Write the setup for the percent of the expected copies that were kept. Then give the number.",
+   "why": {
+    "correct": "Two doublings of 13 make $4 \\times 13 = 52$. $100 \\times \\frac{39}{52} = 75\\%$ were kept."
+   },
+   "setup": {
+    "answer": "100*39/(4*13)",
+    "mistakes": [
+     {
+      "expr": "100*39/(2*13)",
+      "why": "Two rounds of doubling make four clusters, not two."
+     },
+     {
+      "expr": "100*(52-39)/52",
+      "why": "That is the percent that was lost."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         39,
+         52
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "evo-evo-devo-16",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An axolotl becomes an adult that breeds and still has the feathery gills of a larva. Its relatives lose the gills. What is this called?",
+   "options": [
+    "Convergent evolution",
+    "Deep homology",
+    "Gene duplication",
+    "Heterochrony"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small changes in hormones can shift the timing of whole sets of traits.",
+    "options": [
+     "That is similarity between lineages that arose separately.",
+     "That is about shared old genes behind separate structures.",
+     "Nothing here points to an extra copy of a gene.",
+     "Right: body and reproduction are out of step compared with the ancestor."
+    ]
+   }
+  },
+  {
+   "id": "evo-evo-devo-17",
+   "unit": "macroevolution",
+   "topic": "evo-devo",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Snakes have over 200 vertebrae with ribs along most of the body. What change in development best explains this?",
+   "options": [
+    "A new gene for each of the ribs was added to the genome of the first snake",
+    "The legs of the ancestor turned into ribs during its lifetime",
+    "More body segments form, and rib-building Hox activity reaches further",
+    "Snakes keep growing new ribs each year as they get older"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Repeat more often, and spread an old instruction further.",
+    "options": [
+     "Snakes do not have hundreds of new rib genes.",
+     "Ribs belong to vertebrae and are not changed legs.",
+     "Right: segments are cut off faster in the embryo, and the region that builds ribs is longer.",
+     "The number is set in the embryo."
+    ]
+   }
+  }
+ ]
+}
