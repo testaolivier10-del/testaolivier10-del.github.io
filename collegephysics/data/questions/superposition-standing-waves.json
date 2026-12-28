@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "superposition-standing-waves-s1": {
+   "kind": "visual",
+   "title": "Two pulses about to meet",
+   "text": "Pulse P moves to the right and pulse Q moves to the left. Each travels at 1.0 cm/s.",
+   "invented": true,
+   "figure": "superposition-pulses"
+  },
+  "superposition-standing-waves-s2": {
+   "kind": "quantitative",
+   "title": "Two speakers on a stage",
+   "text": "Two speakers play the same steady tone in phase. The wavelength is 0.80 m. A microphone is placed at four seats.",
+   "invented": true,
+   "table": {
+    "caption": "Seats and distances (invented data for practice)",
+    "cols": [
+     "Seat",
+     "Distance to speaker 1 (m)",
+     "Distance to speaker 2 (m)"
+    ],
+    "rows": [
+     [
+      "P",
+      "6.00",
+      "6.00"
+     ],
+     [
+      "Q",
+      "6.40",
+      "8.00"
+     ],
+     [
+      "R",
+      "5.60",
+      "6.80"
+     ],
+     [
+      "S",
+      "7.00",
+      "7.20"
+     ]
+    ]
+   }
+  },
+  "superposition-standing-waves-s3": {
+   "kind": "visual",
+   "title": "A humming string",
+   "text": "A string between two walls is shaken at 120 Hz and settles into the pattern shown. The curves show the string at several moments.",
+   "invented": true,
+   "figure": "standing-wave-string"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-superposition-standing-waves-1",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two pulses on a rope run toward each other, meet and overlap. What happens afterward?",
+   "options": [
+    "They bounce off each other and go back",
+    "They merge into one larger pulse",
+    "Each goes on with its old shape",
+    "They cancel and the rope is still"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Waves add where they overlap, and then they go on unchanged.",
+    "options": [
+     "That is what balls do. Waves pass through each other.",
+     "They add up just while they overlap.",
+     "Right: overlapping leaves no trace once they have passed.",
+     "Even if they cancel for an instant, the rope is moving, and the pulses come out again."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-2",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When do the two pulses first touch, in s?",
+   "stimulus": "superposition-standing-waves-s1",
+   "why": {
+    "correct": "The gap between them is $10\\text{ cm} - 4\\text{ cm} = 6\\text{ cm}$. Each covers half of it, so it closes at 2.0 cm/s: $t = \\frac{6\\text{ cm}}{2.0\\text{ cm/s}} = 3.0\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Both pulses move. The gap closes at 2.0 cm/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-3",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At t = 5.0 s, what is the height of the rope at the 8 cm mark, in cm?",
+   "stimulus": "superposition-standing-waves-s1",
+   "why": {
+    "correct": "P now covers 7 to 9 cm, and Q covers 5 to 9 cm. At 8 cm they overlap: $+3\\text{ cm} + (-2\\text{ cm}) = +1\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Q is a dip, so its height counts as −2 cm."
+     },
+     {
+      "value": 3,
+      "why": "Q also covers the 8 cm mark at this moment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-4",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At t = 5.0 s, what is the height of the rope at the 6 cm mark?",
+   "stimulus": "superposition-standing-waves-s1",
+   "options": [
+    "+1 cm",
+    "−2 cm",
+    "0 cm",
+    "+3 cm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shift each pulse by speed × time first. Then add, point by point.",
+    "options": [
+     "P has moved past this mark. It covers 7 to 9 cm.",
+     "Right: just Q covers this place, from 5 to 9 cm.",
+     "Q is here, so the rope is not at rest height.",
+     "P covers 7 to 9 cm at this time."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-5",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the rope look at t = 12 s?",
+   "stimulus": "superposition-standing-waves-s1",
+   "options": [
+    "It is flat, since the pulses have canceled",
+    "It has one bump of +1 cm",
+    "P and Q have traded their shapes",
+    "P and Q are apart again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After the overlap, each pulse is where it would have been anyway.",
+    "options": [
+     "They have different sizes, and even equal pulses would reappear.",
+     "That was the height where they overlapped.",
+     "Each keeps its own shape and direction.",
+     "Right: P is at 14 to 16 cm and Q at −2 to 2 cm, each with its old shape."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-6",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the path difference at seat R, in wavelengths?",
+   "stimulus": "superposition-standing-waves-s2",
+   "why": {
+    "correct": "$\\frac{6.80\\text{ m} - 5.60\\text{ m}}{0.80\\text{ m}} = 1.5$ wavelengths."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.8,
+        5.6
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.8,
+        5.6
+       ]
+      },
+      "why": "That is in meters. Divide by the wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-7",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which seats do the two waves arrive in phase? Select all that apply.",
+   "stimulus": "superposition-standing-waves-s2",
+   "options": [
+    "Seat P",
+    "Seat Q",
+    "Seat R",
+    "Seat S"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A whole number of wavelengths, zero included, brings the crests together.",
+    "options": [
+     "Right: the path difference is zero.",
+     "Right: 1.60 m is exactly two wavelengths.",
+     "Not in phase: 1.20 m is 1.5 wavelengths, so crest meets trough.",
+     "Not in phase: 0.20 m is a quarter of a wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-8",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone swaps the two wires of speaker 2, so that it pushes when speaker 1 pulls. Which seat becomes the loudest of P, Q and R?",
+   "stimulus": "superposition-standing-waves-s2",
+   "options": [
+    "Seat P",
+    "Seat Q",
+    "Seat R",
+    "P and Q, equally"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A swap of the wires shifts one wave by half a cycle. The loud and quiet places trade.",
+    "options": [
+     "Equal paths now bring crest and trough together.",
+     "Two whole wavelengths do not change the match, so crest still meets trough.",
+     "Right: the extra half wavelength makes up for the reversed speaker.",
+     "These two were loud before. The swap turns them quiet."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-9",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the wavelength of the waves on the string, in m?",
+   "stimulus": "superposition-standing-waves-s3",
+   "why": {
+    "correct": "Each loop is half a wavelength long. Three loops fill 1.50 m, so a loop is 0.500 m and $\\lambda = 1.00\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.5
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        3
+       ]
+      },
+      "why": "That is the length of one loop, which is half a wavelength."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        1
+       ]
+      },
+      "why": "Three loops are one and a half wavelengths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-10",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the wave speed on the string, in m/s?",
+   "stimulus": "superposition-standing-waves-s3",
+   "why": {
+    "correct": "$v = f\\lambda = (120\\text{ Hz})(1.00\\text{ m}) = 120\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      1.0
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        0.5
+       ]
+      },
+      "why": "Use the full wavelength, which is two loops."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        1.5
+       ]
+      },
+      "why": "The length of the string is not the wavelength here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-11",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The string is now shaken a little faster, at 130 Hz, with the same tension. What do you see?",
+   "stimulus": "superposition-standing-waves-s3",
+   "options": [
+    "Little motion, since the waves no longer fit",
+    "Three loops that are a little shorter",
+    "Four loops of equal length",
+    "Three loops that swing farther"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fixed ends let just certain wavelengths stand. Between them the waves that bounce back and forth do not add up in step.",
+    "options": [
+     "Right: the next pattern, with four loops, needs 160 Hz.",
+     "Three shorter loops would not reach from wall to wall.",
+     "That takes 160 Hz, since each loop adds 40 Hz.",
+     "The match is lost, so the swing gets smaller."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-12",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a standing wave on a rope, neighboring nodes are 0.35 m apart. The rope is shaken at 6.0 Hz. Write the setup for the wave speed. Then give the number in m/s.",
+   "why": {
+    "correct": "Neighboring nodes are half a wavelength apart, so $\\lambda = 2(0.35\\text{ m}) = 0.70\\text{ m}$. $v = f\\lambda = (6.0\\text{ Hz})(0.70\\text{ m}) = 4.2\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "6.0*2*0.35",
+    "mistakes": [
+     {
+      "expr": "6.0*1*0.35",
+      "why": "From node to node is half a wavelength, not a whole one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6.0,
+         2
+        ]
+       },
+       0.35
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-13",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a standing wave on a string?",
+   "options": [
+    "One wave that has stopped moving",
+    "Two equal waves that travel in opposite directions",
+    "Two equal waves that travel in the same direction",
+    "Two waves with different frequencies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The wave and its reflection cancel at the nodes at each moment.",
+    "options": [
+     "A wave on a string cannot stop. Two of them travel through each other.",
+     "Right: usually a wave and its reflection from the end.",
+     "These add up to one larger traveling wave.",
+     "Their sum changes from moment to moment and has no fixed nodes."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-14",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Waves of amplitude 3.0 mm and 2.0 mm, with the same frequency, meet in phase at one place and half a cycle out of phase at another. How many times more energy per second arrives at the first place?",
+   "why": {
+    "correct": "In phase the amplitudes add to 5.0 mm. Out of phase they leave 1.0 mm. Energy goes with the square: $\\frac{5.0^2}{1.0^2} = 25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          3.0,
+          2.0
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.0,
+          2.0
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the ratio of the amplitudes. Energy goes with the square."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          9,
+          4
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          9,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "Add the amplitudes first, and then square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-15",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two equal waves cancel at one place on a pond. Does this break the conservation of energy?",
+   "options": [
+    "Yes, since the energy of both waves is destroyed",
+    "No, since the waves turn into thermal energy there",
+    "No, since more arrives where the waves add",
+    "Yes, but just for a short time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interference moves energy around. It neither makes nor destroys any.",
+    "options": [
+     "Energy is never destroyed. It arrives somewhere else.",
+     "Canceling is not friction. The waves go on beyond this place.",
+     "Right: at the loud places four times the energy of one wave arrives, not twice.",
+     "The balance holds at each moment, over the whole pond."
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-16",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A wave with a wavelength of 6.0 cm reaches a wall and is reflected without a flip. How far from the wall is the first place where the incoming and reflected waves cancel, in cm?",
+   "why": {
+    "correct": "The reflected wave has traveled an extra distance of $2d$. The waves cancel when $2d = \\frac{\\lambda}{2}$, so $d = \\frac{\\lambda}{4} = 1.5\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.0,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.0,
+        2
+       ]
+      },
+      "why": "The wave covers the distance to the wall twice, there and back."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.0,
+        1
+       ]
+      },
+      "why": "At a full wavelength from the wall the two are in phase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-superposition-standing-waves-17",
+   "unit": "waves-sound",
+   "topic": "superposition-standing-waves",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rope tied at both ends shows a standing wave with 5 nodes, counting the two ends. How many wavelengths fit on the rope?",
+   "options": [
+    "5",
+    "2",
+    "2.5",
+    "4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count the loops, then divide by 2.",
+    "options": [
+     "Five nodes make four loops, and each loop is half a wavelength.",
+     "Right: 5 nodes bound 4 loops, and 4 halves make 2.",
+     "That counts five loops. There is one loop fewer than there are nodes.",
+     "That is the number of loops. Two loops make one wavelength."
+    ]
+   }
+  }
+ ]
+}
