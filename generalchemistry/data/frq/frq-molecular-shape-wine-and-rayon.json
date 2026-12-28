@@ -1,0 +1,185 @@
+{
+ "id": "frq-molecular-shape-wine-and-rayon",
+ "type": "problem",
+ "points": 9,
+ "title": "Two shapes, two gases",
+ "units": [
+  "molecular-shape"
+ ],
+ "topics": [
+  "molecular-polarity",
+  "vsepr-shapes",
+  "hybridization-sigma-pi",
+  "molecular-orbitals"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sulfur dioxide and carbon disulfide",
+  "source": "NIST Computational Chemistry Comparison and Benchmark Database (dipole moment of sulfur dioxide); standard tables of molecular structure",
+  "text": "Winemakers use sulfur dioxide, SO<sub>2</sub>, to keep wine fresh. Carbon disulfide, CS<sub>2</sub>, is a solvent used to make rayon fiber. Each molecule has one central atom and two identical outer atoms.",
+  "table": {
+   "caption": "Measured properties",
+   "cols": [
+    "Property",
+    "SO<sub>2</sub>",
+    "CS<sub>2</sub>"
+   ],
+   "rows": [
+    [
+     "Bond length (pm)",
+     "143",
+     "155"
+    ],
+    [
+     "Bond angle",
+     "119.3°",
+     "180°"
+    ],
+    [
+     "Dipole moment (D)",
+     "1.63",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the number of electron groups and lone pairs on the central atom of each molecule, and name both molecular shapes.",
+   "rubric": [
+    {
+     "point": "SO<sub>2</sub>: three groups with one lone pair on S, bent.",
+     "accept": [
+      "trigonal planar arrangement, bent shape"
+     ]
+    },
+    {
+     "point": "CS<sub>2</sub>: two groups and no lone pair on C, linear.",
+     "accept": [
+      "two double bonds, linear"
+     ]
+    }
+   ],
+   "sample": "SO<sub>2</sub> has 18 valence electrons. Sulfur has two bonds and one lone pair, three groups, so the molecule is bent. CS<sub>2</sub> has 16 valence electrons. Carbon has two double bonds and no lone pair, two groups, so it is linear."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why the angle in SO<sub>2</sub> is slightly smaller than 120°, and why its dipole moment is not zero.",
+   "rubric": [
+    {
+     "point": "The lone pair repels more strongly than the bonds and pushes them together.",
+     "accept": [
+      "lone pair takes more room"
+     ]
+    },
+    {
+     "point": "The two S–O dipoles point at an angle, so they add to a sum that is not zero.",
+     "accept": [
+      "bent shape, dipoles do not cancel"
+     ]
+    }
+   ],
+   "sample": "Three groups would give 120°. The lone pair on sulfur takes more room than the bonds, so the angle shrinks a little. Each S–O bond is polar. Because the molecule is bent, the two bond dipoles do not cancel."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give the hybridization of S in SO<sub>2</sub> and of C in CS<sub>2</sub>, and the number of sigma and pi bonds in CS<sub>2</sub>.",
+   "rubric": [
+    {
+     "point": "S is sp<sup>2</sup> and C is sp.",
+     "accept": [
+      "sp2 and sp"
+     ]
+    },
+    {
+     "point": "CS<sub>2</sub> has two sigma and two pi bonds.",
+     "accept": [
+      "2 σ and 2 π"
+     ]
+    }
+   ],
+   "sample": "Three groups on S mean sp<sup>2</sup>. Two groups on C mean sp. Each C=S double bond is one sigma and one pi bond, so there are two of each."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The dipole moment of SO<sub>2</sub> is the sum of two equal S–O bond dipoles. Each lies at 59.65° from the line that halves the angle (cos 59.65° = 0.505). Find the size of one bond dipole, in D.",
+   "rubric": [
+    {
+     "point": "Sets 1.63 = 2 × μ × 0.505.",
+     "accept": [
+      "only the part along the axis adds"
+     ]
+    },
+    {
+     "point": "μ = 1.61 D.",
+     "accept": [
+      "1.6 D"
+     ]
+    }
+   ],
+   "sample": "Only the part along the line that halves the angle adds. $1.63 = 2 \\times \\mu \\times 0.505$, so $\\mu = \\frac{1.63}{1.010} = 1.61\\ \\text{D}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.63,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.505
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "D",
+     "mistakes": [
+      {
+       "value": 0.815,
+       "why": "Half of 1.63 would be right only if both dipoles pointed the same way."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1.63,
+         0.505
+        ]
+       },
+       "why": "There are two bond dipoles. Divide by 2 as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A student says: \"The C=S bonds must be nonpolar, because the molecule has no dipole moment.\" Is the reasoning sound? Explain.",
+   "rubric": [
+    {
+     "point": "No: polar bonds can cancel when the molecule is linear and both ends are alike. A zero dipole moment says nothing about the single bonds.",
+     "accept": [
+      "CO<sub>2</sub> has polar bonds and no dipole moment",
+      "the shape alone explains the zero"
+     ]
+    }
+   ],
+   "sample": "The reasoning is not sound. In a linear molecule with equal ends the two bond dipoles cancel, whatever their size. CO<sub>2</sub> is an example with very polar bonds. (The C=S bonds do have almost no difference in electronegativity, 2.55 and 2.58, but the dipole moment does not prove it.)"
+  }
+ ]
+}
