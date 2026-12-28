@@ -1,0 +1,72 @@
+{
+ "topic": "refraction-snell",
+ "hook": "Stand in a clear lake up to your waist and look down. Your legs are short and your feet are too close. Your brain is not at fault. It assumes that light came to your eyes in a straight line, and this light took a corner at the surface.",
+ "prereq": [
+  {
+   "q": "A wave has a frequency of 6 Hz and a wavelength of 2 m. How fast does it travel?",
+   "options": [
+    "12 m/s",
+    "3 m/s",
+    "8 m/s"
+   ],
+   "correct": 0,
+   "why": "Speed is frequency times wavelength.",
+   "review": "wave-properties"
+  },
+  {
+   "q": "A ray meets a surface at 30° from the surface. What is its angle of incidence?",
+   "options": [
+    "60°",
+    "30°",
+    "120°"
+   ],
+   "correct": 0,
+   "why": "The angle of incidence is measured from the normal: 90° − 30°.",
+   "review": "reflection-plane-mirrors"
+  }
+ ],
+ "figure": {
+  "figure": "refraction-snell-water-diamond",
+  "caption": "The ray bends toward the normal where light slows down. The larger the index, the smaller the angle."
+ },
+ "chain": [
+  {
+   "cause": "Light enters a material in which it is slower",
+   "effect": "its crests move closer together"
+  },
+  {
+   "cause": "The ray arrives at a slant",
+   "effect": "one side of the wave slows first, and the wave swings toward the normal"
+  },
+  {
+   "cause": "The light leaves the slow material again",
+   "effect": "it swings away from the normal"
+  },
+  {
+   "cause": "Your eye follows the last piece of the ray straight back",
+   "effect": "you see things where they are not"
+  }
+ ],
+ "ideas": [
+  "<b>Index of refraction:</b> $n = \\frac{c}{v}$. Air 1.00, water 1.333, common glass about 1.52.",
+  "<b>Snell's law:</b> $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$, with angles from the normal.",
+  "<b>Into a larger n:</b> toward the normal. <b>Into a smaller n:</b> away from it.",
+  "<b>The frequency never changes</b> at a boundary. The wavelength becomes $\\lambda_n = \\frac{\\lambda}{n}$.",
+  "<b>From straight above,</b> things under water seem to lie at $\\frac{d}{n}$."
+ ],
+ "misconception": {
+  "wrong": "A straw in a glass of water looks broken because the water bends the straw.",
+  "right": "The straw is straight. The light from the part under water bends at the surface on its way to you, so you see that part in the wrong place."
+ },
+ "check": [
+  "cph-refraction-snell-1",
+  "cph-refraction-snell-2",
+  "cph-refraction-snell-3",
+  "cph-refraction-snell-4",
+  "cph-refraction-snell-6",
+  "cph-refraction-snell-7",
+  "cph-refraction-snell-8",
+  "cph-refraction-snell-14"
+ ],
+ "summary": "Light travels slower in water and glass than in air, by the factor n. At a boundary a slanted ray changes direction: toward the normal where it gets slower, away from it where it gets faster. Snell's law, n₁ sin θ₁ = n₂ sin θ₂, gives the angle. Because your eye follows rays straight back, objects under water seem too shallow."
+}

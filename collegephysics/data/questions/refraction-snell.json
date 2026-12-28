@@ -1,0 +1,954 @@
+{
+ "stimuli": {
+  "refraction-snell-s1": {
+   "kind": "quantitative",
+   "title": "Which bottle is which?",
+   "text": "Three bottles lost their labels. A narrow beam in air strikes the flat surface of each liquid at 50.0° from the normal, and the angle inside the liquid is measured. Known indices: water 1.333, ethanol 1.361, glycerol 1.473.",
+   "invented": true,
+   "table": {
+    "caption": "Angles of refraction (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Angle inside the liquid"
+    ],
+    "rows": [
+     [
+      "P",
+      "34.2°"
+     ],
+     [
+      "Q",
+      "31.3°"
+     ],
+     [
+      "R",
+      "35.1°"
+     ]
+    ]
+   }
+  },
+  "refraction-snell-s2": {
+   "kind": "quantitative",
+   "title": "Why the world blurs under water",
+   "text": "The front of the eye, the cornea, is where light bends most on its way in. Three indices matter.",
+   "source": "Standard values for water and for the human cornea in optics tables",
+   "table": {
+    "caption": "Typical values at the front of the eye",
+    "cols": [
+     "Material",
+     "Index of refraction"
+    ],
+    "rows": [
+     [
+      "Air",
+      "1.000"
+     ],
+     [
+      "Water",
+      "1.333"
+     ],
+     [
+      "Cornea",
+      "1.376"
+     ]
+    ]
+   }
+  },
+  "refraction-snell-s3": {
+   "kind": "quantitative",
+   "title": "Watching a newt",
+   "text": "A biologist looks into a clear, still pond, with <i>n</i> = 1.333, at a newt on the bottom. The pond is 64.0 cm deep there.",
+   "invented": true,
+   "table": {
+    "caption": "The pond (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Depth of the pond",
+      "64.0 cm"
+     ],
+     [
+      "Index of the water",
+      "1.333"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-refraction-snell-1",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Light passes from air into glass at a slant. What happens to its speed and to its angle from the normal?",
+   "options": [
+    "Both get larger",
+    "The speed drops, the angle grows",
+    "Both get smaller",
+    "The speed stays, the angle shrinks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slower side, smaller angle.",
+    "options": [
+     "Light is slower in glass, not faster.",
+     "A slower material bends the ray toward the normal, so the angle shrinks.",
+     "Right: light is slower in glass, and the ray bends toward the normal.",
+     "The bending comes from the change of speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-2",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the index of refraction of the liquid in bottle P?",
+   "stimulus": "refraction-snell-s1",
+   "why": {
+    "correct": "$n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ with $n_1 = 1.00$ for air: $n_2 = \\frac{\\sin 50.0°}{\\sin 34.2°} = \\frac{0.7660}{0.5621} = 1.363$. Bottle P holds ethanol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sin",
+       "args": [
+        50.0
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        34.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.007,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50.0,
+        34.2
+       ]
+      },
+      "why": "Snell's law uses the sines of the angles, not the angles."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          34.2
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          50.0
+         ]
+        }
+       ]
+      },
+      "why": "Turn the fraction over. An index is never below 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-3",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which bottle holds the glycerol?",
+   "stimulus": "refraction-snell-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "It takes a second angle to tell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The smaller the angle inside, the larger the index.",
+    "options": [
+     "Its index comes out as 1.36, that of ethanol.",
+     "Right: it bends the ray most, so it has the largest index. sin 50.0°/sin 31.3° = 1.47.",
+     "It bends the ray least, so it has the smallest index. That is water.",
+     "One pair of angles gives the index."
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-4",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does light travel in the glycerol, in units of 10<sup>8</sup> m/s? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "stimulus": "refraction-snell-s1",
+   "why": {
+    "correct": "$v = \\frac{c}{n} = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{1.473} = 2.04 \\times 10^8\\ \\text{m/s}$. Type 2.04."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.0,
+      1.473
+     ]
+    },
+    "prob": false,
+    "rel": 0.021,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.0,
+        1.473
+       ]
+      },
+      "why": "That is faster than light in vacuum. Divide by the index."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-5",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The water is now lit from below: a beam inside bottle R travels up and meets the surface at 35.1° from the normal. At what angle does it leave into the air, in degrees?",
+   "stimulus": "refraction-snell-s1",
+   "why": {
+    "correct": "$\\sin\\theta_2 = \\frac{1.333\\sin 35.1°}{1.00} = 0.766$, so $\\theta_2 = 50.0°$. Light can run every path backward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.333,
+        {
+         "fn": "sin",
+         "args": [
+          35.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            35.1
+           ]
+          },
+          1.333
+         ]
+        }
+       ]
+      },
+      "why": "That bends the ray toward the normal. Going into the faster material it bends away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-6",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ray in air strikes the cornea at 25.0° from the normal. By how many degrees does it bend?",
+   "stimulus": "refraction-snell-s2",
+   "why": {
+    "correct": "Inside, $\\theta_2 = \\sin^{-1}\\left(\\frac{\\sin 25.0°}{1.376}\\right) = 17.9°$. The ray bends by 25.0° − 17.9° = 7.1°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25.0,
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            25.0
+           ]
+          },
+          1.376
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            25.0
+           ]
+          },
+          1.376
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle inside the cornea. The question asks how much the direction changed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-7",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ray in water strikes the cornea at the same 25.0°. By how many degrees does it bend?",
+   "stimulus": "refraction-snell-s2",
+   "why": {
+    "correct": "$\\theta_2 = \\sin^{-1}\\left(\\frac{1.333\\sin 25.0°}{1.376}\\right) = 24.2°$. The ray bends by just 0.8°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25.0,
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.333,
+            {
+             "fn": "sin",
+             "args": [
+              25.0
+             ]
+            }
+           ]
+          },
+          1.376
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25.0,
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              25.0
+             ]
+            },
+            1.376
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the result for a ray that comes from air. Use 1.333 for the water."
+     },
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.333,
+            {
+             "fn": "sin",
+             "args": [
+              25.0
+             ]
+            }
+           ]
+          },
+          1.376
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle inside the cornea. Subtract it from 25.0°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-8",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Swimming goggles make the picture sharp again. What do they change?",
+   "stimulus": "refraction-snell-s2",
+   "options": [
+    "They put air in front of the cornea again",
+    "They bend the light in place of the cornea",
+    "They keep salt and chlorine away from the lens",
+    "They make the light travel faster inside the eye"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What counts is the jump in index at the cornea: 1.000 to 1.376 in air, but 1.333 to 1.376 in water.",
+    "options": [
+     "Right: then the cornea bends light as it does on land.",
+     "Flat windows send a ray on in nearly the direction it had.",
+     "The blur comes from too little bending, not from dirt.",
+     "The speed in the eye stays the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-9",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The biologist looks straight down. How deep does the newt seem to be, in cm?",
+   "stimulus": "refraction-snell-s3",
+   "why": {
+    "correct": "Seen from straight above, the apparent depth is $\\frac{d}{n} = \\frac{64.0\\ \\text{cm}}{1.333} = 48.0\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64.0,
+      1.333
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64.0,
+        1.333
+       ]
+      },
+      "why": "Things under water seem closer, not deeper."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-10",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later the biologist stands to one side. A ray from the newt reaches the eye after leaving the water at 60.0° from the normal. At what angle from the normal does it travel in the water, in degrees?",
+   "stimulus": "refraction-snell-s3",
+   "why": {
+    "correct": "$1.333\\sin\\theta_w = 1.00\\sin 60.0°$, so $\\theta_w = \\sin^{-1}(0.6497) = 40.5°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          60.0
+         ]
+        },
+        1.333
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              60.0
+             ]
+            },
+            1.333
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Divide the sine by 1.333. The angle in water is the smaller one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60.0,
+        1.333
+       ]
+      },
+      "why": "Divide the sine by the index, not the angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-11",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far along the surface is the point where that ray leaves the water from the point straight above the newt, in cm?",
+   "stimulus": "refraction-snell-s3",
+   "why": {
+    "correct": "In the water the ray climbs 64.0 cm at 40.5° from the vertical: $(64.0\\ \\text{cm})\\tan 40.5° = 54.7\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      64.0,
+      {
+       "fn": "tan",
+       "args": [
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              60.0
+             ]
+            },
+            1.333
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64.0,
+        {
+         "fn": "tan",
+         "args": [
+          60.0
+         ]
+        }
+       ]
+      },
+      "why": "In the water the ray runs at 40.5°, not at 60.0°."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64.0,
+        {
+         "fn": "sin",
+         "args": [
+          {
+           "fn": "asin",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "sin",
+               "args": [
+                60.0
+               ]
+              },
+              1.333
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The depth is the side next to the angle. Use the tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-12",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To touch the newt with a straight stick from the side, where should the biologist aim?",
+   "stimulus": "refraction-snell-s3",
+   "options": [
+    "At the place where the newt appears",
+    "Above the place where it appears",
+    "To the left of the place where it appears",
+    "Below the place where it appears"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The eye follows the ray straight back, but the ray had a corner in it.",
+    "options": [
+     "The newt appears too high. The stick would pass above it.",
+     "The real newt lies lower still.",
+     "The bending is in the vertical plane of the ray, not sideways.",
+     "Right: the light bends away from the normal as it leaves, so the image is too high."
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-13",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Green light has a wavelength of 532 nm in air. What is its wavelength in a glass with <i>n</i> = 1.52, in nm?",
+   "why": {
+    "correct": "The frequency stays the same and the speed drops by the factor <i>n</i>, so $\\lambda_n = \\frac{\\lambda}{n} = \\frac{532\\ \\text{nm}}{1.52} = 350\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      532,
+      1.52
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        532,
+        1.52
+       ]
+      },
+      "why": "The wave is slower in glass, so its crests are closer together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-14",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A ray in air strikes the flat wall of a glass tank at 35.0° from the normal, passes through the glass (<i>n</i> = 1.52) and enters the water inside (<i>n</i> = 1.333). Write the setup for its angle in the water. Then give it in degrees.",
+   "why": {
+    "correct": "At the first surface $1.00\\sin 35.0° = 1.52\\sin\\theta_g$. At the second $1.52\\sin\\theta_g = 1.333\\sin\\theta_w$. The glass drops out: $\\theta_w = \\sin^{-1}\\left(\\frac{\\sin 35.0°}{1.333}\\right) = 25.5°$."
+   },
+   "setup": {
+    "answer": "asin(1.00 * sin(35.0) / 1.333)",
+    "mistakes": [
+     {
+      "expr": "asin(1.00 * sin(35.0) / 1.52)",
+      "why": "That is the angle in the glass. Go on to the water."
+     },
+     {
+      "expr": "asin(1.52 * sin(35.0) / 1.333)",
+      "why": "The 35.0° is the angle in air, which has the index 1.00."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.0,
+           {
+            "fn": "sin",
+            "args": [
+             35.0
+            ]
+           }
+          ]
+         },
+         1.333
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "rel": 0.0221,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-refraction-snell-15",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A short pulse of light needs 1.60 ns (1.60 × 10<sup>−9</sup> s) to pass through a tube of oil that is 33.0 cm long. What is the index of refraction of the oil? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$v = \\frac{0.330\\ \\text{m}}{1.60 \\times 10^{-9}\\ \\text{s}} = 2.06 \\times 10^8\\ \\text{m/s}$, and $n = \\frac{c}{v} = \\frac{3.00 \\times 10^8}{2.06 \\times 10^8} = 1.45$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        300000000.0,
+        1.6e-09
+       ]
+      },
+      0.33
+     ]
+    },
+    "prob": false,
+    "rel": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.33,
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          1.6e-09
+         ]
+        }
+       ]
+      },
+      "why": "That is v/c. The index is c/v, which is never below 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-16",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light goes from air into water at a slant. Which statements are right? Select all that apply.",
+   "options": [
+    "Its frequency drops",
+    "Its wavelength gets shorter",
+    "It bends away from the normal",
+    "The whole beam enters the water"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "At a boundary the speed and the wavelength change. The frequency does not.",
+    "options": [
+     "As many crests arrive each second as leave. The frequency cannot change at a boundary.",
+     "Right: the speed drops while the frequency stays the same.",
+     "It enters a slower material, so it bends toward the normal.",
+     "A small part is reflected at the surface. That is why you see the sky in a lake."
+    ]
+   }
+  },
+  {
+   "id": "cph-refraction-snell-17",
+   "unit": "geometric-optics",
+   "topic": "refraction-snell",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A ray leaves a block of plastic, where it is slower, and enters air. Complete the statement.",
+   "why": {
+    "correct": "Leaving a slow material is the reverse of entering it."
+   },
+   "specific": {
+    "frame": "The ray bends ___ the normal, its speed ___, and its frequency ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "away from",
+       "toward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It bends toward the normal when it enters a slower material."
+      }
+     },
+     "b": {
+      "label": "Speed",
+      "options": [
+       "rises",
+       "drops"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Light is faster in air than in plastic."
+      }
+     },
+     "c": {
+      "label": "Frequency",
+      "options": [
+       "stays the same",
+       "rises",
+       "drops"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number of crests a second is the same on both sides.",
+       "2": "The number of crests a second is the same on both sides."
+      }
+     }
+    },
+    "model": "The ray bends away from the normal, its speed rises, and its frequency stays the same."
+   }
+  }
+ ]
+}
