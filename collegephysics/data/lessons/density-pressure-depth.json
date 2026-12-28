@@ -1,0 +1,72 @@
+{
+ "topic": "density-pressure-depth",
+ "hook": "Your ears hurt at the bottom of a pool, and your feet swell on a long flight. A lynx crosses snow that a hiker falls into. One idea sits behind all three: not how large a force is, but how much area shares it, and how much fluid lies above.",
+ "prereq": [
+  {
+   "q": "A force of 300 N acts on a rod with a cross section of 2.0 × 10⁻⁴ m². What is the stress?",
+   "options": [
+    "1.5 × 10⁶ Pa",
+    "0.060 Pa",
+    "6.0 × 10⁴ Pa"
+   ],
+   "correct": 0,
+   "why": "Force divided by area.",
+   "review": "stress-strain"
+  },
+  {
+   "q": "How many square meters are 250 cm²?",
+   "options": [
+    "0.0250 m²",
+    "2.50 m²",
+    "0.250 m²"
+   ],
+   "correct": 0,
+   "why": "1 m² = 10,000 cm².",
+   "review": "physics-units-estimates"
+  }
+ ],
+ "figure": {
+  "figure": "density-pressure-depth-body",
+  "caption": "Each step down adds the weight of more blood. Pressure depends on height, not on the width of the vessel."
+ },
+ "chain": [
+  {
+   "cause": "A fluid has weight",
+   "effect": "lower layers have to hold up the ones above"
+  },
+  {
+   "cause": "You go deeper by h",
+   "effect": "the pressure rises by ρgh"
+  },
+  {
+   "cause": "The fluid is denser",
+   "effect": "the pressure rises faster with depth"
+  },
+  {
+   "cause": "You move level through a fluid at rest",
+   "effect": "the pressure stays the same"
+  }
+ ],
+ "ideas": [
+  "<b>Density:</b> $\\rho = \\frac{m}{V}$. Water: 1000 kg/m³ = 1 g/cm³.",
+  "<b>Pressure:</b> $P = \\frac{F}{A}$, in Pa, with the force at a right angle to the surface.",
+  "<b>Depth:</b> $P = P_0 + \\rho gh$, where $P_0$ is the pressure at the top.",
+  "<b>Rule of thumb:</b> 10 m of water adds about 1 atm (101.3 kPa).",
+  "<b>Shape and width</b> of the container do not matter."
+ ],
+ "misconception": {
+  "wrong": "The pressure at the bottom of a wide lake is larger than at the bottom of a narrow well of the same depth.",
+  "right": "It is the same. Pressure depends on the depth, not on the amount of water."
+ },
+ "check": [
+  "cph-density-pressure-depth-1",
+  "cph-density-pressure-depth-2",
+  "cph-density-pressure-depth-3",
+  "cph-density-pressure-depth-5",
+  "cph-density-pressure-depth-7",
+  "cph-density-pressure-depth-8",
+  "cph-density-pressure-depth-11",
+  "cph-density-pressure-depth-14"
+ ],
+ "summary": "Pressure is force divided by area. In a fluid at rest it grows with depth by ρgh, because each layer carries the weight of what is above. It is the same at all points of one height, and it pushes on surfaces in every direction."
+}
