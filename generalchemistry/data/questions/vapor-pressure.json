@@ -1,0 +1,922 @@
+{
+ "stimuli": {
+  "vapor-pressure-s1": {
+   "kind": "visual",
+   "title": "Reading the curves",
+   "text": "The graph shows the vapor pressure of three liquids. (760 torr = 1 atm.)",
+   "source": "CRC Handbook vapor pressure data for diethyl ether and ethanol; standard steam tables for water",
+   "figure": "vapor-pressure-curves"
+  },
+  "vapor-pressure-s2": {
+   "kind": "quantitative",
+   "title": "Vapor in the operating room",
+   "text": "Three liquids are used as inhaled anesthetics. A device called a vaporizer lets part of the gas flow pick up vapor.",
+   "source": "Published product data, rounded",
+   "table": {
+    "caption": "Three anesthetics",
+    "cols": [
+     "Liquid",
+     "Vapor pressure at 20 °C (torr)",
+     "Normal boiling point (°C)"
+    ],
+    "rows": [
+     [
+      "Sevoflurane",
+      "157",
+      "58.6"
+     ],
+     [
+      "Isoflurane",
+      "238",
+      "48.5"
+     ],
+     [
+      "Desflurane",
+      "669",
+      "about 23"
+     ]
+    ]
+   }
+  },
+  "vapor-pressure-s3": {
+   "kind": "quantitative",
+   "title": "Boiling water up high",
+   "text": "Air pressure falls as you climb. At lower pressure water boils at a lower temperature, and food cooks more slowly. For water use an enthalpy of vaporization of 40.7 kJ/mol.",
+   "source": "Standard atmosphere values, rounded to typical figures",
+   "table": {
+    "caption": "Air pressure at four places",
+    "cols": [
+     "Place",
+     "Height (m)",
+     "Typical air pressure (torr)"
+    ],
+    "rows": [
+     [
+      "Sea level",
+      "0",
+      "760"
+     ],
+     [
+      "Bogotá, Colombia",
+      "2600",
+      "560"
+     ],
+     [
+      "El Alto, Bolivia",
+      "4060",
+      "465"
+     ],
+     [
+      "Everest base camp, Nepal",
+      "5360",
+      "400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-vapor-pressure-1",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which liquid is the most volatile, and how do you see it?",
+   "stimulus": "vapor-pressure-s1",
+   "options": [
+    "Water, whose curve reaches 1 atm at the highest temperature",
+    "Water, whose curve lies the farthest to the right at 1 atm",
+    "Ethanol, whose curve lies in the middle of the three",
+    "Diethyl ether, whose curve is the highest at each temperature"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At 20 °C ether has over 400 torr, ethanol about 43 and water 17.5.",
+    "options": [
+     "A high boiling point means low volatility.",
+     "Far to the right means that it takes more heat to reach 1 atm.",
+     "The middle curve is the middle volatility.",
+     "Right: a high vapor pressure means that molecules escape easily."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-2",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vacuum pump holds the pressure above ethanol at 400 torr. At about what temperature, in °C, does it boil?",
+   "stimulus": "vapor-pressure-s1",
+   "why": {
+    "correct": "Go across at 400 torr to the ethanol curve, then down: about 63 °C. A liquid boils when its vapor pressure equals the pressure on it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      60,
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 4,
+    "units": [
+     "C"
+    ],
+    "mistakes": [
+     {
+      "value": 78.4,
+      "why": "That is the boiling point at 760 torr. Lower pressure means a lower boiling point."
+     },
+     {
+      "value": 83,
+      "why": "That is water at 400 torr. Use the ethanol curve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-3",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A closed flask holds liquid and vapor of water at 60 °C (150 torr). You push a piston and halve the space for the vapor, at the same temperature. What is the pressure after a while?",
+   "stimulus": "vapor-pressure-s1",
+   "options": [
+    "300 torr, because the volume was halved",
+    "75 torr, because half of the vapor is gone",
+    "760 torr, because the vapor was compressed",
+    "150 torr, because some vapor condenses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "As long as liquid is present, the vapor pressure at 60 °C stays 150 torr.",
+    "options": [
+     "Boyle's law holds for a fixed amount of gas. Here gas turns into liquid.",
+     "Half of the vapor condenses, but it now has half of the space.",
+     "That is the vapor pressure at 100 °C.",
+     "Right: vapor pressure depends on temperature, not on volume."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-4",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sealed bottle at 20 °C and 760 torr holds liquid sevoflurane and air above it. What percent of the molecules in the space above the liquid are sevoflurane?",
+   "stimulus": "vapor-pressure-s2",
+   "why": {
+    "correct": "The partial pressure of the vapor is 157 torr. Mole fraction: $\\frac{157}{760} = 0.207$, or 20.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        157,
+        760
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          157,
+          {
+           "fn": "sub",
+           "args": [
+            760,
+            157
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the total pressure, vapor and air together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-5",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Desflurane needs a special vaporizer that is heated and kept under pressure. What property makes an ordinary one unsafe?",
+   "stimulus": "vapor-pressure-s2",
+   "options": [
+    "Its vapor pressure is close to zero, so it would hardly evaporate at room temperature",
+    "Its normal boiling point is the highest, so it would stay liquid during surgery",
+    "Its molecules are held by strong hydrogen bonds, so it would clog the device",
+    "Its vapor pressure is close to 1 atm, so a small rise in temperature makes it boil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare 23 °C with the temperature of the room.",
+    "options": [
+     "669 torr is the highest of the three.",
+     "It has the lowest of the three.",
+     "A high vapor pressure means weak attractions.",
+     "Right: then the amount of vapor in the gas would jump."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-6",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sevoflurane has 157 torr at 20.0 °C and 197 torr at 25.0 °C. Find its enthalpy of vaporization from these two values, in kJ/mol. (<i>R</i> = 8.314 J/(mol·K))",
+   "stimulus": "vapor-pressure-s2",
+   "why": {
+    "correct": "$\\ln\\frac{197}{157} = 0.2270$. $\\frac{1}{293.15} - \\frac{1}{298.15} = 5.721 \\times 10^{-5}\\ \\text{K}^{-1}$. $\\Delta H = \\frac{0.2270 \\times 8.314}{5.721 \\times 10^{-5}} = 3.30 \\times 10^4\\ \\text{J/mol} = 33.0\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clausiusH",
+     "args": [
+      157,
+      293.15,
+      197,
+      298.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.03,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8.314,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              197,
+              157
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              20
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              1,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Temperatures have to be in kelvin."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "clausiusH",
+         "args": [
+          157,
+          293.15,
+          197,
+          298.15
+         ]
+        },
+        2.302585
+       ]
+      },
+      "why": "Use the natural logarithm, ln, not log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-7",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what temperature, in °C, does water boil at Everest base camp? (<i>R</i> = 8.314 J/(mol·K))",
+   "stimulus": "vapor-pressure-s3",
+   "why": {
+    "correct": "$\\frac{1}{T_2} = \\frac{1}{373.15} - \\frac{8.314 \\times \\ln(400/760)}{40{,}700} = 0.0026799 + 0.0001311 = 0.0028110$. $T_2 = 355.7\\ \\text{K} = 82.6\\ °\\text{C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            373.15
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              8.314,
+              {
+               "fn": "ln",
+               "args": [
+                {
+                 "fn": "div",
+                 "args": [
+                  400,
+                  760
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            40700
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      273.15
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 1,
+    "units": [
+     "C"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          400,
+          760
+         ]
+        }
+       ]
+      },
+      "why": "The boiling point does not fall in proportion to the pressure. Use the Clausius-Clapeyron equation."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              373.15
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                8.314,
+                {
+                 "fn": "ln",
+                 "args": [
+                  {
+                   "fn": "div",
+                   "args": [
+                    400,
+                    760
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              40700
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        273.15
+       ]
+      },
+      "why": "Check the sign: at lower pressure the boiling point has to be below 100 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-8",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does pasta take longer to cook in El Alto than at sea level?",
+   "stimulus": "vapor-pressure-s3",
+   "options": [
+    "The water boils at a higher temperature, so it takes longer to boil",
+    "The flame gives less heat, so the water does not reach a boil",
+    "The water boils at a lower temperature, near 87 °C",
+    "The water has a lower vapor pressure at each temperature up there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The temperature of the water sets the pace, not the bubbles.",
+    "options": [
+     "At lower pressure the boiling point is lower.",
+     "It boils, and sooner than at sea level.",
+     "Right: once it boils, more heat makes steam and does not raise the temperature.",
+     "Vapor pressure depends on the temperature, not on the height."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-9",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pressure cooker holds steam and water at 121 °C. What is the pressure inside, in atm? (<i>R</i> = 8.314 J/(mol·K))",
+   "stimulus": "vapor-pressure-s3",
+   "why": {
+    "correct": "$\\ln P_2 = \\frac{40{,}700}{8.314}\\left(\\frac{1}{373.15} - \\frac{1}{394.15}\\right) = 4895 \\times 1.428 \\times 10^{-4} = 0.699$. $P_2 = e^{0.699} = 2.01\\ \\text{atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clausius",
+     "args": [
+      1,
+      373.15,
+      394.15,
+      40.7
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "clausius",
+       "args": [
+        1,
+        394.15,
+        373.15,
+        40.7
+       ]
+      },
+      "why": "The pressure has to rise with temperature. Check which temperature goes with 1 atm."
+     },
+     {
+      "value": 1.21,
+      "why": "Vapor pressure does not grow in proportion to the temperature in °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-10",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true when the vapor pressure in a closed container has become constant?",
+   "options": [
+    "Molecules have stopped leaving the liquid",
+    "Molecules of vapor and liquid are equal in number",
+    "Molecules of liquid have used up their energy",
+    "Molecules evaporate and condense at the same rate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A steady pressure does not mean that nothing happens.",
+    "options": [
+     "They keep leaving. Just as many come back.",
+     "The rates are equal, not the amounts.",
+     "The temperature is constant, and so is the average energy.",
+     "Right: the two processes go on, and their effects cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-11",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise the vapor pressure of water in a closed bottle? Select all that apply.",
+   "options": [
+    "Warming the bottle from 20 °C to 30 °C",
+    "Pumping some of the air out of the bottle",
+    "Using a wider bottle with a larger surface",
+    "Pouring in more water at the same temperature"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "For a given pure liquid, temperature is what counts.",
+    "options": [
+     "Right: more molecules have enough energy to escape.",
+     "Not right: the partial pressure of the vapor returns to the same value.",
+     "Not right: both rates grow by the same factor.",
+     "Not right: the amount of liquid does not matter."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-12",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A room of 30.0 m³ is at 25 °C, where water has a vapor pressure of 23.8 torr. How many grams of water vapor can the air of the room hold before water condenses? (1 m³ = 1000 L, <i>R</i> = 0.08206 L·atm/(mol·K))",
+   "why": {
+    "correct": "$n = \\frac{PV}{RT} = \\frac{0.03132 \\times 30{,}000}{0.08206 \\times 298.15} = 38.4\\ \\text{mol}$. Times 18.02 g/mol: $692\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "gasN",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          23.8,
+          760
+         ]
+        },
+        30000,
+        298.15
+       ]
+      },
+      18.015
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "gasN",
+         "args": [
+          1,
+          30000,
+          298.15
+         ]
+        },
+        18.015
+       ]
+      },
+      "why": "Use the vapor pressure of water, not 1 atm."
+     },
+     {
+      "from": {
+       "fn": "gasN",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          23.8,
+          760
+         ]
+        },
+        30000,
+        298.15
+       ]
+      },
+      "why": "That is in moles. Multiply by the molar mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-13",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You put 5.00 g of diethyl ether (C<sub>4</sub>H<sub>10</sub>O, 74.12 g/mol) into an evacuated 2.00 L flask at 17.9 °C, where its vapor pressure is 400 torr. How many grams stay liquid? (<i>R</i> = 0.08206 L·atm/(mol·K); ignore the volume of the liquid)",
+   "why": {
+    "correct": "Vapor: $n = \\frac{0.5263 \\times 2.00}{0.08206 \\times 291.05} = 0.0441\\ \\text{mol}$, which is 3.27 g. Left as liquid: $5.00 - 3.27 = 1.73\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "gasN",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            400,
+            760
+           ]
+          },
+          2,
+          291.05
+         ]
+        },
+        74.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "gasN",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            400,
+            760
+           ]
+          },
+          2,
+          291.05
+         ]
+        },
+        74.12
+       ]
+      },
+      "why": "That is the mass of the vapor. Subtract it from 5.00 g."
+     },
+     {
+      "value": 0,
+      "why": "The flask can hold 3.27 g of vapor at most, so some liquid is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-14",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two liquids have the same vapor pressure, 100 torr, at 25 °C. The enthalpy of vaporization is 30 kJ/mol for X and 45 kJ/mol for Y. Which has the higher vapor pressure at 60 °C?",
+   "options": [
+    "X, because its molecules attract each other less and escape more easily",
+    "Y, because its vapor pressure rises more steeply with temperature",
+    "Neither, because two liquids with equal values at 25 °C stay equal at 60 °C",
+    "It cannot be told, because the molar masses are not given here at all"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "X reaches about 360 torr and Y about 675 torr.",
+    "options": [
+     "That holds when you compare at one temperature with nothing else known. Here both start at 100 torr.",
+     "Right: a larger enthalpy gives a larger slope in ln <i>P</i> against 1/<i>T</i>.",
+     "They would stay equal only with equal enthalpies.",
+     "The Clausius-Clapeyron equation does not contain the molar mass."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-15",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You feel cold when you step out of a pool on a dry, windy day. Which explanation is best?",
+   "options": [
+    "Condensing water takes energy from your skin, and the wind speeds this up",
+    "Wind has a lower temperature than still air, so your skin loses energy",
+    "Evaporating water takes energy from your skin, and wind carries the vapor away",
+    "Water on your skin has a lower boiling point than the water in the pool"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It takes about 44 kJ to evaporate 18 g of water at skin temperature.",
+    "options": [
+     "Condensing releases energy. It would warm you.",
+     "Wind is moving air of the same temperature. A dry thermometer does not cool in it.",
+     "Right: with little vapor near the skin, few molecules return.",
+     "Both are water at the same pressure."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-16",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plot of ln <i>P</i> against 1/<i>T</i> for a liquid is a straight line with a slope of −3850 K. Write the setup for the enthalpy of vaporization in kJ/mol, with <i>R</i> = 8.314 J/(mol·K). Then give the number.",
+   "why": {
+    "correct": "The slope is $-\\frac{\\Delta H}{R}$. So $\\Delta H = 3850 \\times 8.314 = 3.20 \\times 10^4\\ \\text{J/mol} = 32.0\\ \\text{kJ/mol}$, about the value for acetone."
+   },
+   "setup": {
+    "answer": "3850 * 8.314 / 1000",
+    "mistakes": [
+     {
+      "expr": "3850 / 8.314 / 1000",
+      "why": "The slope is ΔH divided by <i>R</i>, so multiply the slope by <i>R</i>."
+     },
+     {
+      "expr": "3850 * 0.08206 / 1000",
+      "why": "Energy needs <i>R</i> in joules, 8.314."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3850,
+         8.314
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02,
+     "units": [
+      "kJ/mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-17",
+   "unit": "liquids-solids",
+   "topic": "vapor-pressure",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare acetone (boils at 56 °C) with 1-propanol (boils at 97 °C) at 25 °C.",
+   "why": {
+    "correct": "Weak attractions go with a high vapor pressure and a low boiling point."
+   },
+   "specific": {
+    "frame": "Acetone has the ___ attractions between its molecules. So its vapor pressure at 25 °C is ___ and its enthalpy of vaporization is ___.",
+    "slots": {
+     "a": {
+      "label": "Attractions",
+      "options": [
+       "weaker",
+       "stronger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1-Propanol has hydrogen bonds. Acetone cannot form them with itself."
+      }
+     },
+     "b": {
+      "label": "Vapor pressure",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Weak attractions let more molecules escape."
+      }
+     },
+     "c": {
+      "label": "Enthalpy of vaporization",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less energy is needed to pull weakly attracted molecules apart."
+      }
+     }
+    },
+    "model": "Acetone has the weaker attractions between its molecules. So its vapor pressure at 25 °C is higher and its enthalpy of vaporization is lower."
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+<p>Leave a glass of water on the table for a week and it is empty. The water never boiled. Put a lid on the glass and the level hardly changes. Both facts have the same cause: molecules leave the liquid all the time, and with a lid they come back.</p>
+
+<h2>Evaporation and condensation</h2>
+<p>In a liquid some molecules move faster than others. A fast one at the surface can break away from its neighbors. This is <b>evaporation</b>. It happens at any temperature.</p>
+<p>In a closed container the vapor collects. Vapor molecules hit the surface and some stick. The more vapor there is, the more return. After a while just as many return as leave.</p>
+<figure id="fig-flask" data-fig="vapor-pressure-flask"><figcaption>The red arrows stay the same. The teal arrows grow until they match.</figcaption></figure>
+<p>From then on the pressure of the vapor is constant. It is called the <b>vapor pressure</b> of the liquid. Pour in more liquid or change the shape of the container, and it settles at the same value.</p>
+
+<h2>What makes it high or low</h2>
+<ul>
+<li><b>The attractions between the molecules.</b> Weak attractions let more molecules escape. Such a liquid is <b>volatile</b>.</li>
+<li><b>The temperature.</b> A little heat raises the number of fast molecules a lot. So the curve bends upward.</li>
+</ul>
+<figure id="fig-curves" data-fig="vapor-pressure-curves"><figcaption>Diethyl ether has no hydrogen bonds, ethanol has one O–H group, water has two H atoms on its oxygen.</figcaption></figure>
+
+<h2>Boiling</h2>
+<p>A liquid boils when bubbles of vapor can form inside it. The air presses on the liquid, so the vapor in the bubble has to press back just as hard. <b>A liquid boils when its vapor pressure equals the pressure on it.</b> At 1 atm this happens at the <b>normal boiling point</b>.</p>
+<p>Once a liquid boils, its temperature stays put. Turning up the flame makes more bubbles, not hotter water. The extra energy goes into pulling molecules apart.</p>
+<p>Lower the pressure and the liquid boils at a lower temperature. That is how milk is thickened without scorching it: it boils under reduced pressure at about 50 to 70 °C.</p>
+
+<h2>The Clausius-Clapeyron equation</h2>
+<p>The <b>enthalpy of vaporization</b> is the energy needed to turn one mole of liquid into vapor. For water it is 40.7 kJ/mol at 100 °C. At 25 °C it is about 27 kJ/mol for diethyl ether, 42 for ethanol and 44 for water. The stronger the attractions, the larger the value. It decides how steeply the curve rises:</p>
+<p>$$\ln\frac{P_2}{P_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$$</p>
+<p>Use kelvin and <i>R</i> = 8.314 J/(mol·K), and put the enthalpy in J/mol. The pressures may have any unit, as long as both have the same. A plot of ln <i>P</i> against 1/<i>T</i> is a straight line with slope −Δ<i>H</i>/<i>R</i>. The equation assumes that the vapor is an ideal gas and that the enthalpy does not change with temperature. Over a few tens of degrees that is good to a few percent.</p>
+<div class="worked">
+<p><b>Worked problem: a vapor pressure at another temperature.</b> Ethanol has a vapor pressure of 100 torr at 34.9 °C and an enthalpy of vaporization of 42.0 kJ/mol. What is it at 60.0 °C?</p>
+<p><b>1. Kelvin.</b> $T_1 = 308.05\ \text{K}$ and $T_2 = 333.15\ \text{K}$.</p>
+<p><b>2. Bracket.</b> $\frac{1}{333.15} - \frac{1}{308.05} = -2.446 \times 10^{-4}\ \text{K}^{-1}$.</p>
+<p><b>3. Right side.</b> $-\frac{42{,}000}{8.314} \times (-2.446 \times 10^{-4}) = 1.236$.</p>
+<p><b>4. Undo the ln.</b> $\frac{P_2}{100} = e^{1.236} = 3.44$, so $P_2 = 344\ \text{torr}$.</p>
+<p><b>5. Check.</b> Warmer, so higher. The graph gives about 350 torr.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: an enthalpy from two points.</b> Acetone has 100 torr at 7.7 °C and 760 torr at 56.5 °C. Find its enthalpy of vaporization.</p>
+<p><b>1. Kelvin.</b> 280.85 K and 329.65 K.</p>
+<p><b>2. Left side.</b> $\ln\frac{760}{100} = 2.028$.</p>
+<p><b>3. Bracket.</b> $\frac{1}{329.65} - \frac{1}{280.85} = -5.271 \times 10^{-4}\ \text{K}^{-1}$.</p>
+<p><b>4. Solve.</b> $\Delta H = \frac{2.028 \times 8.314}{5.271 \times 10^{-4}} = 3.20 \times 10^4\ \text{J/mol} = 32.0\ \text{kJ/mol}$.</p>
+</div>
+<p>For the reverse question, a boiling point at a new pressure, solve for 1/<i>T</i><sub>2</sub> first and turn it over at the end.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Evaporation</th><th>Boiling</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>At the surface</td><td>Throughout the liquid</td></tr>
+<tr><th>Temperature</th><td>Any</td><td>Where the vapor pressure equals the outside pressure</td></tr>
+<tr><th>Example</th><td>Wet laundry</td><td>Water at 100 °C and 1 atm</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using °C in the equation.</b> 1/T needs kelvin.</li>
+<li><b>Mixing kJ and J.</b> With 8.314, the enthalpy has to be in J/mol.</li>
+<li><b>Swapping the temperatures.</b> The pressure and the temperature with the same number belong together.</li>
+<li><b>Thinking that more liquid means more vapor pressure.</b> Only the temperature and the kind of liquid count.</li>
+<li><b>Taking bubbles of boiling water for air.</b> They are water vapor.</li>
+</ul>
