@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "bronsted-lowry-water-s1": {
+   "kind": "quantitative",
+   "title": "Which way does the proton go?",
+   "text": "Equal amounts of an acid and a base are mixed in water. Later, the solution is tested to see how much of the acid has passed its proton on. All of the anions here are the conjugate bases of weak acids.",
+   "source": "Calculated from published acid constants at 25 °C",
+   "table": {
+    "caption": "Results of three mixtures",
+    "cols": [
+     "Mixture",
+     "Acid added",
+     "Base added",
+     "Acid that lost its proton"
+    ],
+    "rows": [
+     [
+      "1",
+      "HF",
+      "CN<sup>−</sup>",
+      "over 99%"
+     ],
+     [
+      "2",
+      "HCN",
+      "CH<sub>3</sub>COO<sup>−</sup>",
+      "under 1%"
+     ],
+     [
+      "3",
+      "CH<sub>3</sub>COOH",
+      "F<sup>−</sup>",
+      "14%"
+     ]
+    ]
+   }
+  },
+  "bronsted-lowry-water-s2": {
+   "kind": "quantitative",
+   "title": "Pure water, warm and cold",
+   "text": "The table gives the ion product of ordinary water and of heavy water. In heavy water, each hydrogen is the isotope deuterium, D. Its ions are D<sub>3</sub>O<sup>+</sup> and OD<sup>−</sup>, and its ion product is [D<sub>3</sub>O<sup>+</sup>][OD<sup>−</sup>].",
+   "source": "Published ion products of water and heavy water, rounded",
+   "table": {
+    "caption": "Ion products of two kinds of water",
+    "cols": [
+     "Liquid",
+     "Temperature (°C)",
+     "Ion product"
+    ],
+    "rows": [
+     [
+      "H<sub>2</sub>O",
+      "10",
+      "2.9 × 10<sup>−15</sup>"
+     ],
+     [
+      "H<sub>2</sub>O",
+      "25",
+      "1.0 × 10<sup>−14</sup>"
+     ],
+     [
+      "H<sub>2</sub>O",
+      "50",
+      "5.5 × 10<sup>−14</sup>"
+     ],
+     [
+      "D<sub>2</sub>O",
+      "25",
+      "1.4 × 10<sup>−15</sup>"
+     ]
+    ]
+   }
+  },
+  "bronsted-lowry-water-s3": {
+   "kind": "quantitative",
+   "title": "Four samples from one stream",
+   "text": "A stream runs past an old mine and then through a limestone valley. All samples are tested at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Ions in stream water (invented data for practice)",
+    "cols": [
+     "Sample",
+     "[H<sub>3</sub>O<sup>+</sup>] (M)",
+     "[OH<sup>−</sup>] (M)"
+    ],
+    "rows": [
+     [
+      "Mine outlet",
+      "2.5 × 10<sup>−4</sup>",
+      "?"
+     ],
+     [
+      "Bridge",
+      "?",
+      "3.2 × 10<sup>−9</sup>"
+     ],
+     [
+      "Valley",
+      "?",
+      "4.0 × 10<sup>−7</sup>"
+     ],
+     [
+      "Lake",
+      "1.6 × 10<sup>−8</sup>",
+      "6.3 × 10<sup>−7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-bronsted-lowry-water-1",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which equation describes what happens in mixture 1?",
+   "stimulus": "bronsted-lowry-water-s1",
+   "options": [
+    "HF + CN<sup>−</sup> ⇌ F<sup>−</sup> + HCN",
+    "HF + CN<sup>−</sup> ⇌ H<sub>2</sub>F<sup>+</sup> + CN<sup>2−</sup>",
+    "HF + CN<sup>−</sup> ⇌ H<sup>+</sup> + F<sup>−</sup> + CN<sup>−</sup>",
+    "HF + CN<sup>−</sup> ⇌ FCN + H<sup>−</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow one proton. The acid loses it, the base gains it, and the total charge stays the same on both sides.",
+    "options": [
+     "Right: HF gives one proton and becomes F<sup>−</sup>. CN<sup>−</sup> takes it and becomes HCN.",
+     "That moves the proton the wrong way and also puts an extra charge on CN<sup>−</sup>.",
+     "The cyanide ion is written as if it did nothing. It is the base that takes the proton.",
+     "An acid gives away H<sup>+</sup>, not H<sup>−</sup>, and the two leftovers do not join."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-2",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result for mixture 1 say about HF and HCN?",
+   "stimulus": "bronsted-lowry-water-s1",
+   "options": [
+    "HCN is the stronger acid",
+    "They are equally strong acids",
+    "HF is the stronger acid",
+    "HF is the more concentrated acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The proton ends up mostly on the stronger base. That leaves the weaker acid.",
+    "options": [
+     "If it were, HCN would give its proton back to F<sup>−</sup>, and little HF would have reacted.",
+     "Then the proton would be shared about evenly between the two bases.",
+     "Right: it passed nearly all of its protons on, so HCN holds its proton better than HF does.",
+     "The amounts were equal. The result is about strength."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-3",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use all three mixtures to rank the acids from strongest to weakest.",
+   "stimulus": "bronsted-lowry-water-s1",
+   "options": [
+    "HF > HCN > CH<sub>3</sub>COOH",
+    "CH<sub>3</sub>COOH > HF > HCN",
+    "HF > CH<sub>3</sub>COOH > HCN",
+    "HCN > CH<sub>3</sub>COOH > HF"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If less than half of the acid reacts, it is weaker than the acid that would form.",
+    "options": [
+     "In mixture 2, HCN hardly gives its proton to acetate, so HCN is weaker than acetic acid.",
+     "In mixture 3, acetic acid passes on only 14%, so HF is the stronger of those two.",
+     "Right: mixture 3 puts HF above acetic acid, and mixture 2 puts acetic acid above HCN.",
+     "That is the order of the conjugate bases by strength, which runs the other way."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-4",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which ion in the table is the strongest base?",
+   "stimulus": "bronsted-lowry-water-s1",
+   "options": [
+    "F<sup>−</sup>",
+    "CH<sub>3</sub>COO<sup>−</sup>",
+    "The three are equal, since each has a charge of −1",
+    "CN<sup>−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The weaker the acid, the stronger its conjugate base.",
+    "options": [
+     "It comes from the strongest of the three acids, so it holds a proton least well.",
+     "It cannot take much of a proton from HCN, so CN<sup>−</sup> holds the proton better.",
+     "The charge is equal, but the results show that the pull on a proton is not.",
+     "Right: it comes from the weakest acid, HCN, and it pulls the proton off HF almost completely."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-5",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is [H<sub>3</sub>O<sup>+</sup>], in M, in pure water at 50 °C?",
+   "stimulus": "bronsted-lowry-water-s2",
+   "why": {
+    "correct": "In pure water the two ions are equal: $x^2 = 5.5 \\times 10^{-14}$, so $x = 2.3 \\times 10^{-7}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      5.5e-14
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1e-07,
+      "why": "That is the value at 25 °C. The ion product is larger at 50 °C."
+     },
+     {
+      "value": 2.75e-14,
+      "why": "Take the square root of the ion product. Do not halve it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-6",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is pure water at 50 °C acidic, basic or neutral?",
+   "stimulus": "bronsted-lowry-water-s2",
+   "options": [
+    "Acidic",
+    "Basic",
+    "Neither word applies above 25 °C",
+    "Neutral"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Neutral means equal amounts of the two ions. It does not mean 1.0 × 10<sup>−7</sup> M.",
+    "options": [
+     "[H<sub>3</sub>O<sup>+</sup>] did rise above 10<sup>−7</sup> M, but [OH<sup>−</sup>] rose by the same amount.",
+     "The two ions form in pairs, so there is no extra OH<sup>−</sup>.",
+     "The words compare the two ions, so they work at any temperature.",
+     "Right: it still holds one OH<sup>−</sup> for each H<sub>3</sub>O<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-7",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the values for ordinary water say about Δ<i>H</i> for the autoionization?",
+   "stimulus": "bronsted-lowry-water-s2",
+   "options": [
+    "It is negative, because heating makes more ions",
+    "It is zero, because no new substance forms",
+    "It is negative, because an O–H bond breaks",
+    "It is positive, because heating makes more ions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is Le Châtelier's principle: <i>K</i> grows with temperature when a reaction takes in heat.",
+    "options": [
+     "For an exothermic change, heating favors the reactants, and <i>K</i><sub>w</sub> would fall.",
+     "New particles do form, and <i>K</i><sub>w</sub> would stay the same if Δ<i>H</i> were zero.",
+     "Breaking a bond takes in heat. That points to a positive value.",
+     "Right: adding heat pushes an endothermic change toward products."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-8",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 25 °C, how many times as many H<sub>3</sub>O<sup>+</sup> ions are in 1 L of pure H<sub>2</sub>O as D<sub>3</sub>O<sup>+</sup> ions in 1 L of pure D<sub>2</sub>O?",
+   "stimulus": "bronsted-lowry-water-s2",
+   "why": {
+    "correct": "$\\sqrt{1.0 \\times 10^{-14}} = 1.0 \\times 10^{-7}\\ \\text{M}$ and $\\sqrt{1.4 \\times 10^{-15}} = 3.7 \\times 10^{-8}\\ \\text{M}$. The ratio is 2.7. The heavier isotope holds on a little more tightly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1e-14,
+        1.4e-15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1e-14,
+        1.4e-15
+       ]
+      },
+      "why": "That is the ratio of the ion products. Each concentration is a square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-9",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is [OH<sup>−</sup>], in M, at the mine outlet?",
+   "stimulus": "bronsted-lowry-water-s3",
+   "why": {
+    "correct": "$\\frac{1.0 \\times 10^{-14}}{2.5 \\times 10^{-4}} = 4.0 \\times 10^{-11}\\ \\text{M}$. A large [H<sub>3</sub>O<sup>+</sup>] goes with a small [OH<sup>−</sup>]."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1e-14,
+      0.00025
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1e-07,
+        0.00025
+       ]
+      },
+      "why": "The two concentrations multiply to <i>K</i><sub>w</sub>. They do not add up to a fixed number."
+     },
+     {
+      "value": 25000000000.0,
+      "why": "The division is upside down. Divide <i>K</i><sub>w</sub> by the concentration you know."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-10",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is [H<sub>3</sub>O<sup>+</sup>], in M, at the bridge?",
+   "stimulus": "bronsted-lowry-water-s3",
+   "why": {
+    "correct": "$\\frac{1.0 \\times 10^{-14}}{3.2 \\times 10^{-9}} = 3.1 \\times 10^{-6}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1e-14,
+      3.2e-09
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-14,
+        3.2e-09
+       ]
+      },
+      "why": "Divide <i>K</i><sub>w</sub> by [OH<sup>−</sup>]. Multiplying gives a number that is far too small."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-11",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which samples are basic? Select all that apply.",
+   "stimulus": "bronsted-lowry-water-s3",
+   "options": [
+    "Bridge",
+    "Valley",
+    "Mine outlet",
+    "Lake"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "At 25 °C, basic means that [OH<sup>−</sup>] is above 1.0 × 10<sup>−7</sup> M.",
+    "options": [
+     "Not right: [OH<sup>−</sup>] is below 1.0 × 10<sup>−7</sup> M, so H<sub>3</sub>O<sup>+</sup> is in the majority.",
+     "Right: its [OH<sup>−</sup>] is 4.0 × 10<sup>−7</sup> M, above 1.0 × 10<sup>−7</sup>.",
+     "Not right: [H<sub>3</sub>O<sup>+</sup>] is thousands of times above 1.0 × 10<sup>−7</sup> M.",
+     "Right: [OH<sup>−</sup>] is larger than [H<sub>3</sub>O<sup>+</sup>]."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-12",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is [H<sub>3</sub>O<sup>+</sup>] at the mine outlet than in the valley? Write the setup, then give the number.",
+   "stimulus": "bronsted-lowry-water-s3",
+   "why": {
+    "correct": "In the valley, $\\frac{1.0 \\times 10^{-14}}{4.0 \\times 10^{-7}} = 2.5 \\times 10^{-8}\\ \\text{M}$. Then $\\frac{2.5 \\times 10^{-4}}{2.5 \\times 10^{-8}} = 1.0 \\times 10^{4}$."
+   },
+   "setup": {
+    "answer": "2.5e-4 / (1.0e-14 / 4.0e-7)",
+    "mistakes": [
+     {
+      "expr": "2.5e-4 * 1.0e-14 / 4.0e-7",
+      "why": "[H<sub>3</sub>O<sup>+</sup>] in the valley belongs on the bottom of the ratio, so put $\\frac{1.0 \\times 10^{-14}}{4.0 \\times 10^{-7}}$ in brackets under the first number."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.00025,
+       {
+        "fn": "div",
+        "args": [
+         1e-14,
+         4e-07
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-13",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a particle a Brønsted-Lowry base?",
+   "options": [
+    "It has an OH group in its formula",
+    "It takes a proton from another particle",
+    "It raises [H<sub>3</sub>O<sup>+</sup>] when it is put in water",
+    "It gives a pair of protons to water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The Brønsted-Lowry view follows the proton. It works even where there is no water.",
+    "options": [
+     "Ammonia has none and is a base. Methanol has one and is not a base like NaOH.",
+     "Right: a base is defined by what it does with the proton.",
+     "That is what an acid does.",
+     "Giving protons away is the job of the acid."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-14",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the conjugate acid of HPO<sub>4</sub><sup>2−</sup>?",
+   "options": [
+    "PO<sub>4</sub><sup>3−</sup>",
+    "H<sub>3</sub>PO<sub>4</sub>",
+    "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+    "H<sub>2</sub>PO<sub>4</sub><sup>2−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add one H<sup>+</sup> to get the conjugate acid. Change the formula and the charge.",
+    "options": [
+     "That has one proton fewer, so it is the conjugate base.",
+     "That is two protons away. A pair differs by one.",
+     "Right: one more proton, and the charge goes up by one, from −2 to −1.",
+     "The proton carries a charge of +1, so the charge has to change too."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-15",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In liquid ammonia, two NH<sub>3</sub> molecules react with each other the way two water molecules do. Complete the statement.",
+   "why": {
+    "correct": "2NH<sub>3</sub> ⇌ NH<sub>4</sub><sup>+</sup> + NH<sub>2</sub><sup>−</sup> is the match of 2H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>."
+   },
+   "specific": {
+    "frame": "One molecule gives a proton and becomes ___. The other takes it and becomes ___. Ammonia is therefore ___.",
+    "slots": {
+     "a": {
+      "label": "The acid becomes",
+      "options": [
+       "NH<sub>2</sub><sup>−</sup>",
+       "NH<sub>4</sub><sup>+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That has gained a proton. The acid loses one."
+      }
+     },
+     "b": {
+      "label": "The base becomes",
+      "options": [
+       "NH<sub>4</sub><sup>+</sup>",
+       "NH<sub>2</sub><sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That has lost a proton. The base gains one."
+      }
+     },
+     "c": {
+      "label": "Ammonia is",
+      "options": [
+       "amphiprotic",
+       "a strong acid",
+       "an ionic compound"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only a tiny share of the molecules react.",
+       "2": "It is a molecular compound. The few ions form by proton transfer."
+      }
+     }
+    },
+    "model": "One molecule gives a proton and becomes NH<sub>2</sub><sup>−</sup>. The other takes it and becomes NH<sub>4</sub><sup>+</sup>. Ammonia is therefore amphiprotic."
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-16",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which particle can both give a proton and take one in water? Select all that apply.",
+   "options": [
+    "CO<sub>3</sub><sup>2−</sup>",
+    "Na<sup>+</sup>",
+    "NH<sub>4</sub><sup>+</sup>",
+    "HSO<sub>3</sub><sup>−</sup>"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Look for an H it can lose and a spot, usually a lone pair on an anion, where another can go.",
+    "options": [
+     "Not right: it has no hydrogen left to give.",
+     "Not right: it has no proton to give and does not take one.",
+     "Not right: its nitrogen has no free electron pair left to hold a fifth proton.",
+     "Right: it can become SO<sub>3</sub><sup>2−</sup> by losing a proton or H<sub>2</sub>SO<sub>3</sub> by gaining one."
+    ]
+   }
+  },
+  {
+   "id": "gch-bronsted-lowry-water-17",
+   "unit": "acids-bases",
+   "topic": "bronsted-lowry-water",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how many H<sub>3</sub>O<sup>+</sup> ions are there in pure water at 25 °C for each billion (10<sup>9</sup>) water molecules? One liter of water holds 55 mol.",
+   "options": [
+    "About 100",
+    "About 55 million",
+    "About 500 million",
+    "About 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{1.0 \\times 10^{-7}}{55} = 1.8 \\times 10^{-9}$. This is why pure water is such a poor conductor.",
+    "options": [
+     "That is 10<sup>−7</sup> of a billion. It leaves out the 55 mol of water in each liter.",
+     "The ions are far rarer than that. Compare 10<sup>−7</sup> mol with 55 mol.",
+     "That would be half of the molecules. Water hardly ionizes at all.",
+     "Right: 10<sup>−7</sup> mol among 55 mol is 1.8 in a billion."
+    ]
+   }
+  }
+ ]
+}

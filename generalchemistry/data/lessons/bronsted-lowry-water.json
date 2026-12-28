@@ -1,0 +1,72 @@
+{
+ "topic": "bronsted-lowry-water",
+ "hook": "Purify water as far as anyone can, and it still conducts a tiny current. There are ions in it, and nobody put them there. The water molecules made them out of each other.",
+ "prereq": [
+  {
+   "q": "What does an Arrhenius acid do in water?",
+   "options": [
+    "It raises the amount of H<sup>+</sup>",
+    "It raises the amount of OH<sup>−</sup>",
+    "It removes water"
+   ],
+   "correct": 0,
+   "why": "In water, that H<sup>+</sup> rides on a water molecule as H<sub>3</sub>O<sup>+</sup>.",
+   "review": "acid-base-neutralization"
+  },
+  {
+   "q": "Which of these acids gives up its proton completely in water?",
+   "options": [
+    "HNO<sub>3</sub>",
+    "HF",
+    "CH<sub>3</sub>COOH"
+   ],
+   "correct": 0,
+   "why": "Nitric acid is one of the few strong acids. The other two are weak.",
+   "review": "acid-base-neutralization"
+  }
+ ],
+ "figure": {
+  "figure": "bronsted-lowry-water-transfer",
+  "caption": "The yellow proton moves. The particle that loses it is the acid."
+ },
+ "chain": [
+  {
+   "cause": "An acid gives a proton to a base",
+   "effect": "the acid turns into its conjugate base, and the base into its conjugate acid"
+  },
+  {
+   "cause": "Two acids and two bases now compete",
+   "effect": "the proton ends up mostly on the stronger base"
+  },
+  {
+   "cause": "Water can be the acid and the base",
+   "effect": "a few water molecules pass protons to each other"
+  },
+  {
+   "cause": "The product of [H<sub>3</sub>O<sup>+</sup>] and [OH<sup>−</sup>] is fixed at each temperature",
+   "effect": "raising one of them lowers the other"
+  }
+ ],
+ "ideas": [
+  "<b>Acid:</b> gives H<sup>+</sup>. <b>Base:</b> takes H<sup>+</sup>.",
+  "A conjugate pair differs by one H<sup>+</sup>. The acid of the pair has the higher charge by one.",
+  "The stronger the acid, the weaker its conjugate base.",
+  "[H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = <i>K</i><sub>w</sub> = 1.0 × 10<sup>−14</sup> at 25 °C, in every dilute water solution.",
+  "Neutral means [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>]."
+ ],
+ "misconception": {
+  "wrong": "An acidic solution contains no hydroxide ions.",
+  "right": "Every water solution contains both ions. In an acidic one, H<sub>3</sub>O<sup>+</sup> is in the majority and OH<sup>−</sup> is scarce."
+ },
+ "check": [
+  "gch-bronsted-lowry-water-1",
+  "gch-bronsted-lowry-water-2",
+  "gch-bronsted-lowry-water-3",
+  "gch-bronsted-lowry-water-5",
+  "gch-bronsted-lowry-water-6",
+  "gch-bronsted-lowry-water-9",
+  "gch-bronsted-lowry-water-13",
+  "gch-bronsted-lowry-water-14"
+ ],
+ "summary": "An acid gives a proton and a base takes it. What is left on each side is a conjugate pair. Water can do both jobs, so every water solution contains H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup>, and their concentrations multiply to <i>K</i><sub>w</sub>."
+}
