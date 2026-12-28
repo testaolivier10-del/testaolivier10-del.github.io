@@ -3,6 +3,8 @@
 - General Chemistry, periodic trends: atomic and ionic radii were checked 2026-12-28 against the Cordero and Shannon tables as printed on Wikipedia; all match. The papers were not opened.
 - General Chemistry, `frq-thermochemistry-flameless-heater` is now about iron made with hydrogen: rename the id before launch?
 - Engine: `gradeSetup` compared tiny keys absolutely; fixed 2026-12-28 in these three courses. Genetics, Biochemistry, Microbiology and Cell Biology still have the old line.
+- General Chemistry, chapters 10 to 12: handbook values typed from memory are listed in the three self reports (chemical-bonding, molecular-shape, liquids-solids).
+- General Chemistry, sulfate ion: both Lewis drawings are shown. Decide if the course should prefer one.
 
 ## Evolution: genetic-variation, hardy-weinberg, selection-models (2026-12-27)
 - Reviewed 2026-12-28. The bears were replaced by the Bunnersjöarna trout and the achondroplasia set was reworded; nothing is waiting for a person.
