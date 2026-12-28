@@ -1,0 +1,71 @@
+{
+ "topic": "pendulum",
+ "hook": "Let your arm hang and swing it like a pendulum. It has its own pace. Now try to swing it twice as fast, and feel the effort. Walking feels easy because your legs move near the pace at which they would swing by themselves.",
+ "prereq": [
+  {
+   "q": "A mass on a spring has a restoring force proportional to x. What do we know about its period?",
+   "options": [
+    "It does not depend on the amplitude",
+    "It grows with the amplitude",
+    "It is zero at the middle"
+   ],
+   "correct": 0,
+   "why": "That is the mark of simple harmonic motion.",
+   "review": "mass-spring"
+  },
+  {
+   "q": "A 10 N weight sits on a 30° slope. How large is the part along the slope?",
+   "options": [
+    "5 N",
+    "8.7 N",
+    "10 N"
+   ],
+   "correct": 0,
+   "why": "10 N × sin 30°.",
+   "review": "inclined-planes"
+  }
+ ],
+ "figure": {
+  "figure": "pendulum-forces",
+  "caption": "Part of the weight pulls back along the path. The tension cannot."
+ },
+ "chain": [
+  {
+   "cause": "The bob is pulled aside by an angle θ",
+   "effect": "the weight has a part mg sin θ along the path"
+  },
+  {
+   "cause": "The angle is small",
+   "effect": "that part is proportional to the displacement"
+  },
+  {
+   "cause": "Twice the mass",
+   "effect": "twice the pull and twice the inertia, so the same motion"
+  },
+  {
+   "cause": "A longer string",
+   "effect": "a gentler slope of the path and a longer period"
+  }
+ ],
+ "ideas": [
+  "<b>Simple pendulum:</b> $T = 2\\pi\\sqrt{\\frac{L}{g}}$, for swings up to about 15°.",
+  "The mass cancels. The amplitude hardly matters.",
+  "<b>Solid object:</b> $T = 2\\pi\\sqrt{\\frac{I}{mgd}}$, with <i>d</i> from the pivot to the center of mass.",
+  "<b>Turned around:</b> $g = \\frac{4\\pi^2 L}{T^2}$. A pendulum measures gravity."
+ ],
+ "misconception": {
+  "wrong": "A heavier bob falls back faster, so it swings faster.",
+  "right": "Gravity pulls harder on a heavier bob, but it is also harder to speed up. The mass cancels, as in free fall."
+ },
+ "check": [
+  "cph-pendulum-1",
+  "cph-pendulum-2",
+  "cph-pendulum-3",
+  "cph-pendulum-5",
+  "cph-pendulum-9",
+  "cph-pendulum-12",
+  "cph-pendulum-14",
+  "cph-pendulum-16"
+ ],
+ "summary": "A pendulum is pulled back by the part of its weight along the path. For small angles that force is proportional to displacement, so the period is 2π√(L/g), whatever the mass. A solid object swings with 2π√(I/mgd), so how its mass is spread out matters."
+}

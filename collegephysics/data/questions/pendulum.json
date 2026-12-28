@@ -1,0 +1,1232 @@
+{
+ "stimuli": {
+  "pendulum-s1": {
+   "kind": "quantitative",
+   "title": "Five test runs",
+   "text": "A group swings a small bob from a thread and times many swings to get the period.",
+   "invented": true,
+   "table": {
+    "caption": "Pendulum runs (invented data for practice)",
+    "cols": [
+     "Run",
+     "Length (m)",
+     "Mass of bob (kg)",
+     "Release angle",
+     "Period (s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.800",
+      "0.100",
+      "5°",
+      "1.80"
+     ],
+     [
+      "2",
+      "0.800",
+      "0.300",
+      "5°",
+      "1.80"
+     ],
+     [
+      "3",
+      "0.800",
+      "0.100",
+      "10°",
+      "1.80"
+     ],
+     [
+      "4",
+      "0.200",
+      "0.100",
+      "5°",
+      "0.90"
+     ],
+     [
+      "5",
+      "0.800",
+      "0.100",
+      "60°",
+      "1.93"
+     ]
+    ]
+   }
+  },
+  "pendulum-s2": {
+   "kind": "quantitative",
+   "title": "Tuning a prosthetic leg",
+   "text": "A technician hangs a prosthetic lower leg from its knee joint and lets it swing with a small amplitude. Use g = 9.80 m/s².",
+   "invented": true,
+   "table": {
+    "caption": "Swing test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass",
+      "2.40 kg"
+     ],
+     [
+      "Distance from knee joint to center of mass",
+      "0.210 m"
+     ],
+     [
+      "Period",
+      "1.08 s"
+     ]
+    ]
+   }
+  },
+  "pendulum-s3": {
+   "kind": "quantitative",
+   "title": "A rope over the lake",
+   "text": "A 60.0 kg swimmer holds on to a rope and swings out from a platform. The rope is at rest at first and makes an angle of 10.0° with the vertical. Treat it as a simple pendulum, and use g = 9.80 m/s².",
+   "invented": true,
+   "table": {
+    "caption": "The rope swing (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Distance from branch to swimmer's center of mass",
+      "5.00 m"
+     ],
+     [
+      "Starting angle",
+      "10.0°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-pendulum-1",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A simple pendulum swings with a small amplitude. Which change makes its period longer?",
+   "options": [
+    "A longer string",
+    "A heavier bob",
+    "A stronger pull of gravity",
+    "A slightly larger swing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$T = 2\\pi\\sqrt{\\frac{L}{g}}$. Length and gravity set the time.",
+    "options": [
+     "Right: T = 2π√(L/g).",
+     "The pull of gravity and the inertia both grow with mass, so the mass cancels.",
+     "A larger g gives a shorter period.",
+     "For small swings, the amplitude has almost no effect."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-2",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two runs show that the mass of the bob does not matter?",
+   "stimulus": "pendulum-s1",
+   "options": [
+    "Runs 1 and 3",
+    "Runs 1 and 2",
+    "Runs 1 and 4",
+    "Runs 2 and 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test one quantity, change that one and hold the others fixed.",
+    "options": [
+     "These have the same mass. The release angle differs.",
+     "Right: just the mass changes, and the period stays at 1.80 s.",
+     "Here the length changes, and so does the period.",
+     "Two things change at once here, mass and angle, so it is not a clean test."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-3",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use run 4 to find g at this place, in m/s².",
+   "stimulus": "pendulum-s1",
+   "why": {
+    "correct": "Solve $T = 2\\pi\\sqrt{\\frac{L}{g}}$ for g: $g = \\frac{4\\pi^2 L}{T^2} = \\frac{4\\pi^2(0.200\\text{ m})}{(0.90\\text{ s})^2} = 9.75\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        },
+        0.2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.9,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            {
+             "fn": "pow",
+             "args": [
+              3.141592653589793,
+              2
+             ]
+            }
+           ]
+          },
+          0.2
+         ]
+        },
+        0.9
+       ]
+      },
+      "why": "The period must be squared, since T² = 4π²L/g."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.9,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "When you square the equation, the 2π is squared too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-4",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does run 5 show?",
+   "stimulus": "pendulum-s1",
+   "options": [
+    "The period grows in step with the angle",
+    "A pendulum has no fixed period at any angle",
+    "At large angles the simple formula gives too short a time",
+    "The thread stretched during a wide swing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At 60° the period is 7% longer than for small swings. The formula is for small angles.",
+    "options": [
+     "From 5° to 10° the angle doubled, and the period did not change.",
+     "At 5° and 10° the period is the same to three digits.",
+     "Right: the restoring force falls behind the displacement, so a wide swing takes a little longer.",
+     "Nothing in the data points to a change in length. The effect appears for a stiff rod too."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-5",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What period would you expect for a length of 1.80 m at 5°, in s?",
+   "stimulus": "pendulum-s1",
+   "why": {
+    "correct": "The period goes as $\\sqrt{L}$: $1.80\\text{ s} \\times \\sqrt{\\frac{1.80}{0.800}} = (1.80\\text{ s})(1.50) = 2.70\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.8,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.8,
+          0.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.8,
+          1.8
+         ]
+        },
+        0.8
+       ]
+      },
+      "why": "The period goes as the square root of the length, not as the length."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1.8,
+        1.0
+       ]
+      },
+      "why": "Adding the change in length to a time mixes units. Use a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-6",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the moment of inertia of the leg about the knee joint, in kg·m².",
+   "stimulus": "pendulum-s2",
+   "why": {
+    "correct": "$T = 2\\pi\\sqrt{\\frac{I}{mgd}}$, so $I = \\frac{mgdT^2}{4\\pi^2} = \\frac{(2.40\\text{ kg})(9.80\\text{ m/s}^2)(0.210\\text{ m})(1.08\\text{ s})^2}{39.48} = 0.146\\text{ kg·m}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2.4,
+            9.8
+           ]
+          },
+          0.21
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          1.08,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          3.141592653589793,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg·m²",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.4,
+        {
+         "fn": "pow",
+         "args": [
+          0.21,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That treats the leg as a point at its center of mass. The mass is spread out, so I is larger."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2.4,
+              9.8
+             ]
+            },
+            0.21
+           ]
+          },
+          1.08
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The period must be squared, since T² = 4π²L/g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-7",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How long would a simple pendulum with the same period be, in m?",
+   "stimulus": "pendulum-s2",
+   "why": {
+    "correct": "$L = \\frac{gT^2}{4\\pi^2} = \\frac{(9.80\\text{ m/s}^2)(1.08\\text{ s})^2}{39.48} = 0.290\\text{ m}$. This is longer than the 0.210 m to the center of mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "pow",
+         "args": [
+          1.08,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          3.141592653589793,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.21,
+        1
+       ]
+      },
+      "why": "The leg is not a point at its center of mass. Work from the period."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          1.08
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The period must be squared, since T² = 4π²L/g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-8",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The user wants the leg to swing faster. A 0.20 kg weight can be moved up or down along the shin. Which way should it go, and why?",
+   "stimulus": "pendulum-s2",
+   "options": [
+    "Down, since a lower weight pulls harder",
+    "Down, since the leg then stores more energy",
+    "It makes no difference, since mass cancels",
+    "Up, since that lowers the inertia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mass near the knee behaves like a short pendulum, and short pendulums are quick.",
+    "options": [
+     "The torque from gravity does grow with distance d, but the moment of inertia grows with d².",
+     "Energy does not set the period of a small swing.",
+     "Mass cancels for a point on a string. Here the way the mass is spread out matters.",
+     "Right: I falls with the square of the distance, and the torque just with the distance."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-9",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long after the start does the swimmer pass the lowest point, in s?",
+   "stimulus": "pendulum-s3",
+   "why": {
+    "correct": "From a turning point to the middle takes a quarter of a period. $T = 2\\pi\\sqrt{\\frac{5.00\\text{ m}}{9.80\\text{ m/s}^2}} = 4.49\\text{ s}$, and $\\frac{T}{4} = 1.12\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.0,
+            9.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.0226,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.0,
+            9.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the time for a full cycle, out and back."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              5.0,
+              9.8
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the time to the far turning point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-10",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How fast is the swimmer at the lowest point, in m/s?",
+   "stimulus": "pendulum-s3",
+   "why": {
+    "correct": "The swimmer drops by $h = L - L\\cos 10.0° = 0.0760\\text{ m}$. Energy gives $v = \\sqrt{2gh} = \\sqrt{2(9.80\\text{ m/s}^2)(0.0760\\text{ m})} = 1.22\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          5.0
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "cos",
+           "args": [
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              9.8
+             ]
+            },
+            5.0
+           ]
+          },
+          {
+           "fn": "sin",
+           "args": [
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The drop is L − L cos θ. L sin θ is the distance to the side."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          5.0
+         ]
+        }
+       ]
+      },
+      "why": "That is a fall through the whole length of the rope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-11",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the tension in the rope at the lowest point, in N?",
+   "stimulus": "pendulum-s3",
+   "why": {
+    "correct": "The swimmer moves on a circle, so the net force there is upward: $F_T - mg = \\frac{mv^2}{L}$. $F_T = 588\\text{ N} + \\frac{(60.0\\text{ kg})(1.22\\text{ m/s})^2}{5.00\\text{ m}} = 588\\text{ N} + 18\\text{ N} = 606\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        9.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            2
+           ]
+          },
+          9.8
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "cos",
+           "args": [
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          9.8
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the tension at the starting angle. At the bottom the tension must also curve the path."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              60,
+              2
+             ]
+            },
+            9.8
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "cos",
+             "args": [
+              10
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The net force points up, toward the branch, so the tension is larger than the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-12",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pendulum on the wall of a hospital lobby should take 2.00 s for each full cycle. Write the setup for its length, with g = 9.80 m/s². Then give the number in m.",
+   "why": {
+    "correct": "$T^2 = \\frac{4\\pi^2 L}{g}$, so $L = \\frac{gT^2}{4\\pi^2} = \\frac{(9.80\\text{ m/s}^2)(2.00\\text{ s})^2}{4\\pi^2} = 0.993\\text{ m}$, about one meter."
+   },
+   "setup": {
+    "answer": "9.80*2.00^2/(4*pi^2)",
+    "mistakes": [
+     {
+      "expr": "9.80*2.00/(4*pi^2)",
+      "why": "The period must be squared."
+     },
+     {
+      "expr": "9.80*2.00^2/(2*pi)",
+      "why": "Squaring the equation squares the 2π as well, which gives 4π²."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9.8,
+         {
+          "fn": "pow",
+          "args": [
+           2.0,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         {
+          "fn": "pow",
+          "args": [
+           3.141592653589793,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-pendulum-13",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A probe on another world lets a 0.600 m pendulum swing. Its period is 4.19 s. What is the acceleration of gravity there, in m/s²?",
+   "why": {
+    "correct": "$g = \\frac{4\\pi^2 L}{T^2} = \\frac{4\\pi^2(0.600\\text{ m})}{(4.19\\text{ s})^2} = 1.35\\text{ m/s}^2$, about the value on Titan, a moon of Saturn."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        },
+        0.6
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        4.19,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.0395,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.6,
+            9.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the period the pendulum would have on Earth."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            {
+             "fn": "pow",
+             "args": [
+              3.141592653589793,
+              2
+             ]
+            }
+           ]
+          },
+          0.6
+         ]
+        },
+        4.19
+       ]
+      },
+      "why": "The period must be squared, since T² = 4π²L/g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-14",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pendulum clock keeps perfect time at sea level. It is carried to a mountain town where g is 0.10% smaller. What does it do there?",
+   "options": [
+    "It gains time, since a weaker pull lets it swing freely",
+    "It loses about 43 s a day",
+    "It loses about 86 s a day",
+    "It keeps time, since the bob has not changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$T$ goes as $\\frac{1}{\\sqrt{g}}$, so a small drop of 0.10% in g gives a rise of 0.05% in T.",
+    "options": [
+     "A weaker pull brings the bob back more slowly.",
+     "Right: T grows by 0.05%, half of 0.10%, and 0.0005 × 86,400 s = 43 s.",
+     "That would be right if T went as 1/g. The square root halves the effect.",
+     "The bob does not matter, but g does."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-15",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a pendulum and a mass on a spring are right? Select all that apply.",
+   "options": [
+    "Both have a period that depends on the mass",
+    "Both have a period that hardly depends on a small amplitude",
+    "On the Moon the period of just one of them changes",
+    "Both slow down when gravity is stronger"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "For the pendulum, gravity is the restoring force. For the spring, it is the elastic force.",
+    "options": [
+     "Not right: the mass cancels for the pendulum.",
+     "Right: for both, the restoring force is proportional to the displacement.",
+     "Right: the pendulum slows down. The spring keeps its period.",
+     "Not right: the pendulum speeds up, and the spring does not care."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-16",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which force, or part of a force, pulls a pendulum bob back toward the middle?",
+   "options": [
+    "The tension in the string",
+    "The whole weight of the bob",
+    "The part mg sin θ of the weight",
+    "The centripetal force"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Along the path: $F = -mg\\sin\\theta$, which is close to $-mg\\theta$ for a small angle.",
+    "options": [
+     "The tension points along the string, at right angles to the path.",
+     "The part of the weight along the string just adds to the tension.",
+     "Right: the tension cannot pull along the path, so this part is the restoring force.",
+     "That is the name for the net force toward the pivot. It bends the path but does not speed the bob up."
+    ]
+   }
+  },
+  {
+   "id": "cph-pendulum-17",
+   "unit": "oscillations",
+   "topic": "pendulum",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A phone taped to a playground swing records its speed. The speed peaks every 1.6 s. What is the period of the swing?",
+   "options": [
+    "0.8 s",
+    "1.6 s",
+    "3.2 s",
+    "6.4 s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The speed is largest at the bottom, on the way out and on the way back.",
+    "options": [
+     "A quarter of a period passes from a turning point to the middle, which is 0.8 s here.",
+     "The swing passes the lowest point twice in each cycle, once each way.",
+     "Right: two peaks in the speed belong to one full cycle.",
+     "There are two peaks in each cycle, not four."
+    ]
+   }
+  }
+ ]
+}
