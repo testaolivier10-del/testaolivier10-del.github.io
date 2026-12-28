@@ -2,26 +2,26 @@
  "stimuli": {
   "batteries-corrosion-s1": {
    "kind": "quantitative",
-   "title": "A zinc and air battery for a hearing aid",
-   "text": "You pull off a sticker, and air enters through tiny holes. The overall reaction is 2Zn(s) + O<sub>2</sub>(g) → 2ZnO(s). One ampere is one coulomb per second.",
+   "title": "A zinc and air battery for a pasture fence",
+   "text": "Farmers use large zinc and air batteries to feed the electric fence around a pasture. Air enters through small holes. The overall reaction is 2Zn(s) + O<sub>2</sub>(g) → 2ZnO(s). One ampere is one coulomb per second.",
    "invented": true,
    "table": {
-    "caption": "One button battery (invented data for practice)",
+    "caption": "One cell of the battery (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
     ],
     "rows": [
      [
-      "Zinc in the battery",
-      "0.72 g"
+      "Zinc in each cell",
+      "310. g"
      ],
      [
-      "Current that the hearing aid draws",
-      "8.0 mA"
+      "Average current",
+      "45 mA"
      ],
      [
-      "Voltage",
+      "Voltage of one cell",
       "1.4 V"
      ]
     ]
@@ -91,61 +91,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many coulombs can the zinc deliver? (<i>F</i> = 96,485 C/mol)",
+   "q": "For how many days can the zinc supply this current? (<i>F</i> = 96,485 C/mol)",
    "stimulus": "batteries-corrosion-s1",
    "why": {
-    "correct": "$\\frac{0.72}{65.38} = 0.0110\\ \\text{mol}$ of Zn gives 0.0220 mol of electrons. $0.0220 \\times 96485 = 2.1 \\times 10^{3}\\ \\text{C}$."
-   },
-   "numeric": {
-    "from": {
-     "fn": "mul",
-     "args": [
-      {
-       "fn": "div",
-       "args": [
-        0.72,
-        65.38
-       ]
-      },
-      2,
-      96485
-     ]
-    },
-    "prob": false,
-    "unit": "C",
-    "rel": 0.03,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "mul",
-       "args": [
-        {
-         "fn": "div",
-         "args": [
-          0.72,
-          65.38
-         ]
-        },
-        96485
-       ]
-      },
-      "why": "Each Zn atom gives 2 electrons."
-     }
-    ]
-   }
-  },
-  {
-   "id": "gch-batteries-corrosion-2",
-   "unit": "electrochemistry",
-   "topic": "batteries-corrosion",
-   "type": "numeric",
-   "practice": "4",
-   "level": "apply",
-   "diff": 2,
-   "q": "For how many hours could it run the hearing aid?",
-   "stimulus": "batteries-corrosion-s1",
-   "why": {
-    "correct": "$8.0\\ \\text{mA} = 0.0080\\ \\text{C/s}$. $\\frac{2125\\ \\text{C}}{0.0080\\ \\text{C/s}} = 2.66 \\times 10^{5}\\ \\text{s}$, and that is 74 h."
+    "correct": "$\\frac{310.}{65.38} = 4.74\\ \\text{mol}$ of Zn gives 9.48 mol of electrons, or $9.15 \\times 10^5\\ \\text{C}$. $\\frac{9.15 \\times 10^5\\ \\text{C}}{0.045\\ \\text{C/s}} = 2.03 \\times 10^7\\ \\text{s} = 235\\ \\text{days}$: a whole grazing season."
    },
    "numeric": {
     "from": {
@@ -157,7 +106,7 @@
         {
          "fn": "div",
          "args": [
-          0.72,
+          310,
           65.38
          ]
         },
@@ -168,14 +117,14 @@
       {
        "fn": "mul",
        "args": [
-        0.008,
-        3600
+        0.045,
+        86400
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "h",
+    "unit": "days",
     "rel": 0.03,
     "mistakes": [
      {
@@ -188,24 +137,23 @@
           {
            "fn": "div",
            "args": [
-            0.72,
+            310,
             65.38
            ]
           },
-          2,
           96485
          ]
         },
         {
          "fn": "mul",
          "args": [
-          8,
-          3600
+          0.045,
+          86400
          ]
         }
        ]
       },
-      "why": "Convert 8.0 mA to 0.0080 A first."
+      "why": "Each Zn atom gives 2 electrons."
      },
      {
       "from": {
@@ -217,7 +165,7 @@
           {
            "fn": "div",
            "args": [
-            0.72,
+            310,
             65.38
            ]
           },
@@ -225,10 +173,84 @@
           96485
          ]
         },
-        0.008
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          86400
+         ]
+        }
        ]
       },
-      "why": "That is in seconds. Divide by 3600 for hours."
+      "why": "Turn 45 mA into 0.045 A first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-2",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much electrical energy, in kJ, does the cell deliver for each gram of zinc?",
+   "stimulus": "batteries-corrosion-s1",
+   "why": {
+    "correct": "$\\frac{1.00}{65.38} \\times 2 \\times 96485 = 2951\\ \\text{C}$ for each gram. $2951\\ \\text{C} \\times 1.4\\ \\text{J/C} = 4130\\ \\text{J} = 4.1\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          65.38
+         ]
+        },
+        2,
+        96485,
+        1.4
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.04,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            65.38
+           ]
+          },
+          2,
+          96485
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the charge. Multiply by the voltage to get energy."
      }
     ]
    }
@@ -241,10 +263,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "By how much does the battery gain mass, in grams, when all the zinc has reacted?",
+   "q": "By how much does the cell gain mass, in grams, when all of its zinc has reacted?",
    "stimulus": "batteries-corrosion-s1",
    "why": {
-    "correct": "It takes in O<sub>2</sub> from the air: $\\frac{0.0110}{2} = 0.00551\\ \\text{mol}$, and $0.00551 \\times 32.00 = 0.18\\ \\text{g}$."
+    "correct": "It takes in O<sub>2</sub> from the air: $\\frac{4.74}{2} = 2.37\\ \\text{mol}$, and $2.37 \\times 32.00 = 75.9\\ \\text{g}$."
    },
    "numeric": {
     "from": {
@@ -256,7 +278,7 @@
         {
          "fn": "div",
          "args": [
-          0.72,
+          310,
           65.38
          ]
         },
@@ -277,7 +299,7 @@
         {
          "fn": "div",
          "args": [
-          0.72,
+          310,
           65.38
          ]
         },
@@ -307,7 +329,7 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "The cost is that it has to breathe. Once the sticker is off, it slowly dries out.",
+    "correct": "The cost is that it has to breathe. Once the holes are open, it slowly dries out.",
     "options": [
      "Zinc gives 2 electrons in both batteries.",
      "1.4 V is about the same as that of an alkaline battery, 1.5 V.",
