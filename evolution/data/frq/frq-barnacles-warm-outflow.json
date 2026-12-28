@@ -1,0 +1,193 @@
+{
+ "id": "frq-barnacles-warm-outflow",
+ "type": "problem",
+ "points": 9,
+ "title": "Barnacles beside a warm outflow",
+ "units": [
+  "evidence-evolution"
+ ],
+ "topics": [
+  "observed-evolution",
+  "what-evolution-is"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two shores",
+  "invented": true,
+  "text": "In 1985 a power plant began to release warm water at one end of a bay. The barnacles there now survive heat better than those at the cool end. In 2025 researchers collected barnacles from both ends. They raised one full generation of each in the same cool tank, bred them, and tested the grandchildren. Larvae drift for a few days, and barnacles have about one generation a year. The number is the temperature that kills half of a group.",
+  "table": {
+   "caption": "Heat tolerance of barnacles (invented data for practice)",
+   "cols": [
+    "Group tested",
+    "Warm end (°C)",
+    "Cool end (°C)"
+   ],
+   "rows": [
+    [
+     "Wild adults",
+     "41.0",
+     "36.0"
+    ],
+    [
+     "Grandchildren raised in the cool tank",
+     "38.5",
+     "36.1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the gap in heat tolerance between the two ends for the wild adults and for the grandchildren.",
+   "rubric": [
+    {
+     "point": "Wild adults: 41.0 − 36.0 = 5.0 °C.",
+     "accept": [
+      "5 degrees"
+     ]
+    },
+    {
+     "point": "Grandchildren: 38.5 − 36.1 = 2.4 °C.",
+     "accept": [
+      "2.4 degrees"
+     ]
+    }
+   ],
+   "sample": "Wild adults differ by 41.0 − 36.0 = 5.0 °C. Grandchildren differ by 38.5 − 36.1 = 2.4 °C."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the gap in the wild is inherited, and what made up the rest?",
+   "rubric": [
+    {
+     "point": "2.4 / 5.0 = 48%.",
+     "accept": [
+      "about half"
+     ]
+    },
+    {
+     "point": "The rest came from living in warm water, which raises tolerance during a life without changing genes.",
+     "accept": [
+      "the environment",
+      "getting used to heat"
+     ]
+    }
+   ],
+   "sample": "$\\frac{2.4}{5.0} = 48\\%$ of the gap remains under shared conditions, so about half is inherited. The rest is the direct effect of living in warm water.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           38.5,
+           36.1
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           41.0,
+           36.0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "div",
+          "args": [
+           36.1,
+           38.5
+          ]
+         }
+        ]
+       },
+       "why": "You divided two temperatures. Find each gap first, then divide the gaps."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why did the researchers test grandchildren and not the first offspring?",
+   "rubric": [
+    {
+     "point": "Mothers from warm water could pass on effects that are not genetic, such as richer eggs.",
+     "accept": [
+      "maternal effects"
+     ]
+    },
+    {
+     "point": "After a generation in the same tank, the mothers of both groups have had the same conditions.",
+     "accept": [
+      "removes the difference between mothers"
+     ]
+    }
+   ],
+   "sample": "A mother from warm water may put different stores into her eggs, and that could change her offspring without any genetic difference. After one generation in the same tank, the mothers of both groups have lived alike."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student writes: \"The barnacles needed to survive the heat, so they evolved tolerance.\" Rewrite this so that it is correct.",
+   "rubric": [
+    {
+     "point": "Individuals already differed in inherited tolerance.",
+     "accept": [
+      "variation was present before or arose by chance"
+     ]
+    },
+    {
+     "point": "In warm water the more tolerant ones left more offspring, so their alleles became more common in the population.",
+     "accept": [
+      "tolerant barnacles survived and bred more"
+     ]
+    }
+   ],
+   "sample": "Barnacles already differed in inherited heat tolerance. After 1985 the more tolerant ones at the warm end survived and bred more than the others, so alleles for tolerance became more common over the generations."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Suggest one result that would show that the warm water, and not some other feature of that end of the bay, caused the evolution.",
+   "rubric": [
+    {
+     "point": "A sound test with a comparison, such as lines kept in warm and in cool tanks for many generations, or several other bays with warm outflows. It must say that tolerance rises where the water is warm and not in the comparison.",
+     "accept": [
+      "replicate lines in warm and cool tanks",
+      "other power plants with a cool site each"
+     ]
+    }
+   ],
+   "sample": "Start several lines from cool-end barnacles, keep half in warm tanks and half in cool tanks for twenty generations, and then test them together in the cool tank. If tolerance rises in the warm lines and not in the cool ones, warmth is a cause."
+  }
+ ]
+}

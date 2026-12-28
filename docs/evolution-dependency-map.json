@@ -1733,6 +1733,75 @@
    "dependsOn": [
     "gene-dup"
    ]
+  },
+  {
+   "id": "gene-pool",
+   "term": "gene pool",
+   "aliases": [
+    "gene pools"
+   ],
+   "taughtIn": "gene-pools",
+   "dependsOn": []
+  },
+  {
+   "id": "allele-frequency",
+   "term": "allele frequency",
+   "aliases": [
+    "allele frequencies"
+   ],
+   "taughtIn": "gene-pools",
+   "dependsOn": [
+    "gene-pool"
+   ]
+  },
+  {
+   "id": "genotype-frequency",
+   "term": "genotype frequency",
+   "aliases": [
+    "genotype frequencies"
+   ],
+   "taughtIn": "gene-pools",
+   "dependsOn": []
+  },
+  {
+   "id": "sampling-error",
+   "term": "sampling error",
+   "aliases": [],
+   "taughtIn": "gene-pools",
+   "dependsOn": []
+  },
+  {
+   "id": "hardy-weinberg",
+   "term": "Hardy-Weinberg principle",
+   "aliases": [
+    "Hardy-Weinberg",
+    "Hardy-Weinberg proportions",
+    "Hardy-Weinberg equilibrium"
+   ],
+   "taughtIn": "hardy-weinberg-principle",
+   "dependsOn": [
+    "allele-frequency",
+    "genotype-frequency"
+   ]
+  },
+  {
+   "id": "random-mating",
+   "term": "random mating",
+   "aliases": [
+    "mates at random",
+    "mate at random"
+   ],
+   "taughtIn": "hardy-weinberg-principle",
+   "dependsOn": []
+  },
+  {
+   "id": "null-model",
+   "term": "null model",
+   "aliases": [
+    "null models"
+   ],
+   "taughtIn": "hardy-weinberg-principle",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

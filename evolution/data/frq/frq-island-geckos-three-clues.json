@@ -1,0 +1,143 @@
+{
+ "id": "frq-island-geckos-three-clues",
+ "type": "problem",
+ "points": 9,
+ "title": "Geckos of three islands",
+ "units": [
+  "evidence-evolution"
+ ],
+ "topics": [
+  "biogeography",
+  "homology",
+  "fossils-transitions"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three islands and a coast",
+  "invented": true,
+  "text": "Geckos live on three volcanic islands and on the coast to the east. In each species a gene for a blue pigment was sequenced. Island ages come from their volcanic rock. The sea between the islands and the coast is over 2,000 m deep.",
+  "table": {
+   "caption": "Geckos and their pigment gene (invented data for practice)",
+   "cols": [
+    "Place",
+    "Age of the island (million years)",
+    "Changes that break the pigment gene"
+   ],
+   "rows": [
+    [
+     "Coast species",
+     "",
+     "none"
+    ],
+    [
+     "Island 1",
+     "6.0",
+     "stop at 118"
+    ],
+    [
+     "Island 2",
+     "3.5",
+     "stop at 118; 7 bases missing at 640"
+    ],
+    [
+     "Island 3",
+     "1.2",
+     "stop at 118; 7 bases missing at 640; 1 base added at 77"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Did geckos reach the islands by dispersal or by vicariance? Give your evidence.",
+   "rubric": [
+    {
+     "point": "Dispersal.",
+     "accept": [
+      "they crossed the sea"
+     ]
+    },
+    {
+     "point": "The water is far deeper than any drop in ice-age sea level, and volcanic islands were never joined to the coast.",
+     "accept": [
+      "the islands rose from the sea floor"
+     ]
+    }
+   ],
+   "sample": "They came by dispersal. The islands are volcanoes in water more than 2,000 m deep, so they were never joined to the coast, even when the sea was about 120 m lower."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many separate breaks in the gene are needed to explain why no island species is blue? Explain.",
+   "rubric": [
+    {
+     "point": "One: the stop at 118.",
+     "accept": [
+      "a single loss"
+     ]
+    },
+    {
+     "point": "All three island species share it, so it happened once in their common ancestor. The later changes hit a gene that was already broken.",
+     "accept": [
+      "shared by inheritance"
+     ]
+    }
+   ],
+   "sample": "One. All three island species have the same stop at 118, so it arose once, in an ancestor of all of them. The other changes came later, in a gene that no longer worked."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "In what order were the islands settled? Use two kinds of evidence.",
+   "rubric": [
+    {
+     "point": "Island 1, then 2, then 3.",
+     "accept": [
+      "oldest to youngest"
+     ]
+    },
+    {
+     "point": "The changes are nested: island 2 has the change of island 1 and one more, and island 3 has both and one more.",
+     "accept": [
+      "each later island adds a change"
+     ]
+    },
+    {
+     "point": "The island ages, 6.0, 3.5 and 1.2 million years, run in the same order.",
+     "accept": [
+      "the ages agree"
+     ]
+    }
+   ],
+   "sample": "Island 1 was settled first, then island 2, then island 3. The gene changes are nested, with one more at each step, and the islands get younger in the same order."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Rock 4 million years old on island 1 holds a gecko fossil. Another researcher reports a gecko fossil from rock 5 million years old on island 2. Which report would you question, and why?",
+   "rubric": [
+    {
+     "point": "The one from island 2.",
+     "accept": [
+      "island 2 cannot have a fossil that old"
+     ]
+    },
+    {
+     "point": "Island 2 is just 3.5 million years old, so it has no rock 5 million years old above the sea in which a gecko could be buried.",
+     "accept": [
+      "older than the island"
+     ]
+    }
+   ],
+   "sample": "I would question the report from island 2. That island is 3.5 million years old, so it cannot hold a land animal from 5 million years ago. Either the date or the place is wrong. A 4 million year old fossil on island 1 fits, because that island is 6 million years old."
+  }
+ ]
+}
