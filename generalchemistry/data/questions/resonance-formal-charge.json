@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "resonance-formal-charge-s1": {
+   "kind": "visual",
+   "title": "Hydrogen azide",
+   "text": "HN<sub>3</sub> has a chain of three nitrogen atoms, labeled a, b and c. The figure shows three resonance structures. In the real molecule the bond from a to b is 124 pm long and the bond from b to c is 113 pm. For comparison: N–N is about 145 pm, N=N about 124 pm and N≡N 110 pm.",
+   "source": "Measured bond lengths, rounded",
+   "figure": "resonance-formal-charge-azide"
+  },
+  "resonance-formal-charge-s2": {
+   "kind": "quantitative",
+   "title": "Carbon to oxygen bonds compared",
+   "text": "Bond lengths tell you how the electrons are really spread.",
+   "source": "Standard structure tables, rounded",
+   "table": {
+    "caption": "Measured C–O bond lengths",
+    "cols": [
+     "Particle",
+     "C–O bond lengths (pm)"
+    ],
+    "rows": [
+     [
+      "Methanol, CH<sub>3</sub>OH",
+      "143"
+     ],
+     [
+      "Formic acid, HCOOH",
+      "134 and 120"
+     ],
+     [
+      "Formate ion, HCO<sub>2</sub><sup>−</sup>",
+      "125 and 125"
+     ],
+     [
+      "Carbonate ion, CO<sub>3</sub><sup>2−</sup>",
+      "129, 129 and 129"
+     ]
+    ]
+   }
+  },
+  "resonance-formal-charge-s3": {
+   "kind": "quantitative",
+   "title": "Same atoms, three molecules",
+   "text": "Radio telescopes have found all three of these molecules in clouds of gas between the stars. Each has one H, one C, one N and one O. In each of these Lewis structures every atom except H has eight electrons.",
+   "source": "Calculated energies from published quantum chemistry work, rounded",
+   "table": {
+    "caption": "Three molecules with the formula CHNO",
+    "cols": [
+     "Molecule",
+     "Lewis structure (lone pairs left out)",
+     "Energy above HNCO (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Isocyanic acid",
+      "H–N=C=O",
+      "0"
+     ],
+     [
+      "Cyanic acid",
+      "H–O–C≡N",
+      "about 100"
+     ],
+     [
+      "Fulminic acid",
+      "H–C≡N–O",
+      "about 290"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-resonance-formal-charge-1",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formal charge of nitrogen c in structure 1?",
+   "stimulus": "resonance-formal-charge-s1",
+   "why": {
+    "correct": "Two lone pairs are 4 dots and there are 2 lines. $5 - 4 - 2 = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Take valence electrons minus dots minus lines, in that order."
+     },
+     {
+      "value": -3,
+      "why": "Count each line once, not twice: one electron of each bond belongs to N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-2",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formal charge of nitrogen c in structure 3?",
+   "stimulus": "resonance-formal-charge-s1",
+   "why": {
+    "correct": "Three lone pairs are 6 dots and there is 1 line. $5 - 6 - 1 = -2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        6
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1,
+      "why": "Do not forget the line. It takes away one more."
+     },
+     {
+      "value": 2,
+      "why": "More electrons than the free atom has gives a negative number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-3",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which structure contributes least to the real molecule?",
+   "stimulus": "resonance-formal-charge-s1",
+   "options": [
+    "Structure 1",
+    "Structure 3",
+    "Structure 2",
+    "They count equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large formal charges, and equal signs side by side, cost energy.",
+    "options": [
+     "Its formal charges are 0, +1 and −1, which are small.",
+     "Right: it has +1 on two neighboring atoms and −2 on the third.",
+     "Its formal charges are −1, +1 and 0, which are small.",
+     "Structures of equal weight need equal formal charges, as in nitrate."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-4",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the measured lengths say about the real molecule?",
+   "stimulus": "resonance-formal-charge-s1",
+   "options": [
+    "It switches back and forth between structures 1 and 2 many times a second",
+    "It is structure 1 alone, since both bonds would then be 124 pm long",
+    "It is structure 2 alone, since the bond from a to b would be 124 pm",
+    "It is a blend of structures 1 and 2, with a strong bond between b and c"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare each measured length with the reference values.",
+    "options": [
+     "A switching molecule would show each length at times. There is one fixed pair of lengths.",
+     "The bond from b to c is 113 pm, clearly shorter than 124.",
+     "A single bond would be about 145 pm. The measured one is much shorter.",
+     "Right: 113 pm lies between a double and a triple bond."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-5",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does formic acid have two C–O lengths, but the formate ion one?",
+   "stimulus": "resonance-formal-charge-s2",
+   "options": [
+    "In the ion the carbon atom has lost its double bond, so both are single bonds",
+    "In the ion the double bond can be drawn to either O, so both bonds are alike",
+    "In the acid the H atom moves quickly between the two oxygen atoms",
+    "In the ion the extra electron sits on the carbon atom and shortens both bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two equal resonance structures give two equal bonds.",
+    "options": [
+     "Single C–O bonds are about 143 pm. 125 pm is much shorter.",
+     "Right: in the acid only one O is free. The other holds an H.",
+     "The H stays on one O, which is why the two lengths differ.",
+     "The charge is on the oxygen atoms, half on each."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-6",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many shared pairs does each C–O link in the carbonate ion have?",
+   "stimulus": "resonance-formal-charge-s2",
+   "why": {
+    "correct": "Each structure has two single bonds and one double bond: 4 pairs for 3 links. $\\frac{4}{3} = 1.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That fits formate, with 3 pairs for 2 links."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "Divide pairs by links: 4 over 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-7",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average formal charge on each oxygen atom of the carbonate ion?",
+   "stimulus": "resonance-formal-charge-s2",
+   "why": {
+    "correct": "In each structure one O has 0 and two have −1. The average is $\\frac{0 - 1 - 1}{3} = -0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1,
+      "why": "One of the three oxygen atoms has a double bond in each structure, with formal charge 0."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1,
+        3
+       ]
+      },
+      "why": "The charge of the ion is 2−. Two units are shared by three atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-8",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which prediction fits the pattern in the table?",
+   "stimulus": "resonance-formal-charge-s2",
+   "options": [
+    "A C–O bond gets shorter with more shared pairs on average",
+    "A C–O bond gets shorter as the charge of the particle grows",
+    "A C–O bond gets shorter as more oxygen atoms join the carbon",
+    "A C–O bond gets shorter as the molar mass of the particle falls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Line up the average number of pairs with the lengths.",
+    "options": [
+     "Right: 1 pair: 143, 1.33: 129, 1.5: 125, 2: 120.",
+     "Carbonate has a larger charge than formate, but longer bonds.",
+     "Carbonate has the most O atoms, but its bonds are longer than those in formate.",
+     "Methanol is the lightest, and its bond is the longest."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-9",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formal charge on nitrogen in fulminic acid?",
+   "stimulus": "resonance-formal-charge-s3",
+   "why": {
+    "correct": "Nitrogen has four lines (three to C, one to O) and no dots. $5 - 0 - 4 = +1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1,
+      "why": "Subtract the lines from the valence electrons: 5 − 4."
+     },
+     {
+      "value": 0,
+      "why": "Neutral nitrogen has three bonds and one lone pair. Here it has four bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-10",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do formal charges fit the energies in the table?",
+   "stimulus": "resonance-formal-charge-s3",
+   "options": [
+    "The lowest one has the largest formal charges, and the highest has zeros",
+    "The three have equal formal charges, so they give no hint about energy",
+    "The two lower ones have zeros, and the highest has +1 and −1",
+    "The lowest has a formal charge on carbon, which makes it reactive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small formal charges usually go with lower energy.",
+    "options": [
+     "It is the other way around.",
+     "Fulminic acid has charges and the other two do not.",
+     "Right: fulminic acid has +1 on N and −1 on O.",
+     "Carbon in H–N=C=O has four bonds and no lone pair: zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-11",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Are these three resonance structures of one molecule?",
+   "stimulus": "resonance-formal-charge-s3",
+   "options": [
+    "Yes. The three have the same formula and the same electrons",
+    "Yes. The three can be blended into one average molecule",
+    "No. Their molar masses are different from one another",
+    "No. The atoms are joined in a different order"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Move electrons: resonance. Move atoms: another molecule.",
+    "options": [
+     "A shared formula is not enough. The atoms sit in different places.",
+     "They are separate molecules, each with its own spectrum.",
+     "The masses are equal. The order of the atoms differs.",
+     "Right: resonance structures differ only in their electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-12",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a double headed arrow between two Lewis structures mean?",
+   "options": [
+    "The two change into each other quickly, like a switch",
+    "The one on the left turns into the one on the right",
+    "The two are mixed in equal amounts in the bottle",
+    "Both describe the same particle, which is a blend of them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The arrow ↔ connects drawings, not substances.",
+    "options": [
+     "That is written with two separate arrows and is a reaction.",
+     "That would be a single arrow.",
+     "There is only one kind of particle in the bottle.",
+     "Right: the arrow marks resonance."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-13",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Carbon monoxide has 10 valence electrons and a triple bond. What is the formal charge on carbon?",
+   "why": {
+    "correct": "Three bonds use 6 electrons. The other 4 are one lone pair on each atom. For C: $4 - 2 - 3 = -1$. Oxygen has +1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is oxygen: 6 − 2 − 3. Carbon brings only four electrons."
+     },
+     {
+      "value": 0,
+      "why": "Carbon with a formal charge of zero has four bonds and no lone pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-14",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an ion, the central atom X has three single bonds, one lone pair and a formal charge of +1. How many valence electrons does a free atom of X have?",
+   "why": {
+    "correct": "Turn the formula around: valence electrons $= 1 + 2 + 3 = 6$. X could be O, as in H<sub>3</sub>O<sup>+</sup>, or S."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That would give a formal charge of zero, as for N in ammonia."
+     },
+     {
+      "value": 4,
+      "why": "Add the formal charge to the dots and lines. Do not subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-15",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which atoms have a formal charge of zero? Select all that apply.",
+   "options": [
+    "O with two bonds and two lone pairs",
+    "N with three bonds and one lone pair",
+    "O with one bond and three lone pairs",
+    "C with four bonds and no lone pair",
+    "C with three bonds and one lone pair",
+    "N with four bonds and no lone pair"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Learn these three patterns. They let you spot charges at a glance.",
+    "options": [
+     "Right: $6 - 4 - 2 = 0$.",
+     "Right: $5 - 2 - 3 = 0$.",
+     "Not right: $6 - 6 - 1 = -1$.",
+     "Right: $4 - 0 - 4 = 0$.",
+     "Not right: $4 - 2 - 3 = -1$.",
+     "Not right: $5 - 0 - 4 = +1$."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-16",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have two possible structures for one molecule, both with full octets. Which feature marks the better one? Select all that apply.",
+   "options": [
+    "Positive formal charges on atoms such as O and F, which pull hardest",
+    "The largest number of lone pairs on the central atom of the molecule",
+    "Formal charges of the same sign on atoms that sit side by side",
+    "Formal charges close to zero, with any negative one on the more electronegative atom"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Small charges first, then the right place for them.",
+    "options": [
+     "Not right: a positive charge on such an atom raises the energy.",
+     "Not right: lone pairs are not a goal. Charges decide.",
+     "Not right: like charges repel, which raises the energy.",
+     "Right: that is where extra electrons are held best."
+    ]
+   }
+  },
+  {
+   "id": "gch-resonance-formal-charge-17",
+   "unit": "chemical-bonding",
+   "topic": "resonance-formal-charge",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Check the formal charges in the nitrite ion, NO<sub>2</sub><sup>−</sup>, drawn as O=N–O.",
+   "why": {
+    "correct": "The sum has to equal the charge of the ion: 0 + 0 − 1 = −1."
+   },
+   "specific": {
+    "frame": "The double bonded O has formal charge ___, N has ___ and the single bonded O has ___.",
+    "slots": {
+     "a": {
+      "label": "Double bonded O",
+      "options": [
+       "0",
+       "−1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Four dots and two lines: 6 − 4 − 2."
+      }
+     },
+     "b": {
+      "label": "N",
+      "options": [
+       "0",
+       "+1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "N has one lone pair and three lines: 5 − 2 − 3."
+      }
+     },
+     "c": {
+      "label": "Single bonded O",
+      "options": [
+       "−1",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Six dots and one line: 6 − 6 − 1."
+      }
+     }
+    },
+    "model": "The double bonded O has formal charge 0, N has 0 and the single bonded O has −1."
+   }
+  }
+ ]
+}
