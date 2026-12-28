@@ -1,0 +1,72 @@
+{
+ "topic": "crystal-field-theory",
+ "hook": "A ruby is red and an emerald is green. Both get their color from the same ion, Cr<sup>3+</sup>. The crystal around it pushes a little harder in one stone than in the other, and that is all it takes.",
+ "prereq": [
+  {
+   "q": "How many d electrons does Fe<sup>2+</sup> have?",
+   "options": [
+    "6",
+    "5",
+    "8"
+   ],
+   "correct": 0,
+   "why": "Group 8 minus 2.",
+   "review": "transition-metals"
+  },
+  {
+   "q": "How is the energy of a photon related to its wavelength?",
+   "options": [
+    "Shorter wavelength, more energy",
+    "Longer wavelength, more energy",
+    "They are not related"
+   ],
+   "correct": 0,
+   "why": "<i>E</i> = <i>hc</i>/λ.",
+   "review": "light-energy"
+  }
+ ],
+ "figure": {
+  "figure": "crystal-field-theory-spin",
+  "caption": "Compare the price of pairing with the price of the climb."
+ },
+ "chain": [
+  {
+   "cause": "Six ligands come near the metal ion",
+   "effect": "electrons in d orbitals that face them are repelled more"
+  },
+  {
+   "cause": "The d orbitals split into three low and two high ones",
+   "effect": "there is a gap Δ<sub>o</sub>"
+  },
+  {
+   "cause": "A photon whose energy matches the gap is absorbed",
+   "effect": "the rest of the light gives the color"
+  },
+  {
+   "cause": "The gap is compared with the pairing energy",
+   "effect": "electrons spread out (high spin) or pair up (low spin)"
+  }
+ ],
+ "ideas": [
+  "Octahedron: three lower orbitals (<i>t</i><sub>2g</sub>), two upper ones (<i>e</i><sub>g</sub>).",
+  "Δ<sub>o</sub> = <i>hc</i>/λ for the light that is absorbed.",
+  "I<sup>−</sup> < Cl<sup>−</sup> < F<sup>−</sup> < H<sub>2</sub>O < NH<sub>3</sub> < en < CN<sup>−</sup> < CO: small to large gap.",
+  "High spin: gap below the pairing energy. Low spin: gap above it. A choice exists only for d4 to d7.",
+  "Tetrahedron: a gap less than half as large, order reversed, always high spin in practice."
+ ],
+ "misconception": {
+  "wrong": "A solution has the color of the light it absorbs.",
+  "right": "It has the color of the light that is left over. A solution that absorbs orange looks blue."
+ },
+ "check": [
+  "gch-crystal-field-theory-1",
+  "gch-crystal-field-theory-2",
+  "gch-crystal-field-theory-3",
+  "gch-crystal-field-theory-5",
+  "gch-crystal-field-theory-6",
+  "gch-crystal-field-theory-8",
+  "gch-crystal-field-theory-11",
+  "gch-crystal-field-theory-14"
+ ],
+ "summary": "Ligands split the d orbitals into two sets. The size of the gap decides which light is absorbed and whether electrons pair up. So one simple picture explains both color and magnetism."
+}

@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "crystal-field-theory-s1": {
+   "kind": "quantitative",
+   "title": "One metal, four coats",
+   "text": "Chromium(III) has three d electrons. Each complex absorbs light that lifts one electron across the gap. The wavelength is that of the lowest strong absorption for this jump.",
+   "source": "Published values of the splitting, turned into wavelengths",
+   "table": {
+    "caption": "Four complexes of chromium(III)",
+    "cols": [
+     "Complex",
+     "Absorbs near (nm)"
+    ],
+    "rows": [
+     [
+      "[CrCl<sub>6</sub>]<sup>3−</sup>",
+      "770"
+     ],
+     [
+      "[Cr(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>",
+      "575"
+     ],
+     [
+      "[Cr(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup>",
+      "465"
+     ],
+     [
+      "[Cr(CN)<sub>6</sub>]<sup>3−</sup>",
+      "376"
+     ]
+    ]
+   }
+  },
+  "crystal-field-theory-s2": {
+   "kind": "quantitative",
+   "title": "Iron(II) in two coats",
+   "text": "Both ions have six d electrons. One Bohr magneton is the unit of the magnetic moment, √(<i>n</i>(<i>n</i> + 2)) for <i>n</i> unpaired electrons.",
+   "source": "Published splittings and pairing energy for iron(II), rounded",
+   "table": {
+    "caption": "Two iron(II) complexes",
+    "cols": [
+     "Complex",
+     "Δ<sub>o</sub> (kJ/mol)",
+     "Pairing energy (kJ/mol)",
+     "Measured moment"
+    ],
+    "rows": [
+     [
+      "[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>",
+      "124",
+      "210",
+      "5.3"
+     ],
+     [
+      "[Fe(CN)<sub>6</sub>]<sup>4−</sup>",
+      "392",
+      "210",
+      "0"
+     ]
+    ]
+   }
+  },
+  "crystal-field-theory-s3": {
+   "kind": "quantitative",
+   "title": "Splitting in different shapes",
+   "text": "The splitting is given in kJ/mol.",
+   "source": "Published splittings, rounded",
+   "table": {
+    "caption": "Four cobalt complexes",
+    "cols": [
+     "Complex",
+     "Shape",
+     "Splitting (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>",
+      "Octahedron",
+      "111"
+     ],
+     [
+      "[CoCl<sub>4</sub>]<sup>2−</sup>",
+      "Tetrahedron",
+      "39"
+     ],
+     [
+      "[Co(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>",
+      "Octahedron",
+      "122"
+     ],
+     [
+      "[Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup>",
+      "Octahedron",
+      "274"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-crystal-field-theory-1",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<sub>o</sub> for [Cr(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup>, in kJ/mol? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole)",
+   "stimulus": "crystal-field-theory-s1",
+   "why": {
+    "correct": "$E = \\frac{hc}{\\lambda} = \\frac{1.986 \\times 10^{-25}}{575 \\times 10^{-9}} = 3.45 \\times 10^{-19}\\ \\text{J}$ for one ion. Times $6.022 \\times 10^{23}$: $2.08 \\times 10^5\\ \\text{J/mol} = 208\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "photonKJ",
+     "args": [
+      575
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "photonKJ",
+         "args": [
+          575
+         ]
+        }
+       ]
+      },
+      "why": "That is in J/mol. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-2",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ligand causes the largest splitting?",
+   "stimulus": "crystal-field-theory-s1",
+   "options": [
+    "Cl<sup>−</sup>",
+    "CN<sup>−</sup>",
+    "H<sub>2</sub>O",
+    "NH<sub>3</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Short wavelength, large gap.",
+    "options": [
+     "770 nm is the longest wavelength, so the gap is the smallest.",
+     "Right: its complex absorbs the shortest wavelength, so the photon has the most energy.",
+     "Its gap is larger than that of Cl<sup>−</sup> but smaller than for NH<sub>3</sub>.",
+     "465 nm is close, but 376 nm means more energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-3",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "[Cr(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> absorbs violet and blue light. What color does its solution have?",
+   "stimulus": "crystal-field-theory-s1",
+   "options": [
+    "Blue",
+    "Colorless",
+    "Yellow",
+    "Violet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You see the color opposite to the one that is absorbed on a color wheel.",
+    "options": [
+     "That is what it absorbs, so it is missing from the light you see.",
+     "It absorbs visible light, so it has a color.",
+     "Right: it is what is left of white light when violet and blue are taken out.",
+     "Violet light is absorbed as well."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-4",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many unpaired electrons do these four complexes have?",
+   "stimulus": "crystal-field-theory-s1",
+   "options": [
+    "Three with weak ligands, one with strong ones",
+    "Five in each of them",
+    "Zero in [Cr(CN)<sub>6</sub>]<sup>3−</sup>",
+    "Three in each of them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High or low spin is a question only for four to seven d electrons.",
+    "options": [
+     "To pair up, an electron would have to share an orbital while another lower one is empty.",
+     "That would need five d electrons.",
+     "An odd number of electrons cannot all pair up.",
+     "Right: three electrons go one by one into the three lower orbitals, whatever the gap."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-5",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How are the six d electrons arranged in [Fe(CN)<sub>6</sub>]<sup>4−</sup>?",
+   "stimulus": "crystal-field-theory-s2",
+   "options": [
+    "Four in the lower set and two in the upper",
+    "Three in the lower set and three in the upper",
+    "Six in the lower set and none in the upper",
+    "Two in the lower set and four in the upper"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "392 is larger than 210.",
+    "options": [
+     "That is high spin, as in the complex with water.",
+     "The lower set fills with at least four when there are six electrons.",
+     "Right: the gap costs more than pairing, so all pair up below: low spin.",
+     "Electrons fill the lower set first."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-6",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What moment, in Bohr magnetons, do you calculate for [Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> from its unpaired electrons?",
+   "stimulus": "crystal-field-theory-s2",
+   "why": {
+    "correct": "High spin d6: four electrons in the lower set (one pair) and two in the upper set, so 4 unpaired. $\\sqrt{4 \\times 6} = 4.90$. The measured 5.3 is a little higher, as is common for Fe<sup>2+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        48
+       ]
+      },
+      "why": "Six electrons in five orbitals: one pair has to form, so 4 are unpaired."
+     },
+     {
+      "value": 0,
+      "why": "The gap is smaller than the pairing energy, so the electrons spread out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-7",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hemoglobin with O<sub>2</sub> on its iron(II) is pulled weakly out of a magnetic field. Without O<sub>2</sub> it is pulled into the field. What does O<sub>2</sub> do to the iron?",
+   "stimulus": "crystal-field-theory-s2",
+   "options": [
+    "It makes the gap larger, and the iron becomes low spin",
+    "It takes the d electrons away from the iron",
+    "It makes the gap smaller, and the iron becomes high spin",
+    "It turns the iron into iron metal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Linus Pauling measured this in 1936.",
+    "options": [
+     "Right: with all six electrons paired there is no attraction.",
+     "Iron(II) without d electrons would need a charge of 8+.",
+     "High spin iron has 4 unpaired electrons and is attracted.",
+     "The metal is strongly magnetic, and it could not carry oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-8",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What wavelength, in nm, does a photon have that just matches the gap in [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup>? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole)",
+   "stimulus": "crystal-field-theory-s3",
+   "why": {
+    "correct": "One ion: $\\frac{2.74 \\times 10^5}{6.022 \\times 10^{23}} = 4.55 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{1.986 \\times 10^{-25}}{4.55 \\times 10^{-19}} = 4.37 \\times 10^{-7}\\ \\text{m} = 437\\ \\text{nm}$, in the blue. The salt looks orange."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonKJ",
+       "args": [
+        1
+       ]
+      },
+      274
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonKJ",
+         "args": [
+          1
+         ]
+        },
+        0.274
+       ]
+      },
+      "why": "Turn kJ into J before you use <i>h</i> and <i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-9",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The last two rows differ in the charge of the cobalt. What does a higher charge do to the gap?",
+   "stimulus": "crystal-field-theory-s3",
+   "options": [
+    "It makes the gap larger",
+    "It makes the gap smaller",
+    "It leaves the gap the same",
+    "It reverses the two sets of orbitals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why nearly all cobalt(III) complexes are low spin.",
+    "options": [
+     "Right: the ligands are pulled in closer and push harder on the d electrons.",
+     "122 against 274 kJ/mol shows the reverse.",
+     "It more than doubles from +2 to +3.",
+     "The order depends on the shape, not on the charge."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-10",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the same metal ion and the same ligands, the gap in a tetrahedron is about 4/9 of the gap in an octahedron. What gap, in kJ/mol, do you expect for a tetrahedral cobalt(II) complex with water?",
+   "stimulus": "crystal-field-theory-s3",
+   "why": {
+    "correct": "$\\frac{4}{9} \\times 111 = 49\\ \\text{kJ/mol}$. The value for [CoCl<sub>4</sub>]<sup>2−</sup>, 39, is lower still, because Cl<sup>−</sup> is a weaker field ligand than water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4,
+        9
+       ]
+      },
+      111
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.03,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        111,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "The gap in a tetrahedron is smaller, so multiply by 4/9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-11",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tetrahedral complexes are practically all high spin. Why?",
+   "stimulus": "crystal-field-theory-s3",
+   "options": [
+    "They have no lower set of orbitals to pair in",
+    "They have more d electrons than octahedral complexes",
+    "Their gap is so small that pairing always costs more",
+    "Their ligands are mostly CN<sup>−</sup> or CO"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Four ligands instead of six, and none of them points straight at an orbital.",
+    "options": [
+     "They do have two sets, with two orbitals below three.",
+     "The number depends on the metal ion, not on the shape.",
+     "Right: it is less than half of the gap in an octahedron.",
+     "Most of them have Cl<sup>−</sup> or other weak ligands."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-12",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do the five d orbitals not have the same energy in an octahedral complex?",
+   "options": [
+    "Two of them are in a higher shell than the other three",
+    "Two of them hold electrons, and three are empty",
+    "Two of them point at the ligands",
+    "Two of them belong to the ligands, and three to the metal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two are d<sub>z²</sub> and d<sub>x²−y²</sub>.",
+    "options": [
+     "All five are 3d orbitals.",
+     "The split is there whatever the number of electrons.",
+     "Right: three point between them, and electrons that face the ligands are repelled more.",
+     "All five belong to the metal."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-13",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You add concentrated ammonia to pale blue [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>, and it turns deep blue-violet. What happened to the light that is absorbed?",
+   "options": [
+    "It moved to a longer wavelength",
+    "It moved to a shorter wavelength",
+    "It stayed the same, but more ions are present",
+    "It is now given off as violet light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Red and orange are absorbed now, further from the infrared.",
+    "options": [
+     "That would mean a smaller gap, as with Cl<sup>−</sup>.",
+     "Right: ammonia splits the d orbitals more than water does.",
+     "The number of copper ions has not changed.",
+     "The solution does not glow. It lets violet and blue through."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-14",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ion [Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> absorbs best at 493 nm. Write the setup for the splitting of one ion in J, using <i>hc</i> = 1.986 × 10<sup>−25</sup> J·m. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1.986 \\times 10^{-25}}{493 \\times 10^{-9}} = 4.03 \\times 10^{-19}\\ \\text{J}$. Green light is absorbed, and red with violet is left: the solution is purple."
+   },
+   "setup": {
+    "answer": "1.986*10^(-25) / (493*10^(-9))",
+    "mistakes": [
+     {
+      "expr": "1.986*10^(-25) / 493",
+      "why": "Turn nm into m first."
+     },
+     {
+      "expr": "1.986*10^(-25) * (493*10^(-9))",
+      "why": "Energy is <i>hc</i> divided by the wavelength."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.986e-25,
+       4.93e-07
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "units": [
+      "joules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-15",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cobalt(II) complex with a strong field ligand has a measured moment of 1.8 Bohr magnetons. How many unpaired electrons does it have?",
+   "why": {
+    "correct": "Cobalt(II) has 7 d electrons. Low spin: six fill the lower set, and one is left. $\\sqrt{1 \\times 3} = 1.73$, close to 1.8. High spin would have 3 and a moment of at least 3.9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is high spin, with a moment of 3.9 or more."
+     },
+     {
+      "value": 2,
+      "why": "$\\sqrt{2 \\times 4} = 2.8$. Seven electrons cannot leave an even number unpaired."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-16",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ions could be high spin in one octahedral complex and low spin in another? Select all that apply.",
+   "options": [
+    "Cr<sup>3+</sup> (3 d electrons)",
+    "Co<sup>3+</sup> (6 d electrons)",
+    "Fe<sup>3+</sup> (5 d electrons)",
+    "Zn<sup>2+</sup> (10 d electrons)",
+    "Ni<sup>2+</sup> (8 d electrons)"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "There is a choice only for 4, 5, 6 or 7 d electrons.",
+    "options": [
+     "Not right: one in each lower orbital in both cases.",
+     "Right: four and two, or six and none.",
+     "Right: five spread out, or five in the lower set.",
+     "Not right: everything is full.",
+     "Not right: the lower set is full, and two are left for the upper set."
+    ]
+   }
+  },
+  {
+   "id": "gch-crystal-field-theory-17",
+   "unit": "coordination-chemistry",
+   "topic": "crystal-field-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare [CoF<sub>6</sub>]<sup>3−</sup> with [Co(CN)<sub>6</sub>]<sup>3−</sup> (both Co<sup>3+</sup>, 6 d electrons). Complete the statement.",
+   "why": {
+    "correct": "Small gap: spread out. Large gap: pair up."
+   },
+   "specific": {
+    "frame": "F<sup>−</sup> is a ___ field ligand, so the fluoride complex is ___ spin with ___ unpaired electrons. The cyanide complex has none.",
+    "slots": {
+     "a": {
+      "label": "F<sup>−</sup>",
+      "options": [
+       "weak",
+       "strong"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "F<sup>−</sup> is near the start of the series."
+      }
+     },
+     "b": {
+      "label": "Spin",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A small gap lets the electrons spread out."
+      }
+     },
+     "c": {
+      "label": "Unpaired",
+      "options": [
+       "4",
+       "0",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the low spin case.",
+       "2": "Five orbitals hold six electrons, so at least one pair forms."
+      }
+     }
+    },
+    "model": "F<sup>−</sup> is a weak field ligand, so the fluoride complex is high spin with 4 unpaired electrons. The cyanide complex has none."
+   }
+  }
+ ]
+}
