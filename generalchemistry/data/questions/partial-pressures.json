@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "partial-pressures-s1": {
+   "kind": "visual",
+   "title": "Ten particles in a box",
+   "text": "The box holds helium, nitrogen and CO<sub>2</sub>. The total pressure is 2.00 atm.",
+   "invented": true,
+   "figure": "partial-pressures-three-gases"
+  },
+  "partial-pressures-s2": {
+   "kind": "quantitative",
+   "title": "Breathing under water",
+   "text": "Divers breathe gas at the pressure of the water around them. Oxygen becomes harmful above a partial pressure of about 1.4 atm. Many divers use that as a limit while they swim.",
+   "source": "Standard diving mixtures; the 1.4 atm working limit is widely used in recreational diving",
+   "table": {
+    "caption": "Percent by moles",
+    "cols": [
+     "Gas mixture",
+     "O<sub>2</sub>",
+     "N<sub>2</sub>",
+     "He"
+    ],
+    "rows": [
+     [
+      "Air",
+      "21%",
+      "79%",
+      "0%"
+     ],
+     [
+      "Nitrox 32",
+      "32%",
+      "68%",
+      "0%"
+     ],
+     [
+      "Trimix 18/45",
+      "18%",
+      "37%",
+      "45%"
+     ]
+    ]
+   }
+  },
+  "partial-pressures-s3": {
+   "kind": "quantitative",
+   "title": "Oxygen over water",
+   "text": "Hydrogen peroxide breaks down when a little yeast is added: 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g). A student collects the oxygen over water from 20.0 mL of peroxide solution.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen collected over water (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume of gas",
+      "245 mL"
+     ],
+     [
+      "Temperature",
+      "22 °C"
+     ],
+     [
+      "Air pressure",
+      "742.0 mmHg"
+     ],
+     [
+      "Water vapor in the gas at 22 °C",
+      "19.8 mmHg"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-partial-pressures-1",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the partial pressure of oxygen in a mixture?",
+   "options": [
+    "The pressure it would have alone in that container",
+    "The pressure of the mixture divided by the number of gases",
+    "The pressure left after the oxygen is taken out",
+    "The pressure that oxygen has at 0 °C and 1 atm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each gas acts as if the others were not there.",
+    "options": [
+     "Right: the other gases do not change its share.",
+     "The gases need not be present in equal amounts.",
+     "That is the pressure of the other gases.",
+     "The partial pressure is for the real temperature and volume."
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-2",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the partial pressure of helium, in atm?",
+   "stimulus": "partial-pressures-s1",
+   "why": {
+    "correct": "Helium is 6 of the 10 particles: $\\frac{6}{10} \\times 2.00 \\text{ atm} = 1.20 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        6,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.667,
+      "why": "There are three gases, but the particles are not shared equally. Count them."
+     },
+     {
+      "value": 0.9,
+      "why": "Count particles, not atoms. Each N<sub>2</sub> and each CO<sub>2</sub> is one particle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-3",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "All the CO<sub>2</sub> is taken out at the same volume and temperature. What happens to the partial pressure of helium?",
+   "stimulus": "partial-pressures-s1",
+   "options": [
+    "It rises, since helium is a larger share now",
+    "It falls, since the total pressure has fallen",
+    "It rises, since helium takes the place of the CO<sub>2</sub>",
+    "It stays at 1.20 atm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$P = \\frac{nRT}{V}$ for each gas on its own.",
+    "options": [
+     "Its mole fraction rises to 6/9, but the total pressure falls to 1.80 atm.",
+     "The fall is only the 0.20 atm that belonged to CO<sub>2</sub>.",
+     "Helium already filled the whole box.",
+     "Right: the same helium is in the same volume."
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-4",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many more nitrogen molecules would have to go in to bring the total pressure to 3.00 atm at the same volume and temperature?",
+   "stimulus": "partial-pressures-s1",
+   "why": {
+    "correct": "Pressure goes with the number of particles: $10 \\times \\frac{3.00 \\text{ atm}}{2.00 \\text{ atm}} = 15$. So add 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          2
+         ]
+        }
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the total needed. Ten are there already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-5",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the partial pressure of O<sub>2</sub> in nitrox 32 at 30 m, where the total pressure is 4.0 atm?",
+   "stimulus": "partial-pressures-s2",
+   "why": {
+    "correct": "$0.32 \\times 4.0 \\text{ atm} = 1.28 \\text{ atm}$. That is just under the limit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.32,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "Multiply the total pressure by the mole fraction."
+     },
+     {
+      "value": 0.96,
+      "why": "The total pressure at 30 m is 4.0 atm: 3 from the water and 1 from the air above."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-6",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what depth, in m, does the O<sub>2</sub> in air reach 1.4 atm? The pressure is 1.0 atm at the surface and rises by 1.0 atm for every 10 m.",
+   "stimulus": "partial-pressures-s2",
+   "why": {
+    "correct": "Total pressure: $\\frac{1.4 \\text{ atm}}{0.21} = 6.67 \\text{ atm}$. The water supplies 5.67 atm of that: $5.67 \\times 10 = 56.7$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.4,
+          0.21
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 66.7,
+      "why": "One of the atmospheres is the air above the water. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-7",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would a diver going to 60 m (7.0 atm) choose trimix 18/45 over air?",
+   "stimulus": "partial-pressures-s2",
+   "options": [
+    "It holds the O<sub>2</sub> below 1.4 atm and cuts the N<sub>2</sub> as well",
+    "It gives more O<sub>2</sub> in each breath than air does",
+    "It lowers the total pressure in the lungs",
+    "It weighs more, so it helps the diver to sink"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Multiply each share by 7.0 atm and compare.",
+    "options": [
+     "Right: 1.26 atm of O<sub>2</sub>, and 2.6 atm of N<sub>2</sub> in place of 5.5.",
+     "It gives less: 18% in place of 21%.",
+     "The total has to match the water, 7.0 atm.",
+     "Helium makes the gas lighter."
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-8",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the partial pressure of the oxygen, in mmHg?",
+   "stimulus": "partial-pressures-s3",
+   "why": {
+    "correct": "The gas in the tube is oxygen and water vapor together: $742.0 \\text{ mmHg} - 19.8 \\text{ mmHg} = 722.2 \\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      742,
+      19.8
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 761.8,
+      "why": "The water vapor is part of the total. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-9",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of O<sub>2</sub> were collected? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "partial-pressures-s3",
+   "why": {
+    "correct": "$\\frac{722.2}{760} = 0.9503 \\text{ atm}$. Then $n = \\frac{0.9503 \\text{ atm} \\times 0.245 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 295 \\text{ K}} = 0.00961 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasN",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          742,
+          19.8
+         ]
+        },
+        760
+       ]
+      },
+      0.245,
+      295.15
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.0001,
+    "mistakes": [
+     {
+      "value": 0.00988,
+      "why": "Use the pressure of the oxygen alone, without the water vapor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-10",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What was the molarity of the H<sub>2</sub>O<sub>2</sub> solution? Assume that all of it reacted.",
+   "stimulus": "partial-pressures-s3",
+   "why": {
+    "correct": "$0.00961 \\text{ mol O}_{2} \\times \\frac{2 \\text{ mol H}_{2}\\text{O}_{2}}{1 \\text{ mol O}_{2}} = 0.0192 \\text{ mol}$, in 20.0 mL: $\\frac{0.0192 \\text{ mol}}{0.0200 \\text{ L}} = 0.961 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "gasN",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              742,
+              19.8
+             ]
+            },
+            760
+           ]
+          },
+          0.245,
+          295.15
+         ]
+        }
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.481,
+      "why": "Two H<sub>2</sub>O<sub>2</sub> make one O<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-11",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2.00 L bulb of helium at 3.00 atm is joined by a tap to a 4.00 L bulb of argon at 1.20 atm. The tap is opened and the temperature stays the same. What is the total pressure?",
+   "why": {
+    "correct": "Each gas spreads through 6.00 L. Helium: $\\frac{3.00 \\text{ atm} \\times 2.00 \\text{ L}}{6.00 \\text{ L}} = 1.00 \\text{ atm}$. Argon: $\\frac{1.20 \\text{ atm} \\times 4.00 \\text{ L}}{6.00 \\text{ L}} = 0.80 \\text{ atm}$. Total: 1.80 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.2
+         ]
+        }
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4.2,
+      "why": "You added the first pressures. Each gas now has more room, so its pressure falls."
+     },
+     {
+      "value": 2.1,
+      "why": "A plain average works only if the two bulbs have the same volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-12",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tank holds 48.0 g of O<sub>2</sub> (32.00 g/mol) and 14.0 g of He (4.00 g/mol). Write the setup for the mole fraction of O<sub>2</sub>. Then give the number.",
+   "why": {
+    "correct": "$\\frac{48.0 \\text{ g}}{32.00 \\text{ g/mol}} = 1.50 \\text{ mol O}_{2}$ and $\\frac{14.0 \\text{ g}}{4.00 \\text{ g/mol}} = 3.50 \\text{ mol He}$. $\\frac{1.50}{1.50 + 3.50} = 0.300$."
+   },
+   "setup": {
+    "answer": "(48.0 / 32.00) / (48.0 / 32.00 + 14.0 / 4.00)",
+    "mistakes": [
+     {
+      "expr": "48.0 / (48.0 + 14.0)",
+      "why": "That is a fraction of the mass. Change both to moles first."
+     },
+     {
+      "expr": "(48.0 / 32.00) / (14.0 / 4.00)",
+      "why": "Divide by the total moles, not by the moles of the other gas."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.5,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    },
+    "tol": 0.0015
+   }
+  },
+  {
+   "id": "gch-partial-pressures-13",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sealed steel tank holds SO<sub>2</sub> at 1.00 atm and O<sub>2</sub> at 0.80 atm. They react completely by 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g) at a fixed temperature. What is the total pressure at the end?",
+   "why": {
+    "correct": "At a fixed volume and temperature, pressures act like moles. 1.00 atm of SO<sub>2</sub> uses 0.50 atm of O<sub>2</sub> and makes 1.00 atm of SO<sub>3</sub>. Left: 0.30 atm of O<sub>2</sub>. Total: $1.00 \\text{ atm} + 0.30 \\text{ atm} = 1.30 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That is the pressure before the reaction. Three moles of gas turn into two."
+     },
+     {
+      "value": 1,
+      "why": "Add the oxygen that is left over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-14",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On top of Everest the air pressure is about 253 mmHg. What is the partial pressure of O<sub>2</sub> there, in mmHg? Take air as 21% O<sub>2</sub> by moles.",
+   "why": {
+    "correct": "$0.21 \\times 253 \\text{ mmHg} = 53 \\text{ mmHg}$. At sea level it is 160 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.21,
+      253
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the value at sea level, with a total of 760 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-15",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gas is collected over water at 20 °C. The same dry gas, in the same volume and at the same total pressure, is collected again at 30 °C. Why are there fewer moles of it? Pick the full answer.",
+   "options": [
+    "Neither: the moles depend on the volume alone",
+    "It is warmer, so each mole takes up more room",
+    "There is more water vapor in the space at 30 °C",
+    "Both: it is warmer, and there is more water vapor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The water vapor goes from 17.5 to 31.8 mmHg, and <i>T</i> goes from 293 to 303 K.",
+    "options": [
+     "<i>P</i> and <i>T</i> matter as well.",
+     "True, but there is also more water vapor in the space.",
+     "True, but the higher temperature alone also lowers the moles.",
+     "Right: <i>n</i> = <i>PV</i>/<i>RT</i>, with a lower <i>P</i> for the gas and a higher <i>T</i>."
+    ]
+   }
+  },
+  {
+   "id": "gch-partial-pressures-16",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tank holds 3.0 mol of Ne and 1.0 mol of Kr at a total pressure of 8.0 atm. Complete the statement.",
+   "why": {
+    "correct": "3.0/4.0 = 0.75, and 0.75 × 8.0 atm = 6.0 atm."
+   },
+   "specific": {
+    "frame": "The mole fraction of Ne is ___. Its partial pressure is ___ atm. If 1.0 mol of Ar is added at the same volume and temperature, the partial pressure of Ne ___.",
+    "slots": {
+     "a": {
+      "label": "Mole fraction",
+      "options": [
+       "0.75",
+       "0.33",
+       "3.0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide by the total, 4.0 mol.",
+       "2": "A mole fraction is at most 1."
+      }
+     },
+     "b": {
+      "label": "Partial pressure",
+      "options": [
+       "6.0",
+       "2.0",
+       "2.7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the krypton.",
+       "2": "The gases are not present in equal amounts."
+      }
+     },
+     "c": {
+      "label": "Effect of argon",
+      "options": [
+       "stays the same",
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its mole fraction falls, but the total pressure rises to match.",
+       "2": "The total rises, but the neon is unchanged."
+      }
+     }
+    },
+    "model": "The mole fraction of Ne is 0.75. Its partial pressure is 6.0 atm. If argon is added, the partial pressure of Ne stays the same."
+   }
+  },
+  {
+   "id": "gch-partial-pressures-17",
+   "unit": "gases",
+   "topic": "partial-pressures",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Equal masses of H<sub>2</sub> and O<sub>2</sub> are in one tank. Which statement is true? Select all that apply.",
+   "options": [
+    "The partial pressures depend on which gas went in first",
+    "H<sub>2</sub> has the higher partial pressure",
+    "The two partial pressures are equal",
+    "O<sub>2</sub> has the higher partial pressure"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Partial pressure follows moles: 16 mol of H<sub>2</sub> for each mole of O<sub>2</sub> here.",
+    "options": [
+     "Order does not matter. Each gas fills the whole tank.",
+     "Right: the same mass of a lighter gas is more moles.",
+     "They would be for equal moles, not equal masses.",
+     "Its molecules are heavier, but there are fewer of them."
+    ]
+   }
+  }
+ ]
+}
