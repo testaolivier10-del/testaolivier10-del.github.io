@@ -1,0 +1,51 @@
+<p>A single infected animal can carry billions of microbes that divide many times a day. That is a huge population with short generations, and it evolves while you watch. Two traits matter most to the host: how much harm the parasite does, and whether drugs still work.</p>
+
+<h2>Why parasites harm their hosts</h2>
+<p><b>Virulence</b> is how much a parasite lowers the fitness of its host. An old idea says that parasites should become mild with time, since a dead host is of no use. The idea forgets what selection rewards. A strain becomes common if it infects more new hosts than other strains do.</p>
+<p>To spread, a parasite makes copies of itself out of the host. More copies mean more spread per day. They also mean more damage, and a host that dies or stays in its burrow spreads nothing. This is the <b>virulence trade-off</b>.</p>
+<figure id="fig-tradeoff" data-fig="evolution-virulence-tradeoff"><figcaption>A simple model. The strain at the top infects the most new hosts.</figcaption></figure>
+<p>Biologists measure spread with the <b>basic reproduction number</b>, <i>R</i><sub>0</sub>: the average number of new infections from one infected host when nobody is immune. In a simple model it is the number of new infections per day times the number of days that an infection lasts.</p>
+<div class="worked">
+<p><b>Worked problem: which strain wins?.</b> A louse of seabirds has two strains. Strain K infects 0.30 new birds per day, and its infections end at a rate of 0.10 per day. Strain L infects 0.50 per day, and its infections end at a rate of 0.25 per day, because birds die sooner. Compare <i>R</i><sub>0</sub>.</p>
+<p><b>1. Strain K:</b> it lasts 1 / 0.10 = 10 days. <i>R</i><sub>0</sub> = 0.30 × 10 = 3.0.</p>
+<p><b>2. Strain L:</b> it lasts 1 / 0.25 = 4 days. <i>R</i><sub>0</sub> = 0.50 × 4 = 2.0.</p>
+<p><b>3. Result:</b> K spreads better, although L infects more birds per day.</p>
+<p><b>4. Limit:</b> this assumes one strain per bird and plenty of birds without lice.</p>
+</div>
+<p>The best level of harm depends on conditions. If hosts are likely to die soon from other causes, there is less to lose by using them quickly. If a parasite passes from mother to young, harming the mother hurts its own future. If several strains share a host, the fastest one may win inside that host even if it does worse between hosts. And some harm has nothing to do with spread, as when a parasite ends up in the wrong species. Biologists still debate how often the simple trade-off holds. It fits some systems well, and it is hard to measure in many others.</p>
+
+<h2>How drug resistance evolves</h2>
+<p>Bacteria that resist a drug existed before the drug was used. Treatment kills the sensitive cells, and the resistant ones have the place to themselves.</p>
+<figure id="fig-drug" data-fig="evolution-virulence-drug"><figcaption>Invented numbers. No cell changes its type. The mix changes.</figcaption></figure>
+<p>Bacteria can also receive resistance genes from other bacteria, even of another species. So resistance that evolved once can turn up in many places.</p>
+<p>The scale is large. A worldwide study estimated that in 2021 resistant bacteria caused about 1.14 million deaths and played a part in 4.71 million (GBD group, <i>Lancet</i>, 2024).</p>
+
+<h2>The cost, and what it is good for</h2>
+<p>Many resistance traits have a <b>cost of resistance</b>. A pump that throws out the drug uses energy. Where the drug is absent, resistant cells may grow a little more slowly. So cutting drug use can bring resistance down. It does not work fast: the cost is often small, other mutations can repair it, and new resistant cells arrive from elsewhere.</p>
+
+<h2>Several drugs at once</h2>
+<div class="worked">
+<p><b>Worked problem: one drug or two?.</b> An infection has 5 × 10<sup>8</sup> cells. One cell in 10<sup>7</sup> resists drug P, and one in 10<sup>6</sup> resists drug Q, independently. How many cells are expected to survive each treatment?</p>
+<p><b>1. Drug P alone:</b> 5 × 10<sup>8</sup> × 10<sup>−7</sup> = 50 cells.</p>
+<p><b>2. Drug Q alone:</b> 5 × 10<sup>8</sup> × 10<sup>−6</sup> = 500 cells.</p>
+<p><b>3. Both at once:</b> 5 × 10<sup>8</sup> × 10<sup>−13</sup> = 5 × 10<sup>−5</sup>, or 1 infection in 20,000.</p>
+<p><b>4. Why "at once" matters:</b> with P first and Q later, the 50 survivors grow back to a full population that all resist P. Some of them will also resist Q.</p>
+</div>
+<p>This is the logic of <b>combination therapy</b>, the standard for tuberculosis and HIV. It works less well if one mutation, or one piece of transferred DNA, resists both drugs.</p>
+<table class="compare">
+<thead><tr><th>Step</th><th>What it does to selection or spread</th></tr></thead>
+<tbody>
+<tr><th>Use antibiotics just when they help</th><td>Less selection for resistance</td></tr>
+<tr><th>Vaccines, clean water, clean hands</th><td>Fewer infections to treat</td></tr>
+<tr><th>Test before choosing a drug</th><td>No advantage for the resistant strain</td></tr>
+<tr><th>Several drugs at once in long infections</th><td>One cell has to resist them all</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"A good parasite does not harm its host."</b> A successful one spreads, whatever the harm.</li>
+<li><b>"My body became resistant to antibiotics."</b> The bacteria did.</li>
+<li><b>"The drug caused the mutations."</b> It sorted them.</li>
+<li><b>Mixing up virulence and transmission.</b> One is harm, the other is spread.</li>
+</ul>

@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "evolution-virulence-s1": {
+   "kind": "quantitative",
+   "title": "A parasite of water fleas",
+   "text": "A fungus-like parasite grows inside water fleas and releases spores into the pond. Three strains differ in how fast they use up the host. A strain is passed on by its spores.",
+   "invented": true,
+   "table": {
+    "caption": "Three strains of a water flea parasite (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Spores released per day",
+     "Days the host lives"
+    ],
+    "rows": [
+     [
+      "Slow",
+      "2,000",
+      "30"
+     ],
+     [
+      "Middle",
+      "5,000",
+      "16"
+     ],
+     [
+      "Fast",
+      "12,000",
+      "5"
+     ]
+    ]
+   }
+  },
+  "evolution-virulence-s2": {
+   "kind": "quantitative",
+   "title": "Spread by the numbers",
+   "text": "For a simple infection the basic reproduction number is $R_0 = \\frac{\\beta}{r + d}$. Here $\\beta$ is the number of new infections per day from one infected animal, <i>r</i> is the recovery rate per day and <i>d</i> is the extra death rate per day caused by the infection. The table is for a skin mite of a colonial rodent.",
+   "invented": true,
+   "table": {
+    "caption": "Three strains of a mite (invented data for practice)",
+    "cols": [
+     "Strain",
+     "New infections per day",
+     "Recovery rate per day",
+     "Extra death rate per day"
+    ],
+    "rows": [
+     [
+      "Mild",
+      "0.20",
+      "0.09",
+      "0.01"
+     ],
+     [
+      "Medium",
+      "0.45",
+      "0.09",
+      "0.06"
+     ],
+     [
+      "Severe",
+      "0.70",
+      "0.09",
+      "0.26"
+     ]
+    ]
+   }
+  },
+  "evolution-virulence-s3": {
+   "kind": "quantitative",
+   "title": "A drug comes and goes",
+   "text": "A hospital kept records on one kind of bacterium. In year 3 it cut the use of one antibiotic to almost none. Lab tests show that, without the drug, resistant cells divide 3% less often than sensitive ones.",
+   "invented": true,
+   "table": {
+    "caption": "Resistance to one antibiotic (invented data for practice)",
+    "cols": [
+     "Year",
+     "Use of the drug",
+     "Resistant share of samples (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "high",
+      "30"
+     ],
+     [
+      "2",
+      "high",
+      "44"
+     ],
+     [
+      "3",
+      "cut to almost none",
+      "45"
+     ],
+     [
+      "5",
+      "almost none",
+      "32"
+     ],
+     [
+      "7",
+      "almost none",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-evolution-virulence-1",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many spores does the middle strain release over the life of its host?",
+   "stimulus": "evolution-virulence-s1",
+   "why": {
+    "correct": "$5{,}000 \\times 16 = 80{,}000$ spores. The slow and the fast strain each reach 60,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "spores",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        30
+       ]
+      },
+      "why": "That is the slow strain."
+     },
+     {
+      "value": 5000,
+      "why": "That is for one day. Multiply by the days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-2",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which strain should spread best if hosts are always available, and why?",
+   "stimulus": "evolution-virulence-s1",
+   "options": [
+    "The slow one, since a parasite gains nothing by harming its host",
+    "The fast one, since it releases the most spores per day",
+    "The slow and the fast one, since both reach 60,000 spores",
+    "The middle one, with the most spores per host"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count offspring over the whole infection, not per day.",
+    "options": [
+     "It gains spores per day by using the host faster. The harm is a side effect.",
+     "Its host dies after 5 days, so the total is lower.",
+     "Both fall short of the 80,000 of the middle strain.",
+     "Right: it balances spores per day against days of life."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-3",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this example say about the claim that parasites evolve to become harmless?",
+   "stimulus": "evolution-virulence-s1",
+   "options": [
+    "It holds, since a dead host is of no use to a parasite",
+    "It holds, since the slow strain keeps its host alive longest",
+    "It fails when harm and transmission are linked",
+    "It fails, since parasites do best when they kill at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection acts on spread. How much harm comes with it depends on the trade-off.",
+    "options": [
+     "Death is a cost to the parasite, but here the best strain still kills in 16 days.",
+     "Longest is not best. The slow strain releases fewer spores in all.",
+     "Right: a strain that did no harm by releasing no spores would leave no descendants.",
+     "The fast strain does worse than the middle one."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-4",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fish now eat many water fleas, sick or healthy, so that infected hosts rarely live past 5 days. Spores in an eaten host are lost. Which strain does best now?",
+   "stimulus": "evolution-virulence-s1",
+   "options": [
+    "The fast one, since it releases the most early on",
+    "The slow one, since its host would live longest",
+    "The middle one, since it is best over the life of the host",
+    "The three do equally well, since fish eat hosts of each kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change how long hosts last, and the best strategy changes.",
+    "options": [
+     "Right: in 5 days the totals are 10,000, 25,000 and 60,000. If hosts die early anyway, there is little gain in sparing them.",
+     "Fish take the host before that pays off.",
+     "It was best when hosts lived 16 days. In 5 days it releases 25,000.",
+     "They are eaten alike, but they release spores at different speeds before that."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-5",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the basic reproduction number of the medium strain?",
+   "stimulus": "evolution-virulence-s2",
+   "why": {
+    "correct": "$R_0 = \\frac{0.45}{0.09 + 0.06} = 3.0$. The mild and the severe strain both reach 2.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.45,
+      {
+       "fn": "add",
+       "args": [
+        0.09,
+        0.06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.45,
+        0.09
+       ]
+      },
+      "why": "Infections also end when the host dies. Add 0.06 to the recovery rate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.45,
+        0.06
+       ]
+      },
+      "why": "Infections also end when the host recovers. Add 0.09."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-6",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does an infection with the severe strain last on average, in days?",
+   "stimulus": "evolution-virulence-s2",
+   "why": {
+    "correct": "The average time is one over the rate at which infections end: $\\frac{1}{0.09 + 0.26} = 2.9$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.09,
+        0.26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.26
+       ]
+      },
+      "why": "That counts deaths alone. Hosts also recover."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.09
+       ]
+      },
+      "why": "That counts recovery alone. Hosts also die."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-7",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which strain is favored while most animals can still be infected?",
+   "stimulus": "evolution-virulence-s2",
+   "options": [
+    "The mild one, whose infections last the longest",
+    "The severe one, with the most new infections per day",
+    "No strain is favored, since recovery is the same in each",
+    "The medium one, with 3.0 new infections per case"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In this model selection raises <i>R</i><sub>0</sub>, not harm and not mildness.",
+    "options": [
+     "They last 10 days, but at 0.20 per day that gives 2.0.",
+     "0.70 per day for 2.9 days gives 2.0.",
+     "Recovery is equal, but the other two columns differ.",
+     "Right: the others make 2.0 each."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-8",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the resistant share fall after year 3?",
+   "stimulus": "evolution-virulence-s3",
+   "options": [
+    "Without the drug, resistant cells turned back into sensitive ones",
+    "Without the drug, sensitive cells divide a little faster",
+    "Bacteria stopped being resistant since they had no use for it",
+    "Doctors began to treat just the patients with resistant cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trait that costs something declines when its benefit ends.",
+    "options": [
+     "Back mutation is rare. The mix of cells changed because one type outgrew the other.",
+     "Right: the cost of resistance now counts and the benefit is gone.",
+     "Bacteria do not drop traits by choice. Types with fewer offspring become rarer.",
+     "The table says that the drug was hardly used."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-9",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The share is still 24% four years after the cut. What is the best explanation?",
+   "stimulus": "evolution-virulence-s3",
+   "options": [
+    "The cost is small, and resistant cells keep arriving from elsewhere",
+    "The drug is still in heavy use, so resistance is still favored",
+    "Resistance has no cost, so its share has stopped at a floor",
+    "Bacteria evolve too slowly for four years to matter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resistance rises fast under strong selection and fades slowly under weak selection.",
+    "options": [
+     "Right: weak selection works slowly, and patients bring in bacteria from outside.",
+     "The table says that use fell to almost none, and the share did fall.",
+     "Lab tests show a cost of 3%, and the share did fall.",
+     "The share rose by 14 points in a single year."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-10",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many percentage points per year did the resistant share fall from year 3 to year 7, on average?",
+   "stimulus": "evolution-virulence-s3",
+   "why": {
+    "correct": "$\\frac{45 - 24}{7 - 3} = 5.25$ points per year. From year 1 to year 2 it rose by 14."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        24
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        24
+       ]
+      },
+      "why": "That is the total. Divide by the four years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          45,
+          24
+         ]
+        },
+        7
+       ]
+      },
+      "why": "The time runs from year 3 to year 7, which is four years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-11",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without the drug, resistant cells have a relative fitness of 0.97. If they start at a ratio of 1 resistant to 1 sensitive cell, what is the ratio after 50 generations?",
+   "why": {
+    "correct": "The ratio is multiplied by 0.97 in each generation: $0.97^{50} = 0.22$. So about 1 resistant cell for every 4.6 sensitive ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.97,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.485,
+      "why": "Fitness multiplies over generations. Do not divide 0.97 by 2: raise it to the power 50."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.03,
+        50
+       ]
+      },
+      "why": "0.03 is the cost. The part that is kept each generation is 0.97."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-12",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does virulence mean in evolutionary biology?",
+   "options": [
+    "How quickly a parasite moves from one host to the next",
+    "How many different kinds of host a parasite can infect",
+    "How much a parasite lowers the fitness of its host",
+    "How well a parasite withstands a drug or an immune response"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keep harm and spread apart. Then ask how they are linked.",
+    "options": [
+     "That is transmission. The two may be linked, but they are not the same.",
+     "That is host range.",
+     "Right: death and lost offspring both count.",
+     "That is resistance."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-13",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 cell in 10<sup>8</sup> carries a mutation that resists drug X, and 1 in 10<sup>7</sup> a mutation that resists drug Y. The mutations are independent. An infection has 10<sup>9</sup> cells. How many cells do you expect to resist both drugs?",
+   "why": {
+    "correct": "Both: $10^{-8} \\times 10^{-7} = 10^{-15}$. In $10^{9}$ cells that is $10^{-6}$, one in a million infections. Resistance to X alone is expected in 10 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        9
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        -15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 110,
+      "why": "That adds the cells that resist one drug. A cell has to resist both, so multiply the chances."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        -15
+       ]
+      },
+      "why": "That is the chance per cell. Multiply it by the number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-14",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a long-lasting infection such as tuberculosis treated with several drugs at the same time?",
+   "options": [
+    "Several drugs make mutations happen less often in the microbe",
+    "A cell that resists one drug is killed by another",
+    "Several drugs let the patient stop the treatment after a few days",
+    "Each drug works in a different patient, so one of them will fit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One after another would let resistance build up step by step. At once is what makes it hard.",
+    "options": [
+     "The drugs sort mutations. Lowering the mutation rate is not the aim.",
+     "Right: a cell that resists all of them at once is extremely unlikely to be there at the start.",
+     "Treatment still takes months. Stopping early leaves survivors.",
+     "All of them act in the same patient at the same time."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-15",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone says: \"I used so many antibiotics that my body became resistant.\" What is wrong with that?",
+   "options": [
+    "Resistance comes from mutation, so drug use has no part in it",
+    "A body becomes resistant just after a single course of the drug",
+    "Antibiotics stop working in people as they get older",
+    "The bacteria are resistant, not the person"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what population is evolving. Here it is the bacteria.",
+    "options": [
+     "Mutation supplies variants. Drug use makes them common.",
+     "A body does not become resistant to an antibiotic at all.",
+     "Resistance is a trait of the microbe, not of age.",
+     "Right: resistant bacteria survived and multiplied. They can pass to people who never took the drug."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-16",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps slow the evolution of drug resistance in a community? Select all that apply.",
+   "options": [
+    "Using antibiotics just for infections that they can treat",
+    "Preventing infections by vaccination and clean hands",
+    "Testing which drug works before choosing one, if time allows",
+    "Giving low doses to healthy farm animals to make them grow"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Reduce the selection, and reduce the spread.",
+    "options": [
+     "Right: a drug taken for a cold does nothing to the virus and selects among bacteria.",
+     "Right: fewer infections mean fewer treatments and fewer chances for resistant strains to spread.",
+     "Right: this avoids drugs that only favor the resistant strain.",
+     "Not right: it selects for resistance over a long time in many animals."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolution-virulence-17",
+   "unit": "coevolution",
+   "topic": "evolution-virulence",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study estimated 1.14 million deaths caused by antibiotic resistance worldwide in 2021 and forecast 1.91 million for 2050 (GBD group, Lancet 2024). Write the setup for the percent increase. Then give the number.",
+   "why": {
+    "correct": "$100 \\times \\frac{1.91 - 1.14}{1.14} = 68\\%$. Part of the rise comes from a larger and older population."
+   },
+   "setup": {
+    "answer": "100*(1.91-1.14)/1.14",
+    "mistakes": [
+     {
+      "expr": "100*(1.91-1.14)/1.91",
+      "why": "Divide by the starting value, 1.14."
+     },
+     {
+      "expr": "100*1.91/1.14",
+      "why": "That is the new value as a percent of the old one. Subtract first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1.91,
+           1.14
+          ]
+         },
+         1.14
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1
+    }
+   }
+  }
+ ]
+}
