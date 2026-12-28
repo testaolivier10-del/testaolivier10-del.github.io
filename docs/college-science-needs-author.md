@@ -95,3 +95,10 @@
 - Not confirmed by the reviewer (no web access at the end): the percentages of Goldberg and McDermott 1987 (lens); Kocakulah and Kural 2010 and the Wosilait 1999 numbers it cites, and Kryjevskaia 2013, whose page nobody could open (slit). They stand only in the briefs and the tool plan, not on a page.
 - What the four briefs say about other sites' tools (rule 10) rests on the builders; the reviewer did not reopen them.
 - Nobody has tried the four tools on a real phone, a slow laptop or with a screen reader.
+
+## General Chemistry: tools, Intermolecular Forces Lab and Molecular Shape Lab (review, 2026-12-28)
+- Not confirmed (no web in this review); all look plausible. HCl's heat of vaporization, 16 kJ/mol. Boiling points in K: He 4, Ne 27, Ar 87, Kr 120, Xe 165,
+  O2 90, F2 85, pentane 309, neopentane 283, SiH4 161, GeH4 185, CF4 145, CCl4 350, benzene 353, HBr 207, H2S 213, H2Se 232, AsH3 211, CH3Cl 249,
+  CHCl3 334, SO2 263, dimethyl ether 248, acetaldehyde 293, formaldehyde 254, trimethylamine 276, HF 293, 1-propanol 370, ethylene glycol 470,
+  acetic acid 391, methylamine 267, ethylamine 290, H2O2 423, N2H4 387. Check in a CRC Handbook. No answer key turns on a few kelvin.
+- Dipole moments in the shape lab (NH3 1.47 D, CH3Cl 1.90 D and the others) are from memory of the CRC table. Check them there too.

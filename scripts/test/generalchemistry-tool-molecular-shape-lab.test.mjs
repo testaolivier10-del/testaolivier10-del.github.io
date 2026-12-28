@@ -27,6 +27,13 @@ test('the arrows agree with symmetry for every molecule asked about, and with me
   assert.equal(X.formula('C', ['Cl', 'H', 'Cl', 'Cl']), 'CHCl3'); assert.equal(X.formula('O', ['H', 'Cl']), 'HOCl'); assert.equal(X.formula('C', ['O', 'S']), 'COS');
 });
 test('the larger molecules: the number of groups is right for every atom asked about', () => { for (const a of X.IN) { assert.ok(X.can(a[3], a[4]), a.join()); assert.ok(a[3] + a[4] >= 2 && a[3] + a[4] <= 4); } });
+test('the larger molecules are drawn whole, and the marked atom has the bonds and lone pairs of the answer', () => {
+  const V = { H: 1, B: 3, C: 4, Si: 4, N: 5, P: 5, O: 6, S: 6, F: 7, Cl: 7, Br: 7 }, used = {};
+  for (const a of X.IN) { const D = arr(X.draw(a[0])), n = {}, f = {}; for (const x of D.a) n[x[0]] = (n[x[0]] || 0) + 1; for (const [, e, k] of a[0].replace(/\(([^)]*)\)(\d*)/g, (_, g, c) => g.repeat(+c || 1)).matchAll(/([A-Z][a-z]?)(\d*)/g)) f[e] = (f[e] || 0) + (+k || 1); assert.deepEqual(n, f, a[0]);
+    for (let i = 0; i < D.a.length; i++) for (let j = 0; j < i; j++) assert.ok(Math.hypot(D.a[i][1] - D.a[j][1], D.a[i][2] - D.a[j][2]) > 0.85, `${a[0]}: atoms ${i} and ${j} overlap`);
+    for (const k of a.at) { const N = arr(X.around(D, k)), o = N.reduce((s, x) => s + x[1], 0), e = D.a[k][0], w = `${a[0]}, ${a[2]}`; assert.equal(N.length, a[3], w); assert.equal(Math.max(0, Math.floor((V[e] - o) / 2)), a[4], w); const el = { carbon: 'C', oxygen: 'O', nitrogen: 'N', sulfur: 'S', phosphorus: 'P', chlorine: 'Cl', boron: 'B', silicon: 'Si' }[/(carbon|oxygen|nitrogen|sulfur|phosphorus|chlorine|boron|silicon)/.exec(a[2])[1]]; assert.equal(e, el, w); if (/carries H/.test(a[2])) assert.ok(N.some(x => x[0] === 'H'), w); if (/CH<sub>3/.test(a[2])) assert.equal(N.filter(x => x[0] === 'H').length, 3, w); used[a[0] + k] = 1; } }
+  assert.equal(Object.keys(X.SK).length, new Set(X.IN.map(a => a[0])).size);
+});
 test('the shipped data passes: seeded problems of every type, each answered again', () => { assert.deepEqual(check(data, loadMap()), []); });
 test('the same seed gives the same problem, and planted mistakes are caught', () => {
   for (const t of X.TYPES) assert.deepEqual(arr(X.generate(M.rng(77), t.value)), arr(X.generate(M.rng(77), t.value)));

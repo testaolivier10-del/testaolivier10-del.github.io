@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Molecular Shape Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/molecular-shape-lab.html` (Chapter `molecular-shape`, topic `vsepr-shapes`; Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+`docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: PASS.
 
 ## The one main idea
 **Electron groups push each other apart, lone pairs push harder, and the shape then decides whether the molecule is polar.**
@@ -38,7 +38,7 @@ close button return to the same screen. `?seed=4242&type=shape` opens one proble
 
 ## Test yourself (seeded, no limit; different problems found in 2,000 draws of each kind)
 Name the shape 540, Build it 114, Polar or not? 69, Find the polar one 1,999, Compare angles 1,892, Inside a larger molecule 111 (the test holds
-floors under these). 112 molecules and ions. "Polar or not?" has one problem per molecule, so it repeats soonest.
+floors under these). 112 molecules and ions. "Polar or not?" has one problem per molecule, so it repeats soonest. "Inside a larger molecule" shows the whole structure with the asked atom marked and its lone pairs left out.
 
 ## Model and accuracy
 - Every molecule's lone pairs are counted again from its valence electrons, and its atoms from its formula, by the test.
@@ -56,8 +56,17 @@ floors under these). 112 molecules and ions. "Polar or not?" has one problem per
 - The checks found and we fixed: steppers sticking out of the picture at 320, a cause line of three rows at 360 and 390.
 
 ## Open
-- In "Inside a larger molecule" the picture shows only a name until the answer is checked. A drawn structure would be better.
-- No touch drag on a real phone, no screen reader program, no students. Not set beside the Water pollution flagship's own shots.
+- No touch drag on a real phone, no screen reader program, no students.
+
+## Independent review (2026-12-28): PASS, after fixes
+- **"Inside a larger molecule" showed only a name.** Now all 43 molecules are drawn as flat structures with the asked atom ringed in blue and "lone
+  pairs not drawn", as in "Name the shape". After the answer the model shows the real neighbors (C, O, H), not X. A new test checks every
+  drawing against its formula, and the marked atom's bonds and lone pairs against the key.
+- Measured dipoles of NH₃ (now 1.47 D) and CH₃Cl (1.90 D) corrected from memory of the CRC values; not looked up.
+- Lone pairs, shapes and polarity worked out again for the list: no wrong key. Rule 10 a to d are honest: the parts of PhET Molecule Shapes that
+  could not be reached are said so. The ochem 3D viewer was not opened by the builder, and the brief says so.
+- Used at 390, 768, 1024 and 1440, light and dark, beside the flagship: same level.
+- Left: in a few models one atom stands behind another (the S of PSCl₃) until the model is turned.
 
 ## Files
 `generalchemistry/assets/tools/molecular-shape-lab.js`, `.css`, `math/molecular-shape-lab.js` (`GchMath.molecularShapeLab`),

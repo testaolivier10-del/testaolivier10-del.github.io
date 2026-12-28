@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Line Spectra Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/line-spectra-lab.html` (Chapter `quantum-atom`, topic `bohr-line-spectra`; Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+`docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: PASS.
 
 ## The one main idea
 **Each jump between levels gives one color, and the gap sets the color.**
@@ -60,7 +60,16 @@ written (nm or m, powers of ten in any style). Each common slip gets its own rep
 - The checks found and we fixed: cut level labels in Test yourself at 1024, a cause line of three rows at 360.
 
 ## Open
-- No touch drag on a real phone, no screen reader program, no students. Not set beside the Water pollution flagship's own shots.
+- No touch drag on a real phone, no screen reader program, no students.
+
+## Independent review (2026-12-28): PASS
+- Model read and solved again: levels, all 15 jumps, the ions, "An unknown atom" (no gap equals a level's own energy), units and slips. The
+  lamp lines agree with what the reviewer knows; the NIST tables were not opened again (no web in this review).
+- Used at 390, 768, 1024 and 1440, light and dark, every tab and every kind of problem, beside the flagship: same level. Rule 10 a to d say
+  plainly what was used and what stayed empty.
+- Fixed: "(Z = 3)" no longer breaks over two lines.
+- Left: a very small jump (6 to 5) is a short arrow with its number across two levels on a phone. The full screen button touches the corner of
+  the picture at 1024 (shared frame).
 
 ## Files
 `generalchemistry/assets/tools/line-spectra-lab.js`, `.css`, `math/line-spectra-lab.js` (`GchMath.lineSpectraLab`),

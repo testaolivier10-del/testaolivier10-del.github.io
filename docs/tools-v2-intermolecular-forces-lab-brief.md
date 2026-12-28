@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Intermolecular Forces Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/intermolecular-forces-lab.html` (Chapter `liquids-solids`, topic `intermolecular-forces`; Premium).
-Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: PASS.
 
 ## The one main idea
 **The forces that set the boiling point act between molecules. Boiling pulls molecules apart; it does not break them.**
@@ -42,8 +42,7 @@ floors under these). A pair is asked only when the rules decide it and the measu
 
 ## Model and accuracy
 - Boiling points: eight are checked against the notes by the test. Heats of vaporization of Cl₂, Br₂, I₂, water, CH₄ and NH₃ and some boiling
-  points agree with Wikipedia's enthalpy of vaporization page. **The other boiling points, HCl's heat of vaporization (16 kJ/mol) and the Cl–Cl
-  bond (243 kJ/mol) are from general knowledge: the reviewer should check them against a handbook.** The other bond enthalpies are the notes' own.
+  points agree with Wikipedia's enthalpy of vaporization page. The rest is judged in the review below. The other bond enthalpies are the notes' own.
 - Said behind "?": flat drawings, evaporation below the boiling point, one hydrogen bond per pair of water molecules but up to four in the liquid,
   and that bonds do not wait in line in a real hot gas.
 
@@ -56,9 +55,22 @@ floors under these). A pair is asked only when the rules decide it and the measu
   knob past the picture's edge, atoms drawn over the counts.
 
 ## Open
-- In Test yourself, larger molecules (such as acetic acid) stand as a formula, not a drawn model.
-- The handbook check above. No touch drag on a real phone, no screen reader program, no students. Not set beside the Water pollution flagship's own
-  shots.
+- The handbook check (see the review). No touch drag on a real phone, no screen reader program, no students.
+
+## Independent review (2026-12-28): PASS, after fixes
+- **Larger molecules stood as formulas.** All 53 substances now have a ball and stick model, double bonds drawn double. Ethanol, ether, pentane and
+  neopentane were missing some of their H atoms; the old test let that pass. The test now wants every atom of the formula, the right number of
+  bonds on each, and no overlaps.
+- **Liquid ethanol was drawn with no hydrogen bonds** while the ether beside it showed dots, against the cause line. The OH ends now face each
+  other, one hydrogen bond to a pair. In "Find the force" one ethanol lay on top of the next; they stand apart now.
+- "The first of them makes hydrogen bonds" was wrong once the choices were shuffled: it now names the substance.
+- Phone cards cut "hydrogen selenide" to "selenide", and the full screen button hid "amber: between". Both fixed.
+- Rule 10 a to d are honest: PhET's heater "could not be reached" is said, so (c) for it is about its picture and graph only.
+- **Values.** Agree with Wikipedia: Cl₂ (239 K, 20.41 kJ/mol, Cl–Cl 243 kJ/mol), HCl boiling point (188.10 K), CH₄ (112 K, 8.17), water (40.66), and
+  the boiling points of NH₃, propane, butane, methanol, ethanol (352 there, 351 here), acetone, diethyl ether and PH₃.
+  **Unconfirmed: HCl's heat of vaporization (16 kJ/mol) and the other boiling points not matched to the notes.** All look right to the reviewer
+  (HCl near 16.2), and none is close enough to its neighbors to change a key. Listed in `docs/college-science-needs-author.md`.
+- Used at 390, 768, 1024 and 1440, light and dark, beside the flagship: same level.
 
 ## Files
 `generalchemistry/assets/tools/intermolecular-forces-lab.js`, `.css`, `math/intermolecular-forces-lab.js` (`GchMath.intermolecularForcesLab`),
