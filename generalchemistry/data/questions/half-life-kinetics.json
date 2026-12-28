@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "half-life-kinetics-s1": {
+   "kind": "visual",
+   "title": "An evening coffee",
+   "text": "The body removes caffeine in a first order way. In a healthy adult half of it goes in about 5 h. The graph shows 100 mg taken at time zero.",
+   "invented": true,
+   "figure": "half-life-kinetics-caffeine"
+  },
+  "half-life-kinetics-s2": {
+   "kind": "quantitative",
+   "title": "A weed killer in soil",
+   "text": "A field is sprayed with a compound that soil bacteria break down. Samples are taken every 30 days.",
+   "invented": true,
+   "table": {
+    "caption": "Weed killer in the top layer of soil (invented data for practice)",
+    "cols": [
+     "Time (days)",
+     "Amount in soil (mg/kg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "8.00"
+     ],
+     [
+      "30",
+      "4.76"
+     ],
+     [
+      "60",
+      "2.83"
+     ],
+     [
+      "90",
+      "1.68"
+     ],
+     [
+      "120",
+      "1.00"
+     ]
+    ]
+   }
+  },
+  "half-life-kinetics-s3": {
+   "kind": "quantitative",
+   "title": "Three reactants, one starting point",
+   "text": "Three different reactions each start with 0.80 M of reactant. In all three, the first half-life is 10 min.",
+   "invented": true,
+   "table": {
+    "caption": "Three reactions with the same first half-life (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "Order"
+    ],
+    "rows": [
+     [
+      "P",
+      "0"
+     ],
+     [
+      "Q",
+      "1"
+     ],
+     [
+      "R",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-half-life-kinetics-1",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about the half-life of a first order reaction?",
+   "options": [
+    "It is half of the time until the last of the reactant is gone",
+    "It gets longer as the reactant runs out",
+    "It does not depend on the starting amount",
+    "It gets shorter as the reactant runs out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For first order, <i>t</i><sub>1/2</sub> = 0.693/<i>k</i>. There is no concentration in it.",
+    "options": [
+     "A first order reactant never quite runs out, so that time does not exist.",
+     "That is second order.",
+     "Right: half goes in the same time, whatever you start with.",
+     "That is zero order."
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-2",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "You drink a coffee with 180 mg of caffeine at 5 p.m. How much, in mg, is left at 3 a.m.?",
+   "stimulus": "half-life-kinetics-s1",
+   "why": {
+    "correct": "10 h is two half-lives: 180 → 90 → 45 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is after one half-life, at 10 p.m."
+     },
+     {
+      "value": 25,
+      "why": "The graph starts at 100 mg. Take the same fraction of 180 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-3",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate constant, in h<sup>−1</sup>?",
+   "stimulus": "half-life-kinetics-s1",
+   "why": {
+    "correct": "$k = \\frac{0.693}{5.0 \\text{ h}} = 0.139 \\text{ h}^{-1}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kFromHalf",
+     "args": [
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "h⁻¹",
+    "units": [
+     "1/h",
+     "/h"
+    ],
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 3.47,
+      "why": "Divide 0.693 by the half-life."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-4",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many hours does it take for 180 mg to fall to 20 mg?",
+   "stimulus": "half-life-kinetics-s1",
+   "why": {
+    "correct": "$t = \\frac{\\ln\\left(\\frac{180}{20}\\right)}{0.1386 \\text{ h}^{-1}} = 15.9 \\text{ h}$. Check: three half-lives leave 22.5 mg, so a little over 15 h is right."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        9
+       ]
+      },
+      {
+       "fn": "kFromHalf",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "After 20 h, four half-lives, only 11 mg would be left."
+     },
+     {
+      "value": 40,
+      "why": "Caffeine does not leave at a steady number of mg per hour. Use the log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-5",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "During pregnancy the half-life of caffeine can reach 15 h. What does this do to the rate constant and to the caffeine left after 15 h?",
+   "stimulus": "half-life-kinetics-s1",
+   "options": [
+    "<i>k</i> is one third as large, and 50% is left in place of 12.5%",
+    "<i>k</i> is three times as large, and 12.5% is left as before",
+    "<i>k</i> is one third as large, and 12.5% is left as before",
+    "<i>k</i> stays the same, and 50% is left in place of 12.5%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>t</i><sub>1/2</sub> and <i>k</i> are inversely proportional.",
+    "options": [
+     "Right: 15 h is now one half-life.",
+     "A longer half-life means a smaller constant.",
+     "A smaller constant leaves more behind.",
+     "The half-life and the constant are tied together."
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-6",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can you tell from the table, without a graph, that this is first order?",
+   "stimulus": "half-life-kinetics-s2",
+   "options": [
+    "About the same fraction, 0.59, is left each month",
+    "The amount gets close to zero by the end",
+    "The amount goes down in each of the months",
+    "The amount falls by about the same number of mg each month"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal fractions in equal times is the sign of first order.",
+    "options": [
+     "Right: 4.76/8.00, 2.83/4.76 and so on are all close to 0.59.",
+     "Every order gets there or close.",
+     "That is true for any reactant.",
+     "The drops are 3.24, 1.93, 1.15 and 0.68."
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-7",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the half-life, in days?",
+   "stimulus": "half-life-kinetics-s2",
+   "why": {
+    "correct": "8.00 to 1.00 mg/kg is a factor of 8 = 2<sup>3</sup>, so three half-lives take 120 days: $\\frac{120}{3} = 40$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120,
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day",
+     "d"
+    ],
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "Half of 120 days is not the half-life. Count how many times the amount halves."
+     },
+     {
+      "value": 15,
+      "why": "8 is 2 × 2 × 2, which is three halvings, not eight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-8",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A crop is safe to plant below 0.050 mg/kg. How many days after spraying is that?",
+   "stimulus": "half-life-kinetics-s2",
+   "why": {
+    "correct": "$\\frac{8.00}{0.050} = 160$. $k = \\frac{0.693}{40} = 0.0173$ day<sup>−1</sup>. $t = \\frac{\\ln\\left(160\\right)}{0.0173} = 293$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "ln",
+         "args": [
+          160
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day",
+     "d"
+    ],
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "Eight half-lives go a little too far. Solve with the log."
+     },
+     {
+      "value": 6400,
+      "why": "Take the log of 160 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-9",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long, in min, does it take from the start until 0.20 M of R is left?",
+   "stimulus": "half-life-kinetics-s3",
+   "why": {
+    "correct": "For second order each half-life is twice as long as the one before: $10 + 20 = 30$ min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "units": [
+     "minutes"
+    ],
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is right for first order. Second order half-lives double."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-10",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long, in min, does it take from the start until P is all gone?",
+   "stimulus": "half-life-kinetics-s3",
+   "why": {
+    "correct": "Zero order loses the same amount per minute. 0.40 M goes in 10 min, so the other 0.40 M goes in 10 min more: 20 min in all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "units": [
+     "minutes"
+    ],
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is when 0.20 M is left: 10 min and then 5 min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-11",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After 30 min, which reactant has the most left?",
+   "stimulus": "half-life-kinetics-s3",
+   "options": [
+    "Q",
+    "R",
+    "Q and R tie",
+    "P"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The higher the order, the more the reaction slows as the reactant runs low.",
+    "options": [
+     "0.80 M halved three times is 0.10 M.",
+     "Right: 0.20 M is left, since its rate drops off the most.",
+     "Q has 0.10 M and R has 0.20 M.",
+     "It ran out after 20 min."
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-12",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A first order reaction has <i>k</i> = 4.62 × 10<sup>−3</sup> s<sup>−1</sup>. What is its half-life, in s?",
+   "why": {
+    "correct": "$\\frac{0.693}{4.62 \\times 10^{-3} \\text{ s}^{-1}} = 150 \\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      0.00462
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 216,
+      "why": "That is 1/k. The half-life is ln 2 divided by k."
+     },
+     {
+      "value": 0.0032,
+      "why": "Divide 0.693 by k. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-13",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second order reaction has <i>k</i> = 0.0500 M<sup>−1</sup> s<sup>−1</sup> and starts at 0.250 M. Write the setup for its first half-life, in s. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{0.0500 \\times 0.250} = 80.0$ s."
+   },
+   "setup": {
+    "answer": "1 / (0.0500 * 0.250)",
+    "mistakes": [
+     {
+      "expr": "ln(2) / 0.0500",
+      "why": "That is the formula for first order. Second order has [A]0 on the bottom too."
+     },
+     {
+      "expr": "0.250 / (2 * 0.0500)",
+      "why": "That is the formula for zero order."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "mul",
+        "args": [
+         0.05,
+         0.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-14",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of a first order reactant has reacted after 6 half-lives?",
+   "why": {
+    "correct": "What is left is (1/2)<sup>6</sup> = 1/64 = 1.6%. So 98.4% has reacted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1.56,
+      "why": "That is what is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-15",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient takes 200 mg of a drug every 8 h. The half-life of the drug is 8 h, and it leaves in a first order way. Which statements are true? Select all that apply.",
+   "options": [
+    "The half-life gets longer as the drug builds up",
+    "Just before the second dose, 100 mg is left",
+    "After many doses, the peak levels off near 400 mg",
+    "The amount grows by 100 mg with each dose and has no limit"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Loss grows with the amount, so the amount settles where loss and dose match.",
+    "options": [
+     "For first order it stays at 8 h.",
+     "Right: one half-life has passed.",
+     "Right: then the 200 mg lost between doses matches the 200 mg taken.",
+     "As the amount grows, more is lost between doses."
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-16",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug X (half-life 3.0 h) and drug Y (half-life 6.0 h) are given together, 240 mg of X and 60 mg of Y. Both leave in a first order way. After how many hours are the two amounts equal?",
+   "why": {
+    "correct": "Every 6.0 h, X is halved twice and Y once, so the ratio X to Y is halved. It starts at $\\frac{240}{60} = 4$. Two halvings make it 1, which takes 12 h. Check: X is 240 × (1/2)<sup>4</sup> = 15 mg, and Y is 60 × (1/2)<sup>2</sup> = 15 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "At 6 h there are 60 mg of X and 30 mg of Y. The ratio is still 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-half-life-kinetics-17",
+   "unit": "kinetics",
+   "topic": "half-life-kinetics",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You double the starting concentration. In which case does the first half-life double? Select all that apply.",
+   "options": [
+    "Any order, since there is twice as much to use up",
+    "Zero order",
+    "First order",
+    "Second order"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Look at where [A]<sub>0</sub> is in each formula: on top, absent or on the bottom.",
+    "options": [
+     "The rate changes too, in a different way for each order.",
+     "Right: <i>t</i><sub>1/2</sub> = [A]<sub>0</sub>/(2@k).",
+     "The half-life stays the same.",
+     "It is cut in half."
+    ]
+   }
+  }
+ ]
+}

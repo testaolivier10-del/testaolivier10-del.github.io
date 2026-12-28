@@ -1,0 +1,72 @@
+{
+ "topic": "half-life-kinetics",
+ "hook": "Coffee at five in the afternoon, wide awake at midnight. By then your body has cleared more than half of the caffeine. The trouble is what the next half takes: just as long as the first.",
+ "prereq": [
+  {
+   "q": "How does [A] change with time in a first order reaction?",
+   "options": [
+    "[A] = [A]<sub>0</sub><i>e</i><sup>−kt</sup>",
+    "[A] = [A]<sub>0</sub> − <i>k</i>@t",
+    "[A] = [A]<sub>0</sub> + <i>k</i>@t"
+   ],
+   "correct": 0,
+   "why": "The same fraction goes in each stretch of time.",
+   "review": "integrated-rate-laws"
+  },
+  {
+   "q": "What does <i>k</i> tell you?",
+   "options": [
+    "How fast a reaction goes at given concentrations",
+    "How much product forms in the end",
+    "How much heat is released"
+   ],
+   "correct": 0,
+   "why": "A larger constant means a faster reaction.",
+   "review": "rate-laws-initial-rates"
+  }
+ ],
+ "figure": {
+  "figure": "half-life-kinetics-caffeine",
+  "caption": "Each step along the axis is five hours. Each step down takes half of what is left."
+ },
+ "chain": [
+  {
+   "cause": "First order: the rate is proportional to what is left",
+   "effect": "half of it goes in the same time, again and again"
+  },
+  {
+   "cause": "A larger <i>k</i> means a faster loss",
+   "effect": "the half-life is shorter"
+  },
+  {
+   "cause": "Zero order: the rate stays the same",
+   "effect": "a smaller amount is halved sooner"
+  },
+  {
+   "cause": "Second order: the rate drops quickly as [A] falls",
+   "effect": "each half-life is longer than the last"
+  }
+ ],
+ "ideas": [
+  "<b>First order:</b> $t_{1/2} = \\frac{0.693}{k}$",
+  "<b>Zero order:</b> $t_{1/2} = \\frac{[\\text{A}]_0}{2k}$",
+  "<b>Second order:</b> $t_{1/2} = \\frac{1}{k[\\text{A}]_0}$",
+  "<b>After n half-lives</b>, the fraction left is (1/2)<sup>n</sup>, for first order.",
+  "For times that are not whole half-lives, find <i>k</i> and use the log."
+ ],
+ "misconception": {
+  "wrong": "After two half-lives, a first order reactant is gone.",
+  "right": "After one half-life half is left, and after two a quarter. Each half-life takes half of what is there, not half of what there was at the start."
+ },
+ "check": [
+  "gch-half-life-kinetics-1",
+  "gch-half-life-kinetics-2",
+  "gch-half-life-kinetics-3",
+  "gch-half-life-kinetics-5",
+  "gch-half-life-kinetics-6",
+  "gch-half-life-kinetics-7",
+  "gch-half-life-kinetics-9",
+  "gch-half-life-kinetics-12"
+ ],
+ "summary": "A half-life is the time to lose half. For first order it is constant, which makes quick estimates easy and is a test for first order. For zero order the half-lives get shorter, and for second order they get longer."
+}
