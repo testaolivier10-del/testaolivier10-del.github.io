@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "potential-energy-s1": {
+   "kind": "visual",
+   "title": "A running blade",
+   "text": "The carbon blade of a runner's artificial leg bends under load and springs back. The graph shows a test in a press. Treat the blade as an ideal spring.",
+   "invented": true,
+   "figure": "potential-energy-spring-graph"
+  },
+  "potential-energy-s2": {
+   "kind": "quantitative",
+   "title": "A hike in the hills",
+   "text": "A hiker with a pack has a mass of 82.0 kg. Heights are measured from the parking lot in the valley.",
+   "invented": true,
+   "table": {
+    "caption": "Heights on the trail (invented data for practice)",
+    "cols": [
+     "Place",
+     "Height above the parking lot (m)"
+    ],
+    "rows": [
+     [
+      "Parking lot",
+      "0"
+     ],
+     [
+      "Lake",
+      "240"
+     ],
+     [
+      "Pass",
+      "610"
+     ],
+     [
+      "Hut",
+      "450"
+     ]
+    ]
+   }
+  },
+  "potential-energy-s3": {
+   "kind": "quantitative",
+   "title": "Tendons as springs",
+   "text": "Tendons stretch a little under load and spring back. Two model tendons are each pulled with 2400 N.",
+   "invented": true,
+   "table": {
+    "caption": "Two model tendons (invented data for practice)",
+    "cols": [
+     "Tendon",
+     "Spring constant (N/m)"
+    ],
+    "rows": [
+     [
+      "Stiff",
+      "1.60 × 10<sup>5</sup>"
+     ],
+     [
+      "Soft",
+      "8.00 × 10<sup>4</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-potential-energy-1",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does x stand for in the energy of a spring, ½kx²?",
+   "options": [
+    "The total length of the spring",
+    "The height of the spring above the ground",
+    "How far the spring is from its natural length",
+    "How far the spring moved during the last step"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Squaring makes stretch and squeeze count alike.",
+    "options": [
+     "A relaxed spring has a length and stores nothing.",
+     "That would matter for mgh, not for the spring.",
+     "Right: stretch and squeeze both count from the length with no force.",
+     "The energy depends on the present stretch, not on the last change."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-2",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the spring constant of the blade, in N/m?",
+   "stimulus": "potential-energy-s1",
+   "why": {
+    "correct": "The slope of the line is $k = \\frac{F}{x} = \\frac{1000\\text{ N}}{0.040\\text{ m}} = 2.5 \\times 10^4\\text{ N/m}$ = 25,000 N/m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "N/m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.04
+       ]
+      },
+      "why": "Divide the force by the squeeze."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-3",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy does the blade store at a squeeze of 0.040 m, in J?",
+   "stimulus": "potential-energy-s1",
+   "why": {
+    "correct": "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}(25{,}000\\text{ N/m})(0.040\\text{ m})^2 = 20\\text{ J}$. This is the shaded triangle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spring",
+     "args": [
+      25000,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "The force grows from zero, so the area is a triangle: take half."
+     },
+     {
+      "value": 500,
+      "why": "The squeeze is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-4",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much more energy goes in as the squeeze grows from 0.020 m to 0.040 m, in J?",
+   "stimulus": "potential-energy-s1",
+   "why": {
+    "correct": "At 0.020 m the blade stores $\\frac{1}{2}(25{,}000\\text{ N/m})(0.020\\text{ m})^2 = 5\\text{ J}$. At 0.040 m it stores 20 J. The difference is 15 J, three times as much as for the first 0.020 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      {
+       "fn": "spring",
+       "args": [
+        25000,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "spring",
+       "args": [
+        25000,
+        0.02
+       ]
+      },
+      "why": "That is the energy for the first 0.020 m. The next 0.020 m takes more, because the force is larger."
+     },
+     {
+      "value": 20,
+      "why": "That is the total from zero. Subtract what is stored at 0.020 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-5",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blade with twice the spring constant is pressed with the same 1000 N. How does its stored energy compare with 20 J?",
+   "stimulus": "potential-energy-s1",
+   "options": [
+    "It is 20 J, because the force is the same",
+    "It is 80 J, because both k and F count",
+    "It is 10 J, because it squeezes half as far",
+    "It is 40 J, because k is twice as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$U = \\frac{F^2}{2k}$ for a given force. Stiff springs store less when the force is fixed.",
+    "options": [
+     "Work also needs a distance, and the stiff blade moves less.",
+     "The force did not change.",
+     "Right: ½Fx with the same F and half the x.",
+     "That would be right for the same squeeze. With the same force, x is halved."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-6",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the gravitational potential energy at the hut, compared with the parking lot, in kJ?",
+   "stimulus": "potential-energy-s2",
+   "why": {
+    "correct": "$U = mgh = (82.0\\text{ kg})(9.80\\text{ m/s}^2)(450\\text{ m}) = 3.62 \\times 10^5\\text{ J} = 362\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.001,
+      {
+       "fn": "pe",
+       "args": [
+        82,
+        450
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 36.9,
+      "why": "Multiply by g as well."
+     },
+     {
+      "from": {
+       "fn": "pe",
+       "args": [
+        82,
+        450
+       ]
+      },
+      "why": "That is in joules. Divide by 1000 for kilojoules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-7",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much does the potential energy change as the hiker walks from the pass to the hut, in kJ? Include the sign.",
+   "stimulus": "potential-energy-s2",
+   "why": {
+    "correct": "$\\Delta U = mg(h_2 - h_1) = (82.0\\text{ kg})(9.80\\text{ m/s}^2)(450\\text{ m} - 610\\text{ m}) = -1.29 \\times 10^5\\text{ J} = -129\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.001,
+      {
+       "fn": "pe",
+       "args": [
+        82,
+        -160
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.001,
+        {
+         "fn": "pe",
+         "args": [
+          82,
+          160
+         ]
+        }
+       ]
+      },
+      "why": "The hiker goes down, so the potential energy falls."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.001,
+        {
+         "fn": "pe",
+         "args": [
+          82,
+          450
+         ]
+        }
+       ]
+      },
+      "why": "That is the value at the hut. The change starts from the pass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-8",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One hiker goes from the parking lot to the hut over the pass. A friend of the same mass goes by the lake and never climbs above 450 m. For which one does gravity do more negative work?",
+   "stimulus": "potential-energy-s2",
+   "options": [
+    "It depends on who walks faster",
+    "More for the one who walks by the lake",
+    "The same for both",
+    "More for the one who crosses the pass"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$W_{gravity} = -mg\\Delta h$. Both have $\\Delta h = 450$ m. Their legs may well do different amounts of work.",
+    "options": [
+     "The work of gravity does not depend on the speed.",
+     "The length of the trail does not matter to gravity.",
+     "Right: gravity is conservative, so its work depends on the two end points.",
+     "The extra climb to the pass is paid back on the way down."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-9",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A ranger measures all heights from sea level instead. Which quantity changes?",
+   "stimulus": "potential-energy-s2",
+   "options": [
+    "The change in potential energy from the lake to the hut",
+    "The potential energy at the hut",
+    "The pull of gravity on the hiker",
+    "The work of gravity on the way from the pass to the hut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Just changes in potential energy have a physical meaning. Pick the zero that makes the numbers easy, and keep it.",
+    "options": [
+     "The height difference is the same from any zero level.",
+     "Right: every value of U shifts by the same amount.",
+     "The force is mg, whatever level you call zero.",
+     "It depends on the height difference, which is the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-10",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far does the stiff tendon stretch, in cm?",
+   "stimulus": "potential-energy-s3",
+   "why": {
+    "correct": "$x = \\frac{F}{k} = \\frac{2400\\text{ N}}{1.60 \\times 10^5\\text{ N/m}} = 0.0150\\text{ m} = 1.50\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2400,
+        160000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        160000.0
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.01,
+        {
+         "fn": "div",
+         "args": [
+          160000.0,
+          2400
+         ]
+        }
+       ]
+      },
+      "why": "The stretch is the force divided by the spring constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-11",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does the stiff tendon store, in J?",
+   "stimulus": "potential-energy-s3",
+   "why": {
+    "correct": "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}(1.60 \\times 10^5\\text{ N/m})(0.0150\\text{ m})^2 = 18.0\\text{ J}$. The same number comes from $\\frac{1}{2}Fx$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spring",
+     "args": [
+      160000.0,
+      0.015
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "The force grows from zero to 2400 N. Its average is half of that."
+     },
+     {
+      "from": {
+       "fn": "spring",
+       "args": [
+        160000.0,
+        1.5
+       ]
+      },
+      "why": "The stretch must be in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-12",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more energy does the soft tendon store than the stiff one, with the same 2400 N?",
+   "stimulus": "potential-energy-s3",
+   "why": {
+    "correct": "$U = \\frac{F^2}{2k}$. The force is the same and k is half as large, so the energy is 2 times larger, 36.0 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160000.0,
+      80000.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "For a given stretch the stiff one stores more. Here the force is given, and the soft one stretches twice as far."
+     },
+     {
+      "value": 4,
+      "why": "The soft one stretches 2 times farther, but its k is half as large: 4/2 = 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-13",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Springy tendons let a kangaroo hop with less food energy. Why?",
+   "stimulus": "potential-energy-s3",
+   "options": [
+    "They make energy each time they are stretched by the landing",
+    "They store energy on landing and give much of it back at the next jump",
+    "They keep the feet from pushing on the ground so hard",
+    "They make gravity do no work during the hop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A real tendon returns about nine tenths of the energy, and the rest becomes warmth.",
+    "options": [
+     "A spring returns what was put in. It does not make energy.",
+     "Right: the muscles then have less new work to do.",
+     "A hop needs a large push on the ground.",
+     "Gravity does work on the way up and down, whatever the legs do."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-14",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The spring in an injector pen has k = 350 N/m. It is already squeezed 0.030 m in the pen, and you press it to 0.070 m. Write the setup for the energy you add, in J. Then give the number.",
+   "why": {
+    "correct": "$\\Delta U = \\frac{1}{2}k(x_2^2 - x_1^2) = \\frac{1}{2}(350\\text{ N/m})\\left[(0.070\\text{ m})^2 - (0.030\\text{ m})^2\\right] = 0.70\\text{ J}$."
+   },
+   "setup": {
+    "answer": "0.5*350*(0.070^2 - 0.030^2)",
+    "mistakes": [
+     {
+      "expr": "0.5*350*(0.070 - 0.030)^2",
+      "why": "Square first, then subtract. The square of the difference leaves out the force that is already there."
+     },
+     {
+      "expr": "0.5*350*0.070^2",
+      "why": "That is the total. Some of it was stored before you started."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "spring",
+        "args": [
+         350,
+         0.07
+        ]
+       },
+       {
+        "fn": "spring",
+        "args": [
+         350,
+         0.03
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-potential-energy-15",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crane raises a 250 kg beam by 12.0 m. How much work does gravity do on the beam, in kJ? Include the sign.",
+   "why": {
+    "correct": "The beam moves up and its weight points down: $W = -mg\\Delta h = -(250\\text{ kg})(9.80\\text{ m/s}^2)(12.0\\text{ m}) = -29{,}400\\text{ J} = -29.4\\text{ kJ}$. The potential energy rises by the same amount."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -0.001,
+      {
+       "fn": "pe",
+       "args": [
+        250,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 29.4,
+      "why": "That is the change in potential energy. The work of gravity is its negative."
+     },
+     {
+      "value": -3,
+      "why": "Multiply by g as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-16",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there no potential energy for kinetic friction?",
+   "options": [
+    "It does no work on an object that slides",
+    "It is too small to store any energy",
+    "It acts along a surface and not straight up or down",
+    "Its work depends on the path"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can get back the work done against gravity or a spring. You cannot get back the work done against friction by going back the same way.",
+    "options": [
+     "It does negative work.",
+     "The size is not the reason. A weak spring still stores energy.",
+     "A spring can act along a surface too, and it stores energy.",
+     "Right: a longer slide between the same two points means more negative work."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-17",
+   "unit": "work-energy",
+   "topic": "potential-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about potential energy are right? Select all that apply.",
+   "options": [
+    "A squeezed spring and a stretched spring both store positive energy",
+    "It can be negative, for example below the level you chose as zero",
+    "A book on a shelf has it by itself, without the Earth",
+    "It becomes twice as large when a spring is stretched twice as far"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Potential energy belongs to a system and depends on its arrangement.",
+    "options": [
+     "Right: x is squared.",
+     "Right: a cellar has h < 0 if the ground floor is zero.",
+     "Not right: it belongs to the book and the Earth together.",
+     "Not right: it becomes four times as large."
+    ]
+   }
+  }
+ ]
+}
