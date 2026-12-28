@@ -2,52 +2,41 @@
  "id": "frq-periodic-trends-potassium-calcium",
  "type": "problem",
  "points": 9,
- "title": "Potassium and calcium, side by side",
+ "title": "Two tubes with no labels",
  "units": [
   "periodic-trends"
  ],
  "topics": [
-  "ionization-electron-affinity",
-  "atomic-ionic-size",
+  "photoelectron-spectra",
   "effective-nuclear-charge",
-  "magnetism-group-trends"
+  "ionization-electron-affinity",
+  "magnetism-group-trends",
+  "atomic-ionic-size"
  ],
  "practices": [
+  "4",
   "5",
   "6"
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Two neighbors",
-  "source": "Standard tables of ionization energies; radii from Cordero and others (2008) and Shannon (1976)",
-  "text": "Potassium and calcium are neighbors in period 4. Your body uses the ions of both to send signals.",
+  "title": "Two tubes with no labels",
+  "source": "Kinetic energies worked out from standard ionization data",
+  "text": "One tube holds hot potassium vapor and the other hot calcium vapor, but the labels are gone. A lamp whose photons have 21.22 eV shines on each vapor. That is enough to free 4s electrons and no others. A detector measures the kinetic energy of the freed electrons. 1 eV for each atom is 96.49 kJ/mol.",
   "table": {
-   "caption": "Measured properties",
+   "caption": "Kinetic energy of the freed electrons",
    "cols": [
-    "Property",
-    "K",
-    "Ca"
+    "Vapor",
+    "Kinetic energy (eV)"
    ],
    "rows": [
     [
-     "First ionization energy (kJ/mol)",
-     "419",
-     "590"
+     "P",
+     "16.88"
     ],
     [
-     "Second ionization energy (kJ/mol)",
-     "3052",
-     "1145"
-    ],
-    [
-     "Atomic radius (pm)",
-     "203",
-     "176"
-    ],
-    [
-     "Ionic radius (pm)",
-     "138 (K<sup>+</sup>)",
-     "100 (Ca<sup>2+</sup>)"
+     "Q",
+     "15.11"
     ]
    ]
   }
@@ -56,62 +45,22 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "Explain why calcium has the higher first ionization energy.",
+   "prompt": "Find the binding energy of the 4s electrons in vapor Q, in kJ/mol.",
    "rubric": [
     {
-     "point": "Both lose a 4s electron, and calcium has one more proton with little extra shielding, so its <i>Z</i><sub>eff</sub> is larger.",
+     "point": "21.22 − 15.11 = 6.11 eV.",
      "accept": [
-      "higher effective nuclear charge in the same shell"
+      "photon energy minus kinetic energy"
      ]
     },
     {
-     "point": "The 4s electrons of calcium are closer and more strongly attracted, so more energy is needed.",
+     "point": "About 590 kJ/mol.",
      "accept": [
-      "smaller radius and stronger attraction"
+      "588 to 591 kJ/mol"
      ]
     }
    ],
-   "sample": "In both atoms the electron comes from 4s. Calcium has one more proton, and the second 4s electron shields the first only weakly. So the effective nuclear charge is larger, the electrons are held closer, and it takes more energy to remove one."
-  },
-  {
-   "label": "b",
-   "points": 2,
-   "prompt": "The second ionization energy of potassium is much higher than that of calcium. Explain.",
-   "rubric": [
-    {
-     "point": "K<sup>+</sup> has the argon configuration, so the second electron comes from the core (3p).",
-     "accept": [
-      "core electron, shell 3"
-     ]
-    },
-    {
-     "point": "Ca<sup>+</sup> still has a 4s electron, which is farther out and better shielded.",
-     "accept": [
-      "the second electron of calcium is a valence electron"
-     ]
-    }
-   ],
-   "sample": "After losing one electron, K<sup>+</sup> is [Ne] 3s<sup>2</sup> 3p<sup>6</sup>. The next electron has to come from 3p in the core, which is closer to the nucleus and less shielded. Ca<sup>+</sup> is [Ar] 4s<sup>1</sup>, so its second electron is still a valence electron and is much easier to remove."
-  },
-  {
-   "label": "c",
-   "points": 2,
-   "prompt": "How much energy, in kJ, is needed to turn 1.00 g of calcium atoms in the gas state into Ca<sup>2+</sup> ions?",
-   "rubric": [
-    {
-     "point": "Adds the first two values: 1735 kJ/mol.",
-     "accept": [
-      "590 + 1145"
-     ]
-    },
-    {
-     "point": "Multiplies by 0.02495 mol: 43.3 kJ.",
-     "accept": [
-      "43 kJ"
-     ]
-    }
-   ],
-   "sample": "$590 + 1145 = 1735\\ \\text{kJ/mol}$. $\\frac{1.00\\ \\text{g}}{40.08\\ \\text{g/mol}} = 0.02495\\ \\text{mol}$. $0.02495 \\times 1735 = 43.3\\ \\text{kJ}$.",
+   "sample": "$21.22 - 15.11 = 6.11\\ \\text{eV}$. $6.11\\ \\text{eV} \\times 96.49\\ \\frac{\\text{kJ/mol}}{\\text{eV}} = 590\\ \\text{kJ/mol}$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -119,38 +68,111 @@
       "fn": "mul",
       "args": [
        {
-        "fn": "moles",
+        "fn": "sub",
         "args": [
-         1,
-         "Ca"
+         21.22,
+         15.11
         ]
        },
-       1735
+       96.49
       ]
      },
      "prob": false,
-     "unit": "kJ",
-     "rel": 0.02,
+     "unit": "kJ/mol",
+     "rel": 0.01,
      "mistakes": [
       {
        "from": {
         "fn": "mul",
         "args": [
-         {
-          "fn": "moles",
-          "args": [
-           1,
-           "Ca"
-          ]
-         },
-         1145
+         15.11,
+         96.49
         ]
        },
-       "why": "That is the second electron alone. Add the first ionization energy."
-      },
+       "why": "That is the kinetic energy. Subtract it from the photon energy first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Use Slater's rules to estimate <i>Z</i><sub>eff</sub> for a 4s electron of potassium and of calcium. Then say which metal is in tube Q, and why. (Each other electron in the same shell counts 0.35, each one a shell further in 0.85, and each one deeper 1.00.)",
+   "rubric": [
+    {
+     "point": "Potassium: 19 − [8(0.85) + 10(1.00)] = 2.20.",
+     "accept": [
+      "2.2"
+     ]
+    },
+    {
+     "point": "Calcium: 20 − [0.35 + 8(0.85) + 10(1.00)] = 2.85.",
+     "accept": [
+      "2.8 to 2.9"
+     ]
+    },
+    {
+     "point": "Q is calcium: its 4s electrons are in the same shell but feel the larger net charge, so they are held more tightly and leave with less kinetic energy.",
+     "accept": [
+      "larger binding energy goes with the larger <i>Z</i><sub>eff</sub>"
+     ]
+    }
+   ],
+   "sample": "Potassium: $S = 8(0.85) + 10(1.00) = 16.80$, so $Z_{\\text{eff}} = 2.20$. Calcium has one more proton and one neighbor in 4s: $S = 0.35 + 16.80 = 17.15$, so $Z_{\\text{eff}} = 2.85$. Both electrons are in shell 4. The larger net charge of calcium holds its electrons more tightly, so they have the larger binding energy and leave more slowly. Vapor P has 21.22 − 16.88 = 4.34 eV and vapor Q has 6.11 eV, so Q is calcium."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The lamp is changed for one that gives light of 250 nm. Find the energy of one photon in eV, and say which vapor it can ionize. (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 1 eV = 1.602 × 10<sup>−19</sup> J)",
+   "rubric": [
+    {
+     "point": "4.96 eV.",
+     "accept": [
+      "7.95 × 10<sup>−19</sup> J changed to eV"
+     ]
+    },
+    {
+     "point": "It ionizes potassium alone, because 4.96 eV is more than 4.34 eV and less than 6.11 eV.",
+     "accept": [
+      "vapor P but not vapor Q"
+     ]
+    }
+   ],
+   "sample": "$E = \\frac{hc}{\\lambda} = \\frac{1.986 \\times 10^{-25}\\ \\text{J m}}{2.50 \\times 10^{-7}\\ \\text{m}} = 7.95 \\times 10^{-19}\\ \\text{J} = 4.96\\ \\text{eV}$. An electron in potassium needs 4.34 eV and one in calcium needs 6.11 eV. So the light ionizes potassium and leaves calcium alone.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "photonJ",
+        "args": [
+         250
+        ]
+       },
+       1.602e-19
+      ]
+     },
+     "prob": false,
+     "unit": "eV",
+     "rel": 0.02,
+     "mistakes": [
       {
-       "value": 1735,
-       "why": "That is for one mole. One gram of calcium is 0.02495 mol."
+       "from": {
+        "fn": "div",
+        "args": [
+         1.602e-19,
+         {
+          "fn": "photonJ",
+          "args": [
+           250
+          ]
+         }
+        ]
+       },
+       "why": "Divide the photon energy in joules by the joules in 1 eV."
       }
      ]
     }
@@ -158,29 +180,23 @@
   },
   {
    "label": "d",
-   "points": 3,
-   "prompt": "K<sup>+</sup> and Ca<sup>2+</sup> have the same number of electrons. Explain the difference in their radii. Then say whether a sample of each ion and a gas of potassium atoms is paramagnetic or diamagnetic.",
+   "points": 2,
+   "prompt": "The potassium tube now holds K atoms and K<sup>+</sup> ions. Which of the two is paramagnetic, and which is smaller? Explain both with electron configurations.",
    "rubric": [
     {
-     "point": "Both ions have 18 electrons, and calcium has 20 protons against 19, so its electrons are pulled in more.",
+     "point": "K atoms are paramagnetic: [Ar] 4s<sup>1</sup> has one unpaired electron. K<sup>+</sup>, [Ar], has none.",
      "accept": [
-      "isoelectronic, more protons"
+      "only the atom has an unpaired electron"
      ]
     },
     {
-     "point": "Both ions are diamagnetic: all electrons are paired.",
+     "point": "K<sup>+</sup> is smaller: it has lost its only electron in shell 4, and the electrons left are in shell 3.",
      "accept": [
-      "argon configuration, no unpaired electrons"
-     ]
-    },
-    {
-     "point": "Potassium atoms are paramagnetic: one unpaired 4s electron.",
-     "accept": [
-      "4s<sup>1</sup> has an unpaired electron"
+      "the whole outer shell is gone"
      ]
     }
    ],
-   "sample": "Both ions have 18 electrons in the argon arrangement, so shielding is the same. Ca<sup>2+</sup> has 20 protons and K<sup>+</sup> has 19. The extra proton pulls the same electrons closer, so Ca<sup>2+</sup> is smaller. Both ions have all their electrons paired, so they are diamagnetic. A potassium atom has one unpaired 4s electron, so it is paramagnetic."
+   "sample": "A potassium atom is [Ar] 4s<sup>1</sup>. Its 4s electron is unpaired, so the atom is paramagnetic. K<sup>+</sup> is [Ar], with every electron paired, so it is diamagnetic. The ion is also the smaller one. Its only shell 4 electron is gone, and the outermost electrons are now in shell 3, where they feel a larger net charge."
   }
  ]
 }

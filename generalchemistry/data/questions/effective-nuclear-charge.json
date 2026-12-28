@@ -72,31 +72,31 @@
   },
   "effective-nuclear-charge-s3": {
    "kind": "quantitative",
-   "title": "Working back from real energies",
-   "text": "The energy needed to remove the outer electron of a gas atom can be measured. For one electron outside a core, a useful estimate is energy = 1312 kJ/mol × <i>Z</i><sub>eff</sub>²/<i>n</i>².",
-   "source": "Standard tables of ionization data",
+   "title": "One outer electron, three nuclei",
+   "text": "Take electrons away from magnesium and aluminum atoms in the gas state until one 3s electron is left. Then Na, Mg<sup>+</sup> and Al<sup>2+</sup> all have the same 10 core electrons and one electron outside them. For such an electron a useful estimate is energy = 1312 kJ/mol × <i>Z</i><sub>eff</sub>²/<i>n</i>².",
+   "source": "Standard tables of ionization data, rounded",
    "table": {
-    "caption": "Measured energies for three alkali metals",
+    "caption": "Measured energies for one 3s electron outside a neon core",
     "cols": [
-     "Atom",
-     "Outer electron",
-     "Energy to remove it (kJ/mol)"
+     "Particle",
+     "Protons",
+     "Energy to remove the 3s electron (kJ/mol)"
     ],
     "rows": [
      [
-      "Lithium",
-      "2s",
-      "520"
-     ],
-     [
-      "Sodium",
-      "3s",
+      "Na",
+      "11",
       "496"
      ],
      [
-      "Potassium",
-      "4s",
-      "419"
+      "Mg<sup>+</sup>",
+      "12",
+      "1451"
+     ],
+     [
+      "Al<sup>2+</sup>",
+      "13",
+      "2745"
      ]
     ]
    }
@@ -457,10 +457,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Use the measured energy to find <i>Z</i><sub>eff</sub> for the 3s electron of sodium.",
+   "q": "Use the measured energy to find <i>Z</i><sub>eff</sub> for the 3s electron of Mg<sup>+</sup>.",
    "stimulus": "effective-nuclear-charge-s3",
    "why": {
-    "correct": "$Z_{\\text{eff}} = n\\sqrt{\\frac{E}{1312}} = 3\\sqrt{\\frac{496}{1312}} = 1.84$."
+    "correct": "$Z_{\\text{eff}} = n\\sqrt{\\frac{E}{1312}} = 3\\sqrt{\\frac{1451}{1312}} = 3.15$."
    },
    "numeric": {
     "from": {
@@ -473,7 +473,7 @@
         {
          "fn": "div",
          "args": [
-          496,
+          1451,
           1312
          ]
         }
@@ -491,7 +491,7 @@
         {
          "fn": "div",
          "args": [
-          496,
+          1451,
           1312
          ]
         }
@@ -507,7 +507,7 @@
         {
          "fn": "div",
          "args": [
-          496,
+          1451,
           1312
          ]
         }
@@ -526,24 +526,47 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is <i>Z</i><sub>eff</sub> for the 4s electron of potassium?",
+   "q": "From Mg<sup>+</sup> to Al<sup>2+</sup> the nucleus gains one proton. By how much does <i>Z</i><sub>eff</sub> for the 3s electron go up?",
    "stimulus": "effective-nuclear-charge-s3",
    "why": {
-    "correct": "$4\\sqrt{\\frac{419}{1312}} = 2.26$."
+    "correct": "For Al<sup>2+</sup>, $3\\sqrt{\\frac{2745}{1312}} = 4.34$. The rise is $4.34 - 3.15 = 1.19$. That is a little more than the one proton added, because the electron is also pulled in closer and spends more time inside the core."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      4,
       {
-       "fn": "sqrt",
+       "fn": "mul",
        "args": [
+        3,
         {
-         "fn": "div",
+         "fn": "sqrt",
          "args": [
-          419,
-          1312
+          {
+           "fn": "div",
+           "args": [
+            2745,
+            1312
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1451,
+            1312
+           ]
+          }
          ]
         }
        ]
@@ -551,7 +574,7 @@
      ]
     },
     "prob": false,
-    "tol": 0.04,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
@@ -564,7 +587,7 @@
           {
            "fn": "div",
            "args": [
-            419,
+            2745,
             1312
            ]
           }
@@ -572,7 +595,39 @@
         }
        ]
       },
-      "why": "The outer electron of potassium is in shell 4."
+      "why": "That is <i>Z</i><sub>eff</sub> for Al<sup>2+</sup>. Subtract the value for Mg<sup>+</sup>."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2745,
+            1312
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1451,
+            1312
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Multiply each square root by <i>n</i>, which is 3."
      }
     ]
    }
@@ -585,7 +640,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "If shielding by the core were perfect, <i>Z</i><sub>eff</sub> would be 1 for all three. What do the values 1.26, 1.84 and 2.26 show?",
+   "q": "If shielding by the core were perfect, <i>Z</i><sub>eff</sub> would be 1, 2 and 3. The energies give 1.84, 3.15 and 4.34. What does the difference show?",
    "stimulus": "effective-nuclear-charge-s3",
    "options": [
     "The outer electron pushes the core electrons out of the atom",
@@ -598,7 +653,7 @@
     "correct": "An s orbital reaches in close to the nucleus. This is penetration.",
     "options": [
      "The core stays in place. The outer electron reaches into it.",
-     "Right: there it feels more than the outside charge of +1.",
+     "Right: there it feels more than the charge left after ten full shields.",
      "Electrons repel the outer electron. They never pull it in.",
      "The number of protons is fixed for each element."
     ]
@@ -612,7 +667,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "<i>Z</i><sub>eff</sub> rises from lithium to potassium, yet the electron gets easier to remove. Why?",
+   "q": "The same estimate gives 2.26 for the 4s electron of potassium, more than the 1.84 of sodium. Yet potassium loses its electron more easily (419 against 496 kJ/mol). Why?",
    "stimulus": "effective-nuclear-charge-s3",
    "options": [
     "The electron is repelled by more protons in a larger nucleus",
@@ -622,12 +677,12 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "(1.26/2)² = 0.40, but (2.26/4)² = 0.32.",
+    "correct": "(1.84/3)² = 0.38, but (2.26/4)² = 0.32.",
     "options": [
      "Protons attract electrons.",
-     "Right: the energy goes as <i>Z</i><sub>eff</sub>²/<i>n</i>², and <i>n</i> doubles while <i>Z</i><sub>eff</sub> does not.",
+     "Right: the energy goes as <i>Z</i><sub>eff</sub>²/<i>n</i>². From sodium to potassium <i>n</i> grows by a third and <i>Z</i><sub>eff</sub> by less than a quarter.",
      "A larger net charge alone would make it harder.",
-     "Each of these atoms has a single electron in its outer shell."
+     "Both atoms have a single electron in the outer shell."
     ]
    }
   },

@@ -66,8 +66,8 @@
    "kind": "visual",
    "title": "Levels on an enthalpy diagram",
    "text": "The diagram shows four sets of substances that all contain the same atoms. Each level is measured from the elements.",
-   "invented": true,
-   "figure": "hess-law-levels"
+   "figure": "hess-law-levels",
+   "source": "Calculated from standard thermodynamic tables (25 °C)"
   }
  },
  "items": [
@@ -243,21 +243,21 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is Δ<i>H</i>, in kJ, for S(s) + 3/2O<sub>2</sub>(g) → SO<sub>3</sub>(g)?",
+   "q": "What is Δ<i>H</i>, in kJ, for taking 2 mol of SO<sub>3</sub> all the way back to sulfur and oxygen: 2SO<sub>3</sub>(g) → 2S(s) + 3O<sub>2</sub>(g)?",
    "stimulus": "hess-law-s2",
    "why": {
-    "correct": "Burn, then half of oxidize: $-296.8 + \\frac{-197.8}{2} = -395.7\\ \\text{kJ}$."
+    "correct": "Reverse oxidize: $+197.8\\ \\text{kJ}$. Reverse burn and double it: $2 \\times (+296.8) = +593.6\\ \\text{kJ}$. The 2SO<sub>2</sub> cancels, and the sum is $+791.4\\ \\text{kJ}$."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      -296.8,
+      197.8,
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        -197.8,
-        2
+        2,
+        296.8
        ]
       }
      ]
@@ -273,21 +273,33 @@
       "from": {
        "fn": "add",
        "args": [
-        -296.8,
-        -197.8
+        197.8,
+        296.8
        ]
       },
-      "why": "Halve the oxidize step. The target makes 1 mol of SO<sub>3</sub>, not 2."
+      "why": "The target gives 2 mol of S, so the burn step has to be doubled as well as reversed."
      },
      {
       "from": {
-       "fn": "add",
+       "fn": "mul",
        "args": [
-        -296.8,
-        98.9
+        -1,
+        {
+         "fn": "add",
+         "args": [
+          197.8,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            296.8
+           ]
+          }
+         ]
+        }
        ]
       },
-      "why": "The oxidize step runs forward here, so its value stays negative."
+      "why": "Both steps run backward here, so both signs flip to plus."
      }
     ]
    }

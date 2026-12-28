@@ -2,7 +2,7 @@
  "id": "frq-thermochemistry-flameless-heater",
  "type": "problem",
  "points": 8,
- "title": "A heater with no flame",
+ "title": "Iron made with hydrogen",
  "units": [
   "thermochemistry"
  ],
@@ -18,9 +18,9 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A flameless heater",
-  "source": "Enthalpies of formation from standard thermodynamic tables; the heater amounts are rounded for practice",
-  "text": "Some packaged field meals come with a pouch of magnesium powder. Adding salty water starts this reaction: Mg(s) + 2H<sub>2</sub>O(l) → Mg(OH)<sub>2</sub>(s) + H<sub>2</sub>(g).",
+  "title": "Iron made with hydrogen",
+  "source": "Enthalpies of formation from standard thermodynamic tables; the plant amounts are rounded for practice",
+  "text": "Most iron is made with coal, which gives off CO<sub>2</sub>. A newer kind of plant passes hot hydrogen over iron ore: Fe<sub>2</sub>O<sub>3</sub>(s) + 3H<sub>2</sub>(g) → 2Fe(s) + 3H<sub>2</sub>O(g). Use the 25 °C values throughout.",
   "table": {
    "caption": "Enthalpies of formation at 25 °C",
    "cols": [
@@ -29,12 +29,12 @@
    ],
    "rows": [
     [
-     "H<sub>2</sub>O(l)",
-     "−285.8"
+     "Fe<sub>2</sub>O<sub>3</sub>(s)",
+     "−824.2"
     ],
     [
-     "Mg(OH)<sub>2</sub>(s)",
-     "−924.5"
+     "H<sub>2</sub>O(g)",
+     "−241.8"
     ]
    ]
   }
@@ -46,33 +46,33 @@
    "prompt": "Calculate Δ<i>H</i>° for the reaction as written.",
    "rubric": [
     {
-     "point": "Uses products minus reactants, with 0 for Mg and H<sub>2</sub> and a factor of 2 for water.",
+     "point": "Uses products minus reactants, with 0 for Fe and H<sub>2</sub> and a factor of 3 for water vapor.",
      "accept": [
-      "−924.5 − 2(−285.8)"
+      "3(−241.8) − (−824.2)"
      ]
     },
     {
-     "point": "−352.9 kJ, with the sign.",
+     "point": "+98.8 kJ, with the sign or the word endothermic.",
      "accept": [
-      "−353 kJ"
+      "99 kJ taken in"
      ]
     }
    ],
-   "sample": "$\\Delta H^\\circ = [-924.5 + 0] - [0 + 2(-285.8)] = -924.5 + 571.6 = -352.9\\ \\text{kJ}$.",
+   "sample": "$\\Delta H^\\circ = [2(0) + 3(-241.8)] - [-824.2 + 3(0)] = -725.4 + 824.2 = +98.8\\ \\text{kJ}$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "sub",
       "args": [
-       -924.5,
        {
         "fn": "mul",
         "args": [
-         2,
-         -285.8
+         3,
+         -241.8
         ]
-       }
+       },
+       -824.2
       ]
      },
      "prob": false,
@@ -81,13 +81,29 @@
      "mistakes": [
       {
        "from": {
-        "fn": "add",
+        "fn": "sub",
         "args": [
-         -924.5,
-         285.8
+         -241.8,
+         -824.2
         ]
        },
-       "why": "Two moles of water react, so its value counts twice."
+       "why": "Three moles of water vapor form, so its value counts three times."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         -824.2,
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           -241.8
+          ]
+         }
+        ]
+       },
+       "why": "That is reactants minus products. Turn it around."
       }
      ]
     }
@@ -96,23 +112,22 @@
   {
    "label": "b",
    "points": 2,
-   "prompt": "The pouch holds 8.0 g of magnesium and more than enough water. How much heat is released?",
+   "prompt": "How much heat, in kJ, does the reaction take in for each 1.00 × 10<sup>3</sup> kg of iron it makes?",
    "rubric": [
     {
-     "point": "0.33 mol of Mg.",
+     "point": "1.79 × 10<sup>4</sup> mol of Fe, and half as many moles of reaction.",
      "accept": [
-      "8.0/24.31"
+      "1.00 × 10<sup>6</sup> g ÷ 55.85 g/mol, then ÷ 2"
      ]
     },
     {
-     "point": "About 116 kJ released.",
+     "point": "About 8.85 × 10<sup>5</sup> kJ.",
      "accept": [
-      "120 kJ",
-      "their moles times their value from part a"
+      "their value from part a used correctly"
      ]
     }
    ],
-   "sample": "$\\frac{8.0\\ \\text{g}}{24.31\\ \\text{g/mol}} = 0.329\\ \\text{mol}$. $0.329\\ \\text{mol} \\times 352.9\\ \\text{kJ/mol} = 116\\ \\text{kJ}$, or 120 kJ to two figures.",
+   "sample": "$\\frac{1.00 \\times 10^6\\ \\text{g}}{55.85\\ \\text{g/mol}} = 1.79 \\times 10^4\\ \\text{mol Fe}$. The equation makes 2 mol of Fe for 98.8 kJ, so $1.79 \\times 10^4\\ \\text{mol} \\times \\frac{98.8\\ \\text{kJ}}{2\\ \\text{mol}} = 8.85 \\times 10^5\\ \\text{kJ}$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -120,22 +135,40 @@
       "fn": "mul",
       "args": [
        {
-        "fn": "moles",
+        "fn": "div",
         "args": [
-         8,
-         "Mg"
+         {
+          "fn": "moles",
+          "args": [
+           1000000.0,
+           "Fe"
+          ]
+         },
+         2
         ]
        },
-       352.9
+       98.8
       ]
      },
      "prob": false,
      "unit": "kJ",
-     "rel": 0.04,
+     "rel": 0.02,
      "mistakes": [
       {
-       "value": 352.9,
-       "why": "That is for one mole of magnesium. The pouch holds about a third of a mole."
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           1000000.0,
+           "Fe"
+          ]
+         },
+         98.8
+        ]
+       },
+       "why": "98.8 kJ goes with 2 mol of iron, not with 1 mol."
       }
      ]
     }
@@ -144,22 +177,23 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "The meal has a mass of 230 g and a specific heat of 3.6 J/(g °C). Only 45% of the heat reaches it. By how many °C does it warm?",
+   "prompt": "The heat has to come in with the gas. Suppose 125 kg of hot hydrogen passes through for each 1.00 × 10<sup>3</sup> kg of iron, with an average specific heat of 14.7 J/(g °C). If it alone supplies the heat, by how many °C does the gas cool? Ignore the change of some hydrogen into water vapor.",
    "rubric": [
     {
-     "point": "Takes 45% of the heat: about 52 kJ.",
+     "point": "Sets the heat lost by the gas equal to the heat from part b: <i>q</i> = <i>mc</i>Δ<i>T</i>.",
      "accept": [
-      "0.45 times the answer to part b"
+      "8.85 × 10<sup>5</sup> kJ = (125 kg)(14.7 kJ/(kg °C))Δ<i>T</i>"
      ]
     },
     {
-     "point": "Divides by <i>mc</i>: about 63 °C.",
+     "point": "About 480 °C.",
      "accept": [
-      "60 to 65 °C"
+      "470 to 490 °C",
+      "their heat from part b used correctly"
      ]
     }
    ],
-   "sample": "The meal gets $0.45 \\times 116\\ \\text{kJ} = 52.3\\ \\text{kJ}$. $\\Delta T = \\frac{52300\\ \\text{J}}{(230\\ \\text{g})(3.6\\ \\text{J/(g °C)})} = 63\\ \\text{°C}$.",
+   "sample": "$\\Delta T = \\frac{8.85 \\times 10^8\\ \\text{J}}{(1.25 \\times 10^5\\ \\text{g})(14.7\\ \\frac{\\text{J}}{\\text{g °C}})} = 480\\ \\text{°C}$. The gas cools by a lot, which is why it has to enter very hot.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -169,28 +203,27 @@
        {
         "fn": "mul",
         "args": [
-         0.45,
-         1000,
          {
-          "fn": "mul",
+          "fn": "div",
           "args": [
            {
             "fn": "moles",
             "args": [
-             8,
-             "Mg"
+             1000000.0,
+             "Fe"
             ]
            },
-           352.9
+           2
           ]
-         }
+         },
+         98.8
         ]
        },
        {
         "fn": "mul",
         "args": [
-         230,
-         3.6
+         125,
+         14.7
         ]
        }
       ]
@@ -200,7 +233,7 @@
      "units": [
       "C"
      ],
-     "tol": 3,
+     "tol": 12,
      "mistakes": [
       {
        "from": {
@@ -209,32 +242,32 @@
          {
           "fn": "mul",
           "args": [
-           1000,
            {
-            "fn": "mul",
+            "fn": "div",
             "args": [
              {
               "fn": "moles",
               "args": [
-               8,
-               "Mg"
+               1000000.0,
+               "Fe"
               ]
              },
-             352.9
+             2
             ]
-           }
+           },
+           98.8
           ]
          },
          {
           "fn": "mul",
           "args": [
-           230,
-           3.6
+           1000,
+           14.7
           ]
          }
         ]
        },
-       "why": "That uses all of the heat. Only 45% reaches the meal."
+       "why": "The gas gives up the heat, so use the 125 kg of hydrogen, not the mass of iron."
       }
      ]
     }
@@ -243,22 +276,22 @@
   {
    "label": "d",
    "points": 2,
-   "prompt": "The pouch is open to the air. Is Δ<i>U</i> for the reaction more negative or less negative than Δ<i>H</i>°? Explain with the sign of the work.",
+   "prompt": "Compare Δ<i>U</i> for the reaction with Δ<i>H</i>°. Is it larger, smaller or about equal? Explain with the moles of gas.",
    "rubric": [
     {
-     "point": "The hydrogen gas pushes back the air, so the system does work and <i>w</i> is negative.",
+     "point": "3 mol of gas is used up and 3 mol of gas forms, so Δ<i>n</i> = 0.",
      "accept": [
-      "moles of gas increase, so <i>P</i>Δ<i>V</i> is positive"
+      "the moles of gas do not change"
      ]
     },
     {
-     "point": "Δ<i>U</i> = Δ<i>H</i>° − <i>P</i>Δ<i>V</i> is more negative, by about 2.5 kJ per mole.",
+     "point": "At constant temperature and pressure <i>P</i>Δ<i>V</i> is then about zero, no work is done on the air, and Δ<i>U</i> is about equal to Δ<i>H</i>°.",
      "accept": [
-      "Δ<i>U</i> = <i>q</i> + <i>w</i> with both terms negative"
+      "Δ<i>U</i> = Δ<i>H</i>° − Δ<i>n</i> <i>RT</i> with Δ<i>n</i> = 0"
      ]
     }
    ],
-   "sample": "One mole of hydrogen gas forms and pushes back the air, so <i>w</i> is negative. Δ<i>U</i> = <i>q</i> + <i>w</i>, and <i>q</i> at constant pressure is Δ<i>H</i>°. Adding a negative <i>w</i> makes Δ<i>U</i> more negative than Δ<i>H</i>°, by about 2.5 kJ for each mole of hydrogen."
+   "sample": "The reaction uses 3 mol of H<sub>2</sub> gas and makes 3 mol of water vapor, so the moles of gas do not change. The solids take up almost no volume. At constant temperature and pressure the volume stays about the same, so <i>P</i>Δ<i>V</i> is about zero and no work is done. Δ<i>U</i> is about equal to Δ<i>H</i>°, +98.8 kJ."
   }
  ]
 }

@@ -59,11 +59,11 @@
   },
   "light-energy-s3": {
    "kind": "quantitative",
-   "title": "Warming soup with microwaves",
-   "text": "A microwave oven works at 2.45 × 10<sup>9</sup> Hz. It warms 250 g of soup from 20.0 °C to 80.0 °C. Treat the soup as water.",
+   "title": "How faint is a phone's signal?",
+   "text": "A router sends data to a phone with microwaves of 5.18 × 10<sup>9</sup> Hz. The data travel as bits. A bit is a single 0 or 1.",
    "invented": true,
    "table": {
-    "caption": "A bowl of soup (invented data for practice)",
+    "caption": "What the phone's antenna takes in (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
@@ -71,19 +71,15 @@
     "rows": [
      [
       "Frequency",
-      "2.45 × 10<sup>9</sup> Hz"
+      "5.18 × 10<sup>9</sup> Hz"
      ],
      [
-      "Mass of soup",
-      "250 g"
+      "Energy received each second",
+      "2.0 × 10<sup>−10</sup> J"
      ],
      [
-      "Specific heat",
-      "4.184 J/(g °C)"
-     ],
-     [
-      "Rise in temperature",
-      "60.0 °C"
+      "Bits received each second",
+      "1.0 × 10<sup>8</sup>"
      ]
     ]
    }
@@ -391,7 +387,7 @@
    "q": "What is the wavelength of the microwaves, in cm? (<i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
    "stimulus": "light-energy-s3",
    "why": {
-    "correct": "$\\lambda = \\frac{c}{\\nu} = \\frac{2.998 \\times 10^8\\ \\text{m/s}}{2.45 \\times 10^9\\ \\text{1/s}} = 0.122\\ \\text{m} = 12.2\\ \\text{cm}$."
+    "correct": "$\\lambda = \\frac{c}{\\nu} = \\frac{2.998 \\times 10^8\\ \\text{m/s}}{5.18 \\times 10^9\\ \\text{1/s}} = 0.0579\\ \\text{m} = 5.79\\ \\text{cm}$."
    },
    "numeric": {
     "from": {
@@ -402,7 +398,7 @@
        "fn": "div",
        "args": [
         299792458.0,
-        2450000000.0
+        5180000000.0
        ]
       }
      ]
@@ -416,7 +412,7 @@
        "fn": "div",
        "args": [
         299792458.0,
-        2450000000.0
+        5180000000.0
        ]
       },
       "why": "That is in meters. One meter is 100 cm."
@@ -435,14 +431,14 @@
    "q": "What is the energy of one microwave photon, in J? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s)",
    "stimulus": "light-energy-s3",
    "why": {
-    "correct": "$E = h\\nu = (6.626 \\times 10^{-34}\\ \\text{J s})(2.45 \\times 10^9\\ \\text{1/s}) = 1.62 \\times 10^{-24}\\ \\text{J}$."
+    "correct": "$E = h\\nu = (6.626 \\times 10^{-34}\\ \\text{J s})(5.18 \\times 10^9\\ \\text{1/s}) = 3.43 \\times 10^{-24}\\ \\text{J}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       6.62607015e-34,
-      2450000000.0
+      5180000000.0
      ]
     },
     "prob": false,
@@ -457,7 +453,7 @@
        "fn": "div",
        "args": [
         6.62607015e-34,
-        2450000000.0
+        5180000000.0
        ]
       },
       "why": "Multiply <i>h</i> by the frequency."
@@ -473,46 +469,45 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Write the setup for the number of microwave photons the soup must absorb. Use <i>h</i> = 6.626e-34 J·s (type 6.626e-34). Then give the number.",
+   "q": "Write the setup for the number of photons that carry one bit to the phone. Use <i>h</i> = 6.626e-34 J·s (type 6.626e-34). Then give the number.",
    "stimulus": "light-energy-s3",
    "why": {
-    "correct": "The soup needs $q = mc\\Delta T = 62800\\ \\text{J}$. $\\frac{62800\\ \\text{J}}{1.62 \\times 10^{-24}\\ \\text{J}} = 3.9 \\times 10^{28}$ photons. That is about 64,000 mol of them."
+    "correct": "Each bit brings $\\frac{2.0 \\times 10^{-10}\\ \\text{J}}{1.0 \\times 10^8} = 2.0 \\times 10^{-18}\\ \\text{J}$. One photon has $3.43 \\times 10^{-24}\\ \\text{J}$, so $\\frac{2.0 \\times 10^{-18}\\ \\text{J}}{3.43 \\times 10^{-24}\\ \\text{J}} = 5.8 \\times 10^5$ photons. Even a very faint signal is a crowd of photons."
    },
    "setup": {
-    "answer": "250 * 4.184 * 60.0 / (6.626e-34 * 2.45e9)",
+    "answer": "2.0e-10 / (1.0e8 * 6.626e-34 * 5.18e9)",
     "mistakes": [
      {
-      "expr": "250 * 4.184 * 60.0 * 6.626e-34 * 2.45e9",
-      "why": "Divide the total heat by the energy of one photon."
+      "expr": "2.0e-10 / (6.626e-34 * 5.18e9)",
+      "why": "That is the number of photons in one second. Share them among the 1.0 × 10<sup>8</sup> bits."
      },
      {
-      "expr": "250 * 4.184 * 80.0 / (6.626e-34 * 2.45e9)",
-      "why": "Use the change in temperature, 60.0 °C."
+      "expr": "2.0e-10 * 6.626e-34 * 5.18e9 / 1.0e8",
+      "why": "Divide the energy by the energy of one photon."
      }
     ],
     "then": {
      "from": {
       "fn": "div",
       "args": [
-       {
-        "fn": "heat",
-        "args": [
-         250,
-         4.184,
-         60
-        ]
-       },
+       2e-10,
        {
         "fn": "mul",
         "args": [
-         6.62607015e-34,
-         2450000000.0
+         100000000.0,
+         {
+          "fn": "mul",
+          "args": [
+           6.62607015e-34,
+           5180000000.0
+          ]
+         }
         ]
        }
       ]
      },
      "prob": false,
-     "rel": 0.02
+     "rel": 0.03
     }
    }
   },
