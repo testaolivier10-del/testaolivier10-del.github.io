@@ -1,0 +1,248 @@
+{
+ "id": "frq-rotation-flywheel-trainer",
+ "type": "problem",
+ "points": 9,
+ "title": "A flywheel for training legs",
+ "units": [
+  "rotation"
+ ],
+ "topics": [
+  "torque",
+  "moment-of-inertia",
+  "rotational-energy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A flywheel for training legs",
+  "invented": true,
+  "text": "Astronauts and athletes train with a flywheel in place of weights. A cord is wound on the shaft of a wheel. The athlete stands up and pulls the cord off the shaft, which spins the wheel. Then the wheel keeps turning, winds the cord back up and pulls the athlete down again. Ignore friction and the mass of the cord.",
+  "table": {
+   "caption": "A flywheel for training legs (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Radius of the shaft",
+     "0.0300 m"
+    ],
+    [
+     "Moment of inertia of wheel and shaft",
+     "0.0600 kg·m²"
+    ],
+    [
+     "Steady pull of the athlete",
+     "200 N"
+    ],
+    [
+     "Length of cord pulled off",
+     "0.600 m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the torque on the shaft and the angular acceleration of the wheel during the pull.",
+   "rubric": [
+    {
+     "point": "$\\tau = (0.0300\\text{ m})(200\\text{ N}) = 6.00\\text{ N·m}$.",
+     "accept": [
+      "uses the radius of the shaft as the lever arm"
+     ]
+    },
+    {
+     "point": "$\\alpha = \\frac{\\tau}{I} = 100\\text{ rad/s}^2$.",
+     "accept": [
+      "any value from 98 to 102 rad/s²"
+     ]
+    }
+   ],
+   "sample": "The cord leaves the shaft along its edge, so the lever arm is the radius: $\\tau = (0.0300\\text{ m})(200\\text{ N}) = 6.00\\text{ N·m}$. $\\alpha = \\frac{6.00\\text{ N·m}}{0.0600\\text{ kg·m}^2} = 100\\text{ rad/s}^2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.03,
+         200
+        ]
+       },
+       0.06
+      ]
+     },
+     "prob": false,
+     "unit": "rad/s²",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         200,
+         0.06
+        ]
+       },
+       "why": "Find the torque first: force times the radius of the shaft."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the angle through which the wheel turns during the pull, and its angular velocity at the end.",
+   "rubric": [
+    {
+     "point": "$\\Delta\\theta = \\frac{s}{r} = \\frac{0.600\\text{ m}}{0.0300\\text{ m}} = 20.0\\text{ rad}$.",
+     "accept": [
+      "3.18 revolutions"
+     ]
+    },
+    {
+     "point": "$\\omega = \\sqrt{2\\alpha\\,\\Delta\\theta} = 63.2\\text{ rad/s}$.",
+     "accept": [
+      "uses energy: Fd = ½Iω²",
+      "any value from 62 to 65 rad/s"
+     ]
+    }
+   ],
+   "sample": "$\\Delta\\theta = \\frac{0.600\\text{ m}}{0.0300\\text{ m}} = 20.0\\text{ rad}$. The wheel starts from rest: $\\omega^2 = 2\\alpha\\,\\Delta\\theta = 2(100\\text{ rad/s}^2)(20.0\\text{ rad})$, so $\\omega = 63.2\\text{ rad/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           100
+          ]
+         },
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "rad/s",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         4000,
+         1
+        ]
+       },
+       "why": "That is the square of the angular velocity."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Show in two ways that the wheel has 120 J of kinetic energy at the end of the pull.",
+   "rubric": [
+    {
+     "point": "Work of the pull: $(200\\text{ N})(0.600\\text{ m}) = 120\\text{ J}$, or $\\tau\\,\\Delta\\theta = 120\\text{ J}$.",
+     "accept": [
+      "work by the force or by the torque"
+     ]
+    },
+    {
+     "point": "$\\frac{1}{2}I\\omega^2 = \\frac{1}{2}(0.0600\\text{ kg·m}^2)(63.2\\text{ rad/s})^2 = 120\\text{ J}$.",
+     "accept": [
+      "uses the value of ω from part b"
+     ]
+    }
+   ],
+   "sample": "The work of the athlete is $Fd = (200\\text{ N})(0.600\\text{ m}) = 120\\text{ J}$. The wheel has $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}(0.0600\\text{ kg·m}^2)(63.2\\text{ rad/s})^2 = 120\\text{ J}$. They agree, since there is no friction."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The cord now winds up again. The athlete lets it go in freely for the first 0.300 m and then resists over the last 0.300 m until the wheel stops. Find the average force on the athlete while resisting.",
+   "rubric": [
+    {
+     "point": "The wheel must lose all 120 J in 0.300 m.",
+     "accept": [
+      "work-energy theorem named or used"
+     ]
+    },
+    {
+     "point": "$F = \\frac{120\\text{ J}}{0.300\\text{ m}} = 400\\text{ N}$.",
+     "accept": [
+      "any value from 390 to 410 N"
+     ]
+    }
+   ],
+   "sample": "While the cord runs in freely, the wheel keeps its 120 J. Then the pull of the athlete has to take out all of it over 0.300 m: $F = \\frac{120\\text{ J}}{0.300\\text{ m}} = 400\\text{ N}$, twice the force of the first pull.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       120,
+       0.3
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         120,
+         0.6
+        ]
+       },
+       "why": "The cord runs in freely for the first half. Just 0.300 m are left for the braking."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A lighter wheel with half the moment of inertia is fitted. The athlete again pulls with 200 N over 0.600 m. How do the kinetic energy and the angular velocity at the end change? Explain.",
+   "rubric": [
+    {
+     "point": "The kinetic energy is the same, 120 J, because force and distance are the same. The angular velocity is larger by √2, about 89 rad/s.",
+     "accept": [
+      "ω goes as 1/√I at a fixed energy"
+     ]
+    }
+   ],
+   "sample": "The work is still $(200\\text{ N})(0.600\\text{ m}) = 120\\text{ J}$, so the kinetic energy is the same. From $\\frac{1}{2}I\\omega^2 = 120\\text{ J}$, half the moment of inertia needs twice $\\omega^2$. So ω grows by $\\sqrt{2}$ to 89 rad/s. The pull also takes less time."
+  }
+ ]
+}
