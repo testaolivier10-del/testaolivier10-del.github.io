@@ -1,0 +1,843 @@
+{
+ "stimuli": {
+  "bond-enthalpy-length-s1": {
+   "kind": "quantitative",
+   "title": "Rocket fuel",
+   "text": "Hydrazine, H<sub>2</sub>N–NH<sub>2</sub>, has powered thrusters on spacecraft. One way to burn it: N<sub>2</sub>H<sub>4</sub>(g) + O<sub>2</sub>(g) → N<sub>2</sub>(g) + 2H<sub>2</sub>O(g).",
+   "source": "Average bond enthalpies from Cotton, Wilkinson and Gaus (1995); other tables differ by a few percent",
+   "table": {
+    "caption": "Average bond enthalpies",
+    "cols": [
+     "Bond",
+     "Enthalpy (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "N–N",
+      "160"
+     ],
+     [
+      "N–H",
+      "391"
+     ],
+     [
+      "O=O",
+      "498"
+     ],
+     [
+      "N≡N",
+      "946"
+     ],
+     [
+      "O–H",
+      "467"
+     ]
+    ]
+   }
+  },
+  "bond-enthalpy-length-s2": {
+   "kind": "quantitative",
+   "title": "One H swapped for a halogen",
+   "text": "In the gas state, CH<sub>4</sub> + X<sub>2</sub> → CH<sub>3</sub>X + HX, where X is a halogen. The C–H bond enthalpy is 416 kJ/mol.",
+   "source": "Average bond enthalpies from Cotton, Wilkinson and Gaus (1995); other tables differ by a few percent",
+   "table": {
+    "caption": "Average bond enthalpies (kJ/mol)",
+    "cols": [
+     "X",
+     "X–X",
+     "C–X",
+     "H–X"
+    ],
+    "rows": [
+     [
+      "F",
+      "158",
+      "485",
+      "566"
+     ],
+     [
+      "Cl",
+      "242",
+      "327",
+      "431"
+     ],
+     [
+      "Br",
+      "193",
+      "285",
+      "366"
+     ],
+     [
+      "I",
+      "151",
+      "213",
+      "299"
+     ]
+    ]
+   }
+  },
+  "bond-enthalpy-length-s3": {
+   "kind": "quantitative",
+   "title": "What is a bond to fluorine worth?",
+   "text": "You can run the calculation backward and find a bond enthalpy from a measured enthalpy of formation. Use N≡N 946, O=O 498 and F–F 158 kJ/mol.",
+   "source": "Standard enthalpies of formation, rounded; average bond enthalpies from Cotton, Wilkinson and Gaus (1995); other tables differ by a few percent",
+   "table": {
+    "caption": "Two fluorides",
+    "cols": [
+     "Reaction",
+     "Enthalpy of formation (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "½N<sub>2</sub>(g) + 3/2 F<sub>2</sub>(g) → NF<sub>3</sub>(g)",
+      "−132"
+     ],
+     [
+      "½O<sub>2</sub>(g) + F<sub>2</sub>(g) → OF<sub>2</sub>(g)",
+      "+25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-bond-enthalpy-length-1",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in kJ, does it take to break all the bonds in the reactants, for 1 mol of N<sub>2</sub>H<sub>4</sub>?",
+   "stimulus": "bond-enthalpy-length-s1",
+   "why": {
+    "correct": "One N–N, four N–H and one O=O: $160 + 4(391) + 498 = 2222\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      160,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        391
+       ]
+      },
+      498
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        160,
+        391,
+        498
+       ]
+      },
+      "why": "Hydrazine has four N–H bonds. Count each one."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        160,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          391
+         ]
+        }
+       ]
+      },
+      "why": "The bond in O<sub>2</sub> has to break as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-2",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate Δ<i>H</i> of the reaction, in kJ.",
+   "stimulus": "bond-enthalpy-length-s1",
+   "why": {
+    "correct": "Formed: one N≡N and four O–H: $946 + 4(467) = 2814$. $\\Delta H = 2222 - 2814 = -592\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2222,
+      {
+       "fn": "add",
+       "args": [
+        946,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          467
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 592,
+      "why": "Broken minus formed. More is released than is taken in, so the sign is negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2222,
+        {
+         "fn": "add",
+         "args": [
+          946,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            467
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Two water molecules have four O–H bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-3",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What contributes most to the large release of energy?",
+   "stimulus": "bond-enthalpy-length-s1",
+   "options": [
+    "The N–H bonds in the fuel are unusually weak and break easily",
+    "The very strong triple bond in N<sub>2</sub> replaces a weak N–N bond",
+    "The bond in O<sub>2</sub> releases 498 kJ/mol when it is broken",
+    "The O–H bonds that form are weaker than the N–H bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reactions that make N<sub>2</sub> are often very exothermic for this reason.",
+    "options": [
+     "391 kJ/mol is a strong bond. Breaking the four costs 1564 kJ.",
+     "Right: 946 against 160 kJ/mol.",
+     "Breaking a bond takes energy in.",
+     "They are stronger: 467 against 391."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-4",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From enthalpies of formation, Δ<i>H</i> is −579 kJ. By what percent is the size of the bond enthalpy estimate too large?",
+   "stimulus": "bond-enthalpy-length-s1",
+   "why": {
+    "correct": "$\\frac{592 - 579}{579} \\times 100 = 2.2\\%$. The estimate uses averages over many molecules, so a few percent is normal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          592,
+          579
+         ]
+        },
+        579
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the difference in kJ. Divide by 579 and multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-5",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate Δ<i>H</i>, in kJ/mol, for the reaction with chlorine.",
+   "stimulus": "bond-enthalpy-length-s2",
+   "why": {
+    "correct": "Broken: one C–H and one Cl–Cl, $416 + 242 = 658$. Formed: $327 + 431 = 758$. $658 - 758 = -100\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        416,
+        242
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        327,
+        431
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Broken minus formed gives a negative number here."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          416
+         ]
+        },
+        758
+       ]
+      },
+      "why": "Only one of the four C–H bonds breaks. The other three stay as they are."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-6",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With which halogen is the reaction endothermic?",
+   "stimulus": "bond-enthalpy-length-s2",
+   "options": [
+    "Bromine",
+    "Chlorine",
+    "Fluorine",
+    "Iodine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The bonds that iodine forms are weak. They do not repay the C–H bond.",
+    "options": [
+     "416 + 193 − 285 − 366 = −42 kJ/mol.",
+     "416 + 242 − 327 − 431 = −100 kJ/mol.",
+     "416 + 158 − 485 − 566 = −477 kJ/mol.",
+     "Right: 416 + 151 − 213 − 299 = +55 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-7",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bond in F<sub>2</sub> is weaker than the bond in Cl<sub>2</sub>, although fluorine atoms are smaller. What is the usual explanation?",
+   "stimulus": "bond-enthalpy-length-s2",
+   "options": [
+    "The two F atoms share one electron fewer than the two Cl atoms do",
+    "The lone pairs of the two F atoms are close together and repel",
+    "The two F atoms are less electronegative than the two Cl atoms are",
+    "The two F atoms carry like formal charges that push them apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shorter usually means stronger. F–F, O–O and N–N single bonds are the exceptions to remember.",
+    "options": [
+     "Both share one pair.",
+     "Right: in Cl<sub>2</sub> the atoms are farther apart, so the effect is smaller.",
+     "F is the most electronegative element.",
+     "Both formal charges are zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-8",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the average N–F bond enthalpy, in kJ/mol.",
+   "stimulus": "bond-enthalpy-length-s3",
+   "why": {
+    "correct": "Broken: $\\frac{946}{2} + 1.5(158) = 473 + 237 = 710$. $-132 = 710 - 3x$, so $x = \\frac{842}{3} = 281\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        473,
+        237,
+        132
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          710,
+          132
+         ]
+        },
+        3
+       ]
+      },
+      "why": "−132 = 710 − 3x gives 3x = 710 + 132."
+     },
+     {
+      "value": 842,
+      "why": "That is for three N–F bonds. Divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-9",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the average O–F bond enthalpy, in kJ/mol.",
+   "stimulus": "bond-enthalpy-length-s3",
+   "why": {
+    "correct": "Broken: $\\frac{498}{2} + 158 = 407$. $+25 = 407 - 2x$, so $x = \\frac{382}{2} = 191\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        407,
+        25
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          407,
+          25
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Here the enthalpy of formation is positive: 2x = 407 − 25."
+     },
+     {
+      "value": 382,
+      "why": "That is for two O–F bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-10",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the formation of OF<sub>2</sub> endothermic?",
+   "stimulus": "bond-enthalpy-length-s3",
+   "options": [
+    "The O–F bonds take in energy as they form",
+    "The bond in F<sub>2</sub> is strong and hard to break",
+    "The bonds formed are weaker in total than the bonds broken",
+    "The molecule OF<sub>2</sub> has fewer bonds than were broken"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the totals, not the count.",
+    "options": [
+     "Forming a bond releases energy.",
+     "158 kJ/mol makes it one of the weaker covalent bonds.",
+     "Right: 382 kJ are released and 407 kJ are taken in.",
+     "Per mole, 1.5 bonds break and 2 form. Strength matters, not number."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-11",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which process goes with the bond enthalpy of H–Br?",
+   "options": [
+    "HBr(g) → H(g) + Br(g)",
+    "HBr(g) → H<sup>+</sup>(g) + Br<sup>−</sup>(g)",
+    "HBr(g) → ½H<sub>2</sub>(g) + ½Br<sub>2</sub>(l)",
+    "H(g) + Br(g) → HBr(g)"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Break the bond and leave neutral atoms.",
+    "options": [
+     "Right: one bond is broken, and all species are gases.",
+     "That makes ions and costs far more energy.",
+     "New bonds form in this process.",
+     "That is the reverse and releases energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-12",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sunlight high in the atmosphere breaks C–Cl bonds (327 kJ/mol) in some old refrigerants. What is the longest wavelength, in nm, that carries enough energy in one photon? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole)",
+   "why": {
+    "correct": "One bond needs $\\frac{3.27 \\times 10^5}{6.022 \\times 10^{23}} = 5.43 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{1.986 \\times 10^{-25}}{5.43 \\times 10^{-19}} = 3.66 \\times 10^{-7}\\ \\text{m} = 366\\ \\text{nm}$, in the ultraviolet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonKJ",
+       "args": [
+        1
+       ]
+      },
+      327
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonKJ",
+         "args": [
+          1
+         ]
+        },
+        0.327
+       ]
+      },
+      "why": "Convert kJ to J before you use <i>h</i> and <i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-13",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bonds are shorter than the C–O bond in methanol (143 pm)? Select all that apply.",
+   "options": [
+    "the C–C bond in ethane",
+    "the C–O bond in the formate ion",
+    "the bond in CO",
+    "the C–Cl bond in CH<sub>3</sub>Cl",
+    "the C–S bond in CH<sub>3</sub>SH"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Higher bond order and smaller atoms make a bond shorter.",
+    "options": [
+     "Not right: 154 pm. Carbon is larger than oxygen.",
+     "Right: its bond order is 1.5.",
+     "Right: its bond order is 3: 113 pm.",
+     "Not right: about 178 pm. Chlorine is in period 3.",
+     "Not right: about 182 pm. Sulfur is in period 3."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-14",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a calculation with bond enthalpies give an estimate and not an exact value? Select all that apply.",
+   "options": [
+    "Bonds that are not broken in the reaction have been left out of the sum",
+    "The bond enthalpies in tables are measured for solids and liquids",
+    "A C–H bond has a slightly different strength in each molecule, and tables list an average",
+    "The law of conservation of energy holds roughly for gas reactions"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Enthalpies of formation are better if you have them.",
+    "options": [
+     "Not right: they cancel, so leaving them out changes nothing.",
+     "Not right: they refer to the gas state.",
+     "Right: that is the main source of error.",
+     "Not right: it holds exactly."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-15",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Phosphorus forms P<sub>4</sub> molecules, in which each atom is bonded to the other three (six single bonds). Suppose nitrogen formed N<sub>4</sub> in the same way. Estimate Δ<i>H</i>, in kJ, for N<sub>4</sub>(g) → 2N<sub>2</sub>(g). N–N is 160 and N≡N 946 kJ/mol.",
+   "why": {
+    "correct": "Broken: $6(160) = 960$. Formed: $2(946) = 1892$. $\\Delta H = 960 - 1892 = -932\\ \\text{kJ}$. That is why nitrogen stays with N<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        160
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        946
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 932,
+      "why": "Broken minus formed. The triple bonds repay more than the single bonds cost."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          160
+         ]
+        },
+        946
+       ]
+      },
+      "why": "Two molecules of N<sub>2</sub> form, so two triple bonds count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-16",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list puts the bonds in order of rising length?",
+   "options": [
+    "C–C, C–N, C=N, C≡N",
+    "C≡N, C–N, C=N, C–C",
+    "C–N, C=N, C≡N, C–C",
+    "C≡N, C=N, C–N, C–C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bond order first, then the size of the atoms.",
+    "options": [
+     "That is falling length, from 154 down to 115 pm.",
+     "A double bond is shorter than a single bond between the same atoms.",
+     "More shared pairs make a bond shorter, not longer.",
+     "Right: 115, 127, 147 and 154 pm."
+    ]
+   }
+  },
+  {
+   "id": "gch-bond-enthalpy-length-17",
+   "unit": "chemical-bonding",
+   "topic": "bond-enthalpy-length",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Δ<i>H</i>, in kJ/mol, of H<sub>2</sub>C=CH<sub>2</sub>(g) + HCl(g) → CH<sub>3</sub>CH<sub>2</sub>Cl(g). Bonds broken: C=C 598, H–Cl 431. Bonds formed: C–C 346, C–H 416, C–Cl 327. Then give the number.",
+   "why": {
+    "correct": "Broken: 1029. Formed: 1089. $\\Delta H = 1029 - 1089 = -60\\ \\text{kJ/mol}$."
+   },
+   "setup": {
+    "answer": "(598 + 431) - (346 + 416 + 327)",
+    "mistakes": [
+     {
+      "expr": "(346 + 416 + 327) - (598 + 431)",
+      "why": "Bonds broken come first: broken minus formed."
+     },
+     {
+      "expr": "598 + 431 + 346 + 416 + 327",
+      "why": "Forming bonds releases energy, so subtract that part."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         598,
+         431
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         346,
+         416,
+         327
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02,
+     "units": [
+      "kJ/mole"
+     ]
+    }
+   }
+  }
+ ]
+}

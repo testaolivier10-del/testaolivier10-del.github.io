@@ -1,0 +1,207 @@
+{
+ "id": "frq-chemical-bonding-carbonyl-sulfide",
+ "type": "problem",
+ "points": 10,
+ "title": "Carbonyl sulfide in the air",
+ "units": [
+  "chemical-bonding"
+ ],
+ "topics": [
+  "bond-enthalpy-length",
+  "lewis-structures",
+  "resonance-formal-charge",
+  "covalent-electronegativity"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gas from the sea",
+  "source": "Measured bond lengths of OCS; average bond enthalpies from Cotton, Wilkinson and Gaus (1995)",
+  "text": "Carbonyl sulfide, OCS, is the most abundant sulfur gas in the lower atmosphere. Much of it comes from the oceans. The atoms are joined in the order O–C–S. In the molecule the C–O length is 116 pm and the C–S length is 156 pm.",
+  "table": {
+   "caption": "Reference values",
+   "cols": [
+    "Bond",
+    "Length (pm)",
+    "Average bond enthalpy (kJ/mol)"
+   ],
+   "rows": [
+    [
+     "C–O",
+     "143",
+     "358"
+    ],
+    [
+     "C=O in CO<sub>2</sub>",
+     "116",
+     "803"
+    ],
+    [
+     "C≡O",
+     "113",
+     "1073"
+    ],
+    [
+     "C–S",
+     "181",
+     "272"
+    ],
+    [
+     "O–H",
+     "94",
+     "467"
+    ],
+    [
+     "S–H",
+     "132",
+     "347"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Count the valence electrons of OCS and describe its best Lewis structure: the bonds and the lone pairs on each atom.",
+   "rubric": [
+    {
+     "point": "Counts 16 valence electrons.",
+     "accept": [
+      "6 + 4 + 6 = 16"
+     ]
+    },
+    {
+     "point": "O=C=S, with two lone pairs on O, two on S and none on C.",
+     "accept": [
+      "two double bonds, four lone pairs in all"
+     ]
+    }
+   ],
+   "sample": "O and S each bring 6 and C brings 4: 16 electrons. Two double bonds use 8. The other 8 are four lone pairs, two on O and two on S. Every atom has eight electrons."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Another structure has a single C–S bond and a triple C–O bond. Find the formal charge on each atom in it, and explain why it contributes less than your structure in part a.",
+   "rubric": [
+    {
+     "point": "S has −1: 6 − 6 − 1.",
+     "accept": [
+      "S −1"
+     ]
+    },
+    {
+     "point": "O has +1 (6 − 2 − 3) and C has 0.",
+     "accept": [
+      "O +1, C 0"
+     ]
+    },
+    {
+     "point": "It counts less, because the first structure has zeros everywhere, and this one puts +1 on the most electronegative atom.",
+     "accept": [
+      "formal charges farther from zero",
+      "positive charge on oxygen"
+     ]
+    }
+   ],
+   "sample": "Sulfur has three lone pairs and one line: 6 − 6 − 1 = −1. Oxygen has one lone pair and three lines: 6 − 2 − 3 = +1. Carbon has four lines: 0. In O=C=S all formal charges are zero. Here oxygen, which is the most electronegative atom, has a positive charge. So this structure contributes less."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Do the measured bond lengths support your structure? Use the table.",
+   "rubric": [
+    {
+     "point": "The C–O length of 116 pm equals that of the double bond in CO<sub>2</sub>.",
+     "accept": [
+      "matches C=O, not 143 pm"
+     ]
+    },
+    {
+     "point": "The C–S length of 156 pm is much shorter than a single bond of 181 pm, so it has multiple bond character.",
+     "accept": [
+      "shorter than C–S, so a double bond"
+     ]
+    }
+   ],
+   "sample": "Yes. The C–O bond is as long as the double bond in CO<sub>2</sub> and much shorter than a single bond. The C–S bond is 25 pm shorter than a C–S single bond, as you expect for a double bond."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "OCS reacts slowly with water: OCS(g) + H<sub>2</sub>O(g) → CO<sub>2</sub>(g) + H<sub>2</sub>S(g), with an enthalpy change of −30 kJ/mol. Use the table to find the bond enthalpy of the C=S bond, in kJ/mol.",
+   "rubric": [
+    {
+     "point": "Bonds broken: C=S, one C=O and two O–H, which is <i>x</i> + 1737.",
+     "accept": [
+      "x + 803 + 934"
+     ]
+    },
+    {
+     "point": "Bonds formed: two C=O and two S–H, 2300.",
+     "accept": [
+      "1606 + 694"
+     ]
+    },
+    {
+     "point": "−30 = <i>x</i> + 1737 − 2300, so <i>x</i> = 533 kJ/mol.",
+     "accept": [
+      "530 kJ/mol"
+     ]
+    }
+   ],
+   "sample": "Broken: $x + 803 + 2(467) = x + 1737$. Formed: $2(803) + 2(347) = 2300$. $-30 = x + 1737 - 2300$, so $x = 533\\ \\text{kJ/mol}$. That is almost twice the value for a C–S single bond.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         2300,
+         1737
+        ]
+       },
+       30
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "kJ/mol",
+     "units": [
+      "kJ/mole"
+     ],
+     "mistakes": [
+      {
+       "value": 593,
+       "why": "Solve −30 = x − 563 for x. The −30 lowers the result."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           2300,
+           934
+          ]
+         },
+         30
+        ]
+       },
+       "why": "The C=O bond of OCS is on the left side as well. Count it as broken, or leave it out on both sides."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
