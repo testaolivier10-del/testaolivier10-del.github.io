@@ -1,0 +1,633 @@
+{
+ "stimuli": {
+  "effusion-real-gases-s1": {
+   "kind": "quantitative",
+   "title": "Racing through a pinhole",
+   "text": "A chemist lets 40.0 mL of each gas escape through the same tiny hole into a vacuum, at the same temperature and pressure, and times it.",
+   "invented": true,
+   "table": {
+    "caption": "Time for 40.0 mL to escape (invented data for practice)",
+    "cols": [
+     "Gas",
+     "Time (s)"
+    ],
+    "rows": [
+     [
+      "N<sub>2</sub> (28.01 g/mol)",
+      "52.0"
+     ],
+     [
+      "Gas U",
+      "82.7"
+     ],
+     [
+      "Gas V",
+      "39.4"
+     ]
+    ]
+   }
+  },
+  "effusion-real-gases-s2": {
+   "kind": "quantitative",
+   "title": "How far from ideal?",
+   "text": "The graph shows <i>PV</i>/<i>nRT</i> for three gases at 300 K. For an ideal gas it is 1 at every pressure.",
+   "invented": true,
+   "figure": "effusion-real-gases-compressibility"
+  },
+  "effusion-real-gases-s3": {
+   "kind": "quantitative",
+   "title": "One mole of CO<sub>2</sub>, squeezed",
+   "text": "A steel bottle of 0.500 L holds 1.00 mol of CO<sub>2</sub> at 320 K. For CO<sub>2</sub>, <i>a</i> = 3.592 L²·atm/mol² and <i>b</i> = 0.04267 L/mol. The van der Waals equation is $P = \\frac{nRT}{V - nb} - \\frac{an^2}{V^2}$.",
+   "invented": true,
+   "table": {
+    "caption": "The bottle (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>n</i>",
+      "1.00 mol"
+     ],
+     [
+      "<i>V</i>",
+      "0.500 L"
+     ],
+     [
+      "<i>T</i>",
+      "320 K"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-effusion-real-gases-1",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Under which conditions is a gas closest to ideal?",
+   "options": [
+    "Low pressure and high temperature",
+    "High pressure and low temperature",
+    "Low pressure and low temperature",
+    "High pressure and high temperature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Far apart and fast: then their size and their attractions hardly matter.",
+    "options": [
+     "Right: the particles are far apart and move too fast to hold each other.",
+     "That is when it is farthest from ideal, and close to turning into a liquid.",
+     "The low pressure helps, but slow particles feel each other's pull more.",
+     "The heat helps, but squeezed particles take up a real share of the room."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-2",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as fast does N<sub>2</sub> escape as gas U?",
+   "stimulus": "effusion-real-gases-s1",
+   "why": {
+    "correct": "The same volume in less time is a higher rate: $\\frac{82.7 \\text{ s}}{52.0 \\text{ s}} = 1.59$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      82.7,
+      52
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.629,
+      "why": "That is the rate of U compared with N<sub>2</sub>. The gas that takes less time is faster."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-3",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the molar mass of gas U?",
+   "stimulus": "effusion-real-gases-s1",
+   "why": {
+    "correct": "The rate goes as 1/√<i>M</i>, so the time goes as √<i>M</i>: $M = 28.01 \\text{ g/mol} \\times \\frac{82.7}{52.0} \\times \\frac{82.7}{52.0} = 70.8 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      28.014,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          82.7,
+          52
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 1.4,
+    "mistakes": [
+     {
+      "value": 44.5,
+      "why": "Square the ratio of the times."
+     },
+     {
+      "value": 11.07,
+      "why": "Gas U is slower than N<sub>2</sub>, so it must be heavier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-4",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gas could V be?",
+   "stimulus": "effusion-real-gases-s1",
+   "options": [
+    "He, 4.0 g/mol",
+    "Ne, 20.2 g/mol",
+    "CH<sub>4</sub>, 16.0 g/mol",
+    "O<sub>2</sub>, 32.0 g/mol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gas V is faster than N<sub>2</sub>, so it is lighter. The square of the ratio of the times gives its molar mass.",
+    "options": [
+     "It would take just 19.7 s.",
+     "It would take $52.0 \\text{ s} \\times \\sqrt{\\frac{20.2}{28.0}} = 44.2 \\text{ s}$.",
+     "Right: $28.01 \\times \\frac{39.4}{52.0} \\times \\frac{39.4}{52.0} = 16.1$ g/mol.",
+     "It is heavier than N<sub>2</sub>, so it would take longer than 52.0 s."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-5",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 100 atm, which gas is farthest from ideal?",
+   "stimulus": "effusion-real-gases-s2",
+   "options": [
+    "He",
+    "N<sub>2</sub>",
+    "CH<sub>4</sub>",
+    "The three are equally far"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the largest gap between a curve and the dashed line.",
+    "options": [
+     "It is less than 10% above 1.",
+     "It is just below 1.",
+     "Right: it is about 20% below 1.",
+     "Read the three curves above 100 on the pressure axis."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-6",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the curve for CH<sub>4</sub> dip below 1?",
+   "stimulus": "effusion-real-gases-s2",
+   "options": [
+    "The gas cools down as the pressure is raised",
+    "Attractions pull the molecules together",
+    "The molecules take up a share of the volume",
+    "Some of the molecules break apart at high pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below 1, attractions win. Above 1, the size of the particles wins.",
+    "options": [
+     "The whole graph is for 300 K.",
+     "Right: the gas takes up less room, or pushes less, than the ideal law says.",
+     "That pushes <i>PV</i>/<i>nRT</i> above 1.",
+     "The number of moles does not change."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-7",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Helium shows no dip at 300 K. What does that say?",
+   "stimulus": "effusion-real-gases-s2",
+   "options": [
+    "Its atoms move too slowly to feel a pull",
+    "Its atoms attract each other very weakly",
+    "Its atoms are too small to take up any room",
+    "Its atoms attract each other very strongly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tiny atom with two electrons has almost no pull on its neighbors.",
+    "options": [
+     "They are the fastest of the three.",
+     "Right: what is left is the effect of their size, which pushes the curve up.",
+     "Then the curve would stay flat at 1. It rises.",
+     "That would give a deep dip."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-8",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What pressure, in atm, does the ideal gas law give? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "effusion-real-gases-s3",
+   "why": {
+    "correct": "$P = \\frac{1.00 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 320 \\text{ K}}{0.500 \\text{ L}} = 52.5 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasP",
+     "args": [
+      1,
+      320,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 13.1,
+      "why": "Divide by the volume. You multiplied by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-9",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What pressure, in atm, does the van der Waals equation give?",
+   "stimulus": "effusion-real-gases-s3",
+   "why": {
+    "correct": "First part: $\\frac{1.00 \\times 0.08206 \\times 320}{0.500 - 0.0427} = 57.4 \\text{ atm}$. Second part: $\\frac{3.592}{0.500 \\times 0.500} = 14.4 \\text{ atm}$. The difference is 43.0 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "vdwP",
+     "args": [
+      1,
+      320,
+      0.5,
+      3.592,
+      0.04267
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "value": 57.4,
+      "why": "Subtract the second part, for the attractions."
+     },
+     {
+      "value": 38.1,
+      "why": "The volume correction goes in the bottom of the first part: 0.500 − 0.0427."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-10",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which effect is larger in this bottle?",
+   "stimulus": "effusion-real-gases-s3",
+   "options": [
+    "The size of the molecules, as the bottle is small",
+    "Neither, as the two effects cancel here",
+    "The temperature, as 320 K is above room temperature",
+    "The attractions, as the pressure is below 52.5 atm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the final pressure with the ideal one. Lower means that attractions win.",
+    "options": [
+     "It adds 4.9 atm, less than the attractions take away.",
+     "The result is 18% below the ideal value.",
+     "Both equations use the same temperature.",
+     "Right: they take away 14.4 atm, and the size of the molecules adds back 4.9 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-11",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as fast does helium (4.003 g/mol) effuse as SF<sub>6</sub> (146.1 g/mol) at the same temperature and pressure?",
+   "why": {
+    "correct": "$\\sqrt{\\frac{146.1}{4.003}} = 6.04$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effusion",
+     "args": [
+      4.0026,
+      146.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 36.5,
+      "why": "Take the square root of the ratio of the molar masses."
+     },
+     {
+      "value": 0.166,
+      "why": "Helium is lighter, so it is faster. Turn the ratio over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-12",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A balloon loses a tenth of its helium in 3.0 h by effusion through tiny pores. How long would the same balloon take to lose a tenth of its gas if it held CO<sub>2</sub> at the same pressure? Give the answer in hours.",
+   "why": {
+    "correct": "CO<sub>2</sub> is slower by $\\sqrt{\\frac{44.01}{4.003}} = 3.32$ times, so it takes 3.32 times as long: $3.0 \\text{ h} \\times 3.32 = 9.9 \\text{ h}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "effusion",
+       "args": [
+        4.0026,
+        44.009
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.905,
+      "why": "CO<sub>2</sub> is heavier, so it leaves more slowly and takes longer."
+     },
+     {
+      "value": 33,
+      "why": "Take the square root of the ratio of the molar masses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-13",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An unknown gas effuses 0.750 times as fast as O<sub>2</sub> (32.00 g/mol) at the same temperature and pressure. Write the setup for its molar mass. Then give the number.",
+   "why": {
+    "correct": "$\\frac{\\text{rate}}{\\text{rate of O}_2} = \\sqrt{\\frac{32.00}{M}} = 0.750$, so $M = \\frac{32.00 \\text{ g/mol}}{0.750 \\times 0.750} = 56.9 \\text{ g/mol}$."
+   },
+   "setup": {
+    "answer": "32.00 g/mol / 0.750^2",
+    "mistakes": [
+     {
+      "expr": "32.00 * 0.750^2",
+      "why": "A slower gas is heavier, so the answer must be above 32.00."
+     },
+     {
+      "expr": "32.00 * (1 / 0.750)",
+      "why": "Square the ratio of the rates."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       31.998,
+       {
+        "fn": "pow",
+        "args": [
+         0.75,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g/mol",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-14",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tank holds equal moles of H<sub>2</sub> (2.016 g/mol) and CO<sub>2</sub> (44.01 g/mol). A little gas effuses through a pinhole. What percent of the molecules that get out first are H<sub>2</sub>?",
+   "why": {
+    "correct": "H<sub>2</sub> leaves $\\sqrt{\\frac{44.01}{2.016}} = 4.67$ times as fast. So of each 5.67 molecules, 4.67 are H<sub>2</sub>: $\\frac{4.67}{5.67} \\times 100 \\% = 82.4 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "effusion",
+       "args": [
+        2.016,
+        44.009
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "effusion",
+         "args": [
+          2.016,
+          44.009
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 95.6,
+      "why": "Take the square root of the ratio of the molar masses first."
+     },
+     {
+      "value": 50,
+      "why": "That is the share in the tank. The faster gas takes a larger share of what gets out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-15",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the van der Waals equation, what does the constant <i>b</i> correct for?",
+   "options": [
+    "The loss of energy in each collision",
+    "The spread of speeds in the gas",
+    "The pull between neighboring particles",
+    "The room that the particles take up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>b</i> has the unit L/mol: a volume for each mole of particles.",
+    "options": [
+     "Collisions are still taken as elastic.",
+     "The temperature takes care of that.",
+     "That is the constant <i>a</i>.",
+     "Right: the free room is <i>V</i> − <i>nb</i>."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-16",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sulfur dioxide is cooled at a fixed pressure of 1 atm, from 200 °C down to 0 °C. How does it behave?",
+   "options": [
+    "It gets closer to ideal as it cools",
+    "It stays just as ideal, since the pressure is fixed",
+    "It becomes ideal at 0 °C, which is standard",
+    "It drifts away from ideal as it cools"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High temperature and low pressure favor ideal behavior. Cooling takes the first one away.",
+    "options": [
+     "Cooling slows the molecules and brings them closer together. Both work against ideal behavior.",
+     "Temperature matters as well as pressure.",
+     "Nothing special happens to a gas at 0 °C.",
+     "Right: the molecules slow down, so their attractions matter more. At −10 °C it turns into a liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-effusion-real-gases-17",
+   "unit": "gases",
+   "topic": "effusion-real-gases",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gases would you expect to be farther from ideal than N<sub>2</sub> at 20 atm and 300 K? The van der Waals <i>a</i> values, in L²·atm/mol², are: N<sub>2</sub> 1.39, He 0.034, NH<sub>3</sub> 4.17, Cl<sub>2</sub> 6.49, Ne 0.21. Select all that apply.",
+   "options": [
+    "He",
+    "Ne",
+    "NH<sub>3</sub>",
+    "Cl<sub>2</sub>"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A larger <i>a</i> means stronger attractions. At moderate pressures these matter most.",
+    "options": [
+     "Its attractions are far weaker than those of N<sub>2</sub>.",
+     "Its attractions are weaker than those of N<sub>2</sub>.",
+     "Right: its <i>a</i> is three times as large.",
+     "Right: it has the largest <i>a</i> of the five."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+<p>A helium balloon sags overnight. A balloon full of air stays firm for days. Both have the same rubber, with the same tiny pores. The difference is how fast the particles inside are moving, and you can work out by how much.</p>
+
+<h2>Escaping through a pinhole</h2>
+
+<p>When gas particles pass one by one through a tiny hole into empty space, it is called <b>effusion</b>. When one gas spreads through another, such as perfume through air, it is <b>diffusion</b>. In both, lighter particles are quicker.</p>
+
+<figure id="fig-usion-real-gases-pinhole" data-fig="effusion-real-gases-pinhole"><figcaption>Helium moves about three times as fast as argon, so it leaves about three times as fast.</figcaption></figure>
+
+<p>At one temperature, all gases have the same average kinetic energy. So speed goes as one over the square root of the molar mass. A faster particle reaches the hole more often. That gives <b>Graham's law</b>:</p>
+
+<p>$$\frac{\text{rate}_1}{\text{rate}_2} = \sqrt{\frac{M_2}{M_1}}$$</p>
+
+<p>Watch the order: the molar mass of gas 1 is on the bottom. A simple check is that the lighter gas has the higher rate.</p>
+
+<p>If you measure times and not rates, turn it around. The gas that takes twice as long has half the rate.</p>
+
+<div class="worked">
+<p><b>Worked problem: a leak test.</b> Factories test sealed parts with helium. How much faster does helium (4.003 g/mol) leak through a tiny hole than nitrogen (28.01 g/mol)?</p>
+<p><b>1. Set it up.</b> Helium is gas 1.</p>
+<p><b>2. Solve.</b> $\sqrt{\frac{28.01}{4.003}} = 2.65$</p>
+<p><b>3. Read it.</b> Helium leaks 2.65 times as fast. It is also rare in air, so a detector can pick it out.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: an unknown gas.</b> A gas takes 1.33 times as long as O<sub>2</sub> (32.00 g/mol) to effuse. What is its molar mass?</p>
+<p><b>1. Which way?.</b> It is slower than O<sub>2</sub>, so it is heavier.</p>
+<p><b>2. Times.</b> The time goes as √<i>M</i>, so <i>M</i>/32.00 = 1.33².</p>
+<p><b>3. Solve.</b> $M = 32.00 \text{ g/mol} \times 1.33 \times 1.33 = 56.6 \text{ g/mol}$. That is close to C<sub>4</sub>H<sub>8</sub>, 56.1 g/mol.</p>
+</div>
+
+<p>Graham's law is exact for effusion. For diffusion in air it is only a rough guide, because the particles keep bumping into others.</p>
+
+<h2>Real gases</h2>
+
+<p>The ideal model says two things that are not quite true: that particles have no volume, and that they do not attract each other. A <b>real gas</b> has particles that do both. Near 1 atm and room temperature the error is usually about 1% or less. It grows when the particles are close together or slow.</p>
+
+<ul>
+<li><b>High pressure</b> pushes the particles close together.</li>
+<li><b>Low temperature</b> makes them slow, so that small attractions have time to act.</li>
+</ul>
+
+<p>If you go far enough, the gas turns into a liquid, which the ideal gas law cannot describe at all.</p>
+
+<h2>Which way is it off?</h2>
+
+<p>The <b>compressibility factor</b>, <i>PV</i>/<i>nRT</i>, is 1 for an ideal gas.</p>
+
+<figure id="fig-al-gases-compressibility" data-fig="effusion-real-gases-compressibility"><figcaption>Curves from the van der Waals equation at 300 K. Measured curves have the same shapes. The numbers differ, most of all for helium, whose true curve rises about half as steeply.</figcaption></figure>
+
+<table class="compare">
+<thead><tr><th>Effect</th><th>What it does</th><th><i>PV</i>/<i>nRT</i></th></tr></thead>
+<tbody>
+<tr><th>Attractions between particles</th><td>They pull a particle back as it heads for the wall, so it hits less hard. The pressure is lower.</td><td>Below 1</td></tr>
+<tr><th>Volume of the particles</th><td>There is less free room to move in, so walls are hit more often. The pressure is higher.</td><td>Above 1</td></tr>
+</tbody>
+</table>
+
+<p>At moderate pressures the attractions usually win, so the curves dip. At very high pressures the particles are packed so closely that their volume wins, and every curve ends up above 1. Helium and hydrogen attract so weakly that at room temperature they have no dip at all.</p>
+
+<h2>The van der Waals equation</h2>
+
+<p>Johannes van der Waals fixed the ideal gas law with two corrections:</p>
+
+<p>$$P = \frac{nRT}{V - nb} - \frac{an^2}{V^2}$$</p>
+
+<p>The constant <i>b</i> is the volume that a mole of particles takes away from the free room. The constant <i>a</i> measures how strongly they attract each other. Each gas has its own pair, found by experiment.</p>
+
+<table class="compare">
+<thead><tr><th>Gas</th><th><i>a</i> (L²·atm/mol²)</th><th><i>b</i> (L/mol)</th></tr></thead>
+<tbody>
+<tr><th>He</th><td>0.0341</td><td>0.0237</td></tr>
+<tr><th>N<sub>2</sub></th><td>1.390</td><td>0.0391</td></tr>
+<tr><th>CH<sub>4</sub></th><td>2.253</td><td>0.0428</td></tr>
+<tr><th>CO<sub>2</sub></th><td>3.592</td><td>0.0427</td></tr>
+<tr><th>NH<sub>3</sub></th><td>4.170</td><td>0.0371</td></tr>
+</tbody>
+</table>
+
+<div class="worked">
+<p><b>Worked problem: ammonia in a small tank.</b> 2.00 mol of NH<sub>3</sub> is in a 3.00 L tank at 300 K. Compare the ideal pressure with the van der Waals pressure.</p>
+<p><b>1. Ideal.</b> $P = \frac{2.00 \text{ mol} \times 0.08206 \text{ L·atm/(mol·K)} \times 300 \text{ K}}{3.00 \text{ L}} = 16.4 \text{ atm}$</p>
+<p><b>2. Volume part.</b> <i>nb</i> is 2.00 × 0.0371 = 0.0742 L, so $\frac{2.00 \times 0.08206 \times 300}{3.00 - 0.0742} = 16.8 \text{ atm}$.</p>
+<p><b>3. Attraction part.</b> $\frac{4.170 \times 2.00 \times 2.00}{3.00 \times 3.00} = 1.85 \text{ atm}$</p>
+<p><b>4. Real pressure.</b> $16.8 \text{ atm} - 1.85 \text{ atm} = 15.0 \text{ atm}$</p>
+<p><b>5. Read it.</b> The ideal law is about 10% too high. Attractions win here.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Turning Graham's ratio over.</b> The lighter gas must come out faster.</li>
+<li><b>Leaving out the square root.</b> Sixteen times the mass is four times slower.</li>
+<li><b>Mixing up times and rates.</b> A longer time is a slower rate.</li>
+<li><b>Swapping <i>a</i> and <i>b</i>.</b> <i>a</i> is for attractions, and <i>b</i> is for bulk.</li>
+<li><b>Thinking that some gases are ideal.</b> None is. Some are close under the conditions you use.</li>
+</ul>

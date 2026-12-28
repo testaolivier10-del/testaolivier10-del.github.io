@@ -1,0 +1,272 @@
+{
+ "id": "frq-gas-density-stoichiometry-oxygen-on-mars",
+ "type": "problem",
+ "points": 10,
+ "title": "Making oxygen on Mars",
+ "units": [
+  "gases"
+ ],
+ "topics": [
+  "ideal-gas-law",
+  "gas-density-stoichiometry",
+  "partial-pressures",
+  "effusion-real-gases"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A machine called MOXIE",
+  "source": "NASA, MOXIE on the Perseverance rover (best run: 12 g of oxygen in one hour, 2023). Mars air is given with typical rounded values.",
+  "text": "A machine on a Mars rover made oxygen from the thin Martian air. The overall reaction is `2 CO2(g) -> 2 CO(g) + O2(g)`. In its best hour it made 12.0 g of `O2`. Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+  "table": {
+   "caption": "The air of Mars, typical values",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Pressure",
+     "0.0060 atm"
+    ],
+    [
+     "Temperature",
+     "210 K"
+    ],
+    [
+     "`CO2`, percent by moles",
+     "95%"
+    ],
+    [
+     "Molar masses (g/mol)",
+     "`CO2` 44.01, `O2` 32.00"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Treat the air of Mars as pure CO<sub>2</sub>. What is its density, in g/L?",
+   "rubric": [
+    {
+     "point": "Uses <i>d</i> = <i>PM</i>/<i>RT</i>, or finds the moles in 1 L and multiplies by <i>M</i>.",
+     "accept": [
+      "any correct setup"
+     ]
+    },
+    {
+     "point": "0.0153 g/L",
+     "accept": [
+      "0.015 g/L"
+     ]
+    }
+   ],
+   "sample": "$d = \\frac{0.0060 \\text{ atm} \\times 44.01 \\text{ g/mol}}{0.08206 \\text{ L·atm/(mol·K)} \\times 210 \\text{ K}} = 0.0153 \\text{ g/L}$. That is nearly 80 times less than air on Earth.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.006,
+         44.009
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.082057,
+         210
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g/L",
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "value": 0.011,
+       "why": "The temperature is 210 K. 22.4 L/mol works only at 0 °C and 1 atm."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What mass of CO<sub>2</sub> has to react to make 12.0 g of O<sub>2</sub>?",
+   "rubric": [
+    {
+     "point": "12.0 g of O<sub>2</sub> is 0.375 mol, which takes 0.750 mol of CO<sub>2</sub>.",
+     "accept": [
+      "uses the 2 to 1 ratio"
+     ]
+    },
+    {
+     "point": "33.0 g",
+     "accept": [
+      "33 g"
+     ]
+    }
+   ],
+   "sample": "$\\frac{12.0 \\text{ g}}{32.00 \\text{ g/mol}} = 0.375 \\text{ mol O}_{2}$. Two CO<sub>2</sub> make one O<sub>2</sub>: $0.375 \\text{ mol} \\times 2 \\times 44.01 \\text{ g/mol} = 33.0 \\text{ g}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "grams",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "moles",
+          "args": [
+           12,
+           "O2"
+          ]
+         }
+        ]
+       },
+       "CO2"
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 16.5,
+       "why": "Two CO<sub>2</sub> react for each O<sub>2</sub> that forms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "What volume of Martian air holds that much CO<sub>2</sub>? Use the 95%.",
+   "rubric": [
+    {
+     "point": "The partial pressure of CO<sub>2</sub> is 0.0057 atm.",
+     "accept": [
+      "0.95 × 0.0060, or finds total moles 0.789"
+     ]
+    },
+    {
+     "point": "Uses 0.750 mol, 210 K and that pressure in <i>V</i> = <i>nRT</i>/<i>P</i>.",
+     "accept": [
+      "a correct setup"
+     ]
+    },
+    {
+     "point": "About 2270 L.",
+     "accept": [
+      "2.3 × 10^3 L"
+     ]
+    }
+   ],
+   "sample": "$0.95 \\times 0.0060 \\text{ atm} = 0.0057 \\text{ atm}$ is the partial pressure of CO<sub>2</sub>. $V = \\frac{0.750 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 210 \\text{ K}}{0.0057 \\text{ atm}} = 2270 \\text{ L}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "gasV",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "moles",
+          "args": [
+           12,
+           "O2"
+          ]
+         }
+        ]
+       },
+       210,
+       0.0057
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 2154,
+       "why": "That is for pure CO<sub>2</sub>. It is 95% of the air, so its partial pressure is 0.0057 atm."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The 12.0 g of O<sub>2</sub> is pumped into a 0.500 L tank at 250 K. Find the pressure from the ideal gas law. Then say, with a reason, whether a real tank would be far from this value.",
+   "rubric": [
+    {
+     "point": "<i>P</i> = 15.4 atm",
+     "accept": [
+      "15 atm"
+     ]
+    },
+    {
+     "point": "The error is small, a few percent at most.",
+     "accept": [
+      "close to ideal"
+     ]
+    },
+    {
+     "point": "Reason: at 15 atm the molecules are still far apart, and 250 K is far above the temperature at which O<sub>2</sub> turns into a liquid.",
+     "accept": [
+      "weak attractions in O<sub>2</sub>, or low share of volume taken by the molecules"
+     ]
+    }
+   ],
+   "sample": "$P = \\frac{0.375 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 250 \\text{ K}}{0.500 \\text{ L}} = 15.4 \\text{ atm}$. A real tank would be close to this, within a few percent. The molecules are still far apart, and at 250 K O<sub>2</sub> molecules move too fast for their weak attractions to matter much.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "gasP",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         12,
+         "O2"
+        ]
+       },
+       250,
+       0.5
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 492,
+       "why": "Use moles of O<sub>2</sub>, not grams."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

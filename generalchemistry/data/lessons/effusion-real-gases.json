@@ -1,0 +1,68 @@
+{
+ "topic": "effusion-real-gases",
+ "hook": "A party balloon full of helium sags by the next day. The same balloon filled with air lasts for a week. The rubber has pores far too small to see, and helium atoms are quick to find them.",
+ "prereq": [
+  {
+   "q": "At the same temperature, which atoms have the higher rms speed?",
+   "options": [
+    "Helium",
+    "Argon",
+    "They are the same"
+   ],
+   "correct": 0,
+   "why": "The same average energy with less mass means more speed.",
+   "review": "kinetic-molecular-theory"
+  },
+  {
+   "q": "Which claim belongs to the model of an ideal gas?",
+   "options": [
+    "The particles do not attract each other",
+    "The particles have a large volume",
+    "The particles are at rest"
+   ],
+   "correct": 0,
+   "why": "This page is about what happens when that claim fails.",
+   "review": "kinetic-molecular-theory"
+  }
+ ],
+ "figure": {
+  "figure": "effusion-real-gases-pinhole",
+  "caption": "Both gases hit the wall at random. The lighter one is faster, so it hits the hole more often."
+ },
+ "chain": [
+  {
+   "cause": "Lighter particles are faster",
+   "effect": "they reach a tiny hole more often and effuse faster"
+  },
+  {
+   "cause": "Squeeze a gas",
+   "effect": "its particles take up a real share of the room, and <i>PV</i> is too high"
+  },
+  {
+   "cause": "Cool a gas",
+   "effect": "slow particles feel each other's pull, and <i>PV</i> is too low"
+  }
+ ],
+ "ideas": [
+  "<b>Graham:</b> $\\frac{\\text{rate}_1}{\\text{rate}_2} = \\sqrt{\\frac{M_2}{M_1}}$. The other gas goes on top.",
+  "Times go the other way: the slower gas takes longer.",
+  "Gases are most ideal at <b>low pressure</b> and <b>high temperature</b>.",
+  "<i>PV</i>/<i>nRT</i> below 1: attractions win. Above 1: the size of the particles wins.",
+  "Van der Waals: <i>a</i> is for attractions, <i>b</i> is for volume."
+ ],
+ "misconception": {
+  "wrong": "A gas that is four times as heavy effuses four times as slowly.",
+  "right": "It is two times as slow. The rate goes with the square root of the molar mass."
+ },
+ "check": [
+  "gch-effusion-real-gases-1",
+  "gch-effusion-real-gases-2",
+  "gch-effusion-real-gases-3",
+  "gch-effusion-real-gases-4",
+  "gch-effusion-real-gases-8",
+  "gch-effusion-real-gases-9",
+  "gch-effusion-real-gases-10",
+  "gch-effusion-real-gases-12"
+ ],
+ "summary": "Lighter gases escape through a pinhole faster, by the square root of the ratio of molar masses. Real gases drift away from <i>PV</i> = <i>nRT</i> when they are squeezed or cooled. Attractions make <i>PV</i> too small, and the size of the particles makes it too large."
+}
