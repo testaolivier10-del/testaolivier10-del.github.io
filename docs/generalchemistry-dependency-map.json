@@ -2305,6 +2305,15 @@
    ]
   },
   {
+   "id": "counting-prefix",
+   "term": "counting prefix",
+   "aliases": [
+    "counting prefixes"
+   ],
+   "taughtIn": "naming-ionic",
+   "dependsOn": []
+  },
+  {
    "id": "hydrate",
    "term": "hydrate",
    "aliases": [
@@ -2325,17 +2334,6 @@
    "dependsOn": [
     "molecule",
     "compound"
-   ]
-  },
-  {
-   "id": "counting-prefix",
-   "term": "counting prefix",
-   "aliases": [
-    "counting prefixes"
-   ],
-   "taughtIn": "naming-molecular-acids",
-   "dependsOn": [
-    "molecular-compound"
    ]
   },
   {
@@ -3990,6 +3988,44 @@
    "taughtIn": "atomic-ionic-size",
    "dependsOn": [
     "electron-configuration"
+   ]
+  },
+  {
+   "id": "ionization-energy",
+   "term": "ionization energy",
+   "aliases": [
+    "ionization energies",
+    "first ionization energy",
+    "first ionization energies",
+    "second ionization energy"
+   ],
+   "taughtIn": "ionization-electron-affinity",
+   "dependsOn": [
+    "effective-nuclear-charge"
+   ]
+  },
+  {
+   "id": "successive-ionization",
+   "term": "successive ionization energies",
+   "aliases": [
+    "successive ionization energy"
+   ],
+   "taughtIn": "ionization-electron-affinity",
+   "dependsOn": [
+    "ionization-energy",
+    "core-electron"
+   ]
+  },
+  {
+   "id": "electron-affinity",
+   "term": "electron affinity",
+   "aliases": [
+    "electron affinities"
+   ],
+   "taughtIn": "ionization-electron-affinity",
+   "dependsOn": [
+    "effective-nuclear-charge",
+    "enthalpy"
    ]
   }
  ],
