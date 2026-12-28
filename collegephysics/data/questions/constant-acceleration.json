@@ -423,10 +423,10 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "How many times as much runway does it need in the mountains?",
+   "q": "The plane lifts off at the same 52 m/s at both airports. How many times as much runway does it need in the mountains?",
    "stimulus": "constant-acceleration-s2",
    "why": {
-    "correct": "The liftoff speed is the same, so $\\Delta x = \\frac{v^2}{2a}$ is inversely proportional to <i>a</i>: $\\frac{2.6}{2.0} = 1.3$."
+    "correct": "The liftoff speed is the same, so $\\Delta x = \\frac{v^2}{2a}$ is inversely proportional to <i>a</i>: $\\frac{2.6}{2.0} = 1.3$. In real thin air a plane also needs a higher liftoff speed, so the true factor is larger still."
    },
    "numeric": {
     "from": {
@@ -835,119 +835,111 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A subway train starts from rest at 1.2 m/s² for 15 s, runs at steady speed for 40 s and then brakes evenly at −1.5 m/s² until it stops. How many meters lie between the two stations?",
+   "q": "Two subway stations are 1140 m apart. A train starts from rest at 1.2 m/s² until it reaches 18 m/s, and it later brakes evenly at −1.5 m/s² to stop at the second station. For how many seconds does it run at a steady 18 m/s in between?",
    "why": {
-    "correct": "It reaches 1.2 m/s² × 15 s = 18 m/s. The three parts are ½(1.2 m/s²)(15 s)<sup>2</sup> = 135 m, 18 m/s × 40 s = 720 m and $\\frac{(18\\ \\text{m/s})^2}{2(1.5\\ \\text{m/s}^2)} = 108\\ \\text{m}$. Together: 963 m."
+    "correct": "Speeding up takes $\\frac{(18\\ \\text{m/s})^2}{2(1.2\\ \\text{m/s}^2)} = 135\\ \\text{m}$ and braking takes $\\frac{(18\\ \\text{m/s})^2}{2(1.5\\ \\text{m/s}^2)} = 108\\ \\text{m}$. That leaves 1140 m − 135 m − 108 m = 897 m at steady speed: $\\frac{897\\ \\text{m}}{18\\ \\text{m/s}} = 50\\ \\text{s}$."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "div",
      "args": [
       {
-       "fn": "add",
+       "fn": "sub",
        "args": [
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
+          1140,
           {
-           "fn": "mul",
+           "fn": "div",
            "args": [
-            0.5,
-            1.2
-           ]
-          },
-          {
-           "fn": "pow",
-           "args": [
-            15,
-            2
+            {
+             "fn": "pow",
+             "args": [
+              18,
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              1.2
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
+          {
+           "fn": "pow",
+           "args": [
+            18,
+            2
+           ]
+          },
           {
            "fn": "mul",
            "args": [
-            1.2,
-            15
+            2,
+            1.5
            ]
-          },
-          40
+          }
          ]
         }
        ]
       },
-      {
-       "fn": "div",
-       "args": [
-        {
-         "fn": "pow",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            1.2,
-            15
-           ]
-          },
-          2
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          1.5
-         ]
-        }
-       ]
-      }
+      18
      ]
     },
     "prob": false,
-    "unit": "m",
+    "unit": "s",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "add",
+       "fn": "div",
+       "args": [
+        1140,
+        18
+       ]
+      },
+      "why": "The train does not move at 18 m/s the whole way. Take off the distances for speeding up and for braking."
+     },
+     {
+      "from": {
+       "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
+          1140,
           {
-           "fn": "mul",
+           "fn": "div",
            "args": [
-            0.5,
-            1.2
-           ]
-          },
-          {
-           "fn": "pow",
-           "args": [
-            15,
-            2
+            {
+             "fn": "pow",
+             "args": [
+              18,
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              1.2
+             ]
+            }
            ]
           }
          ]
         },
-        {
-         "fn": "mul",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            1.2,
-            15
-           ]
-          },
-          40
-         ]
-        }
+        18
        ]
       },
       "why": "You left out the 108 m that it covers while braking."

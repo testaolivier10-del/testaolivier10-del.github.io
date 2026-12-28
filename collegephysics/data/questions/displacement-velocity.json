@@ -2,8 +2,8 @@
  "stimuli": {
   "displacement-velocity-s1": {
    "kind": "quantitative",
-   "title": "A nurse in a corridor",
-   "text": "A badge records the position of a nurse along a straight corridor. The nursing station is at <i>x</i> = 0, and +<i>x</i> points toward the elevators. The nurse does not turn around between two readings.",
+   "title": "A beaver in a canal",
+   "text": "A tag records the position of a beaver that swims along a straight canal. Its lodge is at <i>x</i> = 0, and +<i>x</i> points upstream. The beaver does not turn around between two readings.",
    "invented": true,
    "table": {
     "caption": "Badge readings (invented data for practice)",
@@ -18,19 +18,19 @@
      ],
      [
       "20",
-      "+24"
+      "+30"
      ],
      [
       "50",
-      "+24"
+      "+30"
      ],
      [
       "80",
-      "−6"
+      "−12"
      ],
      [
       "100",
-      "+10"
+      "+6"
      ]
     ]
    }
@@ -123,7 +123,7 @@
    "q": "What is the displacement from <i>t</i> = 20 s to <i>t</i> = 80 s, in meters?",
    "stimulus": "displacement-velocity-s1",
    "why": {
-    "correct": "$\\Delta x = (-6\\ \\text{m}) - (+24\\ \\text{m}) = -30\\ \\text{m}$. The minus sign means away from the elevators."
+    "correct": "$\\Delta x = (-12\\ \\text{m}) - (+30\\ \\text{m}) = -42\\ \\text{m}$. The minus sign means downstream."
    },
    "numeric": {
     "from": {
@@ -133,10 +133,10 @@
        "fn": "sub",
        "args": [
         0,
-        6
+        12
        ]
       },
-      24
+      30
      ]
     },
     "prob": false,
@@ -148,7 +148,7 @@
       "from": {
        "fn": "mul",
        "args": [
-        30,
+        42,
         1
        ]
       },
@@ -162,7 +162,7 @@
         1
        ]
       },
-      "why": "You added −6 and 24. Subtract the start from the end."
+      "why": "You added −12 and 30. Subtract the start from the end."
      }
     ]
    }
@@ -178,7 +178,7 @@
    "q": "What is the average speed for the whole 100 s, in m/s?",
    "stimulus": "displacement-velocity-s1",
    "why": {
-    "correct": "The distance is 24 m + 0 + 30 m + 16 m = 70 m, so $\\frac{70\\ \\text{m}}{100\\ \\text{s}} = 0.70\\ \\text{m/s}$."
+    "correct": "The distance is 30 m + 0 + 42 m + 18 m = 90 m, so $\\frac{90\\ \\text{m}}{100\\ \\text{s}} = 0.90\\ \\text{m/s}$."
    },
    "numeric": {
     "from": {
@@ -193,14 +193,14 @@
           {
            "fn": "add",
            "args": [
-            24,
+            30,
             0
            ]
           },
-          30
+          42
          ]
         },
-        16
+        18
        ]
       },
       100
@@ -215,11 +215,11 @@
       "from": {
        "fn": "div",
        "args": [
-        10,
+        6,
         100
        ]
       },
-      "why": "That is the average velocity. Speed uses the length of the path, 70 m."
+      "why": "That is the average velocity. Speed uses the length of the path, 90 m."
      }
     ]
    }
@@ -235,13 +235,13 @@
    "q": "What is the average velocity for the whole 100 s, in m/s?",
    "stimulus": "displacement-velocity-s1",
    "why": {
-    "correct": "$\\frac{\\Delta x}{\\Delta t} = \\frac{10\\ \\text{m} - 0}{100\\ \\text{s}} = +0.10\\ \\text{m/s}$."
+    "correct": "$\\frac{\\Delta x}{\\Delta t} = \\frac{6\\ \\text{m} - 0}{100\\ \\text{s}} = +0.060\\ \\text{m/s}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      10,
+      6,
       100
      ]
     },
@@ -254,11 +254,11 @@
       "from": {
        "fn": "div",
        "args": [
-        70,
+        90,
         100
        ]
       },
-      "why": "That is the average speed. Velocity uses the displacement, +10 m."
+      "why": "That is the average speed. Velocity uses the displacement, +6 m."
      }
     ]
    }
@@ -283,10 +283,10 @@
    "why": {
     "correct": "Divide each change in position by its own time. A long stretch is not the same as a fast one.",
     "options": [
-     "Right: 24 m in 20 s is 1.2 m/s.",
+     "Right: 30 m in 20 s is 1.5 m/s.",
      "The position did not change, so the average velocity is zero.",
-     "−30 m in 30 s is −1.0 m/s. That is the longest stretch, but not the fastest.",
-     "16 m in 20 s is 0.80 m/s."
+     "−42 m in 30 s is −1.4 m/s. That is the longest stretch, but not the fastest.",
+     "18 m in 20 s is 0.90 m/s."
     ]
    }
   },
@@ -607,30 +607,36 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "A bus must average 45 km/h over a 30 km route. A closed lane holds it to 30 km/h for the first 15 km. What speed does it need for the rest, in km/h?",
+   "q": "A bus must average 36 km/h over a 24 km route. Roadworks slow it down, and after 24 minutes it has covered just 8.0 km. What average speed does it need for the rest, in km/h?",
    "why": {
-    "correct": "The whole route may take $\\frac{30}{45}\\ \\text{h} = 0.667\\ \\text{h}$, and the first half took $\\frac{15}{30}\\ \\text{h} = 0.500\\ \\text{h}$. That leaves 0.167 h for 15 km: 90 km/h."
+    "correct": "The whole route may take $\\frac{24}{36}\\ \\text{h} = 0.667\\ \\text{h} = 40\\ \\text{min}$. That leaves 16 min = 0.267 h for the last 16 km: $\\frac{16\\ \\text{km}}{0.267\\ \\text{h}} = 60\\ \\text{km/h}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      15,
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        8.0
+       ]
+      },
       {
        "fn": "sub",
        "args": [
         {
          "fn": "div",
          "args": [
-          30,
-          45
+          24,
+          36
          ]
         },
         {
          "fn": "div",
          "args": [
-          15,
-          30
+          24,
+          60
          ]
         }
        ]
@@ -643,8 +649,36 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 60,
-      "why": "30 and 60 average to 45, but the bus does not spend equal times at them. Work with times."
+      "value": 52,
+      "why": "20 and 52 average to 36, but the bus does not spend equal times at them. Work with times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            24,
+            36
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            24,
+            60
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The bus has already covered 8.0 km. Just 16 km are left."
      }
     ]
    }
@@ -683,22 +717,28 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A freight train 96 m long crosses a 240 m bridge at a steady 16 m/s. How many seconds pass from the moment its front reaches the bridge until its rear leaves it?",
+   "q": "An 18 m long bus drives across an intersection at a steady 8.0 m/s. Its front passes the stop line 6.5 s before the side street gets a green light. The far edge of the intersection is 22 m beyond the stop line. How many seconds before that green light has the whole bus passed the far edge?",
    "why": {
-    "correct": "The front must cover the bridge and then the length of the train: $\\frac{240\\ \\text{m} + 96\\ \\text{m}}{16\\ \\text{m/s}} = 21\\ \\text{s}$."
+    "correct": "The front must cover the 22 m and then the length of the bus: $\\frac{22\\ \\text{m} + 18\\ \\text{m}}{8.0\\ \\text{m/s}} = 5.0\\ \\text{s}$. That leaves $6.5\\ \\text{s} - 5.0\\ \\text{s} = 1.5\\ \\text{s}$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
+      6.5,
       {
-       "fn": "add",
+       "fn": "div",
        "args": [
-        240,
-        96
+        {
+         "fn": "add",
+         "args": [
+          22,
+          18
+         ]
+        },
+        8.0
        ]
-      },
-      16
+      }
      ]
     },
     "prob": false,
@@ -708,13 +748,29 @@
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        240,
-        16
+        6.5,
+        {
+         "fn": "div",
+         "args": [
+          22,
+          8.0
+         ]
+        }
        ]
       },
-      "why": "At that moment just the front has left. The rear is still 96 m behind it."
+      "why": "At that moment just the front has passed the edge. The rear is still 18 m behind it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        8.0
+       ]
+      },
+      "why": "That is the time the bus needs. Subtract it from 6.5 s."
      }
     ]
    }

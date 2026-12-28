@@ -52,8 +52,8 @@
   },
   "projectile-angle-s3": {
    "kind": "quantitative",
-   "title": "Putting the shot",
-   "text": "An athlete releases a shot above the ground. Up is positive. Ignore the air.",
+   "title": "A snowball from a deck",
+   "text": "A child on a deck throws a snowball. It lands on the level ground below. Up is positive. Ignore the air.",
    "invented": true,
    "table": {
     "caption": "The throw (invented data for practice)",
@@ -63,16 +63,16 @@
     ],
     "rows": [
      [
-      "Release height",
-      "2.10 m"
+      "Launch speed",
+      "11.0 m/s"
      ],
      [
-      "Release speed",
-      "13.0 m/s"
+      "Launch angle",
+      "35.0° above the horizontal"
      ],
      [
-      "Release angle",
-      "38.0°"
+      "Time in the air",
+      "1.80 s"
      ]
     ]
    }
@@ -471,84 +471,84 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How long is the shot in the air, in seconds?",
+   "q": "How high above the ground did the snowball leave the hand, in meters?",
    "stimulus": "projectile-angle-s3",
    "why": {
-    "correct": "$v_{0y} = (13.0\\ \\text{m/s})\\sin 38.0^\\circ = 8.00\\ \\text{m/s}$. At the ground $v_y = -\\sqrt{(8.00\\ \\text{m/s})^2 + 2(9.80\\ \\text{m/s}^2)(2.10\\ \\text{m})} = -10.26\\ \\text{m/s}$. So $t = \\frac{8.00\\ \\text{m/s} + 10.26\\ \\text{m/s}}{9.80\\ \\text{m/s}^2} = 1.86\\ \\text{s}$."
+    "correct": "$v_{0y} = (11.0\\ \\text{m/s})\\sin 35.0^\\circ = 6.31\\ \\text{m/s}$. Then $\\Delta y = (6.31\\ \\text{m/s})(1.80\\ \\text{s}) - \\frac{1}{2}(9.80\\ \\text{m/s}^2)(1.80\\ \\text{s})^2 = 11.36\\ \\text{m} - 15.88\\ \\text{m} = -4.52\\ \\text{m}$. It lands 4.52 m below the hand."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
       {
-       "fn": "add",
+       "fn": "mul",
        "args": [
         {
          "fn": "mul",
          "args": [
-          13.0,
-          {
-           "fn": "sin",
-           "args": [
-            38
-           ]
-          }
+          0.5,
+          9.8
          ]
         },
         {
-         "fn": "sqrt",
+         "fn": "pow",
          "args": [
-          {
-           "fn": "add",
-           "args": [
-            {
-             "fn": "pow",
-             "args": [
-              {
-               "fn": "mul",
-               "args": [
-                13.0,
-                {
-                 "fn": "sin",
-                 "args": [
-                  38
-                 ]
-                }
-               ]
-              },
-              2
-             ]
-            },
-            {
-             "fn": "mul",
-             "args": [
-              {
-               "fn": "mul",
-               "args": [
-                2,
-                9.8
-               ]
-              },
-              2.1
-             ]
-            }
-           ]
-          }
+          1.8,
+          2
          ]
         }
        ]
       },
-      9.8
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11.0,
+          {
+           "fn": "sin",
+           "args": [
+            35
+           ]
+          }
+         ]
+        },
+        1.8
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "s",
-    "rel": 0.0227,
+    "unit": "m",
+    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          9.8
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          1.8,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is a fall from rest. The snowball starts with an upward velocity, so add $v_{0y}t$ with its sign."
+     },
+     {
+      "from": {
+       "fn": "add",
        "args": [
         {
          "fn": "mul",
@@ -556,22 +556,40 @@
           {
            "fn": "mul",
            "args": [
-            2,
-            13.0
+            0.5,
+            9.8
            ]
           },
           {
-           "fn": "sin",
+           "fn": "pow",
            "args": [
-            38
+            1.8,
+            2
            ]
           }
          ]
         },
-        9.8
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            11.0,
+            {
+             "fn": "sin",
+             "args": [
+              35
+             ]
+            }
+           ]
+          },
+          1.8
+         ]
+        }
        ]
       },
-      "why": "That brings the shot back to 2.10 m. It still has to fall to the ground."
+      "why": "The launch velocity points up and gravity points down, so the two parts have opposite signs."
      }
     ]
    }
@@ -587,88 +605,25 @@
    "q": "How far does it travel horizontally, in meters?",
    "stimulus": "projectile-angle-s3",
    "why": {
-    "correct": "$\\Delta x = (13.0\\ \\text{m/s})\\cos 38.0^\\circ \\times 1.86\\ \\text{s} = 19.1\\ \\text{m}$."
+    "correct": "$\\Delta x = v_{0x}t = (11.0\\ \\text{m/s})\\cos 35.0^\\circ \\times 1.80\\ \\text{s} = 16.2\\ \\text{m}$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
       {
        "fn": "mul",
        "args": [
+        11.0,
         {
-         "fn": "mul",
+         "fn": "cos",
          "args": [
-          13.0,
-          {
-           "fn": "cos",
-           "args": [
-            38
-           ]
-          }
-         ]
-        },
-        {
-         "fn": "add",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            13.0,
-            {
-             "fn": "sin",
-             "args": [
-              38
-             ]
-            }
-           ]
-          },
-          {
-           "fn": "sqrt",
-           "args": [
-            {
-             "fn": "add",
-             "args": [
-              {
-               "fn": "pow",
-               "args": [
-                {
-                 "fn": "mul",
-                 "args": [
-                  13.0,
-                  {
-                   "fn": "sin",
-                   "args": [
-                    38
-                   ]
-                  }
-                 ]
-                },
-                2
-               ]
-              },
-              {
-               "fn": "mul",
-               "args": [
-                {
-                 "fn": "mul",
-                 "args": [
-                  2,
-                  9.8
-                 ]
-                },
-                2.1
-               ]
-              }
-             ]
-            }
-           ]
-          }
+          35
          ]
         }
        ]
       },
-      9.8
+      1.8
      ]
     },
     "prob": false,
@@ -686,14 +641,14 @@
           {
            "fn": "pow",
            "args": [
-            13.0,
+            11.0,
             2
            ]
           },
           {
            "fn": "sin",
            "args": [
-            76
+            70
            ]
           }
          ]
@@ -701,77 +656,14 @@
         9.8
        ]
       },
-      "why": "The range formula needs a landing at the launch height. This shot lands 2.10 m lower."
+      "why": "The range formula needs a landing at the launch height. This snowball lands lower."
      },
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          13.0,
-          {
-           "fn": "add",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              13.0,
-              {
-               "fn": "sin",
-               "args": [
-                38
-               ]
-              }
-             ]
-            },
-            {
-             "fn": "sqrt",
-             "args": [
-              {
-               "fn": "add",
-               "args": [
-                {
-                 "fn": "pow",
-                 "args": [
-                  {
-                   "fn": "mul",
-                   "args": [
-                    13.0,
-                    {
-                     "fn": "sin",
-                     "args": [
-                      38
-                     ]
-                    }
-                   ]
-                  },
-                  2
-                 ]
-                },
-                {
-                 "fn": "mul",
-                 "args": [
-                  {
-                   "fn": "mul",
-                   "args": [
-                    2,
-                    9.8
-                   ]
-                  },
-                  2.1
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        9.8
+        11.0,
+        1.8
        ]
       },
       "why": "Use the horizontal component of the velocity, not the whole speed."
@@ -791,18 +683,18 @@
    "stimulus": "projectile-angle-s3",
    "options": [
     "Gravity is stronger on the way down than on the way up",
-    "The shot is heavy, so it does not rise as steeply",
-    "A lower angle gives the shot a larger release speed in this model",
-    "The release height adds time anyway, so more of the speed can go sideways"
+    "A snowball is heavy, so it does not rise as steeply",
+    "A lower angle gives the snowball a larger launch speed in this model",
+    "The extra height adds time anyway, so more of the speed can go sideways"
    ],
    "correct": 3,
    "why": {
-    "correct": "45° is best just for landing at the launch height. Real athletes throw lower still, partly because the arm can push harder at a low angle.",
+    "correct": "45° is best just for landing at the launch height. The higher you stand, the flatter the best throw.",
     "options": [
      "The acceleration is <i>g</i> all the time.",
      "Mass plays no part when the air is ignored.",
-     "The speed is 13.0 m/s at any angle here.",
-     "Right: the extra fall helps most when the shot moves sideways fast."
+     "The speed is 11.0 m/s at any angle here.",
+     "Right: the extra fall helps most when the snowball moves sideways fast."
     ]
    }
   },

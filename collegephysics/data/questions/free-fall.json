@@ -210,10 +210,10 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "What percent of the time in the air does the player spend in the top half of the jump, higher than half of the greatest height?",
+   "q": "What percent of the time in the air does the player spend in the top quarter of the jump, higher than ¾ of the greatest height?",
    "stimulus": "free-fall-s1",
    "why": {
-    "correct": "Falling from the top through half the height takes $\\sqrt{\\frac{1}{2}} = 0.71$ of the time of the whole fall, since distance goes as time squared. Going up is the mirror image, so the answer is 71%."
+    "correct": "Falling from the top through a quarter of the height takes $\\sqrt{\\frac{1}{4}} = \\frac{1}{2}$ of the time of the whole fall, since distance goes as time squared. Going up is the mirror image, so the answer is 50%."
    },
    "numeric": {
     "from": {
@@ -223,7 +223,7 @@
       {
        "fn": "sqrt",
        "args": [
-        0.5
+        0.25
        ]
       }
      ]
@@ -234,8 +234,8 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 50,
-      "why": "Half of the height is not half of the time. The player is slow near the top."
+      "value": 25,
+      "why": "A quarter of the height is not a quarter of the time. The player is slow near the top."
      }
     ]
    }
@@ -261,7 +261,7 @@
     "correct": "Nothing hangs. The velocity passes through zero, and near zero little distance is covered.",
     "options": [
      "It is 9.80 m/s<sup>2</sup> downward all the way.",
-     "Right: about 71% of the flight is spent in the top half of the height.",
+     "Right: half of the flight is spent in the top quarter of the height.",
      "It acts the whole time. That is why they slow down from the first instant.",
      "The speed falls evenly on the way up."
     ]

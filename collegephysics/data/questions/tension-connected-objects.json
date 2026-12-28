@@ -609,22 +609,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A patient's leg is held up by a cord that runs from a boot over three pulleys, so that two segments of the same cord pull on the boot horizontally. A 3.0 kg mass hangs from the end of the cord. With what force is the leg pulled, in N?",
+   "q": "One corner of a sail is tied to a light, free-turning pulley. A rope runs from a hook on the deck, around that pulley and back down to a sailor on the deck. The two segments are parallel, and the sailor pulls with 140 N. With what force do the two segments pull on the corner of the sail, in N?",
    "why": {
-    "correct": "The tension is the weight of the hanging mass, 29.4 N, everywhere along the cord. Two segments pull the boot: 2 × 29.4 N = 59 N."
+    "correct": "The tension is 140 N everywhere along the light rope. Two segments pull on the pulley in the same direction: 2 × 140 N = 280 N."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        2,
-        3.0
-       ]
-      },
-      9.8
+      2,
+      140
      ]
     },
     "prob": false,
@@ -636,11 +630,21 @@
       "from": {
        "fn": "mul",
        "args": [
-        3.0,
-        9.8
+        140,
+        1
        ]
       },
-      "why": "That is the tension in the cord. Two segments pull on the boot."
+      "why": "That is the tension in the rope. Two segments pull on the corner."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        2
+       ]
+      },
+      "why": "The two segments do not share the pull of the sailor. Each has the full tension."
      }
     ]
    }
