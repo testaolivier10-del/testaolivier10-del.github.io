@@ -10,30 +10,25 @@
   "series-parallel-s2": {
    "kind": "quantitative",
    "title": "A bird bath that does not freeze",
-   "text": "The floor of a bird bath holds two heating wires, one of 20 Ω and one of 30 Ω. A controller connects them to 24 V in one of four ways as the air gets colder.",
+   "text": "The floor of a bird bath is warmed by six equal heating wires. They form three branches in parallel, and each branch has two wires in series. The supply is a steady 24 V. The owner checks the bath in two winters.",
    "invented": true,
    "table": {
     "caption": "A bird bath that does not freeze (invented data for practice)",
     "cols": [
-     "Setting",
-     "Connection"
+     "Winter",
+     "Total current (A)",
+     "Wires that get warm"
     ],
     "rows": [
      [
-      "1",
-      "Both wires in series"
+      "First",
+      "3.6",
+      "All six"
      ],
      [
-      "2",
-      "30 Ω wire alone"
-     ],
-     [
-      "3",
-      "20 Ω wire alone"
-     ],
-     [
-      "4",
-      "Both wires in parallel"
+      "Second",
+      "2.4",
+      "Four, as warm as before"
      ]
     ]
    }
@@ -242,47 +237,68 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much power does the bath get at setting 4?",
+   "q": "What is the resistance of one heating wire?",
    "stimulus": "series-parallel-s2",
    "why": {
-    "correct": "Each wire has 24 V: $\\frac{24^2}{20} + \\frac{24^2}{30} = 28.8 + 19.2 = 48$ W. Or use the equivalent resistance, 12 Ω: $\\frac{24^2}{12} = 48$ W."
+    "correct": "The three equal branches share the current: $\\frac{3.6\\ \\text{A}}{3} = 1.2$ A each. Every branch has the full 24 V, so it has $\\frac{24\\ \\text{V}}{1.2\\ \\text{A}} = 20$ Ω. That is two wires in series, so one wire has 10 Ω."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       {
-       "fn": "pow",
+       "fn": "div",
        "args": [
         24,
-        2
+        {
+         "fn": "div",
+         "args": [
+          3.6,
+          3
+         ]
+        }
        ]
       },
-      {
-       "fn": "parallel",
-       "args": [
-        20,
-        30
-       ]
-      }
+      2
      ]
     },
     "prob": false,
-    "unit": "W",
+    "unit": "Ω",
     "units": [
-     "watts"
+     "ohm",
+     "ohms"
     ],
     "rel": 0.02,
     "mistakes": [
      {
+      "value": 20,
+      "why": "That is a whole branch. It has two equal wires in series."
+     },
+     {
       "from": {
        "fn": "div",
        "args": [
-        576,
-        50
+        24,
+        3.6
        ]
       },
-      "why": "That is the series connection. In parallel each wire gets the full 24 V."
+      "why": "That is the equivalent resistance of all six wires together."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          3.6
+         ]
+        },
+        6
+       ]
+      },
+      "why": "The six wires are not all in series. Find the current in one branch first."
      }
     ]
    }
@@ -295,23 +311,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much power does the bath get at setting 1?",
+   "q": "How much power does the bath get in the second winter?",
    "stimulus": "series-parallel-s2",
    "why": {
-    "correct": "$R = 20 + 30 = 50$ Ω. $P = \\frac{V^2}{R} = \\frac{(24\\ \\text{V})^2}{50\\ \\Omega} = 11.5$ W."
+    "correct": "$P = IV = (2.4\\ \\text{A})(24\\ \\text{V}) = 57.6$ W. Check: two branches of 20 Ω give $2 \\cdot \\frac{(24\\ \\text{V})^2}{20\\ \\Omega} = 57.6$ W, two thirds of the 86.4 W of the first winter."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      {
-       "fn": "pow",
-       "args": [
-        24,
-        2
-       ]
-      },
-      50
+      2.4,
+      24
      ]
     },
     "prob": false,
@@ -322,8 +332,30 @@
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 48,
-      "why": "Those are the wires in parallel. In series the resistances add."
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.6,
+        24
+       ]
+      },
+      "why": "That is the first winter. Use the current of the second."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          24,
+          2
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is one branch. Two are still working."
      }
     ]
    }
@@ -336,22 +368,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "At setting 1, which wire gets hotter, and at setting 4, which one?",
+   "q": "What is the best explanation for the second winter?",
    "stimulus": "series-parallel-s2",
    "options": [
-    "Setting 1: the 20 Ω wire. Setting 4: the 30 Ω wire",
-    "Setting 1: the 30 Ω wire. Setting 4: the 20 Ω wire",
-    "The 30 Ω wire at both settings",
-    "The 20 Ω wire at both settings"
+    "The supply has dropped to 16 V",
+    "One wire broke, and its whole branch stopped",
+    "Two wires broke, in two different branches",
+    "Each wire now has 1.5 times the resistance"
    ],
    "correct": 1,
    "why": {
-    "correct": "Ask what the two share, then choose the equation with that quantity.",
+    "correct": "The current fell by 1.2 A, which is exactly one branch.",
     "options": [
-     "In series <i>I</i><sup>2</sup><i>R</i> favors the larger resistance. In parallel <i>V</i><sup>2</sup>/<i>R</i> favors the smaller.",
-     "Right: same current in series, same voltage in parallel.",
-     "In parallel it draws less current than the other wire, and gives less heat.",
-     "In series both carry the same current, so the larger resistance gives more heat."
+     "Then all six wires would still get warm, but less than before.",
+     "Right: a break stops both wires in that branch, and the other two branches still have 24 V each.",
+     "That would stop two branches. The current would be 1.2 A, with two warm wires.",
+     "The current would fit, but all six wires would still be warm, and less than before."
     ]
    }
   },
@@ -363,22 +395,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The 20 Ω wire breaks. At which settings does the bath still get heat?",
+   "q": "For a quick repair, someone joins the two ends of the broken wire with thick copper wire. What happens in that branch?",
    "stimulus": "series-parallel-s2",
    "options": [
-    "2 and 4",
-    "2 alone",
-    "1, 2 and 4",
-    "1 and 2"
+    "Its one good wire gets twice the old current and 4 times the heat",
+    "Its one good wire works as before, and the branch gives half the heat",
+    "No current flows, because the heating wire is still broken",
+    "The current is the same in all three branches again"
    ],
    "correct": 0,
    "why": {
-    "correct": "A break stops a series circuit. In parallel, the other branch goes on.",
+    "correct": "The branch still has 24 V, and now it has just 10 Ω: 2.4 A in place of 1.2 A. Heat goes with <i>I</i><sup>2</sup><i>R</i>, so the wire may burn out next.",
     "options": [
-     "Right: the 30 Ω wire still has its own complete path.",
-     "At setting 4 the 30 Ω wire is in parallel, so it still works.",
-     "At setting 1 the broken wire is in the one and only path.",
-     "A gap in a series circuit stops the current everywhere."
+     "Right: half the resistance at the same voltage doubles the current.",
+     "It would if the current stayed at 1.2 A. The branch has lost half of its resistance.",
+     "The copper closes the gap, so there is a complete path.",
+     "The other branches have 20 Ω and 1.2 A. This one has 10 Ω and 2.4 A."
     ]
    }
   },

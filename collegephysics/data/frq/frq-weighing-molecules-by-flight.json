@@ -216,13 +216,30 @@
          {
           "fn": "div",
           "args": [
-           1.21,
-           20000.0
+           1.2,
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 1.6e-19,
+                 2000
+                ]
+               },
+               2.49e-24
+              ]
+             }
+            ]
+           }
           ]
          }
         ]
        },
-       "why": "Use the speed from part b and the length of the drift tube."
+       "why": "The speed is missing the 2 from ½<i>mv</i><sup>2</sup>, so the time is too long."
       }
      ]
     }

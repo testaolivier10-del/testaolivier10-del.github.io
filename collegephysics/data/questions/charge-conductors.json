@@ -29,35 +29,31 @@
   },
   "charge-conductors-s2": {
    "kind": "quantitative",
-   "title": "Which are charged?",
-   "text": "Four light objects hang from threads. A student brings them together in pairs and writes down what happens. The glass rod is known to be positive.",
+   "title": "Fresh from the dryer",
+   "text": "A student takes three things out of a dryer with plastic tongs. Each one is held near a balloon that is known to be negative, and then near an empty foil cup that hangs from a thread. The cup has no net charge.",
    "invented": true,
    "table": {
-    "caption": "Which are charged? (invented data for practice)",
+    "caption": "Fresh from the dryer (invented data for practice)",
     "cols": [
-     "Pair",
-     "What happens"
+     "Item",
+     "Near the negative balloon",
+     "Near the neutral cup"
     ],
     "rows": [
      [
-      "Glass rod and Y",
-      "Repel"
+      "Sock",
+      "They push apart",
+      "The cup is pulled toward it"
      ],
      [
-      "X and Y",
-      "Attract"
+      "Glove",
+      "They pull together",
+      "The cup is pulled toward it"
      ],
      [
-      "W and X",
-      "Repel"
-     ],
-     [
-      "X and Z",
-      "Attract"
-     ],
-     [
-      "Y and Z",
-      "Attract"
+      "Scarf",
+      "They pull together",
+      "Nothing happens"
      ]
     ]
    }
@@ -254,7 +250,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the charge on X?",
+   "q": "What is the charge on the sock?",
    "stimulus": "charge-conductors-s2",
    "options": [
     "Positive",
@@ -264,12 +260,12 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "Repulsion needs charge on both objects. So X is charged, and it is opposite to Y.",
+    "correct": "Repulsion needs charge of the same kind on both objects.",
     "options": [
-     "Two positive objects repel. X and Y attract.",
-     "A neutral object is never pushed away, and X is pushed away by W.",
-     "Right: W and X repel, so X is charged. It attracts Y, which is positive.",
-     "X attracts Y in both cases. The pair W and X rules out zero, because they repel."
+     "Then the balloon would pull it closer.",
+     "A neutral object is never pushed away.",
+     "Right: the negative balloon pushes it away.",
+     "The push rules out zero."
     ]
    }
   },
@@ -281,22 +277,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the charge on W?",
+   "q": "What is the charge on the scarf?",
    "stimulus": "charge-conductors-s2",
    "options": [
-    "Positive, like Y",
-    "Negative, like X",
-    "Zero, because it was not tested with Y",
-    "Positive or zero, but not negative"
+    "Positive, since the balloon pulls it",
+    "Zero: it is neutral",
+    "Negative, like the balloon",
+    "Positive or negative, but not zero"
    ],
    "correct": 1,
    "why": {
-    "correct": "X is negative, and W repels it.",
+    "correct": "The balloon result fits a positive or a neutral scarf. The cup decides between them.",
     "options": [
-     "Then W and X would attract.",
-     "Right: only like charges repel.",
-     "W repels X, so W must carry charge.",
-     "Neither fits: a positive or a neutral object would attract the negative X."
+     "A positive scarf would pull the cup as well, and it does not.",
+     "Right: the balloon pulls it by shifting its charges, and it has no net charge to pull the cup with.",
+     "Then the balloon would push it away.",
+     "A charged scarf of either sign would pull the neutral cup."
     ]
    }
   },
@@ -308,22 +304,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What is the best conclusion about Z?",
+   "q": "What is the best conclusion about the glove?",
    "stimulus": "charge-conductors-s2",
    "options": [
-    "Z is positive",
-    "Z is neutral",
-    "Z is negative",
-    "Z is positive on some days and negative on others"
+    "It is neutral, since nothing pushed it away",
+    "It is positive",
+    "It is negative",
+    "It could be positive or neutral"
    ],
    "correct": 1,
    "why": {
-    "correct": "A neutral object is attracted to a charge of either sign, because the charges inside it shift.",
+    "correct": "Use both tests. The cup shows that the glove is charged, and the balloon shows the sign.",
     "options": [
-     "Then it would repel Y, which is positive.",
-     "Right: it is attracted to a positive object and to a negative one.",
-     "Then it would repel X, which is negative.",
-     "One neutral object explains both results in the same session."
+     "A neutral glove would not pull the neutral cup.",
+     "Right: it pulls a neutral cup, so it is charged, and the negative balloon pulls it, so it is not negative.",
+     "Then the balloon would push it away.",
+     "The balloon alone leaves both open. The cup rules out neutral."
     ]
    }
   },
@@ -335,21 +331,21 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "The student says: “X and Z attract, so they have opposite charges.” What is wrong with that?",
+   "q": "The student says: “The glove pulls the cup, so the cup must be charged after all.” What is wrong with that?",
    "stimulus": "charge-conductors-s2",
    "options": [
-    "Attraction proves that both objects are neutral",
-    "Objects that hang on threads lose their charge at once",
-    "Attraction also happens between a charged object and a neutral one",
-    "Opposite charges repel, so they would have moved apart"
+    "A pull proves that both objects are neutral",
+    "A foil cup on a thread loses its charge at once",
+    "A charged object also pulls a neutral one",
+    "Opposite charges push apart, so the cup would have swung away"
    ],
    "correct": 2,
    "why": {
-    "correct": "Repulsion is the sure test. Attraction leaves two possibilities.",
+    "correct": "Repulsion is the sure test for two charged objects. A pull leaves two possibilities.",
     "options": [
-     "Two neutral objects do not attract noticeably.",
-     "Thread is an insulator, so the charge stays on.",
-     "Right: only repulsion proves that both objects are charged.",
+     "Two neutral objects do not pull on each other noticeably.",
+     "Thread is an insulator, so a charge on the cup would stay there.",
+     "Right: charges in the foil shift, and the side nearer the glove is pulled harder than the far side is pushed.",
      "Opposite charges attract."
     ]
    }

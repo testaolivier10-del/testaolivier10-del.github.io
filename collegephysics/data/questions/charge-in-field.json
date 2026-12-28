@@ -2,8 +2,8 @@
  "stimuli": {
   "charge-in-field-s1": {
    "kind": "visual",
-   "title": "An electron between plates",
-   "text": "An electron enters midway between two plates at 2.0 × 10<sup>7</sup> m/s, moving parallel to them. The field between the plates is 4.0 × 10<sup>4</sup> N/C, pointing down, and it is zero outside. Ignore gravity. <i>e</i> = 1.60 × 10<sup>−19</sup> C, electron mass 9.11 × 10<sup>−31</sup> kg.",
+   "title": "An ion beam and a detector",
+   "text": "A potassium ion K<sup>+</sup> enters midway between two plates, 4.0 cm apart, at 5.0 × 10<sup>4</sup> m/s, moving parallel to them. It leaves the plates 9.0 mm lower than it came in. Then it crosses 12.0 cm with no field and hits a detector. There is no field outside the plates, and gravity can be ignored. <i>e</i> = 1.60 × 10<sup>−19</sup> C, mass of the ion 6.49 × 10<sup>−26</sup> kg.",
    "invented": true,
    "figure": "charge-in-field-path"
   },
@@ -74,47 +74,47 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the size of the electron’s acceleration between the plates?",
+   "q": "How long is the ion between the plates, in μs?",
    "stimulus": "charge-in-field-s1",
    "why": {
-    "correct": "$a = \\frac{eE}{m} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(4.0 \\times 10^4\\ \\text{N/C})}{9.11 \\times 10^{-31}\\ \\text{kg}} = 7.0 \\times 10^{15}$ m/s², upward."
+    "correct": "Nothing pushes the ion along the plates, so that part of its velocity stays the same: $t = \\frac{0.060\\ \\text{m}}{5.0 \\times 10^4\\ \\text{m/s}} = 1.2 \\times 10^{-6}$ s, or 1.2 μs."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
+      1000000.0,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        1.6e-19,
-        40000.0
+        0.06,
+        50000.0
        ]
-      },
-      9.11e-31
+      }
      ]
     },
     "prob": false,
-    "unit": "m/s²",
+    "unit": "μs",
     "units": [
-     "m/s^2"
+     "us"
     ],
     "rel": 0.02,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
+        1000000.0,
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          1.6e-19,
-          40000.0
+          0.18,
+          50000.0
          ]
-        },
-        1.67e-27
+        }
        ]
       },
-      "why": "That uses the mass of a proton. The electron is about 1800 times lighter."
+      "why": "That is the time all the way to the detector. The plates are 6.0 cm long."
      }
     ]
    }
@@ -127,83 +127,71 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How far does it move up while it crosses the plates, in mm?",
+   "q": "What is the size of the field between the plates?",
    "stimulus": "charge-in-field-s1",
    "why": {
-    "correct": "The time comes from the horizontal motion: $t = \\frac{0.040\\ \\text{m}}{2.0 \\times 10^7\\ \\text{m/s}} = 2.0 \\times 10^{-9}$ s. Then $y = \\frac{1}{2}at^2 = \\frac{1}{2}(7.0 \\times 10^{15})(2.0 \\times 10^{-9})^2 = 0.014$ m, or 14 mm."
+    "correct": "Work back from the shift. From $y = \\frac{1}{2}at^2$, $a = \\frac{2y}{t^2} = \\frac{2(0.0090\\ \\text{m})}{(1.2 \\times 10^{-6}\\ \\text{s})^2} = 1.25 \\times 10^{10}$ m/s². Then $E = \\frac{ma}{e} = \\frac{(6.49 \\times 10^{-26}\\ \\text{kg})(1.25 \\times 10^{10}\\ \\text{m/s}^2)}{1.60 \\times 10^{-19}\\ \\text{C}} = 5.1 \\times 10^3$ N/C, pointing down."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      1000,
-      0.5,
       {
+       "fn": "mul",
+       "args": [
+        6.49e-26,
+        {
+         "fn": "div",
+         "args": [
+          0.018,
+          {
+           "fn": "pow",
+           "args": [
+            1.2e-06,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "N/C",
+    "units": [
+     "V/m"
+    ],
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
        "fn": "div",
        "args": [
         {
          "fn": "mul",
          "args": [
-          1.6e-19,
-          40000.0
-         ]
-        },
-        9.11e-31
-       ]
-      },
-      {
-       "fn": "pow",
-       "args": [
-        {
-         "fn": "div",
-         "args": [
-          0.04,
-          20000000.0
-         ]
-        },
-        2
-       ]
-      }
-     ]
-    },
-    "prob": false,
-    "unit": "mm",
-    "rel": 0.02,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "mul",
-       "args": [
-        1000,
-        {
-         "fn": "div",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            1.6e-19,
-            40000.0
-           ]
-          },
-          9.11e-31
-         ]
-        },
-        {
-         "fn": "pow",
-         "args": [
+          6.49e-26,
           {
            "fn": "div",
            "args": [
-            0.04,
-            20000000.0
+            0.009,
+            {
+             "fn": "pow",
+             "args": [
+              1.2e-06,
+              2
+             ]
+            }
            ]
-          },
-          2
+          }
          ]
-        }
+        },
+        1.6e-19
        ]
       },
-      "why": "The equation is <i>y</i> = ½<i>at</i><sup>2</sup>. The one half is missing."
+      "why": "From <i>y</i> = ½<i>at</i><sup>2</sup>, the acceleration is 2<i>y</i>/<i>t</i><sup>2</sup>. The 2 is missing."
      }
     ]
    }
@@ -216,110 +204,64 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "At what angle above the horizontal does it leave the plates?",
+   "q": "How far below its first line of motion does the ion hit the detector, in mm?",
    "stimulus": "charge-in-field-s1",
    "why": {
-    "correct": "$v_y = at = (7.03 \\times 10^{15})(2.0 \\times 10^{-9}) = 1.4 \\times 10^7$ m/s, and $v_x$ is still $2.0 \\times 10^7$ m/s. $\\tan\\theta = \\frac{1.4}{2.0}$, so $\\theta = 35°$."
+    "correct": "At the end of the plates $v_y = at = (1.25 \\times 10^{10})(1.2 \\times 10^{-6}) = 1.5 \\times 10^4$ m/s. After that the path is straight. For each centimeter forward it drops $\\frac{1.5 \\times 10^4}{5.0 \\times 10^4} = 0.30$ cm, so it drops $0.30(120\\ \\text{mm}) = 36$ mm more. The total is $9.0 + 36 = 45$ mm."
    },
    "numeric": {
     "from": {
-     "fn": "atan",
+     "fn": "add",
      "args": [
+      9,
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          {
-           "fn": "div",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              1.6e-19,
-              40000.0
-             ]
-            },
-            9.11e-31
-           ]
-          },
-          {
-           "fn": "div",
-           "args": [
-            0.04,
-            20000000.0
-           ]
-          }
-         ]
-        },
-        20000000.0
-       ]
-      }
-     ]
-    },
-    "prob": false,
-    "tol": 0.6,
-    "unit": "°",
-    "units": [
-     "deg",
-     "degrees"
-    ],
-    "askUnit": false,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "atan",
-       "args": [
+        120,
         {
          "fn": "div",
          "args": [
-          14.05,
-          40
-         ]
-        }
-       ]
-      },
-      "why": "That uses the shift divided by the length of the plates. The angle comes from the velocity at the end."
-     },
-     {
-      "from": {
-       "fn": "atan",
-       "args": [
-        {
-         "fn": "div",
-         "args": [
-          20000000.0,
           {
            "fn": "mul",
            "args": [
             {
              "fn": "div",
              "args": [
+              0.018,
               {
-               "fn": "mul",
+               "fn": "pow",
                "args": [
-                1.6e-19,
-                40000.0
+                1.2e-06,
+                2
                ]
-              },
-              9.11e-31
+              }
              ]
             },
-            {
-             "fn": "div",
-             "args": [
-              0.04,
-              20000000.0
-             ]
-            }
+            1.2e-06
            ]
-          }
+          },
+          50000.0
          ]
         }
        ]
-      },
-      "why": "That is measured from the vertical. Put the vertical part on top."
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the drop after the plates. Add the 9.0 mm from between them."
+     },
+     {
+      "value": 27,
+      "why": "That treats the whole path as one straight line. The ion comes in level and bends between the plates."
+     },
+     {
+      "value": 81,
+      "why": "That lets the path keep curving. Past the plates there is no force, so it is straight."
      }
     ]
    }
@@ -332,22 +274,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A proton enters in the same way, at the same speed. How does its path compare?",
+   "q": "A sodium ion Na<sup>+</sup> (3.82 × 10<sup>−26</sup> kg) enters in the same way, at the same speed. Where does it leave the plates?",
    "stimulus": "charge-in-field-s1",
    "options": [
-    "It bends down by the same 14 mm",
-    "It bends up by a tiny amount",
-    "It bends down and hits the plate, since a proton is heavier",
-    "It bends down, and only by a tiny amount"
+    "9.0 mm lower, the same as potassium, since the charge is the same",
+    "Higher than it came in, since it is lighter",
+    "About 5 mm lower, since a light ion feels a smaller force",
+    "About 15 mm lower, since the same force moves a lighter ion more"
    ],
    "correct": 3,
    "why": {
-    "correct": "Same force, about 1800 times the mass: about 1/1800 of the shift, in the other direction.",
+    "correct": "Same force and same time. The shift goes with 1/<i>m</i>: 6.49/3.82 = 1.7, and 1.7 × 9.0 mm = 15 mm.",
     "options": [
-     "The force has the same size. The proton has far more mass, so its acceleration is far smaller.",
-     "A positive charge is pushed along the field, which points down.",
-     "A heavier particle is harder to turn, so it bends less.",
-     "Right: the force is just as large and points along the field, and the mass is about 1800 times larger."
+     "The force is the same, but the acceleration is <i>eE</i>/<i>m</i>, and the mass is different.",
+     "Both ions are positive, so both are pushed along the field, which points down.",
+     "The force <i>eE</i> does not depend on the mass.",
+     "Right: with 0.59 of the mass it has 1.7 times the acceleration."
     ]
    }
   },
