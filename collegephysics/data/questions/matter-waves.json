@@ -1,0 +1,891 @@
+{
+ "stimuli": {
+  "matter-waves-s1": {
+   "kind": "quantitative",
+   "title": "Slow electrons on a crystal",
+   "text": "A beam of electrons hits the surface of a crystal head on. The rows of atoms act like the lines of a grating: strong beams come off at angles where <i>d</i> sin θ = <i>m</i>λ. The table gives the first angle (<i>m</i> = 1) for different accelerating voltages.",
+   "invented": true,
+   "table": {
+    "caption": "Slow electrons on a crystal (invented data for practice)",
+    "cols": [
+     "Voltage (V)",
+     "First angle"
+    ],
+    "rows": [
+     [
+      "60",
+      "39°"
+     ],
+     [
+      "90",
+      "31°"
+     ],
+     [
+      "120",
+      "27°"
+     ],
+     [
+      "150",
+      "24°"
+     ]
+    ]
+   }
+  },
+  "matter-waves-s2": {
+   "kind": "visual",
+   "title": "Electrons through two slits",
+   "text": "Electrons are sent one at a time through two narrow slits. The picture shows the screen after different numbers of electrons. In this experiment the slits are 0.50 μm apart, the screen is 1.2 m behind them, and the electrons move at 2.0 × 10<sup>7</sup> m/s.",
+   "invented": true,
+   "figure": "matter-waves-buildup"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-matter-waves-1",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the de Broglie wavelength of a particle depend on?",
+   "options": [
+    "Its charge",
+    "Its size",
+    "Its momentum",
+    "Its color"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A larger momentum means a shorter wavelength.",
+    "options": [
+     "Neutral particles such as neutrons and whole molecules have one too.",
+     "A small slow particle and a large fast one can have the same wavelength.",
+     "Right: λ = <i>h</i>/<i>p</i>.",
+     "Color belongs to visible light."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-2",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the de Broglie wavelength of electrons sped up from rest through 60 V, in nm? Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. The electron has a mass of 9.11 × 10<sup>−31</sup> kg and a charge of 1.60 × 10<sup>−19</sup> C.",
+   "stimulus": "matter-waves-s1",
+   "why": {
+    "correct": "$K = eV = 9.60 \\times 10^{-18}$ J. $p = \\sqrt{2mK} = \\sqrt{2(9.11 \\times 10^{-31})(9.60 \\times 10^{-18})} = 4.18 \\times 10^{-24}$ kg·m/s. $\\lambda = \\frac{h}{p} = \\frac{6.63 \\times 10^{-34}}{4.18 \\times 10^{-24}} = 1.59 \\times 10^{-10}$ m, or 0.159 nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6.63e-34,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                9.11e-31
+               ]
+              },
+              1.6e-19
+             ]
+            },
+            60
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        60
+       ]
+      },
+      "why": "That is the wavelength of a <i>photon</i> of 60 eV. For an electron use λ = <i>h</i>/<i>p</i>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.63e-34,
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                9.11e-31,
+                1.6e-19
+               ]
+              },
+              60
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "From <i>K</i> = <i>p</i>²/(2<i>m</i>), <i>p</i> = √(2<i>mK</i>). The 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-3",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the 60 V row to find the distance <i>d</i> between the rows of atoms, in nm.",
+   "stimulus": "matter-waves-s1",
+   "why": {
+    "correct": "$d = \\frac{\\lambda}{\\sin\\theta} = \\frac{0.159\\ \\text{nm}}{\\sin 39°} = 0.252$ nm. The other rows of the table give the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.1586,
+      {
+       "fn": "sin",
+       "args": [
+        39
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1586,
+        {
+         "fn": "sin",
+         "args": [
+          39
+         ]
+        }
+       ]
+      },
+      "why": "Solve <i>d</i> sin θ = λ for <i>d</i>: divide by the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-4",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The voltage is raised from 60 V to 240 V. By what factor does the wavelength change?",
+   "stimulus": "matter-waves-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{h}{\\sqrt{2meV}}$, so λ goes with $\\frac{1}{\\sqrt{V}}$. Four times the voltage gives half the wavelength: 0.50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        240
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        240
+       ]
+      },
+      "why": "The momentum goes with the square root of the voltage."
+     },
+     {
+      "value": 2,
+      "why": "More energy means more momentum and a shorter wave."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-5",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The electrons are replaced by protons, also sped up from rest through 60 V. What happens to the first angle?",
+   "stimulus": "matter-waves-s1",
+   "options": [
+    "It gets much smaller, because the protons have a larger momentum",
+    "It stays the same, because the charge and the voltage are both the same",
+    "It gets much larger, because the protons are slower",
+    "There is no pattern, because protons are not waves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal kinetic energy: the heavier particle has more momentum.",
+    "options": [
+     "Right: with the same energy, <i>p</i> = √(2<i>mK</i>) is 43 times as large.",
+     "Energy is the same. Momentum also depends on the mass.",
+     "Slower, but far heavier. The momentum is larger and λ is smaller.",
+     "Everything that moves has a wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-6",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the de Broglie wavelength of these electrons, in pm? Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. The mass is 9.11 × 10<sup>−31</sup> kg.",
+   "stimulus": "matter-waves-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{h}{mv} = \\frac{6.63 \\times 10^{-34}}{(9.11 \\times 10^{-31})(2.0 \\times 10^{7})} = 3.64 \\times 10^{-11}$ m, or 36 pm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6.63e-34,
+        {
+         "fn": "mul",
+         "args": [
+          9.11e-31,
+          20000000.0
+         ]
+        }
+       ]
+      },
+      1000000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.63e-34,
+          {
+           "fn": "mul",
+           "args": [
+            9.11e-31,
+            20000000.0
+           ]
+          }
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "That is in nanometers. 1 m = 10<sup>12</sup> pm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-7",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far apart are the bright bands on the screen, in μm? For small angles the spacing is λ<i>L</i>/<i>d</i>.",
+   "stimulus": "matter-waves-s2",
+   "why": {
+    "correct": "$\\Delta y = \\frac{\\lambda L}{d} = \\frac{(3.64 \\times 10^{-11}\\ \\text{m})(1.2\\ \\text{m})}{0.50 \\times 10^{-6}\\ \\text{m}} = 8.7 \\times 10^{-5}$ m, or 87 μm. A magnifying system makes this visible."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.639e-11,
+          1.2
+         ]
+        },
+        5e-07
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.639e-11,
+            5e-07
+           ]
+          },
+          1.2
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "The spacing grows with the distance to the screen and shrinks with the slit spacing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-8",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The electrons go through one at a time. What does the growing pattern tell us?",
+   "stimulus": "matter-waves-s2",
+   "options": [
+    "Each electron interferes with itself, as a wave that goes through both slits",
+    "Electrons push each other apart while they fly, and so form the bands on the screen",
+    "Each electron spreads out and lights up a whole band",
+    "Half of the electrons go to each slit and pile up behind it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The wave gives the chance to find the electron at each place.",
+    "options": [
+     "Right: no other electron is there to interfere with.",
+     "Just one is on its way at a time.",
+     "Each one makes a single dot.",
+     "That would give two bands, not many."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-9",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can be known about where the next electron will land?",
+   "stimulus": "matter-waves-s2",
+   "options": [
+    "The exact place, if its speed is known well enough",
+    "Nothing, since the dots land at random places",
+    "Just the chance for each place on the screen",
+    "It will land in the band that has the fewest dots so far"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Quantum physics predicts chances, and predicts them very well.",
+    "options": [
+     "The wave gives chances, not one path.",
+     "They are not equally likely everywhere. The bands show that.",
+     "Right: likely in a bright band, and very unlikely in the middle of a dark one.",
+     "One electron does not know about the others."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-10",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A bacterium with a mass of 1.0 × 10<sup>−15</sup> kg swims at 30 μm/s. What is its de Broglie wavelength, in units of 10<sup>−14</sup> m? Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s.",
+   "why": {
+    "correct": "$\\lambda = \\frac{h}{mv} = \\frac{6.63 \\times 10^{-34}}{(1.0 \\times 10^{-15})(30 \\times 10^{-6})} = 2.2 \\times 10^{-14}$ m. That is about fifty million times smaller than the bacterium, so nobody will ever see it diffract."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6.63e-34,
+        {
+         "fn": "mul",
+         "args": [
+          1e-15,
+          3e-05
+         ]
+        }
+       ]
+      },
+      100000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.63e-34,
+          {
+           "fn": "mul",
+           "args": [
+            1e-15,
+            30
+           ]
+          }
+         ]
+        },
+        100000000000000.0
+       ]
+      },
+      "why": "30 μm/s is 30 × 10<sup>−6</sup> m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-11",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Neutrons that leave a reactor can map where the hydrogen atoms sit in a protein. That needs a wavelength of 0.18 nm. Write the setup for their speed in m/s. Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s and the mass 1.67 × 10<sup>−27</sup> kg. Then give the number.",
+   "why": {
+    "correct": "From $\\lambda = \\frac{h}{mv}$: $v = \\frac{h}{m\\lambda} = \\frac{6.63 \\times 10^{-34}}{(1.67 \\times 10^{-27})(0.18 \\times 10^{-9})} = 2.2 \\times 10^{3}$ m/s. That is about the speed of neutrons at room temperature."
+   },
+   "setup": {
+    "answer": "6.63*10^-34 / (1.67*10^-27 * 0.18*10^-9)",
+    "mistakes": [
+     {
+      "expr": "6.63*10^-34 * 0.18*10^-9 / (1.67*10^-27)",
+      "why": "The wavelength belongs in the denominator: a longer wave means a slower neutron."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6.63,
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -34
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.67,
+             {
+              "fn": "pow",
+              "args": [
+               10,
+               -27
+              ]
+             }
+            ]
+           },
+           0.18
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -9
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-matter-waves-12",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is held in a molecule 0.40 nm across. Take Δ<i>x</i> = 0.40 nm. What is the smallest possible uncertainty in its speed, in units of 10<sup>5</sup> m/s? Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. The mass is 9.11 × 10<sup>−31</sup> kg.",
+   "why": {
+    "correct": "$\\Delta p \\ge \\frac{h}{4\\pi\\Delta x} = \\frac{6.63 \\times 10^{-34}}{4\\pi(0.40 \\times 10^{-9})} = 1.32 \\times 10^{-25}$ kg·m/s. $\\Delta v = \\frac{\\Delta p}{m} = \\frac{1.32 \\times 10^{-25}}{9.11 \\times 10^{-31}} = 1.4 \\times 10^{5}$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.63e-34,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              3.141592653589793
+             ]
+            },
+            4e-10
+           ]
+          }
+         ]
+        },
+        9.11e-31
+       ]
+      },
+      100000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            6.63e-34,
+            4e-10
+           ]
+          },
+          9.11e-31
+         ]
+        },
+        100000.0
+       ]
+      },
+      "why": "The limit is <i>h</i>/(4π), not <i>h</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-13",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 2.0 mg fruit fly is photographed with a position uncertainty of 1.0 μm. What is the smallest uncertainty in its speed, in units of 10<sup>−23</sup> m/s? Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s.",
+   "why": {
+    "correct": "$\\Delta v \\ge \\frac{h}{4\\pi m\\Delta x} = \\frac{6.63 \\times 10^{-34}}{4\\pi(2.0 \\times 10^{-6}\\ \\text{kg})(1.0 \\times 10^{-6}\\ \\text{m})} = 2.6 \\times 10^{-23}$ m/s. At that speed it would need longer than the age of the universe to cross a hair."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.63e-34,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              3.141592653589793
+             ]
+            },
+            1e-06
+           ]
+          }
+         ]
+        },
+        2e-06
+       ]
+      },
+      1e+23
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            6.63e-34,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                4,
+                3.141592653589793
+               ]
+              },
+              1e-06
+             ]
+            }
+           ]
+          },
+          0.002
+         ]
+        },
+        1e+23
+       ]
+      },
+      "why": "2.0 mg is 2.0 × 10<sup>−6</sup> kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-14",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can an electron microscope show details that a light microscope cannot?",
+   "options": [
+    "Its electrons have a wavelength far shorter than that of light",
+    "Its electrons are smaller than photons, so they fit between atoms",
+    "Its electrons move faster than light in the glass of a lens",
+    "Its electrons are brighter than any lamp"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At 100 kV an electron has a wavelength of about 4 pm. Green light has 530,000 pm.",
+    "options": [
+     "Right: diffraction blurs details smaller than about a wavelength.",
+     "What limits the image is the wavelength, not a size of the particle.",
+     "The speed is not what limits the detail.",
+     "More brightness does not give finer detail."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-15",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What voltage gives electrons a wavelength of 0.050 nm? Use λ = (1.23 nm)/√<i>V</i>, with <i>V</i> in volts.",
+   "why": {
+    "correct": "$\\sqrt{V} = \\frac{1.23}{0.050} = 24.6$, so $V = 24.6^2 = 605$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.23,
+        0.05
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.23,
+        0.05
+       ]
+      },
+      "why": "That is the square root of the voltage. Square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-16",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A beam of electrons passes one narrow slit and spreads out. The slit is made half as wide. What happens to the spread?",
+   "options": [
+    "It grows, since a smaller Δ<i>x</i> asks for a larger Δ<i>p</i>",
+    "It shrinks, since a narrower slit lets just the straight ones through",
+    "It stays the same, since the speed of the electrons has not changed",
+    "It shrinks, since fewer electrons get through and push on each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is single-slit diffraction, told in the language of uncertainty.",
+    "options": [
+     "Right: the sideways momentum becomes less certain, and the beam fans out.",
+     "That is how pellets would act. Waves spread more behind a narrower gap.",
+     "The wavelength is the same, but the slit is narrower compared with it.",
+     "The spread is there even with one electron at a time."
+    ]
+   }
+  },
+  {
+   "id": "cph-matter-waves-17",
+   "unit": "relativity-quantum",
+   "topic": "matter-waves",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the uncertainty principle say? Select all that apply.",
+   "options": [
+    "A particle squeezed into a smaller space has a larger spread in momentum",
+    "The limit matters for electrons in atoms and not for a ball",
+    "Better instruments will one day beat the limit",
+    "The position of a particle can be known just to within its own size"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Δ<i>x</i>Δ<i>p</i> ≥ <i>h</i>/(4π).",
+    "options": [
+     "Right: the product of the two spreads has a smallest value.",
+     "Right: <i>h</i> is tiny, so the limit is far below any other error for a ball.",
+     "The limit comes from the wave itself, not from the instrument.",
+     "The limit links position and momentum. It has nothing to do with size."
+    ]
+   }
+  }
+ ]
+}

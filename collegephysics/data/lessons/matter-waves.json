@@ -1,0 +1,67 @@
+{
+ "topic": "matter-waves",
+ "hook": "In 1927 two physicists fired electrons at a piece of nickel and got a pattern that only waves can make. Four years earlier a student had claimed in his thesis that all matter has a wavelength. Electron microscopes, which show single viruses and even atoms, are built on that idea.",
+ "prereq": [
+  {
+   "q": "What is the momentum of a photon with wavelength λ?",
+   "options": [
+    "<i>h</i>/λ",
+    "<i>h</i>λ",
+    "λ/<i>h</i>"
+   ],
+   "correct": 0,
+   "why": "De Broglie used the same rule for matter.",
+   "review": "compton-xrays"
+  },
+  {
+   "q": "A slow particle has kinetic energy <i>K</i> and mass <i>m</i>. Which is right?",
+   "options": [
+    "Doubling the speed gives four times <i>K</i>",
+    "Doubling the speed doubles <i>K</i>",
+    "<i>K</i> does not depend on the speed"
+   ],
+   "correct": 0,
+   "why": "<i>K</i> = ½<i>mv</i>². With <i>p</i> = <i>mv</i> this is <i>p</i>²/(2<i>m</i>), a form you need here.",
+   "review": "kinetic-energy-theorem"
+  }
+ ],
+ "figure": {
+  "figure": "matter-waves-buildup",
+  "caption": "Dots like particles, bands like waves."
+ },
+ "chain": [
+  {
+   "cause": "A particle moves with the momentum <i>p</i>",
+   "effect": "it travels as a wave with λ = <i>h</i>/<i>p</i>"
+  },
+  {
+   "cause": "The wave passes slits or rows of atoms",
+   "effect": "it interferes, and the pattern gives the chance to find the particle at each place"
+  },
+  {
+   "cause": "The wave is squeezed into a small space",
+   "effect": "its wavelength, and so its momentum, gets a wide spread"
+  }
+ ],
+ "ideas": [
+  "<b>De Broglie wavelength:</b> $\\lambda = \\frac{h}{p} = \\frac{h}{mv}$ for slow particles.",
+  "<b>From a voltage:</b> $p = \\sqrt{2mK}$ with $K = eV$. For electrons, $\\lambda = \\frac{1.23\\ \\text{nm}}{\\sqrt{V}}$, with <i>V</i> in volts.",
+  "<b>The wave gives chances.</b> One electron makes one dot. Many dots make the pattern.",
+  "<b>Uncertainty:</b> $\\Delta x\\Delta p \\ge \\frac{h}{4\\pi}$."
+ ],
+ "misconception": {
+  "wrong": "An electron is either a wave or a particle, and it switches between the two.",
+  "right": "It is one thing that needs both pictures. It travels as a wave, and it is always found whole, in one place."
+ },
+ "check": [
+  "cph-matter-waves-1",
+  "cph-matter-waves-2",
+  "cph-matter-waves-3",
+  "cph-matter-waves-6",
+  "cph-matter-waves-7",
+  "cph-matter-waves-8",
+  "cph-matter-waves-12",
+  "cph-matter-waves-17"
+ ],
+ "summary": "Everything that moves has a wavelength, <i>h</i> divided by its momentum. For a ball it is far too short to notice. For electrons it is as long as the distance between atoms, so crystals diffract them. The wave gives the chance to find the particle in each place. A particle confined to a small space must have a wide spread of momentum."
+}
