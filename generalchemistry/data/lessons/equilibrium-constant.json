@@ -1,0 +1,72 @@
+{
+ "topic": "equilibrium-constant",
+ "hook": "Fill three flasks with three different recipes of the same gases. Each one settles down to its own mixture, and no two mixtures look alike. Put the numbers into one small formula, though, and all three give the same answer.",
+ "prereq": [
+  {
+   "q": "What is constant at equilibrium?",
+   "options": [
+    "The amounts of all substances",
+    "The amounts are zero",
+    "The rate is zero in both directions"
+   ],
+   "correct": 0,
+   "why": "Forward and reverse rates are equal.",
+   "review": "equilibrium-dynamic"
+  },
+  {
+   "q": "A gas has 0.50 mol in 10.0 L at 300 K. Which equation gives its pressure?",
+   "options": [
+    "<i>P</i> = <i>n</i>@R@T/<i>V</i>",
+    "<i>P</i> = <i>n</i>@V/(<i>R</i>@T)",
+    "<i>P</i> = <i>V</i>@R@T/<i>n</i>"
+   ],
+   "correct": 0,
+   "why": "The ideal gas law.",
+   "review": "ideal-gas-law"
+  }
+ ],
+ "figure": {
+  "figure": "equilibrium-constant-size",
+  "caption": "A small K leaves mostly reactants. A large K gives mostly products."
+ },
+ "chain": [
+  {
+   "cause": "At equilibrium the forward and reverse rates are equal",
+   "effect": "a certain ratio of products to reactants is fixed"
+  },
+  {
+   "cause": "The ratio depends only on the two rate constants",
+   "effect": "it changes only with temperature"
+  },
+  {
+   "cause": "A pure solid has a fixed number of moles per liter",
+   "effect": "it is left out"
+  },
+  {
+   "cause": "Equations can be added and turned around",
+   "effect": "their constants are multiplied and turned over"
+  }
+ ],
+ "ideas": [
+  "For <i>a</i> A + <i>b</i> B ⇌ <i>c</i> C + <i>d</i> D: $K_{\\text{c}} = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}$",
+  "$K_{\\text{p}} = K_{\\text{c}}(RT)^{\\Delta n}$, where Δ@n is moles of gas products − moles of gas reactants.",
+  "<b>Leave out</b> pure solids, pure liquids and the solvent.",
+  "<b>Reverse:</b> 1/<i>K</i>. <b>Times n:</b> <i>K</i><sup>n</sup>. <b>Add equations:</b> multiply the constants.",
+  "<i>K</i> has no units, and it says nothing about speed."
+ ],
+ "misconception": {
+  "wrong": "A reaction with a large equilibrium constant is a fast one.",
+  "right": "The constant tells you how far a reaction goes, not how quickly. Hydrogen and oxygen have an enormous constant for making water, and the mixture can sit for years without a spark."
+ },
+ "check": [
+  "gch-equilibrium-constant-1",
+  "gch-equilibrium-constant-2",
+  "gch-equilibrium-constant-3",
+  "gch-equilibrium-constant-5",
+  "gch-equilibrium-constant-6",
+  "gch-equilibrium-constant-8",
+  "gch-equilibrium-constant-11",
+  "gch-equilibrium-constant-14"
+ ],
+ "summary": "At equilibrium, products over reactants, each raised to its coefficient, gives a number that depends only on the temperature. Large means mostly products and small means mostly reactants. Rewrite the equation and the constant changes in a way you can predict."
+}

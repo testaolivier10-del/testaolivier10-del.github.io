@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "equilibrium-constant-s1": {
+   "kind": "quantitative",
+   "title": "Three mixtures of the same gases",
+   "text": "At 350 K, 2 BrCl(g) ⇌ Br<sub>2</sub>(g) + Cl<sub>2</sub>(g). Three flasks started with different mixtures. All are at equilibrium now.",
+   "invented": true,
+   "table": {
+    "caption": "Equilibrium mixtures at 350 K (invented data for practice)",
+    "cols": [
+     "Flask",
+     "[BrCl] (M)",
+     "[Br<sub>2</sub>] (M)",
+     "[Cl<sub>2</sub>] (M)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.0500",
+      "0.0187",
+      "0.0187"
+     ],
+     [
+      "2",
+      "0.0800",
+      "0.0400",
+      "0.0224"
+     ],
+     [
+      "3",
+      "0.0300",
+      "0.0090",
+      "?"
+     ]
+    ]
+   }
+  },
+  "equilibrium-constant-s2": {
+   "kind": "quantitative",
+   "title": "Making hydrogen from natural gas",
+   "text": "Two reactions run in the same hot reactor. Their constants at 700 K, in partial pressures, are given.",
+   "source": "Values from the standard engineering correlations for steam reforming and the water gas shift, rounded",
+   "table": {
+    "caption": "Two reactions in one reactor",
+    "cols": [
+     "Reaction",
+     "<i>K</i><sub>p</sub> at 700 K"
+    ],
+    "rows": [
+     [
+      "1: CH<sub>4</sub>(g) + H<sub>2</sub>O(g) ⇌ CO(g) + 3 H<sub>2</sub>(g)",
+      "2.7 × 10<sup>−4</sup>"
+     ],
+     [
+      "2: CO(g) + H<sub>2</sub>O(g) ⇌ CO<sub>2</sub>(g) + H<sub>2</sub>(g)",
+      "9.1"
+     ]
+    ]
+   }
+  },
+  "equilibrium-constant-s3": {
+   "kind": "visual",
+   "title": "Blue crystals in a display case",
+   "text": "Blue copper sulfate crystals lose water in dry air and turn pale: CuSO<sub>4</sub>.5H<sub>2</sub>O(s) ⇌ CuSO<sub>4</sub>.3H<sub>2</sub>O(s) + 2 H<sub>2</sub>O(g). In a closed jar at 25 °C the water vapor settles at 7.8 mmHg, as long as a little of the pale solid is there too.",
+   "source": "Vapor pressure of the pentahydrate at 25 °C, 7.8 mmHg, from handbook tables. Water: 23.8 mmHg.",
+   "figure": "equilibrium-constant-solids"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-equilibrium-constant-1",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which expression is right for 2 NO(g) + Br<sub>2</sub>(g) ⇌ 2 NOBr(g)?",
+   "options": [
+    "$K_{\\text{c}} = \\frac{[\\text{NO}]^2[\\text{Br}_2]}{[\\text{NOBr}]^2}$",
+    "$K_{\\text{c}} = \\frac{[\\text{NOBr}]^2}{[\\text{NO}]^2 + [\\text{Br}_2]}$",
+    "$K_{\\text{c}} = \\frac{2[\\text{NOBr}]}{2[\\text{NO}][\\text{Br}_2]}$",
+    "$K_{\\text{c}} = \\frac{[\\text{NOBr}]^2}{[\\text{NO}]^2[\\text{Br}_2]}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Products over reactants, each to the power of its coefficient.",
+    "options": [
+     "This is upside down. It belongs to the reverse equation.",
+     "Multiply the reactants. Do not add them.",
+     "Coefficients become powers. They do not multiply.",
+     "Right: products on top, coefficients as powers."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-2",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>c</sub>? Use flask 1.",
+   "stimulus": "equilibrium-constant-s1",
+   "why": {
+    "correct": "$K_c = \\frac{0.0187 \\times 0.0187}{(0.0500)^{2}} = 0.140$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.0187,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.05,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.00699,
+      "why": "Square [BrCl], since its coefficient is 2."
+     },
+     {
+      "value": 7.15,
+      "why": "That is upside down. Products go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-3",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does flask 2 give for <i>K</i><sub>c</sub>, and why?",
+   "stimulus": "equilibrium-constant-s1",
+   "options": [
+    "Nothing can be said without the starting amounts",
+    "0.140, since the temperature is the same",
+    "More than 0.140, since it holds more gas",
+    "Less than 0.140, since [Br<sub>2</sub>] and [Cl<sub>2</sub>] differ"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One temperature, one constant, many possible mixtures.",
+    "options": [
+     "Equilibrium values are all you need.",
+     "Right: $\\frac{0.0400 \\times 0.0224}{(0.0800)^{2}} = 0.140$.",
+     "The amounts change. The ratio does not.",
+     "They do not have to be equal. Only the whole expression is fixed."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-4",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is [Cl<sub>2</sub>] in flask 3, in M?",
+   "stimulus": "equilibrium-constant-s1",
+   "why": {
+    "correct": "Solve for it: $\\frac{0.140 \\times (0.0300)^{2}}{0.0090} = 0.0140$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.14,
+        0.0009
+       ]
+      },
+      0.009
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.0004,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.467,
+      "why": "The coefficient of BrCl is 2, so square [BrCl]."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-5",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>p</sub> for CH<sub>4</sub>(g) + 2 H<sub>2</sub>O(g) ⇌ CO<sub>2</sub>(g) + 4 H<sub>2</sub>(g) at 700 K?",
+   "stimulus": "equilibrium-constant-s2",
+   "why": {
+    "correct": "This is reaction 1 plus reaction 2. When equations are added, constants are multiplied: $2.7 \\times 10^{-4} \\times 9.1 = 2.46 \\times 10^{-3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.00027,
+      9.1
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 9.1,
+      "why": "You added the constants. Multiply them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-6",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>p</sub> for CO<sub>2</sub>(g) + H<sub>2</sub>(g) ⇌ CO(g) + H<sub>2</sub>O(g) at 700 K?",
+   "stimulus": "equilibrium-constant-s2",
+   "why": {
+    "correct": "This is reaction 2 turned around: $\\frac{1}{9.1} = 0.11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      9.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": -9.1,
+      "why": "Turning a reaction around gives 1/K. It does not change the sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-7",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is <i>K</i><sub>c</sub> for reaction 1 at 700 K? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "equilibrium-constant-s2",
+   "why": {
+    "correct": "<i>K</i><sub>p</sub> = <i>K</i><sub>c</sub>(<i>R</i>@T)<sup>Δn</sup>. Gas moles go from 2 to 4, so Δ@n = 2. $0.08206 \\times 700 = 57.4$. $K_c = \\frac{2.7 \\times 10^{-4}}{(57.4)^{2}} = 8.2 \\times 10^{-8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.00027,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.08206,
+          700
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.891,
+      "why": "Kp is larger than Kc here, since Δn is positive and RT is above 1. Divide."
+     },
+     {
+      "value": 4.7e-06,
+      "why": "Δn is 4 − 2 = 2, so RT is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-8",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>p</sub> at 25 °C? Use atm (760 mmHg = 1 atm).",
+   "stimulus": "equilibrium-constant-s3",
+   "why": {
+    "correct": "$\\frac{7.8}{760} = 0.01026$ atm. The solids are left out: <i>K</i><sub>p</sub> = <i>P</i>(H<sub>2</sub>O)<sup>2</sup> = $(0.01026)^{2} = 1.05 \\times 10^{-4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7.8,
+        760
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.01026,
+      "why": "The coefficient of H<sub>2</sub>O is 2, so square the pressure."
+     },
+     {
+      "value": 60.8,
+      "why": "Change mmHg to atm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-9",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the pressure the same in both jars?",
+   "stimulus": "equilibrium-constant-s3",
+   "options": [
+    "Both jars hold the same mass of copper",
+    "The amount of a pure solid does not change its effect",
+    "The larger heap gives off more vapor, but more of it sticks to the glass",
+    "The crystals in the larger heap are used up more slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "As long as some of each solid is there, its amount does not matter.",
+    "options": [
+     "They do not. One holds five times as many crystals.",
+     "Right: its number of moles per liter of solid is fixed, so it is built into <i>K</i>.",
+     "Both jars have the same pressure for a simpler reason.",
+     "At equilibrium the amounts do not change in either jar."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-10",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pure water at 25 °C has a vapor pressure of 23.8 mmHg. Below what relative humidity, in percent, do the crystals in an open case slowly lose water?",
+   "stimulus": "equilibrium-constant-s3",
+   "why": {
+    "correct": "They lose water if the air holds less than 7.8 mmHg: $\\frac{7.8}{23.8} \\times 100 = 33 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7.8,
+      23.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 67,
+      "why": "That is the rest. The limit itself is 7.8 out of 23.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-11",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the expression for Fe<sub>2</sub>O<sub>3</sub>(s) + 3 CO(g) ⇌ 2 Fe(s) + 3 CO<sub>2</sub>(g).",
+   "why": {
+    "correct": "Only gases and dissolved substances appear."
+   },
+   "specific": {
+    "frame": "<i>K</i><sub>p</sub> = <i>P</i>(___)^___ / <i>P</i>(CO)^3, and the solids ___",
+    "slots": {
+     "a": {
+      "label": "Gas on top",
+      "options": [
+       "CO<sub>2</sub>",
+       "Fe",
+       "Fe<sub>2</sub>O<sub>3</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Iron is a solid, so it is left out.",
+       "2": "It is a solid, and a reactant as well."
+      }
+     },
+     "b": {
+      "label": "Power",
+      "options": [
+       "3",
+       "2",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coefficient of CO<sub>2</sub> is 3.",
+       "2": "Use the coefficient as the power."
+      }
+     },
+     "c": {
+      "label": "Solids",
+      "options": [
+       "are left out",
+       "are squared",
+       "count as pressures"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A pure solid is not in the expression at all.",
+       "2": "A solid has no partial pressure in this sense."
+      }
+     }
+    },
+    "model": "<i>K</i><sub>p</sub> = <i>P</i>(CO<sub>2</sub>)<sup>3</sup> / <i>P</i>(CO)<sup>3</sup>, and the solids are left out"
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-12",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) at 400 °C (673 K), <i>K</i><sub>p</sub> = 1.64 × 10<sup>−4</sup>. What is <i>K</i><sub>c</sub>? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "why": {
+    "correct": "Δ@n = 2 − 4 = −2, so <i>K</i><sub>c</sub> = <i>K</i><sub>p</sub>(<i>R</i>@T)<sup>2</sup>: $0.08206 \\times 673 = 55.2$, and $1.64 \\times 10^{-4} \\times (55.2)^{2} = 0.500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.000164,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.08206,
+          673
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 5.38e-08,
+      "why": "Δn is −2, so RT goes on top when you solve for Kc. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-13",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solid ammonium carbamate breaks up in an empty, sealed flask: NH<sub>2</sub>COONH<sub>4</sub>(s) ⇌ 2 NH<sub>3</sub>(g) + CO<sub>2</sub>(g). The total pressure settles at 0.240 atm. What is <i>K</i><sub>p</sub>?",
+   "why": {
+    "correct": "The gases form 2 to 1: <i>P</i>(NH<sub>3</sub>) = 0.160 atm and <i>P</i>(CO<sub>2</sub>) = 0.080 atm. $(0.160)^{2} \\times 0.080 = 2.05 \\times 10^{-3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.16,
+        2
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0138,
+      "why": "The total is shared between two gases. Find each partial pressure first."
+     },
+     {
+      "value": 0.0128,
+      "why": "Square the pressure of NH<sub>3</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-14",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For CO(g) + 2 H<sub>2</sub>(g) ⇌ CH<sub>3</sub>OH(g), an equilibrium mixture has [CO] = 0.0820 M, [H<sub>2</sub>] = 0.150 M and [CH<sub>3</sub>OH] = 0.0268 M. Write the setup for <i>K</i><sub>c</sub>. Then give the number.",
+   "why": {
+    "correct": "$K_c = \\frac{0.0268}{0.0820 \\times (0.150)^{2}} = 14.5$."
+   },
+   "setup": {
+    "answer": "0.0268 / (0.0820 * 0.150^2)",
+    "mistakes": [
+     {
+      "expr": "0.0268 / (0.0820 * 0.150)",
+      "why": "The coefficient of H<sub>2</sub> is 2, so square its concentration."
+     },
+     {
+      "expr": "0.0820 * 0.150^2 / 0.0268",
+      "why": "Products go on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.0268,
+       {
+        "fn": "mul",
+        "args": [
+         0.082,
+         {
+          "fn": "pow",
+          "args": [
+           0.15,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-15",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For X ⇌ Y, both directions are single steps. <i>K</i><sub>c</sub> is 8.0 and the forward rate constant is 0.032 s<sup>−1</sup>. What is the reverse rate constant, in s<sup>−1</sup>?",
+   "why": {
+    "correct": "<i>K</i><sub>c</sub> is the forward constant divided by the reverse one: $\\frac{0.032}{8.0} = 0.0040$ s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.032,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "s⁻¹",
+    "tol": 0.0001,
+    "mistakes": [
+     {
+      "value": 0.256,
+      "why": "The products win here, so the reverse constant is the smaller one. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-16",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For A ⇌ 2 B, <i>K</i> = 4.0 × 10<sup>6</sup>. What does this tell you? Select all that apply.",
+   "options": [
+    "For 2 A ⇌ 4 B, <i>K</i> = 8.0 × 10<sup>6</sup>",
+    "At equilibrium there is much more B than A in most mixtures",
+    "For 2 B ⇌ A, <i>K</i> = 2.5 × 10<sup>−7</sup>",
+    "The reaction is fast"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Reverse: 1/<i>K</i>. Double: <i>K</i> squared. Speed: ask the rate law.",
+    "options": [
+     "Doubling the equation squares <i>K</i>: 1.6 × 10<sup>13</sup>.",
+     "Right: a large <i>K</i> favors products.",
+     "Right: turn the equation around and take 1/<i>K</i>.",
+     "<i>K</i> says how far, not how fast."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-constant-17",
+   "unit": "equilibrium",
+   "topic": "equilibrium-constant",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change gives a new value of <i>K</i> for a reaction? Select all that apply.",
+   "options": [
+    "A change of temperature",
+    "Starting with twice as much reactant",
+    "A smaller flask",
+    "A catalyst"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "<i>K</i> belongs to a reaction at one temperature.",
+    "options": [
+     "Right: this is the only one of the four.",
+     "The mixture changes, and the ratio does not.",
+     "Pressures change, and <i>K</i> stays put.",
+     "It only gets you there sooner."
+    ]
+   }
+  }
+ ]
+}

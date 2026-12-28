@@ -6130,6 +6130,64 @@
    ]
   },
   {
+   "id": "ion-product-test",
+   "term": "ion product test",
+   "aliases": [
+    "ion product"
+   ],
+   "taughtIn": "selective-precipitation",
+   "dependsOn": [
+    "solubility-product-constant",
+    "reaction-quotient"
+   ]
+  },
+  {
+   "id": "selective-precipitation",
+   "term": "selective precipitation",
+   "aliases": [
+    "fractional precipitation"
+   ],
+   "taughtIn": "selective-precipitation",
+   "dependsOn": [
+    "ion-product-test"
+   ]
+  },
+  {
+   "id": "complex-ion",
+   "term": "complex ion",
+   "aliases": [
+    "complex ions"
+   ],
+   "taughtIn": "selective-precipitation",
+   "dependsOn": [
+    "lewis-acid"
+   ]
+  },
+  {
+   "id": "formation-constant",
+   "term": "formation constant",
+   "aliases": [
+    "formation constants"
+   ],
+   "taughtIn": "selective-precipitation",
+   "dependsOn": [
+    "complex-ion"
+   ]
+  },
+  {
+   "id": "amphoteric-hydroxide",
+   "term": "amphoteric hydroxide",
+   "aliases": [
+    "amphoteric",
+    "amphoteric hydroxides"
+   ],
+   "taughtIn": "selective-precipitation",
+   "dependsOn": [
+    "complex-ion",
+    "bronsted-lowry-acid"
+   ]
+  },
+  {
    "id": "half-reaction",
    "term": "half-reaction",
    "aliases": [
@@ -6803,6 +6861,84 @@
    "taughtIn": "transition-metals",
    "dependsOn": [
     "electron-configuration"
+   ]
+  },
+  {
+   "id": "ligand",
+   "term": "ligand",
+   "aliases": [
+    "ligands"
+   ],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "lone-pair"
+   ]
+  },
+  {
+   "id": "coordination-compound",
+   "term": "coordination compound",
+   "aliases": [
+    "coordination compounds"
+   ],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "coordination-number",
+   "term": "coordination number",
+   "aliases": [
+    "coordination numbers"
+   ],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "coordination-sphere",
+   "term": "coordination sphere",
+   "aliases": [],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "ligand",
+    "coordination-compound"
+   ]
+  },
+  {
+   "id": "counter-ion",
+   "term": "counter ion",
+   "aliases": [
+    "counter ions"
+   ],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "coordination-sphere"
+   ]
+  },
+  {
+   "id": "chelate",
+   "term": "chelating ligand",
+   "aliases": [
+    "chelate",
+    "chelates",
+    "bidentate",
+    "polydentate"
+   ],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "ligand",
+    "coordination-number"
+   ]
+  },
+  {
+   "id": "chelate-effect",
+   "term": "chelate effect",
+   "aliases": [],
+   "taughtIn": "complex-ions-naming",
+   "dependsOn": [
+    "chelate"
    ]
   }
  ],
