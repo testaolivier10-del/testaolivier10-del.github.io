@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "ideal-gas-law-s1": {
+   "kind": "quantitative",
+   "title": "Three sealed tanks",
+   "text": "Three steel tanks have the same volume, 10.0 L. Each holds some nitrogen. The graph shows how the pressure changes when each tank is warmed.",
+   "invented": true,
+   "figure": "ideal-gas-law-three-tanks"
+  },
+  "ideal-gas-law-s2": {
+   "kind": "quantitative",
+   "title": "Filling an airbag",
+   "text": "An airbag has to be full 0.03 s after a crash. One type is filled with argon from a small cylinder. The bag holds 65.0 L at 1.15 atm and 22 °C.",
+   "invented": true,
+   "table": {
+    "caption": "An argon airbag (invented data for practice)",
+    "cols": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume of the full bag",
+      "65.0 L"
+     ],
+     [
+      "Pressure in the bag",
+      "1.15 atm"
+     ],
+     [
+      "Volume of the cylinder",
+      "0.350 L"
+     ],
+     [
+      "Temperature of both",
+      "22 °C (295 K)"
+     ]
+    ]
+   }
+  },
+  "ideal-gas-law-s3": {
+   "kind": "quantitative",
+   "title": "A breath",
+   "text": "A resting adult breathes in about 0.50 L of air with each breath, 12 times a minute. Take the air as 21% O<sub>2</sub> by moles, at 1.00 atm and 37 °C in the lungs.",
+   "source": "Typical textbook values for a resting adult, rounded",
+   "table": {
+    "caption": "A breath",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume of a breath",
+      "0.50 L"
+     ],
+     [
+      "Breaths each minute",
+      "12"
+     ],
+     [
+      "Share of O<sub>2</sub>",
+      "21%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-ideal-gas-law-1",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which temperature goes into <i>PV</i> = <i>nRT</i> for a gas at 27 °C?",
+   "options": [
+    "27 °C",
+    "−246 K",
+    "27 K",
+    "300 K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kelvins = degrees Celsius + 273.15.",
+    "options": [
+     "<i>R</i> is per kelvin, so the temperature has to be in kelvins.",
+     "Kelvins do not go below 0. You add 273, not subtract it.",
+     "That adds nothing. 27 K is −246 °C.",
+     "Right: 27 + 273 is 300."
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-2",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What volume, in L, does 0.750 mol of argon take up at 1.20 atm and 310 K? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "why": {
+    "correct": "$V = \\frac{0.750 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 310 \\text{ K}}{1.20 \\text{ atm}} = 15.9 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      0.75,
+      310,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 22.9,
+      "why": "Pressure goes on the bottom: V = nRT/P."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-3",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tank A reads 1.72 atm at 350 K. How many moles of N<sub>2</sub> does it hold? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "ideal-gas-law-s1",
+   "why": {
+    "correct": "$n = \\frac{1.72 \\text{ atm} \\times 10.0 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 350 \\text{ K}} = 0.599 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasN",
+     "args": [
+      1.72,
+      10,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.67,
+      "why": "The fraction is upside down. n = PV/RT."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-4",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets the slope of each line?",
+   "stimulus": "ideal-gas-law-s1",
+   "options": [
+    "The moles of gas, since <i>V</i> is the same",
+    "The temperature, since it is on the axis",
+    "The kind of gas, since each has its own <i>R</i>",
+    "The pressure at 250 K, since it comes first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write the law as $P = \\frac{nR}{V}T$. The part in front of <i>T</i> is the slope.",
+    "options": [
+     "Right: the slope is <i>nR</i>/<i>V</i>.",
+     "The slope is how fast <i>P</i> changes with <i>T</i>. It is the same all along a line.",
+     "<i>R</i> is the same for all gases, and all three hold nitrogen.",
+     "That is a result of the slope, not its cause."
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-5",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At the same temperature, tank C has one third of the pressure of tank A. How many grams of N<sub>2</sub> (28.01 g/mol) does tank C hold, if tank A holds 0.600 mol?",
+   "stimulus": "ideal-gas-law-s1",
+   "why": {
+    "correct": "Same volume and temperature, so the moles go with the pressure: $\\frac{0.600 \\text{ mol}}{3} = 0.200 \\text{ mol}$. Then $0.200 \\text{ mol} \\times 28.01 \\text{ g/mol} = 5.60 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.6,
+        3
+       ]
+      },
+      "N2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 16.8,
+      "why": "That is the nitrogen in tank A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-6",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of argon fill the bag? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "ideal-gas-law-s2",
+   "why": {
+    "correct": "$n = \\frac{1.15 \\text{ atm} \\times 65.0 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 295 \\text{ K}} = 3.09 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasN",
+     "args": [
+      1.15,
+      65,
+      295.15
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 41.4,
+      "why": "Change 22 °C to 295 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-7",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of that argon (39.95 g/mol)?",
+   "stimulus": "ideal-gas-law-s2",
+   "why": {
+    "correct": "$3.09 \\text{ mol} \\times 39.95 \\text{ g/mol} = 123 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "gasN",
+       "args": [
+        1.15,
+        65,
+        295.15
+       ]
+      },
+      "Ar"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0773,
+      "why": "Multiply moles by the molar mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-8",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pressure, in atm, would the ideal gas law give for that argon in the cylinder before the crash?",
+   "stimulus": "ideal-gas-law-s2",
+   "why": {
+    "correct": "Same moles and temperature, so $P_1 = \\frac{1.15 \\text{ atm} \\times 65.0 \\text{ L}}{0.350 \\text{ L}} = 214 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.15,
+        65
+       ]
+      },
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.00619,
+      "why": "The cylinder is much smaller than the bag, so its pressure is much higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-9",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of air are in one breath? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "ideal-gas-law-s3",
+   "why": {
+    "correct": "$n = \\frac{1.00 \\text{ atm} \\times 0.50 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 310 \\text{ K}} = 0.0197 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasN",
+     "args": [
+      1,
+      0.5,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.165,
+      "why": "Change 37 °C to 310 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-10",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many moles of O<sub>2</sub> go into the lungs in one minute?",
+   "stimulus": "ideal-gas-law-s3",
+   "why": {
+    "correct": "$0.0197 \\text{ mol} \\times 12 \\times 0.21 = 0.050 \\text{ mol}$. Most of it is breathed out again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.21,
+      {
+       "fn": "gasN",
+       "args": [
+        1,
+        0.5,
+        310.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 0.236,
+      "why": "That is all of the air. Only 21% of it is O<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-11",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On a high mountain the air pressure is 0.50 atm. A climber takes breaths of the same volume at the same body temperature. What is different in each breath?",
+   "stimulus": "ideal-gas-law-s3",
+   "options": [
+    "The share of O<sub>2</sub> in the air is halved",
+    "The volume of O<sub>2</sub> is halved, and the moles stay the same",
+    "The air is colder, so more O<sub>2</sub> fits",
+    "The number of O<sub>2</sub> molecules is halved"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$n = \\frac{PV}{RT}$: with half the pressure, half the moles.",
+    "options": [
+     "The share stays near 21%. There is less of everything.",
+     "The volume of the breath is the same. The moles are what falls.",
+     "In the lungs it is warmed to body temperature.",
+     "Right: at the same <i>V</i> and <i>T</i>, moles go with pressure."
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-12",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample of CO<sub>2</sub> has a mass of 5.50 g. What volume does it take up at 98.0 kPa and 25 °C? (101.325 kPa = 1 atm; <i>R</i> = 0.08206 L·atm/(mol·K))",
+   "why": {
+    "correct": "$\\frac{5.50 \\text{ g}}{44.01 \\text{ g/mol}} = 0.125 \\text{ mol}$, and $\\frac{98.0}{101.325} = 0.967 \\text{ atm}$. Then $V = \\frac{0.125 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 298 \\text{ K}}{0.967 \\text{ atm}} = 3.16 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        5.5,
+        "CO2"
+       ]
+      },
+      298.15,
+      {
+       "fn": "div",
+       "args": [
+        98,
+        101.325
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0312,
+      "why": "The pressure must be in atm to go with this R."
+     },
+     {
+      "value": 139.1,
+      "why": "Use moles, not grams, for n."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-13",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2.50 L flask holds 0.140 mol of gas at 330 K. Write the setup for its pressure in atm. Use 0.08206 for <i>R</i>. Then give the number.",
+   "why": {
+    "correct": "$P = \\frac{0.140 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 330 \\text{ K}}{2.50 \\text{ L}} = 1.52 \\text{ atm}$."
+   },
+   "setup": {
+    "answer": "0.140 mol * 0.08206 L*atm/(mol*K) * 330 K / (2.50 L)",
+    "mistakes": [
+     {
+      "expr": "0.140 * 0.08206 * 2.50 / 330",
+      "why": "Volume belongs on the bottom and temperature on top: P = nRT/V."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "gasP",
+      "args": [
+       0.14,
+       330,
+       2.5
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-14",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 12.0 L tank of helium is at 25.0 atm and 20 °C. Balloons are filled from it to 3.00 L at 1.05 atm and 20 °C. How many full balloons can it fill? The tank stops at 1.05 atm, when no more gas flows out.",
+   "why": {
+    "correct": "At one temperature, count <i>PV</i>. The tank can give $12.0 \\text{ L} \\times ( 25.0 - 1.05 ) \\text{ atm} = 287.4 \\text{ L·atm}$. Each balloon takes $3.00 \\text{ L} \\times 1.05 \\text{ atm} = 3.15 \\text{ L·atm}$. $\\frac{287.4}{3.15} = 91.2$, so 91 balloons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        {
+         "fn": "sub",
+         "args": [
+          25,
+          1.05
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        1.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 95.24,
+      "why": "Some gas stays in the tank, at 1.05 atm. Take that away first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-15",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the mountains it is 5 °C and 0.780 atm. What is the volume of 1.00 mol of gas there? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "why": {
+    "correct": "$V = \\frac{1.00 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 278 \\text{ K}}{0.780 \\text{ atm}} = 29.2 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      1,
+      278.15,
+      0.78
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 22.4,
+      "why": "That is the molar volume at 0 °C and 1 atm. Here the pressure is lower."
+     },
+     {
+      "value": 0.526,
+      "why": "Change 5 °C to 278 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-16",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student measures <i>P</i> and <i>V</i> for a fixed amount of gas at one temperature. Which plot gives a straight line through zero?",
+   "options": [
+    "1/<i>P</i> against 1/<i>V</i>",
+    "<i>P</i> against <i>V</i>",
+    "<i>P</i> against 1/<i>V</i>",
+    "<i>PV</i> against <i>P</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for two quantities that are proportional.",
+    "options": [
+     "1/<i>P</i> goes up with <i>V</i>, so this is a curve.",
+     "That is a curve that falls and levels off.",
+     "Right: <i>P</i> = <i>nRT</i> × (1/<i>V</i>), a line with slope <i>nRT</i>.",
+     "<i>PV</i> stays the same, so that line is flat."
+    ]
+   }
+  },
+  {
+   "id": "gch-ideal-gas-law-17",
+   "unit": "gases",
+   "topic": "ideal-gas-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "One flask holds 1 mol of H<sub>2</sub>. Another flask of the same volume holds 1 mol of O<sub>2</sub> at the same temperature. What is the same for both? Select all that apply.",
+   "options": [
+    "The density of the gas",
+    "The mass of each molecule",
+    "The pressure",
+    "The mass of the gas"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The ideal gas law has no place for the kind of gas, only for the number of moles.",
+    "options": [
+     "The oxygen is 16 times as dense.",
+     "An O<sub>2</sub> molecule is 16 times as heavy as an H<sub>2</sub> molecule.",
+     "Right: <i>n</i>, <i>V</i> and <i>T</i> are the same, so <i>P</i> is too.",
+     "2 g of H<sub>2</sub> and 32 g of O<sub>2</sub>."
+    ]
+   }
+  }
+ ]
+}

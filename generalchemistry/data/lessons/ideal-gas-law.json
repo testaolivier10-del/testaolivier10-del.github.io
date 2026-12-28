@@ -1,0 +1,67 @@
+{
+ "topic": "ideal-gas-law",
+ "hook": "A scuba tank the size of a fire extinguisher holds enough air for about an hour. How can you tell how much is in it without weighing it? Read the pressure and the temperature. One equation gives you the moles.",
+ "prereq": [
+  {
+   "q": "A gas is squeezed to half its volume at the same temperature. What happens to its pressure?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "That is Boyle's law.",
+   "review": "pressure-gas-laws"
+  },
+  {
+   "q": "What does Avogadro's law say?",
+   "options": [
+    "Volume is proportional to moles at the same temperature and pressure",
+    "Volume is proportional to mass for any gas",
+    "Pressure is proportional to volume"
+   ],
+   "correct": 0,
+   "why": "It holds for any gas.",
+   "review": "pressure-gas-laws"
+  }
+ ],
+ "figure": {
+  "figure": "ideal-gas-law-molar-volume",
+  "caption": "Very different masses, the same number of particles, the same volume."
+ },
+ "chain": [
+  {
+   "cause": "Volume goes up with moles and kelvins and down with pressure",
+   "effect": "<i>V</i> is proportional to <i>nT</i>/<i>P</i>"
+  },
+  {
+   "cause": "One constant turns the proportion into an equation",
+   "effect": "$PV = nRT$"
+  },
+  {
+   "cause": "Know any three of <i>P</i>, <i>V</i>, <i>n</i> and <i>T</i>",
+   "effect": "you can find the fourth"
+  }
+ ],
+ "ideas": [
+  "<b>PV = nRT.</b> With <i>R</i> = 0.08206 L·atm/(mol·K), use atm, liters, moles and kelvins.",
+  "One state of the gas: use <i>PV</i> = <i>nRT</i>. Two states: divide one by the other and cancel what stays the same.",
+  "At 0 °C and 1 atm, 1 mol of any ideal gas is 22.4 L.",
+  "The kind of gas does not matter. The number of particles does."
+ ],
+ "misconception": {
+  "wrong": "One mole of any gas always takes up 22.4 L.",
+  "right": "That is true only at 0 °C and 1 atm. In a room at 25 °C it is about 24.5 L, and in a scuba tank it is far less."
+ },
+ "check": [
+  "gch-ideal-gas-law-1",
+  "gch-ideal-gas-law-2",
+  "gch-ideal-gas-law-3",
+  "gch-ideal-gas-law-4",
+  "gch-ideal-gas-law-5",
+  "gch-ideal-gas-law-6",
+  "gch-ideal-gas-law-7",
+  "gch-ideal-gas-law-13"
+ ],
+ "summary": "The ideal gas law, <i>PV</i> = <i>nRT</i>, joins the simple gas laws in one equation. Put in atm, liters, moles and kelvins. It works for any ordinary gas, because only the number of particles matters."
+}

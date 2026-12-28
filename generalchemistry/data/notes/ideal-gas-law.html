@@ -1,0 +1,74 @@
+<p>A diver's tank holds 11 L. The gauge reads 200 atm and the tank is at 20 °C. How many moles of air are in it? You cannot use Boyle's law, because nothing is changing. You need an equation that takes one set of conditions and gives you moles.</p>
+
+<h2>One equation for a gas</h2>
+
+<p>The simple gas laws say that volume grows with the moles, grows with the kelvin temperature, and shrinks with pressure. Put them together, with one constant, and you get the <b>ideal gas law</b>:</p>
+
+<p>$$PV = nRT$$</p>
+
+<p>The <b>gas constant</b> <i>R</i> is the same for every gas. Its number depends on the units:</p>
+
+<table class="compare">
+<thead><tr><th><i>R</i></th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><th>0.08206 L·atm/(mol·K)</th><td>You work with atm and liters. This is the one for this chapter.</td></tr>
+<tr><th>8.314 J/(mol·K)</th><td>You work with energy or with SI units. You will need it for the speeds of molecules.</td></tr>
+</tbody>
+</table>
+
+<p>With 0.08206, all four quantities are fixed: <i>P</i> in atm, <i>V</i> in liters, <i>n</i> in moles, <i>T</i> in kelvins. Change your numbers to these before you put them in.</p>
+
+<div class="worked">
+<p><b>Worked problem: the diver's tank.</b> How many moles of air are in an 11.0 L tank at 200 atm and 20 °C?</p>
+<p><b>1. Units.</b> The temperature is 20 + 273 = 293 K. The rest is ready.</p>
+<p><b>2. Solve for <i>n</i>.</b> $n = \frac{PV}{RT}$</p>
+<p><b>3. Put in the numbers.</b> $n = \frac{200 \text{ atm} \times 11.0 \text{ L}}{0.08206 \text{ L·atm/(mol·K)} \times 293 \text{ K}} = 91.5 \text{ mol}$</p>
+<p><b>4. Does it make sense?.</b> Air is about 29 g/mol, so that is close to 2.7 kg of air. A full tank does weigh that much more than an empty one. (At 200 atm the ideal law is a few percent off.)</p>
+</div>
+
+<p>An <b>ideal gas</b> is one that follows this law exactly. No real gas does, but at ordinary temperatures and near 1 atm most are within about 1%.</p>
+
+<h2>The volume of a mole</h2>
+
+<p>Gases are often compared at <b>STP</b>, standard temperature and pressure. In this course that is 0 °C and 1 atm. The volume of 1 mol there is the <b>molar volume</b>:</p>
+
+<p>$$V = \frac{1.000 \text{ mol} \times 0.08206 \text{ L·atm/(mol·K)} \times 273.15 \text{ K}}{1.000 \text{ atm}} = 22.4 \text{ L}$$</p>
+
+<figure id="fig-eal-gas-law-molar-volume" data-fig="ideal-gas-law-molar-volume"><figcaption>Three gases, three masses, one volume. The particles of a gas are so far apart that their own size hardly matters.</figcaption></figure>
+
+<p>Some books, and the international body for chemical terms, use 1 bar instead of 1 atm. Then the molar volume is 22.7 L. Check which one your course uses.</p>
+
+<p>At 25 °C and 1 atm, 1 mol is 24.5 L. So use 22.4 L only at STP. Everywhere else, use the equation.</p>
+
+<h2>One state or two?</h2>
+
+<p>If a problem describes a gas once, use <i>PV</i> = <i>nRT</i>. If it describes a gas before and after a change, write the law for each state and divide:</p>
+
+<p>$$\frac{P_1V_1}{n_1T_1} = \frac{P_2V_2}{n_2T_2}$$</p>
+
+<p>Then cross out whatever did not change. All the simple gas laws come out of this. You do not even need <i>R</i>.</p>
+
+<div class="worked">
+<p><b>Worked problem: a leaking tank.</b> A 40.0 L tank of nitrogen is at 12.0 atm and 25 °C. After a slow leak it reads 9.00 atm at 10 °C. What mass of N<sub>2</sub> (28.01 g/mol) got out?</p>
+<p><b>1. What changed?.</b> <i>P</i>, <i>T</i> and <i>n</i>. The volume is fixed.</p>
+<p><b>2. Moles before.</b> $n_1 = \frac{12.0 \text{ atm} \times 40.0 \text{ L}}{0.08206 \text{ L·atm/(mol·K)} \times 298 \text{ K}} = 19.6 \text{ mol}$</p>
+<p><b>3. Moles after.</b> $n_2 = \frac{9.00 \text{ atm} \times 40.0 \text{ L}}{0.08206 \text{ L·atm/(mol·K)} \times 283 \text{ K}} = 15.5 \text{ mol}$</p>
+<p><b>4. Mass lost.</b> $( 19.63 - 15.50 ) \text{ mol} \times 28.01 \text{ g/mol} = 116 \text{ g}$</p>
+<p><b>5. A trap here.</b> The pressure fell by a quarter, but the gas lost only 21% of its moles. The cooling did the rest.</p>
+</div>
+
+<h2>Reading it from a graph</h2>
+
+<figure id="fig-deal-gas-law-three-tanks" data-fig="ideal-gas-law-three-tanks"><figcaption>Three tanks of 10.0 L. For a fixed volume, the slope is <i>nR</i>/<i>V</i>, so the steeper line has more gas.</figcaption></figure>
+
+<p>Each way of plotting a gas shows one part of the law. <i>P</i> against <i>T</i> is a straight line through 0 K. <i>P</i> against <i>V</i> is a curve. <i>P</i> against 1/<i>V</i> is straight again.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Degrees Celsius in the equation.</b> This is the most common mistake in the chapter.</li>
+<li><b>mL or kPa with 0.08206.</b> Change to liters and atm.</li>
+<li><b>Grams for</b> <i>n</i><b>.</b> Divide by the molar mass first.</li>
+<li><b>Using 22.4 L at room temperature.</b> It is for 0 °C and 1 atm.</li>
+<li><b>Thinking that a heavier gas pushes harder.</b> At the same <i>n</i>, <i>V</i> and <i>T</i>, all gases have the same pressure.</li>
+</ul>
