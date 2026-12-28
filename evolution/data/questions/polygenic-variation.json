@@ -61,38 +61,43 @@
   },
   "polygenic-variation-s3": {
    "kind": "quantitative",
-   "title": "Two bean lines of the same height",
-   "text": "Two pure bean lines both grow 40 cm tall. Six unlinked genes affect height. A plant with no plus allele is 22 cm tall, and each plus allele adds 3 cm. The environment is kept even.",
+   "title": "Pure lines of barley from one cross",
+   "text": "Two pure lines of barley flower two days apart. Five unlinked genes with different effects set the day. A plant with no late allele flowers on day 55, and each late allele adds the days shown. The hybrid is selfed for many generations, one seed per plant, until every new line is pure. At each gene a new line is as likely to keep the late allele as the early one. All plants grow in the same conditions.",
    "invented": true,
    "table": {
-    "caption": "Genotypes of the two lines (invented data for practice)",
+    "caption": "Late (L) and early (E) alleles of the two lines (invented data for practice)",
     "cols": [
      "Gene",
      "1",
      "2",
      "3",
      "4",
-     "5",
-     "6"
+     "5"
     ],
     "rows": [
      [
-      "Line X",
-      "+ +",
-      "+ +",
-      "+ +",
-      "− −",
-      "− −",
-      "− −"
+      "Days added by one late allele",
+      "4",
+      "3",
+      "2.5",
+      "1.5",
+      "1"
      ],
      [
-      "Line Y",
-      "− −",
-      "− −",
-      "− −",
-      "+ +",
-      "+ +",
-      "+ +"
+      "Line A (day 66)",
+      "L L",
+      "E E",
+      "E E",
+      "L L",
+      "E E"
+     ],
+     [
+      "Line B (day 68)",
+      "E E",
+      "L L",
+      "L L",
+      "E E",
+      "L L"
      ]
     ]
    }
@@ -420,32 +425,44 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The lines are crossed, and the first generation is selfed. How tall can the tallest plants of the second generation be, in cm?",
+   "q": "On which day do the latest of the new pure lines flower?",
    "stimulus": "polygenic-variation-s3",
    "why": {
-    "correct": "A plant with plus alleles only has 12 of them: $22 + 12 \\times 3 = 58$ cm. The shortest have none, 22 cm."
+    "correct": "The latest lines have two late alleles at all five genes: $55 + 2 \\times (4 + 3 + 2.5 + 1.5 + 1) = 55 + 24 = 79$. The earliest have none and flower on day 55."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      22,
+      55,
       {
        "fn": "mul",
        "args": [
-        12,
-        3
+        2,
+        {
+         "fn": "add",
+         "args": [
+          4,
+          3,
+          2.5,
+          1.5,
+          1
+         ]
+        }
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "cm",
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 40,
-      "why": "That is the height of the parents and of the first generation. In the second, the alleles are dealt anew, and each of the six genes can have two plus alleles."
+      "value": 67,
+      "why": "That is the hybrid, with one late allele at each gene. A pure line has two copies of the allele it kept."
+     },
+     {
+      "value": 68,
+      "why": "That is the later parent. The new lines can combine late alleles from both parents."
      }
     ]
    }
@@ -458,20 +475,21 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Among 20,480 plants of the second generation, how many are expected to reach the full 58 cm?",
+   "q": "The breeder ends up with 480 new pure lines. How many of them are expected to flower on the latest day possible?",
    "stimulus": "polygenic-variation-s3",
    "why": {
-    "correct": "Each gene is + + with a chance of $\\frac{1}{4}$. $(\\frac{1}{4})^6 = \\frac{1}{4096}$, and $\\frac{20480}{4096} = 5$ plants."
+    "correct": "A line keeps the late allele with a chance of $\\frac{1}{2}$ at each gene. $(\\frac{1}{2})^5 = \\frac{1}{32}$, and $\\frac{480}{32} = 15$ lines."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      20480,
+      480,
       {
-       "fn": "extremeFraction",
+       "fn": "pow",
        "args": [
-        6
+        0.5,
+        5
        ]
       }
      ]
@@ -480,8 +498,12 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 320,
-      "why": "$(\\frac{1}{2})^6$ is the share of gametes with six plus alleles. The plant needs two such gametes."
+      "value": 0.47,
+      "why": "$(\\frac{1}{4})^5$ fits the second generation, where plants can still be mixed. A pure line has just two options per gene."
+     },
+     {
+      "value": 96,
+      "why": "Do not divide by the number of genes. Multiply the chances: one half, five times."
      }
     ]
    }
@@ -500,16 +522,16 @@
     "Groups that look alike have the same alleles",
     "Crossing makes new mutations that affect height",
     "Groups that look alike can hold different alleles",
-    "Height in the second generation is due to conditions"
+    "The spread among the new lines is due to conditions"
    ],
    "correct": 2,
    "why": {
     "correct": "Recombination can bring out types beyond both parents.",
     "options": [
-     "These lines differed at all six genes.",
+     "These lines differed at all five genes.",
      "No new alleles were needed. The old ones were recombined.",
-     "Right: the lines had the same height and shared none of their plus alleles.",
-     "The environment was kept even."
+     "Right: the lines flowered two days apart and shared none of their late alleles.",
+     "All plants grew in the same conditions."
     ]
    }
   },

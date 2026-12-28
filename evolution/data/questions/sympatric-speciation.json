@@ -467,19 +467,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A wild cotton with 26 chromosomes and another species with 26 form a hybrid. All its chromosomes then double. Write the setup for the chromosome number of the new species. Then give the number.",
+   "q": "A meadow flower with 22 chromosomes and a related species with 34 form a hybrid. All its chromosomes then double. Write the setup for the chromosome number of the new species. Then give the number.",
    "why": {
-    "correct": "The hybrid gets 13 from each parent, 26 in all. Doubling gives 52. Cotton grown for its fiber has this number."
+    "correct": "The hybrid gets 11 from one parent and 17 from the other, 28 in all. Doubling gives 56. Now each chromosome has a partner."
    },
    "setup": {
-    "answer": "2 * (26/2 + 26/2)",
+    "answer": "2 * (22/2 + 34/2)",
     "mistakes": [
      {
-      "expr": "26/2 + 26/2",
+      "expr": "22/2 + 34/2",
       "why": "That is the hybrid before doubling."
      },
      {
-      "expr": "2 * (26 + 26)",
+      "expr": "2 * (22 + 34)",
       "why": "Gametes carry half of the number of the parent."
      }
     ],
@@ -488,7 +488,7 @@
       "fn": "mul",
       "args": [
        2,
-       26
+       28
       ]
      },
      "prob": false,

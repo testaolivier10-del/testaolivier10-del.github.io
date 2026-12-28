@@ -33,7 +33,7 @@
   invented and keep only the published pattern. With the papers in hand (Harcourt 1981, Sinervo and Lively 1996), real values could go back in.
 - Keys that rest on published numbers the reviewer could not open: `reproductive-isolation-s1`, `life-history-tradeoffs-s1`, `cooperation-reciprocity-s1`,
   `hybrid-zones-s2`, `genetics-speciation-s2`. Check them against the papers.
-- No originality search was made for these three chapters by the reviewer (the shared search limit ran out). Do it before launch, written problems first.
+- Originality: searched 2026-12-28 by page title only, see `evolution-originality.md` for what is still open.
 
 ## General Chemistry: solutions, kinetics, equilibrium (reviewed 2026-12-28)
 - Originality was not searched in these three chapters (web search limit). The accuracy reports say which sets to search first.
@@ -42,17 +42,17 @@
 
 ## Evolution: drift-gene-flow, quantitative-traits, molecular-evolution (2026-12-28)
 - Reviewed 2026-12-28. The monkeyflower unit and the malaria citation are right, and the lines on height were read for tone.
-- `breeders-equation`: the finch values (9.31, 9.84, 9.70 mm) are from a teaching text. Boag and Grant 1981 could not be opened; other summaries give 9.42 and 9.96, or 9.2 and 9.9. Check the paper.
+- `breeders-equation`: the finch values (9.31, 9.84, 9.70 mm) are from a teaching text. Boag and Grant 1981 could not be opened; other summaries give 9.42 and 9.96, or 9.2 and 9.9. Check the paper. Tried again 2026-12-28: the search gave titles only, still not confirmed.
 - `heritability`: Smith and Dhondt 1980 is confirmed as a citation only. Read the paper for the result and the trait (bills).
-- `bottlenecks-founders`: 38% hatching in 1990 is from the 1998 news release; a class page says 53%. Check Westemeier 1998.
-- All three chapters: no originality search was made in the review, because the web search limit ran out.
+- `bottlenecks-founders`: 38% hatching in 1990 is from the 1998 news release; a class page says 53%. Check Westemeier 1998. Tried again 2026-12-28: still not confirmed.
+- Originality, chapters 7 to 15: searched 2026-12-28 by page title only (`evolution-originality.md`). Three sets rewritten; a few pages there still need to be opened and compared.
 
 ## Evolution: coevolution, macroevolution, human-evolution (2026-12-28)
 - `evolution-virulence`: the rabbit and myxoma case is left out, because a safety check stopped the look-up of its data. Keep it out, or add it by hand?
 - `human-variation` and `recent-human-evolution`: read both for tone (race as a social category, polygenic scores, skin color).
 - `recent-human-evolution`: TYK2 frequencies come from the 2024 preprint. Check them against Akbari and others, Nature 2026.
 - `archaic-admixture`: check the 2026 claims (unknown African group) again before each school year. This field moves fast.
-- Review 2026-12-28: the web search limit ran out, so no data set or written problem of these three chapters was searched for lookalikes.
+- Originality: searched 2026-12-28 by page title only, see `evolution-originality.md`. Sets on infection were not searched.
 - Review: keys that rest on values the reviewer could not open: Hanifin 2008, Pfennig 2001, Grant 2006, GBD 2024, Red List July 2026, Long 2025.
 - `genus-homo`: Yunxian has two conflicting ages (2025: 1 million, 2026: 1.77 million). Watch for a reply.
 

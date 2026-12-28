@@ -2,25 +2,25 @@
  "stimuli": {
   "evolutionary-medicine-s1": {
    "kind": "quantitative",
-   "title": "Spitting out a bitter leaf",
-   "text": "A monkey tastes something bitter. It can spit the leaf out and lose a meal, or swallow it. Spitting out costs 90 kcal, whether or not the leaf is poisonous. A poisonous leaf that is swallowed costs the equivalent of 3,600 kcal on average. A harmless one costs nothing.",
+   "title": "When does a cough pay?",
+   "text": "Something tickles your windpipe. It may be a crumb or just a bit of mucus. A fit of coughing costs 0.6 hours of rest and work, whether or not there is a crumb. A crumb that stays in the airway costs 60 hours on average. Coughing brings up 80% of crumbs, and the rest stay.",
    "invented": true,
    "table": {
-    "caption": "Costs in kcal (invented data for practice)",
+    "caption": "Mean cost in hours (invented data for practice)",
     "cols": [
      "Case",
-     "Spit out",
-     "Swallow"
+     "You cough",
+     "You do not cough"
     ],
     "rows": [
      [
-      "Leaf is poisonous",
-      "90",
-      "3,600"
+      "There is a crumb",
+      "0.6 + 0.20 × 60 = 12.6",
+      "60"
      ],
      [
-      "Leaf is harmless",
-      "90",
+      "There is no crumb",
+      "0.6",
       "0"
      ]
     ]
@@ -103,10 +103,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Above what chance of poison, in percent, is spitting out the cheaper choice?",
+   "q": "Above what chance of a crumb, in percent, does coughing cost less than not coughing?",
    "stimulus": "evolutionary-medicine-s1",
    "why": {
-    "correct": "Spitting out costs 90 in any case. Swallowing costs $3{,}600p$ on average. They are equal at $p = \\frac{90}{3{,}600} = 2.5\\%$."
+    "correct": "With chance <i>p</i> of a crumb, coughing costs $0.6 + 12p$ and not coughing costs $60p$. They are equal at $0.6 = 48p$, so $p = \\frac{0.6}{48} = 1.25\\%$."
    },
    "numeric": {
     "from": {
@@ -116,23 +116,29 @@
       {
        "fn": "div",
        "args": [
-        90,
-        3600
+        0.6,
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          60
+         ]
+        }
        ]
       }
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.1,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 50,
-      "why": "The costs are not equal. Set 90 equal to 3,600<i>p</i>."
+      "value": 1,
+      "why": "A cough fails for 20% of crumbs. So it saves 48 hours per crumb on average, not 60."
      },
      {
-      "value": 40,
-      "why": "Divide 90 by 3,600 and turn it into a percent."
+      "value": 5,
+      "why": "That is 0.6 divided by 12, the cost that is left after a cough. Divide by what a cough saves, 48 hours per crumb."
      }
     ]
    }
@@ -145,27 +151,58 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A taste signals a chance of poison of 8%. The monkey spits out 150 such leaves. How many of them were harmless?",
+   "q": "Suppose 4% of tickles are due to a crumb. You cough at 200 tickles. How many hours do you save compared with never coughing?",
    "stimulus": "evolutionary-medicine-s1",
    "why": {
-    "correct": "8% of 150 leaves are poisonous, which is 12. The other $150 \\times 0.92 = 138$ were harmless. And the habit still pays: it costs $150 \\times 90 = 13{,}500$ and saves $12 \\times 3{,}600 = 43{,}200$ kcal."
+    "correct": "There are $200 \\times 0.04 = 8$ crumbs. Never coughing costs $8 \\times 60 = 480$ hours. Coughing costs $200 \\times 0.6 + 8 \\times 12 = 216$ hours. You save $480 - 216 = 264$ hours, although 192 of the 200 coughs were false alarms."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      150,
-      0.92
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        0.04,
+        60
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          0.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          0.04,
+          0.2,
+          60
+         ]
+        }
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "leaves",
+    "unit": "hours",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 12,
-      "why": "Those are the poisonous leaves."
+      "value": 360,
+      "why": "One crumb in five stays in spite of the cough. Add $8 \\times 12 = 96$ hours to the cost of coughing."
+     },
+     {
+      "value": 384,
+      "why": "That is what the coughs save on crumbs. Take off the cost of 200 coughs, 120 hours."
      }
     ]
    }
@@ -178,7 +215,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "What does this say about a person who feels sick after a meal that was fine?",
+   "q": "What does this say about a person who coughs when there is nothing in the windpipe?",
    "stimulus": "evolutionary-medicine-s1",
    "options": [
     "A healthy defense gives many false alarms",
@@ -188,10 +225,10 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "This is the smoke detector principle. It also fits fear, pain and coughing.",
+    "correct": "This is the smoke detector principle. It also fits fear, pain and vomiting.",
     "options": [
      "Right: a system set to miss almost nothing will often go off for nothing.",
-     "Such a defense would miss real poison now and then, at a high price.",
+     "Such a defense would miss a real crumb now and then, at a high price.",
      "One false alarm is expected from a good system.",
      "Suffering is a side effect of a defense that pays on the whole."
     ]
