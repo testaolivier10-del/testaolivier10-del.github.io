@@ -1,0 +1,773 @@
+{
+ "stimuli": {
+  "light-energy-s1": {
+   "kind": "quantitative",
+   "title": "The clip on your fingertip",
+   "text": "A pulse oximeter shines two small lamps through a finger and compares how much of each color gets through. Each lamp flashes for 0.20 ms at a power of 2.0 mW, so one flash carries 4.0 × 10<sup>−7</sup> J.",
+   "source": "Usual lamp wavelengths of pulse oximeters; power and time are rounded for practice",
+   "table": {
+    "caption": "The two lamps of a pulse oximeter",
+    "cols": [
+     "Lamp",
+     "Wavelength (nm)",
+     "Energy in one flash (J)"
+    ],
+    "rows": [
+     [
+      "Red",
+      "660",
+      "4.0 × 10<sup>−7</sup>"
+     ],
+     [
+      "Infrared",
+      "940",
+      "4.0 × 10<sup>−7</sup>"
+     ]
+    ]
+   }
+  },
+  "light-energy-s2": {
+   "kind": "quantitative",
+   "title": "Ultraviolet light and oxygen",
+   "text": "High in the atmosphere, ultraviolet light splits oxygen molecules, which is how ozone begins to form. Splitting 1 mol of O<sub>2</sub> into atoms takes 498 kJ.",
+   "source": "Standard band limits; 498 kJ/mol from standard thermodynamic tables",
+   "table": {
+    "caption": "Four wavelengths",
+    "cols": [
+     "Kind of light",
+     "Wavelength (nm)"
+    ],
+    "rows": [
+     [
+      "UVA",
+      "340"
+     ],
+     [
+      "UVB",
+      "305"
+     ],
+     [
+      "UVC lamp",
+      "254"
+     ],
+     [
+      "Green",
+      "520"
+     ]
+    ]
+   }
+  },
+  "light-energy-s3": {
+   "kind": "quantitative",
+   "title": "Warming soup with microwaves",
+   "text": "A microwave oven works at 2.45 × 10<sup>9</sup> Hz. It warms 250 g of soup from 20.0 °C to 80.0 °C. Treat the soup as water.",
+   "invented": true,
+   "table": {
+    "caption": "A bowl of soup (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Frequency",
+      "2.45 × 10<sup>9</sup> Hz"
+     ],
+     [
+      "Mass of soup",
+      "250 g"
+     ],
+     [
+      "Specific heat",
+      "4.184 J/(g °C)"
+     ],
+     [
+      "Rise in temperature",
+      "60.0 °C"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-light-energy-1",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the red light, in Hz? (<i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s1",
+   "why": {
+    "correct": "$\\nu = \\frac{c}{\\lambda} = \\frac{2.998 \\times 10^8\\ \\text{m/s}}{660 \\times 10^{-9}\\ \\text{m}} = 4.54 \\times 10^{14}\\ \\text{Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "freq",
+     "args": [
+      660
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "units": [
+     "1/s",
+     "s^-1",
+     "/s"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        299800000.0,
+        660
+       ]
+      },
+      "why": "Change nanometers to meters first: 660 nm = 6.60 × 10<sup>−7</sup> m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-2",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the energy of one infrared photon, in J? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s1",
+   "why": {
+    "correct": "$E = \\frac{hc}{\\lambda} = \\frac{(6.626 \\times 10^{-34}\\ \\text{J s})(2.998 \\times 10^8\\ \\text{m/s})}{9.40 \\times 10^{-7}\\ \\text{m}} = 2.11 \\times 10^{-19}\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "photonJ",
+     "args": [
+      940
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "photonJ",
+       "args": [
+        660
+       ]
+      },
+      "why": "That is a red photon. Use 940 nm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          940
+         ]
+        },
+        1e-09
+       ]
+      },
+      "why": "Use the wavelength in meters: 9.40 × 10<sup>−7</sup> m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-3",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many photons are in one red flash? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s1",
+   "why": {
+    "correct": "One red photon has $\\frac{hc}{\\lambda} = 3.01 \\times 10^{-19}\\ \\text{J}$. $\\frac{4.0 \\times 10^{-7}\\ \\text{J}}{3.01 \\times 10^{-19}\\ \\text{J}} = 1.3 \\times 10^{12}$ photons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4e-07,
+      {
+       "fn": "photonJ",
+       "args": [
+        660
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4e-07,
+        {
+         "fn": "photonJ",
+         "args": [
+          660
+         ]
+        }
+       ]
+      },
+      "why": "Divide the total energy by the energy of one photon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-4",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both flashes carry the same energy. Which one holds more photons?",
+   "stimulus": "light-energy-s1",
+   "options": [
+    "The red flash, by a factor of about 1.4",
+    "The infrared flash, by a factor of about 1.4",
+    "Neither, because equal energy means equal numbers of photons",
+    "The red flash, by a factor of about 2.0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal energy, smaller packets, more packets.",
+    "options": [
+     "Red photons carry more energy each, so fewer of them make up 4.0 × 10<sup>−7</sup> J.",
+     "Right: each infrared photon carries less energy, so it takes 940/660 times as many.",
+     "That would need both colors to have photons of equal energy.",
+     "The factor comes from the ratio of wavelengths, 1.42, and favors the infrared."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-5",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the energy of 1 mol of UVB photons, in kJ/mol? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s2",
+   "why": {
+    "correct": "One photon: $\\frac{hc}{3.05 \\times 10^{-7}\\ \\text{m}} = 6.51 \\times 10^{-19}\\ \\text{J}$. Times $6.022 \\times 10^{23}$ is $3.92 \\times 10^5\\ \\text{J/mol} = 392\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "photonKJ",
+     "args": [
+      305
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "photonKJ",
+         "args": [
+          305
+         ]
+        }
+       ]
+      },
+      "why": "That is in J/mol. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-6",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the longest wavelength, in nm, whose photons can split O<sub>2</sub>, one photon for each molecule? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s2",
+   "why": {
+    "correct": "Each molecule needs $\\frac{498000\\ \\text{J}}{6.022 \\times 10^{23}} = 8.27 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{hc}{E} = \\frac{1.986 \\times 10^{-25}}{8.27 \\times 10^{-19}} = 2.40 \\times 10^{-7}\\ \\text{m} = 240\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonKJ",
+       "args": [
+        1
+       ]
+      },
+      498
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonKJ",
+         "args": [
+          1
+         ]
+        },
+        0.498
+       ]
+      },
+      "why": "Check the step from kJ to J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-7",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Can the 254 nm lamp split O<sub>2</sub> with single photons?",
+   "stimulus": "light-energy-s2",
+   "options": [
+    "No, because light at 254 nm is brighter than sunlight",
+    "No, its photons carry 471 kJ for each mole, which is less than 498",
+    "Yes, because ultraviolet photons have enough energy for this",
+    "Yes, as long as the lamp is left on for enough time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the energy of one photon with the energy one molecule needs.",
+    "options": [
+     "Brightness means more photons. Each still falls short.",
+     "Right: a photon must bring at least the energy that is needed.",
+     "Ultraviolet covers a range. Only wavelengths up to about 240 nm have enough.",
+     "Waiting brings more photons, not more energy in each one."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-8",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the wavelength of the microwaves, in cm? (<i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "stimulus": "light-energy-s3",
+   "why": {
+    "correct": "$\\lambda = \\frac{c}{\\nu} = \\frac{2.998 \\times 10^8\\ \\text{m/s}}{2.45 \\times 10^9\\ \\text{1/s}} = 0.122\\ \\text{m} = 12.2\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        299792458.0,
+        2450000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        299792458.0,
+        2450000000.0
+       ]
+      },
+      "why": "That is in meters. One meter is 100 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-9",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the energy of one microwave photon, in J? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s)",
+   "stimulus": "light-energy-s3",
+   "why": {
+    "correct": "$E = h\\nu = (6.626 \\times 10^{-34}\\ \\text{J s})(2.45 \\times 10^9\\ \\text{1/s}) = 1.62 \\times 10^{-24}\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.62607015e-34,
+      2450000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.62607015e-34,
+        2450000000.0
+       ]
+      },
+      "why": "Multiply <i>h</i> by the frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-10",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of microwave photons the soup must absorb. Use <i>h</i> = 6.626e-34 J·s (type 6.626e-34). Then give the number.",
+   "stimulus": "light-energy-s3",
+   "why": {
+    "correct": "The soup needs $q = mc\\Delta T = 62800\\ \\text{J}$. $\\frac{62800\\ \\text{J}}{1.62 \\times 10^{-24}\\ \\text{J}} = 3.9 \\times 10^{28}$ photons. That is about 64,000 mol of them."
+   },
+   "setup": {
+    "answer": "250 * 4.184 * 60.0 / (6.626e-34 * 2.45e9)",
+    "mistakes": [
+     {
+      "expr": "250 * 4.184 * 60.0 * 6.626e-34 * 2.45e9",
+      "why": "Divide the total heat by the energy of one photon."
+     },
+     {
+      "expr": "250 * 4.184 * 80.0 / (6.626e-34 * 2.45e9)",
+      "why": "Use the change in temperature, 60.0 °C."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "heat",
+        "args": [
+         250,
+         4.184,
+         60
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         6.62607015e-34,
+         2450000000.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-light-energy-11",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Light goes from red to blue. What happens to its frequency and its energy per photon?",
+   "options": [
+    "Both increase",
+    "Both decrease",
+    "Frequency increases and energy decreases",
+    "Frequency decreases and energy increases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Short wavelength, high frequency, high energy.",
+    "options": [
+     "Right: blue has a shorter wavelength, and ν = <i>c</i>/λ and <i>E</i> = <i>h</i>ν both rise.",
+     "That is what happens on the way from blue to red.",
+     "Energy is proportional to frequency, so the two move together.",
+     "A shorter wavelength means a higher frequency."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-12",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements hold for both radio waves and X-rays in empty space? Select all that apply.",
+   "options": [
+    "They have the same wavelength",
+    "They need air to travel through",
+    "They travel at 2.998 × 10<sup>8</sup> m/s",
+    "Their wavelength times their frequency equals <i>c</i>",
+    "Their photons carry the same energy"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "One speed, many wavelengths.",
+    "options": [
+     "Not right: radio waves are meters long or more, and X-rays are shorter than about 10 nm.",
+     "Not right: light crosses empty space. Sound is the wave that needs a material.",
+     "Right: all light has the same speed in a vacuum.",
+     "Right: this holds for every kind of light.",
+     "Not right: X-ray photons carry far more, because their frequency is far higher."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-13",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A radio station in Colorado sends the time signal for wall clocks at 60.0 kHz. What is the wavelength in km? (<i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "why": {
+    "correct": "$\\lambda = \\frac{2.998 \\times 10^8\\ \\text{m/s}}{6.00 \\times 10^4\\ \\text{1/s}} = 5.00 \\times 10^3\\ \\text{m} = 5.00\\ \\text{km}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        299792458.0,
+        60000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        299792458.0,
+        60000
+       ]
+      },
+      "why": "That is in meters. Divide by 1000 for km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-14",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You turn a green lamp up to twice the power without changing its color. What changes?",
+   "options": [
+    "Each photon from the lamp carries twice the energy",
+    "It sends out twice as many photons",
+    "The photons travel at twice the speed",
+    "The frequency of the light doubles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Brightness counts photons. Color tells you the energy of each one.",
+    "options": [
+     "That would need half the wavelength, and the light would no longer be green.",
+     "Right: the color fixes the energy of each photon, so more power means more photons.",
+     "Light has one speed in a vacuum, whatever the power.",
+     "Frequency sets the color, and the color did not change."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-15",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A laser has photons with an energy of 3.74 × 10<sup>−19</sup> J. What is its wavelength in nm? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "why": {
+    "correct": "$\\lambda = \\frac{hc}{E} = \\frac{1.986 \\times 10^{-25}\\ \\text{J m}}{3.74 \\times 10^{-19}\\ \\text{J}} = 5.31 \\times 10^{-7}\\ \\text{m} = 531\\ \\text{nm}$, a green light."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonJ",
+       "args": [
+        1
+       ]
+      },
+      3.74e-19
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          1
+         ]
+        },
+        3.74e-10
+       ]
+      },
+      "why": "Check the powers of ten: 1 m is 10<sup>9</sup> nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-16",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lamps P and Q give the same number of photons each second. P glows at 450 nm and Q at 600 nm. Which statement about their power is right?",
+   "options": [
+    "Q has the greater power, by a factor of 1.33",
+    "They have equal power, since the photon counts match",
+    "P has the greater power, by a factor of 1.33",
+    "P has the greater power, by a factor of 1.78"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Power is photons per second times energy per photon.",
+    "options": [
+     "A longer wavelength means less energy in each photon.",
+     "Equal counts give equal power only if the photons carry equal energy.",
+     "Right: each photon at 450 nm carries 600/450 times the energy of one at 600 nm.",
+     "Energy goes as 1/λ, not as 1/λ squared."
+    ]
+   }
+  },
+  {
+   "id": "gch-light-energy-17",
+   "unit": "quantum-atom",
+   "topic": "light-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare a photon at 300 nm with one at 600 nm. Complete the statement.",
+   "why": {
+    "correct": "<i>c</i> is fixed, so ν and <i>E</i> go up as λ goes down."
+   },
+   "specific": {
+    "frame": "The 300 nm photon has ___ the frequency and ___ the energy. In a vacuum its speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Frequency",
+      "options": [
+       "twice",
+       "half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Frequency is <i>c</i>/λ, so half the wavelength gives twice the frequency."
+      }
+     },
+     "b": {
+      "label": "Energy",
+      "options": [
+       "twice",
+       "half",
+       "four times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Energy rises with frequency.",
+       "2": "Energy is proportional to frequency, not to its square."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "the same",
+       "twice as high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All light has the same speed in a vacuum."
+      }
+     }
+    },
+    "model": "The 300 nm photon has twice the frequency and twice the energy. In a vacuum its speed is the same."
+   }
+  }
+ ]
+}
