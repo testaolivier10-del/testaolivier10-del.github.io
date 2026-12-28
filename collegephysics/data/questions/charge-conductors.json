@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "charge-conductors-s1": {
+   "kind": "quantitative",
+   "title": "Three metal spheres",
+   "text": "Three identical metal spheres stand on plastic posts. First P touches Q, and they are separated. Then Q touches R, and they are separated. Identical metal spheres that touch share their total charge equally.",
+   "invented": true,
+   "table": {
+    "caption": "Three metal spheres (invented data for practice)",
+    "cols": [
+     "Sphere",
+     "Charge at the start (nC)"
+    ],
+    "rows": [
+     [
+      "P",
+      "+9.6"
+     ],
+     [
+      "Q",
+      "−3.2"
+     ],
+     [
+      "R",
+      "0"
+     ]
+    ]
+   }
+  },
+  "charge-conductors-s2": {
+   "kind": "quantitative",
+   "title": "Which are charged?",
+   "text": "Four light objects hang from threads. A student brings them together in pairs and writes down what happens. The glass rod is known to be positive.",
+   "invented": true,
+   "table": {
+    "caption": "Which are charged? (invented data for practice)",
+    "cols": [
+     "Pair",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "Glass rod and Y",
+      "Repel"
+     ],
+     [
+      "X and Y",
+      "Attract"
+     ],
+     [
+      "W and X",
+      "Repel"
+     ],
+     [
+      "X and Z",
+      "Attract"
+     ],
+     [
+      "Y and Z",
+      "Attract"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-charge-conductors-1",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "You rub a plastic rod with fur, and the rod ends up with a negative charge. What happened?",
+   "options": [
+    "Protons moved from the rod to the fur, leaving the rod negative",
+    "Electrons moved from the fur to the rod",
+    "Rubbing made new electrons on the rod’s surface",
+    "The rod lost its positive charge as heat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In solids it is the electrons that move. One object gains exactly what the other loses.",
+    "options": [
+     "Protons are locked in the nuclei of atoms. Rubbing does not move them.",
+     "Right: the fur is left with an equal positive charge.",
+     "Charge is moved, not made. The fur lost what the rod gained.",
+     "Heat is energy. It carries no charge away."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-2",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the charge on P after it has touched Q?",
+   "stimulus": "charge-conductors-s1",
+   "why": {
+    "correct": "The total is $9.6 + (-3.2) = +6.4$ nC. Each sphere takes half: $+3.2$ nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        9.6,
+        -3.2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 6.4,
+      "why": "That is the size of the average without the minus sign on Q, or the total of the two. Add with signs, then divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-3",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the charge on R at the end?",
+   "stimulus": "charge-conductors-s1",
+   "why": {
+    "correct": "Q carries $+3.2$ nC after the first touch. It shares that with R, which had none: $\\frac{3.2 + 0}{2} = +1.6$ nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            9.6,
+            -3.2
+           ]
+          },
+          2
+         ]
+        },
+        0
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the charge on Q before it touches R. The two spheres then share it."
+     },
+     {
+      "value": -1.6,
+      "why": "That uses the starting charge of Q. By now Q has already touched P."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-4",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many electrons moved between P and Q in the first touch?",
+   "stimulus": "charge-conductors-s1",
+   "why": {
+    "correct": "P went from $+9.6$ to $+3.2$ nC, a change of $-6.4$ nC. $\\frac{6.4 \\times 10^{-9}\\ \\text{C}}{1.60 \\times 10^{-19}\\ \\text{C}} = 4.0 \\times 10^{10}$ electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.4e-09,
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "electrons",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20000000000.0,
+      "why": "That uses 3.2 nC, the charge at the end. Use the change in charge, 6.4 nC."
+     },
+     {
+      "value": 60000000000.0,
+      "why": "That uses 9.6 nC, the charge at the start. Use the change in charge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-5",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which way did those electrons go, and what is the total charge of all three spheres at the end?",
+   "stimulus": "charge-conductors-s1",
+   "options": [
+    "From P to Q; the total is +6.4 nC",
+    "From Q to P; the total is +6.4 nC",
+    "From Q to P; the total is 0, because the charges cancel out",
+    "From P to Q; the total is +12.8 nC"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Charge is conserved: the total at the end equals the total at the start, 9.6 − 3.2 = 6.4 nC.",
+    "options": [
+     "P became less positive, so it gained electrons.",
+     "Right: P became less positive by gaining electrons, and 3.2 + 1.6 + 1.6 = 6.4.",
+     "Charges of +9.6 and −3.2 cancel only in part. 6.4 nC is left over.",
+     "Adding 9.6 and 3.2 drops the minus sign on Q."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-6",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the charge on X?",
+   "stimulus": "charge-conductors-s2",
+   "options": [
+    "Positive",
+    "Zero, with its charges shifted",
+    "Negative",
+    "It could be negative or zero"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Repulsion needs charge on both objects. So X is charged, and it is opposite to Y.",
+    "options": [
+     "Two positive objects repel. X and Y attract.",
+     "A neutral object is never pushed away, and X is pushed away by W.",
+     "Right: W and X repel, so X is charged. It attracts Y, which is positive.",
+     "X attracts Y in both cases. The pair W and X rules out zero, because they repel."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-7",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the charge on W?",
+   "stimulus": "charge-conductors-s2",
+   "options": [
+    "Positive, like Y",
+    "Negative, like X",
+    "Zero, because it was not tested with Y",
+    "Positive or zero, but not negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "X is negative, and W repels it.",
+    "options": [
+     "Then W and X would attract.",
+     "Right: only like charges repel.",
+     "W repels X, so W must carry charge.",
+     "Neither fits: a positive or a neutral object would attract the negative X."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-8",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best conclusion about Z?",
+   "stimulus": "charge-conductors-s2",
+   "options": [
+    "Z is positive",
+    "Z is neutral",
+    "Z is negative",
+    "Z is positive on some days and negative on others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A neutral object is attracted to a charge of either sign, because the charges inside it shift.",
+    "options": [
+     "Then it would repel Y, which is positive.",
+     "Right: it is attracted to a positive object and to a negative one.",
+     "Then it would repel X, which is negative.",
+     "One neutral object explains both results in the same session."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-9",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student says: “X and Z attract, so they have opposite charges.” What is wrong with that?",
+   "stimulus": "charge-conductors-s2",
+   "options": [
+    "Attraction proves that both objects are neutral",
+    "Objects that hang on threads lose their charge at once",
+    "Attraction also happens between a charged object and a neutral one",
+    "Opposite charges repel, so they would have moved apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Repulsion is the sure test. Attraction leaves two possibilities.",
+    "options": [
+     "Two neutral objects do not attract noticeably.",
+     "Thread is an insulator, so the charge stays on.",
+     "Right: only repulsion proves that both objects are charged.",
+     "Opposite charges attract."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-10",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A grain of toner in a laser printer carries a charge of −8.0 fC. How many extra electrons does it hold? (1 fC is 10<sup>−15</sup> C.)",
+   "why": {
+    "correct": "$N = \\frac{q}{e} = \\frac{8.0 \\times 10^{-15}\\ \\text{C}}{1.60 \\times 10^{-19}\\ \\text{C}} = 5.0 \\times 10^4$ electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8e-15,
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "electrons",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 50000000.0,
+      "why": "That treats fC as pC. The prefix femto is 10<sup>−15</sup>."
+     },
+     {
+      "value": 5e+18,
+      "why": "That leaves out the femto. Change −8.0 fC to 8.0 × 10<sup>−15</sup> C first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-11",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A droplet of salt solution holds 6.0 × 10<sup>12</sup> Na<sup>+</sup>, 2.0 × 10<sup>12</sup> Ca<sup>2+</sup> and 7.0 × 10<sup>12</sup> Cl<sup>−</sup> ions. Write the setup for its net charge in microcoulombs, using <i>e</i> = 1.60 × 10<sup>−19</sup> C. Then give the number.",
+   "why": {
+    "correct": "Count charges, not ions: $6.0 + 2(2.0) - 7.0 = +3.0$, times $10^{12}$. Then $(3.0 \\times 10^{12})(1.60 \\times 10^{-19}\\ \\text{C}) = +4.8 \\times 10^{-7}\\ \\text{C} = +0.48$ μC."
+   },
+   "setup": {
+    "answer": "(6.0e12 + 2*2.0e12 - 7.0e12) * 1.60e-19 * 1e6",
+    "mistakes": [
+     {
+      "expr": "(6.0e12 + 2.0e12 - 7.0e12) * 1.60e-19 * 1e6",
+      "why": "Each Ca<sup>2+</sup> carries two elementary charges, so multiply its count by 2."
+     },
+     {
+      "expr": "(6.0e12 + 2*2.0e12 + 7.0e12) * 1.60e-19 * 1e6",
+      "why": "Chloride is negative, so its charge is subtracted."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3000000000000.0,
+       1.6e-19,
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "μC",
+     "rel": 0.02
+    },
+    "units": [
+     "microcoulombs"
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-12",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Walking across a carpet leaves a person with a charge of −3.0 μC. By how many kilograms did the added electrons raise the person’s mass? (An electron’s mass is 9.11 × 10<sup>−31</sup> kg.)",
+   "why": {
+    "correct": "$N = \\frac{3.0 \\times 10^{-6}\\ \\text{C}}{1.60 \\times 10^{-19}\\ \\text{C}} = 1.9 \\times 10^{13}$ electrons. Their mass is $(1.9 \\times 10^{13})(9.11 \\times 10^{-31}\\ \\text{kg}) = 1.7 \\times 10^{-17}$ kg, far too small to weigh."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3e-06,
+        1.6e-19
+       ]
+      },
+      9.11e-31
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "kg",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3e-06,
+          1.6e-19
+         ]
+        },
+        1.673e-27
+       ]
+      },
+      "why": "That is the mass of the same number of protons. Electrons are what moved."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-13",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is an electrical conductor?",
+   "options": [
+    "Dry wood",
+    "The rubber of a glove",
+    "Blood plasma",
+    "Pure, dry sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A conductor needs charges that can travel. In metals they are electrons. In body fluids they are ions.",
+    "options": [
+     "Its electrons are held in bonds, and it has almost no free ions.",
+     "Rubber holds its electrons in place, which is why it protects electricians.",
+     "Right: its dissolved ions are free to move.",
+     "Sugar is made of neutral molecules, with no free charges."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-14",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A positive rod is held near the left side of a neutral metal can, without touching it. How are the charges in the can arranged?",
+   "options": [
+    "Extra electrons on the right, a shortage on the left",
+    "Extra protons on the right, with the electrons unmoved",
+    "No change, since the can is neutral",
+    "Extra electrons on the left, a shortage on the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Electrons in a metal are free, so they shift until the pushes balance.",
+    "options": [
+     "A positive rod pulls electrons toward itself.",
+     "The nuclei of a metal stay in place. Its free electrons move.",
+     "Neutral means that the totals match. Free electrons can still move.",
+     "Right: free electrons are pulled toward the rod, and the total is still zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-15",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Charge a metal sphere without touching it to the charged rod. Complete the steps.",
+   "why": {
+    "correct": "The order matters: the wire must be cut while the rod still holds the extra electrons in place."
+   },
+   "specific": {
+    "frame": "Hold a positive rod near the sphere. Ground the sphere, and electrons flow ___ it. Then remove ___. The sphere keeps a ___ charge.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "into",
+       "out of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The positive rod attracts electrons, so they come up from the ground."
+      }
+     },
+     "b": {
+      "label": "What goes first",
+      "options": [
+       "the ground wire, then the rod",
+       "the rod, then the ground wire"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With the rod gone and the wire still on, the extra electrons flow back."
+      }
+     },
+     "c": {
+      "label": "Sign",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It gained electrons. Induction leaves a charge opposite to the rod’s."
+      }
+     }
+    },
+    "model": "Electrons flow into the sphere. Remove the ground wire, then the rod. The sphere keeps a negative charge."
+   }
+  },
+  {
+   "id": "cph-charge-conductors-16",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these net charges could an object have? Select all that apply.",
+   "options": [
+    "−3.2 × 10<sup>−19</sup> C",
+    "+2.4 × 10<sup>−19</sup> C",
+    "+1.6 × 10<sup>−18</sup> C",
+    "−0.8 × 10<sup>−19</sup> C"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Divide by 1.60 × 10<sup>−19</sup> C. The result must be a whole number.",
+    "options": [
+     "Right: that is two extra electrons.",
+     "Not possible: it is 1.5 elementary charges.",
+     "Right: that is 10 missing electrons.",
+     "Not possible: it is half of an elementary charge."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-17",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A charged plastic comb picks up bits of neutral paper. After a while, a few bits jump away from it. Why?",
+   "options": [
+    "The paper’s charges shifted, which turns attraction into repulsion",
+    "Gravity grew stronger as the bits rose",
+    "Charge leaked from the comb to those bits, so they now repel",
+    "The comb became neutral, and neutral objects repel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Contact lets some charge pass to the paper. Like charges then push the bits away.",
+    "options": [
+     "The shift inside neutral paper gives attraction, not repulsion.",
+     "Gravity is the same, and it would make them fall, not jump.",
+     "Right: the bits pick up the comb’s own kind of charge.",
+     "Neutral objects do not repel each other or anything else."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-conductors-18",
+   "unit": "electric-charge-field",
+   "topic": "charge-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does static cling fade faster on a humid day?",
+   "options": [
+    "Water vapor is negative, so it cancels positive charge",
+    "Humid air stops electrons from moving between surfaces in contact",
+    "Heat in the humid air destroys the extra electrons",
+    "A thin film of water on surfaces lets charge leak away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Damp surfaces conduct a little. In dry winter air the charge has nowhere to go.",
+    "options": [
+     "Water vapor is neutral overall.",
+     "Rubbing still moves electrons. The charge then leaks away sooner.",
+     "Charge is conserved. It moves elsewhere and is not destroyed.",
+     "Right: the film holds ions that can carry charge."
+    ]
+   }
+  }
+ ]
+}
