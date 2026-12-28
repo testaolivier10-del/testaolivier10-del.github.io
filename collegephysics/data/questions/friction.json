@@ -1,0 +1,987 @@
+{
+ "stimuli": {
+  "friction-s1": {
+   "kind": "quantitative",
+   "title": "A cart with its wheels locked",
+   "text": "A 45.0 kg linen cart stands on a level hospital floor with its wheels locked. A worker pushes horizontally, a little harder each time. The friction is worked out from a force sensor and the motion.",
+   "invented": true,
+   "table": {
+    "caption": "Push and friction (invented data for practice)",
+    "cols": [
+     "Push (N)",
+     "What the cart does",
+     "Friction (N)"
+    ],
+    "rows": [
+     [
+      "80",
+      "Stays at rest",
+      "80"
+     ],
+     [
+      "140",
+      "Stays at rest",
+      "?"
+     ],
+     [
+      "176",
+      "Just about to slide",
+      "176"
+     ],
+     [
+      "190",
+      "Slides and speeds up",
+      "132"
+     ]
+    ]
+   }
+  },
+  "friction-s2": {
+   "kind": "quantitative",
+   "title": "Shoes and tires on real surfaces",
+   "text": "Typical coefficients of friction. Real values change with temperature, dirt and wear. Treat each person or car as pushing down on level ground.",
+   "source": "OpenStax, College Physics 2e (2022), Table 5.1",
+   "table": {
+    "caption": "Typical coefficients of friction",
+    "cols": [
+     "Surfaces",
+     "μ<sub>s</sub>",
+     "μ<sub>k</sub>"
+    ],
+    "rows": [
+     [
+      "Shoes on wood",
+      "0.9",
+      "0.7"
+     ],
+     [
+      "Shoes on ice",
+      "0.1",
+      "0.05"
+     ],
+     [
+      "Rubber on dry concrete",
+      "1.0",
+      "0.7"
+     ],
+     [
+      "Rubber on wet concrete",
+      "0.7",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "friction-s3": {
+   "kind": "visual",
+   "title": "Pulling or pushing a rescue sled",
+   "text": "A rescue sled and the person on it have a mass of 82.0 kg. It slides over level snow-free ground with μ<sub>k</sub> = 0.30. A rescuer either pulls a strap at 30° above the horizontal or pushes a handle at 30° below it, with 250 N each time. The friction shown is the kinetic value. Take the forward direction as positive.",
+   "invented": true,
+   "figure": "friction-pull-or-push"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-friction-1",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A box sits still on a level floor while you push it sideways, gently. How large is the static friction on it?",
+   "options": [
+    "$\\mu_s F_N$, whatever you push with",
+    "$\\mu_k F_N$, whatever you push with",
+    "As large as your push",
+    "Zero, because nothing is sliding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Static friction adjusts. Find it from the balance of forces, then check that it is below $\\mu_s F_N$.",
+    "options": [
+     "That is the largest value static friction can reach. A gentle push needs less.",
+     "That is the force once the box slides. It is not sliding.",
+     "Right: the box does not accelerate, so the two horizontal forces balance.",
+     "With no friction your push would be the net force, and the box would accelerate."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-2",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the friction on the cart when the push is 140 N, in N?",
+   "stimulus": "friction-s1",
+   "why": {
+    "correct": "The cart stays at rest, so its acceleration is zero and the forces balance: friction is 140 N, opposite to the push."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      140,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 176,
+      "why": "That is the largest static friction. The cart needs only 140 N to stay at rest."
+     },
+     {
+      "value": 132,
+      "why": "That is the kinetic value. It applies after the cart starts to slide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-3",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coefficient of static friction?",
+   "stimulus": "friction-s1",
+   "why": {
+    "correct": "The floor is level and the push is horizontal, so $F_N = mg = (45.0\\text{ kg})(9.80\\text{ m/s}^2) = 441\\text{ N}$. Then $\\mu_s = \\frac{176\\text{ N}}{441\\text{ N}} = 0.399$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      176,
+      {
+       "fn": "weight",
+       "args": [
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        132,
+        {
+         "fn": "weight",
+         "args": [
+          45
+         ]
+        }
+       ]
+      },
+      "why": "That uses the friction during sliding, which gives the kinetic coefficient."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        176,
+        45
+       ]
+      },
+      "why": "Divide by the normal force in newtons, not by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-4",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the acceleration of the cart when the push is 190 N, in m/s²?",
+   "stimulus": "friction-s1",
+   "why": {
+    "correct": "The cart slides, so friction is 132 N. $a = \\frac{190\\text{ N} - 132\\text{ N}}{45.0\\text{ kg}} = 1.29\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      58,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        45
+       ]
+      },
+      "why": "You subtracted 176 N, the largest static friction. Once the cart slides, use 132 N."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        190,
+        45
+       ]
+      },
+      "why": "That leaves friction out of the net force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-5",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cart is already sliding when the worker eases the push down to 150 N. What happens next?",
+   "stimulus": "friction-s1",
+   "options": [
+    "It stops at once, because 150 N is below 176 N",
+    "It keeps a constant speed",
+    "It keeps speeding up, more slowly",
+    "It slows down and comes to rest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask first whether the surfaces slide. If they do, friction is the kinetic value, and the size of the push does not change it.",
+    "options": [
+     "176 N is needed to start the cart. A moving cart meets only kinetic friction.",
+     "That would take a push equal to the kinetic friction, 132 N.",
+     "Right: 150 N is still more than the 132 N of kinetic friction, so the net force is 18 N forward.",
+     "For that the push would have to be below 132 N."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-6",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest acceleration a person can have when starting to walk on ice without slipping, in m/s²?",
+   "stimulus": "friction-s2",
+   "why": {
+    "correct": "Static friction is the only horizontal force: $\\mu_s m g = m a$. The mass cancels, so $a = \\mu_s g = (0.1)(9.80\\text{ m/s}^2) = 0.98\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        9.8
+       ]
+      },
+      "why": "That is the kinetic value. A shoe that does not slip is held by static friction."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.9,
+        9.8
+       ]
+      },
+      "why": "That is the value for shoes on wood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-7",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A car goes 20.0 m/s on wet concrete when its brakes lock and all four tires slide. Write the setup for the distance it slides, in m. Use g = 9.80 m/s². Then give the number.",
+   "stimulus": "friction-s2",
+   "why": {
+    "correct": "Kinetic friction gives $a = -\\mu_k g = -4.9\\text{ m/s}^2$. From $v^2 = v_0^2 + 2a\\,\\Delta x$ with $v = 0$: $\\Delta x = \\frac{v_0^2}{2\\mu_k g} = \\frac{(20.0\\text{ m/s})^2}{2(0.5)(9.80\\text{ m/s}^2)} = 40.8\\text{ m}$."
+   },
+   "setup": {
+    "answer": "20.0^2 / (2*0.5*9.80)",
+    "mistakes": [
+     {
+      "expr": "20.0^2 / (2*0.7*9.80)",
+      "why": "Sliding tires feel kinetic friction. For wet concrete that is 0.5."
+     },
+     {
+      "expr": "20.0 / (2*0.5*9.80)",
+      "why": "The starting speed is squared in the equation for motion without time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       400,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.5,
+         9.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-friction-8",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Modern brakes keep the tires rolling instead of sliding. Why can that shorten the stop on wet concrete?",
+   "stimulus": "friction-s2",
+   "options": [
+    "A rolling tire presses harder on the road than a locked one",
+    "A rolling tire has more rubber on the road, which adds friction",
+    "A rolling tire has a larger kinetic coefficient than a sliding tire",
+    "A tire that grips the road can use static friction, up to 0.7 F<sub>N</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The largest static friction is 0.7 of the normal force here and kinetic friction is 0.5 of it.",
+    "options": [
+     "The normal force balances the weight of the car either way.",
+     "In this model friction does not depend on the area that touches.",
+     "A tire that does not slide has no kinetic friction with the road.",
+     "Right: the part of a rolling tire that touches the road is at rest on it for an instant, so static friction acts."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-9",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people slide on their shoes from the same starting speed, one on wood and one on ice. How many times farther does the one on ice slide?",
+   "stimulus": "friction-s2",
+   "why": {
+    "correct": "$\\Delta x = \\frac{v_0^2}{2\\mu_k g}$, so the distance goes as $\\frac{1}{\\mu_k}$. The ratio is $\\frac{0.7}{0.05} = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.7,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the ratio of the static values. Both people are sliding."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.05,
+        0.7
+       ]
+      },
+      "why": "That is upside down. Less friction means a longer slide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-10",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the normal force when the rescuer pulls up at 30°, in N?",
+   "stimulus": "friction-s3",
+   "why": {
+    "correct": "Vertical forces balance: $F_N + F\\sin 30° - mg = 0$, so $F_N = 804\\text{ N} - 125\\text{ N} = 679\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "weight",
+       "args": [
+        82
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        {
+         "fn": "sin",
+         "args": [
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "weight",
+       "args": [
+        82
+       ]
+      },
+      "why": "The strap lifts part of the weight, so the ground pushes up with less than mg."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "weight",
+         "args": [
+          82
+         ]
+        },
+        125
+       ]
+      },
+      "why": "You added the upward part of the pull. The strap helps hold the sled up."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "weight",
+         "args": [
+          82
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          250,
+          {
+           "fn": "cos",
+           "args": [
+            30
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The vertical part of a force at 30° above the horizontal uses the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-11",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the acceleration of the sled when the rescuer pulls, in m/s²?",
+   "stimulus": "friction-s3",
+   "why": {
+    "correct": "Forward: $250\\cos 30° = 216.5\\text{ N}$. Friction: $(0.30)(678.6\\text{ N}) = 203.6\\text{ N}$. $a = \\frac{216.5\\text{ N} - 203.6\\text{ N}}{82.0\\text{ kg}} = 0.158\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          250,
+          {
+           "fn": "cos",
+           "args": [
+            30
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "weight",
+             "args": [
+              82
+             ]
+            },
+            125
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      82
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            250,
+            {
+             "fn": "cos",
+             "args": [
+              30
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            {
+             "fn": "weight",
+             "args": [
+              82
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        82
+       ]
+      },
+      "why": "You used F_N = mg. The upward part of the pull makes the normal force smaller."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          250,
+          203.58
+         ]
+        },
+        82
+       ]
+      },
+      "why": "Only the horizontal part of the pull, F cos 30°, moves the sled forward."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-12",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sled is at rest, and 250 N is applied by pushing down at 30° instead. The coefficient of static friction is a little more than 0.30. What happens?",
+   "stimulus": "friction-s3",
+   "options": [
+    "The sled moves at a constant speed",
+    "The sled speeds up just as it does with the pull",
+    "The sled stays at rest",
+    "The sled speeds up, but more slowly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pushing down adds to the normal force: 804 N + 125 N = 929 N. More normal force means more friction.",
+    "options": [
+     "A sled at rest needs a net force to start, and here static friction can cancel the push.",
+     "The forward part is the same, but the ground presses back harder, so friction can be larger.",
+     "Right: the forward part is 217 N, and static friction can reach more than 279 N.",
+     "For that the forward part, 217 N, would have to beat the friction, which can exceed 279 N."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-13",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What pull at 30° above the horizontal keeps the sled moving at constant speed, in N? Use g = 9.80 m/s². Write the setup, then the number.",
+   "stimulus": "friction-s3",
+   "why": {
+    "correct": "Balance both directions. Horizontal: $F\\cos 30° = \\mu_k F_N$. Vertical: $F_N = mg - F\\sin 30°$. Put the second into the first and solve: $F = \\frac{\\mu_k mg}{\\cos 30° + \\mu_k \\sin 30°} = \\frac{241\\text{ N}}{1.016} = 237\\text{ N}$."
+   },
+   "setup": {
+    "answer": "0.30*82.0*9.80 / (cos(30) + 0.30*sin(30))",
+    "mistakes": [
+     {
+      "expr": "0.30*82.0*9.80 / cos(30)",
+      "why": "That uses F_N = mg. The upward part of the pull lowers the normal force."
+     },
+     {
+      "expr": "0.30*82.0*9.80 / (cos(30) - 0.30*sin(30))",
+      "why": "The minus sign would be right for a push downward, which adds to the normal force."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.3,
+         82,
+         9.8
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "cos",
+          "args": [
+           30
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.3,
+           {
+            "fn": "sin",
+            "args": [
+             30
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-friction-14",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You walk forward at a steady pace, and your shoes do not slip. While your back foot pushes off, which way is the friction on that foot?",
+   "options": [
+    "Backward, and it is kinetic",
+    "Forward, and it is static",
+    "Forward, and it is kinetic",
+    "Backward, and it is static"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Friction opposes sliding between the surfaces. It does not oppose the motion of the person.",
+    "options": [
+     "The shoe does not slide on the floor, so the friction is static.",
+     "Right: the foot would slide backward without friction, so friction points forward. That force is what pushes you along.",
+     "The direction is right, but the shoe does not slide, so the friction is static.",
+     "Friction opposes the sliding that would happen. The foot tends to slide backward, not forward."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-15",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse holds a 0.350 kg box of gloves against a wall with a horizontal push. The coefficient of static friction between the box and the wall is 0.40. What is the smallest push that keeps the box from sliding down, in N? (The hand itself gives no upward force.)",
+   "why": {
+    "correct": "The push sets the normal force, and friction holds the box up: $\\mu_s F_N = mg$. So $F_N = \\frac{(0.350\\text{ kg})(9.80\\text{ m/s}^2)}{0.40} = 8.58\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "weight",
+       "args": [
+        0.35
+       ]
+      },
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "weight",
+       "args": [
+        0.35
+       ]
+      },
+      "why": "That is the weight. Friction is only 0.40 of the push, so the push must be larger than the weight."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        {
+         "fn": "weight",
+         "args": [
+          0.35
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by the coefficient. Here the friction is known, and the normal force is what you need."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-16",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a healthy joint, bone ends coated with cartilage slide on a thin layer of joint fluid, with a coefficient of kinetic friction of about 0.015. A hip joint carries 1800 N, taken here as the normal force. How large is the friction, in N?",
+   "why": {
+    "correct": "$f_k = \\mu_k F_N = (0.015)(1800\\text{ N}) = 27\\text{ N}$. That is tiny next to the load."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.015,
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1800,
+        0.015
+       ]
+      },
+      "why": "Multiply the normal force by the coefficient. Friction this large would crush the joint."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-17",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A brick slides across a table on its widest face. It is then turned to slide on its narrowest face, on the same table. In the usual model, how does the kinetic friction change?",
+   "options": [
+    "It drops to about zero, because so little touches",
+    "It gets larger, because the weight is concentrated",
+    "It stays the same",
+    "It gets smaller, because less surface touches"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$f_k = \\mu_k F_N$ has the normal force in it and no area. The model works well for dry, hard surfaces and less well for soft rubber.",
+    "options": [
+     "The full weight still presses the faces together.",
+     "The total normal force still equals the weight.",
+     "Right: the coefficient and the normal force are the same, and the model has no area in it.",
+     "The smaller face is pressed harder on each patch, and the two effects cancel."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-18",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about friction are right? Select all that apply.",
+   "options": [
+    "Kinetic friction stays the same when the sliding speed doubles",
+    "It can be the force that speeds an object up",
+    "It equals the coefficient times the weight on any surface",
+    "Static friction equals its largest value until the object slides"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Two questions sort out most friction problems: do the surfaces slide, and what is the normal force?",
+    "options": [
+     "Right in the usual model, which has no speed in it.",
+     "Right: static friction pushes a walking person or a starting car forward.",
+     "Not right: the normal force belongs there, and it differs from the weight on a slope or when a force has a vertical part.",
+     "Not right: it matches what is needed, and that can be anything from zero to the largest value."
+    ]
+   }
+  },
+  {
+   "id": "cph-friction-19",
+   "unit": "using-newtons-laws",
+   "topic": "friction",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 12.0 kg stool stands on a level floor with μ<sub>s</sub> = 0.50 and μ<sub>k</sub> = 0.35. You push it horizontally with 50 N. Complete the statement.",
+   "why": {
+    "correct": "Compare the push with the limit first: $\\mu_s F_N = (0.50)(117.6\\text{ N}) = 58.8\\text{ N}$."
+   },
+   "specific": {
+    "frame": "The largest possible static friction is ___. The stool ___, so the friction on it is ___.",
+    "slots": {
+     "a": {
+      "label": "Largest static friction",
+      "options": [
+       "58.8 N",
+       "41.2 N",
+       "6.0 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That uses the kinetic coefficient.",
+       "2": "That leaves g out of the normal force."
+      }
+     },
+     "b": {
+      "label": "What it does",
+      "options": [
+       "stays at rest",
+       "slides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "50 N is below 58.8 N, so static friction can hold the stool."
+      }
+     },
+     "c": {
+      "label": "Friction",
+      "options": [
+       "50 N",
+       "58.8 N",
+       "41.2 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the limit. Only 50 N is needed for balance.",
+       "2": "That is kinetic friction, and the stool is not sliding."
+      }
+     }
+    },
+    "model": "The largest possible static friction is 58.8 N. The stool stays at rest, so the friction on it is 50 N."
+   }
+  }
+ ]
+}

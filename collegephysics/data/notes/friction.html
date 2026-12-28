@@ -1,0 +1,66 @@
+<p>A linen cart with locked wheels stands on a hospital floor. You push with 80 N and nothing happens. You push with 140 N and nothing happens. At a little over 176 N it breaks loose, and suddenly 132 N is enough to keep it going. The floor pushed back with a different force each time. That force is <b>friction</b>.</p>
+
+<h2>Friction acts along the surface</h2>
+<p>When two surfaces touch, each pushes on the other. We split that contact force into two parts. The <b>normal force</b>, $F_N$, is perpendicular to the surface. Friction is the part along the surface. It opposes sliding, or the sliding that would happen without it.</p>
+<p>Even smooth surfaces are rough under a microscope. They touch only at small high spots. Those spots catch and stick to each other, and pressing harder makes more of them touch. That is why friction grows with the normal force.</p>
+
+<h2>Static friction adjusts itself</h2>
+<p><b>Static friction</b> acts while the surfaces do not slide. It has no fixed size. It matches whatever is needed to prevent sliding, up to a limit:</p>
+<p>$$f_s \le \mu_s F_N$$</p>
+<p>The Greek letter μ (mu) is the <b>coefficient of friction</b>, a number without units that depends on the pair of surfaces. The small s means static. Read the sign as "at most". When you push the cart with 80 N, friction is 80 N. When you do not push, it is zero.</p>
+<figure id="fig-curve" data-fig="friction-static-to-kinetic"><figcaption>The cart's friction follows the push up to 176 N. When it slides, friction falls to 132 N and stays there.</figcaption></figure>
+
+<h2>Kinetic friction has one value</h2>
+<p><b>Kinetic friction</b> acts when the surfaces slide:</p>
+<p>$$f_k = \mu_k F_N$$</p>
+<p>Now there is an equals sign. Pushing harder does not change it, and in this model neither does the speed or the area that touches. For most pairs of surfaces $\mu_k$ is smaller than $\mu_s$, which is why the cart lurches.</p>
+<table class="compare">
+<thead><tr><th></th><th>Static friction</th><th>Kinetic friction</th></tr></thead>
+<tbody>
+<tr><th>When</th><td>Surfaces do not slide on each other</td><td>Surfaces slide</td></tr>
+<tr><th>Size</th><td>What balance needs, up to μ<sub>s</sub>F<sub>N</sub></td><td>μ<sub>k</sub>F<sub>N</sub></td></tr>
+<tr><th>Found from</th><td>Newton's second law</td><td>The coefficient</td></tr>
+<tr><th>Rubber on dry concrete</th><td>μ<sub>s</sub> about 1.0</td><td>μ<sub>k</sub> about 0.7</td></tr>
+<tr><th>Healthy joint</th><td>μ<sub>s</sub> about 0.016</td><td>μ<sub>k</sub> about 0.015</td></tr>
+</tbody>
+</table>
+<p>These rules are a good model of dry, solid surfaces. They are not a law like Newton's. Soft rubber, sticky tape and wet surfaces can break them.</p>
+
+<h2>A method that works every time</h2>
+<ol>
+<li>Draw the free-body diagram.</li>
+<li>Find $F_N$ from the forces perpendicular to the surface. Do not assume it is $mg$.</li>
+<li>Ask whether the surfaces slide. If you do not know, find the friction needed to stay at rest and compare it with $\mu_s F_N$.</li>
+<li>Use Newton's second law along the surface.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: does it move, and how fast?</b> A 60.0 kg trunk rests on a level floor with $\mu_s = 0.45$ and $\mu_k = 0.32$. You push it horizontally with 300 N. What is its acceleration?</p>
+<p><b>1. Normal force.</b> Vertical forces balance: $F_N = mg = (60.0\text{ kg})(9.80\text{ m/s}^2) = 588\text{ N}$.</p>
+<p><b>2. Does it slide?</b> The limit is $\mu_s F_N = (0.45)(588\text{ N}) = 265\text{ N}$. The push of 300 N is larger, so it slides.</p>
+<p><b>3. Friction while it slides.</b> $f_k = \mu_k F_N = (0.32)(588\text{ N}) = 188\text{ N}$.</p>
+<p><b>4. Second law, push direction positive.</b> $a = \frac{300\text{ N} - 188\text{ N}}{60.0\text{ kg}} = 1.86\text{ m/s}^2$.</p>
+<p><b>5. Check.</b> With a push of 250 N the answer would be zero, not a negative number. Static friction would hold the trunk.</p>
+</div>
+
+<h2>Pulling up beats pushing down</h2>
+<p>A force at an angle does two things. Its horizontal part moves the object. Its vertical part changes the normal force, and so the friction.</p>
+<figure id="fig-angle" data-fig="friction-pull-or-push"><figcaption>An 82.0 kg rescue sled, μ<sub>k</sub> = 0.30. The same 250 N gives a smaller normal force, and less friction, when it points partly up.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a strap at an angle.</b> A 24.0 kg equipment bag is dragged over level carpet by a strap at 40° above the horizontal. The pull is 95.0 N and $\mu_k = 0.35$. Find the acceleration.</p>
+<p><b>1. Split the pull.</b> Horizontal: $95.0\cos 40° = 72.8\text{ N}$. Vertical: $95.0\sin 40° = 61.1\text{ N}$, upward.</p>
+<p><b>2. Normal force.</b> $F_N = mg - 61.1\text{ N} = 235.2\text{ N} - 61.1\text{ N} = 174.1\text{ N}$.</p>
+<p><b>3. Friction.</b> $f_k = (0.35)(174.1\text{ N}) = 60.9\text{ N}$.</p>
+<p><b>4. Second law, forward positive.</b> $a = \frac{72.8\text{ N} - 60.9\text{ N}}{24.0\text{ kg}} = 0.49\text{ m/s}^2$.</p>
+<p>Using $F_N = mg$ would give friction of 82.3 N, more than the forward pull. You would wrongly decide that the bag slows down.</p>
+</div>
+
+<h2>Friction can push you forward</h2>
+<p>When you walk, your back foot pushes backward on the floor. The floor pushes forward on you. That push is static friction, because the shoe does not slide. On ice the limit is small, so you take small steps. The same is true of a car: the road pushes it forward through static friction on the tires. When the brakes lock and the tires slide, friction becomes kinetic, and the stop is usually longer.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using μ<sub>s</sub>F<sub>N</sub> for an object at rest.</b> That is the limit, not the force.</li>
+<li><b>Writing F<sub>N</sub> = mg without looking.</b> Slopes, angled forces and walls all change it.</li>
+<li><b>Pointing friction against the motion of the object.</b> It opposes sliding between the surfaces.</li>
+<li><b>Mixing the coefficients.</b> A tire that rolls without slipping uses the static one.</li>
+</ul>
