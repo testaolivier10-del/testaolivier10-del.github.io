@@ -1,0 +1,866 @@
+{
+ "stimuli": {
+  "effective-nuclear-charge-s1": {
+   "kind": "quantitative",
+   "title": "Across the third period",
+   "text": "Slater's rules for an outer s or p electron: each other electron in the same shell counts 0.35, each electron one shell further in counts 0.85, and each one deeper than that counts 1.00.",
+   "source": "Calculated with Slater's rules",
+   "table": {
+    "caption": "Estimates for period 3",
+    "cols": [
+     "Element",
+     "<i>Z</i>",
+     "Configuration",
+     "<i>Z</i><sub>eff</sub> for an outer electron"
+    ],
+    "rows": [
+     [
+      "Sodium",
+      "11",
+      "[Ne] 3s<sup>1</sup>",
+      "2.20"
+     ],
+     [
+      "Magnesium",
+      "12",
+      "[Ne] 3s<sup>2</sup>",
+      "2.85"
+     ],
+     [
+      "Silicon",
+      "14",
+      "[Ne] 3s<sup>2</sup> 3p<sup>2</sup>",
+      "?"
+     ],
+     [
+      "Chlorine",
+      "17",
+      "[Ne] 3s<sup>2</sup> 3p<sup>5</sup>",
+      "?"
+     ]
+    ]
+   }
+  },
+  "effective-nuclear-charge-s2": {
+   "kind": "quantitative",
+   "title": "Two kinds of electron in zinc",
+   "text": "Zinc is [Ar] 4s<sup>2</sup> 3d<sup>10</sup>. For a 4s electron, the ten 3d electrons and the eight in 3s and 3p are one shell further in (0.85 each). For a 3d electron, the other 3d electrons count 0.35 and all electrons in groups further in count 1.00. The two 4s electrons do not shield it at all.",
+   "source": "Counts from Slater's rules",
+   "table": {
+    "caption": "Counting the shielding electrons in zinc (<i>Z</i> = 30)",
+    "cols": [
+     "Electron",
+     "Neighbors at 0.35",
+     "At 0.85",
+     "At 1.00"
+    ],
+    "rows": [
+     [
+      "4s",
+      "1",
+      "18",
+      "10"
+     ],
+     [
+      "3d",
+      "9",
+      "0",
+      "18"
+     ]
+    ]
+   }
+  },
+  "effective-nuclear-charge-s3": {
+   "kind": "quantitative",
+   "title": "Working back from real energies",
+   "text": "The energy needed to remove the outer electron of a gas atom can be measured. For one electron outside a core, a useful estimate is energy = 1312 kJ/mol × <i>Z</i><sub>eff</sub>²/<i>n</i>².",
+   "source": "Standard tables of ionization data",
+   "table": {
+    "caption": "Measured energies for three alkali metals",
+    "cols": [
+     "Atom",
+     "Outer electron",
+     "Energy to remove it (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Lithium",
+      "2s",
+      "520"
+     ],
+     [
+      "Sodium",
+      "3s",
+      "496"
+     ],
+     [
+      "Potassium",
+      "4s",
+      "419"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-effective-nuclear-charge-1",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Z</i><sub>eff</sub> for an outer electron of silicon?",
+   "stimulus": "effective-nuclear-charge-s1",
+   "why": {
+    "correct": "The other electrons: 3 in shell 3, 8 in shell 2 and 2 in shell 1. $S = 3(0.35) + 8(0.85) + 2(1.00) = 9.85$. $Z_{\\text{eff}} = 14 - 9.85 = 4.15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.35,
+          3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.85,
+          8
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.35,
+            4
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.85,
+            8
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Do not count the electron itself. It has 3 neighbors in shell 3, not 4."
+     },
+     {
+      "value": 4,
+      "why": "That counts each inner electron as a full 1 and ignores the others. The rules use finer values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-2",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>Z</i><sub>eff</sub> of an outer electron of chlorine, and give the value.",
+   "stimulus": "effective-nuclear-charge-s1",
+   "why": {
+    "correct": "$17 - (2.10 + 6.80 + 2.00) = 17 - 10.90 = 6.10$."
+   },
+   "setup": {
+    "answer": "17 - (6*0.35 + 8*0.85 + 2*1.00)",
+    "mistakes": [
+     {
+      "expr": "17 - (7*0.35 + 8*0.85 + 2*1.00)",
+      "why": "Chlorine has 7 electrons in shell 3, so each one has 6 neighbors there."
+     },
+     {
+      "expr": "17 - (16*0.35)",
+      "why": "Electrons in inner shells shield much better than neighbors do. Give them 0.85 or 1.00."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       17,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.35,
+           6
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.85,
+           8
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-3",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does <i>Z</i><sub>eff</sub> rise for each step to the right in this period?",
+   "stimulus": "effective-nuclear-charge-s1",
+   "why": {
+    "correct": "From sodium to magnesium it rises by $2.85 - 2.20 = 0.65$. One more proton adds 1.00 and one more neighbor takes away 0.35."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.85,
+      2.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The extra proton adds 1, but the extra electron cancels 0.35 of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-4",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this rise tell you about the outer electrons from sodium to chlorine?",
+   "stimulus": "effective-nuclear-charge-s1",
+   "options": [
+    "They are held more and more loosely",
+    "They are held about equally, since the shell is the same",
+    "They are held more and more tightly",
+    "They move into a higher shell at each step"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This one trend explains most of what follows: size, ionization energy and reactivity.",
+    "options": [
+     "A rising <i>Z</i><sub>eff</sub> means a stronger pull.",
+     "The shell is the same, but the net charge nearly triples.",
+     "Right: a larger net charge pulls on electrons in the same shell.",
+     "All of them are in shell 3 across this period."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-5",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Z</i><sub>eff</sub> for a 4s electron of zinc?",
+   "stimulus": "effective-nuclear-charge-s2",
+   "why": {
+    "correct": "$S = 0.35 + 18(0.85) + 10(1.00) = 25.65$. $Z_{\\text{eff}} = 30 - 25.65 = 4.35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.35,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.85,
+          18
+         ]
+        },
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That treats all 28 inner electrons as full shields. The 3d electrons shield a 4s electron less than fully."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-6",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Z</i><sub>eff</sub> for a 3d electron of zinc?",
+   "stimulus": "effective-nuclear-charge-s2",
+   "why": {
+    "correct": "$S = 9(0.35) + 18(1.00) = 21.15$. $Z_{\\text{eff}} = 30 - 21.15 = 8.85$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.35,
+          9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.85,
+          0
+         ]
+        },
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.35,
+            11
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.85,
+            0
+           ]
+          },
+          18
+         ]
+        }
+       ]
+      },
+      "why": "The two 4s electrons are further out and do not count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-7",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which electrons does zinc lose when it forms Zn<sup>2+</sup>, and how do these numbers fit?",
+   "stimulus": "effective-nuclear-charge-s2",
+   "options": [
+    "The 3d electrons, because there are more of them to choose from",
+    "The 3d electrons, which feel the larger net charge",
+    "The 4s electrons, which feel the smaller net charge and lie farther out",
+    "One of each, so that both subshells stay partly filled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small <i>Z</i><sub>eff</sub> and large <i>n</i> both mean a loose electron.",
+    "options": [
+     "The number of electrons does not decide. The strength of the hold does.",
+     "A larger net charge makes an electron harder to remove.",
+     "Right: both effects make them easier to remove.",
+     "Zn<sup>2+</sup> is [Ar] 3d<sup>10</sup>. The 3d subshell stays full."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-8",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the measured energy to find <i>Z</i><sub>eff</sub> for the 3s electron of sodium.",
+   "stimulus": "effective-nuclear-charge-s3",
+   "why": {
+    "correct": "$Z_{\\text{eff}} = n\\sqrt{\\frac{E}{1312}} = 3\\sqrt{\\frac{496}{1312}} = 1.84$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          496,
+          1312
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          496,
+          1312
+         ]
+        }
+       ]
+      },
+      "why": "Multiply by <i>n</i>, which is 3 for a 3s electron."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        {
+         "fn": "div",
+         "args": [
+          496,
+          1312
+         ]
+        }
+       ]
+      },
+      "why": "That is <i>Z</i><sub>eff</sub> squared. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-9",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>Z</i><sub>eff</sub> for the 4s electron of potassium?",
+   "stimulus": "effective-nuclear-charge-s3",
+   "why": {
+    "correct": "$4\\sqrt{\\frac{419}{1312}} = 2.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          419,
+          1312
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            419,
+            1312
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The outer electron of potassium is in shell 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-10",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If shielding by the core were perfect, <i>Z</i><sub>eff</sub> would be 1 for all three. What do the values 1.26, 1.84 and 2.26 show?",
+   "stimulus": "effective-nuclear-charge-s3",
+   "options": [
+    "The outer electron pushes the core electrons out of the atom",
+    "The outer electron spends some time inside the core",
+    "The core electrons add their pull to that of the nucleus",
+    "The nucleus gains protons as the outer electron comes near"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An s orbital reaches in close to the nucleus. This is penetration.",
+    "options": [
+     "The core stays in place. The outer electron reaches into it.",
+     "Right: there it feels more than the outside charge of +1.",
+     "Electrons repel the outer electron. They never pull it in.",
+     "The number of protons is fixed for each element."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-11",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>Z</i><sub>eff</sub> rises from lithium to potassium, yet the electron gets easier to remove. Why?",
+   "stimulus": "effective-nuclear-charge-s3",
+   "options": [
+    "The electron is repelled by more protons in a larger nucleus",
+    "The electron is in a higher shell, and distance wins",
+    "The rise in net charge itself makes the electron easier to remove",
+    "The electron has more neighbors in its own shell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "(1.26/2)² = 0.40, but (2.26/4)² = 0.32.",
+    "options": [
+     "Protons attract electrons.",
+     "Right: the energy goes as <i>Z</i><sub>eff</sub>²/<i>n</i>², and <i>n</i> doubles while <i>Z</i><sub>eff</sub> does not.",
+     "A larger net charge alone would make it harder.",
+     "Each of these atoms has a single electron in its outer shell."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-12",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is shielding?",
+   "options": [
+    "Other electrons cancel part of the pull of the nucleus",
+    "Protons cancel part of the pull of the neutrons",
+    "A full outer shell protects an atom from reacting",
+    "The nucleus gets weaker as electrons are added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Z</i><sub>eff</sub> = <i>Z</i> − <i>S</i>.",
+    "options": [
+     "Right: an electron feels the nucleus minus the effect of the electrons in between.",
+     "Neutrons have no charge and do not pull on electrons.",
+     "That is a statement about reactivity, not about the pull on one electron.",
+     "The charge of the nucleus stays the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-13",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Let each core electron cancel exactly one proton. What is the estimated <i>Z</i><sub>eff</sub> for a valence electron of selenium (<i>Z</i> = 34, core of 28 electrons)?",
+   "why": {
+    "correct": "$34 - 28 = 6$, the same as its group 16 number of valence electrons. The quick estimate works this way for every main group atom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      28
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Here the core is everything except the 6 valence electrons, so it includes 3d: 28 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-14",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is moved relative to a nucleus. Which changes make the attraction stronger? Select all that apply.",
+   "options": [
+    "The distance between them is halved",
+    "More electrons are placed between them",
+    "More neutrons are added to the nucleus",
+    "The charge of the nucleus is increased",
+    "The electron moves to a shell with a larger <i>n</i>"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Charge up, distance down: stronger pull.",
+    "options": [
+     "Right: by Coulomb's law the attraction grows as they get closer.",
+     "Not right: these shield the electron and weaken the net pull.",
+     "Not right: neutrons carry no charge.",
+     "Right: a larger charge pulls harder at the same distance.",
+     "Not right: it is then farther out on average, so the pull is weaker."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-15",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The energy of attraction between an electron and a charge +<i>Z</i><sub>eff</sub> at distance <i>r</i> is −2.307 × 10<sup>−28</sup> J·m × <i>Z</i><sub>eff</sub>/<i>r</i>. What is it, in units of 10<sup>−18</sup> J, for <i>Z</i><sub>eff</sub> = 2.20 and <i>r</i> = 0.190 nm? Include the sign.",
+   "why": {
+    "correct": "$\\frac{-(2.307 \\times 10^{-28}\\ \\text{J m})(2.20)}{1.90 \\times 10^{-10}\\ \\text{m}} = -2.67 \\times 10^{-18}\\ \\text{J}$, so −2.67 in these units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e+18,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -2.307e-28,
+          2.2
+         ]
+        },
+        1.9e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e+18,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2.307e-28,
+            2.2
+           ]
+          },
+          1.9e-10
+         ]
+        }
+       ]
+      },
+      "why": "Opposite charges attract, so the energy is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-16",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which electron in a phosphorus atom feels the largest effective nuclear charge? Select all that apply.",
+   "options": [
+    "3p",
+    "2p",
+    "2s",
+    "3s",
+    "1s"
+   ],
+   "correct": [
+    4
+   ],
+   "why": {
+    "correct": "The closer in, the less shielding.",
+    "options": [
+     "Not right: it is outermost and reaches in the least.",
+     "Not right: it is shielded by the 1s pair and by its many neighbors in shell 2.",
+     "Not right: ten electrons shield the rest of the atom, and the 1s pair shields this one.",
+     "Not right: it has ten core electrons inside it.",
+     "Right: nothing lies between it and the nucleus except its one partner."
+    ]
+   }
+  },
+  {
+   "id": "gch-effective-nuclear-charge-17",
+   "unit": "periodic-trends",
+   "topic": "effective-nuclear-charge",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an atom with many electrons, compare 3s, 3p and 3d. Complete the statement.",
+   "why": {
+    "correct": "This is why the subshells of one shell split: s below p below d."
+   },
+   "specific": {
+    "frame": "The orbital that penetrates best is ___. So its electrons feel the ___ net charge and have the ___ energy.",
+    "slots": {
+     "a": {
+      "label": "Best penetration",
+      "options": [
+       "3s",
+       "3p",
+       "3d"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A p orbital has a node at the nucleus and reaches in less than an s orbital.",
+       "2": "A d orbital stays farthest from the nucleus of the three."
+      }
+     },
+     "b": {
+      "label": "Net charge",
+      "options": [
+       "largest",
+       "smallest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Reaching inside the core means less shielding."
+      }
+     },
+     "c": {
+      "label": "Energy",
+      "options": [
+       "lowest",
+       "highest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stronger pull lowers the energy."
+      }
+     }
+    },
+    "model": "The orbital that penetrates best is 3s. So its electrons feel the largest net charge and have the lowest energy."
+   }
+  }
+ ]
+}
