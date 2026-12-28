@@ -75,7 +75,7 @@ one protein left out). Write the bases (next nucleotides, primer, new strand, te
 - Phone on its side (844 by 390): the picture is now 376 px and fits the screen; Gel Lab and Membrane Potential are 560, Cell Cycle 780.
 - Look: level with Gel Lab at 1440. The sweeps get past Premium by answering `assets/premium.js` with `has()` true, in the test only.
 - Broken on purpose: knob dragged off the stage, buttons mashed, tabs changed while playing, blank and nonsense answers, 60 problems wrong
-  then right: no errors. Nine screen sizes, 103 moments each, reduced motion: no names touching each other or a control.
+  then right: no errors. Nine screen sizes, 71 moments each, reduced motion: no names touching each other or a control.
 
 ## Files
 `cellbiology/assets/tools/replication-fork-lab.js`, `.css`, `math/replication-fork-lab.js` (`CelMath.replicationForkLab`),
