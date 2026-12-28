@@ -1,0 +1,54 @@
+<p>Climb a flight of stairs slowly, then run up it. You do the same work against gravity, but the run leaves you out of breath. What changed is how fast the work was done. That rate is <b>power</b>.</p>
+
+<h2>Power is a rate</h2>
+<p>$$P = \frac{W}{t}$$</p>
+<p>The unit is the <b>watt</b>: 1 W = 1 J/s. The same idea works for any use of energy, $P = \frac{E}{t}$. To find the energy used, turn it around: $E = Pt$, with the time in seconds.</p>
+<p>When a force pushes something at a steady speed, there is a shortcut. In a time $t$ the object moves $vt$, so the work is $Fvt$. Divide by $t$:</p>
+<p>$$P = Fv$$</p>
+<p>The force here is the part along the motion.</p>
+
+<h2>Why speed is expensive</h2>
+<p>On level ground a cyclist works against rolling friction, which hardly changes, and against air drag, which grows as $v^2$. Power is force times speed, so the power against drag grows as $v^3$. Twice the speed takes eight times the power for that part.</p>
+<figure id="fig-ride" data-fig="power-efficiency-cycling"><figcaption>A model rider: ½CρA = 0.216 kg/m and 4.0 N of rolling friction. Going from 6 to 12 m/s takes six times the power.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a swimmer.</b> A swimmer moves at a steady 1.40 m/s against 65.0 N of drag. What useful power is that? About how much would be needed at 1.60 m/s, if the drag grows as $v^2$?</p>
+<p><b>1. Now.</b> $P = Fv = (65.0\text{ N})(1.40\text{ m/s}) = 91.0\text{ W}$.</p>
+<p><b>2. Faster.</b> Power goes as $v^3$: $\left(\frac{1.60}{1.40}\right)^3 = 1.49$. So $P = 136\text{ W}$.</p>
+<p><b>3. Make sense of it.</b> A gain of 14% in speed costs 49% more power. Small improvements in form, which cut the drag, are worth a lot.</p>
+</div>
+
+<h2>Efficiency</h2>
+<p>No machine passes on all the energy it takes in. The <b>efficiency</b> is the useful share:</p>
+<p>$$efficiency = \frac{useful\ output}{total\ input}$$</p>
+<p>Use energies or powers, but the same kind on top and below. The rest is not destroyed. It ends up mostly as thermal energy.</p>
+<table class="compare">
+<thead><tr><th>Converter</th><th>Typical efficiency</th></tr></thead>
+<tbody>
+<tr><th>Large electric motor</th><td>90% or more</td></tr>
+<tr><th>Car engine that burns gasoline</th><td>20 to 40%</td></tr>
+<tr><th>Human muscle, cycling</th><td>20 to 25%</td></tr>
+<tr><th>Weight lifting, whole body</th><td>Lower, since holding and lowering also cost energy</td></tr>
+</tbody>
+</table>
+
+<h2>The body as a machine</h2>
+<p>The rate at which your body uses the energy in food is its <b>metabolic power</b>. At rest it is about 80 to 120 W. It keeps the heart beating, the brain working and the cells alive. Exercise adds to it. Laboratories measure it from the oxygen a person breathes in: each liter that is used up releases about 20 kJ.</p>
+<figure id="fig-flow" data-fig="power-efficiency-flow"><figcaption>A volunteer who sends 200 W to the pedals uses 905 W of food energy. The other 705 W warms the body and has to be carried away.</figcaption></figure>
+<p>Food labels use the <b>food calorie</b>, written Calorie or kcal. It is 4184 J. A day at an average of 110 W uses $(110\text{ W})(86{,}400\text{ s}) = 9.5 \times 10^6\text{ J}$, which is about 2300 kcal.</p>
+<div class="worked">
+<p><b>Worked problem: stairs for lunch.</b> A 60.0 kg student climbs stairs at a steady rate and gains 0.25 m of height each second. The body works at 21% efficiency. Find the useful power, the metabolic power, and the time it takes to use up a 180 kcal banana shake.</p>
+<p><b>1. Useful power.</b> $P = \frac{mgh}{t} = (60.0\text{ kg})(9.80\text{ m/s}^2)(0.25\text{ m/s}) = 147\text{ W}$.</p>
+<p><b>2. Metabolic power.</b> The input is larger than the output, so divide: $\frac{147\text{ W}}{0.21} = 700\text{ W}$.</p>
+<p><b>3. Energy in the shake.</b> $(180)(4184\text{ J}) = 7.53 \times 10^5\text{ J}$.</p>
+<p><b>4. Time.</b> $t = \frac{7.53 \times 10^5\text{ J}}{700\text{ W}} = 1076\text{ s}$, about 18 minutes, or 270 m of climbing.</p>
+</div>
+<p>One warning about the body. Work in the sense of physics is a poor measure of effort. Walk down the stairs and your muscles do negative work, yet they still use food energy. Hold a weight still and the useful power is zero, but the metabolic power goes up.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up power and energy.</b> A watt is already "per second". "Watts per second" is almost never what you mean.</li>
+<li><b>Leaving time in minutes or hours.</b></li>
+<li><b>Multiplying by the efficiency to find the input.</b> The input is the larger number.</li>
+<li><b>Using mass for weight</b> in the power of a lift.</li>
+<li><b>Reading a food Calorie as 4.184 J.</b> It is 4184 J.</li>
+</ul>
