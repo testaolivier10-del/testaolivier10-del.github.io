@@ -1,0 +1,72 @@
+{
+ "topic": "centripetal-force",
+ "hook": "Take a corner fast and you feel thrown against the car door. Nothing threw you. Your body was going straight, and the door came around and pushed you into the turn. Every circle works that way: something real has to push or pull toward the center.",
+ "prereq": [
+  {
+   "q": "What is the acceleration of an object on a circle at constant speed?",
+   "options": [
+    "$\\frac{v^2}{r}$, toward the center",
+    "$\\frac{v^2}{r}$, away from the center",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "The velocity turns toward the center.",
+   "review": "uniform-circular-motion"
+  },
+  {
+   "q": "A 60 kg person stands on a level floor. How large can static friction be if μ<sub>s</sub> is 0.50?",
+   "options": [
+    "Up to 294 N",
+    "Exactly 588 N",
+    "Up to 588 N"
+   ],
+   "correct": 0,
+   "why": "The limit is μ<sub>s</sub>F<sub>N</sub> = 0.50 × 588 N.",
+   "review": "friction"
+  }
+ ],
+ "figure": {
+  "figure": "centripetal-force-loop",
+  "caption": "The circle needs the same net force all the way around. Who supplies it changes from point to point."
+ },
+ "chain": [
+  {
+   "cause": "An object moves on a circle",
+   "effect": "it accelerates toward the center"
+  },
+  {
+   "cause": "It accelerates toward the center",
+   "effect": "the net force points there, with size mv²/r"
+  },
+  {
+   "cause": "The real forces cannot supply that much",
+   "effect": "the path straightens and the object leaves the circle"
+  },
+  {
+   "cause": "You turn with a car or a plane",
+   "effect": "the seat pushes you inward, and you feel thrown outward"
+  }
+ ],
+ "ideas": [
+  "<b>The rule:</b> sum of the forces toward the center $= \\frac{mv^2}{r}$.",
+  "<b>It is not an extra force.</b> Friction, tension, gravity, lift or a normal force does the job.",
+  "<b>Flat bend:</b> $v_{max} = \\sqrt{\\mu_s g r}$.",
+  "<b>Vertical circle:</b> at the bottom $F_N = mg + \\frac{mv^2}{r}$. At the top, inside a loop, $F_N = \\frac{mv^2}{r} - mg$.",
+  "<b>Banked turn with no friction:</b> $\\tan\\theta = \\frac{v^2}{rg}$."
+ ],
+ "misconception": {
+  "wrong": "A centrifugal force pushes you outward in a turn.",
+  "right": "Seen from the ground, no outward force acts. You tend to go straight, and the car pushes you toward the center."
+ },
+ "check": [
+  "cph-centripetal-force-1",
+  "cph-centripetal-force-2",
+  "cph-centripetal-force-3",
+  "cph-centripetal-force-6",
+  "cph-centripetal-force-7",
+  "cph-centripetal-force-9",
+  "cph-centripetal-force-14",
+  "cph-centripetal-force-16"
+ ],
+ "summary": "Whatever moves on a circle needs a net force toward the center, mv²/r. Draw the real forces, choose the direction to the center as positive, and set their sum equal to mv²/r. If they cannot supply it, the object runs wide."
+}

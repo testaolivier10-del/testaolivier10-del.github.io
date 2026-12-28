@@ -1,0 +1,911 @@
+{
+ "stimuli": {
+  "centripetal-force-s1": {
+   "kind": "quantitative",
+   "title": "An ambulance on a flat bend",
+   "text": "A 3400 kg ambulance drives around a level bend with a radius of 55.0 m. The table gives the coefficient of static friction between the tires and the road.",
+   "invented": true,
+   "table": {
+    "caption": "Grip on three roads (invented data for practice)",
+    "cols": [
+     "Road",
+     "μ<sub>s</sub>"
+    ],
+    "rows": [
+     [
+      "Dry",
+      "0.80"
+     ],
+     [
+      "Wet",
+      "0.50"
+     ],
+     [
+      "Icy",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "centripetal-force-s2": {
+   "kind": "visual",
+   "title": "A pilot in a loop",
+   "text": "A 70.0 kg pilot flies a vertical loop with a radius of 240 m at a steady 70.0 m/s. At the top the plane is upside down. The forces on the pilot are drawn to scale.",
+   "invented": true,
+   "figure": "centripetal-force-loop"
+  },
+  "centripetal-force-s3": {
+   "kind": "quantitative",
+   "title": "Banked turns in the air",
+   "text": "A bird or a plane turns by tilting. The air pushes on the wings at a right angle to them. The table describes level turns at constant speed.",
+   "invented": true,
+   "table": {
+    "caption": "Three banked turns (invented data for practice)",
+    "cols": [
+     "Flier",
+     "Speed (m/s)",
+     "Radius (m)",
+     "Bank angle from level"
+    ],
+    "rows": [
+     [
+      "Gull",
+      "12.0",
+      "20.0",
+      "?"
+     ],
+     [
+      "Glider",
+      "25.0",
+      "60.0",
+      "46.7°"
+     ],
+     [
+      "Airliner",
+      "230",
+      "?",
+      "25.0°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-centripetal-force-1",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the centripetal force on an object that moves in a circle?",
+   "options": [
+    "The net force that points to the center",
+    "An extra force that appears when an object turns",
+    "The outward force that balances the inward pull",
+    "The force that keeps the object moving forward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Never draw \"centripetal force\" on a free-body diagram. Draw the real forces and set their inward sum equal to $\\frac{mv^2}{r}$.",
+    "options": [
+     "Right: it is a job done by the real forces, not one more force.",
+     "Nothing new appears. Tension, friction, gravity or a normal force does the job.",
+     "If the forces balanced, the object would go straight.",
+     "That would be along the velocity. This force is perpendicular to it."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-2",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What friction force does the bend demand when the ambulance drives at 12.0 m/s, in N?",
+   "stimulus": "centripetal-force-s1",
+   "why": {
+    "correct": "Static friction is the only horizontal force, so it supplies $\\frac{mv^2}{r} = \\frac{(3400\\text{ kg})(12.0\\text{ m/s})^2}{55.0\\text{ m}} = 8900\\text{ N}$, toward the center. The road surface does not enter: it decides what is available, not what is needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "centripetal",
+     "args": [
+      3400,
+      12,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        3400,
+        9.8
+       ]
+      },
+      "why": "That is the largest friction a dry road can give. The bend needs less at this speed."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3400,
+          12
+         ]
+        },
+        55
+       ]
+      },
+      "why": "The speed is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-3",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest speed the ambulance can have in the bend on the wet road without sliding, in m/s?",
+   "stimulus": "centripetal-force-s1",
+   "why": {
+    "correct": "At the limit, $\\mu_s mg = \\frac{mv^2}{r}$. The mass cancels: $v = \\sqrt{\\mu_s g r} = \\sqrt{(0.50)(9.80\\text{ m/s}^2)(55.0\\text{ m})} = 16.4\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        9.8,
+        55
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        9.8,
+        55
+       ]
+      },
+      "why": "That is the speed squared."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          9.8,
+          55
+         ]
+        }
+       ]
+      },
+      "why": "That is the limit on the dry road."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-4",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The driver enters the bend at 12.0 m/s and meets ice there. What happens?",
+   "stimulus": "centripetal-force-s1",
+   "options": [
+    "The ambulance is thrown straight out from the center",
+    "The ambulance follows the bend, but more slowly",
+    "The ambulance turns more sharply than the bend",
+    "The ambulance goes straighter than the bend and runs wide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Too little centripetal force means a path that is closer to a straight line.",
+    "options": [
+     "Nothing pushes it outward. It keeps going forward, close to its old direction.",
+     "With too little force toward the center it cannot follow the bend at this speed.",
+     "A smaller inward force means a gentler curve, not a sharper one.",
+     "Right: ice can give 3330 N and the bend needs 8900 N, so the path curves too little."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-5",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two patients and more gear raise the mass of the ambulance to 3900 kg. How does its highest safe speed in the bend change?",
+   "stimulus": "centripetal-force-s1",
+   "options": [
+    "It goes up, because the tires grip harder",
+    "It does not change",
+    "It goes down by the square root of the mass ratio",
+    "It goes down, because more mass is harder to turn"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$v = \\sqrt{\\mu_s g r}$ has no mass in it.",
+    "options": [
+     "They grip harder, and there is also more mass to turn.",
+     "Right: the friction available and the force needed both grow with the mass.",
+     "The mass cancels before you take the square root.",
+     "It is harder to turn, and the tires also grip harder."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-6",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the net force on the pilot at the top of the loop, in N?",
+   "stimulus": "centripetal-force-s2",
+   "why": {
+    "correct": "The net force toward the center is $\\frac{mv^2}{r} = \\frac{(70.0\\text{ kg})(70.0\\text{ m/s})^2}{240\\text{ m}} = 1430\\text{ N}$, the same at every point because the speed is constant. The two forces at the top add up to it: 743 N + 686 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "centripetal",
+     "args": [
+      70,
+      70,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        743,
+        686
+       ]
+      },
+      "why": "At the top both forces point down, toward the center, so they add."
+     },
+     {
+      "value": 686,
+      "why": "That is the weight. The seat pushes too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-7",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the push of the seat at the bottom of the loop, in N. Use g = 9.80 m/s². Then give the number.",
+   "stimulus": "centripetal-force-s2",
+   "why": {
+    "correct": "At the bottom the center is up: $F_N - mg = \\frac{mv^2}{r}$. So $F_N = mg + \\frac{mv^2}{r} = 686\\text{ N} + 1429\\text{ N} = 2115\\text{ N}$."
+   },
+   "setup": {
+    "answer": "70.0*9.80 + 70.0*70.0^2/240",
+    "mistakes": [
+     {
+      "expr": "70.0*70.0^2/240 - 70.0*9.80",
+      "why": "That is the push at the top, where the weight helps. At the bottom the seat must also hold up the weight."
+     },
+     {
+      "expr": "70.0*70.0^2/240",
+      "why": "That is the net force. The seat must give that and also balance the weight."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       686,
+       {
+        "fn": "centripetal",
+        "args": [
+         70,
+         70,
+         240
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-centripetal-force-8",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what speed at the top would the pilot just lose contact with the seat (no push and no belt force), in m/s?",
+   "stimulus": "centripetal-force-s2",
+   "why": {
+    "correct": "With no push from the seat, gravity alone supplies the centripetal force: $mg = \\frac{mv^2}{r}$. $v = \\sqrt{gr} = \\sqrt{(9.80\\text{ m/s}^2)(240\\text{ m})} = 48.5\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        240,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        9.8
+       ]
+      },
+      "why": "That is the speed squared."
+     },
+     {
+      "value": 0,
+      "why": "At very low speed the pilot would fall out of the circle. The speed must be high enough for gravity to supply just the force needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-9",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pilots may lose sight or faint at the bottom of a tight loop. Which explanation fits?",
+   "stimulus": "centripetal-force-s2",
+   "options": [
+    "Gravity becomes about three times stronger at the bottom of the loop",
+    "The blood needs a large push toward the head to follow the curve",
+    "A force from outside the loop throws the blood toward the feet",
+    "The net force on the pilot is zero at that point"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The seat pushes on the body, and the vessels have to push the blood along with it.",
+    "options": [
+     "Gravity stays at 686 N. The push of the seat is what grows.",
+     "Right: the center is above the head, and if the heart cannot supply that push, too little blood reaches the brain.",
+     "No such force acts. The blood tends to go straight while the body is pushed up.",
+     "The net force is 1430 N upward."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-10",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the bank angle of the gull, in degrees?",
+   "stimulus": "centripetal-force-s3",
+   "why": {
+    "correct": "Vertical: $L\\cos\\theta = mg$. Toward the center: $L\\sin\\theta = \\frac{mv^2}{r}$. Divide: $\\tan\\theta = \\frac{v^2}{rg} = \\frac{(12.0\\text{ m/s})^2}{(20.0\\text{ m})(9.80\\text{ m/s}^2)} = 0.735$, so $\\theta = 36.3°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        144,
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          9.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            20,
+            9.8
+           ]
+          },
+          144
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is upside down. A faster turn needs more tilt."
+     },
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          144,
+          196
+         ]
+        }
+       ]
+      },
+      "why": "Dividing the two equations gives a tangent, not a sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-11",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the radius of the airliner's turn, in km?",
+   "stimulus": "centripetal-force-s3",
+   "why": {
+    "correct": "$r = \\frac{v^2}{g\\tan\\theta} = \\frac{(230\\text{ m/s})^2}{(9.80\\text{ m/s}^2)\\tan 25.0°} = 1.16 \\times 10^4\\text{ m} = 11.6\\text{ km}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          230,
+          230
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          {
+           "fn": "tan",
+           "args": [
+            25
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          230,
+          230
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          {
+           "fn": "tan",
+           "args": [
+            25
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Divide by 1000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          230,
+          230
+         ]
+        },
+        9800
+       ]
+      },
+      "why": "That is the radius for a bank of 45°, where the tangent is 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-12",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times its own weight must the wings of the glider supply?",
+   "stimulus": "centripetal-force-s3",
+   "why": {
+    "correct": "The vertical part of the lift still has to hold the glider up: $L\\cos 46.7° = mg$. $\\frac{L}{mg} = \\frac{1}{\\cos 46.7°} = 1.46$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "cos",
+       "args": [
+        46.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Tilted lift must be larger than the weight, because just part of it points up."
+     },
+     {
+      "from": {
+       "fn": "cos",
+       "args": [
+        46.7
+       ]
+      },
+      "why": "Lift is the longer side of the triangle. Divide by the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-13",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second gull keeps the same bank angle and flies twice as fast. How does its turn compare?",
+   "stimulus": "centripetal-force-s3",
+   "options": [
+    "The radius is half as large",
+    "The radius is 4 times larger",
+    "The radius is 2 times larger",
+    "The radius is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mass does not matter, but speed does. Fast fliers need wide turns or steep banks.",
+    "options": [
+     "With the same force toward the center, a faster bird turns less sharply.",
+     "Right: tan θ = v²/(rg) is the same, so r must grow with v².",
+     "The speed is squared in the equation.",
+     "The same inward force on a faster bird bends its path less."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-14",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gibbon with a mass of 6.00 kg swings from a branch by one arm. Its body moves on a circle with a radius of 0.900 m and passes the lowest point at 3.80 m/s. How hard does the arm pull at that moment, in N?",
+   "why": {
+    "correct": "The center is above: $F_T - mg = \\frac{mv^2}{r}$. $F_T = (6.00\\text{ kg})\\left(9.80\\text{ m/s}^2 + \\frac{(3.80\\text{ m/s})^2}{0.900\\text{ m}}\\right) = 58.8\\text{ N} + 96.3\\text{ N} = 155\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "add",
+       "args": [
+        9.8,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.8,
+            3.8
+           ]
+          },
+          0.9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        9.8
+       ]
+      },
+      "why": "That is the pull when it hangs at rest. Moving on a circle takes more."
+     },
+     {
+      "from": {
+       "fn": "centripetal",
+       "args": [
+        6,
+        3.8,
+        0.9
+       ]
+      },
+      "why": "That is the net force. The arm must also hold up the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-15",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A centrifuge gives a relative centrifugal force of 15,000 × g. How large is the force needed to keep a sample tube with a mass of 2.00 g on its circle, in N?",
+   "why": {
+    "correct": "$F = ma_c = (2.00 \\times 10^{-3}\\text{ kg})(15{,}000)(9.80\\text{ m/s}^2) = 294\\text{ N}$. That is the weight of a 30 kg object, for a tube of 2 g. This is why tubes are placed in balanced pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.002,
+      15000,
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.002,
+        15000
+       ]
+      },
+      "why": "Multiply by g as well. The value 15,000 is a multiple of g."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        15000,
+        9.8
+       ]
+      },
+      "why": "The mass must be in kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-16",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a spinning centrifuge, dense particles collect at the outer end of the tube. Seen from the laboratory, why?",
+   "options": [
+    "The liquid pushes too weakly to hold them on the circle",
+    "Gravity pulls them down to the end of the tube",
+    "A centrifugal force pushes each of the particles outward",
+    "They are pulled inward more strongly than the liquid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The particles go straighter than the tube does. The tube turns away underneath them.",
+    "options": [
+     "Right: they need more inward force than the liquid supplies, so they drift outward.",
+     "Gravity is thousands of times weaker than the forces here, and it points down, not outward.",
+     "That is how it looks from inside the spinning tube. From the laboratory no such force acts.",
+     "Then they would collect at the inner end."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-17",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases is the named force the one that supplies the centripetal force? Select all that apply.",
+   "options": [
+    "The normal force, for a car on a level bend",
+    "Gravity, for the Moon going around the Earth",
+    "The engine, for a car at constant speed on a level bend",
+    "Static friction, for a runner on a flat bend"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask which real force has a part that points to the center.",
+    "options": [
+     "Not right: on a level road the normal force points straight up. Friction does the job.",
+     "Right: it is the only sizable force on the Moon, and it points to the Earth.",
+     "Not right: the engine works along the road, not toward the center.",
+     "Right: the shoes push outward on the track and the track pushes inward."
+    ]
+   }
+  },
+  {
+   "id": "cph-centripetal-force-18",
+   "unit": "circular-motion-gravity",
+   "topic": "centripetal-force",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child sits on a playground disk that turns steadily and does not slide. Complete the statement about the forces.",
+   "why": {
+    "correct": "Static friction supplies what the circle needs until it meets $\\mu_s F_N$."
+   },
+   "specific": {
+    "frame": "The force toward the center is ___. If the disk turns faster, this force becomes ___. If it reaches its limit, the child slides ___.",
+    "slots": {
+     "a": {
+      "label": "Force toward the center",
+      "options": [
+       "static friction",
+       "kinetic friction",
+       "centrifugal force"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The child does not slide on the disk, so the friction is static.",
+       "2": "No outward force acts on the child, seen from the ground."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A higher speed needs more centripetal force."
+      }
+     },
+     "c": {
+      "label": "Path",
+      "options": [
+       "off the edge, along a nearly straight line",
+       "toward the center"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Too little inward force lets the child drift outward."
+      }
+     }
+    },
+    "model": "The force toward the center is static friction. If the disk turns faster, this force becomes larger. If it reaches its limit, the child slides off the edge, along a nearly straight line."
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+<p>You sit in a car that turns left, and you slide toward the right door. It feels as if something pushed you to the right. Watch from a bridge above and you see something else. You were going straight. The car turned. Then the door reached you and pushed you to the left, into the turn. The real force points to the center.</p>
+
+<h2>A job, not a new force</h2>
+<p>An object on a circle accelerates toward the center with $a_c = \frac{v^2}{r}$. Newton's second law says that the net force must point the same way:</p>
+<p>$$\Sigma F_{center} = \frac{mv^2}{r}$$</p>
+<p>We call this net force the <b>centripetal force</b>. It is not one more arrow on a free-body diagram. It is the job that the real forces have to do together.</p>
+<table class="compare">
+<thead><tr><th>Motion</th><th>What supplies the force to the center</th></tr></thead>
+<tbody>
+<tr><th>Car on a flat bend</th><td>Static friction from the road</td></tr>
+<tr><th>Gibbon at the bottom of a swing</th><td>Pull of the arm minus the weight</td></tr>
+<tr><th>Moon around the Earth</th><td>Gravity</td></tr>
+<tr><th>Clothes in a spinning drum</th><td>Normal force from the wall</td></tr>
+<tr><th>Bird in a banked turn</th><td>The horizontal part of the lift</td></tr>
+</tbody>
+</table>
+
+<h2>The method</h2>
+<ol>
+<li>Draw the free-body diagram with real forces only.</li>
+<li>Find the center of the circle. Make the direction toward it positive.</li>
+<li>Set the sum of the forces in that direction equal to $\frac{mv^2}{r}$.</li>
+<li>Balance the forces in the other direction.</li>
+</ol>
+
+<h2>A flat bend</h2>
+<p>On a level road, only static friction points across the car. The bend demands $\frac{mv^2}{r}$. The road can offer at most $\mu_s mg$. Set them equal and the mass cancels:</p>
+<p>$$v_{max} = \sqrt{\mu_s g r}$$</p>
+<div class="worked">
+<p><b>Worked problem: a scooter in the rain.</b> A scooter takes a flat bend with a radius of 18.0 m. On wet paint, $\mu_s = 0.30$. What is the highest safe speed? What if the rider goes 9.0 m/s?</p>
+<p><b>1. Limit.</b> $v_{max} = \sqrt{(0.30)(9.80\text{ m/s}^2)(18.0\text{ m})} = 7.27\text{ m/s}$.</p>
+<p><b>2. At 9.0 m/s.</b> The scooter would need $a_c = \frac{(9.0\text{ m/s})^2}{18.0\text{ m}} = 4.5\text{ m/s}^2$. The road can give $\mu_s g = 2.94\text{ m/s}^2$. The tires slip, and the scooter runs wide of the bend.</p>
+</div>
+
+<h2>A vertical circle</h2>
+<p>In a vertical circle the weight helps at one place and hinders at another. At the bottom the center is above you. The seat must hold you up and also bend your path. At the top of a loop, upside down, the center is below you. Gravity now pulls the right way, and the seat has less to do.</p>
+<figure id="fig-loop" data-fig="centripetal-force-loop"><figcaption>A 70.0 kg pilot at a steady 70.0 m/s. The net force is 1430 N toward the center at both places. The push of the seat is 2115 N at the bottom and 743 N at the top.</figcaption></figure>
+<p>If the speed at the top is too low, $\frac{mv^2}{r}$ is less than $mg$. Then gravity pulls more than the circle needs, and an object with nothing to hold it drops away from the track. The limit is $v = \sqrt{gr}$.</p>
+<div class="worked">
+<p><b>Worked problem: a cup of water in a sling.</b> You swing a cup of water in a vertical circle with a radius of 0.80 m. The water has a mass of 0.25 kg. How fast must it move at the top to stay in the cup? If it moves at 3.5 m/s there, how hard does the cup push on it?</p>
+<p><b>1. Limit.</b> At the slowest speed the cup does not push at all: $mg = \frac{mv^2}{r}$, so $v = \sqrt{(9.80\text{ m/s}^2)(0.80\text{ m})} = 2.8\text{ m/s}$.</p>
+<p><b>2. At 3.5 m/s.</b> Down is toward the center. $F_N + mg = \frac{mv^2}{r}$.</p>
+<p><b>3. Solve.</b> $F_N = \frac{(0.25\text{ kg})(3.5\text{ m/s})^2}{0.80\text{ m}} - (0.25\text{ kg})(9.80\text{ m/s}^2) = 3.83\text{ N} - 2.45\text{ N} = 1.4\text{ N}$, downward.</p>
+</div>
+
+<h2>Banked turns</h2>
+<p>A road can be tilted so that the normal force leans toward the center. A bird or a plane does the same with its lift. The vertical part holds it up, and the horizontal part turns it:</p>
+<p>$$L\cos\theta = mg \qquad L\sin\theta = \frac{mv^2}{r} \qquad \tan\theta = \frac{v^2}{rg}$$</p>
+<figure id="fig-bank" data-fig="centripetal-force-banked-turn"><figcaption>A gull banked at 36°. The lift is longer than the weight, because only part of it points up.</figcaption></figure>
+<p>For a road, put $F_N$ in place of $L$. At the design speed a car needs no friction at all.</p>
+
+<h2>The centrifugal effect and the centrifuge</h2>
+<p>The feeling of being thrown outward is the <b>centrifugal effect</b>. Inside the turning car it is convenient to speak of a "centrifugal force". Seen from the ground there is none. There is only an object that would go straight, and a surface that will not let it.</p>
+<p>A laboratory centrifuge uses this. A dense particle needs a larger inward force than the liquid around it can supply, so it drifts to the outer end. The strength is given as the <b>relative centrifugal force</b>, RCF: the acceleration divided by g. A setting of 3000 × g means $a_c = 3000(9.80\text{ m/s}^2)$. Protocols list RCF, not rpm, because the same rpm gives a different acceleration in a rotor with a different radius.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Drawing mv²/r as a force</b> next to the real ones.</li>
+<li><b>Setting the forces toward the center equal to zero.</b> The object accelerates.</li>
+<li><b>Using F<sub>N</sub> = mg in a vertical circle.</b> It is true at no point where the speed matters.</li>
+<li><b>Sending a sliding car straight out from the center.</b> It leaves close to the tangent.</li>
+</ul>
