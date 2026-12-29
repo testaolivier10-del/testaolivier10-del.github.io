@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "immune-system-overview-s1": {
+   "kind": "quantitative",
+   "title": "A census of immune cells",
+   "text": "Researchers combined many measurements to estimate the immune cells of a 73 kg adult man. They found about 1.8 × 10<sup>12</sup> cells with a total mass of about 1.2 kg.",
+   "source": "Sender and colleagues, PNAS, 2023 (rounded values)",
+   "table": {
+    "caption": "Where the cells are (rounded)",
+    "cols": [
+     "Place",
+     "Share of all immune cells"
+    ],
+    "rows": [
+     [
+      "Bone marrow",
+      "40%"
+     ],
+     [
+      "Blood",
+      "2%"
+     ],
+     [
+      "All other organs and tissues",
+      "58%"
+     ]
+    ]
+   }
+  },
+  "immune-system-overview-s2": {
+   "kind": "quantitative",
+   "title": "Trout and two bacteria",
+   "text": "A lab keeps trout in clean water, then exposes them to killed bacterium M or N. It records when white blood cells that fit the injected bacterium reach a set level, and how many general defender cells are at the site after 4 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Response to an injection (invented data for practice)",
+    "cols": [
+     "Group",
+     "General defenders at 4 h (per mm²)",
+     "Days until matching cells reach the set level"
+    ],
+    "rows": [
+     [
+      "M for the first time",
+      "410",
+      "12"
+     ],
+     [
+      "M for the second time",
+      "405",
+      "4"
+     ],
+     [
+      "Had M before, now N",
+      "415",
+      "12"
+     ]
+    ]
+   }
+  },
+  "immune-system-overview-s3": {
+   "kind": "quantitative",
+   "title": "Four people at a clinic",
+   "text": "Each invented person has one problem with the immune system.",
+   "invented": true,
+   "table": {
+    "caption": "Four problems (invented data for practice)",
+    "cols": [
+     "Person",
+     "What the doctors see"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "Very few general defender cells. Ordinary skin bacteria cause dangerous infections within a day or two."
+     ],
+     [
+      "Ben",
+      "General defenders are normal, but no matching cells ever appear. Infections begin normally and then do not clear."
+     ],
+     [
+      "Chen",
+      "Immune cells attack the healthy gland in the neck that makes thyroid hormone."
+     ],
+     [
+      "Dee",
+      "Harmless pollen sets off a strong response in the nose and eyes."
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-immune-system-overview-1",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which job is part of what the immune system does?",
+   "options": [
+    "Carrying oxygen from the lungs to the tissues",
+    "Telling healthy cells from microbes",
+    "Breaking food down into small molecules",
+    "Keeping blood glucose within a narrow range"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The immune system recognizes, removes, repairs and remembers. Recognition comes first.",
+    "options": [
+     "Red blood cells do that. They are not part of the immune system.",
+     "Right: every defense begins by sorting what belongs from what does not.",
+     "That is digestion. Stomach acid also kills microbes, but digesting food is not a defense.",
+     "Hormones such as insulin do that."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-2",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature belongs to innate immunity?",
+   "options": [
+    "It needs about a week to reach full strength",
+    "It leaves a stronger response for next time",
+    "Each cell carries its own unique receptor",
+    "It detects features many microbes share"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Innate immunity is ready made, fast and broad.",
+    "options": [
+     "That describes the first adaptive response.",
+     "Memory is the mark of adaptive immunity.",
+     "That describes the cells of adaptive immunity.",
+     "Right: one innate receptor can detect a whole class of microbes."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-3",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many immune cells are in the blood? You may type it as 4e9.",
+   "stimulus": "immune-system-overview-s1",
+   "why": {
+    "correct": "2% of 1.8 × 10<sup>12</sup> is 0.02 × 1.8 × 10<sup>12</sup> = 3.6 × 10<sup>10</sup> cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1800000000000.0,
+      0.02
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1800000000000.0,
+        2
+       ]
+      },
+      "why": "You multiplied by 2. A percent is out of 100, so multiply by 0.02."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-4",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the man’s body mass is immune cells?",
+   "stimulus": "immune-system-overview-s1",
+   "why": {
+    "correct": "1.2 kg out of 73 kg is 1.2/73 × 100 = 1.6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.2,
+      73
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        73
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-5",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average mass of one immune cell, in nanograms? (1 kg = 10<sup>12</sup> ng.)",
+   "stimulus": "immune-system-overview-s1",
+   "why": {
+    "correct": "1.2 kg is 1.2 × 10<sup>12</sup> ng. Divided among 1.8 × 10<sup>12</sup> cells, that is 0.67 ng each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200000000000.0,
+      1800000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "ng",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1800000000000.0,
+        1200000000000.0
+       ]
+      },
+      "why": "That is cells per nanogram. Divide the mass by the number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-6",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blood test finds a normal number of white blood cells. What does the table say about the limit of this test?",
+   "stimulus": "immune-system-overview-s1",
+   "options": [
+    "Blood holds the oldest cells, so the count is out of date",
+    "The count is too high, because marrow cells leak into it",
+    "It samples only a small share of the cells",
+    "It counts red blood cells along with the white ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blood is the road, not the workplace. Cells pass through it on the way to tissues.",
+    "options": [
+     "The table gives places, not ages.",
+     "Nothing in the table suggests that. Blood is counted on its own.",
+     "Right: about 98 of every 100 immune cells are somewhere else.",
+     "The question says that white blood cells were counted."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-7",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows memory?",
+   "stimulus": "immune-system-overview-s2",
+   "options": [
+    "M the first time with M the second time",
+    "M the first time with N after M",
+    "The three cell counts at 4 hours",
+    "The 4 hour count with the 12 day delay"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To see memory, keep the target the same and change only the history.",
+    "options": [
+     "Right: the target is the same, and past exposure cuts 12 days to 4.",
+     "Both take 12 days, so this pair shows no gain from the past.",
+     "They are nearly equal, so past exposure made no difference there.",
+     "These measure different things in one group."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-8",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did fish that had met M still need 12 days for N?",
+   "stimulus": "immune-system-overview-s2",
+   "options": [
+    "Their general defenders had been used up by M",
+    "The cells that remember M do not fit N",
+    "Bacterium N had been killed before the injection",
+    "Memory of M fades within a few days in fish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memory is specific. A past response to one microbe seldom helps against an unrelated one.",
+    "options": [
+     "The counts at 4 hours are the same in all three groups.",
+     "Right: memory belongs to the cells that fit one target, so N counts as new.",
+     "M had been killed as well.",
+     "The fish that met M again did respond faster."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-9",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster did matching cells reach the set level on the second meeting with M?",
+   "stimulus": "immune-system-overview-s2",
+   "why": {
+    "correct": "12 days / 4 days = 3 times faster."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12,
+        4
+       ]
+      },
+      "why": "That is the number of days saved. Divide to find how many times faster."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-10",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the counts at 4 hours tell you about the general defenders?",
+   "stimulus": "immune-system-overview-s2",
+   "options": [
+    "They need a first meeting before they can act",
+    "They are the cells that carry the memory of M",
+    "They recognize M far better than they recognize N",
+    "They respond quickly and alike each time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fast, broad and unchanged by the past: innate immunity.",
+    "options": [
+     "They arrived in the same numbers in fish that had never met M.",
+     "Then the second meeting should have raised the count.",
+     "405 to 415 is the same count within normal scatter.",
+     "Right: this is the innate pattern, fast and without memory."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-11",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the immune system has failed in Ben?",
+   "stimulus": "immune-system-overview-s3",
+   "options": [
+    "The skin and other barriers",
+    "Innate immunity",
+    "Adaptive immunity",
+    "The repair of damaged tissue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Innate defenses hold the line. In most serious infections, adaptive cells are needed to clear it.",
+    "options": [
+     "A barrier problem would let more microbes in. Ben’s infections begin normally.",
+     "His general defenders are normal, and the early hours go as expected.",
+     "Right: the matching cells that should finish the job never appear.",
+     "Nothing in the row points to healing."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-12",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which word describes Chen’s problem?",
+   "stimulus": "immune-system-overview-s3",
+   "options": [
+    "Autoimmunity",
+    "Immunodeficiency",
+    "Allergy",
+    "Memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what is being attacked. Own tissue means autoimmunity.",
+    "options": [
+     "Right: the target is the body’s own healthy tissue.",
+     "That would be a missing or weak defense. Chen’s response is strong but misdirected.",
+     "In an allergy the target is a harmless thing from outside.",
+     "Memory is a faster response to something met before."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-13",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that weakens immune responses would be risky for one pair and might help the other pair. Which pair might it help?",
+   "stimulus": "immune-system-overview-s3",
+   "options": [
+    "Ada and Ben",
+    "Chen and Dee",
+    "Ada and Dee",
+    "Ben and Chen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Too little response and a wrongly aimed response need opposite treatment. Any such drug also raises the risk of infection.",
+    "options": [
+     "Both already have too little defense. Less would make infections worse.",
+     "Right: both have a response aimed at something that should be left alone.",
+     "Ada lacks defenders, so she would be harmed.",
+     "Ben already lacks adaptive immunity."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-14",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A splinter carries bacteria into the skin for the first time. Put the events in order.",
+   "options": [
+    "The splinter breaks the skin barrier",
+    "Defender cells already in the tissue detect the bacteria",
+    "More general defenders arrive from the blood",
+    "Cells that fit this bacterium multiply",
+    "Some matching cells remain after recovery"
+   ],
+   "why": {
+    "correct": "Barrier, then innate defenses in minutes to hours, then adaptive defenses in days, then memory."
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-15",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Fast and general first, slow and exact second."
+   },
+   "specific": {
+    "frame": "Innate immunity acts within ___. On a first meeting, adaptive immunity takes ___, and it alone builds long-lasting, specific ___.",
+    "slots": {
+     "a": {
+      "label": "Innate time",
+      "options": [
+       "minutes to hours",
+       "one to two weeks",
+       "several months"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the time a first adaptive response needs.",
+       "2": "Innate defenses are already in place and act at once."
+      }
+     },
+     "b": {
+      "label": "Adaptive time",
+      "options": [
+       "days",
+       "seconds",
+       "years"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The matching cells are rare and must multiply first.",
+       "2": "A first response is usually well under way within one to two weeks."
+      }
+     },
+     "c": {
+      "label": "What it leaves",
+      "options": [
+       "memory",
+       "barriers",
+       "microbes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Skin and mucus are there before any infection.",
+       "2": "Clearing microbes is the goal."
+      }
+     }
+    },
+    "model": "Innate immunity acts within minutes to hours. Adaptive immunity takes days the first time and builds specific memory."
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-16",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the two systems are right? Select all that apply.",
+   "options": [
+    "Adaptive responses usually need signals from innate cells to start",
+    "Innate immunity is an old system that adaptive immunity replaces after birth",
+    "Adaptive cells can direct innate cells to work harder",
+    "Innate immunity lacks any way of recognizing microbes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They are two halves of one system, and each calls on the other.",
+    "options": [
+     "Right: innate cells detect the danger and wake the adaptive cells.",
+     "Both work together for life.",
+     "Right: help flows both ways.",
+     "It recognizes features that many microbes share."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-system-overview-17",
+   "unit": "immune-overview",
+   "topic": "immune-system-overview",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an example of immunological memory? Select all that apply.",
+   "options": [
+    "Skin heals faster when a cut is kept clean",
+    "A fever comes on within hours of a new infection",
+    "Mucus traps dust and microbes in the nose",
+    "A person who had measles as a child does not catch it again as an adult"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Memory needs an earlier meeting with the same target.",
+    "options": [
+     "That is repair with fewer microbes in the way.",
+     "That is an early general reaction.",
+     "A barrier works the same way each time.",
+     "Right: matching cells from the first infection stop the virus early."
+    ]
+   }
+  }
+ ]
+}

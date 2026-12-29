@@ -2872,6 +2872,87 @@
    "dependsOn": [
     "gene-segment"
    ]
+  },
+  {
+   "id": "vdj-recombination",
+   "term": "V(D)J recombination",
+   "aliases": [
+    "V(D)J joining"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "gene-rearrangement"
+   ]
+  },
+  {
+   "id": "rag-recombinase",
+   "term": "RAG recombinase",
+   "aliases": [
+    "RAG",
+    "RAG1",
+    "RAG2",
+    "RAG1 and RAG2"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "vdj-recombination"
+   ]
+  },
+  {
+   "id": "recombination-signal-sequence",
+   "term": "recombination signal sequence",
+   "aliases": [
+    "recombination signal",
+    "RSS"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "gene-segment"
+   ]
+  },
+  {
+   "id": "twelve-twenty-three-rule",
+   "term": "12/23 rule",
+   "aliases": [
+    "12/23"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "recombination-signal-sequence"
+   ]
+  },
+  {
+   "id": "coding-joint",
+   "term": "coding joint",
+   "aliases": [
+    "coding end"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "vdj-recombination"
+   ]
+  },
+  {
+   "id": "signal-joint",
+   "term": "signal joint",
+   "aliases": [
+    "signal end",
+    "excision circle"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": [
+    "vdj-recombination"
+   ]
+  },
+  {
+   "id": "nonhomologous-end-joining",
+   "term": "nonhomologous end joining",
+   "aliases": [
+    "non-homologous end joining",
+    "NHEJ"
+   ],
+   "taughtIn": "rag-recombination",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
