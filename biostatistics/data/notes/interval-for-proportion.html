@@ -1,0 +1,61 @@
+<p>A clinic pulls 240 patient records at random. In 84 of them there is no flu vaccine this season (invented data). So 35% of the sample went without. What can you say about <i>all</i> the patients of the clinic?</p>
+
+<h2>The standard interval</h2>
+<p>You have the pieces already. The point estimate is $\hat{p}$. Its standard error comes from the topic on standard errors. By the central limit theorem, $\hat{p}$ is close to normal in a large sample, so the multiplier is <i>z</i>*:</p>
+<p>$$\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}$$</p>
+<p>This is the interval in most first courses. Its other names are <b>Wald interval</b> and one-proportion z-interval. There is no <i>t</i> here. The spread of zeros and ones follows from the proportion itself, so there is no separate <i>s</i> to worry about.</p>
+<div class="worked">
+<p><b>Worked problem: the flu vaccine.</b> Find and interpret the 95% interval.</p>
+<p><b>1. Check.</b> A random sample. 84 successes and 156 failures, both at least 10.</p>
+<p><b>2. Estimate.</b> $\hat{p} = \frac{84}{240} = 0.35$.</p>
+<p><b>3. Standard error.</b> $\sqrt{\frac{0.35 \times 0.65}{240}} = 0.0308$.</p>
+<p><b>4. Margin.</b> $1.96 \times 0.0308 = 0.060$.</p>
+<p><b>5. Interval.</b> 0.29 to 0.41.</p>
+<p><b>6. Interpret.</b> We are 95% confident that between 29% and 41% of all patients of this clinic have no flu vaccine this season.</p>
+</div>
+<p>"Success" is just the outcome that you count. It can be something bad.</p>
+
+<h2>When the standard interval fails</h2>
+<p>A rescue center checks 25 pelicans, and 2 have swallowed a fishing hook. The formula gives $0.08 \pm 0.106$, so −0.03 to 0.19. A negative proportion is impossible.</p>
+<p>The deeper problem is not visible in one interval. With few successes the standard interval is often too short, and it misses far more than 5% of the time.</p>
+<figure id="fig-coverage" data-fig="proportion-interval-coverage"><figcaption>Worked out exactly for samples of 30. If the true proportion is 0.1, the standard "95%" interval succeeds just 81% of the time. The dashed line is 95%.</figcaption></figure>
+<p>That is why you check for at least 10 successes and 10 failures. Some classes ask for 5 of each. More is better.</p>
+
+<h2>Better intervals for small counts</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>Idea</th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><th>Plus four</th><td>add 2 successes and 2 failures, then use the standard formula</td><td>easy by hand, made for 95%</td></tr>
+<tr><th>Wilson</th><td>puts the unknown <i>p</i>, not $\hat{p}$, in the standard error</td><td>a good choice at any sample size, done by a program</td></tr>
+<tr><th>Exact (Clopper-Pearson)</th><td>uses the binomial distribution, no normal curve</td><td>succeeds at least 95% of the time, so it is often a little wide</td></tr>
+</tbody>
+</table>
+<p>The <b>plus four interval</b> is close to one named after Agresti and Coull, and many people use the names for the same thing. The <b>Wilson interval</b> and the <b>exact binomial interval</b> are usually left to software.</p>
+<div class="worked">
+<p><b>Worked problem: the pelicans, plus four.</b> 2 of 25 have a hook. Find the 95% interval.</p>
+<p><b>1. Add.</b> 4 successes in 29 birds.</p>
+<p><b>2. New center.</b> $\frac{4}{29} = 0.138$.</p>
+<p><b>3. Standard error.</b> $\sqrt{\frac{0.138 \times 0.862}{29}} = 0.0640$.</p>
+<p><b>4. Interval.</b> $0.138 \pm 1.96 \times 0.0640$ gives 0.01 to 0.26.</p>
+<p><b>5. Report.</b> 2 of 25 pelicans (8%) had a hook, 95% interval 1% to 26% (plus four method). The point estimate that you report is still $\frac{2}{25}$.</p>
+</div>
+<figure id="fig-methods" data-fig="proportion-interval-methods"><figcaption>The dashed line is the sample proportion. The three better methods agree closely, and they are not symmetric around it.</figcaption></figure>
+
+<h2>When nothing happened</h2>
+<p>A new medicine is given to 60 people, and nobody has a serious reaction. The standard interval is 0 ± 0, which claims perfect knowledge. Ask instead: how large could the true rate be, with zero cases still being believable? If the rate were <i>p</i>, the chance of no case in <i>n</i> people would be $(1 - p)^n$. That chance is 5% when <i>p</i> is about $\frac{3}{n}$.</p>
+<p>This is the <b>rule of three</b>: with zero events in <i>n</i> independent trials, you can be about 95% confident that the true rate is below $\frac{3}{n}$. For 60 people that is $\frac{3}{60} = 5\%$. "No reactions in 60 people" still allows 1 in 20. The rule is good for <i>n</i> above 30 or so.</p>
+
+<h2>Three practical points</h2>
+<ul>
+<li><b>The size of the population is not in the formula.</b> A sample of 1,000 serves a city as well as a country. The finite population correction matters just when you sample a large share.</li>
+<li><b>Percent and percentage points.</b> "35% ± 6%" means 29% to 41%. Those are 6 percentage points, not 6% of 35%.</li>
+<li><b>Clusters.</b> If you check 10 leaves on each of 20 plants, leaves from one plant are alike. The formula with $n = 200$ gives an interval that is too short.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using a <i>t</i> multiplier.</b> For proportions, use <i>z</i>*.</li>
+<li><b>Checking just the successes.</b> 93 of 100 has too few failures.</li>
+<li><b>Putting percents into the formula.</b> Use 0.35, not 35.</li>
+<li><b>Forgetting to change <i>n</i> in the plus four method.</b> The sample grows by 4.</li>
+</ul>

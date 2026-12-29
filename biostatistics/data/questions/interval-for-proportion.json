@@ -1,0 +1,834 @@
+{
+ "stimuli": {
+  "interval-for-proportion-s1": {
+   "kind": "quantitative",
+   "title": "Geckos with a regrown tail",
+   "text": "A gecko can drop its tail to escape and then grow a new one, which looks different. In a random sample of 150 geckos from an island, 60 have a regrown tail.",
+   "invented": true,
+   "table": {
+    "caption": "Tails of 150 geckos (invented data for practice)",
+    "cols": [
+     "Tail",
+     "Geckos"
+    ],
+    "rows": [
+     [
+      "Regrown",
+      "60"
+     ],
+     [
+      "Original",
+      "90"
+     ]
+    ]
+   }
+  },
+  "interval-for-proportion-s2": {
+   "kind": "quantitative",
+   "title": "A rash after an injection",
+   "text": "In a first study of a new injection, 2 of 30 patients get a rash.",
+   "invented": true,
+   "table": {
+    "caption": "Rash after a new injection (invented data for practice)",
+    "cols": [
+     "Outcome",
+     "Patients"
+    ],
+    "rows": [
+     [
+      "Rash",
+      "2"
+     ],
+     [
+      "No rash",
+      "28"
+     ]
+    ]
+   }
+  },
+  "interval-for-proportion-s3": {
+   "kind": "quantitative",
+   "title": "Lost tags, four methods",
+   "text": "Of 40 tagged turtles seen again after a year, 3 have lost the tag. A program prints 95% intervals from four methods for the proportion of lost tags.",
+   "invented": true,
+   "table": {
+    "caption": "Program output for 3 of 40 (invented data for practice)",
+    "cols": [
+     "Method",
+     "Lower",
+     "Upper"
+    ],
+    "rows": [
+     [
+      "W",
+      "−0.007",
+      "0.157"
+     ],
+     [
+      "X",
+      "0.020",
+      "0.207"
+     ],
+     [
+      "Y",
+      "0.026",
+      "0.199"
+     ],
+     [
+      "Z",
+      "0.016",
+      "0.204"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-interval-for-proportion-1",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the standard 95% interval for a proportion, what is multiplied by 1.96?",
+   "options": [
+    "The sample proportion",
+    "The standard deviation of the sample",
+    "The standard error",
+    "The number of successes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pattern never changes: estimate ± multiplier × standard error.",
+    "options": [
+     "That is the center of the interval.",
+     "A proportion needs no separate standard deviation.",
+     "Right: $\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$.",
+     "Counts go into the sample proportion, not into the margin."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-2",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the margin of error of the 95% confidence interval for the proportion with a regrown tail? Give at least three decimal places.",
+   "stimulus": "interval-for-proportion-s1",
+   "why": {
+    "correct": "$\\hat{p} = \\frac{60}{150} = 0.40$. The standard error is $\\sqrt{\\frac{0.40 \\times 0.60}{150}} = 0.040$, and $1.96 \\times 0.040 = 0.078$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1prop",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        150
+       ]
+      },
+      150,
+      0.95
+     ],
+     "pick": "me"
+    },
+    "prob": true,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.4,
+            0.6
+           ]
+          },
+          150
+         ]
+        }
+       ]
+      },
+      "why": "That is the standard error. Multiply it by 1.96."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.4,
+            0.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the sample size, 150, inside the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-3",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the lower end of the <i>99%</i> confidence interval?",
+   "stimulus": "interval-for-proportion-s1",
+   "why": {
+    "correct": "For 99% the multiplier is 2.576: $0.40 - 2.576 \\times 0.040 = 0.297$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1prop",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        150
+       ]
+      },
+      150,
+      0.99
+     ],
+     "pick": "lo"
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ci1prop",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          150
+         ]
+        },
+        150,
+        0.95
+       ],
+       "pick": "lo"
+      },
+      "why": "That is the lower end at 95%."
+     },
+     {
+      "from": {
+       "fn": "ci1prop",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          150
+         ]
+        },
+        150,
+        0.99
+       ],
+       "pick": "hi"
+      },
+      "why": "That is the upper end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-4",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 95% interval is 0.32 to 0.48. Which statement does it support?",
+   "stimulus": "interval-for-proportion-s1",
+   "options": [
+    "Fewer than half of the geckos on the island have a regrown tail",
+    "At least 40% of the geckos on the island have a regrown tail",
+    "Each gecko has a chance of 32% to 48% to lose its tail this year",
+    "95% of the geckos have regrown between 32% and 48% of the tail"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say what the proportion is a proportion <i>of</i>.",
+    "options": [
+     "Right: every plausible value lies below 0.50.",
+     "0.40 is the point estimate. Values down to 0.32 are plausible too.",
+     "The interval is about how many have a regrown tail now, not about the risk in a year.",
+     "The interval is about the proportion of geckos, not about pieces of a tail."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-5",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 2,500 geckos live on the island. According to the 95% interval (0.32 to 0.48), what is the largest plausible number with a regrown tail?",
+   "stimulus": "interval-for-proportion-s1",
+   "why": {
+    "correct": "Multiply the upper end by the population: $0.48 \\times 2500 = 1200$ geckos. The interval in animals is 800 to 1,200."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2500,
+      0.48
+     ]
+    },
+    "prob": false,
+    "tol": 12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.4
+       ]
+      },
+      "why": "That uses the point estimate. The question asks for the upper end."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.48
+       ]
+      },
+      "why": "That is a number out of the sample. Use the 2,500 geckos on the island."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-6",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Work out the <i>standard</i> 95% interval, even though it is not suitable here. Write the setup for its lower end. Then give the value.",
+   "stimulus": "interval-for-proportion-s2",
+   "why": {
+    "correct": "$0.0667 - 1.96 \\times 0.0455 = -0.023$. A proportion below 0 makes no sense, so the formula has broken down."
+   },
+   "setup": {
+    "answer": "2/30-1.96*sqrt((2/30)*(28/30)/30)",
+    "mistakes": [
+     {
+      "expr": "2/30-1.96*(2/30)*(28/30)/30",
+      "why": "The square root is missing from the standard error."
+     },
+     {
+      "expr": "2/30+1.96*sqrt((2/30)*(28/30)/30)",
+      "why": "That is the upper end."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         30
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.96,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "div",
+                "args": [
+                 2,
+                 30
+                ]
+               },
+               {
+                "fn": "div",
+                "args": [
+                 28,
+                 30
+                ]
+               }
+              ]
+             },
+             30
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.0015
+    }
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-7",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What went wrong with the standard interval?",
+   "stimulus": "interval-for-proportion-s2",
+   "options": [
+    "The patients were not drawn at random, so it fails",
+    "With 2 cases, $\\hat{p}$ is not close to normal",
+    "With 30 patients, <i>t</i>* should be used, not 1.96",
+    "With a rare event, a higher level is needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count successes and failures before you use the formula.",
+    "options": [
+     "That would be a different problem. It would not make the lower end negative.",
+     "Right: the normal curve needs about 10 successes and 10 failures.",
+     "For proportions the usual methods use <i>z</i>. A larger multiplier would push the end even lower.",
+     "A higher level also makes the interval wider and the lower end lower."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-8",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use the plus four method: add 2 patients with a rash and 2 without. What is the <i>upper</i> end of the 95% interval now?",
+   "stimulus": "interval-for-proportion-s2",
+   "why": {
+    "correct": "The new center is $\\frac{2 + 2}{30 + 4} = 0.118$. The standard error is $\\sqrt{\\frac{0.118 \\times 0.882}{34}} = 0.0553$. So the upper end is $0.118 + 1.96 \\times 0.0553 = 0.226$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1prop",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4,
+        34
+       ]
+      },
+      34,
+      0.95
+     ],
+     "pick": "hi"
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ci1prop",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          30
+         ]
+        },
+        30,
+        0.95
+       ],
+       "pick": "hi"
+      },
+      "why": "That is the standard interval, without the four extra patients."
+     },
+     {
+      "from": {
+       "fn": "ci1prop",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          30
+         ]
+        },
+        30,
+        0.95
+       ],
+       "pick": "hi"
+      },
+      "why": "Four patients were added in total, so the sample size becomes 34."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-9",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which method is the standard (Wald) interval?",
+   "stimulus": "interval-for-proportion-s3",
+   "options": [
+    "W",
+    "X",
+    "Y",
+    "Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The standard interval is centered on the sample proportion. The other three shift the center toward 0.5.",
+    "options": [
+     "Right: its middle is $\\frac{3}{40} = 0.075$, and just this method can run below 0.",
+     "Its middle is 0.114, which is $\\frac{5}{44}$: plus four.",
+     "Its middle is 0.112, not 0.075.",
+     "Its middle is 0.110, not 0.075."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-10",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the turtle report use?",
+   "stimulus": "interval-for-proportion-s3",
+   "options": [
+    "Method W, since most readers know the formula",
+    "Method Y, since it is the narrowest of X, Y and Z",
+    "The average of the four lower and four upper ends",
+    "X, Y or Z, with the name of the method"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose the method before you see the results, and name it.",
+    "options": [
+     "With 3 lost tags the formula is unreliable, however well known it is.",
+     "Choose the method for its reliability, not for the width that it happens to give.",
+     "An average that includes a bad method has no known success rate.",
+     "Right: all three work with small counts. The reader should know which one it was."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-11",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Of the next 40 turtles, <i>none</i> has lost its tag. By the rule of three, below what value is the true proportion, with about 95% confidence?",
+   "stimulus": "interval-for-proportion-s3",
+   "why": {
+    "correct": "$\\frac{3}{40} = 0.075$. Zero lost tags does not mean zero risk."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      40
+     ]
+    },
+    "prob": true,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        40
+       ]
+      },
+      "why": "The rule uses 3 on top, not 1."
+     },
+     {
+      "value": 0,
+      "why": "0 is the sample proportion. The true one may be larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-12",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which random samples is the standard interval reasonable, by the rule of at least 10 successes and 10 failures? Select all that apply.",
+   "options": [
+    "4 of 200 ticks carry a germ",
+    "15 of 60 owls have a full stomach",
+    "93 of 100 seeds sprout",
+    "9 of 18 plants flower"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Check both counts. A proportion near 1 is as hard as one near 0.",
+    "options": [
+     "There are just 4 successes.",
+     "Right: 15 successes and 45 failures.",
+     "There are just 7 failures.",
+     "There are 9 of each, just short of the rule."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-13",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A survey of 500 people has a margin of error of 0.040. What would it be with 2,000 people and the same sample proportion?",
+   "why": {
+    "correct": "4 times the people halves the standard error: $\\frac{0.040}{2} = 0.020$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.04,
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "You divided by 4. The margin falls with the square root of <i>n</i>."
+     },
+     {
+      "value": 0.08,
+      "why": "More people make the margin smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-14",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two random samples of 1,000 adults are drawn, one in a city of 90,000 and one in a country of 60 million. Both have a sample proportion of 0.30. How do the margins of error compare?",
+   "options": [
+    "The country has a far larger margin, since its sample is a tiny share",
+    "The city has a larger margin, since it has fewer people to choose from",
+    "They are practically the same",
+    "There is no way to compare them, since the populations differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What counts is the size of the sample, not its share of the population.",
+    "options": [
+     "The share hardly matters as long as it is small.",
+     "The size of the population is not in the formula.",
+     "Right: the margin depends on <i>n</i> and on the proportion.",
+     "The formula gives the same answer, 0.028, for both."
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-15",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper reports \"35% (95% CI 29% to 41%)\", from the standard formula. What was the standard error, as a proportion?",
+   "why": {
+    "correct": "Half of the width is 6 percentage points, or 0.06. Then $\\frac{0.06}{1.96} = 0.031$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      {
+       "fn": "zCrit",
+       "args": [
+        0.95
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "value": 0.06,
+      "why": "That is the margin of error. Divide it by 1.96."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        }
+       ]
+      },
+      "why": "Use half of the width: the interval reaches 1.96 standard errors to each side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-16",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the standard interval.",
+   "why": {
+    "correct": "A tiny margin at a proportion near 0 is one sign that the formula is failing."
+   },
+   "specific": {
+    "frame": "For a given sample size, the margin of error is largest when the sample proportion is near ___. The interval should not be used when there are ___ successes or failures.",
+    "slots": {
+     "a": {
+      "label": "Proportion",
+      "options": [
+       "0.5",
+       "0",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then $\\hat{p}(1 - \\hat{p})$ is close to 0, and so is the margin.",
+       "2": "Then $1 - \\hat{p}$ is close to 0, and so is the margin."
+      }
+     },
+     "b": {
+      "label": "Counts",
+      "options": [
+       "very few",
+       "more than 10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is when it works well."
+      }
+     }
+    },
+    "model": "For a given sample size, the margin of error is largest when the sample proportion is near 0.5. The interval should not be used when there are very few successes or failures."
+   }
+  },
+  {
+   "id": "bst-interval-for-proportion-17",
+   "unit": "estimation",
+   "topic": "interval-for-proportion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company wants to be able to say, with about 95% confidence, that a serious reaction hits fewer than 1 in 100 patients. If no reaction occurs, how many patients does it have to test? Use the rule of three.",
+   "why": {
+    "correct": "$\\frac{3}{n} = 0.01$ gives $n = 300$ patients, all without a serious reaction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "With 100 patients and no reaction, the limit is $\\frac{3}{100}$, or 3%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.01
+       ]
+      },
+      "why": "You multiplied. Solve $\\frac{3}{n} = 0.01$ for <i>n</i>."
+     }
+    ]
+   }
+  }
+ ]
+}
