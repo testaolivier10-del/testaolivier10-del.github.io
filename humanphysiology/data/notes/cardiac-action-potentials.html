@@ -1,0 +1,64 @@
+<p>Take a heart out of the body, keep it warm and supplied with oxygen, and it goes on beating. No nerve tells it to. Two kinds of cell make this work. A small number of <b>pacemaker cells</b> make the rhythm. The rest, about 99%, are muscle cells that wait for the signal and pull.</p>
+
+<h2>Muscle cells joined into one sheet</h2>
+<p>Heart muscle cells are short, branched and striped like skeletal muscle, with the same filaments and sarcomeres. They meet end to end at an <b>intercalated disc</b>. Each disc has strong anchors, so the cells do not pull apart, and many gap junctions, so positive ions flow straight from a firing cell into its neighbor. One cell fires and the wave spreads through the whole chamber. There are no motor units to choose from: every cell joins in on every beat.</p>
+
+<h2>Two action potentials</h2>
+<figure id="fig-traces" data-fig="cardiac-action-potentials-traces"><figcaption>The time scales differ: the bar is 100 ms on the left and 500 ms on the right.</figcaption></figure>
+<p><b>The muscle cell</b> rests at about −90 mV, held there by open potassium channels. Then:</p>
+<ul>
+<li><b>Phase 0.</b> Current from a neighbor brings it to threshold. Fast sodium channels open and the voltage shoots past 0.</li>
+<li><b>Phase 1.</b> Sodium channels inactivate and a little potassium leaves.</li>
+<li><b>Phase 2, the plateau phase.</b> <b>L-type calcium channels</b> let calcium in while potassium leaves. The two nearly cancel, so the voltage hangs near 0 mV for about 200 ms.</li>
+<li><b>Phase 3.</b> Calcium channels close, more potassium channels open, and the cell repolarizes.</li>
+<li><b>Phase 4.</b> Steady rest until the next signal.</li>
+</ul>
+<p><b>The pacemaker cell</b> has no steady rest. After each beat it reaches about −60 mV. That negative voltage opens HCN channels, which let sodium leak in. Because channels that open when a cell becomes <i>more</i> negative seemed odd, this is called the <b>funny current</b>. Potassium channels are closing at the same time, and calcium channels join in near the end. The slow climb is the <b>pacemaker potential</b>. At about −40 mV, L-type calcium channels open and make the upstroke. Potassium leaving brings the voltage back down, and the drift starts again.</p>
+<table class="compare">
+<thead><tr><th></th><th>Ventricular muscle cell</th><th>Pacemaker cell</th></tr></thead>
+<tbody>
+<tr><th>Between beats</th><td>Flat, about −90 mV</td><td>Drifts up from about −60 mV</td></tr>
+<tr><th>Upstroke</th><td>Sodium, very fast</td><td>Calcium, slower</td></tr>
+<tr><th>Plateau</th><td>Long</td><td>None</td></tr>
+<tr><th>Job</th><td>Pull</td><td>Set the rate</td></tr>
+</tbody>
+</table>
+
+<h2>What sets the heart rate</h2>
+<p>The <b>sinoatrial (SA) node</b>, in the wall of the right atrium, drifts fastest, so it fires first and resets everything downstream. Other cells could take over, at a slower rate, if it failed. The time between beats depends on how far the voltage must climb and how steep the climb is.</p>
+<div class="worked">
+<p><b>Worked problem: rate from the drift.</b> A node cell drifts from −60 to −42 mV at 36 mV per second. Its action potential lasts 180 ms. What is the rate?</p>
+<p><b>1. Distance.</b> −42 − (−60) = 18 mV.</p>
+<p><b>2. Time to climb.</b> 18/36 = 0.50 s = 500 ms.</p>
+<p><b>3. Full cycle.</b> 500 + 180 = 680 ms.</p>
+<p><b>4. Rate.</b> 60,000/680 = 88 beats/min.</p>
+</div>
+<p>Nerves change the drift. Norepinephrine acts on β1 receptors and raises cAMP, so HCN and calcium channels open more easily and the climb is steeper. Acetylcholine acts on M2 receptors. It opens potassium channels, so the cell starts from a more negative voltage, and it lowers cAMP, so the climb is flatter. With both nerves blocked, a young adult's heart runs at about 100 beats/min. A resting rate near 70 therefore means that acetylcholine is winning at rest.</p>
+
+<h2>From voltage to force</h2>
+<p>In skeletal muscle a voltage sensor pulls the calcium store open. In the heart, calcium itself is the messenger.</p>
+<figure id="fig-cicr" data-fig="cardiac-action-potentials-cicr"><figcaption>P is the pump on the store (SERCA). X is the exchanger that swaps calcium for sodium.</figcaption></figure>
+<ol>
+<li>L-type channels in the T-tubules let in a little calcium during the plateau.</li>
+<li>It binds ryanodine receptors on the sarcoplasmic reticulum (SR), and the SR releases much more. This is <b>calcium-induced calcium release</b>.</li>
+<li>Calcium binds troponin, the cross-bridges cycle and the cell shortens.</li>
+<li>To relax, a pump called SERCA returns most of the calcium to the SR. An exchanger in the surface membrane sends the rest out, one calcium for three sodium.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: keeping the calcium in balance.</b> In each beat, 80 units of calcium reach the filaments. SERCA takes back 60. How much must have entered from outside, if the cell is in steady state?</p>
+<p><b>1. Find what leaves the cell.</b> 80 − 60 = 20 units go out through the exchanger.</p>
+<p><b>2. Use mass balance.</b> In steady state, in equals out, so 20 units came in through L-type channels.</p>
+<p><b>3. Check the store.</b> It gave 60 and got 60 back.</p>
+<p><b>4. Push it.</b> If more calcium enters on each beat, SERCA loads more into the store, and later beats release more. That is one way the heart gets stronger.</p>
+</div>
+
+<h2>Why the heart cannot cramp</h2>
+<p>A skeletal muscle fiber is ready to fire again after a few milliseconds, long before its twitch ends, so twitches add up. In a ventricular cell the plateau keeps sodium channels inactivated for 200 ms or more. By the time the cell can fire again, it has mostly relaxed. The heart cannot hold a fused contraction, which is just as well: a pump that never relaxes never fills.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving node cells a sodium upstroke.</b> Their upstroke is calcium. Sodium helps with the drift.</li>
+<li><b>Saying the plateau has no current.</b> Two currents flow and cancel.</li>
+<li><b>Forgetting the action potential when you find a rate.</b> The cycle is the drift plus the action potential.</li>
+<li><b>Saying nerves start the beat.</b> They only change its rate and strength.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "cardiac-action-potentials",
+ "hook": "A heart taken out of the body for a transplant can keep beating in a dish, with no nerve and no brain. The beat is made in a small patch of cells whose voltage refuses to sit still.",
+ "prereq": [
+  {
+   "q": "What makes a voltage-gated sodium channel ready to open again after it has inactivated?",
+   "options": [
+    "The membrane becoming negative again",
+    "The membrane staying positive",
+    "More sodium inside the cell"
+   ],
+   "correct": 0,
+   "why": "The channel resets only after the voltage returns to a negative level.",
+   "review": "voltage-gated-channels"
+  },
+  {
+   "q": "In skeletal muscle, what lets calcium out of the sarcoplasmic reticulum?",
+   "options": [
+    "A voltage sensor in the T-tubule pulls the release channel open",
+    "Calcium that has come in from outside the cell",
+    "Myosin heads that push on the store"
+   ],
+   "correct": 0,
+   "why": "In skeletal muscle the link is mechanical. Heart muscle does it in another way.",
+   "review": "excitation-contraction-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "cardiac-action-potentials-traces",
+  "caption": "The cell on the left waits for a signal. The cell on the right makes its own."
+ },
+ "chain": [
+  {
+   "cause": "A pacemaker cell repolarizes to about −60 mV",
+   "effect": "HCN channels open and the voltage drifts up"
+  },
+  {
+   "cause": "The drift reaches threshold",
+   "effect": "calcium channels open and the cell fires"
+  },
+  {
+   "cause": "Current spreads through gap junctions",
+   "effect": "each muscle cell fires a long action potential"
+  },
+  {
+   "cause": "Calcium enters in the plateau",
+   "effect": "the store releases more, and the cell contracts"
+  }
+ ],
+ "ideas": [
+  "Pacemaker cells have no steady rest. The slope of the drift sets the rate.",
+  "<b>Muscle cell:</b> phase 0 sodium in, phase 2 calcium in and potassium out, phase 3 potassium out.",
+  "<b>Calcium-induced calcium release:</b> trigger from outside, most of the calcium from the store.",
+  "The refractory period is nearly as long as the twitch, so heart muscle cannot hold a fused contraction.",
+  "Norepinephrine makes the drift steeper. Acetylcholine makes it flatter and starts it lower."
+ ],
+ "misconception": {
+  "wrong": "The brain sends the signal for each heartbeat.",
+  "right": "The heart makes its own beat in the sinoatrial node. Nerves only speed it up or slow it down."
+ },
+ "check": [
+  "hph-cardiac-action-potentials-2",
+  "hph-cardiac-action-potentials-3",
+  "hph-cardiac-action-potentials-5",
+  "hph-cardiac-action-potentials-6",
+  "hph-cardiac-action-potentials-8",
+  "hph-cardiac-action-potentials-9",
+  "hph-cardiac-action-potentials-12",
+  "hph-cardiac-action-potentials-14"
+ ],
+ "summary": "The sinoatrial node drifts to threshold again and again, and its slope sets the heart rate. The signal passes through gap junctions to muscle cells, whose long plateau lets calcium in. That calcium opens the store, and the cell contracts. The long refractory period makes sure that the heart relaxes and refills between beats."
+}
