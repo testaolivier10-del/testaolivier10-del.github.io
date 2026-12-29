@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "cancer-genes-s1": {
+   "kind": "quantitative",
+   "title": "What went wrong in four tumors?",
+   "text": "A lab compares tumor cells with healthy cells of the same patients (invented). For each tumor it reports one changed gene.",
+   "invented": true,
+   "table": {
+    "caption": "One changed gene in each tumor (invented data for practice)",
+    "cols": [
+     "Tumor",
+     "Change",
+     "Copies changed",
+     "Protein in the tumor"
+    ],
+    "rows": [
+     [
+      "1",
+      "Missense mutation in gene G",
+      "one of two",
+      "always active"
+     ],
+     [
+      "2",
+      "Nonsense mutations in gene H",
+      "both",
+      "none"
+     ],
+     [
+      "3",
+      "Gene K moved next to a strong enhancer",
+      "one of two",
+      "30 times the usual amount"
+     ],
+     [
+      "4",
+      "Methyl groups on the promoter of gene L",
+      "both",
+      "none"
+     ]
+    ]
+   }
+  },
+  "cancer-genes-s2": {
+   "kind": "quantitative",
+   "title": "One good copy or two?",
+   "text": "Tumor suppressor gene T has two copies in each cell. In a certain tissue the chance that a given copy is lost by mutation during a lifetime is 1 in 1,000,000 per cell. The tissue has 20 million cells. Person M was born with two good copies. Person N inherited one lost copy, so each cell has a single good one.",
+   "invented": true,
+   "table": {
+    "caption": "Two people (invented data for practice)",
+    "cols": [
+     "Person",
+     "Good copies of gene T in each cell at birth"
+    ],
+    "rows": [
+     [
+      "M",
+      "2"
+     ],
+     [
+      "N",
+      "1"
+     ]
+    ]
+   }
+  },
+  "cancer-genes-s3": {
+   "kind": "quantitative",
+   "title": "Why do so few elephants die of cancer?",
+   "text": "An elephant has far more cells than a person, yet it seldom gets cancer. Researchers damaged the DNA of white blood cells with radiation and counted how many went into apoptosis. People with Li-Fraumeni syndrome inherit one copy of the gene for p53 that does not work.",
+   "source": "Abegglen and others, JAMA, 2015, rounded",
+   "table": {
+    "caption": "Apoptosis after DNA damage",
+    "cols": [
+     "Cells from",
+     "Copies of the p53 gene that can work",
+     "Cells that died by apoptosis"
+    ],
+    "rows": [
+     [
+      "Elephants (African and Asian)",
+      "dozens (many are shortened)",
+      "14.6%"
+     ],
+     [
+      "People",
+      "2",
+      "7.2%"
+     ],
+     [
+      "People with Li-Fraumeni syndrome",
+      "1",
+      "2.7%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-cancer-genes-1",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of a tumor suppressor gene in a healthy cell?",
+   "options": [
+    "It pushes the cell to divide at any time",
+    "It makes tumors shrink after they have formed",
+    "It slows division or helps to repair DNA",
+    "It carries signals for growth into the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two kinds of genes matter most. Proto-oncogenes are like a gas pedal, and tumor suppressors are like brakes.",
+    "options": [
+     "An oncogene does this.",
+     "The name is misleading. The gene works in healthy cells and helps to keep tumors from forming.",
+     "Right: some of these genes stop the cell cycle, some repair DNA, and some start apoptosis.",
+     "That is the job of many proto-oncogenes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-2",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which genes act as oncogenes in these tumors?",
+   "stimulus": "cancer-genes-s1",
+   "options": [
+    "G and H",
+    "G and K",
+    "H and L",
+    "K and L"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gain of function in one copy points to an oncogene. Loss of function in both copies points to a tumor suppressor gene.",
+    "options": [
+     "H makes no protein at all. That is a loss.",
+     "Right: one protein is too active, and the other is made in too large an amount. One changed copy is enough for that.",
+     "Both of these are lost. They look like tumor suppressor genes.",
+     "L is silent in both copies."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-3",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In tumor 4 the bases of gene L are the same as in healthy cells. Why can this still help to cause cancer?",
+   "stimulus": "cancer-genes-s1",
+   "options": [
+    "The gene is silent, so its protein is missing",
+    "The methyl groups are copied into the protein and harm it",
+    "The methyl groups change the reading frame of the gene",
+    "The gene is active and pushes the cell to divide more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So epigenetic changes can play the same part as mutations. Daughter cells inherit them too.",
+    "options": [
+     "Right: for the cell it makes no difference whether a gene is broken or packed away.",
+     "No protein is made, and methyl groups on DNA are not copied into RNA.",
+     "They sit on the bases and do not add or remove any.",
+     "The table says that there is no protein."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-4",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new medicine blocks the active site of one certain protein. In which tumor could it help directly?",
+   "stimulus": "cancer-genes-s1",
+   "options": [
+    "Tumor 2, by blocking the protein of gene H",
+    "Tumor 4, by blocking the protein of gene L",
+    "Tumors 2 and 4, since both copies are changed",
+    "Tumor 1, by blocking the protein of gene G"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is easier to block something that is too active than to replace something that is missing. For this reason many of the newer medicines aim at the products of oncogenes.",
+    "options": [
+     "There is no such protein in the tumor.",
+     "This protein is missing. Blocking it would change nothing.",
+     "You cannot block what is not there.",
+     "Right: this protein is there, and it is too active."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-5",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In how many cells of this tissue would you expect person N to have no good copy left at the end?",
+   "stimulus": "cancer-genes-s2",
+   "why": {
+    "correct": "Each cell needs one more loss: 20,000,000 × 1/1,000,000 = 20 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20000000,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        1000000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "cells",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2e-05,
+      "why": "That is the number for person M, who needs two losses in one cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-6",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of cells with no good copy that you would expect in person M. The two losses are independent. Then give the number.",
+   "stimulus": "cancer-genes-s2",
+   "why": {
+    "correct": "Both copies must be lost in the same cell: 1/1,000,000 × 1/1,000,000. Times 20 million cells this is 0.00002, or 1 person in 50,000."
+   },
+   "setup": {
+    "answer": "20000000 * (1/1000000) * (1/1000000)",
+    "mistakes": [
+     {
+      "expr": "20000000 * (1/1000000)",
+      "why": "That is enough for person N. Person M needs two losses, so multiply by the chance twice."
+     },
+     {
+      "expr": "20000000 * (1/1000000 + 1/1000000)",
+      "why": "For “this and also that”, multiply the chances. Do not add them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20000000,
+       {
+        "fn": "div",
+        "args": [
+         1,
+         1000000
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         1,
+         1000000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-7",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In families like that of person N, the risk is passed on like a dominant trait. Yet the lost allele is recessive in the cell. How do these two facts fit together?",
+   "stimulus": "cancer-genes-s2",
+   "options": [
+    "The lost allele becomes dominant when the person grows up",
+    "The lost allele is passed on to each child in the family",
+    "With one copy gone at birth, a second loss is likely",
+    "One good copy in a cell is not enough to control division"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What is inherited is a high risk, not cancer itself. Alfred Knudson worked out this two-hit model in 1971 from families with a rare cancer of the eye.",
+    "options": [
+     "Dominance does not change with age.",
+     "Each child gets it with a chance of 1 in 2.",
+     "Right: a cell needs both losses, but with 20 million cells one of them will very probably get the second.",
+     "It is enough. That is why the cells are fine until the second loss."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-8",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more often did elephant cells go into apoptosis than cells of people with two working copies?",
+   "stimulus": "cancer-genes-s3",
+   "why": {
+    "correct": "14.6 ÷ 7.2 = 2.0 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14.6,
+      7.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7.4,
+      "why": "That is the difference. Divide to get “how many times”."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-9",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could more apoptosis lower the risk of cancer?",
+   "stimulus": "cancer-genes-s3",
+   "options": [
+    "Dead cells release oncogenes into the blood",
+    "Damaged cells die and pass on no mutations",
+    "Dying cells repair the DNA of the cells around them",
+    "Apoptosis removes the mutagens from the tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "p53 gives a damaged cell two ways: stop and repair, or die. Elephants seem to choose the second one sooner.",
+    "options": [
+     "That would not protect the animal.",
+     "Right: one cell is a small price. It can be replaced, but a cell with a dangerous mutation can multiply.",
+     "Each cell repairs its own DNA.",
+     "It removes cells, not the causes of damage."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-10",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes beyond these data?",
+   "stimulus": "cancer-genes-s3",
+   "options": [
+    "Elephant cells died more often than human cells after radiation",
+    "Cells with one working copy died less often than cells with two",
+    "More copies of the gene went with more apoptosis in this test",
+    "The extra copies are the reason that elephants rarely get cancer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The data fit the idea and make it more likely. A test would change the number of copies and nothing else.",
+    "options": [
+     "The table shows this: 14.6% against 7.2%.",
+     "The table shows this: 2.7% against 7.2%.",
+     "The three rows follow this order.",
+     "Right: this may be so, but blood cells in a dish do not show it. Elephants differ from us in many other ways."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-11",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ras passes on a growth signal while it holds GTP, and it switches itself off by splitting the GTP. A mutation stops it from splitting GTP. What happens?",
+   "options": [
+    "Ras stays on, and the cell acts as if growth factor were there",
+    "Ras stays off, and the cell no longer responds to growth factor",
+    "Ras is broken down, and the cell divides at the usual rate",
+    "Ras leaves the cell and makes the neighbors divide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One changed copy is enough, because the active protein sends its signal no matter what the other copy does. Mutations in Ras genes are found in about one in five human cancers.",
+    "options": [
+     "Right: the signal goes on without a cause. This turns the gene into an oncogene.",
+     "It has trouble turning off, not turning on.",
+     "The mutation keeps it active. It does not destroy it.",
+     "Ras works inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-12",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the risk of most cancers rise steeply with age?",
+   "options": [
+    "Old cells divide faster than young cells do",
+    "Old cells lose the genes that lead to apoptosis",
+    "Several changes have to come together in one cell",
+    "Oncogenes are switched on at a certain age in each person"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In many cancers of the colon, changes in both kinds of genes pile up over ten years or more, while a small growth slowly becomes a cancer.",
+    "options": [
+     "Most cells of older people divide more slowly, if at all.",
+     "Cells do not lose genes with age in a planned way.",
+     "Right: each is rare, and it takes years to collect them.",
+     "Most people do not get cancer at a set age."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-13",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother has one working copy and one changed copy of <i>BRCA1</i>. The father has two working copies. What is the chance that neither of their two children inherits the changed copy?",
+   "why": {
+    "correct": "Each child has a chance of 1/2 of getting the working copy from the mother. For both: 1/2 × 1/2 = 1/4 = 0.25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance for one child. For two children multiply 1/2 by 1/2."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the chance that at least one child inherits it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-14",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a simple model, a cancer that needs 5 changes has a yearly risk that grows with the 4th power of age. How many times higher is the risk at age 75 than at age 25?",
+   "why": {
+    "correct": "75 ÷ 25 = 3, and 3 × 3 × 3 × 3 = 81 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        75,
+        25
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Age is 3 times higher. The risk grows with the 4th power: multiply 3 by itself four times."
+     },
+     {
+      "value": 12,
+      "why": "The 4th power means 3 × 3 × 3 × 3, not 3 × 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-15",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Most deaths from cancer are due to metastasis. That is why early detection helps so much."
+   },
+   "specific": {
+    "frame": "A ___ tumor stays in its place. A ___ tumor grows into the tissue around it. When its cells start new tumors in other organs, this is called ___.",
+    "slots": {
+     "a": {
+      "label": "Stays",
+      "options": [
+       "benign",
+       "malignant",
+       "somatic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Malignant tumors grow into other tissue.",
+       "2": "Somatic describes body cells, not a kind of tumor."
+      }
+     },
+     "b": {
+      "label": "Invades",
+      "options": [
+       "malignant",
+       "benign",
+       "dominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Benign tumors do not invade.",
+       "2": "Dominant describes an allele."
+      }
+     },
+     "c": {
+      "label": "Spread",
+      "options": [
+       "metastasis",
+       "mitosis",
+       "apoptosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mitosis is the division of the nucleus.",
+       "2": "Apoptosis is programmed cell death."
+      }
+     }
+    },
+    "model": "A benign tumor stays in its place. A malignant tumor grows into the tissue around it. When its cells start new tumors in other organs, this is called metastasis."
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-16",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would push a cell toward cancer? Select all that apply.",
+   "options": [
+    "The loss of one of its growth factor receptors",
+    "The loss of both copies of a gene for DNA repair",
+    "A nonsense mutation in both copies of a cyclin gene",
+    "Many extra copies of a gene for a growth signal protein"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "For each gene ask first what it does in a healthy cell. Then ask whether the change gives more of it or less.",
+    "options": [
+     "Not right: the cell would respond less to growth signals.",
+     "Right: mutations then pile up faster, in all other genes too.",
+     "Not right: without a cyclin the cycle is slowed, not pushed.",
+     "Right: more copies give more protein and more signal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cancer-genes-17",
+   "unit": "gene-regulation",
+   "topic": "cancer-genes",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some types of human papillomavirus (HPV) make a protein that sends p53 to the proteasome. What follows for infected cells? Select all that apply.",
+   "options": [
+    "Their gene for p53 has a mutation",
+    "They stop dividing when their DNA is damaged",
+    "They can divide although their DNA is damaged",
+    "They make more p53 than cells without the virus"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "These virus types cause nearly all cancers of the cervix. The vaccine against HPV prevents the infection, and so it prevents most of these cancers.",
+    "options": [
+     "Not right: the gene is intact. The protein is destroyed.",
+     "Not right: that stop needs p53.",
+     "Right: the brake is gone, so mutations can collect.",
+     "Not right: p53 is broken down faster."
+    ]
+   }
+  }
+ ]
+}
