@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "gene-transfer-resistance-s1": {
+   "kind": "quantitative",
+   "title": "Three patients on one ward",
+   "text": "Bacteria from three patients on one ward are tested against antibiotics X, Y and Z. The lab also measures the plasmids in the cells and compares the chromosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Samples from the ward (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Species",
+     "Resists",
+     "Plasmid (base pairs)"
+    ],
+    "rows": [
+     [
+      "Patient 1, day 2",
+      "<i>Klebsiella</i>",
+      "X, Y, Z",
+      "92,000"
+     ],
+     [
+      "Patient 2, day 9",
+      "<i>Klebsiella</i>, same chromosome as in patient 1",
+      "X, Y, Z",
+      "92,000"
+     ],
+     [
+      "Patient 3, day 3",
+      "<i>E. coli</i>",
+      "none",
+      "no plasmid"
+     ],
+     [
+      "Patient 3, day 15",
+      "<i>E. coli</i>, same chromosome as on day 3",
+      "X, Y, Z",
+      "92,000"
+     ]
+    ]
+   }
+  },
+  "gene-transfer-resistance-s2": {
+   "kind": "quantitative",
+   "title": "Before and after a drug",
+   "text": "An infection holds 1,000,000,000 bacteria. Twenty of them carry a gene that lets them survive drug Z. Each dose kills 99.9% of the cells without the gene and none with it. Ignore growth between the doses.",
+   "invented": true,
+   "table": {
+    "caption": "Counts with drug Z (invented data for practice)",
+    "cols": [
+     "Time",
+     "Cells without the gene",
+     "Cells with the gene"
+    ],
+    "rows": [
+     [
+      "Before",
+      "about 1,000,000,000",
+      "20"
+     ],
+     [
+      "After dose 1",
+      "?",
+      "20"
+     ],
+     [
+      "After dose 2",
+      "1,000",
+      "20"
+     ],
+     [
+      "After dose 3",
+      "1",
+      "20"
+     ]
+    ]
+   }
+  },
+  "gene-transfer-resistance-s3": {
+   "kind": "quantitative",
+   "title": "The wrong DNA in the box",
+   "text": "A phage bursts a culture of bacteria that resist an antibiotic. It releases 4 × 10<sup>9</sup> phage particles. By mistake, 1 particle in 100,000 holds a piece of bacterial DNA in place of phage DNA. Each piece covers one fiftieth of the chromosome, which carries the resistance gene once.",
+   "invented": true,
+   "table": {
+    "caption": "Phage particles (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Particles released",
+      "4,000,000,000"
+     ],
+     [
+      "Particles with bacterial DNA",
+      "1 in 100,000"
+     ],
+     [
+      "Share of the chromosome in one piece",
+      "1 in 50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-gene-transfer-resistance-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What most likely happened between patient 1 and patient 2?",
+   "stimulus": "gene-transfer-resistance-s1",
+   "options": [
+    "The plasmid jumped alone from person to person",
+    "The same strain of bacteria spread to patient 2",
+    "Patient 2’s own bacteria mutated three times",
+    "A human gene passed into the bacteria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Everything matches, so the simplest answer is a spread of the cells themselves.",
+    "options": [
+     "The chromosome is the same as well, so whole cells moved.",
+     "Right: same species, same chromosome, same plasmid.",
+     "Then the plasmid would not be there with the same size.",
+     "Nothing in the table involves human genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What most likely happened in patient 3 between day 3 and day 15?",
+   "stimulus": "gene-transfer-resistance-s1",
+   "options": [
+    "The <i>E. coli</i> turned into <i>Klebsiella</i>",
+    "A new strain of <i>E. coli</i> replaced the old one",
+    "Three resistance mutations arose one by one",
+    "The <i>E. coli</i> received a plasmid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three resistances arriving together are a sign of a plasmid.",
+    "options": [
+     "The chromosome is still that of the same <i>E. coli</i>.",
+     "The chromosome is the same as on day 3.",
+     "Mutations change a gene. They do not add 92,000 base pairs.",
+     "Right: the chromosome is the same and the plasmid is new."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Doctors stop using X on the ward but keep using Y. What happens to resistance to X?",
+   "stimulus": "gene-transfer-resistance-s1",
+   "options": [
+    "It stays common, as Y favors the plasmid",
+    "It vanishes within a day",
+    "It rises, because X was holding it down",
+    "It moves from the plasmid to the cells of the patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Using any one of the three drugs selects for all three resistances.",
+    "options": [
+     "Right: the genes sit on one plasmid and travel together.",
+     "Nothing removes the gene that fast.",
+     "X killed cells without the gene. It favored resistance.",
+     "Such a transfer plays no role here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many cells without the gene are left after dose 1?",
+   "stimulus": "gene-transfer-resistance-s2",
+   "why": {
+    "correct": "One cell in a thousand survives: $10^9 \\times 0.001 = 1{,}000{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      0.001
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        0.999
+       ]
+      },
+      "why": "That is the number killed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the living cells carry the gene after dose 3?",
+   "stimulus": "gene-transfer-resistance-s2",
+   "why": {
+    "correct": "20 of 21 cells: $\\frac{20}{21} = 0.95$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        1000000000.0
+       ]
+      },
+      "why": "That is the share before the drug. Use the last row."
+     },
+     {
+      "value": 20,
+      "why": "That is a count. Divide by all 21 living cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Did the drug cause the gene for resistance to appear?",
+   "stimulus": "gene-transfer-resistance-s2",
+   "options": [
+    "Yes, the bacteria made it when they met the drug",
+    "Yes, each dose made one more cell resistant",
+    "No, the gene was already there before",
+    "No, and the drug made no difference"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The drug sorts. It does not create.",
+    "options": [
+     "Bacteria do not make genes on demand.",
+     "The count stays at 20 throughout.",
+     "Right: the drug removed the other cells. This is natural selection.",
+     "The share of resistant cells rose from almost nothing to 95%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The immune defense can clear about 1,000 cells a day at this site. Why does it still matter that the drug killed most of the cells?",
+   "stimulus": "gene-transfer-resistance-s2",
+   "options": [
+    "Resistant cells die faster when they are alone",
+    "What is left is few enough for the body to clear",
+    "The drug makes white blood cells resistant",
+    "Dead bacteria take the gene out of the living ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most infections are cured by drug and body together. Trouble starts when the resistant cells spread first.",
+    "options": [
+     "They are as tough as before.",
+     "Right: 21 cells are no match, while a billion would be.",
+     "White blood cells were not the target.",
+     "Dead cells cannot do that. Their DNA can even be taken up by others."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many particles hold bacterial DNA?",
+   "stimulus": "gene-transfer-resistance-s3",
+   "why": {
+    "correct": "$4 \\times 10^9 \\times 10^{-5} = 40{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000000000.0,
+      1e-05
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000000000.0,
+        0.0001
+       ]
+      },
+      "why": "One in 100,000 is $10^{-5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many particles hold the resistance gene? Write the setup, then give the number.",
+   "stimulus": "gene-transfer-resistance-s3",
+   "why": {
+    "correct": "$\\frac{4 \\times 10^9}{100{,}000 \\times 50} = 800$ particles."
+   },
+   "setup": {
+    "answer": "4000000000/100000/50",
+    "mistakes": [
+     {
+      "expr": "4000000000/100000*50",
+      "why": "One piece covers one fiftieth, so fewer particles hold the gene. Divide by 50."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4000000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         100000.0,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One of these particles attaches to a sensitive bacterium. What happens?",
+   "stimulus": "gene-transfer-resistance-s3",
+   "options": [
+    "Its DNA enters, and may bring resistance",
+    "The cell makes many new phages and bursts",
+    "It drifts away, because it is unable to attach to the cell",
+    "The cell turns into a phage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is transduction: a phage coat with bacterial cargo.",
+    "options": [
+     "Right: if the piece replaces the matching part of the chromosome, the cell keeps the gene.",
+     "The particle brings no phage genes.",
+     "Attachment depends on the tail, which is normal.",
+     "A cell cannot do that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Name the way of transfer.",
+   "why": {
+    "correct": "Free DNA, phage, contact."
+   },
+   "specific": {
+    "frame": "Cells take up loose DNA from their surroundings: ___. A phage carries DNA between cells: ___. Two cells touch and one passes a plasmid: ___.",
+    "slots": {
+     "a": {
+      "label": "Loose DNA",
+      "options": [
+       "transformation",
+       "transduction",
+       "conjugation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a phage.",
+       "2": "That needs contact between two living cells."
+      }
+     },
+     "b": {
+      "label": "By phage",
+      "options": [
+       "transduction",
+       "transformation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is uptake of naked DNA."
+      }
+     },
+     "c": {
+      "label": "By contact",
+      "options": [
+       "conjugation",
+       "transformation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No contact between cells is needed there."
+      }
+     }
+    },
+    "model": "Loose DNA is transformation. A phage means transduction. Contact between two cells means conjugation."
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In conjugation, what does the recipient have after an F<sup>+</sup> cell has passed on its F plasmid?",
+   "options": [
+    "No plasmid, because the donor keeps it",
+    "Half of the plasmid",
+    "A full copy, so it can now be a donor",
+    "The whole chromosome of the donor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One strand moves over, and both cells build the missing strand.",
+    "options": [
+     "The donor keeps a copy and passes one on.",
+     "The strand that enters is completed to a full double strand.",
+     "Right: F<sup>−</sup> has become F<sup>+</sup>.",
+     "An F<sup>+</sup> cell passes on the plasmid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mix of F<sup>+</sup> cells and F<sup>−</sup> cells is shaken hard all the time, so that touching cells are pulled apart. Loose DNA is destroyed by an enzyme. There are no phages. How many cells become F<sup>+</sup>?",
+   "options": [
+    "About as many as without shaking",
+    "Hardly any",
+    "More, because the cells meet more often",
+    "Half, since one of two cells is a donor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away contact, loose DNA and phages, and no road is left.",
+    "options": [
+     "Conjugation needs lasting contact.",
+     "Right: contact is broken, and the other two ways are blocked as well.",
+     "They meet, but they cannot stay joined.",
+     "The share of donors does not help if pairs are pulled apart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By which means can a bacterium resist an antibiotic? Select all that apply.",
+   "options": [
+    "An enzyme that cuts the drug",
+    "A pump that throws the drug out",
+    "A human immune cell that takes the drug away",
+    "Faster loss of the drug through the kidneys",
+    "A changed target that the drug no longer fits"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Destroy it, pump it out, change the target, or keep it from getting in.",
+    "options": [
+     "Right: some bacteria cut penicillin with an enzyme.",
+     "Right: it keeps the amount in the cell low.",
+     "Not right: resistance is a trait of the bacterium.",
+     "Not right: that is a trait of the patient.",
+     "Right: for example, an altered ribosome or wall enzyme."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "“I have become resistant to antibiotics, because I took too many.” What is wrong here?",
+   "options": [
+    "Nothing, the body gets used to the drugs",
+    "Antibiotics lead to resistance in viruses",
+    "Resistance comes from taking too few",
+    "It is the bacteria that become resistant, not the person"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Resistance belongs to a population of bacteria.",
+    "options": [
+     "The drug acts on bacteria, not on the body.",
+     "They have no effect on viruses.",
+     "Any use selects for resistance. That is not the mistake here.",
+     "Right: and resistant bacteria can pass to people who never took the drug."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strain of <i>E. coli</i> that causes severe illness, O157:H7, has about 5,400 genes. Of these, 1,387 are missing in a harmless lab strain of the same species (Perna and others, 2001). What percent of its genes is that?",
+   "why": {
+    "correct": "$\\frac{1{,}387}{5{,}400} = 0.257$, or about 26%. Many of them came in by horizontal transfer, some with phages."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1387,
+      5400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5400,
+          1387
+         ]
+        },
+        5400
+       ]
+      },
+      "why": "That is the share of genes that the lab strain has too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-transfer-resistance-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "gene-transfer-resistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which use of antibiotics makes resistance more common without helping anyone? Select all that apply.",
+   "options": [
+    "Treating a bacterial infection of the blood",
+    "Treating strep throat after a positive test",
+    "Taking them for a cold",
+    "Giving them before some operations"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Each use has a price. It should buy something.",
+    "options": [
+     "Not right: it saves lives, although it selects for resistance too.",
+     "Not right: strep throat is caused by bacteria, and treatment helps.",
+     "Right: colds are caused by viruses. Only the bacteria in the body feel the drug.",
+     "Not right: it prevents infections of the wound."
+    ]
+   }
+  }
+ ]
+}
