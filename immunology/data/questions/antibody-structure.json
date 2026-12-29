@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "antibody-structure-s1": {
+   "kind": "quantitative",
+   "title": "Two kinds of llama antibody",
+   "text": "Llamas make ordinary antibodies (type X) and a second kind (type Y). A gel separates proteins by mass. The lab runs each antibody whole, and again after breaking the disulfide bonds that join its chains. Masses are rounded, in kDa.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody masses on a gel (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Whole",
+     "After breaking disulfide bonds"
+    ],
+    "rows": [
+     [
+      "X",
+      "150",
+      "50 and 25"
+     ],
+     [
+      "Y",
+      "90",
+      "45"
+     ]
+    ]
+   }
+  },
+  "antibody-structure-s2": {
+   "kind": "quantitative",
+   "title": "Where do antibodies differ?",
+   "text": "A lab compares the light chains of 100 different human antibodies, position by position. The table gives the average number of different amino acids found per position in each stretch.",
+   "invented": true,
+   "table": {
+    "caption": "Variation along the light chain (invented data for practice)",
+    "cols": [
+     "Amino acids",
+     "Different amino acids per position"
+    ],
+    "rows": [
+     [
+      "1 to 23",
+      "2.1"
+     ],
+     [
+      "24 to 34",
+      "8.4"
+     ],
+     [
+      "35 to 49",
+      "1.9"
+     ],
+     [
+      "50 to 56",
+      "7.8"
+     ],
+     [
+      "57 to 88",
+      "2.3"
+     ],
+     [
+      "89 to 97",
+      "9.6"
+     ],
+     [
+      "98 to 107",
+      "1.7"
+     ],
+     [
+      "108 to 214",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "antibody-structure-s3": {
+   "kind": "quantitative",
+   "title": "Two enzymes that cut antibodies",
+   "text": "An IgG antibody is cut with papain or with pepsin. The lab counts the binding sites on each piece and measures its mass on a gel, with the disulfide bonds left whole.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of an IgG antibody (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Pieces (kDa)",
+     "Binding sites on each piece"
+    ],
+    "rows": [
+     [
+      "None",
+      "150",
+      "2"
+     ],
+     [
+      "Papain",
+      "two of 50 (type 1), one of 50 (type 2)",
+      "1 on type 1, 0 on type 2"
+     ],
+     [
+      "Pepsin",
+      "one of 100, and small scraps",
+      "2"
+     ]
+    ]
+   }
+  },
+  "antibody-structure-s4": {
+   "kind": "quantitative",
+   "title": "Three altered antibodies",
+   "text": "An antibody that binds a yeast protein is changed in one place at a time. The lab measures how well it binds the protein, how well macrophages grip it, and how well it can bind two copies of the protein set 12 nm apart. All values are percents of the unchanged antibody.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of each change (invented data for practice)",
+    "cols": [
+     "Change",
+     "Binds the protein",
+     "Gripped by macrophages",
+     "Binds two copies 12 nm apart"
+    ],
+    "rows": [
+     [
+      "A: one amino acid in a heavy chain loop",
+      "2",
+      "100",
+      "1"
+     ],
+     [
+      "B: the hinge is removed",
+      "97",
+      "35",
+      "8"
+     ],
+     [
+      "C: one amino acid in the stem",
+      "101",
+      "3",
+      "99"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antibody-structure-1",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many chains does one Y-shaped antibody unit have?",
+   "options": [
+    "One heavy chain and one light chain",
+    "Four heavy chains and no light chain",
+    "Two heavy and two light chains",
+    "Two heavy chains and one light chain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Four chains, held together by disulfide bonds and by weaker forces.",
+    "options": [
+     "That is half of the unit.",
+     "A unit has two of each kind.",
+     "Right: the two halves are alike, so the two arms bind the same epitope.",
+     "Each heavy chain has its own light chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-2",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is missing from type Y?",
+   "stimulus": "antibody-structure-s1",
+   "options": [
+    "Heavy chains",
+    "Disulfide bonds",
+    "A binding site",
+    "Light chains"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each band is one kind of chain. X has two kinds and Y has one.",
+    "options": [
+     "The 45 kDa chain is far too large for a light chain.",
+     "Breaking them turns 90 kDa into 45 kDa, so they are there.",
+     "Type Y is an antibody and binds antigen. A gel does not test binding.",
+     "Right: breaking the bonds gives a single band, at the mass of a somewhat short heavy chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-3",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chains does one molecule of type Y have?",
+   "stimulus": "antibody-structure-s1",
+   "why": {
+    "correct": "$\\frac{90}{45} = 2$ chains of the same kind."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "An ordinary antibody has four. Divide the whole mass by the mass of the single band."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-4",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each binding site of type Y is formed by one variable domain. How does that differ from type X?",
+   "stimulus": "antibody-structure-s1",
+   "options": [
+    "In X, two variable domains share each binding site",
+    "In X, the binding site lies in the stem of the Y",
+    "In X, binding sites form just after an infection",
+    "In X, one variable domain alone holds two binding sites"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such small single domains are useful tools: they are stable, and they fit into narrow gaps of a protein.",
+    "options": [
+     "Right: one from the heavy chain and one from the light chain.",
+     "The stem is made of constant domains.",
+     "The site is built into the protein from the start.",
+     "In X a heavy and a light domain together make one site."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-5",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which stretches are complementarity-determining regions? Select all that apply.",
+   "stimulus": "antibody-structure-s2",
+   "options": [
+    "24 to 34",
+    "35 to 49",
+    "89 to 97",
+    "57 to 88",
+    "50 to 56",
+    "108 to 214"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Three peaks of variation stand out from a steady background.",
+    "options": [
+     "8.4 different amino acids per position: a hypervariable stretch.",
+     "1.9 per position. It belongs to the frame that holds the loops.",
+     "9.6 per position, the most variable of all.",
+     "2.3 per position. Also part of the frame.",
+     "7.8 per position. This is the second one.",
+     "1.0 means the same amino acid in all 100 antibodies. This is the constant region."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-6",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the variable region (amino acids 1 to 107) lies in these three stretches?",
+   "stimulus": "antibody-structure-s2",
+   "why": {
+    "correct": "They have 11, 7 and 9 amino acids: $\\frac{27}{107} = 25\\%$. A quarter of the region does the binding, and the rest holds it in shape."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          11,
+          7
+         ]
+        },
+        9
+       ]
+      },
+      107
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        107
+       ]
+      },
+      "why": "Count both ends of each stretch. From 24 to 34 there are 11 amino acids, not 10."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        27,
+        214
+       ]
+      },
+      "why": "Divide by the length of the variable region, 107, not by the whole chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-7",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the other parts of the variable region vary so little?",
+   "stimulus": "antibody-structure-s2",
+   "options": [
+    "They form the frame that holds the loops in place",
+    "They touch the antigen and so they have to be alike",
+    "They are the places where complement attaches",
+    "They come from a gene that is copied without errors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The frame is a sandwich of two flat sheets. The loops stick out from one end of it.",
+    "options": [
+     "Right: many changes there would spoil the fold of the domain.",
+     "The parts that touch it are the ones that vary.",
+     "Complement attaches to the stem, not to the light chain.",
+     "No gene is copied without errors. Changes here are weeded out because they harm the protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-8",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the type 2 piece from papain?",
+   "stimulus": "antibody-structure-s3",
+   "options": [
+    "A Fab fragment",
+    "The Fc region",
+    "One heavy chain",
+    "Both light chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two arms and one stem, by chance all close to 50 kDa.",
+    "options": [
+     "A Fab has one binding site.",
+     "Right: it is the stem, with no binding site.",
+     "The whole heavy chain is cut in the hinge. Its first half stays with the arm.",
+     "Light chains stay in the arms, with their part of the heavy chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-9",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Papain frees the two arms from each other, and pepsin leaves them joined. What explains this?",
+   "stimulus": "antibody-structure-s3",
+   "options": [
+    "Pepsin breaks the bonds between the chains",
+    "Pepsin cuts below the hinge disulfide bonds",
+    "Pepsin cuts off just the two light chains",
+    "Pepsin cuts above the hinge disulfide bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Above means nearer to the arms. The bonds in the hinge are what tie the two halves together.",
+    "options": [
+     "Then the arms would come apart.",
+     "Right: the bonds between the two heavy chains stay with the arms.",
+     "Without light chains the piece would be smaller and would hardly bind.",
+     "That is where papain cuts, and it sets the arms free."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-10",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You start with 6.0 mg of IgG and cut all of it with papain. How many mg of Fab can you get at most?",
+   "stimulus": "antibody-structure-s3",
+   "why": {
+    "correct": "Two of the three equal pieces are Fab: $6.0 \\times \\frac{100}{150} = 4.0$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          50,
+          150
+         ]
+        }
+       ]
+      },
+      "why": "Each antibody gives two Fab pieces, not one."
+     },
+     {
+      "value": 6,
+      "why": "A third of the mass is in the stem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-11",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You need a reagent that can still link two copies of an antigen but cannot be held by its stem. Which do you choose?",
+   "stimulus": "antibody-structure-s3",
+   "options": [
+    "The type 1 piece from papain",
+    "The large piece from pepsin",
+    "The type 2 piece from papain",
+    "The whole, uncut antibody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two sites join two targets. No stem means that cells cannot grip it there.",
+    "options": [
+     "With one binding site it cannot link two antigens.",
+     "Right: it has two binding sites and no Fc region.",
+     "This is the stem itself.",
+     "It links two antigens, but its stem is still there."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-12",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change hits a CDR?",
+   "stimulus": "antibody-structure-s4",
+   "options": [
+    "Change C",
+    "Change B",
+    "Changes B and C",
+    "Change A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loss of binding to a single copy points to the binding site.",
+    "options": [
+     "This one hits the Fc region.",
+     "The hinge lies outside the variable regions, and binding is normal.",
+     "Both antibodies bind the protein about as well as before.",
+     "Right: binding is lost, and the stem still works."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-13",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does change B show about the hinge?",
+   "stimulus": "antibody-structure-s4",
+   "options": [
+    "It forms part of the antigen-binding site",
+    "It lets the two arms reach separate targets",
+    "It holds the two halves of the stem together",
+    "It is needed to make the light chain fold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It acts like a flexible joint. In the last column the arms have to spread.",
+    "options": [
+     "Then binding to one copy would fall as well.",
+     "Right: single binding is normal, and reaching two copies at a distance is lost.",
+     "The third column is about the arms. The data say little about how the stem is held.",
+     "Binding is 97% of normal, so the arms are folded."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-14",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Antibody C coats a yeast cell. What do you expect?",
+   "stimulus": "antibody-structure-s4",
+   "options": [
+    "The yeast is coated, but macrophages rarely grip the coat",
+    "The yeast is clumped less, since the arms can no longer spread",
+    "The yeast is not coated, since the antibody has lost its grip",
+    "The yeast is coated, and macrophages grip it more than usual"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two ends of an antibody do separate jobs, so one can fail without the other.",
+    "options": [
+     "Right: the arms work and the stem does not.",
+     "Binding of two copies is 99% of normal.",
+     "Binding to the protein is 101%.",
+     "The grip has fallen to 3%."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-15",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In IgG each light chain folds into 2 domains and each heavy chain into 4. How many domains does the whole antibody have?",
+   "why": {
+    "correct": "$2 \\times 2 + 2 \\times 4 = 12$ domains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is one half of the antibody. There are two light and two heavy chains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-16",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two antibodies share the same variable regions, but their heavy chains have different constant regions. What do the two have in common? Select all that apply.",
+   "options": [
+    "The cells that grip their stems",
+    "The epitope they bind",
+    "The way they set off complement",
+    "The mass of the whole molecule"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The arms choose the target. The stem chooses the result.",
+    "options": [
+     "That depends on the constant region of the heavy chain.",
+     "The variable regions alone decide that.",
+     "That too depends on the constant region of the heavy chain.",
+     "Heavy chains of different kinds differ in length and in attached sugars."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-structure-17",
+   "unit": "antibodies-complement",
+   "topic": "antibody-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe one binding site of a human IgG.",
+   "why": {
+    "correct": "Three CDRs from each chain, twice per antibody."
+   },
+   "specific": {
+    "frame": "It is formed by ___. The parts that touch the antigen are ___ loops. The two sites of one antibody are ___.",
+    "slots": {
+     "a": {
+      "label": "Partners",
+      "options": [
+       "one heavy and one light chain",
+       "two heavy chains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two heavy chains pair in the stem, not at the binding site."
+      }
+     },
+     "b": {
+      "label": "Loops",
+      "options": [
+       "six",
+       "three"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Three is the number from one chain. The heavy and the light chain bring three each."
+      }
+     },
+     "c": {
+      "label": "The two sites",
+      "options": [
+       "identical",
+       "different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both halves of a natural antibody are the same, so both arms bind the same epitope."
+      }
+     }
+    },
+    "model": "It is formed by one heavy and one light chain. The parts that touch the antigen are six loops. The two sites of one antibody are identical."
+   }
+  }
+ ]
+}
