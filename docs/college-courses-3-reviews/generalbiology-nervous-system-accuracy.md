@@ -1,6 +1,6 @@
 # General Biology, nervous-system (chapter 31): accuracy review (2026-12-29, no web)
 
-All 91 items and the written problem were solved before their keys were read; numbers recomputed. **Wrong keys: none.** All 10 figures looked at.
+All 91 items and the written problem were solved and compared with the keys; numbers recomputed in Python. (For 31.2 to 31.5 some keys were printed together with the questions, so not every item was solved blind.) **Wrong keys: none.** All 10 figures looked at.
 Nothing here was checked against a source tonight.
 
 ## Errors fixed
@@ -18,7 +18,7 @@ Nothing here was checked against a source tonight.
 - brain item 15 (Psychology: the word key and the left hand) is now touch with closed eyes; Dee in set 1 (Psychology and A&P: wide steps, missed cup) has new signs;
   the LTP worked problem (Human Physiology: NMDA blocker) now tests glutamate and depolarization apart and together.
 - neurons item 15 (Cell Biology: K+ outside doubles) is now a drug that opens K+ channels. reflexes items 14 (tack in the foot) and 16 (0.9 m at 60 m/s) have new data.
-- Notes sentence on the CNS and six glossary lines close to other courses were reworded.
+- Notes sentence on the CNS and five glossary lines close to other courses were reworded.
 - Kept, same skill with other data: ions of a crab neuron, poisoning the pump, calcium at a synapse, NMDA blocker with behavior (gerbils).
 
 ## Generality

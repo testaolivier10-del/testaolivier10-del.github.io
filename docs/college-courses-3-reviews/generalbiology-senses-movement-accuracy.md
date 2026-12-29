@@ -1,6 +1,6 @@
 # General Biology, senses-movement (chapter 32): accuracy review (2026-12-29, no web)
 
-All 87 items and the written problem were solved before their keys were read; numbers recomputed. **Wrong keys: none.** All 12 figures looked at, no change needed.
+All 87 items and the written problem were solved before their keys were read; numbers recomputed in Python. **Wrong keys: none.** All 12 figures looked at, no change needed.
 Nothing here was checked against a source tonight.
 
 ## Changed
