@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "keystone-foundation-species-s1": {
+   "kind": "quantitative",
+   "title": "One species out at a time",
+   "text": "In fenced parts of a shallow lagoon, one species is removed. A year later the other species are counted. With nothing removed there are 24.",
+   "invented": true,
+   "table": {
+    "caption": "Removals in a lagoon (invented data for practice)",
+    "cols": [
+     "Species removed",
+     "Share of all living mass",
+     "Other species left"
+    ],
+    "rows": [
+     [
+      "Triggerfish",
+      "0.5%",
+      "15"
+     ],
+     [
+      "Cordgrass",
+      "60%",
+      "6"
+     ],
+     [
+      "Glass shrimp",
+      "4%",
+      "23"
+     ]
+    ]
+   }
+  },
+  "keystone-foundation-species-s2": {
+   "kind": "quantitative",
+   "title": "Beaver meadows",
+   "text": "Along the streams of a hill region, plants were listed on wooded banks and in wet meadows that beavers had made.",
+   "invented": true,
+   "table": {
+    "caption": "Plants along streams (invented data for practice)",
+    "cols": [
+     "Where the plant grows",
+     "Plant species"
+    ],
+    "rows": [
+     [
+      "Wooded banks but not beaver meadows",
+      "55"
+     ],
+     [
+      "Both",
+      "25"
+     ],
+     [
+      "Beaver meadows but not wooded banks",
+      "24"
+     ]
+    ]
+   }
+  },
+  "keystone-foundation-species-s3": {
+   "kind": "quantitative",
+   "title": "Rats or ants?",
+   "text": "Desert plots are open or fenced against one kind of seed eater. After two years, seedlings of a grass are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Seed eaters and seedlings (invented data for practice)",
+    "cols": [
+     "Plot",
+     "Seedlings per plot",
+     "Eaters per plot when present"
+    ],
+    "rows": [
+     [
+      "No seed eaters",
+      "90",
+      "0"
+     ],
+     [
+      "Rats present",
+      "30",
+      "4"
+     ],
+     [
+      "Ants present",
+      "45",
+      "3,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-keystone-foundation-species-1",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a species a keystone species?",
+   "options": [
+    "A large effect compared with its abundance",
+    "A large effect because it is the most abundant species",
+    "A place at the top of the food web",
+    "A small range and a small population"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In an arch, one small stone at the top holds all the others in place. Robert Paine took the name from there.",
+    "options": [
+     "Right: both parts count. The effect is large, and the species is not common.",
+     "That is a dominant or a foundation species.",
+     "Some keystones are top predators, but others eat plants, dig or carry pollen.",
+     "That describes a rare species. Most rare species have little effect."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-2",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Community importance is the relative change in species number divided by the share of the mass, as a decimal. What is it for the triggerfish?",
+   "stimulus": "keystone-foundation-species-s1",
+   "why": {
+    "correct": "Change: $\\frac{24 - 15}{24} = 0.375$. Divided by the share: $\\frac{0.375}{0.005} = 75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          24,
+          15
+         ]
+        },
+        24
+       ]
+      },
+      0.005
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "You used 0.5 as the share. As a decimal, 0.5% is 0.005."
+     },
+     {
+      "value": 1800,
+      "why": "You used the number of species lost, 9. Use the relative change, 9/24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-3",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the community importance of the cordgrass?",
+   "stimulus": "keystone-foundation-species-s1",
+   "why": {
+    "correct": "$\\frac{24 - 6}{24} = 0.75$, and $\\frac{0.75}{0.60} = 1.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          24,
+          6
+         ]
+        },
+        24
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is the relative change. Divide it by the share of the mass, 0.60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-4",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which species is a keystone here?",
+   "stimulus": "keystone-foundation-species-s1",
+   "options": [
+    "Cordgrass, since most species vanish without it",
+    "Glass shrimp, since it is rarer than cordgrass",
+    "Triggerfish, since its effect is 75 times what its mass suggests",
+    "Both triggerfish and cordgrass, since the lagoon loses many species without them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A value near 1 means an effect in proportion to mass. Far above 1 means keystone.",
+    "options": [
+     "Its effect is the largest, but so is its mass. Its importance is near 1.",
+     "One species of 24 is lost. That is a small effect.",
+     "Right: 0.5% of the mass, and 9 species depend on it.",
+     "A keystone has a large effect for its share. Cordgrass has the effect you expect from 60% of the mass."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-5",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you call the cordgrass?",
+   "stimulus": "keystone-foundation-species-s1",
+   "options": [
+    "A keystone species, since it is important",
+    "A foundation species",
+    "A guild of the lagoon",
+    "A primary consumer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Foundation species matter through their mass and shape, keystones in spite of a small mass.",
+    "options": [
+     "Important species come in more than one kind.",
+     "Right: it is common, and its stems and roots make the place where others live.",
+     "A guild is a group of species.",
+     "Grass is a primary producer."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-6",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do beavers raise the number of plant species along the streams?",
+   "stimulus": "keystone-foundation-species-s2",
+   "why": {
+    "correct": "Without beavers: $55 + 25 = 80$ species. Beavers add 24: $\\frac{24}{80} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      {
+       "fn": "add",
+       "args": [
+        55,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        104
+       ]
+      },
+      "why": "You divided by the total with beavers. Compare with the state without them, 80."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        49,
+        55
+       ]
+      },
+      "why": "Species that grow in both places would be there without beavers too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-7",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of engineer is the beaver?",
+   "stimulus": "keystone-foundation-species-s2",
+   "options": [
+    "Autogenic, since it is a living thing itself",
+    "Autogenic, since its fur changes the water",
+    "No engineer, since it also eats trees",
+    "Allogenic, since it moves wood and mud"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trees, corals and mussels are autogenic. Beavers, earthworms and digging rodents are allogenic.",
+    "options": [
+     "Each engineer is alive. The question is what it works with.",
+     "An autogenic engineer changes a place by its own body, like a coral.",
+     "Eating trees is one thing, building dams is another.",
+     "Right: it changes the place by working on other materials."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-8",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A single beaver meadow holds fewer plant species than a single wooded bank. Can beavers still raise the diversity of the region?",
+   "stimulus": "keystone-foundation-species-s2",
+   "options": [
+    "Yes, since the meadows hold other species",
+    "No, since the average number per site falls",
+    "Yes, since beavers plant new species",
+    "No, since beavers cut down trees"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the whole region became beaver meadow, 55 species would lose their place. The mix makes it rich.",
+    "options": [
+     "Right: alpha is lower in the meadow, but gamma rises, since 24 species grow nowhere else along the streams.",
+     "The average is alpha diversity. The region is gamma.",
+     "They change the conditions. The plants arrive by themselves.",
+     "Cutting trees is part of what makes the new habitat."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-9",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the rat population lower the number of seedlings?",
+   "stimulus": "keystone-foundation-species-s3",
+   "why": {
+    "correct": "$\\frac{90 - 30}{90} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        90
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-10",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Per capita interaction strength can be written as ln(seedlings with eaters/seedlings without)/number of eaters. What is it for one rat?",
+   "stimulus": "keystone-foundation-species-s3",
+   "why": {
+    "correct": "$\\frac{\\ln(30/90)}{4} = \\frac{-1.10}{4} = -0.27$. The minus sign shows harm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          30,
+          90
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          30,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "That is the effect of all four rats. Divide by 4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          3
+         ]
+        },
+        4
+       ]
+      },
+      "why": "The sign is lost. Put the number with eaters on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-11",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the two eaters.",
+   "stimulus": "keystone-foundation-species-s3",
+   "options": [
+    "The ants are weaker as a population and stronger per head",
+    "Both populations matter, but a rat does more than an ant",
+    "The ants do not matter, since each eats so little",
+    "The rats do not matter, since there are just four"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say whether you mean the population or one individual.",
+    "options": [
+     "Per head: ln(45/90)/3,000 = −0.0002, far weaker than one rat.",
+     "Right: the ants halve the seedlings by their numbers.",
+     "Together they halve the number of seedlings.",
+     "They cut the seedlings by two thirds."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-12",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best evidence that a bat is a keystone species of a forest?",
+   "options": [
+    "It is found in each forest of the region",
+    "It visits the flowers of many plants and carries pollen among them",
+    "Where it is kept out, many species decline, though it is scarce",
+    "It is rare, protected and well known"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many species have been called keystones without a test.",
+    "options": [
+     "A wide range says nothing about the effect.",
+     "This suggests an effect. It does not show how large it is.",
+     "Right: a removal shows the effect, and its low abundance shows that the effect is out of proportion.",
+     "Fame and rarity are not evidence."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-13",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On wave-beaten rocks, a sea star keeps mussels from taking all the space. In calm bays nearby it has little effect. What does this show?",
+   "options": [
+    "The sea stars of the two places belong to two different species",
+    "Paine was wrong about sea stars",
+    "Keystones exist in rough water alone",
+    "A species can be a keystone in one place alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Name the place together with the keystone.",
+    "options": [
+     "Nothing suggests that.",
+     "His test holds for the place where he did it.",
+     "They are found in many systems.",
+     "Right: the role depends on the setting, not just on the species."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-14",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hemlock is a foundation tree in parts of eastern North America. An insect from Asia is killing it. Which changes fit the loss of a foundation tree? Select all that apply.",
+   "options": [
+    "The forest floor gets lighter and warmer in summer",
+    "Nothing changes for other species, since other trees fill the gaps",
+    "Species that need cool, shaded streams decline",
+    "Hemlock becomes a keystone species as it gets rare"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "With a foundation species goes the habitat.",
+    "options": [
+     "Right: hemlocks cast deep shade. In plots where they were killed, summer soil was 2 to 4 °C warmer.",
+     "Birches do fill the gaps, but they make another habitat.",
+     "Right: the shade of the hemlock keeps streams cool.",
+     "It loses its effect as it loses its mass."
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-15",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three species of a reef coast.",
+   "why": {
+    "correct": "One species can carry two labels. The labels answer different questions."
+   },
+   "specific": {
+    "frame": "Corals build the reef from their own skeletons: they are ___ engineers and also ___. A small sea snail that eats the one starfish that kills corals, and is scarce itself, could be a ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of engineer",
+      "options": [
+       "autogenic",
+       "allogenic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for species that work on other materials."
+      }
+     },
+     "b": {
+      "label": "Role",
+      "options": [
+       "foundation species",
+       "keystone species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Corals are common and make up most of the living structure."
+      }
+     },
+     "c": {
+      "label": "The snail",
+      "options": [
+       "keystone species",
+       "foundation species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It builds no habitat and is scarce."
+      }
+     }
+    },
+    "model": "Corals are autogenic engineers and also foundation species. The snail could be a keystone species."
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-16",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tortoise makes up 0.8% of the living mass of an island. Without it, the number of plant species falls from 50 to 38. What is its community importance?",
+   "why": {
+    "correct": "Relative change: $\\frac{50 - 38}{50} = 0.24$. Divided by the share: $\\frac{0.24}{0.008} = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        50
+       ]
+      },
+      0.008
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "You divided by 0.8. Write 0.8% as 0.008."
+     },
+     {
+      "value": 0.24,
+      "why": "That is the relative change. Divide it by the share of the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-keystone-foundation-species-17",
+   "unit": "food-webs-energy",
+   "topic": "keystone-foundation-species",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rats that dig burrows are removed from a dry grassland. Their mounds had been the one place where certain flowers could sprout. What do you predict?",
+   "options": [
+    "The flowers decline as the old mounds wear away",
+    "The flowers spread, since no rats eat their seeds now",
+    "Nothing happens, since rats and flowers do not eat each other",
+    "The flowers vanish on the next day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Effects of engineers can outlast the engineer for a while.",
+    "options": [
+     "Right: the rats are engineers, and the habitat they make fades without them.",
+     "They may lose fewer seeds, but they also lose the place to sprout.",
+     "Engineers affect others through the habitat, not through food.",
+     "Mounds last for some time, so the effect comes with a delay."
+    ]
+   }
+  }
+ ]
+}
