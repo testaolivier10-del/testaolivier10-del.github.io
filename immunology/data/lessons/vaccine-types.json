@@ -1,0 +1,72 @@
+{
+ "topic": "vaccine-types",
+ "hook": "The first vaccines against a bacterium with a sugar coat were made of the sugar alone. They protected adults and failed in the children who needed them most. The fix was not a better sugar. It was to glue the sugar to a protein, so that helper T cells could join in.",
+ "prereq": [
+  {
+   "q": "What is a T-independent antigen?",
+   "options": [
+    "One that leads to antibody without T cell help",
+    "One that only T cells can see",
+    "One that needs two doses"
+   ],
+   "correct": 0,
+   "why": "Repeated sugar units cross-link B cell receptors strongly enough to act without T cells.",
+   "review": "t-independent-antigens"
+  },
+  {
+   "q": "Which cells show peptides on MHC class II?",
+   "options": [
+    "Dendritic cells, macrophages and B cells",
+    "Red blood cells",
+    "All cells of the body"
+   ],
+   "correct": 0,
+   "why": "Class II is on the professional antigen-presenting cells.",
+   "review": "class-ii-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "vaccine-types-in-the-vial",
+  "caption": "The kind of vaccine decides which parts of the immune system answer."
+ },
+ "chain": [
+  {
+   "cause": "A live vaccine multiplies a little in your cells",
+   "effect": "peptides reach MHC class I, so killer T cells respond as well as antibody"
+  },
+  {
+   "cause": "An inactivated or subunit vaccine brings antigen from outside",
+   "effect": "mostly antibody follows, and several doses are usually needed"
+  },
+  {
+   "cause": "A pure sugar vaccine has no peptides",
+   "effect": "no helper T cells take part, so babies respond poorly and memory is weak"
+  },
+  {
+   "cause": "The sugar is joined to a protein",
+   "effect": "B cells take in both, show the protein’s peptides, and T cell help follows"
+  }
+ ],
+ "ideas": [
+  "Live attenuated: strong and lasting, one or two doses, fragile, avoided in pregnancy and severe immunodeficiency.",
+  "Inactivated and subunit: safe in anyone, mainly antibody, several doses, usually an adjuvant.",
+  "Toxoids protect against a toxin, not against the bacterium itself.",
+  "Pure sugar vaccines fail in children under two. Conjugates fix this by adding a protein.",
+  "Virus-like particles show the epitopes of a coat without any genetic material."
+ ],
+ "misconception": {
+  "wrong": "A vaccine always contains a weakened form of the microbe.",
+  "right": "Most modern vaccines hold no whole microbe at all: a protein, a sugar joined to a protein, or an empty shell."
+ },
+ "check": [
+  "imm-vaccine-types-1",
+  "imm-vaccine-types-2",
+  "imm-vaccine-types-5",
+  "imm-vaccine-types-7",
+  "imm-vaccine-types-11",
+  "imm-vaccine-types-14",
+  "imm-vaccine-types-15",
+  "imm-vaccine-types-16"
+ ],
+ "summary": "Vaccines differ in what is in the vial, and that decides what the body does with them. Live attenuated vaccines multiply a little and raise antibody and killer T cells, but they are fragile and are avoided in pregnancy and severe immunodeficiency. Inactivated and subunit vaccines are safe in anyone and mainly raise antibody, usually with an adjuvant and several doses. Toxoids are changed toxins. Pure sugar vaccines are T-independent and fail in small children, and joining the sugar to a protein brings in helper T cells, which makes them work in babies and leaves memory."
+}

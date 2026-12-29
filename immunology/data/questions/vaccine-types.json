@@ -1,0 +1,587 @@
+{
+ "stimuli": {
+  "vaccine-types-s1": {
+   "kind": "quantitative",
+   "title": "Five vaccines against five microbes",
+   "text": "Invented data in the usual shape. Each vaccine is given to adults. The table shows antibody, T cells that kill infected cells, and how long protection has been followed.",
+   "invented": true,
+   "table": {
+    "caption": "Five vaccines (invented data for practice)",
+    "cols": [
+     "Vaccine",
+     "Doses for a full course",
+     "Antibody at 1 month",
+     "Killer T cells against the microbe",
+     "Protection still measured at 10 years"
+    ],
+    "rows": [
+     [
+      "A: a weakened live virus",
+      "1",
+      "high",
+      "yes",
+      "yes"
+     ],
+     [
+      "B: whole killed virus",
+      "3",
+      "moderate",
+      "almost none",
+      "partly"
+     ],
+     [
+      "C: a purified protein with an adjuvant",
+      "2",
+      "high",
+      "almost none",
+      "yes"
+     ],
+     [
+      "D: the sugar coat alone",
+      "1",
+      "moderate in adults",
+      "no",
+      "no"
+     ],
+     [
+      "E: the same sugar joined to a protein",
+      "3 in infancy",
+      "high",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "vaccine-types-s2": {
+   "kind": "quantitative",
+   "title": "A sugar vaccine before and after conjugation",
+   "text": "Invented data in the style of trials of vaccines against a capsule-coated bacterium. Antibody is measured before and after a second dose.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody in units/mL (invented data for practice)",
+    "cols": [
+     "Group",
+     "Age",
+     "Antibody after dose 1",
+     "Antibody after dose 2"
+    ],
+    "rows": [
+     [
+      "pure sugar",
+      "adults",
+      "4.8",
+      "5.1"
+     ],
+     [
+      "pure sugar",
+      "12 months",
+      "0.3",
+      "0.4"
+     ],
+     [
+      "sugar joined to a protein",
+      "adults",
+      "6.0",
+      "24.0"
+     ],
+     [
+      "sugar joined to a protein",
+      "12 months",
+      "3.2",
+      "16.0"
+     ]
+    ]
+   }
+  },
+  "vaccine-types-s3": {
+   "kind": "quantitative",
+   "title": "Choosing a vaccine for a group",
+   "text": "Four invented people ask a clinic for advice. Consider what each one can safely receive.",
+   "invented": true,
+   "table": {
+    "caption": "Four people (invented data for practice)",
+    "cols": [
+     "Person",
+     "Situation"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pregnant, not immune to chickenpox"
+     ],
+     [
+      "2",
+      "A healthy 7 month old baby, offered a vaccine against a capsule-coated bacterium"
+     ],
+     [
+      "3",
+      "An adult on strong drugs that suppress T cells, before a trip"
+     ],
+     [
+      "4",
+      "A healthy adult who wants protection against tetanus after a garden injury"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-vaccine-types-1",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which vaccine is the live attenuated one?",
+   "stimulus": "vaccine-types-s1",
+   "options": [
+    "Vaccine C, with its adjuvant",
+    "Vaccine A",
+    "Vaccine E, the joined sugar",
+    "Vaccine B, the killed one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Killer T cells are the clearest sign: the antigen has to be made inside the body’s own cells.",
+    "options": [
+     "A purified protein does not enter the route that raises killer T cells.",
+     "Right: one dose, high antibody, and killer T cells, which need the antigen made inside cells.",
+     "A conjugate raises antibody. It does not make protein inside cells.",
+     "Killed virus does not multiply, and it raises almost no killer T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-2",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do D and E differ so much, although the protective target is the same sugar?",
+   "stimulus": "vaccine-types-s1",
+   "options": [
+    "D is given at a lower dose",
+    "E brings a protein for T cells",
+    "E is a live vaccine",
+    "E uses a different sugar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why conjugate vaccines work in babies and pure sugar vaccines do not.",
+    "options": [
+     "Dose is not the difference here, and D is given once.",
+     "Right: linked recognition turns a T-independent antigen into a T-dependent one.",
+     "Neither is live.",
+     "The set says the sugar is the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-3",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A clinic gives the full course of vaccine B to 240 people. How many doses are needed?",
+   "stimulus": "vaccine-types-s1",
+   "why": {
+    "correct": "$240 \\times 3 = 720$ doses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 243,
+      "why": "You added 3 instead of multiplying by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-4",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person who cannot make T cell responses needs protection against the microbe of vaccine A. What would you expect, and what would you do?",
+   "stimulus": "vaccine-types-s1",
+   "options": [
+    "Give vaccine A twice as often",
+    "Give vaccine A with an adjuvant",
+    "Avoid the live vaccine; find a non-live one",
+    "Give vaccine A at a higher dose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the main safety rule for live vaccines: avoid them in severe immunodeficiency and in pregnancy.",
+    "options": [
+     "The problem is not the schedule.",
+     "An adjuvant does not make a live vaccine safe here.",
+     "Right: a weakened microbe can multiply out of control with no response to hold it back.",
+     "A higher dose of a live vaccine raises the danger."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-5",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the second dose raise antibody in the toddlers given the conjugate?",
+   "stimulus": "vaccine-types-s2",
+   "why": {
+    "correct": "$\\frac{16.0}{3.2} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      16.0,
+      3.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12.8,
+      "why": "That is the difference in units/mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-6",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the clearest sign in this table that the pure sugar gives little memory?",
+   "stimulus": "vaccine-types-s2",
+   "options": [
+    "Adults stop at 5.1 units",
+    "The second dose adds nothing",
+    "The conjugate reaches 24.0",
+    "Toddlers start at 0.3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A booster response is the practical test for memory, in a person and in a trial.",
+    "options": [
+     "A level by itself says nothing about memory.",
+     "Right: 4.8 to 5.1 in adults is no booster effect.",
+     "That is about the other vaccine.",
+     "That shows a poor first response, not the absence of memory."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-7",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the toddlers answer the pure sugar so poorly?",
+   "stimulus": "vaccine-types-s2",
+   "options": [
+    "They have too few helper T cells",
+    "Their B cells cannot yet work alone",
+    "They have no B cells before the age of two",
+    "They clear the sugar from the blood faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A vaccine has to fit the immune system of the person who gets it.",
+    "options": [
+     "They have them, which is why the conjugate works.",
+     "Right: T-independent responses to sugars mature slowly, by about two years.",
+     "They have B cells and answer the conjugate well.",
+     "That is not the explanation, and it would also affect the conjugate."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-8",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which result would you expect in toddlers given a third dose of the conjugate?",
+   "stimulus": "vaccine-types-s2",
+   "options": [
+    "A flat line, as with pure sugar",
+    "A rise of exactly 5 times again",
+    "A fall to the level after dose 1",
+    "A further, smaller rise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Predicting the size and not just the direction forces you to say what you expect and why.",
+    "options": [
+     "That is the pattern of the pure sugar, not of the conjugate.",
+     "Doses do not multiply the level by the same factor without limit.",
+     "Boosters do not lower levels.",
+     "Right: memory is there, and responses flatten as the level climbs."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-9",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which person should not be given a live vaccine?",
+   "stimulus": "vaccine-types-s3",
+   "options": [
+    "Persons 1 and 3",
+    "Person 3, on the drugs, alone",
+    "Each of the four may have one",
+    "Person 1, the pregnant woman, alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule is about a microbe that still multiplies, however weakened.",
+    "options": [
+     "Right: a live vaccine is avoided in pregnancy and in severe immunosuppression.",
+     "Live vaccines are also avoided in pregnancy.",
+     "Two of the four have a clear reason to avoid them.",
+     "Person 3 cannot hold a weakened microbe in check either."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-10",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of vaccine fits person 2 best?",
+   "stimulus": "vaccine-types-s3",
+   "options": [
+    "A conjugate",
+    "No vaccine until the age of two",
+    "A toxoid",
+    "A pure sugar vaccine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The conjugate vaccines changed what was possible in the first two years of life.",
+    "options": [
+     "Right: at 7 months a pure sugar works poorly, and the conjugate brings T cell help.",
+     "The conjugate was made for exactly this age.",
+     "A toxoid protects against a toxin, not against a capsule.",
+     "Children under two answer these poorly."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-11",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does person 4 need, and of what kind?",
+   "stimulus": "vaccine-types-s3",
+   "options": [
+    "Nothing, since the injury is small",
+    "A live vaccine against the bacterium",
+    "A toxoid, as a booster",
+    "A conjugate against the capsule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tetanus bacteria grow in the wound. The antibody that protects binds their toxin.",
+    "options": [
+     "The need depends on the wound and on when the last dose was given, so the question is worth asking.",
+     "No live vaccine is used against tetanus, and the danger comes from the toxin.",
+     "Right: the tetanus vaccine is a changed toxin, and a booster raises antibody within days.",
+     "Tetanus is caused by a toxin, not by a capsule."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-12",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an adjuvant?",
+   "options": [
+    "An antibody given with the vaccine",
+    "A weakened form of the microbe",
+    "A preservative that keeps the vaccine sterile",
+    "Something added to strengthen the response"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Aluminum salts have been used for this for almost a century. Newer adjuvants hold molecules that bind pattern recognition receptors.",
+    "options": [
+     "That is passive protection, not an adjuvant.",
+     "That is a live attenuated vaccine.",
+     "Preservatives do that job, and they are not adjuvants.",
+     "Right: it supplies the danger signals that a purified antigen lacks."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-13",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about live attenuated vaccines are right? Select all that apply.",
+   "options": [
+    "They are easier to store than most other vaccines",
+    "They usually raise killer T cells as well as antibody",
+    "They often protect after one or two doses",
+    "They contain no antigen",
+    "They are avoided in severe immunodeficiency"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Strong and lasting, with more care needed in storage and in who may receive them.",
+    "options": [
+     "They are fragile and sensitive to heat and light.",
+     "The antigen is made inside the body’s own cells.",
+     "They multiply, so a small dose goes a long way.",
+     "They contain the whole weakened microbe.",
+     "A weakened microbe can still grow out of control."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-14",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a purified protein vaccine usually need an adjuvant, while a live vaccine does not?",
+   "options": [
+    "A purified protein misses the B cell receptor",
+    "A live microbe brings its own danger signals",
+    "A live microbe carries more protein",
+    "An adjuvant makes the protein last longer in the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Signal 1 without signal 2 is a poor way to start a response, as the topic on tolerance showed.",
+    "options": [
+     "It binds well. What is missing is the push for a full response.",
+     "Right: its molecules bind pattern recognition receptors, so dendritic cells mature on their own.",
+     "Amount is not the problem. The missing part is the second signal.",
+     "Some adjuvants do slow its release, and the main job is to supply danger signals."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-15",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new vaccine must protect people in a place with little refrigeration, and must be safe in people with a weakened immune system. Which kind fits best?",
+   "options": [
+    "An inactivated whole vaccine given once",
+    "A subunit vaccine with an adjuvant",
+    "A live attenuated vaccine",
+    "A pure sugar vaccine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real choices weigh protection against cost, storage, number of doses and who may receive it.",
+    "options": [
+     "Inactivated vaccines usually need several doses.",
+     "Right: it is not live, so it is safe here, and purified proteins are usually more robust than live vaccines.",
+     "It is fragile in heat and unsafe for these people.",
+     "It gives little memory and works poorly in small children."
+    ]
+   }
+  },
+  {
+   "id": "imm-vaccine-types-16",
+   "unit": "vaccination",
+   "topic": "vaccine-types",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two vaccines against the same bacterium.",
+   "why": {
+    "correct": "The B cell binds the sugar, takes in the whole thing and shows peptides of the protein to a helper T cell."
+   },
+   "specific": {
+    "frame": "A pure sugar vaccine is a ___ antigen, so it works poorly in babies. Joining the sugar to a protein makes it ___, so helper T cells take part.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "T-independent",
+       "T-dependent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sugar alone has no peptides for T cells."
+      }
+     },
+     "b": {
+      "label": "After joining",
+      "options": [
+       "T-dependent",
+       "T-independent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The added protein is exactly what brings T cell help."
+      }
+     }
+    },
+    "model": "A pure sugar vaccine is a T-independent antigen, so it works poorly in babies. Joining the sugar to a protein makes it T-dependent, so helper T cells take part."
+   }
+  }
+ ]
+}
