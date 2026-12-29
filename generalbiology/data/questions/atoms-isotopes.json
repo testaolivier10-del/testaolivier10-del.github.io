@@ -577,27 +577,27 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A grass basket from a dry cave has 1/8 of the carbon-14 that living grass has. The half-life of carbon-14 is 5,730 years. How old is the basket? Write the setup, then the number.",
+   "q": "Two layers of peat in a bog hold remains of moss. Moss from the upper layer has 1/4 of the carbon-14 of living moss, and moss from the lower layer has 1/16. The half-life of carbon-14 is 5,730 years. How many years passed between the two layers? Write the setup, then the number.",
    "why": {
-    "correct": "1/8 = ½ × ½ × ½, so 3 half-lives have passed: 3 × 5,730 = 17,190 years, or about 17,000."
+    "correct": "1/4 is 2 half-lives and 1/16 is 4 half-lives. The layers are 4 − 2 = 2 half-lives apart: 2 × 5,730 = 11,460 years."
    },
    "setup": {
-    "answer": "3 * 5730",
+    "answer": "4*5730 - 2*5730",
     "mistakes": [
      {
-      "expr": "(1/8) * 5730",
-      "why": "The 1/8 is the share that is left. Count how many halvings lead to it."
+      "expr": "(1/4 - 1/16) * 5730",
+      "why": "Those are the shares that are left. Count how many halvings lead to each one."
      },
      {
-      "expr": "8 * 5730",
-      "why": "It takes 3 halvings, not 8, to get down to 1/8."
+      "expr": "4 * 5730",
+      "why": "That is the age of the lower layer. Subtract the age of the upper one."
      }
     ],
     "then": {
      "from": {
       "fn": "mul",
       "args": [
-       3,
+       2,
        5730
       ]
      },
