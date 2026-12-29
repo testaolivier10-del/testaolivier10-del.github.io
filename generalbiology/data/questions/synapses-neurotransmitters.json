@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "synapses-neurotransmitters-s1": {
+   "kind": "quantitative",
+   "title": "Calcium at a crayfish synapse",
+   "text": "A lab stimulates an axon that meets a claw muscle, changes the Ca<sup>2+</sup> in the fluid and counts the vesicles that release their content.",
+   "invented": true,
+   "table": {
+    "caption": "Release at one synapse (invented data for practice)",
+    "cols": [
+     "Test",
+     "Ca<sup>2+</sup> outside (mM)",
+     "Action potential in the axon?",
+     "Vesicles released"
+    ],
+    "rows": [
+     [
+      "A",
+      "13",
+      "yes",
+      "48"
+     ],
+     [
+      "B",
+      "6.5",
+      "yes",
+      "12"
+     ],
+     [
+      "C",
+      "0",
+      "yes",
+      "0"
+     ],
+     [
+      "D",
+      "13",
+      "no",
+      "0"
+     ],
+     [
+      "E",
+      "0, but Ca<sup>2+</sup> injected into the terminal",
+      "no",
+      "41"
+     ]
+    ]
+   }
+  },
+  "synapses-neurotransmitters-s2": {
+   "kind": "quantitative",
+   "title": "Votes on a locust neuron",
+   "text": "A neuron in a locust rests at −68 mV and has its threshold at −54 mV. Four other neurons reach it. The table gives the change that one signal from each makes at the start of the axon. Assume that changes at the same moment simply add.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of single inputs (invented data for practice)",
+    "cols": [
+     "Input",
+     "Change (mV)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+6"
+     ],
+     [
+      "2",
+      "+5"
+     ],
+     [
+      "3",
+      "+4"
+     ],
+     [
+      "4",
+      "−7"
+     ]
+    ]
+   },
+   "figure": "synapses-neurotransmitters-summation"
+  },
+  "synapses-neurotransmitters-s3": {
+   "kind": "quantitative",
+   "title": "Three worms that move badly",
+   "text": "In a small roundworm, neurons release acetylcholine onto the muscles. Three mutants move badly. A lab stimulates the nerve and also drips acetylcholine directly on the muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Neuron and muscle in four worms (invented data for practice)",
+    "cols": [
+     "Worm",
+     "Acetylcholine released (% of wild type)",
+     "Contraction when acetylcholine is dripped on",
+     "Time until the cleft is clear (ms)"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "100",
+      "strong, short",
+      "2"
+     ],
+     [
+      "X",
+      "6",
+      "strong, short",
+      "2"
+     ],
+     [
+      "Y",
+      "102",
+      "none",
+      "2"
+     ],
+     [
+      "Z",
+      "98",
+      "strong, does not end",
+      "55"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-synapses-neurotransmitters-1",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What directly makes vesicles in an axon terminal fuse with the membrane?",
+   "options": [
+    "Sodium that leaves the terminal",
+    "Neurotransmitter that binds to the vesicles",
+    "Calcium that flows into the terminal",
+    "Potassium that enters from the cleft"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Voltage opens calcium channels, and calcium starts exocytosis.",
+    "options": [
+     "Sodium enters during an action potential. It is not the trigger for release.",
+     "Neurotransmitter is inside the vesicles, waiting.",
+     "Right: the action potential opens voltage-gated Ca<sup>2+</sup> channels.",
+     "Potassium leaves the cell. It does not trigger release."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-2",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two tests show best that Ca<sup>2+</sup> entering the terminal is what triggers release, and not the voltage itself?",
+   "stimulus": "synapses-neurotransmitters-s1",
+   "options": [
+    "A and B, since both show release",
+    "C and E, since each has just one of the factors",
+    "A and D, since the calcium outside is the same in both",
+    "B and D, since they differ in release"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To separate two possible causes, give each one alone.",
+    "options": [
+     "They show that more calcium means more release, but both have an action potential.",
+     "Right: voltage without calcium gives nothing, and calcium without voltage works.",
+     "They show that an action potential matters, which fits both ideas.",
+     "They differ in two ways, so they cannot separate the two ideas."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-3",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each vesicle holds 6,000 molecules of neurotransmitter. How many molecules are released in test A?",
+   "stimulus": "synapses-neurotransmitters-s1",
+   "why": {
+    "correct": "$48 \\times 6{,}000 = 288{,}000$ molecules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48,
+      6000
+     ]
+    },
+    "prob": false,
+    "unit": "molecules",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        6000
+       ]
+      },
+      "why": "That is test B, with half the calcium."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6000,
+        48
+       ]
+      },
+      "why": "You divided. Each of the 48 vesicles brings 6,000 molecules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-4",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When outside Ca<sup>2+</sup> is halved, by what factor does release fall?",
+   "stimulus": "synapses-neurotransmitters-s1",
+   "why": {
+    "correct": "$\\frac{48}{12} = 4$. Release falls more steeply than calcium, because several Ca<sup>2+</sup> ions must act together at each vesicle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in calcium. Compare the vesicles."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        12
+       ]
+      },
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-5",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Inputs 1, 2, 3 and 4 all fire at the same moment. What voltage does the neuron reach, in mV?",
+   "stimulus": "synapses-neurotransmitters-s2",
+   "why": {
+    "correct": "$-68 + 6 + 5 + 4 - 7 = -60$ mV. That is below threshold, so it does not fire."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -68,
+      6,
+      5,
+      4,
+      -7
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": -53,
+      "why": "You left out the inhibitory input. Add −7 as well."
+     },
+     {
+      "value": 8,
+      "why": "That is the sum of the changes. Start from the resting value of −68 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-6",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which set of inputs, all at the same moment, makes the neuron fire?",
+   "stimulus": "synapses-neurotransmitters-s2",
+   "options": [
+    "Inputs 1 and 2",
+    "Inputs 1 and 3",
+    "Inputs 1, 2 and 4",
+    "Inputs 1, 2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It needs a rise of 14 mV.",
+    "options": [
+     "$-68 + 11 = -57$ mV, still below threshold.",
+     "$-68 + 10 = -58$ mV.",
+     "$-68 + 4 = -64$ mV.",
+     "Right: $-68 + 15 = -53$ mV, just past −54 mV."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-7",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Input 2 alone fires three times within 3 ms, and the neuron reaches threshold. What is this called?",
+   "stimulus": "synapses-neurotransmitters-s2",
+   "options": [
+    "Temporal summation",
+    "Spatial summation",
+    "Saltatory conduction",
+    "Reuptake"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Temporal: one synapse, quick repeats. Spatial: several synapses at once.",
+    "options": [
+     "Right: signals from one synapse, close together in time, add up.",
+     "That is when several synapses act at the same time.",
+     "That is how signals run along axons with myelin.",
+     "That is how neurotransmitter is removed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-8",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Input 4 opens Cl<sup>−</sup> channels. Why does that keep the neuron from firing, even though it is not a “stop” signal in itself?",
+   "stimulus": "synapses-neurotransmitters-s2",
+   "options": [
+    "Cl<sup>−</sup> blocks the neuron’s sodium channels",
+    "Cl<sup>−</sup> destroys the excitatory neurotransmitter",
+    "Cl<sup>−</sup> brings in negative charge",
+    "Cl<sup>−</sup> uses up the ATP of the pump"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Inhibition makes the sum smaller. The neuron still adds up everything.",
+    "options": [
+     "Chloride passes through its own channels and does not plug others.",
+     "Enzymes or transporters remove neurotransmitter, not chloride.",
+     "Right: the voltage moves away from threshold, so more excitation is needed.",
+     "Ions that flow through channels use no ATP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-9",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part is most likely missing or faulty in worm Y?",
+   "stimulus": "synapses-neurotransmitters-s3",
+   "options": [
+    "The vesicles of the axon terminal",
+    "The acetylcholine receptors",
+    "The voltage-gated Na<sup>+</sup> channels of the axon",
+    "The enzyme that breaks down acetylcholine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Signal present, no response, even when it is added directly: look at the receptor.",
+    "options": [
+     "Release is normal at 102%.",
+     "Right: the signal is there, but the muscle cannot read it.",
+     "Then little acetylcholine would be released.",
+     "The cleft is cleared in the normal time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-10",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The muscles of worm Z stay tense. What is missing?",
+   "stimulus": "synapses-neurotransmitters-s3",
+   "options": [
+    "Acetylcholinesterase",
+    "Calcium channels in the terminal",
+    "Vesicles that hold acetylcholine",
+    "Receptors on the muscle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A signal that does not end is as harmful as one that does not come.",
+    "options": [
+     "Right: this enzyme normally clears the cleft within a few milliseconds.",
+     "Release is normal, so calcium gets in.",
+     "98% of the usual amount is released.",
+     "The muscle contracts strongly."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-11",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug slows down acetylcholinesterase a little. Which worm might move better with it?",
+   "stimulus": "synapses-neurotransmitters-s3",
+   "options": [
+    "Worm Y, because it has the most acetylcholine",
+    "Worm Z, because its cleft takes long to clear",
+    "No worm, because a drug does not replace a gene",
+    "Worm X, because its acetylcholine would last longer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some human muscle weakness is treated on the same principle.",
+    "options": [
+     "Its muscles cannot respond, however long the signal lasts.",
+     "Its signal lasts too long already. The drug would make it worse.",
+     "The drug need not replace a gene. It can make up for part of the loss.",
+     "Right: the few molecules that are released get more time to act."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-12",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "One neurotransmitter makes skeletal muscle contract and slows the heart. How can acetylcholine do both?",
+   "options": [
+    "Two kinds of acetylcholine exist, one for each tissue",
+    "The heart breaks it down into a new signal first",
+    "The two tissues have different receptors for it",
+    "The heart gets a much larger dose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The receptor decides the effect, as with other signals.",
+    "options": [
+     "It is the same molecule in both places.",
+     "It binds as it is.",
+     "Right: one receptor is a channel for positive ions, the other works through a G protein.",
+     "The type of response comes from the receptor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-13",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the reuptake of serotonin. Which effects do you expect at once? Select all that apply.",
+   "options": [
+    "Neurons make less serotonin receptor protein within seconds",
+    "Serotonin stays longer in the synaptic cleft",
+    "The next cell can no longer bind serotonin",
+    "Action potentials in the axon get taller"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Several drugs for depression work this way. Their benefit takes weeks, so slower changes in the brain matter too.",
+    "options": [
+     "Not right: such changes take days or weeks.",
+     "Right: the main way to remove it is blocked.",
+     "Not right: its receptors are not touched.",
+     "Not right: they are all or none, and the drug does not act on them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-14",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit electrical synapses but not chemical ones? Select all that apply.",
+   "options": [
+    "Ions pass from cell to cell through gap junctions",
+    "The signal can be changed from excitation to inhibition",
+    "Calcium starts the release of vesicles",
+    "There is almost no delay"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Electrical: fast and simple. Chemical: slower, but flexible.",
+    "options": [
+     "Right: the two cytoplasms are joined by channels.",
+     "Not right: this is a strength of chemical synapses.",
+     "Not right: no vesicles are needed here.",
+     "Right: ions flow straight across. A chemical synapse takes about half a millisecond or more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-15",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an electron microscope image, magnified 40,000 times, a synaptic cleft is 1.2 mm wide. How wide is it really, in nm? (1 mm = 10<sup>6</sup> nm)",
+   "why": {
+    "correct": "1.2 mm is 1,200,000 nm. $\\frac{1{,}200{,}000}{40{,}000} = 30$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        1000000.0
+       ]
+      },
+      40000
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        40000
+       ]
+      },
+      "why": "That is in millimeters. Turn 1.2 mm into nanometers first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        40000
+       ]
+      },
+      "why": "You multiplied. The real thing is smaller than its image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-16",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Adenosine builds up in the brain through the day. It binds receptors that make many neurons less active, and you feel sleepy. Caffeine fits the same receptors but does not switch them on. What does caffeine do?",
+   "options": [
+    "It keeps adenosine from acting",
+    "It breaks adenosine down in the cleft",
+    "It makes neurons release more adenosine",
+    "It carries adenosine back into the neurons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The adenosine is still there. When the caffeine is gone, the sleepiness returns.",
+    "options": [
+     "Right: it occupies the receptor, much as a competitive inhibitor occupies an active site.",
+     "That would take an enzyme. Caffeine binds to the receptor.",
+     "Then you would feel sleepier.",
+     "That is the work of transport proteins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-17",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A signal path is 1.2 m of axon at 80 m/s with two chemical synapses that each take 0.6 ms. Set up the total time in milliseconds.",
+   "why": {
+    "correct": "Axon: $\\frac{1.2}{80} = 0.015$ s, which is 15 ms. Synapses: $2 \\times 0.6 = 1.2$ ms. Total: 16.2 ms."
+   },
+   "setup": {
+    "answer": "1.2/80*1000+2*0.6",
+    "mistakes": [
+     {
+      "expr": "1.2/80+2*0.6",
+      "why": "The first term is in seconds. Multiply it by 1,000 before you add milliseconds."
+     },
+     {
+      "expr": "1.2/80*1000+0.6",
+      "why": "There are two synapses, so count the delay twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1.2,
+           80
+          ]
+         },
+         1000
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-synapses-neurotransmitters-18",
+   "unit": "nervous-system",
+   "topic": "synapses-neurotransmitters",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of an inhibitory synapse that uses GABA.",
+   "why": {
+    "correct": "GABA is the main inhibitory neurotransmitter of the brain."
+   },
+   "specific": {
+    "frame": "GABA binds to receptors on the ___ cell. Channels open and let ___ in. The inside becomes ___ negative, so the cell is less likely to fire.",
+    "slots": {
+     "a": {
+      "label": "Cell",
+      "options": [
+       "receiving",
+       "sending"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That cell releases GABA. The receptors that matter here sit across the cleft."
+      }
+     },
+     "b": {
+      "label": "Ion",
+      "options": [
+       "Cl<sup>−</sup>",
+       "Na<sup>+</sup>",
+       "Ca<sup>2+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sodium would bring the cell closer to threshold.",
+       "2": "Calcium carries positive charge and triggers release in the sending cell."
+      }
+     },
+     "c": {
+      "label": "Change",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Negative charge comes in, so the voltage falls."
+      }
+     }
+    },
+    "model": "GABA binds to receptors on the receiving cell. Chloride channels open and let Cl<sup>−</sup> in. The inside becomes more negative, so the cell is less likely to fire."
+   }
+  }
+ ]
+}

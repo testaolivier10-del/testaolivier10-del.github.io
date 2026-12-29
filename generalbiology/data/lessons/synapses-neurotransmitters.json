@@ -1,0 +1,71 @@
+{
+ "topic": "synapses-neurotransmitters",
+ "hook": "In 1921 Otto Loewi kept two frog hearts beating in salt water. He stimulated the nerve that slows the first heart, then poured its fluid over the second. The second heart slowed down too, though no nerve had touched it. A chemical had carried the message.",
+ "prereq": [
+  {
+   "q": "What happens to an action potential on its way down an axon?",
+   "options": [
+    "It keeps its full size",
+    "It slowly fades",
+    "It grows"
+   ],
+   "correct": 0,
+   "why": "It is renewed at each patch or node.",
+   "review": "action-potentials"
+  },
+  {
+   "q": "How does a vesicle empty its content outside the cell?",
+   "options": [
+    "By exocytosis",
+    "By diffusion through the bilayer",
+    "By osmosis"
+   ],
+   "correct": 0,
+   "why": "The vesicle fuses with the plasma membrane.",
+   "review": "active-bulk-transport"
+  }
+ ],
+ "figure": {
+  "figure": "synapses-neurotransmitters-steps",
+  "caption": "Read the numbers 1 to 5. The whole sequence takes about a millisecond."
+ },
+ "chain": [
+  {
+   "cause": "An action potential reaches the axon terminal",
+   "effect": "voltage-gated Ca<sup>2+</sup> channels open"
+  },
+  {
+   "cause": "Ca<sup>2+</sup> flows in",
+   "effect": "vesicles fuse and release neurotransmitter"
+  },
+  {
+   "cause": "Neurotransmitter crosses the cleft and binds receptors",
+   "effect": "ion channels open in the next cell"
+  },
+  {
+   "cause": "Many small changes add up at the start of the axon",
+   "effect": "if they reach threshold, the next cell fires"
+  }
+ ],
+ "ideas": [
+  "Excitatory input: closer to threshold (for example Na<sup>+</sup> in). Inhibitory input: farther away (Cl<sup>−</sup> in or K<sup>+</sup> out).",
+  "Temporal summation: one synapse, fast repeats. Spatial summation: several synapses at once.",
+  "The receptor, not the neurotransmitter, decides the effect.",
+  "The signal must end: an enzyme breaks the neurotransmitter down, or a transporter takes it back."
+ ],
+ "misconception": {
+  "wrong": "The neurotransmitter goes into the next neuron and turns into its action potential.",
+  "right": "It stays outside. It binds receptors on the surface, and these open channels. The next cell makes its own action potential, if the inputs add up to threshold."
+ },
+ "check": [
+  "gbi-synapses-neurotransmitters-1",
+  "gbi-synapses-neurotransmitters-2",
+  "gbi-synapses-neurotransmitters-3",
+  "gbi-synapses-neurotransmitters-5",
+  "gbi-synapses-neurotransmitters-6",
+  "gbi-synapses-neurotransmitters-7",
+  "gbi-synapses-neurotransmitters-9",
+  "gbi-synapses-neurotransmitters-12"
+ ],
+ "summary": "At a chemical synapse, an action potential opens Ca<sup>2+</sup> channels, and Ca<sup>2+</sup> makes vesicles release neurotransmitter. It crosses the cleft and opens channels in the next cell. Each input makes a small change that excites or inhibits. The cell adds them up and fires if it reaches threshold. Enzymes and reuptake end the signal."
+}
