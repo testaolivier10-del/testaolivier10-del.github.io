@@ -1,0 +1,58 @@
+<p>Drawing blood from young children often ends in tears. A clinic randomly assigns 245 children. Of 120 who listen to music on headphones, 54 cry. Of 125 with the usual care, 75 cry (invented data). That is 45% against 60%. Do headphones help, or did luck put the calmer children in one group?</p>
+
+<h2>The difference and its uncertainty</h2>
+<p>You compared two risks before, with a risk difference and a risk ratio. Now you ask how sure the comparison is. The parameters are two population proportions, $p_1$ and $p_2$. The best guess of $p_1 - p_2$ is the difference between the sample proportions, $0.45 - 0.60 = -0.15$.</p>
+<p>As with two means, both parts are uncertain, so their variances add. For one proportion the variance is $\frac{p(1 - p)}{n}$. What you put in for <i>p</i> depends on the job.</p>
+
+<h2>The test pools</h2>
+<p>The null hypothesis says $p_1 = p_2$. If so, the two samples come from the same proportion, and all the data together give the best estimate of it. This is the <b>pooled proportion</b>:</p>
+<p>$$\hat{p} = \frac{x_1 + x_2}{n_1 + n_2} \qquad z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1 - \hat{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$$</p>
+<p>Here $x_1$ and $x_2$ are the numbers of successes. This is the <b>two-proportion z-test</b>.</p>
+<div class="worked">
+<p><b>Worked problem: headphones.</b> Test at α = 0.05 whether the proportions that cry differ, and estimate the difference.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: $p_1 = p_2$. <i>H</i><sub>A</sub>: $p_1 \neq p_2$. Group 1 has headphones.</p>
+<p><b>2. Conditions.</b> Random assignment, each child counted once, and counts of 54, 66, 75 and 50, all above 10.</p>
+<p><b>3. Pool.</b> $\hat{p} = \frac{54 + 75}{120 + 125} = \frac{129}{245} = 0.527$.</p>
+<p><b>4. Standard error.</b> $\sqrt{0.527 \times 0.473 \left(\frac{1}{120} + \frac{1}{125}\right)} = 0.0638$.</p>
+<p><b>5. Statistic.</b> $z = \frac{0.45 - 0.60}{0.0638} = -2.35$, and p = 0.019. Reject.</p>
+<p><b>6. Interval.</b> Now without pooling: $\sqrt{\frac{0.45 \times 0.55}{120} + \frac{0.60 \times 0.40}{125}} = 0.0631$. So $-0.15 \pm 1.96 \times 0.0631$ gives −0.27 to −0.03.</p>
+<p><b>7. Conclusion.</b> Fewer children cry with headphones. The true gain is somewhere between 3 and 27 fewer per 100. Lots decided who got them, so the headphones are a fair explanation. Everyone could see them, though, so whoever judged the crying was not blinded.</p>
+</div>
+<figure id="fig-headphones" data-fig="two-proportions-headphones"><figcaption>A gap of 15 points, and what the data allow it to be.</figcaption></figure>
+
+<h2>The interval does not pool</h2>
+<p>A confidence interval does not claim that the proportions are equal. So each sample keeps its own proportion:</p>
+<p>$$\hat{p}_1 - \hat{p}_2 \pm z^* \sqrt{\frac{\hat{p}_1(1 - \hat{p}_1)}{n_1} + \frac{\hat{p}_2(1 - \hat{p}_2)}{n_2}}$$</p>
+<p>with $z^* = 1.96$ for 95%. The two standard errors are usually almost equal (0.0638 and 0.0631 above). Because they are not the same, a test and an interval can disagree in a rare borderline case. That is no cause for worry. Say that the result is on the edge.</p>
+<table class="compare">
+<thead><tr><th></th><th>Test</th><th>Confidence interval</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>Is there a difference?</td><td>How large is it?</td></tr>
+<tr><th>Proportion in the standard error</th><td>pooled, one for both</td><td>each sample's own</td></tr>
+<tr><th>Counts to check</th><td>expected ones, from the pooled value</td><td>successes and failures observed in each group</td></tr>
+<tr><th>Common rule</th><td colspan="2">at least 10 of each (some classes use 5)</td></tr>
+</tbody>
+</table>
+
+<h2>When nothing clear comes out</h2>
+<div class="worked">
+<p><b>Worked problem: mites on bats.</b> In one cave 28 of 70 bats carry mites, and in another 26 of 52. Do the caves differ?</p>
+<p><b>1. Proportions.</b> 0.40 and 0.50. Pooled: $\frac{54}{122} = 0.443$.</p>
+<p><b>2. Standard error.</b> $\sqrt{0.443 \times 0.557 \left(\frac{1}{70} + \frac{1}{52}\right)} = 0.0909$.</p>
+<p><b>3. Statistic.</b> $z = \frac{-0.10}{0.0909} = -1.10$, and p = 0.27. Fail to reject.</p>
+<p><b>4. Interval.</b> $-0.10 \pm 1.96 \times 0.0907$ gives −0.28 to 0.08.</p>
+<p><b>5. Conclusion.</b> The data do not show a difference. They do not show equality either: the second cave could have 28 points more, or 8 points fewer. About 60 bats per cave cannot settle it.</p>
+</div>
+
+<h2>Small groups and other intervals</h2>
+<p>With few successes or failures, the normal curve fits badly. Then use an exact test, which comes later in this chapter. For intervals, programs often use an adjusted method that behaves better in small samples. One simple version adds one success and one failure to each group before the formula is used. If your software prints slightly different limits, this may be why.</p>
+<p>The same comparison can be made with a two-by-two table and chi-square, in the next topic. For two groups both ways give the same p-value.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Averaging the two proportions to pool them.</b> Pool the counts. The larger group must weigh more.</li>
+<li><b>Mixing percent and percentage points.</b> From 60% to 45% is a drop of 15 points, and a drop of 25% of the risk.</li>
+<li><b>Judging by overlap.</b> Two overlapping intervals can hide a clear difference. Look at the interval for the difference.</li>
+<li><b>Using the test on paired answers.</b> Two answers from the same person are not two groups.</li>
+<li><b>Stopping at p.</b> A drop of 0.3 points can be significant in a huge trial and still not matter.</li>
+</ul>

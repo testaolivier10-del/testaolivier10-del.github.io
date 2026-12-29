@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "two-proportions-s1": {
+   "kind": "quantitative",
+   "title": "Buried acorns",
+   "text": "A forester puts out 280 acorns, each at its own spot. A coin toss decides whether an acorn is buried or left on the surface. In spring she counts how many have sprouted.",
+   "invented": true,
+   "table": {
+    "caption": "Acorns that sprouted (invented data for practice)",
+    "cols": [
+     "Group",
+     "Acorns",
+     "Sprouted",
+     "Proportion"
+    ],
+    "rows": [
+     [
+      "Buried",
+      "140",
+      "84",
+      "0.60"
+     ],
+     [
+      "Surface",
+      "140",
+      "56",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "two-proportions-s2": {
+   "kind": "quantitative",
+   "title": "A test kit in the mail",
+   "text": "A clinic wants more adults to get screened for bowel cancer. It randomly assigns 800 overdue patients. Half get a letter that reminds them. Half get the same letter with a home test kit in the envelope. The outcome is being screened within three months.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a two-proportion comparison (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Kit: screened",
+      "132 of 400 (33.0%)"
+     ],
+     [
+      "Letter: screened",
+      "96 of 400 (24.0%)"
+     ],
+     [
+      "Difference, kit minus letter",
+      "0.090"
+     ],
+     [
+      "95% CI",
+      "0.028 to 0.152"
+     ],
+     [
+      "z (pooled)",
+      "2.82"
+     ],
+     [
+      "p, two-sided",
+      "0.005"
+     ]
+    ]
+   }
+  },
+  "two-proportions-s3": {
+   "kind": "quantitative",
+   "title": "Two cough syrups",
+   "text": "In a randomized trial, 180 people take a new cough syrup and 175 an older one. The drug maker asks how many feel sleepy the next morning.",
+   "invented": true,
+   "table": {
+    "caption": "Sleepiness the next morning (invented data for practice)",
+    "cols": [
+     "Syrup",
+     "People",
+     "Sleepy",
+     "Proportion"
+    ],
+    "rows": [
+     [
+      "New",
+      "180",
+      "22",
+      "0.122"
+     ],
+     [
+      "Old",
+      "175",
+      "15",
+      "0.086"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-two-proportions-1",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the pooled proportion.",
+   "stimulus": "two-proportions-s1",
+   "why": {
+    "correct": "$\\frac{84 + 56}{140 + 140} = \\frac{140}{280} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "z2prop",
+     "args": [
+      84,
+      140,
+      56,
+      140
+     ],
+     "pick": "pc"
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Divide all 140 sprouted acorns by all 280 acorns, not by the size of one group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-2",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the test statistic <i>z</i>, buried minus surface. Then give its value.",
+   "stimulus": "two-proportions-s1",
+   "why": {
+    "correct": "The standard error is $\\sqrt{0.5 \\times 0.5 \\left(\\frac{1}{140} + \\frac{1}{140}\\right)} = 0.0598$, so $z = \\frac{0.20}{0.0598} = 3.35$."
+   },
+   "setup": {
+    "answer": "(0.60 - 0.40) / sqrt(0.5 * 0.5 * (1/140 + 1/140))",
+    "mistakes": [
+     {
+      "expr": "(0.60 - 0.40) / sqrt(0.5 * 0.5 / 140)",
+      "why": "Both samples add uncertainty: use 1/140 + 1/140."
+     },
+     {
+      "expr": "(0.60 - 0.40) / sqrt(0.5 * 0.5 / 280)",
+      "why": "Add 1/140 and 1/140. Joining the samples into one of 280 makes the standard error half of what it should be."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "z2prop",
+      "args": [
+       84,
+       140,
+       56,
+       140
+      ],
+      "pick": "z"
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-two-proportions-3",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a 95% confidence interval, the standard error uses each proportion on its own and is 0.0586. What is the lower end of the interval for the difference?",
+   "stimulus": "two-proportions-s1",
+   "why": {
+    "correct": "$0.20 - 1.96 \\times 0.0586 = 0.20 - 0.115 = 0.085$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci2prop",
+     "args": [
+      0.6,
+      140,
+      0.4,
+      140,
+      0.95
+     ],
+     "pick": "lo"
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ci2prop",
+       "args": [
+        0.6,
+        140,
+        0.4,
+        140,
+        0.95
+       ],
+       "pick": "hi"
+      },
+      "why": "That is the upper end. Subtract the margin of error."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.2,
+        0.0586
+       ]
+      },
+      "why": "Multiply the standard error by 1.96 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-4",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do the data support? (The p-value is 0.0008.)",
+   "stimulus": "two-proportions-s1",
+   "options": [
+    "Buried acorns sprout in 60% of cases in any forest",
+    "Burying acorns has no effect, since 40% sprouted anyway",
+    "Burying raised the share that sprouted, by about 9 to 31 points",
+    "Buried acorns sprout more, but the cause stays unknown"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Give the direction, the interval and what the design allows.",
+    "options": [
+     "60% is the sample value at one place, and it carries uncertainty.",
+     "The question is about the gap between the groups, and it is clearly not 0.",
+     "Right: chance assigned the acorns, so burying is a fair explanation.",
+     "A coin toss decided. That is what allows a statement about cause."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-5",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which null hypothesis does the output test?",
+   "stimulus": "two-proportions-s2",
+   "options": [
+    "33% and 24% are equal",
+    "The two mailings lead to the same true proportion screened",
+    "The kit leads to a higher proportion screened than the letter",
+    "Half of the overdue patients get screened"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In symbols: $p_1 = p_2$, or $p_1 - p_2 = 0$.",
+    "options": [
+     "Those are sample results. They are known to differ.",
+     "Right: it is about the proportions in the population.",
+     "That is a one-sided alternative.",
+     "No value of 50% is claimed anywhere."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-6",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many letters with a kit does it take, on average, for one more patient to be screened? Round up.",
+   "stimulus": "two-proportions-s2",
+   "why": {
+    "correct": "The number needed to treat is $\\frac{1}{0.09} = 11.1$. Round up to 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.09
+         ]
+        }
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Round up, so that you do not promise too much."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        33
+       ]
+      },
+      "why": "Use the difference between the proportions, 0.09, not the 33% of one group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-7",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic says that a kit is worth its price only if it adds at least 5 percentage points. What do the results say?",
+   "stimulus": "two-proportions-s2",
+   "options": [
+    "The kit is worth it, since p = 0.005",
+    "The kit is worth it, since 9 is more than 5",
+    "The kit is not worth it, since 2.8 is less than 5",
+    "A gain above 5 points is likely but not certain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the interval with the smallest gain that matters, not just with 0.",
+    "options": [
+     "The p-value speaks about a gain of 0, not about a gain of 5 points.",
+     "9 is the estimate. The true gain could be as small as 2.8 points.",
+     "2.8 is the low end. Most of the interval lies above 5.",
+     "Right: the interval runs from 2.8 to 15.2 and contains 5."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-8",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts about this study support the use of the <i>z</i>-test? Select all that apply.",
+   "stimulus": "two-proportions-s2",
+   "options": [
+    "Each patient counts once, and the two groups are separate",
+    "Each group has many patients who were screened and many who were not",
+    "The two groups have the same number of patients",
+    "The p-value is below 0.05"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The test needs independent units, independent groups and large enough counts.",
+    "options": [
+     "Right: that makes the samples independent.",
+     "Right: 132, 268, 96 and 304 are all far above 10.",
+     "Equal sizes are handy, but the test does not need them.",
+     "The result cannot justify the method. Check conditions before you look at p."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-9",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find <i>z</i> for new minus old. Use the pooled proportion.",
+   "stimulus": "two-proportions-s3",
+   "why": {
+    "correct": "The pooled proportion is $\\frac{37}{355} = 0.104$. The standard error is 0.0324, and $z = \\frac{0.1222 - 0.0857}{0.0324} = 1.13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "z2prop",
+     "args": [
+      22,
+      180,
+      15,
+      175
+     ],
+     "pick": "z"
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.12222222222222222,
+          0.08571428571428572
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.10422535211267606,
+              0.895774647887324
+             ]
+            },
+            355
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use 1/180 + 1/175 inside the square root, not 1/355."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-10",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two-sided p-value is 0.26. The 95% interval for the difference runs from −2.7 to 10.0 percentage points. What should the label of the new syrup say?",
+   "stimulus": "two-proportions-s3",
+   "options": [
+    "No clear difference was found, and an extra 10 in 100 is not ruled out",
+    "The new syrup causes no more sleepiness than the old one, as shown by p = 0.26",
+    "The new syrup makes 3.7% more people sleepy",
+    "The new syrup is safe for driving in the morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a harm, read the bad end of the interval.",
+    "options": [
+     "Right: a harmful difference is still in the interval.",
+     "A large p-value is not proof of equality.",
+     "That is the sample difference. The interval says how uncertain it is.",
+     "The trial compared two syrups. Even the old one made 9% sleepy."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-11",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second trial is planned with 4 times as many people in each group. If the proportions come out the same, how will the interval change?",
+   "stimulus": "two-proportions-s3",
+   "options": [
+    "It keeps its width and moves away from 0",
+    "It becomes half as wide around the same center",
+    "It becomes a quarter as wide around the same center",
+    "It becomes wider, since more people vary more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The new interval would be about 3.65 ± 3.2 points, which leaves out 0.",
+    "options": [
+     "The estimate is the same, so the center stays. The width changes.",
+     "Right: the standard error is divided by the square root of 4.",
+     "The standard error shrinks with the square root of the sample size.",
+     "More people make each proportion more exact."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-12",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study calls for a comparison of two independent proportions?",
+   "options": [
+    "The same 60 people are asked before and after a talk whether they would give blood",
+    "The mean weight of 40 rabbits is compared between two farms",
+    "The share of nests with chicks is compared between 90 low and 75 high nests",
+    "A clinic compares its share of missed visits with the national 18%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two separate groups and a yes or no outcome.",
+    "options": [
+     "Each person has two answers. The data are paired.",
+     "Weight is a measurement, so the comparison is between means.",
+     "Right: two separate groups and a yes or no outcome.",
+     "One sample and one stated value: a test of one proportion."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-13",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why does the test pool the two samples, while the confidence interval does not?",
+   "options": [
+    "A test needs a larger sample than an interval does",
+    "An interval is about means and a test is about proportions",
+    "Pooling makes the p-value smaller, which a test needs",
+    "The test is worked out as if the two proportions were equal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The interval makes no such claim, so each sample keeps its own proportion.",
+    "options": [
+     "Both use the same data. Pooling is not about the size.",
+     "Both are about proportions here.",
+     "Pooling can move p in either direction, and a test has no goal.",
+     "Right: then there is one shared proportion, and all the data estimate it."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-14",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One group has 30 successes in 60 trials. Another has 20 in 140. What is the pooled proportion?",
+   "why": {
+    "correct": "$\\frac{30 + 20}{60 + 140} = \\frac{50}{200} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "z2prop",
+     "args": [
+      30,
+      60,
+      20,
+      140
+     ],
+     "pick": "pc"
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.5,
+          0.14285714285714285
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the plain mean of 0.50 and 0.143. The larger group has to count for more, so pool the counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-15",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 95% interval for the share of eggs that hatch is 41% to 59% in hens on diet P and 55% to 73% on diet Q. The two intervals overlap. What can you say about the difference?",
+   "options": [
+    "It may still be significant, so work out the interval for it",
+    "It is not significant, since the two intervals overlap",
+    "It is significant, since the centers are 14 points apart",
+    "It is not a fair test, since both groups are hens"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The margins are 9 points each. For the difference they combine to $\\sqrt{9^2 + 9^2} = 12.7$, not to 18.",
+    "options": [
+     "Right: here the difference is 14 points, with a 95% interval from about 1 to 27.",
+     "Overlap of two separate intervals is too strict a test.",
+     "The size of the gap alone does not decide.",
+     "Two separate groups of hens can be compared."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-16",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a sample of 30 toads from one pond, 6 have a wart virus. In 90 toads from another pond, 14 have it. For the condition check of the test, find the smallest of the four expected counts.",
+   "why": {
+    "correct": "Pool first: $\\frac{6 + 14}{30 + 90} = \\frac{1}{6}$. In the smaller group, $30 \\times \\frac{1}{6} = 5$ toads with the virus are expected. That fails the rule of 10 and just meets the rule of 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        20,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the observed count. For the test, use the pooled proportion."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          120
+         ]
+        }
+       ]
+      },
+      "why": "That is the expected count in the larger group. The smaller group has a smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-proportions-17",
+   "unit": "categorical-tests",
+   "topic": "two-proportions",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 9 dogs on a new diet, 7 improve. Of 8 dogs on the old diet, 3 improve. A student wants to use a two-proportion z-test. Complete the advice.",
+   "why": {
+    "correct": "A topic later in this chapter teaches the exact test for two small groups."
+   },
+   "specific": {
+    "frame": "The z-test is ___ here, because ___. Use ___.",
+    "slots": {
+     "a": {
+      "label": "Verdict",
+      "options": [
+       "a poor choice",
+       "a good choice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The counts are far too small for the normal curve."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "the counts are too small",
+       "the groups differ in size",
+       "the dogs were not measured in kilograms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Unequal groups are no problem for the test.",
+       "2": "A yes or no outcome is what the test is made for."
+      }
+     },
+     "c": {
+      "label": "Alternative",
+      "options": [
+       "an exact test",
+       "a two-sample t-test",
+       "a paired t-test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for means of a numerical variable.",
+       "2": "No dog is tied to another dog, and the outcome is yes or no."
+      }
+     }
+    },
+    "model": "The z-test is a poor choice here, because the counts are too small. Use an exact test."
+   }
+  }
+ ]
+}
