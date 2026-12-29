@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "mammals-s1": {
+   "kind": "quantitative",
+   "title": "Milk for the cold",
+   "text": "The milk of two mammals is compared. One gram of fat gives about 9 kcal. One gram of protein or sugar gives about 4 kcal.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of milk (invented data for practice)",
+    "cols": [
+     "Per 100 g of milk",
+     "Seal on drifting ice",
+     "Wild horse"
+    ],
+    "rows": [
+     [
+      "Fat (g)",
+      "50",
+      "2"
+     ],
+     [
+      "Protein (g)",
+      "10",
+      "2"
+     ],
+     [
+      "Sugar (g)",
+      "1",
+      "7"
+     ],
+     [
+      "Time on milk",
+      "12 days",
+      "300 days"
+     ]
+    ]
+   }
+  },
+  "mammals-s2": {
+   "kind": "quantitative",
+   "title": "Three skulls",
+   "text": "A museum drawer holds three skulls of about the same size.",
+   "invented": true,
+   "table": {
+    "caption": "Notes on the skulls (invented data for practice)",
+    "cols": [
+     "Skull",
+     "Teeth",
+     "Lower jaw",
+     "Bones in the middle ear"
+    ],
+    "rows": [
+     [
+      "1",
+      "long pointed canines, cheek teeth like blades",
+      "one bone on each side",
+      "3"
+     ],
+     [
+      "2",
+      "chisels in front, a gap, broad ridged cheek teeth",
+      "one bone on each side",
+      "3"
+     ],
+     [
+      "3",
+      "40 cones, all alike",
+      "several bones on each side",
+      "1"
+     ]
+    ]
+   }
+  },
+  "mammals-s3": {
+   "kind": "quantitative",
+   "title": "Two mothers of 5 kg",
+   "text": "A marsupial and a placental mammal of the same size are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to raise young (invented data for practice)",
+    "cols": [
+     "",
+     "Marsupial",
+     "Placental mammal"
+    ],
+    "rows": [
+     [
+      "Length of pregnancy (days)",
+      "28",
+      "66"
+     ],
+     [
+      "Mass of one newborn (g)",
+      "0.5",
+      "350"
+     ],
+     [
+      "Time on milk (days)",
+      "210",
+      "90"
+     ],
+     [
+      "Mass at the end of milk (g)",
+      "1,200",
+      "1,200"
+     ]
+    ]
+   }
+  },
+  "mammals-s4": {
+   "kind": "quantitative",
+   "title": "Gliders",
+   "text": "A flying squirrel and a sugar glider both stretch a fold of skin between arm and leg and sail from tree to tree. A gene of 1,500 bases is compared in four mammals.",
+   "invented": true,
+   "table": {
+    "caption": "Differences in one gene (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Bases that differ"
+    ],
+    "rows": [
+     [
+      "Flying squirrel and tree squirrel",
+      "90"
+     ],
+     [
+      "Sugar glider and kangaroo",
+      "165"
+     ],
+     [
+      "Flying squirrel and sugar glider",
+      "360"
+     ],
+     [
+      "Tree squirrel and kangaroo",
+      "360"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-mammals-1",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the energy in 100 g of seal milk. Then give the number in kcal.",
+   "stimulus": "mammals-s1",
+   "why": {
+    "correct": "Fat $50 \\times 9 = 450$, protein $10 \\times 4 = 40$, sugar $1 \\times 4 = 4$. Together 494 kcal."
+   },
+   "setup": {
+    "answer": "50*9 + 10*4 + 1*4",
+    "mistakes": [
+     {
+      "expr": "(50 + 10 + 1)*4",
+      "why": "Fat gives 9 kcal per gram, not 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         50,
+         9
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         40,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "gbi-mammals-2",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much energy does seal milk hold as the same mass of horse milk?",
+   "stimulus": "mammals-s1",
+   "why": {
+    "correct": "Horse milk: $2 \\times 9 + 2 \\times 4 + 7 \\times 4 = 54$ kcal. Ratio: $\\frac{494}{54} = 9.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      494,
+      54
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That compares the fat alone. Add up the energy of all three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-3",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does very rich milk fit the life of this seal?",
+   "stimulus": "mammals-s1",
+   "options": [
+    "Seal pups are unable to digest sugar, so they need fat",
+    "The ice breaks up soon, so pups have to grow fast",
+    "Seals spend more time with their young than horses do",
+    "Cold makes milk thicker, so it holds more fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Milk is matched to the life of a species: how often the young drink, and for how long.",
+    "options": [
+     "They get a little sugar and use it. The question is about time and cold.",
+     "Right: in 12 days the pup must put on enough fat to live in icy water.",
+     "The table says the reverse.",
+     "Its content is set by the gland, not by the weather."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-4",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What did the animal with skull 2 most likely eat?",
+   "stimulus": "mammals-s2",
+   "options": [
+    "Fish",
+    "Meat",
+    "Grass and other tough plants",
+    "Nectar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap gives the tongue room to move food to the grinders.",
+    "options": [
+     "Slippery prey is held with pointed teeth.",
+     "Skull 1 has the blades for that.",
+     "Right: the front teeth cut and the broad ridges grind.",
+     "That takes a long tongue and hardly any teeth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-5",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which skull does not come from a mammal, and what is the best evidence?",
+   "stimulus": "mammals-s2",
+   "options": [
+    "Skull 1, because of its long pointed teeth",
+    "Skull 2, because teeth are missing in the gap",
+    "Skull 3, because its many teeth have one shape",
+    "Skull 3, because of its jaw and ear bones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three skulls, three diets, but the jaw and the ear show the branch.",
+    "options": [
+     "Many mammals have large canines.",
+     "Rodents, horses and rabbits have such a gap.",
+     "This is a hint, but dolphins are mammals with teeth like that.",
+     "Right: one bone per side below and three ear bones mark mammals. This skull has neither."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-6",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which sentence describes how mammals got three bones in the middle ear?",
+   "stimulus": "mammals-s2",
+   "options": [
+    "Two bones of the old jaw joint became smaller and took on hearing",
+    "Two bones were added to the ear, because mammals needed to hear better",
+    "The one ear bone of early amniotes broke into three pieces",
+    "Teeth moved from the jaw into the ear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evolution often gives an old part a new job.",
+    "options": [
+     "Right: fossils show the steps, and in embryos the bones still begin at the jaw.",
+     "A need does not make a bone. These two were there before.",
+     "That bone is still one bone, the innermost of the three.",
+     "Teeth are not related to these bones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-7",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the mother’s mass is the newborn placental mammal?",
+   "stimulus": "mammals-s3",
+   "why": {
+    "correct": "$5$ kg is 5,000 g, and $\\frac{350}{5{,}000} = 0.07$, or 7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      350,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "You divided by 500. A mass of 5 kg is 5,000 g."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.5,
+        5000
+       ]
+      },
+      "why": "That is the marsupial."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-8",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days does the marsupial need from the start of pregnancy to the end of milk?",
+   "stimulus": "mammals-s3",
+   "why": {
+    "correct": "$28 + 210 = 238$ days. The placental mammal needs 156."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      28,
+      210
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 156,
+      "why": "That is the placental mammal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-9",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does most of the growth up to 1,200 g take place in each?",
+   "stimulus": "mammals-s3",
+   "options": [
+    "In both of them before birth",
+    "In the marsupial before birth, in the other one on milk",
+    "In both of them on milk",
+    "In the marsupial on milk, in the other one before birth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even placental mammals do much of their growing on milk. Marsupials do nearly all of it.",
+    "options": [
+     "A marsupial newborn weighs half a gram.",
+     "The marsupial newborn is 700 times lighter than the other.",
+     "Right: more than 99% in the marsupial, and 850 of 1,200 g in the placental mammal.",
+     "The placental young grows from 350 to 1,200 g on milk, which is most of it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-10",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drought begins in the third week after the birth. Which mother can end her effort at a lower cost, and why?",
+   "stimulus": "mammals-s3",
+   "options": [
+    "The marsupial, since she has put little into her young so far",
+    "The marsupial, since her young can already look after itself",
+    "The placental, since her pregnancy is over",
+    "The placental, since her milk is of better quality"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neither way is more advanced. Each has its costs and gains.",
+    "options": [
+     "Right: a newborn of half a gram and three weeks of milk cost little. She can breed again soon.",
+     "At three weeks it is still helpless in the pouch.",
+     "She has already built 350 g of young.",
+     "The table says nothing about quality."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-11",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bases differ between the two gliders?",
+   "stimulus": "mammals-s4",
+   "why": {
+    "correct": "$\\frac{360}{1{,}500} = 0.24$, or 24%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      360,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the flying squirrel and the tree squirrel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-12",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the numbers say about the gliding skin?",
+   "stimulus": "mammals-s4",
+   "options": [
+    "It was present in the common ancestor of the four",
+    "It evolved twice, once in each branch",
+    "It passed from one species to the other by crossing",
+    "It makes the two gliders close relatives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Similar lives can lead to similar bodies. This is convergent evolution.",
+    "options": [
+     "Then the tree squirrel and the kangaroo would both have lost it. Two gains explain the data more simply.",
+     "Right: each glider is closest to an animal without the skin fold.",
+     "The two groups split over 100 million years ago and cannot cross.",
+     "Their genes differ as much as those of a squirrel and a kangaroo."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-13",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sugar glider is a marsupial. Which statements are right? Select all that apply.",
+   "stimulus": "mammals-s4",
+   "options": [
+    "Its closest relatives in the table are kangaroos",
+    "It lays eggs",
+    "It is a kind of flying squirrel",
+    "Its young is born tiny and lives on milk for a long time"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The way a young animal starts life tells you more here than its shape.",
+    "options": [
+     "Right: they differ at the fewest bases.",
+     "Not right: only monotremes do.",
+     "Not right: flying squirrels are placental mammals.",
+     "Right: that is the way of marsupials."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-14",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Dimetrodon</i>, a predator of about 290 million years ago, had one opening in the skull behind each eye, and teeth of different sizes. Who is its closest living relative among these?",
+   "options": [
+    "A crocodile, since both have a long jaw full of teeth",
+    "A salamander, since both are low and have a long tail",
+    "A mouse",
+    "A hen, since birds are living dinosaurs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It looks like a lizard, but the skull tells its branch.",
+    "options": [
+     "Crocodiles are on the reptile branch, which has a different skull.",
+     "Salamanders are not amniotes.",
+     "Right: the single opening marks the synapsids, the branch of the mammals.",
+     "<i>Dimetrodon</i> was no dinosaur. It lived tens of millions of years before them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-15",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two traits are found in all living mammals?",
+   "options": [
+    "Live birth and hair",
+    "A pouch and milk",
+    "Four legs and hair",
+    "Milk and hair"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Milk gave the group its name.",
+    "options": [
+     "The platypus and the echidnas lay eggs.",
+     "Only marsupials have pouches, and not all of them do.",
+     "Whales have no hind legs, and lizards have four.",
+     "Right: even whales have a few hairs, at least before birth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-16",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What passes from the mother to the young through the placenta?",
+   "options": [
+    "Her blood cells and the oxygen on them",
+    "Oxygen and nutrients, through thin tissue",
+    "Milk from her glands",
+    "Yolk that was stored in the egg"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wastes such as carbon dioxide go the other way.",
+    "options": [
+     "The two bloods flow past each other without mixing.",
+     "Right: they diffuse or are carried across.",
+     "Milk is given after birth.",
+     "A placental egg has next to no yolk."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mammals-17",
+   "unit": "vertebrates",
+   "topic": "mammals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Place the mammals on the tree of amniotes.",
+   "why": {
+    "correct": "The two are sister branches. Each has its own long history."
+   },
+   "specific": {
+    "frame": "Mammals belong to the ___ branch, which split from the ___ branch over 300 million years ago. So mammals did not evolve from ___.",
+    "slots": {
+     "a": {
+      "label": "Their branch",
+      "options": [
+       "synapsid",
+       "theropod",
+       "amphibian"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the branch of the birds.",
+       "2": "Amphibians are not amniotes."
+      }
+     },
+     "b": {
+      "label": "The other branch",
+      "options": [
+       "reptile",
+       "marsupial",
+       "lungfish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Marsupials are mammals.",
+       "2": "That split is far older and lies outside the amniotes."
+      }
+     },
+     "c": {
+      "label": "Not an ancestor",
+      "options": [
+       "lizards",
+       "early amniotes",
+       "early tetrapods"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They did come from early amniotes.",
+       "2": "They did come from early tetrapods."
+      }
+     }
+    },
+    "model": "Mammals are synapsids. This branch and the reptile branch split over 300 million years ago, so mammals did not evolve from lizards."
+   }
+  }
+ ]
+}
