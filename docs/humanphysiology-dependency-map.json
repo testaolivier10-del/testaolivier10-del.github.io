@@ -7459,6 +7459,89 @@
     "renal-clearance",
     "filtered-load"
    ]
+  },
+  {
+   "id": "organic-anion-transporter",
+   "term": "organic anion transporter",
+   "aliases": [
+    "organic anion transporters",
+    "organic cation transporter",
+    "organic cation transporters"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "tubular-secretion",
+    "antiporter"
+   ]
+  },
+  {
+   "id": "gfr-marker",
+   "term": "GFR marker",
+   "aliases": [
+    "filtration marker"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "glomerular-filtration-rate",
+    "renal-clearance"
+   ]
+  },
+  {
+   "id": "creatinine-clearance",
+   "term": "creatinine clearance",
+   "aliases": [],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "creatinine",
+    "gfr-marker"
+   ]
+  },
+  {
+   "id": "estimated-gfr",
+   "term": "estimated GFR",
+   "aliases": [
+    "eGFR"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "creatinine",
+    "glomerular-filtration-rate"
+   ]
+  },
+  {
+   "id": "para-aminohippurate",
+   "term": "PAH",
+   "aliases": [
+    "para-aminohippurate",
+    "para-aminohippuric acid"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "organic-anion-transporter"
+   ]
+  },
+  {
+   "id": "effective-renal-plasma-flow",
+   "term": "effective renal plasma flow",
+   "aliases": [
+    "ERPF"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "para-aminohippurate",
+    "renal-plasma-flow"
+   ]
+  },
+  {
+   "id": "renal-extraction",
+   "term": "extraction ratio",
+   "aliases": [
+    "renal extraction"
+   ],
+   "taughtIn": "measuring-gfr-rpf",
+   "dependsOn": [
+    "fick-principle"
+   ]
   }
  ],
  "circularDependencies": []
