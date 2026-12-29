@@ -2,35 +2,31 @@
  "stimuli": {
   "pollution-eutrophication-s1": {
    "kind": "quantitative",
-   "title": "A green pond through one summer night",
-   "text": "People feed bread to the ducks of a park pond, and droppings pile up. The water is thick with algae. Oxygen is measured through 24 hours. Most fish in the pond need at least 3 mg per liter.",
+   "title": "Three bottles in the dark",
+   "text": "A class fills three bottles with lake water, closes them without air and keeps them in the dark for five days. Bottle 2 also gets a spoonful of dead algae. Bottle 3 gets the same algae, but water and algae were first treated so that all bacteria in them were dead.",
    "invented": true,
    "table": {
-    "caption": "Oxygen in the pond (invented data for practice)",
+    "caption": "Oxygen in three bottles (invented data for practice)",
     "cols": [
-     "Time",
-     "Oxygen (mg per liter)"
+     "Bottle",
+     "Oxygen on day 0 (mg per liter)",
+     "Oxygen on day 5 (mg per liter)"
     ],
     "rows": [
      [
-      "2 p.m.",
-      "13.8"
+      "1: lake water",
+      "9.0",
+      "8.2"
      ],
      [
-      "8 p.m.",
-      "10.2"
+      "2: lake water and dead algae",
+      "9.0",
+      "1.5"
      ],
      [
-      "midnight",
-      "6.2"
-     ],
-     [
-      "5 a.m.",
-      "1.7"
-     ],
-     [
-      "10 a.m.",
-      "7.4"
+      "3: the same, bacteria killed",
+      "9.0",
+      "8.9"
      ]
     ]
    }
@@ -107,10 +103,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How fast does oxygen fall between 8 p.m. and midnight, in mg per liter per hour?",
+   "q": "How fast does oxygen fall in bottle 2 on average, in mg per liter per day?",
    "stimulus": "pollution-eutrophication-s1",
    "why": {
-    "correct": "$\\frac{10.2 - 6.2}{4} = 1.0$ mg per liter per hour."
+    "correct": "$\\frac{9.0 - 1.5}{5} = 1.5$ mg per liter per day."
    },
    "numeric": {
     "from": {
@@ -119,21 +115,25 @@
       {
        "fn": "sub",
        "args": [
-        10.2,
-        6.2
+        9.0,
+        1.5
        ]
       },
-      4
+      5
      ]
     },
     "prob": false,
-    "unit": "mg/L/h",
+    "unit": "mg/L/day",
     "askUnit": false,
-    "tol": 0.03,
+    "tol": 0.04,
     "mistakes": [
      {
-      "value": 4,
-      "why": "That is the fall in four hours. Divide by 4."
+      "value": 7.5,
+      "why": "That is the fall in five days. Divide by 5."
+     },
+     {
+      "value": 0.3,
+      "why": "You divided the oxygen that is left. Find the fall first."
      }
     ]
    }
@@ -146,22 +146,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why is oxygen so high in the afternoon and so low before dawn?",
+   "q": "What do bottles 2 and 3 show when you compare them?",
    "stimulus": "pollution-eutrophication-s1",
    "options": [
-    "Ducks stir air into the water by day and rest during the night",
-    "Warm water holds more oxygen than cold water does",
-    "Algae make oxygen by day, and all respire at night",
-    "Fish breathe at night and hold their breath by day"
+    "Dead algae soak up oxygen by themselves, like a sponge",
+    "Oxygen leaks out of bottles in the dark",
+    "Bacteria use up oxygen as they feed on algae",
+    "Dead algae go on making oxygen for some days"
    ],
    "correct": 2,
    "why": {
-    "correct": "At night the algae turn from makers of oxygen into users of it.",
+    "correct": "The same thing happens in the deep water of a lake after a bloom has died.",
     "options": [
-     "This would be a small effect. The change is far too large for it.",
-     "It holds less.",
-     "Right: the thicker the algae, the wider the swing.",
-     "Fish take in oxygen day and night."
+     "Then bottle 3 would lose as much.",
+     "Bottle 3 stood in the dark too and lost almost nothing.",
+     "Right: the food is the same in both. The bacteria make the difference.",
+     "Oxygen does not rise in any bottle."
     ]
    }
   },
@@ -173,22 +173,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "A ranger measures 13.8 mg per liter at 2 p.m. and says that the pond is healthy. What is wrong?",
+   "q": "What is bottle 1 for?",
    "stimulus": "pollution-eutrophication-s1",
    "options": [
-    "The fish need oxygen at 5 a.m. too",
-    "The value is too low for fish",
-    "Oxygen has nothing to do with algae",
-    "One pond is not enough for a mean"
+    "It shows the loss without added algae",
+    "It shows how much oxygen algae make in bright light",
+    "It shows that lake water holds no bacteria",
+    "It shows how warm the other bottles are"
    ],
    "correct": 0,
    "why": {
-    "correct": "The time of a measurement can hide the problem.",
+    "correct": "Without this control you could not tell how much of the fall in bottle 2 is due to the algae.",
     "options": [
-     "Right: the lowest value of the day decides, and it is below 3.",
-     "It is more than four times what they need.",
-     "The algae make it.",
-     "The question is about this one pond."
+     "Right: 0.8 mg per liter in five days, against 7.5 with dead algae.",
+     "It stands in the dark.",
+     "It loses a little oxygen, so something in it respires.",
+     "No temperature was measured."
     ]
    }
   },
@@ -200,20 +200,20 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which step treats the cause?",
+   "q": "Oxygen in the deep water of a green lake falls as in bottle 2. Which step treats the cause?",
    "stimulus": "pollution-eutrophication-s1",
    "options": [
-    "Bubbling air through the pond at night",
+    "Bubbling air through the deep water",
     "Putting in fish that stand low oxygen",
     "Poisoning the algae in July",
-    "Ending the feeding of the ducks"
+    "Keeping fertilizer and sewage out of the lake"
    ],
    "correct": 3,
    "why": {
-    "correct": "Nutrients in the mud can keep the pond green for some more years.",
+    "correct": "Nutrients in the mud can keep the lake green for some more years.",
     "options": [
      "This helps the fish, but the nutrients stay.",
-     "The pond stays green.",
+     "The lake stays green.",
      "Dead algae decay and use up oxygen, and new ones grow.",
      "Right: fewer nutrients come in, so fewer algae grow."
     ]
@@ -533,21 +533,21 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Two mountain lakes get the same acid rain. Lake 1 lies on limestone and lake 2 on granite. Which one loses its fish, and why?",
+   "q": "A lake on granite has been made acid by rain. Crushed limestone is dropped into it from a helicopter, and the pH rises from 4.9 to 6.5. Six years later it is back at 5.2. Why?",
    "options": [
-    "Lake 1, since limestone dissolves and poisons the water",
-    "Lake 1, since limestone makes the rain more acidic",
-    "Neither, since rain is thinned out in a lake",
-    "Lake 2, since granite does little to neutralize acid"
+    "Limestone turns into an acid as it dissolves",
+    "The fish have eaten the limestone",
+    "The granite now takes up H<sup>+</sup> in its place",
+    "Acid kept coming in and used up the limestone"
    ],
    "correct": 3,
    "why": {
-    "correct": "The same pollution can harm one place and spare the next.",
+    "correct": "Adding lime helps for a time. Less sulfur in the air treats the cause.",
     "options": [
-     "What dissolves is a base that takes up H<sup>+</sup>.",
-     "Limestone neutralizes acid.",
-     "Over years the acid adds up.",
-     "Right: limestone gives off bicarbonate, a buffer. Granite hardly does."
+     "It is a base. That is why the pH rose.",
+     "Fish do not feed on rock.",
+     "Then the pH would stay up. Granite does little to neutralize acid.",
+     "Right: a buffer works until it is used up, and the rain went on."
     ]
    }
   },
@@ -588,7 +588,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "All countries stopped making CFCs many years ago, but the ozone hole still opens each spring. Why?",
+   "q": "Almost no CFCs have been made for many years, but the ozone hole still opens each spring. Why?",
    "options": [
     "CFCs were not the real cause",
     "CFCs last for decades in the air",

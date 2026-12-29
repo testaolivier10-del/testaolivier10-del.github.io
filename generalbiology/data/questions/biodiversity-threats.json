@@ -3,7 +3,7 @@
   "biodiversity-threats-s1": {
    "kind": "visual",
    "title": "A road and its edges",
-   "text": "A road is to be built through a square forest. Along each edge, a zone 0.2 km wide becomes lighter and drier. A forest thrush breeds just in the interior. Ignore the width of the road.",
+   "text": "A road is to be built through a square forest. Along each edge, a zone 0.5 km wide becomes lighter and drier. A small antbird breeds just in the interior. Ignore the width of the road.",
    "invented": true,
    "figure": "biodiversity-threats-road"
   },
@@ -92,33 +92,33 @@
    "q": "How large is the interior before the road is built, in km²?",
    "stimulus": "biodiversity-threats-s1",
    "why": {
-    "correct": "The edge takes 0.2 km on each side: $2 - 0.4 = 1.6$ km. $1.6 \\times 1.6 = 2.56$ km²."
+    "correct": "The edge takes 0.5 km on each side: $4 - 1 = 3$ km. $3 \\times 3 = 9$ km²."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      1.6,
-      1.6
+      3,
+      3
      ]
     },
     "prob": false,
     "unit": "km^2",
     "askUnit": false,
-    "tol": 0.02,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        1.8,
-        1.8
+        3.5,
+        3.5
        ]
       },
       "why": "You took off the edge on one side. There is one on each side."
      },
      {
-      "value": 4,
+      "value": 16,
       "why": "That is the whole forest."
      }
     ]
@@ -135,7 +135,7 @@
    "q": "By what percent does the road shrink the interior?",
    "stimulus": "biodiversity-threats-s1",
    "why": {
-    "correct": "After: each strip has $0.6 \\times 1.6 = 0.96$ km², together 1.92 km². Loss: $\\frac{2.56 - 1.92}{2.56} = 0.25$, or 25%."
+    "correct": "After: each strip has $1 \\times 3 = 3$ km², together 6 km². Loss: $\\frac{9 - 6}{9} = 0.33$, or 33%."
    },
    "numeric": {
     "from": {
@@ -144,7 +144,7 @@
       {
        "fn": "sub",
        "args": [
-        2.56,
+        9,
         {
          "fn": "mul",
          "args": [
@@ -152,15 +152,15 @@
           {
            "fn": "mul",
            "args": [
-            0.6,
-            1.6
+            1,
+            3
            ]
           }
          ]
         }
        ]
       },
-      2.56
+      9
      ]
     },
     "prob": false,
@@ -169,12 +169,14 @@
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 75,
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        9
+       ]
+      },
       "why": "That is the part that is left."
-     },
-     {
-      "value": 62.5,
-      "why": "You counted one strip. There are two."
      }
     ]
    }
@@ -187,7 +189,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "The road itself takes less than 1% of the forest. Why does the thrush lose so much more?",
+   "q": "The road itself takes less than 1% of the forest. Why does the antbird lose so much more?",
    "stimulus": "biodiversity-threats-s1",
    "options": [
     "It cannot breed in the new edge zones along the road",
@@ -268,22 +270,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "When would it have been cheapest to remove the plant?",
+   "q": "Which finding would show best that the plant, and not dirtier water, removed the native plants?",
    "stimulus": "biodiversity-threats-s2",
    "options": [
-    "In year 13, since most of it could be taken at once",
-    "In year 9, when the damage could be proved",
-    "Before year 5, when it was found in a few spots",
-    "It makes no difference, since the plant is the same"
+    "The plant covers more of the lake at each visit",
+    "Native plants are missing where the mats are thickest",
+    "Native plants return where the mats are cleared away",
+    "The plant was thrown out of an aquarium"
    ],
    "correct": 2,
    "why": {
-    "correct": "Early search and quick removal is the best defense after keeping such species out.",
+    "correct": "Change one thing and leave the rest: this is what an experiment does.",
     "options": [
-     "By then it covers 80% of the lake and drops plants everywhere.",
-     "It covered 45%. This is late.",
-     "Right: early on, a few people with rakes can still get all of it.",
-     "The amount to remove is very different."
+     "This shows that it spreads, not what it does to others.",
+     "Dirty water could favor the mats and harm the native plants at the same time.",
+     "Right: the water is the same in the cleared spots. Just the mats are gone.",
+     "This tells where it came from."
     ]
    }
   },

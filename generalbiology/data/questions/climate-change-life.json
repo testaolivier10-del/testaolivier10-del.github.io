@@ -64,36 +64,31 @@
   },
   "climate-change-life-s3": {
    "kind": "quantitative",
-   "title": "Eggs in a warm river bank",
-   "text": "In many turtles the warmth of the nest decides if an embryo becomes male or female. Eggs of a river turtle are kept at four temperatures.",
+   "title": "Ticks before the snow",
+   "text": "In fall, winter ticks climb up plants and wait for a moose to pass. Snow and hard frost put an end to this. The ticks that got on suck blood all winter. Biologists follow moose calves in a northern forest.",
    "invented": true,
    "table": {
-    "caption": "Turtle eggs at four temperatures (invented data for practice)",
+    "caption": "Moose calves after three kinds of fall (invented data for practice)",
     "cols": [
-     "Nest (°C)",
-     "Eggs that hatch (%)",
-     "Females among the hatchlings (%)"
+     "First lasting snow",
+     "Ticks per calf in winter",
+     "Calves that die before spring (%)"
     ],
     "rows": [
      [
-      "26",
-      "88",
-      "4"
+      "November 1",
+      "12,000",
+      "15"
      ],
      [
-      "28",
-      "90",
-      "45"
+      "November 20",
+      "28,000",
+      "35"
      ],
      [
-      "30",
-      "85",
-      "96"
-     ],
-     [
-      "33",
-      "52",
-      "100"
+      "December 10",
+      "47,000",
+      "70"
      ]
     ]
    }
@@ -343,27 +338,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Out of 200 eggs at 33 °C, how many females hatch?",
+   "q": "A forest has 60 calves. How many more of them die after a late snow (December 10) than after an early one (November 1)?",
    "stimulus": "climate-change-life-s3",
    "why": {
-    "correct": "$200 \\times 0.52 = 104$ hatch, and all of them are female."
+    "correct": "$70 - 15 = 55$ percentage points, and $0.55 \\times 60 = 33$ calves."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      200,
-      0.52
+      60,
+      {
+       "fn": "sub",
+       "args": [
+        0.7,
+        0.15
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "females",
+    "unit": "calves",
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.4,
     "mistakes": [
      {
-      "value": 200,
-      "why": "Just 52% of the eggs hatch."
+      "value": 42,
+      "why": "That is all that die after a late snow. Subtract the 9 that die after an early one."
+     },
+     {
+      "value": 55,
+      "why": "Those are percentage points. Take 55% of the 60 calves."
      }
     ]
    }
@@ -376,22 +381,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Nests warm from 28 to 30 °C. What happens to this population over the years?",
+   "q": "Why does a late snow bring more ticks onto the calves?",
    "stimulus": "climate-change-life-s3",
    "options": [
-    "It dies out at once, since no eggs hatch",
-    "It has many females at first, and later too few males",
-    "Nothing changes, since the number of hatchlings is nearly the same",
-    "It has more males, since males are born in warm nests"
+    "Ticks breed on the snow and need it to grow",
+    "Ticks have more weeks to get onto a moose",
+    "Moose grow thinner fur when there is no snow",
+    "Calves are born later in such years"
    ],
    "correct": 1,
    "why": {
-    "correct": "Mothers that dig deeper or nest earlier could offset part of this, if they do so in time.",
+    "correct": "The warmth does not harm the calves directly. It lengthens the season of the parasite.",
     "options": [
-     "At 30 °C 85% still hatch.",
-     "Right: a few males can mate with many females for a while, so the problem shows up late.",
-     "The number is, but the sexes are not.",
-     "The table shows the opposite for this turtle."
+     "Snow ends their season.",
+     "Right: the hunt for a host goes on until the snow comes.",
+     "Nothing in the text says so.",
+     "Calves are born in spring, long before the snow."
     ]
    }
   },
@@ -403,22 +408,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which action would help this turtle soonest?",
+   "q": "What does this example show about a warmer climate?",
    "stimulus": "climate-change-life-s3",
    "options": [
-    "Moving old males to a zoo",
-    "Waiting until it adapts by natural selection",
-    "Shading some of the nests",
-    "Collecting the eggs for food"
+    "Milder winters are good for the large animals of the north",
+    "Parasites are harmed by warming as well",
+    "Warming can harm a species by helping its parasite",
+    "Moose will evolve thicker blood within a few years"
    ],
    "correct": 2,
    "why": {
-    "correct": "Local help buys time. Less warming treats the cause.",
+    "correct": "To foresee the effect on one species, look at its food, its enemies and its parasites too.",
     "options": [
-     "This makes males even rarer in the wild.",
-     "Turtles take many years to mature, so this is slow.",
-     "Right: cooler nests give males again within one season.",
-     "Fewer eggs will not balance the sexes."
+     "The calves do worst when winter comes late.",
+     "These ticks gain.",
+     "Right: the path of the effect leads through another species.",
+     "Evolution does not make what is needed on demand, and moose breed slowly."
     ]
    }
   },
@@ -504,36 +509,36 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The climate in which a kind of beech grows best moves north by 1.1 km a year. Its nuts are carried north by birds, and the edge of the forest moves by 0.3 km a year. How far behind is the forest after 50 years?",
+   "q": "Wolverines raise their young in dens under snow and need it until May 1. In one valley the snow now lasts until May 22 on average, and it melts 3.5 days earlier each decade. If this goes on, after how many years does the snow last just until May 1?",
    "why": {
-    "correct": "The gap grows by $1.1 - 0.3 = 0.8$ km a year. In 50 years it is $0.8 \\times 50 = 40$ km."
+    "correct": "The snow now lasts 21 days longer than needed. $\\frac{21}{3.5} = 6$ decades, or 60 years. Single years with little snow will come much sooner."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       {
-       "fn": "sub",
+       "fn": "div",
        "args": [
-        1.1,
-        0.3
+        21,
+        3.5
        ]
       },
-      50
+      10
      ]
     },
     "prob": false,
-    "unit": "km",
+    "unit": "years",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.6,
     "mistakes": [
      {
-      "value": 55,
-      "why": "That is how far the climate moves. The forest moves as well."
+      "value": 6,
+      "why": "That is in decades. Multiply by 10."
      },
      {
-      "value": 15,
-      "why": "That is how far the forest moves. Compare it with the climate."
+      "value": 73.5,
+      "why": "You multiplied 21 by 3.5. Ask how many times 3.5 days fit into 21 days."
      }
     ]
    }
