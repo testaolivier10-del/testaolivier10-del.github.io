@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "protist-supergroups-s1": {
+   "kind": "visual",
+   "title": "On the tree of eukaryotes",
+   "text": "The tree shows one common version with four supergroups. The root is drawn as a point where three lines meet, because the order of the oldest splits is not settled.",
+   "invented": true,
+   "figure": "protist-supergroups-tree"
+  },
+  "protist-supergroups-s2": {
+   "kind": "quantitative",
+   "title": "How many wrappers?",
+   "text": "A lab studies chloroplasts of four single-celled algae. It counts the membranes around each chloroplast and compares the chloroplast genes and the genes in the nucleus with those of other groups.",
+   "invented": true,
+   "table": {
+    "caption": "Four algae (invented data for practice)",
+    "cols": [
+     "Alga",
+     "Membranes around the chloroplast",
+     "Chloroplast genes most like those of",
+     "Nuclear genes most like those of"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "green algae",
+      "green algae"
+     ],
+     [
+      "2",
+      "3",
+      "green algae",
+      "trypanosomes"
+     ],
+     [
+      "3",
+      "4",
+      "red algae",
+      "brown algae"
+     ],
+     [
+      "4",
+      "4",
+      "green algae",
+      "forams"
+     ]
+    ]
+   }
+  },
+  "protist-supergroups-s3": {
+   "kind": "quantitative",
+   "title": "Eats or makes its food?",
+   "text": "<i>Euglena</i> from a farm pond is grown in four ways. The table shows how often the number of cells doubled per day.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of <i>Euglena</i> (invented data for practice)",
+    "cols": [
+     "Conditions",
+     "Doublings per day"
+    ],
+    "rows": [
+     [
+      "Light, no food",
+      "0.8"
+     ],
+     [
+      "Dark, food",
+      "0.6"
+     ],
+     [
+      "Light, food",
+      "1.2"
+     ],
+     [
+      "Dark, no food",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-protist-supergroups-1",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group is the closest relative of animals in this tree?",
+   "stimulus": "protist-supergroups-s1",
+   "options": [
+    "Plants",
+    "Fungi",
+    "Amoebas and slime molds",
+    "Ciliates and the malaria parasite"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mushroom is a closer relative of yours than of the tree it grows under.",
+    "options": [
+     "Their line meets the animal line only at the root.",
+     "Right: they share a branch point that no other group shares.",
+     "They branch off one step earlier.",
+     "They move about like animals, but they are in SAR."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-2",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Brown algae such as kelp look like plants. What does the tree say?",
+   "stimulus": "protist-supergroups-s1",
+   "options": [
+    "They are plants that went back to living in the sea",
+    "They are the closest relatives of green algae",
+    "They are closer to ciliates than to plants",
+    "They belong to no supergroup"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Looking like a plant is not the same as being related to plants.",
+    "options": [
+     "Plants are on another branch.",
+     "Those are red algae’s neighbors in Archaeplastida.",
+     "Right: kelp and ciliates are both in SAR.",
+     "They are in SAR, with the diatoms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-3",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these sets of groups from the tree is a clade? Select all that apply.",
+   "stimulus": "protist-supergroups-s1",
+   "options": [
+    "The protists",
+    "Red algae, green algae and plants",
+    "Red algae and brown algae",
+    "Fungi and plants"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Cut the tree once. What falls off is a clade.",
+    "options": [
+     "Not right: their common ancestor also gave rise to plants, fungi and animals.",
+     "Right: it is one ancestor with all of its descendants.",
+     "Not right: their last common ancestor has many other descendants.",
+     "Not right: they sit on two far branches."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-4",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new study moves one group of protists to another place in the tree. What does that say about science?",
+   "stimulus": "protist-supergroups-s1",
+   "options": [
+    "New DNA data can change a hypothesis",
+    "The group itself has changed its ancestors",
+    "Trees made from DNA are just guesses",
+    "Older books were written without evidence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The deep branches of eukaryotes are among the least settled parts of the tree of life.",
+    "options": [
+     "Right: a tree is a hypothesis, and this part of the tree rests on less data.",
+     "Ancestry does not change. Our picture of it does.",
+     "They are tested against more genes and more species.",
+     "They used the evidence of their time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-5",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did alga 2 most likely get its chloroplast?",
+   "stimulus": "protist-supergroups-s2",
+   "options": [
+    "Its ancestor took in a cyanobacterium",
+    "Its ancestor lost the chloroplast and built a new one",
+    "It is a green alga with an extra membrane",
+    "Its ancestor took in an alga"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two sets of genes with two histories: one for the host, one for the guest.",
+    "options": [
+     "Then the chloroplast genes would not point to green algae.",
+     "Chloroplasts arise only from chloroplasts.",
+     "Its nuclear genes are like those of trypanosomes.",
+     "Right: the host is a relative of trypanosomes, and the guest was a green alga."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-6",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many of the four algae do the two columns of genes point to two different groups, so that a eukaryote must have taken in another eukaryote?",
+   "stimulus": "protist-supergroups-s2",
+   "why": {
+    "correct": "Algae 2, 3 and 4: that is 3. In alga 1 both point to green algae."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "In alga 1 both columns point to the same group. Its chloroplast goes back to the first merger with a cyanobacterium."
+     },
+     {
+      "value": 2,
+      "why": "Four membranes are a hint, but alga 2 with three membranes counts as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-7",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might a chloroplast that came from a swallowed alga have four membranes?",
+   "stimulus": "protist-supergroups-s2",
+   "options": [
+    "Two of its own, one of the alga, one of the host",
+    "Two chloroplasts joined and kept their membranes",
+    "The chloroplast made two more to hold extra chlorophyll",
+    "The nuclear envelope wrapped around it twice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count from the inside out, one wrapper at a time. In some lines a membrane was lost later.",
+    "options": [
+     "Right: chloroplast membranes, the plasma membrane of the alga and the vesicle of the host.",
+     "Then there would be two sets of chloroplast genes.",
+     "Chlorophyll sits in thylakoids, inside.",
+     "The nucleus of the host stays where it was."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-8",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flask in the light without food starts with 500 cells. Write the setup for the number after 5 days. Then give the number.",
+   "stimulus": "protist-supergroups-s3",
+   "why": {
+    "correct": "$0.8 \\times 5 = 4$ doublings, so $500 \\times 2^4 = 8{,}000$ cells."
+   },
+   "setup": {
+    "answer": "500 * 2^(0.8*5)",
+    "mistakes": [
+     {
+      "expr": "500 * 0.8 * 5",
+      "why": "That treats growth as adding. Each doubling multiplies by 2."
+     },
+     {
+      "expr": "500 * 2^5",
+      "why": "There are 0.8 doublings per day, not 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       500,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         {
+          "fn": "mul",
+          "args": [
+           0.8,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-9",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What word fits this organism best?",
+   "stimulus": "protist-supergroups-s3",
+   "options": [
+    "Heterotroph",
+    "Mixotroph",
+    "Chemoautotroph",
+    "Decomposer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It grows best with both at once.",
+    "options": [
+     "It also grows in light without food.",
+     "Right: it does photosynthesis and takes in food.",
+     "Nothing here shows energy from inorganic chemicals.",
+     "Those live on dead material. This one can live on light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-10",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pond is covered by black plastic, but plenty of food is left in the water. What happens to the <i>Euglena</i>?",
+   "stimulus": "protist-supergroups-s3",
+   "options": [
+    "They die within an hour",
+    "They grow as fast as before",
+    "They grow at about half the speed",
+    "They turn into animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Being able to feed in two ways helps when light comes and goes.",
+    "options": [
+     "In the dark with food they still grew.",
+     "Light with food gave 1.2 doublings, dark with food gave 0.6.",
+     "Right: from 1.2 to 0.6 doublings per day.",
+     "A cell does not change its place in the tree."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-11",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement defines protists best?",
+   "options": [
+    "Eukaryotes that have one cell and that have no cell wall",
+    "Prokaryotes with flagella",
+    "A clade of small animals",
+    "Eukaryotes that are not plants, animals or fungi"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why “protist” is a handy word but not a branch of the tree.",
+    "options": [
+     "Some have many cells, and many have walls.",
+     "Protists have a nucleus.",
+     "They are neither a clade nor animals.",
+     "Right: the group is defined by what it leaves out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-12",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are protists? Select all that apply.",
+   "options": [
+    "An amoeba",
+    "A cyanobacterium",
+    "A kelp 30 m long",
+    "A baker’s yeast"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Neither size nor the number of cells decides it.",
+    "options": [
+     "Right: a single-celled eukaryote.",
+     "Not right: it has no nucleus.",
+     "Right: it is a brown alga with many cells.",
+     "Not right: it has one cell, but it is a fungus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-13",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Giardia</i> has a nucleus and no mitochondria that use oxygen. It does have tiny remains of mitochondria. What follows?",
+   "options": [
+    "Its ancestors had full mitochondria",
+    "It is a prokaryote",
+    "It split off before mitochondria existed",
+    "It makes ATP in chloroplasts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a gut without oxygen, a full electron transport chain is of little use.",
+    "options": [
+     "Right: the remains and some genes in the nucleus show it.",
+     "It has a nucleus.",
+     "That was once believed. The remains speak against it.",
+     "It has none, and it lives in the dark gut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-14",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put each one in its supergroup.",
+   "why": {
+    "correct": "Follow the cell, not the color of its chloroplast."
+   },
+   "specific": {
+    "frame": "Diatoms: ___. Red algae: ___. Fungi: ___. <i>Euglena</i>: ___.",
+    "slots": {
+     "a": {
+      "label": "Diatoms",
+      "options": [
+       "SAR",
+       "Archaeplastida"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the home of red and green algae and plants."
+      }
+     },
+     "b": {
+      "label": "Red algae",
+      "options": [
+       "Archaeplastida",
+       "SAR"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Brown algae are in SAR. Red algae are not."
+      }
+     },
+     "c": {
+      "label": "Fungi",
+      "options": [
+       "Unikonta",
+       "Archaeplastida"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fungi are relatives of animals, not of plants."
+      }
+     },
+     "d": {
+      "label": "Euglena",
+      "options": [
+       "Excavata",
+       "Archaeplastida"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its chloroplast came from a green alga, but the cell itself did not."
+      }
+     }
+    },
+    "model": "Diatoms are in SAR, red algae in Archaeplastida, fungi in Unikonta, and <i>Euglena</i> in Excavata."
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-15",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts support the idea that some protists got their chloroplasts from a swallowed alga? Select all that apply.",
+   "options": [
+    "They live in water",
+    "A small extra nucleus sits between the membranes in a few of them",
+    "They have mitochondria",
+    "Their chloroplast genes and nuclear genes have different closest relatives"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Leftovers and genes tell the story.",
+    "options": [
+     "Not right: so do algae with chloroplasts from the first merger.",
+     "Right: it is what is left of the nucleus of the swallowed alga.",
+     "Not right: nearly all eukaryotes have them.",
+     "Right: guest and host have two histories."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-16",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student counts 14 ciliates in a drop of 0.05 mL from a ditch. How many ciliates does one liter hold, if the drop is typical?",
+   "why": {
+    "correct": "$\\frac{14}{0.05} = 280$ per mL. A liter has 1,000 mL: 280,000 ciliates."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        14,
+        0.05
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 280,
+      "why": "That is per milliliter. Multiply by 1,000 for a liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protist-supergroups-17",
+   "unit": "protists-fungi",
+   "topic": "protist-supergroups",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sperm of animals and the swimming spores of some fungi both push themselves with one flagellum at the back. Plant sperm, where they swim, pull with flagella at the front. What explains this best?",
+   "options": [
+    "Animals got the flagellum from fungi they ate",
+    "One flagellum at the back is the best way to swim",
+    "Animals and fungi inherited it from a shared ancestor",
+    "Fungi are a group of animals that lost their muscles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A shared trait that fits the tree is evidence of shared descent.",
+    "options": [
+     "Genes are not picked up from food in this way.",
+     "Then it would not be limited to one part of the tree.",
+     "Right: they are close relatives in the supergroup Unikonta.",
+     "Fungi and animals are sister groups. Neither comes from the other."
+    ]
+   }
+  }
+ ]
+}
