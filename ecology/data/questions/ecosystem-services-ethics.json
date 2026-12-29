@@ -1,0 +1,775 @@
+{
+ "stimuli": {
+  "ecosystem-services-ethics-s1": {
+   "kind": "quantitative",
+   "title": "Wet meadow or cornfield",
+   "text": "A farmer owns a wet meadow above a town. It could be drained and planted with corn. The table gives the net yearly value of each use per hectare. A minus sign is a cost.",
+   "invented": true,
+   "table": {
+    "caption": "One hectare, two uses (invented data for practice)",
+    "cols": [
+     "Yearly value per hectare",
+     "Wet meadow",
+     "Cornfield"
+    ],
+    "rows": [
+     [
+      "Sale of hay or corn (goes to the farmer)",
+      "\\$120",
+      "\\$900"
+     ],
+     [
+      "Flood damage avoided in the town",
+      "\\$650",
+      "\\$100"
+     ],
+     [
+      "Cleaner water for the town",
+      "\\$310",
+      "−\\$90"
+     ],
+     [
+      "Birdwatching and hunting",
+      "\\$80",
+      "\\$10"
+     ]
+    ]
+   }
+  },
+  "ecosystem-services-ethics-s2": {
+   "kind": "quantitative",
+   "title": "Bees from the forest",
+   "text": "On a large coffee farm in Costa Rica, scientists hand-pollinated coffee flowers in 2001 and 2002. Far from forest this raised the yield by about 21%. Near forest the wild bees had already done the work. From this they estimated what two forest patches earned for the farm.",
+   "source": "Ricketts and others 2004, Proceedings of the National Academy of Sciences 101:12579-12582",
+   "table": {
+    "caption": "Forest and coffee",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Size of the two forest patches",
+      "46 ha and 111 ha"
+     ],
+     [
+      "Reach of the forest bees",
+      "about 1 km"
+     ],
+     [
+      "Value of their pollination, 2000 to 2003",
+      "about \\$62,000 per year"
+     ],
+     [
+      "Share of the farm's income",
+      "about 7%"
+     ]
+    ]
+   }
+  },
+  "ecosystem-services-ethics-s3": {
+   "kind": "quantitative",
+   "title": "Water without a filter plant",
+   "text": "Most of New York City's water comes from forested hills and is not filtered. New York State describes the system as follows.",
+   "source": "New York State Department of Environmental Conservation, New York City Water Supply page, read December 2026",
+   "table": {
+    "caption": "New York City's water supply",
+    "cols": [
+     "Item",
+     "Figure"
+    ],
+    "rows": [
+     [
+      "People supplied",
+      "about 9 million"
+     ],
+     [
+      "Water used",
+      "about 1.2 billion gallons per day"
+     ],
+     [
+      "Cost to build a filter plant",
+      "\\$8 to \\$10 billion"
+     ],
+     [
+      "Cost to run it",
+      "about \\$1 million per day"
+     ]
+    ]
+   }
+  },
+  "ecosystem-services-ethics-s4": {
+   "kind": "quantitative",
+   "title": "What is the lake worth?",
+   "text": "A mining plan would drain a remote lake where a rare fish lives. A survey asks households what they would pay each year to keep the lake.",
+   "invented": true,
+   "table": {
+    "caption": "Survey answers (invented data for practice)",
+    "cols": [
+     "Households",
+     "Number",
+     "Average answer per year"
+    ],
+    "rows": [
+     [
+      "Visit the lake",
+      "4,000",
+      "\\$30"
+     ],
+     [
+      "Do not visit it and do not plan to",
+      "26,000",
+      "\\$6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ecosystem-services-ethics-1",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A marsh holds back storm water and so lowers the flood in a town downstream. Which kind of ecosystem service is this?",
+   "options": [
+    "Provisioning",
+    "Regulating",
+    "Cultural",
+    "Supporting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what people receive: a product, a steadier condition, an experience, or the basis for all three.",
+    "options": [
+     "Nothing is harvested. The marsh changes the flow of water.",
+     "Right: the ecosystem keeps a condition, here water flow, within bounds.",
+     "That would be a benefit to mind or community, such as a walk or a festival.",
+     "Those are basic processes behind the others, such as soil formation."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-2",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total yearly value of one hectare of wet meadow, in dollars?",
+   "stimulus": "ecosystem-services-ethics-s1",
+   "why": {
+    "correct": "120 + 650 + 310 + 80 = 1,160 dollars per hectare per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        120,
+        650
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        310,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the hay alone. Add the benefits that have no market price."
+     },
+     {
+      "value": 1040,
+      "why": "You left out the hay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-3",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Counting all four rows, how many dollars per hectare per year more is the meadow worth than the cornfield?",
+   "stimulus": "ecosystem-services-ethics-s1",
+   "why": {
+    "correct": "The cornfield comes to 900 + 100 − 90 + 10 = 920 dollars. 1,160 − 920 = 240 dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1160,
+      {
+       "fn": "sub",
+       "args": [
+        1010,
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You added the 90. Dirty water is a cost, so subtract it: the cornfield comes to 920."
+     },
+     {
+      "value": -780,
+      "why": "That compares what the farmer sells. Count all four rows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-4",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nobody pays the farmer for anything but hay and corn. What does the table predict, and why?",
+   "stimulus": "ecosystem-services-ethics-s1",
+   "options": [
+    "The meadow stays, because its total value is higher",
+    "The meadow stays, because hay sells better than corn",
+    "The meadow is drained, because the town gains from it",
+    "The meadow is drained, because the owner earns more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A service without a price is easy to lose. The one who decides is not the one who pays.",
+    "options": [
+     "The total is higher, but most of it goes to people who do not own the land.",
+     "Corn brings in \\$900 and hay \\$120.",
+     "The town loses flood protection and clean water.",
+     "Right: the owner gains \\$780, while the losses fall on the town."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-5",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The town thinks about paying the farmer each year to keep the meadow. Counting the three rows that do not go to the farmer, which yearly payments per hectare would leave both sides better off than the cornfield does? Select all that apply.",
+   "stimulus": "ecosystem-services-ethics-s1",
+   "options": [
+    "\\$240",
+    "\\$650",
+    "\\$900",
+    "\\$1,200"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The farmer needs more than 900 − 120 = \\$780. The others gain (650 + 310 + 80) − (100 − 90 + 10) = 1,040 − 20 = \\$1,020. A deal lies between the two.",
+    "options": [
+     "Too little: the farmer would earn 120 + 240 = \\$360, far less than 900 from corn.",
+     "Too little: 120 + 650 = \\$770, still less than 900.",
+     "Right: the farmer gets 120 + 900 = \\$1,020, more than 900. The others gain 1,040 − 20 = \\$1,020 a year and pay 900.",
+     "The farmer would agree, but the others would pay more than the \\$1,020 that they gain."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-6",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the pollination worth per hectare of forest per year, in dollars?",
+   "stimulus": "ecosystem-services-ethics-s2",
+   "why": {
+    "correct": "$\\frac{62000}{46 + 111} = \\frac{62000}{157} = 395$ dollars per hectare per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      62000,
+      {
+       "fn": "add",
+       "args": [
+        46,
+        111
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62000,
+        111
+       ]
+      },
+      "why": "Both patches supplied bees. Add 46 ha to 111 ha."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62000,
+        46
+       ]
+      },
+      "why": "Both patches supplied bees. Add 111 ha to 46 ha."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-7",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the figure of \\$62,000 leave out?",
+   "stimulus": "ecosystem-services-ethics-s2",
+   "options": [
+    "Everything else the forest does, such as storing carbon",
+    "The gain in yield within 1 km of the forest",
+    "The price of coffee in the years of the study",
+    "The work done by bees that nest in the forest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A value for one service is a lower limit for the ecosystem, not its worth.",
+    "options": [
+     "Right: the study priced one service for one farm.",
+     "That gain is what the figure is made of.",
+     "The price was used to turn yield into dollars.",
+     "That work is the service that was priced."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-8",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the farm changes to a crop that needs no insects. The forest stays just as it is. What happens to this service?",
+   "stimulus": "ecosystem-services-ethics-s2",
+   "options": [
+    "Its value stays, because the bees are still there",
+    "Its value rises, because the bees have less work",
+    "Its value to the farm falls to about zero",
+    "Its value is now paid by the forest's other animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Values based on use can vanish when prices or crops change. That is one reason why some people do not want to rest the case for nature on money alone.",
+    "options": [
+     "The bees are there, but nobody gains from their visits to the crop.",
+     "Value here comes from the crop that the bees help.",
+     "Right: a service needs a user as well as an ecosystem.",
+     "They are not part of this sum."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-9",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many gallons per person per day does the system deliver?",
+   "stimulus": "ecosystem-services-ethics-s3",
+   "why": {
+    "correct": "$\\frac{1.2 \\times 10^9}{9 \\times 10^6} = 133$ gallons per person per day. This includes shops, offices and leaks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200000000.0,
+      9000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "gallons",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9000000.0,
+        1200000000.0
+       ]
+      },
+      "why": "That is people per gallon. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-10",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the low estimate for building. Write the setup for the cost, in billions of dollars, of building the plant and running it for 20 years of 365 days. Then give the number.",
+   "stimulus": "ecosystem-services-ethics-s3",
+   "why": {
+    "correct": "One million dollars is 0.001 billion. $8 + 0.001 \\times 365 \\times 20 = 8 + 7.3 = 15.3$ billion dollars."
+   },
+   "setup": {
+    "answer": "8+0.001*365*20",
+    "mistakes": [
+     {
+      "expr": "8+0.001*20",
+      "why": "That counts 20 days. There are 365 days in each year."
+     },
+     {
+      "expr": "8+1*365*20",
+      "why": "One million is 0.001 billion."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       8,
+       {
+        "fn": "mul",
+        "args": [
+         0.001,
+         {
+          "fn": "mul",
+          "args": [
+           365,
+           20
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-11",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The city protects the hills instead of building the plant. The avoided cost is used as the value of the forest's cleaning service. When is this method fair?",
+   "stimulus": "ecosystem-services-ethics-s3",
+   "options": [
+    "When the plant would cost more than any other project in the city",
+    "When people would build the plant if the service were lost",
+    "When the forest also gives timber and trails",
+    "When the plant would clean water worse than the forest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the replacement cost method: what would it cost to do the same job by other means?",
+    "options": [
+     "The size of the bill does not make the method right.",
+     "Right: a cost that nobody would pay says little about value.",
+     "Those are further services. This method does not price them.",
+     "The two should do the same job, or the comparison is off."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-12",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do all households together say they would pay per year, in dollars?",
+   "stimulus": "ecosystem-services-ethics-s4",
+   "why": {
+    "correct": "4,000 × 30 = 120,000 and 26,000 × 6 = 156,000. The sum is 276,000 dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4000,
+        30
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        26000,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 500,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30000,
+        18
+       ]
+      },
+      "why": "Do not average 30 and 6. The groups differ in size."
+     },
+     {
+      "value": 120000,
+      "why": "That is the visitors alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-13",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of this total comes from people who will not visit the lake?",
+   "stimulus": "ecosystem-services-ethics-s4",
+   "why": {
+    "correct": "$\\frac{156000}{276000} = 56.5\\%$. People who will not go there give more than half of the total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      156000,
+      276000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        26000,
+        30000
+       ]
+      },
+      "why": "That is their share of the households. The question asks for their share of the money."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-14",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these answers fail to capture?",
+   "stimulus": "ecosystem-services-ethics-s4",
+   "options": [
+    "That people who stay away care about the fish",
+    "That visitors value the lake more than others",
+    "That the lake is worth something without being used",
+    "Any worth the fish has apart from what people feel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Surveys can put a number on caring. They cannot settle whether a species has worth of its own.",
+    "options": [
+     "They do capture it: this group would pay \\$6 each.",
+     "They do: \\$30 against \\$6.",
+     "They do, in the second row.",
+     "Right: a survey measures what people care about. Worth that does not depend on people is outside its reach."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-15",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a forest.",
+   "why": {
+    "correct": "Product, basis, experience."
+   },
+   "specific": {
+    "frame": "Mushrooms gathered for a meal are a ___ service. The slow making of soil is a ___ service. A trail where people go to rest is a ___ service.",
+    "slots": {
+     "a": {
+      "label": "Mushrooms",
+      "options": [
+       "provisioning",
+       "regulating"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are a product that is taken out and eaten."
+      }
+     },
+     "b": {
+      "label": "Soil making",
+      "options": [
+       "supporting",
+       "provisioning"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People do not harvest the process. It keeps the other services going."
+      }
+     },
+     "c": {
+      "label": "Trail",
+      "options": [
+       "cultural",
+       "regulating"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The benefit is an experience."
+      }
+     }
+    },
+    "model": "Mushrooms gathered for a meal are a provisioning service. The slow making of soil is a supporting service. A trail where people go to rest is a cultural service."
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-16",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A speaker says: \"We should save this beetle even if it is no use to anyone, now or later.\" On which kind of value does this rest?",
+   "options": [
+    "Intrinsic value",
+    "Instrumental value",
+    "Replacement value",
+    "Market value"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The words \"even if it is no use\" are the clue.",
+    "options": [
+     "Right: the beetle counts for its own sake.",
+     "That is worth as a means to something else, and the speaker sets use aside.",
+     "That is what it would cost to do the same job in another way.",
+     "No price or sale is involved."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-17",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Goats released on an island eat its last rare shrubs. One group wants to remove the goats. Another objects to killing any goat. Which statement describes the conflict best?",
+   "options": [
+    "One group accepts the data on shrubs and the other rejects them",
+    "One group cares about nature and the other about money",
+    "One gives weight to species and the other to single animals",
+    "One is thinking of provisioning and the other of regulating"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ecology can say what the goats do to the shrubs and which methods work. What ought to be done also depends on values, so say openly which ones you use.",
+    "options": [
+     "Both may agree on all the facts.",
+     "Neither argument is about money.",
+     "Right: an ethic centered on ecosystems and one centered on living individuals can point in opposite directions.",
+     "Neither side argues from benefits to people."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-services-ethics-18",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-services-ethics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about putting a dollar value on ecosystem services are right? Select all that apply.",
+   "options": [
+    "It can show losses that a market leaves out",
+    "It sets a price at which nature should be sold",
+    "Adding soil formation to the crops that grow in the soil can count one benefit twice",
+    "It gives the same answer in each place and year"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Money values are a tool for comparing choices. They are partial, and they do not replace a debate about values.",
+    "options": [
+     "Right: flood damage avoided is a real gain, though no one sells it.",
+     "Not right: the authors of the best known estimates say clearly that a value is not a price tag for sale.",
+     "Right: that is why many lists leave supporting services out of the sum.",
+     "Not right: values change with prices, users and what is still left."
+    ]
+   }
+  }
+ ]
+}
