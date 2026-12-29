@@ -1,0 +1,71 @@
+{
+ "topic": "two-sample-t-pooled",
+ "hook": "Raise 12 silkworms on fresh leaves and 12 on a powder, and one group will make more silk. It always does: two means are never exactly the same. When is the gap bigger than the luck of the draw?",
+ "prereq": [
+  {
+   "q": "Twelve plants in one bed and 12 other plants in another bed are measured once. Are the data paired?",
+   "options": [
+    "No, because no plant has a partner in the other bed",
+    "Yes, because both groups have 12 plants",
+    "Yes, because all were measured once"
+   ],
+   "correct": 0,
+   "why": "Pairs need a natural partner. Equal numbers are not enough.",
+   "review": "paired-t"
+  },
+  {
+   "q": "What is a sum of squares?",
+   "options": [
+    "The squared distances from the mean, added up",
+    "The square of the sum of the values",
+    "The variance times the mean"
+   ],
+   "correct": 0,
+   "why": "Divide it by n − 1 and you get the variance.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "two-sample-t-silk",
+  "caption": "The groups overlap, and their means can still differ clearly."
+ },
+ "chain": [
+  {
+   "cause": "Each sample mean has its own uncertainty",
+   "effect": "the difference between them carries both"
+  },
+  {
+   "cause": "The two groups have about the same spread",
+   "effect": "you can pool them into one better estimate of it"
+  },
+  {
+   "cause": "That estimate gives the standard error of the difference",
+   "effect": "you can count how many standard errors the gap is"
+  },
+  {
+   "cause": "The gap is many standard errors wide",
+   "effect": "luck alone is a poor explanation"
+  }
+ ],
+ "ideas": [
+  "$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p \\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}}$ with $n_1 + n_2 - 2$ degrees of freedom.",
+  "$s_p^2 = \\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$: the pooled variance lies between the two sample variances.",
+  "The null value for a difference is 0. Say which way you subtract.",
+  "The test compares means. Random assignment is what lets you name a cause."
+ ],
+ "misconception": {
+  "wrong": "If the values of the two groups overlap, the means cannot differ significantly.",
+  "right": "Single values can overlap a lot while the means are known well enough to tell apart. The test uses the standard error of the difference, not the spread of single values."
+ },
+ "check": [
+  "bst-two-sample-t-pooled-1",
+  "bst-two-sample-t-pooled-2",
+  "bst-two-sample-t-pooled-3",
+  "bst-two-sample-t-pooled-4",
+  "bst-two-sample-t-pooled-5",
+  "bst-two-sample-t-pooled-7",
+  "bst-two-sample-t-pooled-9",
+  "bst-two-sample-t-pooled-12"
+ ],
+ "summary": "A two-sample t-test compares the means of two independent groups. Pool the two variances if the spreads are about equal, find the standard error of the difference, and compare t with a t distribution with n1 + n2 − 2 degrees of freedom. Report the difference with its interval."
+}

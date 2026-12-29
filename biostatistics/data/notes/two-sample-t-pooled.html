@@ -1,0 +1,62 @@
+<p>A silk farm wants to know whether silkworms make as much silk on a dry powder as on fresh mulberry leaves. It assigns 24 worms at random, 12 to each food, each in its own box. Fresh leaves give a mean of 331 mg of silk per cocoon, with a standard deviation of 42 mg. Powder gives 294 mg, with a standard deviation of 40 mg (invented data). Is the gap of 37 mg more than luck?</p>
+
+<h2>Two separate groups</h2>
+<p>No worm on leaves has a partner on powder. These are <b>independent samples</b>, so there are no differences within pairs to take. The question is about two population means, $\mu_1$ and $\mu_2$. The null hypothesis says that they are equal, or $\mu_1 - \mu_2 = 0$.</p>
+<p>Our best guess of $\mu_1 - \mu_2$ is the difference between the sample means, 37 mg. To judge it, we need its standard error. Both sample means are uncertain, and the difference carries the uncertainty of both. So variances add, even though the means are subtracted.</p>
+
+<h2>The pooled variance</h2>
+<p>Suppose that food changes the mean but not the spread. Then both samples estimate the same variance, and we get a better guess by using them together. The <b>pooled variance</b> adds the sums of squares and divides by the total degrees of freedom:</p>
+<p>$$s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$$</p>
+<p>It is a weighted mean of the two variances, so it always lies between them. If yours does not, look for a slip.</p>
+<figure id="fig-pooling" data-fig="two-sample-t-pooling"><figcaption>Shell thickness of ten snails in two groups. Each value is measured from the mean of its <i>own</i> group. SS is the sum of squares.</figcaption></figure>
+<p>The <b>standard error of a difference</b> and the test statistic follow:</p>
+<p>$$SE = \sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2}\right)}$$</p>
+<p>$$t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}$$</p>
+<p>The degrees of freedom are $n_1 + n_2 - 2$, one lost for each mean. This is the pooled <b>two-sample t-test</b>, also called Student's t-test.</p>
+<div class="worked">
+<p><b>Worked problem: silk.</b> Test at α = 0.05 whether the two foods give different mean amounts of silk.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: $\mu_1 = \mu_2$. <i>H</i><sub>A</sub>: $\mu_1 \neq \mu_2$. Group 1 is fresh leaves.</p>
+<p><b>2. Conditions.</b> Random assignment to separate boxes, no strong skew or outliers, and similar spreads (42 and 40).</p>
+<p><b>3. Pooled variance.</b> $\frac{11 \times 42^2 + 11 \times 40^2}{22} = 1682$, so $s_p = 41.0$ mg.</p>
+<p><b>4. Standard error.</b> $\sqrt{1682 \left(\frac{1}{12} + \frac{1}{12}\right)} = 16.7$ mg.</p>
+<p><b>5. Statistic.</b> $t = \frac{331 - 294}{16.7} = 2.21$ with 22 degrees of freedom.</p>
+<p><b>6. Decision.</b> The critical value is 2.074, and p = 0.038. Reject.</p>
+<p><b>7. Interval.</b> $37 \pm 2.074 \times 16.7$ gives 2 to 72 mg.</p>
+<p><b>8. Conclusion.</b> Fresh leaves give more silk per cocoon than powder. The gain could be as small as 2 mg or as large as 72 mg. Since chance assigned the food, the food is a fair explanation.</p>
+</div>
+<figure id="fig-silk" data-fig="two-sample-t-silk"><figcaption>Single cocoons overlap a lot. The interval for the difference between the means still leaves out 0.</figcaption></figure>
+
+<h2>Unequal group sizes</h2>
+<div class="worked">
+<p><b>Worked problem: glue or stitches.</b> Small cuts closed with glue took a mean of 8.4 days to heal in 10 patients (<i>s</i> = 2.1). Cuts closed with stitches took 9.9 days in 8 patients (<i>s</i> = 2.4). Is there a difference?</p>
+<p><b>1. Pooled variance.</b> $\frac{9 \times 2.1^2 + 7 \times 2.4^2}{16} = \frac{39.69 + 40.32}{16} = 5.00$.</p>
+<p><b>2. Standard error.</b> $\sqrt{5.00 \left(\frac{1}{10} + \frac{1}{8}\right)} = 1.06$ days.</p>
+<p><b>3. Statistic.</b> $t = \frac{8.4 - 9.9}{1.06} = -1.41$ with 16 degrees of freedom, and p = 0.18.</p>
+<p><b>4. Interval.</b> $-1.5 \pm 2.120 \times 1.06$ gives −3.7 to 0.7 days.</p>
+<p><b>5. Conclusion.</b> The study does not show a clear difference. Glue may be almost four days faster, or a little slower. More patients are needed.</p>
+</div>
+
+<h2>What the test needs</h2>
+<ul>
+<li><b>Independent units,</b> within each group and between groups. Count worms in separate boxes, not measurements.</li>
+<li><b>Sample means that vary like a normal curve.</b> In small groups look for strong skew and outliers.</li>
+<li><b>Similar spreads,</b> because we pooled. The next topic drops this condition. Some classes teach that version first, or teach only that one. With equal group sizes both give the same <i>t</i>.</li>
+</ul>
+
+<h2>One, two or paired?</h2>
+<table class="compare">
+<thead><tr><th>Test</th><th>Data</th><th>Degrees of freedom</th></tr></thead>
+<tbody>
+<tr><th>One-sample t</th><td>One group, one stated value</td><td>n − 1</td></tr>
+<tr><th>Paired t</th><td>One difference per pair</td><td>pairs − 1</td></tr>
+<tr><th>Two-sample t, pooled</th><td>Two separate groups</td><td>$n_1 + n_2 - 2$</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Averaging the standard deviations.</b> Pool variances, weighted by degrees of freedom.</li>
+<li><b>Subtracting the uncertainties.</b> The difference between two means is <i>less</i> certain than either mean.</li>
+<li><b>Two separate one-sample tests.</b> "Leaves differ from 300, powder does not" does not compare the groups. Test the difference.</li>
+<li><b>Claiming a cause</b> when nobody assigned the groups.</li>
+</ul>

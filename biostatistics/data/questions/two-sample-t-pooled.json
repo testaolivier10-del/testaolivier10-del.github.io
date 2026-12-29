@@ -1,0 +1,835 @@
+{
+ "stimuli": {
+  "two-sample-t-pooled-s1": {
+   "kind": "quantitative",
+   "title": "Snails that smell a crab",
+   "text": "Ten young marsh snails live in ten separate tanks. Five tanks, picked at random, get water in which a crab has lived. After two months a student measures the thickness of each shell. The means are 210 µm in plain water and 230 µm with crab scent. The sums of squares are 298 and 294.",
+   "invented": true,
+   "table": {
+    "caption": "Shells of ten snails (invented data for practice)",
+    "cols": [
+     "Group",
+     "Shell thickness (µm)",
+     "Mean",
+     "Sum of squares"
+    ],
+    "rows": [
+     [
+      "Plain water",
+      "212, 205, 220, 198, 215",
+      "210",
+      "298"
+     ],
+     [
+      "Crab scent",
+      "231, 224, 240, 219, 236",
+      "230",
+      "294"
+     ]
+    ]
+   }
+  },
+  "two-sample-t-pooled-s2": {
+   "kind": "quantitative",
+   "title": "Foxes in the city",
+   "text": "A biologist collects hair from 14 foxes in a city and 16 foxes in a forest, and measures cortisol, a hormone that rises with stress. Software prints the output below.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a pooled two-sample t-test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "City: n, mean, SD",
+      "14, 8.9, 2.2 pg/mg"
+     ],
+     [
+      "Forest: n, mean, SD",
+      "16, 7.1, 1.9 pg/mg"
+     ],
+     [
+      "Difference, city minus forest",
+      "1.8 pg/mg"
+     ],
+     [
+      "Pooled standard error",
+      "0.748 pg/mg"
+     ],
+     [
+      "t",
+      "2.41"
+     ],
+     [
+      "df",
+      "28"
+     ],
+     [
+      "p, two-sided",
+      "0.023"
+     ],
+     [
+      "95% CI for the difference",
+      "0.27 to 3.33 pg/mg"
+     ]
+    ]
+   }
+  },
+  "two-sample-t-pooled-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to train a new knee",
+   "text": "After a knee operation, 58 patients are randomly assigned to exercises at home or in a clinic. After six weeks the bend of the knee is measured in degrees.",
+   "invented": true,
+   "table": {
+    "caption": "Bend of the knee after six weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "n",
+     "Mean (degrees)",
+     "SD (degrees)"
+    ],
+    "rows": [
+     [
+      "Clinic",
+      "30",
+      "112",
+      "14"
+     ],
+     [
+      "Home",
+      "28",
+      "105",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-two-sample-t-pooled-1",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the pooled variance. Then give its value.",
+   "stimulus": "two-sample-t-pooled-s1",
+   "why": {
+    "correct": "Add the sums of squares, then divide by the total degrees of freedom: $\\frac{298 + 294}{4 + 4} = \\frac{592}{8} = 74$ µm²."
+   },
+   "setup": {
+    "answer": "(298 + 294) / (4 + 4)",
+    "mistakes": [
+     {
+      "expr": "(298 + 294) / (5 + 5)",
+      "why": "Each group loses one degree of freedom for its own mean: 4 + 4, not 5 + 5."
+     },
+     {
+      "expr": "(298 + 294) / (5 + 5 - 1)",
+      "why": "Two means were estimated, so two degrees of freedom are lost: 10 − 2 = 8."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pooledT",
+      "args": [
+       230,
+       {
+        "fn": "sd",
+        "args": [
+         [
+          231,
+          224,
+          240,
+          219,
+          236
+         ]
+        ]
+       },
+       5,
+       210,
+       {
+        "fn": "sd",
+        "args": [
+         [
+          212,
+          205,
+          220,
+          198,
+          215
+         ]
+        ]
+       },
+       5
+      ],
+      "pick": "sp2"
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-2",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the pooled standard error of the difference between the two means.",
+   "stimulus": "two-sample-t-pooled-s1",
+   "why": {
+    "correct": "$\\sqrt{74 \\left(\\frac{1}{5} + \\frac{1}{5}\\right)} = \\sqrt{29.6} = 5.44$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pooledT",
+     "args": [
+      230,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         231,
+         224,
+         240,
+         219,
+         236
+        ]
+       ]
+      },
+      5,
+      210,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         212,
+         205,
+         220,
+         198,
+         215
+        ]
+       ]
+      },
+      5
+     ],
+     "pick": "se"
+    },
+    "prob": false,
+    "unit": "µm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          74,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "Each mean brings its own part: 1/5 + 1/5 = 0.4, not 1/10."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          74,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That is the standard error of one mean. The difference has the uncertainty of both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-3",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>t</i> for crab scent minus plain water?",
+   "stimulus": "two-sample-t-pooled-s1",
+   "why": {
+    "correct": "$t = \\frac{230 - 210}{5.44} = 3.68$, with $5 + 5 - 2 = 8$ degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pooledT",
+     "args": [
+      230,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         231,
+         224,
+         240,
+         219,
+         236
+        ]
+       ]
+      },
+      5,
+      210,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         212,
+         205,
+         220,
+         198,
+         215
+        ]
+       ]
+      },
+      5
+     ],
+     "pick": "t"
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        {
+         "fn": "sqrt",
+         "args": [
+          74
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the standard error of the difference, 5.44, not by the pooled standard deviation, 8.60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-4",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The critical value for 8 degrees of freedom is 2.306, and p = 0.006. Why may the student say that the scent <i>caused</i> thicker shells?",
+   "stimulus": "two-sample-t-pooled-s1",
+   "options": [
+    "Because the p-value is far below 0.05",
+    "Because the two groups have the same number of snails",
+    "Because the snails came from one species and one marsh",
+    "Because chance decided which tanks got the scent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test deals with chance, and the design deals with other explanations.",
+    "options": [
+     "A small p-value rules out chance, but not other causes.",
+     "Equal groups make a test more exact. They do not show a cause.",
+     "That limits differences between snails, but chance has to do the rest.",
+     "Right: random assignment makes the groups alike apart from the scent."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-5",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which null hypothesis did the software test?",
+   "stimulus": "two-sample-t-pooled-s2",
+   "options": [
+    "The mean cortisol of the 14 foxes equals that of the 16 foxes",
+    "The mean cortisol of city foxes equals that of forest foxes",
+    "City foxes have a higher mean cortisol than forest foxes",
+    "Cortisol of foxes has nothing to do with stress"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In symbols: $\\mu_1 = \\mu_2$, which is the same as $\\mu_1 - \\mu_2 = 0$.",
+    "options": [
+     "Those are sample means. They are known to differ, 8.9 against 7.1.",
+     "Right: it is about the two populations.",
+     "That is a one-sided alternative.",
+     "The test compares two means. It does not test what the hormone does."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-6",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the 28 degrees of freedom come from? Work them out from the group sizes.",
+   "stimulus": "two-sample-t-pooled-s2",
+   "why": {
+    "correct": "$14 + 16 - 2 = 28$. Each group gives up one degree of freedom for its own mean."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        14,
+        16
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "Two means were estimated, one per group, so subtract 2."
+     },
+     {
+      "value": 30,
+      "why": "30 is the number of foxes. Subtract one for each estimated mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-7",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements does the study support? Select all that apply.",
+   "stimulus": "two-sample-t-pooled-s2",
+   "options": [
+    "The data are hard to square with equal means",
+    "Living in a city raises cortisol in foxes",
+    "A true difference of 1 pg/mg would fit the data",
+    "A city fox has more cortisol than a forest fox in most cases"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "An observational study can show a difference between means. It cannot name the cause.",
+    "options": [
+     "Right: p = 0.023.",
+     "No one assigned foxes to a home. City foxes may differ in food, age or disease.",
+     "Right: 1 lies in the interval from 0.27 to 3.33.",
+     "The test is about means. It does not say how often one fox beats another, and the groups overlap a lot."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-8",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The biologist writes \"forest minus city\" in place of \"city minus forest\". What does the new 95% interval look like?",
+   "stimulus": "two-sample-t-pooled-s2",
+   "options": [
+    "0.27 to 3.33, just as before",
+    "−1.80 to 0, since the difference turns negative",
+    "−3.33 to −0.27, with the same p-value",
+    "It has to be worked out again from the raw data"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say which way you subtracted, and the sign will tell the reader which mean is larger.",
+    "options": [
+     "The order of subtraction changes the sign.",
+     "The whole interval flips around 0. It does not end there.",
+     "Right: every value changes its sign, and the evidence is the same.",
+     "Flipping the signs of the old interval is enough."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-9",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the pooled variance. Then give its value.",
+   "stimulus": "two-sample-t-pooled-s3",
+   "why": {
+    "correct": "$\\frac{29 \\times 196 + 27 \\times 225}{56} = \\frac{5684 + 6075}{56} = 210$ square degrees. It lies between $14^2 = 196$ and $15^2 = 225$, as it should."
+   },
+   "setup": {
+    "answer": "(29 * 14^2 + 27 * 15^2) / (30 + 28 - 2)",
+    "mistakes": [
+     {
+      "expr": "(29 * 14 + 27 * 15) / (30 + 28 - 2)",
+      "why": "Pool the variances. Square each standard deviation first."
+     },
+     {
+      "expr": "(30 * 14^2 + 28 * 15^2) / (30 + 28 - 2)",
+      "why": "Weight each variance by its degrees of freedom, 29 and 27."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pooledT",
+      "args": [
+       112,
+       14,
+       30,
+       105,
+       15,
+       28
+      ],
+      "pick": "sp2"
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-10",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pooled variance is 210. Find the pooled standard error of the difference between the means.",
+   "stimulus": "two-sample-t-pooled-s3",
+   "why": {
+    "correct": "$\\sqrt{210 \\left(\\frac{1}{30} + \\frac{1}{28}\\right)} = \\sqrt{14.5} = 3.81$ degrees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pooledT",
+     "args": [
+      112,
+      14,
+      30,
+      105,
+      15,
+      28
+     ],
+     "pick": "se"
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          210,
+          58
+         ]
+        }
+       ]
+      },
+      "why": "Add 1/30 and 1/28. Dividing by 58 makes the standard error about half of what it is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-11",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The difference is 7 degrees, with a 95% interval from −0.6 to 14.6 degrees and p = 0.07. Doctors say that 10 degrees would matter. What is the best summary?",
+   "stimulus": "two-sample-t-pooled-s3",
+   "options": [
+    "The study cannot rule out no difference, nor one that matters",
+    "Home exercises work as well as clinic exercises",
+    "Clinic exercises are better, since 112 is more than 105",
+    "The groups were not alike, since their standard deviations differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the interval with 0 and with the smallest difference that would matter.",
+    "options": [
+     "Right: both 0 and 10 lie in the interval.",
+     "A gap of up to 14.6 degrees in favor of the clinic fits the data.",
+     "Sample means differ by luck too, and p = 0.07 leaves luck in play.",
+     "14 and 15 are nearly equal. That is not a problem here."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-12",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study calls for a two-sample t-test?",
+   "options": [
+    "Weight of 20 dogs before and after a new food",
+    "Share of seeds that sprout in two soils",
+    "Jump height of 15 green frogs and 18 bullfrogs",
+    "Mean age of 40 patients against a national mean"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two separate groups and a numerical response: two-sample t-test.",
+    "options": [
+     "Each dog has two values. That is a paired design.",
+     "Sprouted or not is a category. The comparison is between proportions.",
+     "Right: two separate groups, and a measurement on a numerical scale.",
+     "One sample and one stated value call for a one-sample test."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-13",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A first group has n = 5 and a variance of 4.0. A second group has n = 11 and a variance of 10.0. What is the pooled variance?",
+   "why": {
+    "correct": "$\\frac{4 \\times 4.0 + 10 \\times 10.0}{4 + 10} = \\frac{116}{14} = 8.3$. It lies nearer to 10, because the larger group counts for more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          10
+         ]
+        }
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the plain mean of 4 and 10. The larger group gets more weight."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5,
+            4
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            11,
+            10
+           ]
+          }
+         ]
+        },
+        16
+       ]
+      },
+      "why": "Weight by degrees of freedom, 4 and 10, not by the group sizes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-14",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You can afford 40 mice for two groups with equal spread. How should you split them to get the smallest standard error?",
+   "options": [
+    "30 and 10, with the larger group on the new drug",
+    "20 and 20",
+    "35 and 5, since the control group is well known",
+    "Any split, since the total of 40 is what counts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The standard error is $s_p \\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}$. An even split makes the root as small as it can be.",
+    "options": [
+     "The small group makes 1/n large: 1/30 + 1/10 = 0.133.",
+     "Right: 1/20 + 1/20 = 0.100 is the smallest sum you can get.",
+     "1/35 + 1/5 = 0.229, more than twice as large as an even split.",
+     "The total counts, but so does the balance."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-15",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fourteen beetles kept warm live a mean of 61 days and 14 kept cool live a mean of 74 days. The beetles were assigned at random. The 95% interval for cool minus warm is 4 to 22 days. Complete the report.",
+   "why": {
+    "correct": "Give the size, the decision and how far the result reaches."
+   },
+   "specific": {
+    "frame": "Cool beetles lived ___. At α = 0.05 the difference is ___. The study shows ___.",
+    "slots": {
+     "a": {
+      "label": "Size",
+      "options": [
+       "13 days longer on average",
+       "4 to 22 days longer, each of them"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval is about the difference between means, not about single beetles."
+      }
+     },
+     "b": {
+      "label": "Decision",
+      "options": [
+       "significant",
+       "not significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval leaves out 0, so p is below 0.05."
+      }
+     },
+     "c": {
+      "label": "Reach",
+      "options": [
+       "an effect of temperature in these conditions",
+       "just a link, since no cause can be named",
+       "that beetles in nature live longer in the cold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chance assigned the beetles, so temperature is a fair explanation.",
+       "2": "Beetles in a lab do not face predators or a winter."
+      }
+     }
+    },
+    "model": "Cool beetles lived 13 days longer on average. At α = 0.05 the difference is significant. The study shows an effect of temperature in these conditions."
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-16",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does pooling the two variances assume?",
+   "options": [
+    "That the two samples have the same size",
+    "That the two population means are equal",
+    "That the two samples contain the same units",
+    "That the two populations have the same spread"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the spreads clearly differ, one shared value describes neither group.",
+    "options": [
+     "Pooling works with unequal sizes too. It weights the groups.",
+     "That is the null hypothesis, not a condition for pooling.",
+     "Then the data would be paired.",
+     "Right: only then do both samples estimate one shared variance."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-sample-t-pooled-17",
+   "unit": "comparing-means",
+   "topic": "two-sample-t-pooled",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant biologist sprays one tray of 20 seedlings with a hormone and leaves one tray of 20 alone. A two-sample t-test with n = 20 per group gives p = 0.001. Which problems does this study have? Select all that apply.",
+   "options": [
+    "The groups are too small for a t-test",
+    "The hormone was given to one tray, so there is one real unit per group",
+    "A two-sample test was used where a paired test was needed",
+    "The p-value is too small to be believed"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This is pseudoreplication. A t-test counts independent units, and here they are trays.",
+    "options": [
+     "Twenty independent values per group would be plenty.",
+     "Right: anything that differs between the trays, such as light, is mixed up with the hormone.",
+     "No seedling has a natural partner in the other tray.",
+     "Small p-values are possible. The trouble lies in what was counted."
+    ]
+   }
+  }
+ ]
+}
