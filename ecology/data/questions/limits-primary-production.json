@@ -651,6 +651,36 @@
     },
     "model": "Young soil: nitrogen. Very old soil: phosphorus. In between: both together."
    }
+  },
+  {
+   "id": "eco-limits-primary-production-17",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Algae need about 16 atoms of N for each atom of P. A bay holds 18 µmol of N and 1.5 µmol of P per liter. How much N would the algae need to use up all of the P, in µmol per liter?",
+   "why": {
+    "correct": "$16 \\times 1.5 = 24$ µmol per liter. The bay has just 18, so N runs out first."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the ratio of N to P in the water, 18/1.5. The question asks for the N that goes with 1.5 of P."
+     }
+    ]
+   }
   }
  ]
 }
