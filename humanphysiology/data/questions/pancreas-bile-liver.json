@@ -75,8 +75,8 @@
       "9"
      ],
      [
-      "Feces each day",
-      "6"
+      "Feces, per day",
+      "15"
      ]
     ]
    }
@@ -366,13 +366,13 @@
    "q": "How much must the liver make each day to keep the pool steady, in g? Use the share lost in feces and the size of the pool.",
    "stimulus": "pancreas-bile-liver-s2",
    "why": {
-    "correct": "6% of 3.2 g is 0.19 g a day. The liver makes it from cholesterol."
+    "correct": "15% of 3.2 g is 0.48 g a day. The liver makes it from cholesterol."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      0.06,
+      0.15,
       3.2
      ]
     },
@@ -385,15 +385,15 @@
       "from": {
        "fn": "mul",
        "args": [
-        0.06,
+        0.15,
         19.2
        ]
       },
-      "why": "The 6% is of the pool, not of the whole daily flow."
+      "why": "The 15% is the share of the pool that is lost in a whole day. Take it of 3.2 g."
      },
      {
-      "value": 6,
-      "why": "That is a percentage. Take 6% of 3.2 g."
+      "value": 15,
+      "why": "That is a percentage. Take 15% of 3.2 g."
      }
     ]
    }
@@ -448,7 +448,7 @@
      "They are stored in the gallbladder between meals, so they do not.",
      "Right: using 3.2 g six times is far cheaper than making 19 g a day.",
      "Its size is a result of the system, not the reason for it.",
-     "It makes them every day, about 0.2 g."
+     "It makes them every day, about half a gram."
     ]
    }
   },
@@ -537,6 +537,51 @@
    "id": "hph-pancreas-bile-liver-13",
    "unit": "digestive-physiology",
    "topic": "pancreas-bile-liver",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps from a bite of steak to working protein cutters in order.",
+   "options": [
+    "CCK reaches the acinar cells",
+    "Trypsinogen flows into the duodenum",
+    "Enteropeptidase on the lining cuts it into trypsin",
+    "Trypsin switches on the other protein cutters"
+   ],
+   "why": {
+    "correct": "The switch sits on the gut lining, so nothing is active before it gets there."
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-14",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In cystic fibrosis a chloride channel of the duct cells does not work. What follows in the gut?",
+   "options": [
+    "Too much bicarbonate, since it is no longer swapped",
+    "Too many enzymes, since the acinar cells are not affected",
+    "A larger flow of juice, since chloride stays in the cells",
+    "Little digestion of fat, since the ducts are blocked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many people with this condition swallow enzymes with each meal.",
+    "options": [
+     "The swap needs chloride in the duct, so less bicarbonate gets out.",
+     "They make enzymes, but thick juice blocks the way out.",
+     "Without ions in the duct less water follows, so the flow is small.",
+     "Right: thick juice clogs the ducts, and lipase does not arrive."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-15",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
    "type": "numeric",
    "practice": "4",
    "level": "apply",
@@ -587,7 +632,7 @@
    }
   },
   {
-   "id": "hph-pancreas-bile-liver-14",
+   "id": "hph-pancreas-bile-liver-16",
    "unit": "digestive-physiology",
    "topic": "pancreas-bile-liver",
    "type": "multi",
@@ -616,7 +661,7 @@
    }
   },
   {
-   "id": "hph-pancreas-bile-liver-15",
+   "id": "hph-pancreas-bile-liver-17",
    "unit": "digestive-physiology",
    "topic": "pancreas-bile-liver",
    "type": "multi",
@@ -638,7 +683,7 @@
     "correct": "It also stores glucose, makes plasma proteins and handles wastes.",
     "options": [
      "Right: all of that blood passes through it first.",
-     "Right, about 0.2 g a day.",
+     "Right, about half a gram a day.",
      "Not right: the pancreas and the gut lining do that.",
      "Not right: the gallbladder does."
     ]
