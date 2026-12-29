@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "placenta-pregnancy-s1": {
+   "kind": "quantitative",
+   "title": "A new hormone in the blood",
+   "text": "An invented patient is trying to become pregnant. hCG in her blood is measured every second day. The urine test she uses at home turns positive when hCG is above 25 IU/L.",
+   "invented": true,
+   "table": {
+    "caption": "Early hCG (invented data for practice)",
+    "cols": [
+     "Days after ovulation",
+     "hCG (IU/L)"
+    ],
+    "rows": [
+     [
+      "8",
+      "under 5"
+     ],
+     [
+      "10",
+      "10"
+     ],
+     [
+      "12",
+      "20"
+     ],
+     [
+      "14",
+      "40"
+     ],
+     [
+      "16",
+      "80"
+     ]
+    ]
+   }
+  },
+  "placenta-pregnancy-s2": {
+   "kind": "quantitative",
+   "title": "Blood volume",
+   "text": "An invented woman was measured before pregnancy and again at 32 weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and circulation (invented data for practice)",
+    "cols": [
+     "",
+     "Before pregnancy",
+     "At 32 weeks"
+    ],
+    "rows": [
+     [
+      "Plasma volume (mL)",
+      "2,500",
+      "3,700"
+     ],
+     [
+      "Red cell volume (mL)",
+      "1,500",
+      "1,850"
+     ],
+     [
+      "Cardiac output (L/min)",
+      "4.8",
+      "6.7"
+     ],
+     [
+      "Mean arterial pressure (mmHg)",
+      "86",
+      "83"
+     ]
+    ]
+   }
+  },
+  "placenta-pregnancy-s3": {
+   "kind": "quantitative",
+   "title": "Breathing for two",
+   "text": "The same woman had her breathing and arterial blood measured. Take the dead space as 150 mL at both times.",
+   "invented": true,
+   "table": {
+    "caption": "Breathing and blood gases (invented data for practice)",
+    "cols": [
+     "",
+     "Before pregnancy",
+     "At 32 weeks"
+    ],
+    "rows": [
+     [
+      "Tidal volume (mL)",
+      "500",
+      "700"
+     ],
+     [
+      "Breaths per minute",
+      "14",
+      "15"
+     ],
+     [
+      "Arterial P<sub>CO2</sub> (mmHg)",
+      "40",
+      "30"
+     ],
+     [
+      "Bicarbonate (mM)",
+      "24",
+      "20"
+     ]
+    ]
+   }
+  },
+  "placenta-pregnancy-s4": {
+   "kind": "quantitative",
+   "title": "Who makes which hormone?",
+   "text": "Hormones were measured in three invented pregnancies at 34 weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones at 34 weeks (invented data for practice)",
+    "cols": [
+     "Pregnancy",
+     "Finding",
+     "Estriol (% of usual)",
+     "Progesterone (% of usual)",
+     "hPL (% of usual)"
+    ],
+    "rows": [
+     [
+      "1",
+      "typical",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "2",
+      "fetal adrenal glands did not develop",
+      "8",
+      "97",
+      "101"
+     ],
+     [
+      "3",
+      "small placenta with poor blood supply",
+      "45",
+      "52",
+      "48"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-placenta-pregnancy-1",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Do the blood of the mother and the blood of the fetus mix in the placenta?",
+   "options": [
+    "Yes, they mix freely in the intervillous space",
+    "Yes, but not before the end of pregnancy",
+    "No, thin layers of fetal tissue lie between them",
+    "No, and the fetus makes its own blood from hers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This allows the two to have different blood groups, different hemoglobin and different pressures.",
+    "options": [
+     "That space holds only the blood of the mother.",
+     "A few cells may leak across, mostly at birth. There is no regular mixing.",
+     "Right: gases and nutrients cross these layers.",
+     "The fetus makes its own blood cells from nutrients, not from her blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-2",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the doubling time of hCG here, in days?",
+   "stimulus": "placenta-pregnancy-s1",
+   "why": {
+    "correct": "From 10 to 80 is three doublings in 6 days: 2 days each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        16,
+        10
+       ]
+      },
+      {
+       "fn": "generations",
+       "args": [
+        10,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the time for all three doublings."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        8
+       ]
+      },
+      "why": "The rise is 8 times, but that is 3 doublings, not 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-3",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "If it goes on in this way, what is hCG on day 24, in IU/L?",
+   "stimulus": "placenta-pregnancy-s1",
+   "why": {
+    "correct": "From day 10 to day 24 there are 14 days, or 7 doublings: 10 × 2<sup>7</sup> = 1,280 IU/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grow",
+     "args": [
+      10,
+      14,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "IU/L",
+    "tol": 15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "grow",
+       "args": [
+        10,
+        24,
+        2
+       ]
+      },
+      "why": "Count the days from the first value, day 10, and not from ovulation."
+     },
+     {
+      "value": 560,
+      "why": "Doubling is not a steady addition. Multiply by 2 seven times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-4",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She tests at home on day 11, and the result is negative. What is the right conclusion?",
+   "stimulus": "placenta-pregnancy-s1",
+   "options": [
+    "She is not pregnant, since the test detects hCG",
+    "It is too early to tell with this test",
+    "She is pregnant, but the corpus luteum has failed",
+    "She has not ovulated in this cycle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test has a limit of detection. A value below it is not zero.",
+    "options": [
+     "hCG is there, but below 25 IU/L.",
+     "Right: hCG passes 25 IU/L between days 12 and 14 here.",
+     "Nothing shows this. hCG rises as expected.",
+     "hCG comes from an embryo, so she did ovulate."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-5",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without pregnancy the corpus luteum would fail at about day 14. How does hCG prevent this?",
+   "stimulus": "placenta-pregnancy-s1",
+   "options": [
+    "It acts on LH receptors of the corpus luteum",
+    "It makes the pituitary release much more LH",
+    "It is turned into progesterone in the uterus",
+    "It makes the ovary form a new corpus luteum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So progesterone stays high, the endometrium is kept, and the period does not come.",
+    "options": [
+     "Right: hCG and LH are so similar that they share a receptor.",
+     "LH stays low in pregnancy. hCG does its job.",
+     "hCG is a protein. Progesterone is a steroid.",
+     "The old one lives on. No ovulation is needed."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-6",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is her hematocrit at 32 weeks, in percent?",
+   "stimulus": "placenta-pregnancy-s2",
+   "why": {
+    "correct": "1,850/(3,700 + 1,850) = 33.3%. Before it was 1,500/4,000 = 37.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1850,
+      {
+       "fn": "add",
+       "args": [
+        3700,
+        1850
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That divides by the plasma volume. Hematocrit is the share of the whole blood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-7",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the lower hematocrit mean for her red cells?",
+   "stimulus": "placenta-pregnancy-s2",
+   "options": [
+    "She is losing red cells through the placenta",
+    "Her bone marrow makes fewer cells than before",
+    "Her red cells live for a much shorter time",
+    "There are more of them, in still more plasma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is dilutional anemia of pregnancy. Too little iron can add a true anemia on top.",
+    "options": [
+     "Her red cell volume has gone up.",
+     "It makes more: 350 mL of red cells were added.",
+     "Then their total volume would be likely to fall.",
+     "Right: red cells rose by 23% and plasma by 48%."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-8",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what percentage has her total peripheral resistance fallen? Take central venous pressure as 0.",
+   "stimulus": "placenta-pregnancy-s2",
+   "why": {
+    "correct": "Before: 86/4.8 = 17.9. At 32 weeks: 83/6.7 = 12.4. The fall is 1 − 12.4/17.9 = 31%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            83,
+            6.7
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            86,
+            4.8
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            83,
+            86
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the fall in pressure. Resistance is pressure divided by flow."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            83,
+            6.7
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            86,
+            4.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. The fall is 100% minus this."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-9",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does alveolar ventilation rise?",
+   "stimulus": "placenta-pregnancy-s3",
+   "why": {
+    "correct": "Before: (500 − 150) × 14 = 4,900 mL/min. Now: (700 − 150) × 15 = 8,250 mL/min. The factor is 1.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "alveolarVent",
+       "args": [
+        700,
+        150,
+        15
+       ]
+      },
+      {
+       "fn": "alveolarVent",
+       "args": [
+        500,
+        150,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is minute ventilation, 10,500/7,000. Take the dead space off each breath first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-10",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is her arterial pH at 32 weeks? Use a p<i>K</i> of 6.1 and 0.03 mM of dissolved CO<sub>2</sub> per mmHg.",
+   "stimulus": "placenta-pregnancy-s3",
+   "why": {
+    "correct": "pH = 6.1 + log(20/(0.03 × 30)) = 6.1 + log 22.2 = 7.45."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      20,
+      30
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        24,
+        30
+       ]
+      },
+      "why": "That uses the bicarbonate from before pregnancy. The kidneys have lowered it to 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-11",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What drives the extra breathing, and what does it do for the fetus?",
+   "stimulus": "placenta-pregnancy-s3",
+   "options": [
+    "Low oxygen; it raises the hemoglobin of the fetus",
+    "Progesterone; CO<sub>2</sub> leaves fetal blood more easily",
+    "Progesterone; the lungs of the fetus fill with air",
+    "Metabolic acid; it protects the fetus from a low pH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Progesterone makes the control of breathing more sensitive to CO<sub>2</sub>. Many women feel short of breath early on, long before the uterus is large.",
+    "options": [
+     "Her arterial oxygen is not low.",
+     "Right: the lower P<sub>CO2</sub> on her side makes the gradient steeper.",
+     "The fetus does not breathe air.",
+     "Her pH is a little high, so acid is not the driver."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-12",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do you read the fall in bicarbonate?",
+   "stimulus": "placenta-pregnancy-s3",
+   "options": [
+    "It is a metabolic acidosis from the growing fetus",
+    "It is a loss of base through vomiting in late pregnancy",
+    "It is the kidney’s answer to a lasting low P<sub>CO2</sub>",
+    "It is caused by the greater volume of plasma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a respiratory alkalosis with compensation, and it is expected. Usual values before pregnancy do not apply.",
+    "options": [
+     "Then P<sub>CO2</sub> would fall because pH was low. Here pH is slightly high.",
+     "Vomiting loses acid and raises bicarbonate.",
+     "Right: less acid is excreted, so bicarbonate falls and pH stays close to usual.",
+     "Dilution cannot lower it for long, since the kidneys control it."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-13",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does pregnancy 2 show?",
+   "stimulus": "placenta-pregnancy-s4",
+   "options": [
+    "The placenta needs the fetus for estriol but not for progesterone",
+    "The fetus makes the estriol by itself, without help from the placenta",
+    "The adrenal glands of the mother supply progesterone late in pregnancy",
+    "The fetus controls the output of hPL through its adrenal glands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The placenta lacks an enzyme that turns progesterone into androgens. It has to receive androgens from outside.",
+    "options": [
+     "Right: the androgens for estriol come from the fetal adrenal glands.",
+     "The last steps take place in the placenta. The fetus supplies the starting material.",
+     "The data say nothing of the kind. The placenta makes it from cholesterol.",
+     "hPL is as usual here."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-14",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which hormone would you follow to judge the placenta itself, without the fetal adrenal glands?",
+   "stimulus": "placenta-pregnancy-s4",
+   "options": [
+    "Estriol alone",
+    "Estriol divided by hPL",
+    "LH from the pituitary",
+    "Placental lactogen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose a marker that depends on the one thing you want to know.",
+    "options": [
+     "It depends on both.",
+     "It depends on both, through estriol.",
+     "It is low in any pregnancy.",
+     "Right: it falls with a small placenta and does not depend on the fetal adrenal glands."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-15",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does hPL do to a mother’s fuel use after a meal?",
+   "stimulus": "placenta-pregnancy-s4",
+   "options": [
+    "Her cells take up glucose faster, so her glucose drops",
+    "Her glucose stays high for longer, so more can cross",
+    "She stops releasing insulin, as the fetus makes enough",
+    "She burns more glucose, so that her fat can be stored"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If her beta cells cannot keep up, glucose rises too far. This is gestational diabetes.",
+    "options": [
+     "hPL works against insulin.",
+     "Right: her muscles respond less to insulin, and the fetus gets a larger share.",
+     "She releases more insulin. Hers hardly crosses the placenta.",
+     "She burns more fat between meals, which spares glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-16",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the handover.",
+   "why": {
+    "correct": "In the 1970s Arpad Csapo showed that removing the corpus luteum before about week 7 ends a pregnancy, and that it does not later."
+   },
+   "specific": {
+    "frame": "For the first weeks, progesterone comes from the ___, kept alive by hCG. From about week 7 to 9 on, the ___ makes most of it. So the loss of both ovaries at week 20 ___ end the pregnancy.",
+    "slots": {
+     "a": {
+      "label": "First source",
+      "options": [
+       "corpus luteum",
+       "pituitary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pituitary makes no steroids."
+      }
+     },
+     "b": {
+      "label": "Second source",
+      "options": [
+       "placenta",
+       "fetus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fetus supplies androgens for estrogens. Progesterone is made by the placenta."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "does not",
+       "does"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then the ovaries are no longer needed for progesterone."
+      }
+     }
+    },
+    "model": "For the first weeks, progesterone comes from the corpus luteum, kept alive by hCG. From about week 7 to 9 on, the placenta makes most of it. So the loss of both ovaries at week 20 does not end the pregnancy."
+   }
+  },
+  {
+   "id": "hph-placenta-pregnancy-17",
+   "unit": "reproductive-physiology",
+   "topic": "placenta-pregnancy",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about crossing the placenta are right? Select all that apply.",
+   "options": [
+    "Oxygen crosses by diffusion",
+    "Glucose is pumped across against its gradient",
+    "IgG is carried across in vesicles",
+    "Insulin crosses easily from mother to fetus"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask of each substance: gas, carrier, vesicle or blocked?",
+    "options": [
+     "Right: the partial pressure is higher in the mother’s blood.",
+     "Not right: it crosses on carriers, down its gradient. Fetal glucose is lower than hers.",
+     "Right: receptors take it up, and it protects the newborn for months.",
+     "Not right: it is a peptide and hardly crosses. The fetus makes its own."
+    ]
+   }
+  }
+ ]
+}
