@@ -1,0 +1,240 @@
+{
+ "id": "frq-a-town-and-a-trial",
+ "type": "problem",
+ "points": 8,
+ "title": "A town and a trial",
+ "units": [
+  "vaccination"
+ ],
+ "topics": [
+  "herd-immunity-vaccine-trials",
+  "vaccine-types",
+  "active-passive-immunization"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "1"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two tables about the same vaccine",
+  "invented": true,
+  "text": "A vaccine against a virus that spreads from person to person is tested in a trial and then used in a town. In the trial, volunteers were assigned by chance. In the town, nobody was assigned anything. The virus has a basic reproduction number of about 8, and the vaccine stops infection in 90% of the people who receive it.",
+  "table": {
+   "caption": "The trial and the town (invented data for practice)",
+   "cols": [
+    "Setting",
+    "Group",
+    "People",
+    "Cases",
+    "Hospital stays"
+   ],
+   "rows": [
+    [
+     "trial",
+     "vaccine",
+     "12,000",
+     "24",
+     "0"
+    ],
+    [
+     "trial",
+     "placebo",
+     "12,000",
+     "300",
+     "18"
+    ],
+    [
+     "town",
+     "vaccinated",
+     "27,000",
+     "540",
+     "9"
+    ],
+    [
+     "town",
+     "not vaccinated",
+     "3,000",
+     "900",
+     "60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the efficacy in the trial and the effectiveness in the town, showing the rates you compare.",
+   "rubric": [
+    {
+     "point": "Trial: 24/12,000 = 0.2% against 300/12,000 = 2.5%, so efficacy = (2.5 − 0.2)/2.5 = 92%.",
+     "accept": [
+      "92% in the trial"
+     ]
+    },
+    {
+     "point": "Town: 540/27,000 = 2% against 900/3,000 = 30%, so effectiveness = (30 − 2)/30 = 93%.",
+     "accept": [
+      "93% in the town"
+     ]
+    }
+   ],
+   "sample": "In the trial the rates are 24/12,000 = 0.2% and 300/12,000 = 2.5%, so efficacy is (2.5 − 0.2)/2.5 = 92%. In the town they are 540/27,000 = 2% and 900/3,000 = 30%, so effectiveness is (30 − 2)/30 = 93%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "efficacy",
+        "args": [
+         24,
+         12000,
+         300,
+         12000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 8,
+       "why": "That is the share of the risk that remains, not the drop."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A local news site writes: \"Most cases in town were in vaccinated people, so the vaccine is not working.\" Say whether the claim about the cases is true, and explain why the conclusion does not follow.",
+   "rubric": [
+    {
+     "point": "The claim about counts is true: 540 of 1,440 cases, which is 37.5%, were vaccinated people (and most hospital stays were not).",
+     "accept": [
+      "the count is correct but is not most; state the share"
+     ]
+    },
+    {
+     "point": "Nine of ten people in the town were vaccinated, so even a very effective vaccine leaves a large share of the few cases among them; the comparison must be of rates, which differ 15-fold.",
+     "accept": [
+      "counts depend on group size, rates do not"
+     ]
+    }
+   ],
+   "sample": "The arithmetic is nearly right: 540 of the 1,440 cases, 37.5%, were in vaccinated people, although that is not most of them. The conclusion does not follow. Nine of ten people in the town were vaccinated, so a large share of the few cases will be in that group whatever the vaccine does. The right comparison is the rates, 2% against 30%, which is a fifteenfold difference."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "What share of the town must be immune for the outbreak to stop growing?",
+   "rubric": [
+    {
+     "point": "1 − 1/8 = 87.5%.",
+     "accept": [
+      "87.5% immune"
+     ]
+    }
+   ],
+   "sample": "The threshold is 1 − 1/8 = 0.875, so 87.5% of people must be immune.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "herd",
+        "args": [
+         8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 12.5,
+       "why": "That is 1/R₀, the share that may remain able to catch it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "What share of the town must be vaccinated to reach that threshold, and does this town reach it?",
+   "rubric": [
+    {
+     "point": "87.5/0.90 = 97.2% must be vaccinated; the town has 27,000 of 30,000, which is 90%, so it falls short.",
+     "accept": [
+      "97% needed, 90% reached"
+     ]
+    }
+   ],
+   "sample": "Coverage must be 87.5/0.90 = 97.2%. The town vaccinated 27,000 of 30,000 people, which is 90%, so it is below what the model asks for. That fits the outbreak it had.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "coverage",
+        "args": [
+         8,
+         0.9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 87.5,
+       "why": "That is the share that must be immune. Not everyone vaccinated becomes immune."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Two groups cannot be vaccinated: babies under six months and people whose immune system is suppressed. Explain how each is protected or not by what you have worked out, and name one measure for each that does not depend on the town reaching the threshold.",
+   "rubric": [
+    {
+     "point": "Both depend on the people around them, so a town below the threshold leaves them at risk; herd immunity is the main protection they have.",
+     "accept": [
+      "they rely on coverage around them"
+     ]
+    },
+    {
+     "point": "Babies can be protected by vaccinating the mother in pregnancy, so IgG crosses the placenta; a person with a suppressed immune system can be given ready-made antibody.",
+     "accept": [
+      "maternal vaccination and passive antibody"
+     ]
+    }
+   ],
+   "sample": "Neither group can build its own protection from the vaccine, so both rely on the chain of transmission being broken around them. This town is below the threshold, so both remain at risk. A baby can be protected by vaccinating the mother weeks before the birth, because her IgG crosses the placenta. A person whose immune system is suppressed can be given ready-made antibody, which works at once and has to be repeated."
+  }
+ ]
+}

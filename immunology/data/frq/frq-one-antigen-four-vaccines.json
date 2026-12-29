@@ -1,0 +1,189 @@
+{
+ "id": "frq-one-antigen-four-vaccines",
+ "type": "problem",
+ "points": 9,
+ "title": "One antigen, four vaccines",
+ "units": [
+  "vaccination"
+ ],
+ "topics": [
+  "vaccine-types",
+  "mrna-vaccines-adjuvants",
+  "active-passive-immunization"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four ways to give the same antigen",
+  "invented": true,
+  "text": "A laboratory makes four vaccines against the same virus, all built around one surface protein. Adult volunteers receive two doses eight weeks apart. The table shows antibody that blocks the virus, T cells that kill infected cells, and the storage each vaccine needs.",
+  "table": {
+   "caption": "Four vaccines against one virus (invented data for practice)",
+   "cols": [
+    "Vaccine",
+    "What is given",
+    "Blocking antibody at 10 weeks",
+    "Killer T cells per million",
+    "Storage"
+   ],
+   "rows": [
+    [
+     "W",
+     "the purified protein alone",
+     "320",
+     "2",
+     "refrigerator"
+    ],
+    [
+     "X",
+     "the purified protein with an adjuvant",
+     "4,100",
+     "15",
+     "refrigerator"
+    ],
+    [
+     "Y",
+     "the message for the protein in a fat droplet",
+     "5,200",
+     "380",
+     "freezer"
+    ],
+    [
+     "Z",
+     "a weakened live virus that carries the protein",
+     "4,800",
+     "460",
+     "refrigerator, fragile"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Vaccines Y and Z raise far more killer T cells than W and X. Explain why, naming the presentation pathway involved.",
+   "rubric": [
+    {
+     "point": "In Y and Z the antigen is made inside the person’s own cells, so peptides reach MHC class I and CD8 T cells respond.",
+     "accept": [
+      "antigen made in the cytosol goes to class I"
+     ]
+    },
+    {
+     "point": "W and X deliver protein from outside, which is taken up and shown mainly on MHC class II, so helper T cells and antibody follow with little CD8 response.",
+     "accept": [
+      "exogenous protein goes mainly to class II"
+     ]
+    }
+   ],
+   "sample": "Vaccines Y and Z get the antigen made inside cells: Y delivers the message and the cell translates it, and Z is a virus that makes its proteins in the cells it enters. Proteins made in the cytosol are cut by the proteasome and shown on MHC class I, which is what CD8 T cells read. W and X deliver finished protein from outside. Dendritic cells take it up and show it mainly on MHC class II, so the response is helper T cells and antibody."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "By what factor does the adjuvant raise the blocking antibody of the purified protein?",
+   "rubric": [
+    {
+     "point": "4,100 / 320 = 12.8 times.",
+     "accept": [
+      "about 13-fold"
+     ]
+    }
+   ],
+   "sample": "4,100 divided by 320 is about 12.8, so the adjuvant raises it nearly 13 times.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       4100,
+       320
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 3780,
+       "why": "That is the difference in units. A factor is one value divided by the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what the adjuvant does for vaccine X, and why vaccines Y and Z need no separate adjuvant.",
+   "rubric": [
+    {
+     "point": "The adjuvant supplies the danger signals a purified protein lacks, so dendritic cells mature and give costimulation (signal 2).",
+     "accept": [
+      "without it the antigen is signal 1 alone"
+     ]
+    },
+    {
+     "point": "The fat droplet of Y and the replicating virus of Z both trigger innate sensing on their own.",
+     "accept": [
+      "they bring their own danger signals"
+     ]
+    }
+   ],
+   "sample": "A purified protein gives signal 1 with no danger signal, so dendritic cells stay immature and the response is weak. The adjuvant supplies that signal, often by binding a pattern recognition receptor, so the dendritic cells mature and carry CD80 and CD86. Vaccine Y brings lipids that cause a mild local inflammation, and vaccine Z is a microbe with molecules that innate sensors read, so both push the response by themselves."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A clinic serves a region where the electricity fails for hours most days, and its patients include people on drugs that suppress T cells. Choose the best vaccine from the table for that clinic and justify it against two others.",
+   "rubric": [
+    {
+     "point": "Choose X: it keeps in an ordinary refrigerator and carries no microbe that can multiply, so it is safe for people with suppressed T cells.",
+     "accept": [
+      "X, for storage and safety"
+     ]
+    },
+    {
+     "point": "Z is unsafe in severe immunosuppression and fragile in heat; Y needs a freezer, which this clinic cannot promise.",
+     "accept": [
+      "rule out Z on safety and Y on storage"
+     ]
+    }
+   ],
+   "sample": "Vaccine X. It needs only an ordinary refrigerator and contains no microbe that can multiply, so it can be given to patients whose T cells are suppressed. Vaccine Z is a live weakened virus, which such patients should not receive, and it is fragile. Vaccine Y gives the strongest response overall but needs a freezer that this clinic cannot guarantee."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A patient arrives having been exposed to the virus yesterday and has never been vaccinated. Explain why none of these four vaccines alone is the best answer, and what should be added.",
+   "rubric": [
+    {
+     "point": "All four give active immunity, which takes a week or more; ready-made antibody is needed for the next weeks, with a vaccine for later.",
+     "accept": [
+      "add passive immunization"
+     ]
+    }
+   ],
+   "sample": "Every vaccine here gives active immunity, and that takes one to two weeks to appear. The patient needs protection today, so ready-made antibody against the virus should be given now, with a vaccine alongside it for the weeks after. That combination is post-exposure prophylaxis."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "A second trial gives vaccine Y to people aged over 70 and finds blocking antibody of 1,900 instead of 5,200. Give the most likely reason in one or two sentences.",
+   "rubric": [
+    {
+     "point": "Responses to new antigens fall with age: fewer naive T cells and weaker germinal center responses, which is why adjuvanted or higher-dose versions are used in this group.",
+     "accept": [
+      "immunosenescence"
+     ]
+    }
+   ],
+   "sample": "Responses to a new antigen weaken with age. The thymus has shrunk, naive T cells are scarce and germinal center responses are less effective, so the same vaccine gives less antibody. This is why vaccines for older adults often use a higher dose or a stronger adjuvant."
+  }
+ ]
+}
