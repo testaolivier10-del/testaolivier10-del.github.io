@@ -7288,6 +7288,96 @@
    ]
   },
   {
+   "id": "intracellular-bacterium",
+   "term": "intracellular bacterium",
+   "aliases": [
+    "intracellular bacteria",
+    "facultative intracellular",
+    "obligate intracellular",
+    "intracellular pathogen"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "pathogen",
+    "phagosome"
+   ]
+  },
+  {
+   "id": "vacuole-escape",
+   "term": "escape into the cytosol",
+   "aliases": [
+    "vacuole escape",
+    "escape from the phagosome"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "intracellular-bacterium",
+    "class-i-presentation"
+   ]
+  },
+  {
+   "id": "latent-tuberculosis",
+   "term": "latent tuberculosis infection",
+   "aliases": [
+    "latent infection",
+    "latent tuberculosis"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "intracellular-bacterium",
+    "epithelioid-granuloma"
+   ]
+  },
+  {
+   "id": "reactivation",
+   "term": "reactivation",
+   "aliases": [
+    "reactivate",
+    "reactivates"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "latent-tuberculosis"
+   ]
+  },
+  {
+   "id": "tuberculin-skin-test",
+   "term": "tuberculin skin test",
+   "aliases": [
+    "tuberculin test",
+    "skin test for tuberculosis"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "type-iv-hypersensitivity-free",
+    "latent-tuberculosis"
+   ]
+  },
+  {
+   "id": "interferon-gamma-release-assay",
+   "term": "interferon gamma release assay",
+   "aliases": [
+    "IGRA"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "latent-tuberculosis",
+    "elispot"
+   ]
+  },
+  {
+   "id": "msmd",
+   "term": "Mendelian susceptibility to mycobacterial disease",
+   "aliases": [
+    "MSMD"
+   ],
+   "taughtIn": "intracellular-bacteria-immunity",
+   "dependsOn": [
+    "macrophage-activation",
+    "type-ii-interferon"
+   ]
+  },
+  {
    "id": "hypersensitivity",
    "term": "hypersensitivity",
    "aliases": [
@@ -7450,6 +7540,76 @@
    "dependsOn": [
     "allergen",
     "sensitization"
+   ]
+  },
+  {
+   "id": "primary-immunodeficiency",
+   "term": "primary immunodeficiency",
+   "aliases": [
+    "inborn error of immunity",
+    "inborn errors of immunity",
+    "primary immunodeficiencies"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "immunodeficiency"
+   ]
+  },
+  {
+   "id": "severe-congenital-neutropenia",
+   "term": "severe congenital neutropenia",
+   "aliases": [
+    "congenital neutropenia"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "chediak-higashi-syndrome",
+   "term": "Chédiak-Higashi syndrome",
+   "aliases": [
+    "Chediak-Higashi syndrome"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "phagolysosome"
+   ]
+  },
+  {
+   "id": "dihydrorhodamine-test",
+   "term": "dihydrorhodamine test",
+   "aliases": [
+    "DHR test"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "respiratory-burst"
+   ]
+  },
+  {
+   "id": "msmd",
+   "term": "Mendelian susceptibility to mycobacterial disease",
+   "aliases": [
+    "MSMD"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "type-ii-interferon",
+    "macrophage-activation"
+   ]
+  },
+  {
+   "id": "myd88-deficiency",
+   "term": "MyD88 deficiency",
+   "aliases": [
+    "IRAK4 deficiency",
+    "MyD88 or IRAK4 deficiency"
+   ],
+   "taughtIn": "phagocyte-complement-defects",
+   "dependsOn": [
+    "myd88"
    ]
   }
  ],

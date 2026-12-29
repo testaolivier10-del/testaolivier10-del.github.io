@@ -1,0 +1,640 @@
+{
+ "stimuli": {
+  "phagocyte-complement-defects-s1": {
+   "kind": "quantitative",
+   "title": "Four children, four blood tests",
+   "text": "Four children have had repeated bacterial infections. The lab counts neutrophils, stains them for CD18, and tests whether they make reactive oxygen species after a stimulus. The usual ranges at this age are given in the first row.",
+   "invented": true,
+   "table": {
+    "caption": "Neutrophil tests in four children (invented data for practice)",
+    "cols": [
+     "Child",
+     "Neutrophils per µL of blood",
+     "CD18 on neutrophils (%)",
+     "Neutrophils that glow in the dye test (%)"
+    ],
+    "rows": [
+     [
+      "usual",
+      "1,500 to 8,000",
+      "above 95",
+      "above 95"
+     ],
+     [
+      "Ana",
+      "120",
+      "98",
+      "97"
+     ],
+     [
+      "Ben",
+      "41,000",
+      "1",
+      "96"
+     ],
+     [
+      "Chidi",
+      "7,600",
+      "99",
+      "2"
+     ],
+     [
+      "Dina",
+      "5,200",
+      "97",
+      "98"
+     ]
+    ]
+   }
+  },
+  "phagocyte-complement-defects-s2": {
+   "kind": "quantitative",
+   "title": "Where does the message stop?",
+   "text": "White blood cells from four people are mixed with weakened mycobacteria. Two days later the lab measures two cytokines in the fluid. In a second test, pure interferon gamma is added, and the lab asks whether the macrophages become better killers.",
+   "invented": true,
+   "table": {
+    "caption": "Cytokines after contact with mycobacteria (invented data for practice)",
+    "cols": [
+     "Person",
+     "IL-12 (pg/mL)",
+     "Interferon gamma (pg/mL)",
+     "Killing improves with added interferon gamma?"
+    ],
+    "rows": [
+     [
+      "healthy",
+      "420",
+      "1,900",
+      "yes"
+     ],
+     [
+      "P1",
+      "15",
+      "60",
+      "yes"
+     ],
+     [
+      "P2",
+      "450",
+      "40",
+      "yes"
+     ],
+     [
+      "P3",
+      "90",
+      "2,600",
+      "no"
+     ]
+    ]
+   }
+  },
+  "phagocyte-complement-defects-s3": {
+   "kind": "quantitative",
+   "title": "Sixty people without MyD88 or IRAK4",
+   "text": "Doctors from 15 countries put together what happened to 60 people who lacked one of these two proteins.",
+   "source": "Picard and colleagues, Medicine (Baltimore), 2010 (abstract)",
+   "table": {
+    "caption": "IRAK4 and MyD88 deficiency",
+    "cols": [
+     "Finding",
+     "Number"
+    ],
+    "rows": [
+     [
+      "people in the study",
+      "60"
+     ],
+     [
+      "first invasive infection before age 2",
+      "53"
+     ],
+     [
+      "had invasive pneumococcal disease",
+      "41"
+     ],
+     [
+      "died",
+      "24"
+     ],
+     [
+      "died after age 8",
+      "0"
+     ],
+     [
+      "had an invasive infection after age 14",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-phagocyte-complement-defects-1",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an immunodeficiency primary?",
+   "options": [
+    "It is more dangerous than a secondary one",
+    "It affects the primary lymphoid organs",
+    "It is the first illness that a person has in life",
+    "It is caused by a change in a gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Primary means inborn. Secondary means acquired, for example through a drug or a virus.",
+    "options": [
+     "Some primary forms are mild, and some secondary ones, such as untreated AIDS, are deadly.",
+     "A primary immunodeficiency can sit in neutrophils, complement or any other part.",
+     "Primary refers to the cause. The first infection may come at any age.",
+     "Right: the fault is built in, even if the first infection comes years later."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-2",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which child probably has severe congenital neutropenia?",
+   "stimulus": "phagocyte-complement-defects-s1",
+   "options": [
+    "Dina",
+    "Ben",
+    "Ana",
+    "Chidi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neutropenia is a matter of number. The other tests ask about function.",
+    "options": [
+     "All three of her tests are in the usual range.",
+     "He has far too many neutrophils in the blood. They cannot leave it.",
+     "Right: she has 120 neutrophils per µL. The few that she has work.",
+     "His count is normal. His neutrophils do not make reactive oxygen species."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-3",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ben has many neutrophils and yet hardly any pus at his wounds. Which explanation fits all his results?",
+   "stimulus": "phagocyte-complement-defects-s1",
+   "options": [
+    "Without CD18 his neutrophils do not stick to vessels",
+    "His neutrophils reach the wound but make no oxygen species",
+    "His marrow makes too few neutrophils, so wounds go without",
+    "His wounds release no chemokines for neutrophils to follow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is leukocyte adhesion deficiency type 1, from the topic Chemokines and leukocyte extravasation.",
+    "options": [
+     "Right: CD18 is part of the integrins needed to stop and leave. The cells pile up in the blood.",
+     "96% of them glow in the dye test, so the burst works.",
+     "He has 41,000 per µL, several times the usual number.",
+     "That would not explain why CD18 is missing from the cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-4",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dina has had meningitis twice, caused by <i>Neisseria</i>. What should be tested next?",
+   "stimulus": "phagocyte-complement-defects-s1",
+   "options": [
+    "A second count of her neutrophils",
+    "The complement tests CH50 and AH50",
+    "Whether her neutrophils carry selectin ligands",
+    "The number of her red blood cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Let the microbe guide the test. <i>Neisseria</i> are killed largely by the membrane attack complex.",
+    "options": [
+     "The first count is well inside the usual range, and the pattern of infection points elsewhere.",
+     "Right: her neutrophils are fine, and repeated <i>Neisseria</i> infections point to the end of the complement chain.",
+     "Neutrophils that cannot roll pile up in the blood. Her count is normal.",
+     "Red blood cells carry oxygen. They would not explain these infections."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-5",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is Ana's neutrophil count below the lower end of the usual range?",
+   "stimulus": "phagocyte-complement-defects-s1",
+   "why": {
+    "correct": "$\\frac{1500}{120} = 12.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1500,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1380,
+      "why": "That is the difference. A factor is one number divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-6",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which person most likely lacks the receptor for IL-12?",
+   "stimulus": "phagocyte-complement-defects-s2",
+   "options": [
+    "The healthy person",
+    "P1",
+    "P3",
+    "P2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the last step that works. The fault is in the next one.",
+    "options": [
+     "All steps work in this person.",
+     "This person makes hardly any IL-12, so the message is never sent.",
+     "This person makes interferon gamma. The macrophages do not respond to it.",
+     "Right: there is plenty of IL-12, but T cells and NK cells do not answer with interferon gamma."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-7",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who could be helped by injections of interferon gamma?",
+   "stimulus": "phagocyte-complement-defects-s2",
+   "options": [
+    "Neither P1 nor P2, since a cytokine does not change a gene",
+    "P2 and P3, who both make normal IL-12",
+    "P3 alone, who has the most severe block",
+    "P1 and P2, whose macrophages respond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Replace what is missing only when the cell can still hear it. The usual treatment also includes long courses of antibiotics.",
+    "options": [
+     "The gene stays the same, but giving the missing product goes around the fault.",
+     "P3 makes little IL-12 here, and does not respond to interferon gamma.",
+     "P3 has no working receptor for it, so more interferon gamma cannot help.",
+     "Right: in both the message is missing, and the receiver works."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-8",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "P3 makes less IL-12 than the healthy person. How can that be, if the fault is in the interferon gamma receptor?",
+   "stimulus": "phagocyte-complement-defects-s2",
+   "options": [
+    "Interferon gamma raises the release of IL-12",
+    "The mycobacteria in this tube had already died",
+    "IL-12 is used up by the large amount of interferon gamma",
+    "Both cytokines are made from the same gene, so both are low"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The macrophage calls the T cell, and the T cell strengthens the macrophage.",
+    "options": [
+     "Right: the two cytokines raise each other. A break in one part weakens the whole loop.",
+     "All tubes got the same bacteria, and P3 still made interferon gamma.",
+     "The two proteins do not bind each other.",
+     "They are separate genes, and interferon gamma is high in P3."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-9",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the loop that fails in Mendelian susceptibility to mycobacterial disease.",
+   "stimulus": "phagocyte-complement-defects-s2",
+   "why": {
+    "correct": "Faults in IL-12, in its receptor, in the interferon gamma receptor or in STAT1 give similar infections, because all are links of one loop."
+   },
+   "specific": {
+    "frame": "An infected macrophage releases ___. T cells and NK cells answer with ___. This acts through ___ in the macrophage, which then kills better.",
+    "slots": {
+     "a": {
+      "label": "First signal",
+      "options": [
+       "IL-12",
+       "IL-4",
+       "IL-17"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IL-4 favors Th2 cells and does not help against mycobacteria.",
+       "2": "IL-17 comes from T cells and calls neutrophils."
+      }
+     },
+     "b": {
+      "label": "Answer",
+      "options": [
+       "interferon gamma",
+       "histamine",
+       "IL-5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Histamine comes from mast cells and basophils.",
+       "2": "IL-5 supports eosinophils."
+      }
+     },
+     "c": {
+      "label": "Messenger",
+      "options": [
+       "STAT1",
+       "STAT6",
+       "MyD88"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "STAT6 carries the signal of IL-4 and IL-13.",
+       "2": "MyD88 belongs to Toll-like receptors and the IL-1 receptor."
+      }
+     }
+    },
+    "model": "IL-12, then interferon gamma, then STAT1."
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-10",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of these people died?",
+   "stimulus": "phagocyte-complement-defects-s3",
+   "why": {
+    "correct": "$\\frac{24}{60} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        53
+       ]
+      },
+      "why": "Divide by all 60 people in the study."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-11",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits best with the finding that invasive infections stop in the teenage years?",
+   "stimulus": "phagocyte-complement-defects-s3",
+   "options": [
+    "Memory cells build up and take over much of the work",
+    "Toll-like receptors disappear from cells in adults",
+    "Pneumococci no longer infect people above the age of 14",
+    "The damaged gene is slowly repaired in the marrow as children grow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the explanation usually given. Early in life, innate immunity carries more of the load.",
+    "options": [
+     "Right: adaptive immunity recognizes antigens without MyD88. It needs time to meet the common microbes.",
+     "Adults use Toll-like receptors for life.",
+     "Pneumococci infect people of all ages, above all the very young and the old.",
+     "A mutation present from birth stays in the cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-12",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions do these numbers support? Select all that apply.",
+   "stimulus": "phagocyte-complement-defects-s3",
+   "options": [
+    "Pneumococci caused each of the infections",
+    "Most of the people had their first invasive infection before age 2",
+    "People without MyD88 have trouble with most viruses",
+    "In this group the danger was greatest in the first eight years"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Stay with what was counted.",
+    "options": [
+     "41 of 60 people had pneumococcal disease. Other bacteria were found as well.",
+     "53 of 60 is 88%.",
+     "The table lists nothing on viruses.",
+     "All the deaths came by age 8."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-13",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the fault in chronic granulomatous disease?",
+   "options": [
+    "Phagocytes fail to swallow microbes that carry antibody",
+    "Phagocytes swallow microbes but make no burst",
+    "Integrins are missing from the surface of neutrophils",
+    "The bone marrow does not release neutrophils into the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met it in the topic Phagocytosis and how phagocytes kill.",
+    "options": [
+     "Swallowing is normal in this disease.",
+     "Right: NADPH oxidase does not work, so there are no reactive oxygen species to kill with.",
+     "That is leukocyte adhesion deficiency type 1.",
+     "Neutrophil counts are normal or high."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-14",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child has very pale skin and hair, bleeds easily and has repeated bacterial infections. Her neutrophils contain a few giant granules. How do these signs fit together?",
+   "options": [
+    "Giant granules burst and dissolve the pigment in the skin",
+    "One protein that shapes many kinds of granule is missing",
+    "Three separate genes have changed at the same time, by chance",
+    "Loss of blood removes the neutrophils and pigment from the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When signs in different organs come together, look for a part that all those cells use.",
+    "options": [
+     "Pigment granules in the skin are themselves formed badly.",
+     "Right: pigment granules, platelet granules and killing granules all depend on LYST. This is Chédiak-Higashi syndrome.",
+     "One fault in a shared process explains all the signs.",
+     "Bleeding does not change the shape of granules or the color of hair."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-15",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a carrier of the X-linked form of chronic granulomatous disease, 44% of the neutrophils glow in the dihydrorhodamine test. She has 5,000 neutrophils per µL. How many of them per µL can make a burst?",
+   "why": {
+    "correct": "$5000 \\times 0.44 = 2200$ per µL. That is usually enough to stay healthy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      5000,
+      [
+       44
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "per µL",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 2800,
+      "why": "That is the number of dark cells. The glowing cells make the burst."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-16",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which infection pattern is matched to the right fault? Select all that apply.",
+   "options": [
+    "Repeated <i>Neisseria</i> infections, and a lack of NADPH oxidase",
+    "Spreading <i>Aspergillus</i>, and a lack of C9",
+    "Wounds without pus, and too much C3",
+    "Weak mycobacteria that spread, and a fault in the IL-12 receptor"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask which defense normally stops this microbe.",
+    "options": [
+     "<i>Neisseria</i> point to complement. A lack of the oxidase goes with <i>Staphylococcus aureus</i> and <i>Aspergillus</i>.",
+     "A lack of C9 affects the pore, which matters mostly for <i>Neisseria</i>.",
+     "Wounds without pus point to neutrophils that cannot leave the blood.",
+     "Macrophages wait for interferon gamma that is not made."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocyte-complement-defects-17",
+   "unit": "immunodeficiency-hiv",
+   "topic": "phagocyte-complement-defects",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A neutrophil must pass these steps to kill a bacterium in the skin. Put them in order.",
+   "options": [
+    "It is made in the bone marrow",
+    "It stops on the vessel wall and leaves the blood",
+    "It swallows the bacterium into a phagosome",
+    "Granules fuse with the phagosome",
+    "NADPH oxidase makes reactive oxygen species in the vesicle"
+   ],
+   "why": {
+    "correct": "Each step has a disease: neutropenia, leukocyte adhesion deficiency, Chédiak-Higashi syndrome and chronic granulomatous disease. Granules bring part of the oxidase to the vesicle, so the last two steps overlap in time."
+   }
+  }
+ ]
+}
