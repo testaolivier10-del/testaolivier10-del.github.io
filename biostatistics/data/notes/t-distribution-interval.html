@@ -1,0 +1,67 @@
+<p>A diver measures how much eight kelp blades grow in a week: 16, 19, 20, 21, 22, 24, 26 and 28 cm (invented data). What is the mean growth of all the blades in this kelp bed? You know what to do: point estimate, standard error, multiplier. But σ is unknown. All you have is <i>s</i>, from eight blades.</p>
+
+<h2>What goes wrong with 1.96</h2>
+<p>The sample standard deviation is an estimate too. In some samples it comes out too small, just by luck. Then the interval is too short, and it misses more often than it should. With 1.96 and eight values, a "95%" interval captures the true mean just 91% of the time. With four values it is 86%.</p>
+<p>The cure is a larger multiplier. How much larger was worked out by William Gosset, who tested small samples of barley and beer for the Guinness brewery in Dublin. He published it in 1908 under the name "Student".</p>
+
+<h2>The t distribution</h2>
+<p>Ask how many estimated standard errors the sample mean lies from the true mean:</p>
+<p>$$t = \frac{\bar{x} - \mu}{s / \sqrt{n}}$$</p>
+<p>If the population is normal, this number follows the <b>t distribution</b> with $n - 1$ degrees of freedom (df). It is symmetric and bell-shaped, like the normal curve, but its tails are heavier. Large distances are more common, because <i>s</i> is sometimes too small.</p>
+<figure id="fig-tails" data-fig="t-distribution-tails"><figcaption>The fewer degrees of freedom, the heavier the tails. With many degrees of freedom you could not tell the two curves apart.</figcaption></figure>
+<p>So the <b>t multiplier</b>, written <i>t</i>*, is larger than <i>z</i>*. It depends on the confidence level and on the degrees of freedom.</p>
+<figure id="fig-mult" data-fig="t-distribution-multiplier"><figcaption>For 5 values you must reach 2.78 standard errors to each side. For 30 values, 2.05 is enough.</figcaption></figure>
+<p>In a printed table, find the row for your df. If it is missing, take the next lower row, which makes the interval a little too wide and never too short. A program uses the exact value.</p>
+
+<h2>The interval</h2>
+<p>The <b>t-interval for a mean</b> is</p>
+<p>$$\bar{x} \pm t^* \frac{s}{\sqrt{n}} \qquad \text{df} = n - 1$$</p>
+<div class="worked">
+<p><b>Worked problem: the kelp blades.</b> Find the 95% confidence interval for the mean growth.</p>
+<p><b>1. Check.</b> The blades were drawn at random. The values are roughly symmetric, with no outliers.</p>
+<p><b>2. Summaries.</b> $\bar{x} = \frac{176}{8} = 22$ cm. The sum of squares is 106, so $s = \sqrt{\frac{106}{7}} = 3.89$ cm.</p>
+<p><b>3. Standard error.</b> $\frac{3.89}{\sqrt{8}} = 1.38$ cm.</p>
+<p><b>4. Multiplier.</b> df = 7, so $t^* = 2.365$.</p>
+<p><b>5. Interval.</b> $22 \pm 2.365 \times 1.38 = 22 \pm 3.3$, or 18.7 to 25.3 cm.</p>
+<p><b>6. Interpret.</b> We are 95% confident that the mean weekly growth of all blades in this kelp bed is between 18.7 and 25.3 cm.</p>
+</div>
+<p>Three of the eight blades lie outside the interval. That is fine. The interval is for the mean.</p>
+
+<h2>Before and after</h2>
+<p>If each unit is measured twice, work with the <i>differences</i>. They are one sample, so the same formula applies.</p>
+<div class="worked">
+<p><b>Worked problem: read a program's output.</b> Ten patients rate their knee stiffness before and after a month of exercises. A program prints for the change (after minus before): N 10, mean −1.8, SD 2.0, SE 0.632, 95% CI −3.23 to −0.37. Check it and interpret it.</p>
+<p><b>1. Standard error.</b> $\frac{2.0}{\sqrt{10}} = 0.632$. It agrees.</p>
+<p><b>2. Multiplier.</b> df = 9, so $t^* = 2.262$. The margin is $2.262 \times 0.632 = 1.43$.</p>
+<p><b>3. Interval.</b> $-1.8 \pm 1.43$ gives −3.23 to −0.37. It agrees.</p>
+<p><b>4. Interpret.</b> We are 95% confident that stiffness falls by between 0.37 and 3.23 points on average.</p>
+<p><b>5. Limit.</b> There was no control group, so the exercises are just one possible reason for the fall.</p>
+</div>
+
+<h2>When can you use it?</h2>
+<table class="compare">
+<thead><tr><th>Condition</th><th>How to check</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Random sample</th><td>how were the units drawn?</td><td>the interval may be centered on the wrong value</td></tr>
+<tr><th>Independent values</th><td>one value per unit?</td><td>average within units first</td></tr>
+<tr><th>Nearly normal population, or a large sample</th><td>plot the data</td><td>transform the data or use another method (chapter 10)</td></tr>
+</tbody>
+</table>
+<p>The last condition can be met roughly. The t-interval is a <b>robust method</b>: moderate departures from normal do little harm, and less as the sample grows. A common guide:</p>
+<ul>
+<li>Fewer than 15 values: the data should look close to normal, with no outliers.</li>
+<li>15 to 30 or 40 values: some skew is fine, extreme outliers are not.</li>
+<li>More than that: even clear skew is usually fine.</li>
+</ul>
+<p>These cutoffs differ a little between books. With tiny samples no plot can show much, so ask what is known about such measurements from other studies.</p>
+
+<h2>t or z?</h2>
+<p>For a mean, use <i>t</i> whenever the standard deviation came from your sample. Some classes switch to 1.96 when <i>n</i> is above 30. The results are close: with 40 values, <i>t</i>* is 2.02. Programs use <i>t</i> at any size, and so can you.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using <i>n</i> for the degrees of freedom.</b> It is $n - 1$. The standard error uses <i>n</i>.</li>
+<li><b>Reading the wrong column of the table.</b> Some tables are labeled by the area in one tail. For 95% confidence, that is 0.025.</li>
+<li><b>Forgetting the root.</b> $t^* \times s$ is not a margin of error.</li>
+<li><b>Treating before and after values as separate samples.</b> Take the differences.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "t-distribution-interval",
+ "hook": "The formula in the last topic needs σ, the standard deviation of the whole population. But if you do not know the mean of the population, how would you know its standard deviation? A brewery chemist solved this in 1908, and you will use the answer for the rest of the course.",
+ "prereq": [
+  {
+   "q": "What is a margin of error?",
+   "options": [
+    "A multiplier times the standard error",
+    "The standard deviation times 2",
+    "The full width of the interval"
+   ],
+   "correct": 0,
+   "why": "It is the distance from the estimate to each end.",
+   "review": "confidence-interval-meaning"
+  },
+  {
+   "q": "A sample has 12 values. How many degrees of freedom does its standard deviation have?",
+   "options": [
+    "11",
+    "12",
+    "10"
+   ],
+   "correct": 0,
+   "why": "It is $n - 1$.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "t-distribution-tails",
+  "caption": "Look at 3 standard errors from the middle. The orange curve is far above the black one."
+ },
+ "chain": [
+  {
+   "cause": "You do not know σ",
+   "effect": "you put <i>s</i> in its place"
+  },
+  {
+   "cause": "<i>s</i> is sometimes too small by chance",
+   "effect": "some samples look more precise than they are"
+  },
+  {
+   "cause": "The distance in standard errors is more often large",
+   "effect": "the <i>t</i> curve has heavier tails than the normal curve"
+  },
+  {
+   "cause": "You need to reach farther to capture 95%",
+   "effect": "<i>t</i>* is larger than 1.96, most of all in small samples"
+  }
+ ],
+ "ideas": [
+  "$\\bar{x} \\pm t^* \\frac{s}{\\sqrt{n}}$ with $n - 1$ degrees of freedom.",
+  "Small samples have a larger <i>t</i>*. For large samples it comes close to 1.96.",
+  "Check three things: random, independent, and nearly normal data or a large sample.",
+  "For before and after data, take the differences first and treat them as one sample."
+ ],
+ "misconception": {
+  "wrong": "The <i>t</i> distribution fixes small or skewed samples.",
+  "right": "It accounts for one thing, that <i>s</i> stands in for σ. Extreme skew, outliers and dependent values are still a problem."
+ },
+ "check": [
+  "bst-t-distribution-interval-1",
+  "bst-t-distribution-interval-2",
+  "bst-t-distribution-interval-3",
+  "bst-t-distribution-interval-5",
+  "bst-t-distribution-interval-6",
+  "bst-t-distribution-interval-10",
+  "bst-t-distribution-interval-12",
+  "bst-t-distribution-interval-15"
+ ],
+ "summary": "When σ is unknown, put s in its place and use the t distribution with n − 1 degrees of freedom. Its heavier tails give a larger multiplier, which makes the interval honest for small samples. The interval works well for roughly normal data at any size and for skewed data when the sample is large. It does not rescue data with extreme outliers or values that are not independent."
+}

@@ -1,0 +1,942 @@
+{
+ "stimuli": {
+  "t-distribution-interval-s1": {
+   "kind": "quantitative",
+   "title": "How long does caffeine last?",
+   "text": "Sixteen adults, drawn at random from a large group of volunteers, drink the same dose of caffeine. For each one, a lab finds the time until half of it is gone. The mean is 5.2 hours and the standard deviation is 1.6 hours. The times are roughly symmetric, with no outliers.",
+   "invented": true,
+   "table": {
+    "caption": "Part of a table of multipliers (invented data for practice)",
+    "cols": [
+     "Degrees of freedom",
+     "<i>t</i>* for 95%",
+     "<i>t</i>* for 99%"
+    ],
+    "rows": [
+     [
+      "9",
+      "2.262",
+      "3.250"
+     ],
+     [
+      "15",
+      "2.131",
+      "2.947"
+     ],
+     [
+      "16",
+      "2.120",
+      "2.921"
+     ],
+     [
+      "24",
+      "2.064",
+      "2.797"
+     ],
+     [
+      "no limit (normal)",
+      "1.960",
+      "2.576"
+     ]
+    ]
+   }
+  },
+  "t-distribution-interval-s2": {
+   "kind": "quantitative",
+   "title": "Output for limpet shells",
+   "text": "A student measures the shell thickness of 30 limpets, drawn at random from a rocky shore, and lets a program do the work.",
+   "invented": true,
+   "table": {
+    "caption": "Program output for one mean (invented data for practice)",
+    "cols": [
+     "Variable",
+     "N",
+     "Mean",
+     "SD",
+     "SE",
+     "95% CI lower",
+     "95% CI upper"
+    ],
+    "rows": [
+     [
+      "thickness (mm)",
+      "30",
+      "2.400",
+      "0.550",
+      "?",
+      "2.195",
+      "2.605"
+     ]
+    ]
+   }
+  },
+  "t-distribution-interval-s3": {
+   "kind": "quantitative",
+   "title": "Four small studies",
+   "text": "Four students each want a <i>t</i>-interval for a mean.",
+   "invented": true,
+   "table": {
+    "caption": "Plans for t-intervals (invented data for practice)",
+    "cols": [
+     "Student",
+     "Sample",
+     "What the data look like"
+    ],
+    "rows": [
+     [
+      "Mara",
+      "12 crabs, drawn at random",
+      "roughly symmetric, no outliers"
+     ],
+     [
+      "Nico",
+      "9 blood samples, drawn at random",
+      "eight values near 5, one of 61"
+     ],
+     [
+      "Oona",
+      "70 patients, drawn at random",
+      "moderately skewed"
+     ],
+     [
+      "Pavel",
+      "15 readings, 5 from each of 3 mice",
+      "symmetric"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-t-distribution-interval-1",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does an interval for a mean usually use the <i>t</i> distribution and not the normal one?",
+   "options": [
+    "Because the population is usually skewed",
+    "Because the sample is usually biased",
+    "Because the sample mean is usually too low",
+    "Because <i>s</i> takes the place of σ"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two things vary from sample to sample: the mean and the standard deviation.",
+    "options": [
+     "The <i>t</i> distribution does not repair skew.",
+     "No multiplier repairs bias.",
+     "The sample mean of a random sample is unbiased.",
+     "Right: σ is unknown, <i>s</i> is itself uncertain, and the wider <i>t</i> curve makes up for that."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-2",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the margin of error of the 95% confidence interval, in hours?",
+   "stimulus": "t-distribution-interval-s1",
+   "why": {
+    "correct": "$SE = \\frac{1.6}{\\sqrt{16}} = 0.4$ hours, and with $16 - 1 = 15$ degrees of freedom $t^* = 2.131$. The margin is $2.131 \\times 0.4 = 0.85$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "tCrit",
+       "args": [
+        0.95,
+        15
+       ]
+      },
+      {
+       "fn": "se",
+       "args": [
+        1.6,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.009,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        0.4
+       ]
+      },
+      "why": "1.96 is for a known σ. Here use <i>t</i>* with 15 degrees of freedom."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          15
+         ]
+        },
+        1.6
+       ]
+      },
+      "why": "Multiply by the standard error, 0.4 hours, not by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-3",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the upper end of the <i>99%</i> confidence interval, in hours?",
+   "stimulus": "t-distribution-interval-s1",
+   "why": {
+    "correct": "Now $t^* = 2.947$: $5.2 + 2.947 \\times 0.4 = 6.38$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5.2,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.99,
+          15
+         ]
+        },
+        {
+         "fn": "se",
+         "args": [
+          1.6,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5.2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "tCrit",
+           "args": [
+            0.95,
+            15
+           ]
+          },
+          {
+           "fn": "se",
+           "args": [
+            1.6,
+            16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the end of the 95% interval."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5.2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "tCrit",
+           "args": [
+            0.99,
+            15
+           ]
+          },
+          {
+           "fn": "se",
+           "args": [
+            1.6,
+            16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the lower end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-4",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 95% interval is 4.35 to 6.05 hours. One volunteer needed 8.4 hours. What does that say about the interval?",
+   "stimulus": "t-distribution-interval-s1",
+   "options": [
+    "Nothing is wrong, since the interval is about the mean",
+    "The interval missed, since one value lies outside of it",
+    "The volunteer should be left out, and the interval redone",
+    "The interval should be made wider until it covers everyone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With 16 people, many of the values lie outside the interval for the mean.",
+    "options": [
+     "Right: single people vary by 1.6 hours, so 8.4 is 2 standard deviations above the mean.",
+     "A miss would mean that the true <i>mean</i> lies outside.",
+     "8.4 is a real and not very unusual value.",
+     "That would no longer be an interval for the mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-5",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the lab repeats the study with 25 people and finds the same standard deviation. What is the margin of error of the 95% interval now, in hours?",
+   "stimulus": "t-distribution-interval-s1",
+   "why": {
+    "correct": "Two things help: the standard error falls to $\\frac{1.6}{\\sqrt{25}} = 0.32$ hours, and <i>t</i>* falls to 2.064 with 24 degrees of freedom. So $2.064 \\times 0.32 = 0.66$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "tCrit",
+       "args": [
+        0.95,
+        24
+       ]
+      },
+      {
+       "fn": "se",
+       "args": [
+        1.6,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          15
+         ]
+        },
+        0.32
+       ]
+      },
+      "why": "<i>t</i>* changes too. With 25 people there are 24 degrees of freedom."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          24
+         ]
+        },
+        0.4
+       ]
+      },
+      "why": "The standard error changes too: divide 1.6 by $\\sqrt{25}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-6",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What number belongs in the SE column, in mm? Give at least three decimal places.",
+   "stimulus": "t-distribution-interval-s2",
+   "why": {
+    "correct": "$\\frac{0.550}{\\sqrt{30}} = 0.100$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      0.55,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.0007,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "se",
+       "args": [
+        0.55,
+        29
+       ]
+      },
+      "why": "The standard error uses $n = 30$. The 29 is for the degrees of freedom."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.55,
+        30
+       ]
+      },
+      "why": "Divide by the square root of 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-7",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that the program used the <i>t</i> distribution. Write the setup for the multiplier that it used, from the numbers in the row. Then give the value.",
+   "stimulus": "t-distribution-interval-s2",
+   "why": {
+    "correct": "The upper end is 0.205 mm above the mean, and the standard error is 0.1004 mm. So the multiplier is $\\frac{0.205}{0.1004} = 2.04$. That is <i>t</i>* for 29 degrees of freedom (2.045). A <i>z</i>-interval would give 1.96."
+   },
+   "setup": {
+    "answer": "(2.605-2.400)/(0.550/sqrt(30))",
+    "mistakes": [
+     {
+      "expr": "(2.605-2.195)/(0.550/sqrt(30))",
+      "why": "That is the full width. The multiplier takes you from the mean to one end."
+     },
+     {
+      "expr": "(2.605-2.400)/0.550",
+      "why": "Divide by the standard error, not by the standard deviation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         2.605,
+         2.4
+        ]
+       },
+       {
+        "fn": "se",
+        "args": [
+         0.55,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.015
+    }
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-8",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An old field guide says that the mean thickness on this shore is 2.8 mm. What does the output suggest?",
+   "stimulus": "t-distribution-interval-s2",
+   "options": [
+    "The guide fits, since some limpets are 2.8 mm thick",
+    "The guide does not fit, since 2.8 is above the interval",
+    "The guide fits, since 2.8 is within one standard deviation of 2.4",
+    "Nothing, since a sample of 30 is too small for a claim"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Values outside a 95% interval are not plausible at that level.",
+    "options": [
+     "The claim is about the mean, not about some limpets.",
+     "Right: plausible means run from 2.195 to 2.605 mm.",
+     "Compare a claim about a mean with the interval for the mean.",
+     "The interval already takes the sample size into account."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-9",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose values are not independent of each other?",
+   "stimulus": "t-distribution-interval-s3",
+   "options": [
+    "Mara",
+    "Nico",
+    "Oona",
+    "Pavel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count the independent units. Pavel should average each mouse and use $n = 3$, or collect more mice.",
+    "options": [
+     "Her 12 crabs are separate animals, drawn at random.",
+     "His problem is an extreme value, not dependence.",
+     "Her 70 patients are independent of each other.",
+     "Right: 5 readings from one mouse are alike. He has 3 independent mice, not 15."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-10",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why should Nico not simply report a <i>t</i>-interval?",
+   "stimulus": "t-distribution-interval-s3",
+   "options": [
+    "A sample of 9 is too small for the <i>t</i> distribution",
+    "The units of blood samples do not suit an interval",
+    "One value controls both the mean and <i>s</i>",
+    "A <i>t</i>-interval needs two groups with equal spread"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He should first check whether 61 is a mistake. If it is real, he can use a method that does not lean on the mean.",
+    "options": [
+     "The <i>t</i> distribution was made for small samples.",
+     "Any measured quantity can have an interval for its mean.",
+     "Right: with 9 values, a single 61 shifts the mean and inflates the standard deviation.",
+     "It describes one mean from one sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-11",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is a <i>t</i>-interval reasonable as the data stand? Select all that apply.",
+   "stimulus": "t-distribution-interval-s3",
+   "options": [
+    "Mara",
+    "Nico",
+    "Oona",
+    "Pavel"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Small samples need nearly normal data. Large samples forgive skew. Dependence is not forgiven at any size.",
+    "options": [
+     "Right: a small sample, but nothing speaks against a normal population.",
+     "One extreme value in a sample of 9 is too much.",
+     "Right: with 70 values the mean is close to normal in spite of the skew.",
+     "His 15 readings are not independent."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-12",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Five leaves lose 3, 5, 6, 8 and 8 g of water. Find the upper end of the 95% <i>t</i>-interval for the mean, in g. For 4 degrees of freedom, <i>t</i>* = 2.776.",
+   "why": {
+    "correct": "The mean is 6. The squared deviations 9, 1, 0, 4 and 4 add to 18, so $s = \\sqrt{\\frac{18}{4}} = 2.12$ g and $SE = \\frac{2.12}{\\sqrt{5}} = 0.949$ g. The upper end is $6 + 2.776 \\times 0.949 = 8.63$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1mean",
+     "args": [
+      6,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         3,
+         5,
+         6,
+         8,
+         8
+        ]
+       ]
+      },
+      5,
+      0.95
+     ],
+     "pick": "hi"
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          {
+           "fn": "se",
+           "args": [
+            {
+             "fn": "sd",
+             "args": [
+              [
+               3,
+               5,
+               6,
+               8,
+               8
+              ]
+             ]
+            },
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses 1.96. With 5 leaves and an unknown σ, use 2.776."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6,
+        {
+         "fn": "mul",
+         "args": [
+          2.776,
+          {
+           "fn": "sd",
+           "args": [
+            [
+             3,
+             5,
+             6,
+             8,
+             8
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Multiply by the standard error, not by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-13",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sixteen people measure their resting pulse before and after six weeks of cycling. The 16 <i>changes</i> have a mean of −3.2 and a standard deviation of 4.8 beats per minute. With <i>t</i>* = 2.131, what is the upper end of the 95% interval for the mean change?",
+   "why": {
+    "correct": "Treat the 16 changes as one sample. $SE = \\frac{4.8}{\\sqrt{16}} = 1.2$, and $-3.2 + 2.131 \\times 1.2 = -0.64$. The interval, −5.76 to −0.64, holds no positive change."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1mean",
+     "args": [
+      -3.2,
+      4.8,
+      16,
+      0.95
+     ],
+     "pick": "hi"
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ci1mean",
+       "args": [
+        -3.2,
+        4.8,
+        16,
+        0.95
+       ],
+       "pick": "lo"
+      },
+      "why": "That is the lower end, −5.76."
+     },
+     {
+      "from": {
+       "fn": "ci1mean",
+       "args": [
+        3.2,
+        4.8,
+        16,
+        0.95
+       ],
+       "pick": "lo"
+      },
+      "why": "Watch the sign. The mean change is negative, so the upper end is −0.64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-14",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of the <i>t</i> distribution? Select all that apply.",
+   "options": [
+    "It has the same shape for each sample size",
+    "It gets closer to the normal curve as the sample grows",
+    "Its tails are thinner than those of the normal curve",
+    "It is skewed right when the sample is small"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Symmetric, bell-shaped, heavier tails. The tails get lighter as the degrees of freedom rise.",
+    "options": [
+     "Its shape changes with the degrees of freedom.",
+     "Right: with more data, <i>s</i> becomes a better stand-in for σ.",
+     "They are heavier, so <i>t</i>* is larger than <i>z</i>*.",
+     "It is symmetric around 0 at any size."
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-15",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student has 6 values and uses 1.96 in place of <i>t</i>*. Complete the statement.",
+   "why": {
+    "correct": "For 6 values the real success rate is about 89%."
+   },
+   "specific": {
+    "frame": "The interval comes out too ___. In the long run it captures the true mean ___ 95% of the time.",
+    "slots": {
+     "a": {
+      "label": "Width",
+      "options": [
+       "narrow",
+       "wide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1.96 is smaller than <i>t</i>* = 2.571, so the interval is too short."
+      }
+     },
+     "b": {
+      "label": "Success rate",
+      "options": [
+       "less than",
+       "exactly",
+       "more than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be true if σ were known.",
+       "2": "A shorter interval misses more often, not less."
+      }
+     }
+    },
+    "model": "The interval comes out too narrow. In the long run it captures the true mean less than 95% of the time."
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-16",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student takes 5 readings from each of 3 mice. Readings from one mouse are not independent, so the student averages them first. The three mouse means are 10, 13 and 16. What is the margin of error of the 95% <i>t</i>-interval? For 2 degrees of freedom, <i>t</i>* = 4.303.",
+   "why": {
+    "correct": "The three means have $\\bar{x} = 13$ and $s = 3$. So $SE = \\frac{3}{\\sqrt{3}} = 1.73$ and the margin is $4.303 \\times 1.73 = 7.5$. With three mice, you know little, however often each one is measured."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ci1mean",
+     "args": [
+      13,
+      3,
+      3,
+      0.95
+     ],
+     "pick": "me"
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        {
+         "fn": "se",
+         "args": [
+          3,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "With three values and an unknown σ, use 4.303 and not 1.96."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.303,
+        3
+       ]
+      },
+      "why": "Multiply by the standard error, $\\frac{3}{\\sqrt{3}}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-t-distribution-interval-17",
+   "unit": "estimation",
+   "topic": "t-distribution-interval",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You need <i>t</i>* for 34 degrees of freedom. Your table has rows for 30 (2.042) and 40 (2.021). Which value is the careful choice?",
+   "options": [
+    "2.021, because a larger number of degrees of freedom is more precise",
+    "2.042, because it makes the interval slightly too wide",
+    "1.960, because 34 is above 30",
+    "4.063, the sum of the two rows"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A program gives 2.032. When you have to choose, go down to the lower row.",
+    "options": [
+     "You do not have 40 degrees of freedom. This would make the interval too short.",
+     "Right: use the next lower row. The interval errs on the safe side.",
+     "That is the normal multiplier. It is close, but smaller than both rows.",
+     "The value lies between the rows, near 2.03."
+    ]
+   }
+  }
+ ]
+}
