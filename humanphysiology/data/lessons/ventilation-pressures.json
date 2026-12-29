@@ -1,0 +1,72 @@
+{
+ "topic": "ventilation-pressures",
+ "hook": "To fill your lungs with half a liter of air, you lower the pressure in them by less than a thousandth of an atmosphere. The hard part is that you cannot pull on a lung directly.",
+ "prereq": [
+  {
+   "q": "What decides how fast air flows through a tube?",
+   "options": [
+    "The pressure difference divided by the resistance",
+    "The pressure at the far end alone",
+    "The resistance divided by the pressure difference"
+   ],
+   "correct": 0,
+   "why": "Flow follows the difference in pressure and is held back by resistance.",
+   "review": "gradients-flow-resistance"
+  },
+  {
+   "q": "Which tissue lets the wall of an elastic organ spring back after a stretch?",
+   "options": [
+    "Connective tissue with elastic fibers",
+    "Epithelial tissue in one layer",
+    "Nervous tissue"
+   ],
+   "correct": 0,
+   "why": "Elastic fibers store the energy of the stretch and give it back.",
+   "review": "what-physiology-is"
+  }
+ ],
+ "figure": {
+  "figure": "ventilation-pressures-springs",
+  "caption": "The film of pleural fluid holds the two springs together, and its pressure is below the atmosphere."
+ },
+ "chain": [
+  {
+   "cause": "The diaphragm shortens",
+   "effect": "the chest gets larger"
+  },
+  {
+   "cause": "The chest wall pulls away from the lung",
+   "effect": "pleural pressure falls and the lung is stretched"
+  },
+  {
+   "cause": "The same air has more space",
+   "effect": "alveolar pressure drops below the atmosphere"
+  },
+  {
+   "cause": "Air flows down the pressure gradient",
+   "effect": "until alveolar pressure is back at zero"
+  }
+ ],
+ "ideas": [
+  "<b>Boyle:</b> P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> for a fixed amount of gas at one temperature.",
+  "Pressures in breathing are given relative to the atmosphere, so zero means atmospheric.",
+  "<b>Flow</b> depends on alveolar pressure. <b>Volume</b> depends on transpulmonary pressure, alveolar minus pleural.",
+  "Quiet breathing in is active. Quiet breathing out is recoil.",
+  "Lose the negative pleural pressure and the lung shrinks."
+ ],
+ "misconception": {
+  "wrong": "Air rushes in and pushes the chest outward.",
+  "right": "The chest gets larger first. That lowers the pressure inside, and only then does air flow in."
+ },
+ "check": [
+  "hph-ventilation-pressures-1",
+  "hph-ventilation-pressures-2",
+  "hph-ventilation-pressures-5",
+  "hph-ventilation-pressures-7",
+  "hph-ventilation-pressures-9",
+  "hph-ventilation-pressures-11",
+  "hph-ventilation-pressures-15",
+  "hph-ventilation-pressures-17"
+ ],
+ "summary": "Muscles make the chest larger, pleural pressure falls, the lung is stretched, alveolar pressure drops just below the atmosphere and air flows in. Breathing out reverses this by recoil. Transpulmonary pressure, alveolar minus pleural, sets the size of the lung. The difference between alveoli and atmosphere sets the flow."
+}

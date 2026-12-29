@@ -117,7 +117,7 @@
     hundred: 'n100', thousand: 'n1000', million: 'n1000000'
   };
   function normUnit(u){
-    u = unsup(String(u || '')).trim().replace(/\bbpm\b/gi, 'beat/min');
+    u = unsup(String(u || '')).trim().replace(/\bbpm\b/gi, 'beat/min').replace(/\b(?:mm\s*Hg|torr)\b/gi, 'mmHg').replace(/\bcm\s*(?:of\s+)?(?:H\s*[2₂]\s*O|water)/gi, 'cmH2O');
     if(!u) return '';
     if(/^(?:×|x|X|times|-?fold)$/.test(u)) return 'times';
     u = u.replace(/\bdegrees?\s+(?:c|celsius)\b/gi, '°C').replace(/°\s*C\b/g, 'degC').replace(/\belectron\s+volts?\b/gi, 'eV')
