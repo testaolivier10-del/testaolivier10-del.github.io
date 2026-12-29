@@ -1,0 +1,71 @@
+{
+ "topic": "spearman-rank",
+ "hook": "One pond is so rich in nitrate that it sits alone at the edge of the graph. It pulls Pearson’s <i>r</i> around. Throw it out? No. Replace every value by its rank, and the far pond is simply “number 7”.",
+ "prereq": [
+  {
+   "q": "What does Pearson’s <i>r</i> measure?",
+   "options": [
+    "Closeness to a straight line",
+    "Closeness to any curve",
+    "The steepness of a line"
+   ],
+   "correct": 0,
+   "why": "It is blind to curves.",
+   "review": "correlation-coefficient-r"
+  },
+  {
+   "q": "Two values tie for places 4 and 5. Which rank does each get?",
+   "options": [
+    "4.5",
+    "4",
+    "5"
+   ],
+   "correct": 0,
+   "why": "Tied values share the average of their places.",
+   "review": "sign-signed-rank"
+  }
+ ],
+ "figure": {
+  "figure": "spearman-values-and-ranks",
+  "caption": "Ranks pull the far pond back into line."
+ },
+ "chain": [
+  {
+   "cause": "Order each variable from smallest to largest",
+   "effect": "every value becomes a rank"
+  },
+  {
+   "cause": "A far value is just the next rank",
+   "effect": "outliers lose their pull"
+  },
+  {
+   "cause": "Work out the Pearson correlation of the ranks",
+   "effect": "you get <i>r</i><sub>s</sub>, from −1 to 1"
+  },
+  {
+   "cause": "If the two orders agree, the value is near 1, even on a curve",
+   "effect": "<i>r</i><sub>s</sub> measures a one-way pattern, not a line"
+  }
+ ],
+ "ideas": [
+  "$r_s$ is Pearson’s <i>r</i> on ranks.",
+  "Without ties: $r_s = 1 - \\frac{6\\sum d^2}{n(n^2 - 1)}$.",
+  "Use it for ordinal data, outliers, skew, or a curve that goes in one direction.",
+  "It does not see patterns that turn back, such as a hump."
+ ],
+ "misconception": {
+  "wrong": "Spearman’s correlation can handle any curved relationship.",
+  "right": "It handles curves that keep going up or keep going down. A hump or a U can still give 0."
+ },
+ "check": [
+  "bst-spearman-rank-1",
+  "bst-spearman-rank-2",
+  "bst-spearman-rank-3",
+  "bst-spearman-rank-5",
+  "bst-spearman-rank-8",
+  "bst-spearman-rank-12",
+  "bst-spearman-rank-13",
+  "bst-spearman-rank-17"
+ ],
+ "summary": "Spearman’s rank correlation is Pearson’s correlation worked out on ranks. It tells how well the order of one variable follows the order of the other. It fits ordinal data, data with outliers, and curves that go in one direction."
+}

@@ -6144,6 +6144,52 @@
    ]
   },
   {
+   "id": "block-anova",
+   "term": "randomized block ANOVA",
+   "aliases": [
+    "blocked ANOVA",
+    "randomized complete block"
+   ],
+   "taughtIn": "randomized-block-anova",
+   "dependsOn": [
+    "analysis-of-variance",
+    "blocking"
+   ]
+  },
+  {
+   "id": "block-sum-of-squares",
+   "term": "sum of squares for blocks",
+   "aliases": [
+    "block sum of squares"
+   ],
+   "taughtIn": "randomized-block-anova",
+   "dependsOn": [
+    "sum-of-squares",
+    "blocking"
+   ]
+  },
+  {
+   "id": "block-error",
+   "term": "error (in a block design)",
+   "aliases": [],
+   "taughtIn": "randomized-block-anova",
+   "dependsOn": [
+    "block-anova",
+    "sum-of-squares-within"
+   ]
+  },
+  {
+   "id": "complete-block",
+   "term": "complete block",
+   "aliases": [
+    "incomplete block"
+   ],
+   "taughtIn": "randomized-block-anova",
+   "dependsOn": [
+    "blocking"
+   ]
+  },
+  {
    "id": "correlation-coefficient",
    "term": "correlation coefficient",
    "aliases": [
@@ -6229,6 +6275,44 @@
    "taughtIn": "testing-correlation",
    "dependsOn": [
     "correlation-coefficient"
+   ]
+  },
+  {
+   "id": "spearman-correlation",
+   "term": "Spearman rank correlation",
+   "aliases": [
+    "Spearman correlation",
+    "Spearman's rho",
+    "Spearman",
+    "rank correlation"
+   ],
+   "taughtIn": "spearman-rank",
+   "dependsOn": [
+    "correlation-coefficient",
+    "tied-ranks"
+   ]
+  },
+  {
+   "id": "monotonic-relationship",
+   "term": "monotonic relationship",
+   "aliases": [
+    "monotonic"
+   ],
+   "taughtIn": "spearman-rank",
+   "dependsOn": [
+    "association",
+    "linear-relationship"
+   ]
+  },
+  {
+   "id": "kendalls-tau",
+   "term": "Kendall's tau",
+   "aliases": [
+    "Kendall"
+   ],
+   "taughtIn": "spearman-rank",
+   "dependsOn": [
+    "spearman-correlation"
    ]
   },
   {
