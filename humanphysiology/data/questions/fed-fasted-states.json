@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "fed-fasted-states-s1": {
+   "kind": "visual",
+   "title": "Where the glucose comes from",
+   "text": "The graph shows how fast glucose enters the blood of an adult from three sources after a meal, and how this changes over two days without food.",
+   "invented": true,
+   "figure": "fed-fasted-states-sources"
+  },
+  "fed-fasted-states-s2": {
+   "kind": "quantitative",
+   "title": "Two glycogen conditions",
+   "text": "Two invented patients each lack one enzyme. One lacks the enzyme that starts the breakdown of glycogen in muscle. The other lacks the last enzyme in the liver, which turns glucose with a phosphate on it into free glucose. Values were taken before breakfast.",
+   "invented": true,
+   "table": {
+    "caption": "Two patients before breakfast (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Glucose (mg/dL)",
+     "Lactate (mM)",
+     "Lactate after hard exercise (mM)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "86",
+      "0.9",
+      "1.0"
+     ],
+     [
+      "Ben",
+      "38",
+      "6.5",
+      "11"
+     ],
+     [
+      "Without either condition",
+      "85",
+      "0.9",
+      "9"
+     ]
+    ]
+   }
+  },
+  "fed-fasted-states-s3": {
+   "kind": "quantitative",
+   "title": "Three weeks of data",
+   "text": "Values like these were measured in volunteers in the 1960s in long hospital fasts under medical care. The numbers here are rounded and invented to fit that pattern.",
+   "invented": true,
+   "table": {
+    "caption": "Fuel use in a long fast (invented data for practice)",
+    "cols": [
+     "",
+     "After one night",
+     "After 3 days",
+     "After 3 weeks"
+    ],
+    "rows": [
+     [
+      "Brain: glucose used (g/day)",
+      "120",
+      "85",
+      "45"
+     ],
+     [
+      "Brain: ketone bodies used (g/day)",
+      "0",
+      "35",
+      "75"
+     ],
+     [
+      "Body protein broken down (g/day)",
+      "75",
+      "70",
+      "20"
+     ],
+     [
+      "Ketone bodies in plasma (mM)",
+      "0.1",
+      "2.5",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-fed-fasted-states-1",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks the change from the fed to the fasted state?",
+   "options": [
+    "Glucagon falls, and insulin rises",
+    "Both hormones rise by the same amount",
+    "Insulin falls, and glucagon rises",
+    "Both hormones fall to almost nothing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The liver and the fat cells follow the ratio of insulin to glucagon.",
+    "options": [
+     "That is what a meal rich in carbohydrate does.",
+     "They mostly move in opposite directions.",
+     "Right: the ratio of the two drops, and stores are opened.",
+     "Some insulin is still there. It keeps fat release in check."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-2",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which source gives the most glucose 10 hours after the meal?",
+   "stimulus": "fed-fasted-states-s1",
+   "options": [
+    "The gut, which is still absorbing the meal",
+    "Glycogen that is broken down in the liver",
+    "New glucose that is made from other molecules",
+    "Glycogen that is broken down in the muscles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Between meals and overnight, liver glycogen carries the largest part.",
+    "options": [
+     "The gut has finished by about 5 hours.",
+     "Right: its band is the widest at 10 hours.",
+     "This band is already there, but it is thinner at this time.",
+     "Muscle keeps its glycogen. It is not on the graph because it cannot send out glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-3",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At about what time do glycogen and new glucose give equal amounts, in hours after the meal?",
+   "stimulus": "fed-fasted-states-s1",
+   "why": {
+    "correct": "The two bands are equally thick at about 14 hours. Before that glycogen gives more, afterwards new glucose does."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      14.1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is when the gut has finished. Look for the point where the two lower bands are equally thick."
+     },
+     {
+      "value": 36,
+      "why": "By then the glycogen is almost gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-4",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By 40 hours the total has fallen to about two thirds of its value at 10 hours. Yet plasma glucose is only a little lower. How can that be?",
+   "stimulus": "fed-fasted-states-s1",
+   "options": [
+    "Tissues take up less, so inflow and outflow still match",
+    "The kidneys stop filtering glucose when the supply is low",
+    "Red blood cells hand back the glucose they took up before",
+    "The level in plasma has nothing to do with the supply"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is mass balance. As insulin falls, muscle and fat turn to other fuels.",
+    "options": [
+     "Right: a steady level needs balance, not a high flow.",
+     "They filter it all the time and take it back.",
+     "They burn it to lactate.",
+     "It has. If use stayed the same, the level would fall fast."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-5",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has an inherited lack of an enzyme that gluconeogenesis needs. When would a fast become dangerous?",
+   "stimulus": "fed-fasted-states-s1",
+   "options": [
+    "Within the first hour, as the meal is absorbed",
+    "At any time, since no glucose could be released",
+    "Only after weeks, when the fat stores are used up",
+    "When liver glycogen runs low, after about a day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Children with such conditions reach this point sooner. Their brains are large for their bodies, and their stores are small.",
+    "options": [
+     "Glucose from the gut covers this time.",
+     "Glycogen can still be broken down.",
+     "Fat cannot be turned into much glucose, so it does not fill the gap.",
+     "Right: from then on there is no other source of glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-6",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does Ana lack?",
+   "stimulus": "fed-fasted-states-s2",
+   "options": [
+    "The one in muscle, since exercise makes no lactate",
+    "The one in muscle, since the glucose is too low",
+    "The one in liver, since the lactate is too low",
+    "The one in liver, since glucose stays normal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Muscle glycogen serves the muscle itself. Losing it does not touch plasma glucose at rest.",
+    "options": [
+     "Right: without its glycogen, the muscle has too little glucose for anaerobic work.",
+     "Ana's glucose before breakfast is normal.",
+     "A lack in the liver makes lactate pile up, as in Ben.",
+     "Without the liver enzyme, glucose falls within hours."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-7",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is lactate so high in Ben, even at rest?",
+   "stimulus": "fed-fasted-states-s2",
+   "options": [
+    "His muscles work without oxygen even while he is asleep",
+    "His red blood cells make far more lactate than usual",
+    "His liver cannot turn it to glucose, so it is not cleared",
+    "His kidneys put it back into the blood instead of glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The last step is shared: glucose from glycogen and new glucose both leave through this enzyme.",
+    "options": [
+     "Nothing in the data shows a lack of oxygen.",
+     "They make about the same amount. It is not removed.",
+     "Right: both the Cori cycle and glycogen end with the step he lacks.",
+     "The kidneys take back both. This is not what differs."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-8",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose is 180 g/mol. What is the glucose level of Ben in mM?",
+   "stimulus": "fed-fasted-states-s2",
+   "why": {
+    "correct": "38 mg/dL = 380 mg/L. 380/180 = 2.1 mM. A shortcut: divide mg/dL by 18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        38,
+        10
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38,
+        180
+       ]
+      },
+      "why": "First change dL to L: 38 mg/dL is 380 mg/L."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        38,
+        18
+       ]
+      },
+      "why": "Divide by 18 to go from mg/dL to mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-9",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent has the glucose use of the brain fallen after 3 weeks?",
+   "stimulus": "fed-fasted-states-s3",
+   "why": {
+    "correct": "(120 − 45)/120 = 63%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        45
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        120
+       ]
+      },
+      "why": "That is what is left. The question asks for the fall."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        75,
+        45
+       ]
+      },
+      "why": "Divide by the starting value, 120."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-10",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About 0.55 g of glucose can be made from 1 g of protein. Suppose the brain had kept using 120 g of glucose a day, and all of the extra came from protein. Write the setup for how much more protein would have been broken down each day in week 3. Then give the number, in g.",
+   "stimulus": "fed-fasted-states-s3",
+   "why": {
+    "correct": "The brain would need 75 g more glucose. 75/0.55 = 136 g more protein every day, on top of the 20 g."
+   },
+   "setup": {
+    "answer": "(120 - 45) / 0.55",
+    "mistakes": [
+     {
+      "expr": "(120 - 45) * 0.55",
+      "why": "1 g of protein gives less than 1 g of glucose, so more protein than glucose is needed. Divide."
+     },
+     {
+      "expr": "(120 + 45) / 0.55",
+      "why": "Take the difference. The brain still uses 45 g, so 75 g is what is missing."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         120,
+         45
+        ]
+       },
+       0.55
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 3
+    },
+    "units": [
+     "g"
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-11",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the ketone bodies protect in a long fast?",
+   "stimulus": "fed-fasted-states-s3",
+   "options": [
+    "The fat stores, as they are an energy source of their own",
+    "Muscle and other protein, as less of it becomes glucose",
+    "The glycogen stores, as the liver can fill them up again",
+    "The red blood cells, as they switch to ketone bodies too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protein is not a store. Each gram has a job in a muscle, an enzyme or an organ.",
+    "options": [
+     "They are made from fat, so they use it up.",
+     "Right: when the brain needs less glucose, less protein has to be broken down.",
+     "Liver glycogen is almost gone by the second day.",
+     "They have no mitochondria and depend on glucose throughout."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-12",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ketone bodies stay near 6 mM in a healthy person even in a long fast. In a person without insulin they can pass 20 mM. What keeps them in check in the healthy person?",
+   "stimulus": "fed-fasted-states-s3",
+   "options": [
+    "The liver runs out of fatty acids to make them from",
+    "The kidneys stop letting any of them into the urine",
+    "A little insulin is still released and holds back lipolysis",
+    "The brain burns them all as fast as the liver makes them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lipolysis reacts to very low levels of insulin. Without any, nothing slows it.",
+    "options": [
+     "Fat cells hold enough for weeks.",
+     "They do pass into the urine, and more at higher levels.",
+     "Right: ketone bodies themselves raise insulin slightly. This is negative feedback.",
+     "It uses most of them, but this alone would not stop the liver."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-13",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The liver of an 80 kg adult releases 2.0 mg of glucose per kg each minute overnight. Its glycogen holds 90 g and supplies 60% of this output. How many hours will the glycogen last?",
+   "why": {
+    "correct": "80 × 2.0 × 60 = 9600 mg/h = 9.6 g/h. Glycogen gives 60% of it, 5.76 g/h. 90/5.76 = 16 h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            80,
+            2,
+            60
+           ]
+          },
+          1000
+         ]
+        },
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        9.6
+       ]
+      },
+      "why": "That uses the whole output. Glycogen supplies only 60% of it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        {
+         "fn": "mul",
+         "args": [
+          9.6,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "40% is the part from new glucose. Use the 60% from glycogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-14",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the liver make ketone bodies when insulin is low?",
+   "options": [
+    "It gets more fatty acids than it can burn for itself",
+    "It needs them as a fuel, since its glucose is gone",
+    "It turns the amino acids from muscle into them",
+    "It cannot take up fatty acids without insulin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low insulin frees fatty acids from fat, and glucagon sends them into the mitochondria of the liver.",
+    "options": [
+     "Right: the surplus is cut into small pieces that other tissues can use.",
+     "The liver cannot use the ketone bodies that it makes.",
+     "Most of these amino acids become glucose.",
+     "Fatty acids enter the liver in proportion to their level in plasma."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-15",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tissues still depend on glucose late in a fast? Select all that apply.",
+   "options": [
+    "The heart",
+    "Red blood cells",
+    "Resting muscle",
+    "The brain, for all of its fuel"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A cell without mitochondria cannot use fat or ketone bodies.",
+    "options": [
+     "Not right: it burns fatty acids and ketone bodies very well.",
+     "Right: they have no mitochondria, so glycolysis is their only source of ATP.",
+     "Not right: it burns fatty acids for the most part.",
+     "Not right: ketone bodies cover more than half of it by then."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-16",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which can supply carbon for new glucose in the liver? Select all that apply.",
+   "options": [
+    "Lactate from red blood cells",
+    "Glycerol from the splitting of fat",
+    "Two-carbon pieces from fatty acids",
+    "Urea on its way to the kidneys"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Fat pays the energy bill for gluconeogenesis but hardly supplies the carbon.",
+    "options": [
+     "Right: this is the Cori cycle.",
+     "Right: it is a small part of the fat molecule, but it counts.",
+     "Not right: their carbons leave as CO<sub>2</sub> in the citric acid cycle, so there is no net gain of glucose.",
+     "Not right: it is the waste that carries the nitrogen of amino acids."
+    ]
+   }
+  },
+  {
+   "id": "hph-fed-fasted-states-17",
+   "unit": "metabolism-temperature",
+   "topic": "fed-fasted-states",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Three hours after dinner has been absorbed, insulin is low. Complete the statement.",
+   "why": {
+    "correct": "This is glucose sparing: what muscle does not take is left for the brain."
+   },
+   "specific": {
+    "frame": "Fat cells release ___. Muscle burns them, so it takes up ___ glucose. The liver sends out ___.",
+    "slots": {
+     "a": {
+      "label": "From fat",
+      "options": [
+       "fatty acids",
+       "ketone bodies",
+       "lipid droplets"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are made in the liver, not in fat cells.",
+       "2": "The fat is first split. Whole droplets stay in the cell."
+      }
+     },
+     "b": {
+      "label": "Muscle uptake",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Low insulin takes GLUT4 off the surface."
+      }
+     },
+     "c": {
+      "label": "From the liver",
+      "options": [
+       "glucose",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen stays inside the cell. It is broken down first."
+      }
+     }
+    },
+    "model": "Fat cells release fatty acids. Muscle burns them, so it takes up less glucose. The liver sends out glucose."
+   }
+  }
+ ]
+}
