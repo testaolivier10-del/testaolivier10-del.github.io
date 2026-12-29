@@ -98,12 +98,12 @@
      [
       "1.2 to 1.4",
       "126",
-      "44"
+      "21"
      ],
      [
       "1.5 to 1.7",
       "50",
-      "21"
+      "44"
      ]
     ]
    }
@@ -359,9 +359,9 @@
    "why": {
     "correct": "The outside classes here are two ways of feeding, not one trait pushed in one direction.",
     "options": [
-     "The middle class does worst, not best.",
+     "The middle classes do worst, not best.",
      "Both ends of the range do well, so the mean does not move one way.",
-     "Right: survival is highest in the two outer classes and lowest in between.",
+     "Right: survival is highest in the two outer classes, 42% and 44%, and about half as high in between.",
      "Survival differs between classes by a factor of more than two."
     ]
    }
@@ -374,16 +374,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many caterpillars with jaws of 1.2 to 1.4 mm reached adulthood?",
+   "q": "How many caterpillars with jaws of 1.5 to 1.7 mm reached adulthood?",
    "stimulus": "modes-of-selection-s3",
    "why": {
-    "correct": "$126 \\times 0.44 = 55$ caterpillars."
+    "correct": "$50 \\times 0.44 = 22$ caterpillars."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      126,
+      50,
       0.44
      ]
     },
@@ -391,7 +391,7 @@
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 126,
+      "value": 50,
       "why": "That is the number measured, before survival."
      },
      {
@@ -423,7 +423,7 @@
     "options": [
      "Nothing in the data links jaw width to being eaten.",
      "Right: it is a compromise, and each food rewards a different size.",
-     "They are the most common class in the sample.",
+     "They are the most common classes in the sample.",
      "The data say nothing about timing."
     ]
    }

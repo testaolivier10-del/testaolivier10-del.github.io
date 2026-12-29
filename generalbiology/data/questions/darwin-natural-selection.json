@@ -2,26 +2,26 @@
  "stimuli": {
   "darwin-natural-selection-s1": {
    "kind": "quantitative",
-   "title": "A bug that feeds through a seed pod",
-   "text": "A soapberry bug feeds by pushing its long mouthpart through the wall of a fruit to reach the seeds inside. In Florida its native host has large, round fruit. A tree from Asia, planted in gardens since about 1955, has a flat pod whose seeds lie much closer to the surface. Bugs now live on both. (Invented measurements of the kind the field studies report.)",
+   "title": "Seeds from an old airfield",
+   "text": "The grass of an airfield has been mown to 10 centimeters every few weeks since 1965. A small wild plantain grows in it and lives about a year. Seeds were stored in 1965, before the first cut, and collected again in 2020. Plants from both sets of seeds are grown side by side in a greenhouse and are never cut.",
    "invented": true,
    "table": {
-    "caption": "Two hosts in one region (invented data for practice)",
+    "caption": "Plantains in the greenhouse (invented data for practice)",
     "cols": [
-     "Host",
-     "Mean distance to the seeds (mm)",
-     "Mean mouthpart length (mm)"
+     "Seeds from",
+     "Mean height of the flowers (cm)",
+     "Plants that flower below 10 cm"
     ],
     "rows": [
      [
-      "Native tree",
-      "11.1",
-      "9.3"
+      "1965",
+      "24",
+      "4%"
      ],
      [
-      "Asian tree",
-      "3.0",
-      "6.7"
+      "2020",
+      "15",
+      "31%"
      ]
     ]
    }
@@ -100,19 +100,19 @@
    "q": "Which explanation fits natural selection?",
    "stimulus": "darwin-natural-selection-s1",
    "options": [
-    "Bugs on the Asian tree shortened their mouthparts by using them less",
-    "Short-mouthed bugs left more offspring there",
-    "The Asian tree changed the bugs’ genes when they fed on it",
-    "Bugs decided to grow mouthparts that matched the new fruit"
+    "Plants that were cut learned to stay low and taught their seeds",
+    "Plants that flowered below the blades left more seeds",
+    "The mower changed the genes of the plants that it cut",
+    "Plants chose to stay low once the mowing began"
    ],
    "correct": 1,
    "why": {
     "correct": "Say which individuals left more offspring, and why.",
     "options": [
-     "Use does not change what is passed on.",
-     "Right: on a flat pod a short mouthpart is enough, and building a long one costs resources.",
-     "Feeding does not rewrite a gene.",
-     "An individual cannot choose the length it grows."
+     "What happens to a plant during its life does not change the genes in its seeds.",
+     "Right: a tall flower was cut off before its seeds were ripe. Low plants were there already in 1965, 4 in 100.",
+     "Cutting removes a part of the plant. It does not rewrite a gene.",
+     "A plant cannot choose the height that it grows to."
     ]
    }
   },
@@ -124,10 +124,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent is the mouthpart shorter on the Asian tree than on the native one?",
+   "q": "By what percent are the flowers of the 2020 plants lower than those of the 1965 plants?",
    "stimulus": "darwin-natural-selection-s1",
    "why": {
-    "correct": "$\\frac{9.3 - 6.7}{9.3} \\times 100 = 28\\%$."
+    "correct": "$\\frac{24 - 15}{24} \\times 100 = 37.5\\%$."
    },
    "numeric": {
     "from": {
@@ -136,11 +136,11 @@
       {
        "fn": "sub",
        "args": [
-        9.3,
-        6.7
+        24,
+        15
        ]
       },
-      9.3
+      24
      ]
     },
     "prob": false,
@@ -152,15 +152,15 @@
       "from": {
        "fn": "pct",
        "args": [
-        6.7,
-        9.3
+        15,
+        24
        ]
       },
       "why": "That is what is left, not the drop."
      },
      {
-      "value": 2.6,
-      "why": "That is the difference in millimeters. The question asks for a percent."
+      "value": 9,
+      "why": "That is the difference in centimeters. The question asks for a percent."
      }
     ]
    }
@@ -173,22 +173,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which result would show that the difference is inherited and not just an effect of the food?",
+   "q": "Why were both sets of seeds grown side by side in one greenhouse?",
    "stimulus": "darwin-natural-selection-s1",
    "options": [
-    "Bugs on the Asian tree are found to be smaller overall",
-    "The two groups mate with each other in the laboratory",
-    "Mouthparts grow longer when a bug is fed more",
-    "Young of both groups differ on one food"
+    "So that more of the old seeds would sprout",
+    "So that the two groups could pollinate each other",
+    "So that the plants would grow taller than in the field",
+    "So that any difference comes from their genes"
    ],
    "correct": 3,
    "why": {
-    "correct": "This is the test the real study used, and the difference remained.",
+    "correct": "Grow both under the same conditions. A difference that remains is one that the plants inherited.",
     "options": [
-     "Body size could change with food as well.",
-     "That is about species, not about inheritance of this trait.",
-     "That points to food, not to genes.",
-     "Right: a difference that survives a common upbringing is passed on."
+     "The place does not make old seeds sprout better, and that is not the question here.",
+     "Mixing the two groups would blur the comparison.",
+     "Height in the greenhouse matters only as a comparison between the two groups.",
+     "Right: light, water and soil are the same for both, and nobody cuts them."
     ]
    }
   },
@@ -200,20 +200,20 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The Asian tree arrived about 1955, and the measurements were made in the 1980s, after about 100 generations. What does that tell you?",
+   "q": "The mowing went on for 55 years, or about 55 generations of this plant. What does the result tell you?",
    "stimulus": "darwin-natural-selection-s1",
    "options": [
-    "A population can change within a lifetime",
-    "The bugs came from Asia with the tree",
-    "The change happened in single individuals during their lives",
-    "Evolution usually takes less than 50 years"
+    "A population can change within a human lifetime",
+    "The low plants came to the airfield with the mower",
+    "Single plants evolved during their own lives",
+    "Evolution usually takes less than 60 years"
    ],
    "correct": 0,
    "why": {
     "correct": "Changes this fast are seen where a pressure is strong, as with pesticides and antibiotics.",
     "options": [
-     "Right: a few dozen generations is enough when the difference in offspring left is large.",
-     "The native population already lived there, and the two groups are closely related.",
+     "Right: a few dozen generations are enough when the difference in offspring left is large.",
+     "Some low plants were there before the mowing began, 4% of them.",
      "A population changed, not an individual.",
      "Most measured changes are slower. This one is fast because the pressure is strong."
     ]
