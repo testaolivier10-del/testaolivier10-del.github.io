@@ -1,0 +1,71 @@
+{
+ "topic": "log-rank",
+ "hook": "Two staircases, one above the other. The upper one is the new drug. But with six patients in each group, would the picture look the same if you drew the lots again?",
+ "prereq": [
+  {
+   "q": "In a chi-square test, what does the expected count stand for?",
+   "options": [
+    "The count you would expect if the null hypothesis were true",
+    "The count you hope to find",
+    "The largest count in the table"
+   ],
+   "correct": 0,
+   "why": "Observed counts are compared with it.",
+   "review": "contingency-chi-square"
+  },
+  {
+   "q": "A patient is censored at week 9. Is this patient at risk at week 11?",
+   "options": [
+    "No, the patient has left the number at risk",
+    "Yes, since no event was seen",
+    "Yes, but counted as half"
+   ],
+   "correct": 0,
+   "why": "A censored unit counts up to its last week and not beyond.",
+   "review": "kaplan-meier"
+  }
+ ],
+ "figure": {
+  "figure": "log-rank-migraine",
+  "caption": "The test does not look at one point. It adds up what happens at each event."
+ },
+ "chain": [
+  {
+   "cause": "An event happens somewhere",
+   "effect": "ask what share of those at risk each group has"
+  },
+  {
+   "cause": "Share out the events in this proportion",
+   "effect": "you get the expected number for each group"
+  },
+  {
+   "cause": "Add up observed and expected over all event times",
+   "effect": "one group may have too few events, the other too many"
+  },
+  {
+   "cause": "The gap is large for its variance",
+   "effect": "the curves differ by more than chance would explain"
+  }
+ ],
+ "ideas": [
+  "Expected in group 1 at one time: events × $\\frac{n_1}{n_1 + n_2}$.",
+  "$\\chi^2 = \\frac{(O_1 - E_1)^2}{V}$, with df = groups − 1.",
+  "It tests whole curves, not medians or one point in time.",
+  "If the curves cross, look at the graph and not just at p."
+ ],
+ "misconception": {
+  "wrong": "A small log-rank p-value means a large gain in survival time.",
+  "right": "It says that the curves differ. With many events, a small gain gives a small p-value too."
+ },
+ "check": [
+  "bst-log-rank-1",
+  "bst-log-rank-2",
+  "bst-log-rank-3",
+  "bst-log-rank-5",
+  "bst-log-rank-6",
+  "bst-log-rank-8",
+  "bst-log-rank-10",
+  "bst-log-rank-13"
+ ],
+ "summary": "The log-rank test asks whether groups share the same survival function. At each event time it shares out the events in proportion to the numbers at risk, and it compares the total with what was observed. The result is a chi-square. It works best if one group has the higher risk all along, and it can miss curves that cross. It gives no size, so add medians and a graph."
+}
