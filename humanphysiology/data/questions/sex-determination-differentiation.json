@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "sex-determination-differentiation-s1": {
+   "kind": "quantitative",
+   "title": "DNA in single cells",
+   "text": "A dye that binds DNA was used to measure the DNA in single cells from an invented tissue sample of a testis. A resting body cell of the same person holds 6.6 pg (picograms).",
+   "invented": true,
+   "table": {
+    "caption": "DNA in four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "DNA per cell (pg)"
+    ],
+    "rows": [
+     [
+      "Resting body cell",
+      "6.6"
+     ],
+     [
+      "Cell P, about to start meiosis",
+      "13.2"
+     ],
+     [
+      "Cell Q, after the first division",
+      "6.6"
+     ],
+     [
+      "Cell R, after the second division",
+      "3.3"
+     ]
+    ]
+   }
+  },
+  "sex-determination-differentiation-s2": {
+   "kind": "quantitative",
+   "title": "Sex chromosomes in sperm",
+   "text": "Colored probes that bind the X and the Y chromosome were used on 10,000 sperm from an invented donor. Normally each sperm carries one X or one Y.",
+   "invented": true,
+   "table": {
+    "caption": "Probe counts (invented data for practice)",
+    "cols": [
+     "Sperm carries",
+     "Number of sperm"
+    ],
+    "rows": [
+     [
+      "one X",
+      "4,964"
+     ],
+     [
+      "one Y",
+      "4,980"
+     ],
+     [
+      "an X and a Y",
+      "18"
+     ],
+     [
+      "two X",
+      "6"
+     ],
+     [
+      "two Y",
+      "8"
+     ],
+     [
+      "no sex chromosome",
+      "24"
+     ]
+    ]
+   }
+  },
+  "sex-determination-differentiation-s3": {
+   "kind": "quantitative",
+   "title": "Ducts in a dish",
+   "text": "The two pairs of ducts from early mouse embryos, before any difference between the sexes, were kept in culture. The results are invented, but they follow the known biology.",
+   "invented": true,
+   "table": {
+    "caption": "What the ducts do in five days (invented data for practice)",
+    "cols": [
+     "Added to the dish",
+     "Wolffian ducts",
+     "Müllerian ducts"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "break down",
+      "grow"
+     ],
+     [
+      "testosterone",
+      "grow",
+      "grow"
+     ],
+     [
+      "AMH",
+      "break down",
+      "break down"
+     ],
+     [
+      "a testis",
+      "grow",
+      "break down"
+     ],
+     [
+      "an ovary",
+      "break down",
+      "grow"
+     ]
+    ]
+   }
+  },
+  "sex-determination-differentiation-s4": {
+   "kind": "quantitative",
+   "title": "Three patients",
+   "text": "Three invented adults were seen because of infertility or because they never had periods. All had testes on imaging. Usual adult male values are about 10 to 35 nmol/L for testosterone.",
+   "invented": true,
+   "table": {
+    "caption": "Findings (invented data for practice)",
+    "cols": [
+     "",
+     "Patient 1",
+     "Patient 2",
+     "Patient 3"
+    ],
+    "rows": [
+     [
+      "Chromosomes",
+      "46,XY",
+      "46,XX",
+      "46,XY"
+     ],
+     [
+      "<i>SRY</i>",
+      "present",
+      "present, on an X",
+      "present"
+     ],
+     [
+      "Testosterone (nmol/L)",
+      "34",
+      "9",
+      "21"
+     ],
+     [
+      "Skin cells: DHT made from testosterone",
+      "usual",
+      "usual",
+      "very little"
+     ],
+     [
+      "Skin cells: androgen receptor",
+      "does not work",
+      "works",
+      "works"
+     ],
+     [
+      "Uterus",
+      "none",
+      "none",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-sex-determination-differentiation-1",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates in the first division of meiosis?",
+   "options": [
+    "The two identical copies of each chromosome",
+    "The two strands of each DNA molecule",
+    "The two homologous chromosomes of each pair",
+    "The X and Y chromosomes from the other 44"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pairs part first. The copies part second.",
+    "options": [
+     "They stay joined in the first division and part in the second.",
+     "Strands part when DNA is copied, before meiosis begins.",
+     "Right: this is the step that halves the number from 46 to 23.",
+     "X and Y part from each other here, just as the other pairs do."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-2",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One cell P goes through all of meiosis, and no cell is lost. How much DNA do all of its products hold together, in pg?",
+   "stimulus": "sex-determination-differentiation-s1",
+   "why": {
+    "correct": "One cell gives four, with 3.3 pg each: 4 × 3.3 = 13.2 pg. Meiosis shares DNA out. It does not destroy any."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      3.3
+     ]
+    },
+    "prob": false,
+    "unit": "pg",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6.6,
+      "why": "That is what two of the products hold. Two divisions give four cells."
+     },
+     {
+      "value": 3.3,
+      "why": "That is one product. The question asks for all of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-3",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cell Q and a resting body cell hold the same amount of DNA. How do they differ?",
+   "stimulus": "sex-determination-differentiation-s1",
+   "options": [
+    "Cell Q has 46 chromosomes of one copy each",
+    "Cell Q has 23 chromosomes of two copies each",
+    "Cell Q has 23 chromosomes of one copy each",
+    "Cell Q has 92 chromosomes of half a copy each"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same mass can be packed in two ways. That is why chromosome number and amount of DNA are counted separately.",
+    "options": [
+     "That describes the resting body cell.",
+     "Right: the pairs have parted, and the copies are still joined.",
+     "That is cell R, with 3.3 pg.",
+     "No human cell in this process has 92 chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-4",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leave crossing over aside. Each of the 23 pairs lines up on its own, either way round. How many different sets of chromosomes can one person put into gametes? You may type it as 1.2e5.",
+   "stimulus": "sex-determination-differentiation-s1",
+   "why": {
+    "correct": "Two ways for each of 23 pairs: 2<sup>23</sup> = 8,388,608, about 8.4 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      23
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That adds the choices, 2 × 23. Independent choices multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-5",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of these sperm have the wrong number of sex chromosomes?",
+   "stimulus": "sex-determination-differentiation-s2",
+   "why": {
+    "correct": "18 + 6 + 8 + 24 = 56 sperm. 56/10,000 = 0.56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        18,
+        6,
+        8,
+        24
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          18,
+          6,
+          8
+         ]
+        },
+        10000
+       ]
+      },
+      "why": "Sperm without any sex chromosome also have the wrong number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-6",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which error gives a sperm with both an X and a Y?",
+   "stimulus": "sex-determination-differentiation-s2",
+   "options": [
+    "X and Y stayed together in the first division",
+    "Copies of the X stayed together in the second division",
+    "Copies of the Y stayed together in the second division",
+    "An X was copied once more just before the first division"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What stayed together tells you the division. Partners point to the first, identical copies to the second.",
+    "options": [
+     "Right: X and Y act as a pair, and pairs should part in the first division.",
+     "That gives a sperm with two X chromosomes.",
+     "That gives a sperm with two Y chromosomes.",
+     "That would add an X, and it would not put X and Y together."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-7",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sperm with an X and a Y fertilizes an ordinary egg. Which chromosomes does the embryo have, and which gonads would you expect?",
+   "stimulus": "sex-determination-differentiation-s2",
+   "options": [
+    "46 with X and Y, and testes",
+    "47 with two X and one Y, and ovaries",
+    "47 with one X and two Y, and testes",
+    "47 with two X and one Y, and testes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is 47,XXY, Klinefelter syndrome. The testes form, but they stay small and often make few or no sperm.",
+    "options": [
+     "The egg adds its own X, so there is one sex chromosome more.",
+     "The count is right, but a Y with <i>SRY</i> leads to testes.",
+     "The egg brings an X. It has no Y to give.",
+     "Right: a Y chromosome with <i>SRY</i> directs the gonad, whatever the number of X."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-8",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What must a testis release to explain its row?",
+   "stimulus": "sex-determination-differentiation-s3",
+   "options": [
+    "Testosterone alone",
+    "Testosterone and AMH",
+    "AMH alone",
+    "Something that is neither of the two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two pairs of ducts need two signals. One signal cannot save one pair and remove the other.",
+    "options": [
+     "Testosterone keeps the Wolffian ducts, but with it the Müllerian ducts still grow.",
+     "Right: one keeps the first pair and the other removes the second pair.",
+     "AMH removes the Müllerian ducts, but the Wolffian ducts break down too.",
+     "The two together already explain both parts of the result."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-9",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect with a testis plus a drug that blocks the androgen receptor?",
+   "stimulus": "sex-determination-differentiation-s3",
+   "options": [
+    "Both pairs of ducts grow",
+    "The Wolffian ducts grow alone",
+    "The Müllerian ducts grow alone",
+    "Both pairs of ducts break down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask for each duct whether its signal gets through.",
+    "options": [
+     "The testis still makes AMH, so the Müllerian ducts do not grow.",
+     "They need testosterone to act, and its receptor is blocked.",
+     "AMH has its own receptor. The drug does not stop it.",
+     "Right: testosterone cannot act, and AMH still can."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-10",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says that estrogen from the ovary makes the Müllerian ducts grow. Which row argues against this most directly?",
+   "stimulus": "sex-determination-differentiation-s3",
+   "options": [
+    "The dish with nothing added",
+    "The dish with an ovary added",
+    "The dish with AMH added",
+    "The dish with a testis added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The Müllerian ducts develop unless AMH stops them.",
+    "options": [
+     "Right: the ducts grow with no ovary and no hormone from one.",
+     "Growth there fits the claim, so it is no argument against it.",
+     "It shows what removes the ducts. It says little about what they need.",
+     "No estrogen from an ovary is present, but AMH decides the result."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-11",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do all three have no uterus?",
+   "stimulus": "sex-determination-differentiation-s4",
+   "options": [
+    "They lack a second X chromosome",
+    "They did not make any estrogen",
+    "Their testes made AMH before birth",
+    "Their testosterone removed the ducts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Testes were present, so AMH was present. That one fact answers the question for all three.",
+    "options": [
+     "Patient 2 has two.",
+     "A uterus forms in the fetus without estrogen.",
+     "Right: AMH removed the Müllerian ducts in each case.",
+     "Testosterone has no such effect on the Müllerian ducts, and Patient 1 could not respond to it."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-12",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What outer anatomy would you expect in Patient 1 at birth?",
+   "stimulus": "sex-determination-differentiation-s4",
+   "options": [
+    "Typical female, because no androgen could act",
+    "Typical male, because testosterone was high enough",
+    "Typical male, because the Y chromosome is present",
+    "Neither, since outer anatomy forms at puberty"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most people with this condition grow up as girls and women, and it is often found when periods do not start.",
+    "options": [
+     "Right: this is complete androgen insensitivity. The hormone is there and the receptor is not working.",
+     "A hormone acts only through its receptor.",
+     "The Y directs the gonad. Hormones direct the outer anatomy.",
+     "It forms before birth, in about weeks 9 to 14."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-13",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient 2 has no Y chromosome. What explains the testes?",
+   "stimulus": "sex-determination-differentiation-s4",
+   "options": [
+    "One X was lost in most of the cells of the gonad",
+    "A piece of the Y with <i>SRY</i> sits on an X",
+    "The mother’s testosterone turned the gonad into a testis",
+    "Two X chromosomes together have the same effect as a Y"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gene matters, not the chromosome that carries it.",
+    "options": [
+     "The count is 46,XX, and losing an X does not make a testis.",
+     "Right: <i>SRY</i> can move to an X by crossing over in the father.",
+     "Hormones act on ducts and outer anatomy. They do not turn an ovary into a testis.",
+     "Most people with two X chromosomes have ovaries."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-14",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for an embryo with a working <i>SRY</i> gene.",
+   "why": {
+    "correct": "Gene, gonad, hormones, ducts: always in this order."
+   },
+   "specific": {
+    "frame": "The gonad becomes ___. Its supporting cells release AMH, so the ___ ducts break down. Its hormone cells release testosterone, which keeps the ___ ducts.",
+    "slots": {
+     "a": {
+      "label": "Gonad",
+      "options": [
+       "a testis",
+       "an ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ovary forms when <i>SRY</i> is not there or does not work."
+      }
+     },
+     "b": {
+      "label": "Removed",
+      "options": [
+       "Müllerian",
+       "Wolffian"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "AMH is named after the ducts that it acts against."
+      }
+     },
+     "c": {
+      "label": "Kept",
+      "options": [
+       "Wolffian",
+       "Müllerian"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These have just been removed by AMH."
+      }
+     }
+    },
+    "model": "The gonad becomes a testis. Its supporting cells release AMH, so the Müllerian ducts break down. Its hormone cells release testosterone, which keeps the Wolffian ducts."
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-15",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these make the gametes of one person differ from each other? Select all that apply.",
+   "options": [
+    "Homologous chromosomes swap pieces",
+    "Each copy of the DNA is made with many errors",
+    "Pairs line up independently of each other",
+    "Gametes receive different numbers of chromosomes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Shuffling happens within chromosomes and between them.",
+    "options": [
+     "Right: crossing over puts new combinations on one chromosome.",
+     "Not right: copying is very accurate. New mutations are few.",
+     "Right: this alone gives over 8 million combinations.",
+     "Not right: each should receive 23."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-16",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An XY fetus has testes and a working androgen receptor but lacks 5α-reductase. What do you expect? Select all that apply.",
+   "options": [
+    "A uterus is present",
+    "The vas deferens is present",
+    "The penis is fully formed at birth",
+    "Testosterone in the blood is absent"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask of each structure which hormone it needs: AMH, testosterone or DHT.",
+    "options": [
+     "Not right: AMH is made as usual.",
+     "Right: the Wolffian ducts respond to testosterone itself.",
+     "Not right: before birth this depends mostly on DHT.",
+     "Not right: the testes make it. The next step is missing."
+    ]
+   }
+  },
+  {
+   "id": "hph-sex-determination-differentiation-17",
+   "unit": "reproductive-physiology",
+   "topic": "sex-determination-differentiation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An egg forms with two copies of chromosome 21 because of nondisjunction. All else is as usual, and it is fertilized by an ordinary sperm. How many chromosomes does the embryo have?",
+   "why": {
+    "correct": "The egg has 24 and the sperm 23, so 47. With three copies of chromosome 21 this is Down syndrome (trisomy 21)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      24,
+      23
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "The egg has one more than usual."
+     },
+     {
+      "value": 48,
+      "why": "Only the egg has an extra one. The sperm has 23."
+     }
+    ]
+   }
+  }
+ ]
+}
