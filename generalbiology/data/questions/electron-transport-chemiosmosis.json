@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "electron-transport-chemiosmosis-s1": {
+   "kind": "quantitative",
+   "title": "A budget in H⁺",
+   "text": "These are widely used estimates for animal mitochondria. The cost of one ATP includes the H⁺ used to bring in phosphate and swap ADP for ATP across the membrane.",
+   "source": "Rounded values used in current biochemistry textbooks",
+   "table": {
+    "caption": "H⁺ pumped and used",
+    "cols": [
+     "Event",
+     "H⁺ moved"
+    ],
+    "rows": [
+     [
+      "One NADH unloads",
+      "10 pumped out"
+     ],
+     [
+      "One FADH₂ unloads",
+      "6 pumped out"
+     ],
+     [
+      "One ATP is made and sent out",
+      "4 flow back in"
+     ]
+    ]
+   }
+  },
+  "electron-transport-chemiosmosis-s2": {
+   "kind": "quantitative",
+   "title": "A flower that melts snow",
+   "text": "The flower stalk of eastern skunk cabbage can hold itself near 20 °C while the air is close to freezing. Its mitochondria can send electrons along the usual route, or along a side route that leaves the chain after complex I and goes straight to O₂. Use 4 H⁺ for each ATP.",
+   "source": "Pathway as described in plant physiology texts; flower temperatures from Ito-Inaba and others, 2009",
+   "table": {
+    "caption": "Two routes for electrons from NADH",
+    "cols": [
+     "Route",
+     "H⁺ pumped per NADH",
+     "Heat released"
+    ],
+    "rows": [
+     [
+      "Usual route",
+      "10",
+      "Less"
+     ],
+     [
+      "Side route",
+      "4",
+      "More"
+     ]
+    ]
+   }
+  },
+  "electron-transport-chemiosmosis-s3": {
+   "kind": "quantitative",
+   "title": "Two sides of a membrane",
+   "text": "A dye that glows according to pH shows the two sides of the inner membrane in living yeast. Remember that one pH unit is a factor of 10 in H⁺, and that a lower pH means more H⁺.",
+   "invented": true,
+   "table": {
+    "caption": "pH on the two sides (invented data for practice)",
+    "cols": [
+     "Place",
+     "pH"
+    ],
+    "rows": [
+     [
+      "Space between the membranes",
+      "7.0"
+     ],
+     [
+      "Matrix",
+      "7.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-electron-transport-chemiosmosis-1",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of oxygen in cellular respiration?",
+   "options": [
+    "It carries H<sup>+</sup> across the inner membrane to the matrix",
+    "It gives its energy to ADP, which then becomes ATP",
+    "It takes the electrons at the end of the chain and becomes water",
+    "It joins the carbon of the fuel to make carbon dioxide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With nothing to take the electrons, the whole chain backs up.",
+    "options": [
+     "ATP synthase gives H<sup>+</sup> its way back. Oxygen does not carry it.",
+     "The energy comes from the electrons as they fall toward oxygen.",
+     "Right: it is the final electron acceptor.",
+     "The carbon left as CO<sub>2</sub> in earlier stages, without O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-2",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the proteins of the electron transport chain do with the energy that the electrons release?",
+   "options": [
+    "They pump H<sup>+</sup> out of the matrix",
+    "They join phosphate to ADP",
+    "They split water into H<sup>+</sup> and O<sub>2</sub>",
+    "They load the electrons onto NAD<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Electrons go down, H<sup>+</sup> goes up. The next protein uses the H<sup>+</sup>.",
+    "options": [
+     "Right: the energy is stored as a difference in H<sup>+</sup> across the membrane.",
+     "ATP synthase does that. The chain makes no ATP itself.",
+     "Water is formed here, not split.",
+     "NAD<sup>+</sup> was loaded earlier. Here NADH unloads."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-3",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many ATP can one NADH pay for?",
+   "stimulus": "electron-transport-chemiosmosis-s1",
+   "why": {
+    "correct": "$\\frac{10}{4} = 2.5$ ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is upside down. Divide the H⁺ pumped by the H⁺ needed for one ATP."
+     },
+     {
+      "value": 3,
+      "why": "Older books rounded to 3. With these numbers it is 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-4",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One glucose loads 10 NADH and 2 FADH<sub>2</sub>. How many H⁺ do they pump in all?",
+   "stimulus": "electron-transport-chemiosmosis-s1",
+   "why": {
+    "correct": "NADH: 10 × 10 = 100. FADH<sub>2</sub>: 2 × 6 = 12. Total 112."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        10
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "FADH<sub>2</sub> pumps only 6 for each molecule, not 10."
+     },
+     {
+      "value": 100,
+      "why": "That leaves out the two FADH<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-5",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now add the 4 ATP made directly in earlier stages. What is the highest total of ATP for one glucose?",
+   "stimulus": "electron-transport-chemiosmosis-s1",
+   "why": {
+    "correct": "$\\frac{112}{4} = 28$, and 28 + 4 = 32 ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        112,
+        4
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is oxidative phosphorylation alone. Add the 4 made directly."
+     },
+     {
+      "value": 116,
+      "why": "Turn the H⁺ into ATP first: four of them for each ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-6",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does FADH<sub>2</sub> pay for less ATP than NADH?",
+   "stimulus": "electron-transport-chemiosmosis-s1",
+   "options": [
+    "It carries one electron, while NADH carries two of them",
+    "It has to spend an ATP to enter the matrix",
+    "It gives its electrons to carbon dioxide, not to oxygen",
+    "Its electrons join the chain after the first pump"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same stairs, but starting from a lower step.",
+    "options": [
+     "Each carries a pair.",
+     "It is loaded in the matrix, on an enzyme of the inner membrane.",
+     "Its electrons end on O<sub>2</sub> as well.",
+     "Right: they skip complex I, so fewer H<sup>+</sup> are pumped."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-7",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many ATP can one NADH pay for on the side route?",
+   "stimulus": "electron-transport-chemiosmosis-s2",
+   "why": {
+    "correct": "$\\frac{4}{4} = 1$ ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the usual route, with 10 H⁺."
+     },
+     {
+      "value": 4,
+      "why": "That is the number of H⁺. Each ATP needs four of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-8",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The electrons lose the same amount of energy on both routes. Where does the rest go on the side route?",
+   "stimulus": "electron-transport-chemiosmosis-s2",
+   "options": [
+    "It is stored in the oxygen molecules that the flower releases",
+    "It is released as heat, which warms the flower",
+    "It is used to load more NADH for the next round",
+    "It is lost, because energy can be destroyed in cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Total energy is the same. The split between ATP and heat changes.",
+    "options": [
+     "Oxygen is used here, not released.",
+     "Right: what is not caught as an H<sup>+</sup> difference ends up as heat.",
+     "NADH is being unloaded in both cases.",
+     "Energy changes form. It is not destroyed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-9",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyanide blocks complex IV, the last protein of the usual route. What would it do to O<sub>2</sub> use in these flower mitochondria?",
+   "stimulus": "electron-transport-chemiosmosis-s2",
+   "options": [
+    "Some O<sub>2</sub> use would go on, because the side route leaves the chain before the block",
+    "O<sub>2</sub> use would stop at once, because electrons reach oxygen through complex IV and by no other road",
+    "O<sub>2</sub> use would double, because cyanide takes the place of oxygen",
+    "O<sub>2</sub> use would not change, because complex IV does not use O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Draw the route and mark the block. Anything that branches off earlier can still flow.",
+    "options": [
+     "Right: this is how plant scientists measure the side route. Human cells have no such way out.",
+     "That holds for human cells. The side route goes around complex IV.",
+     "Cyanide does not accept the electrons.",
+     "Complex IV is the place where O<sub>2</sub> is used on the usual route."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-10",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is the H⁺ concentration between the membranes than in the matrix?",
+   "stimulus": "electron-transport-chemiosmosis-s3",
+   "why": {
+    "correct": "The difference is 0.8 pH units, and $10^{0.8} = 6.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.8,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the difference in pH. Raise 10 to that power."
+     },
+     {
+      "value": 8,
+      "why": "Each whole unit is ten times, but 0.8 of a unit is a power, not 0.8 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-11",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does H⁺ flow through ATP synthase here, and why?",
+   "stimulus": "electron-transport-chemiosmosis-s3",
+   "options": [
+    "Out of the matrix, because the matrix has more H<sup>+</sup>",
+    "Out of the matrix, because ATP synthase pumps it",
+    "Into the matrix, because the matrix is positively charged",
+    "Into the matrix, because H<sup>+</sup> is lower and the charge is negative there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two pulls together are the proton-motive force.",
+    "options": [
+     "The matrix has the higher pH, so it has less H<sup>+</sup>.",
+     "The chain does the pumping. In ATP synthase H<sup>+</sup> flows down its gradient.",
+     "The matrix side is the negative one, since H<sup>+</sup> has been removed.",
+     "Right: both the concentration and the charge pull it in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-12",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A chemical plugs the channel of ATP synthase, so no H⁺ can pass. What happens to electron transport over the next minutes?",
+   "stimulus": "electron-transport-chemiosmosis-s3",
+   "options": [
+    "It speeds up, because no energy is being spent on making ATP",
+    "It slows down, because pumping gets harder as H<sup>+</sup> builds up",
+    "It goes on as before, because the chain and ATP synthase are separate proteins",
+    "It runs backward, turning water into oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Then NADH stays loaded, and the citric acid cycle slows down as well.",
+    "options": [
+     "The pumps now work against a growing pile of H<sup>+</sup>.",
+     "Right: with no way back in, the difference grows until the pumps nearly stall.",
+     "They are separate proteins, but the H<sup>+</sup> links them.",
+     "The push is not nearly enough to do that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-13",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in order, beginning with NADH in the matrix.",
+   "options": [
+    "NADH gives its electrons to complex I",
+    "Electrons move along the chain and H<sup>+</sup> is pumped out",
+    "H<sup>+</sup> flows back through ATP synthase",
+    "ADP and phosphate join to make ATP"
+   ],
+   "why": {
+    "correct": "Electrons first, then the pumping, then the flow back, and only then ATP."
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-14",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1930s a chemical called DNP was sold for weight loss. It lets H<sup>+</sup> leak through the inner membrane. Some users overheated and died. What happens in a cell exposed to it? Select all that apply.",
+   "options": [
+    "More fuel and O<sub>2</sub> are used",
+    "More ATP is made from each glucose",
+    "More of the energy becomes heat",
+    "The electron transport chain stops"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "An uncoupler breaks the link between burning fuel and making ATP. There is no safe way to use DNP for weight loss.",
+    "options": [
+     "Right: with less H<sup>+</sup> to push against, the pumps run fast.",
+     "Not true. H<sup>+</sup> goes around ATP synthase, so less is made.",
+     "Right: the leak releases energy with nothing to catch it.",
+     "Not true. It runs faster than before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-15",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these has to be true for a mitochondrion to make ATP by chemiosmosis? Select all that apply.",
+   "options": [
+    "Glucose is needed inside the matrix",
+    "The inner membrane has to keep H<sup>+</sup> from leaking through",
+    "ATP synthase has to receive electrons from NADH",
+    "The outer membrane has to pump H<sup>+</sup> into the cytosol"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A dam with holes in it turns no wheels.",
+    "options": [
+     "Not needed. Glucose does not even enter mitochondria.",
+     "Right: a leaky membrane cannot hold a difference.",
+     "Not true. The chain takes the electrons. ATP synthase needs H<sup>+</sup>.",
+     "Not true. The pumps are in the inner membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-16",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Respiration of 1 mol of glucose releases 686 kcal. Making 1 mol of ATP stores 7.3 kcal under standard conditions. Set up the fraction of the energy that ends up in ATP if 32 mol of ATP are made.",
+   "why": {
+    "correct": "$\\frac{32 \\times 7.3}{686} = 0.34$, or about 34%. The rest is heat. In a real cell each ATP holds more than 7.3 kcal, so the true share is higher."
+   },
+   "setup": {
+    "answer": "32*7.3/686",
+    "mistakes": [
+     {
+      "expr": "32*7.3/(686-32*7.3)",
+      "why": "That compares the ATP with the heat. Divide by the whole 686."
+     },
+     {
+      "expr": "686/(32*7.3)",
+      "why": "That is upside down. The part goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         32,
+         7.3
+        ]
+       },
+       686
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-electron-transport-chemiosmosis-17",
+   "unit": "cellular-respiration",
+   "topic": "electron-transport-chemiosmosis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The inner membrane of a heart muscle mitochondrion has many more folds than that of a liver mitochondrion. What do the folds do for the heart cell?",
+   "options": [
+    "They make the matrix larger, so it can store more glucose",
+    "They keep oxygen away from the enzymes of the citric acid cycle",
+    "They make room for more transport chains and more ATP synthase",
+    "They let more pyruvate leak out into the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More surface, more machines. You will see the same idea in lungs, roots and guts.",
+    "options": [
+     "Folds take up room in the matrix, and glucose is not stored there.",
+     "Oxygen crosses membranes easily.",
+     "Right: more membrane holds more machines, and the heart needs ATP without a break.",
+     "Nothing is gained if fuel leaks away."
+    ]
+   }
+  }
+ ]
+}

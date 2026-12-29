@@ -1,0 +1,71 @@
+{
+ "topic": "electron-transport-chemiosmosis",
+ "hook": "In late winter, eastern skunk cabbage pushes its flower up through the snow and melts a ring around itself. The flower can stay near 20 °C while the air is close to freezing. It is burning fuel at a furious rate, and its mitochondria are doing something yours mostly avoid: letting the energy go as heat.",
+ "prereq": [
+  {
+   "q": "What do NADH and FADH<sub>2</sub> carry into the last stage of respiration?",
+   "options": [
+    "Electrons from fuel",
+    "Carbon from fuel",
+    "Phosphate for ATP"
+   ],
+   "correct": 0,
+   "why": "Ten NADH and two FADH<sub>2</sub> are loaded for each glucose.",
+   "review": "citric-acid-cycle"
+  },
+  {
+   "q": "A solute is more concentrated on one side of a membrane. Which way does it tend to move?",
+   "options": [
+    "Toward the side with less of it",
+    "Toward the side with more of it",
+    "It stays where it is"
+   ],
+   "correct": 0,
+   "why": "Moving down a gradient releases energy. That is what drives ATP synthase.",
+   "review": "diffusion-channels"
+  }
+ ],
+ "figure": {
+  "figure": "electron-transport-chemiosmosis-membrane",
+  "caption": "Electrons run along the membrane. H⁺ goes out, then back in."
+ },
+ "chain": [
+  {
+   "cause": "NADH and FADH<sub>2</sub> unload electrons",
+   "effect": "the electrons step down the chain to O<sub>2</sub>, and water forms"
+  },
+  {
+   "cause": "Three of the complexes use that energy",
+   "effect": "H<sup>+</sup> is pumped out of the matrix"
+  },
+  {
+   "cause": "H<sup>+</sup> piles up on one side",
+   "effect": "concentration and charge both pull it back"
+  },
+  {
+   "cause": "H<sup>+</sup> flows in through ATP synthase",
+   "effect": "part of the protein turns, and ATP is made"
+  }
+ ],
+ "ideas": [
+  "The chain makes <b>no ATP itself</b>. It makes a difference in H<sup>+</sup>.",
+  "<b>Chemiosmosis:</b> H<sup>+</sup> flowing back drives ATP synthase.",
+  "About 2.5 ATP for each NADH and 1.5 for each FADH<sub>2</sub>. In all, <b>30 to 32</b> for one glucose.",
+  "Block the end of the chain and everything before it backs up."
+ ],
+ "misconception": {
+  "wrong": "Electrons flow through ATP synthase and turn it.",
+  "right": "H<sup>+</sup> flows through ATP synthase. The electrons stay in the chain and end on oxygen."
+ },
+ "check": [
+  "gbi-electron-transport-chemiosmosis-1",
+  "gbi-electron-transport-chemiosmosis-2",
+  "gbi-electron-transport-chemiosmosis-3",
+  "gbi-electron-transport-chemiosmosis-4",
+  "gbi-electron-transport-chemiosmosis-5",
+  "gbi-electron-transport-chemiosmosis-10",
+  "gbi-electron-transport-chemiosmosis-11",
+  "gbi-electron-transport-chemiosmosis-12"
+ ],
+ "summary": "Electrons from NADH and FADH<sub>2</sub> pass along the inner membrane to oxygen. Their energy pumps H<sup>+</sup> out of the matrix. The H<sup>+</sup> flows back through ATP synthase, which makes most of the ATP of respiration."
+}
