@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "pedigrees-genetic-disorders-s1": {
+   "kind": "pedigree",
+   "title": "A family with Wilson disease",
+   "text": "In Wilson disease copper builds up in the liver and brain. It can be treated when it is found early. One gene on an autosome is involved. Assume that no new changes in the gene occurred.",
+   "invented": true,
+   "pedigree": {
+    "trait": "Wilson disease",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-5",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-5",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-5",
+       "II-4"
+      ]
+     }
+    ],
+    "mode": "AR"
+   }
+  },
+  "pedigrees-genetic-disorders-s2": {
+   "kind": "pedigree",
+   "title": "Short fingers in three generations",
+   "text": "In brachydactyly type A1 the middle bones of the fingers are very short. It is rare, and most people with it are otherwise healthy. In 1905 it became one of the first human traits shown to follow Mendel’s rules. In this family, everyone with the allele shows the trait.",
+   "invented": true,
+   "pedigree": {
+    "trait": "brachydactyly",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "f",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "m"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-2",
+       "I-1"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "parents": [
+       "I-2",
+       "I-1"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "II-5",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-2",
+       "I-1"
+      ]
+     },
+     {
+      "id": "II-6",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "f",
+      "parents": [
+       "II-5",
+       "II-6"
+      ]
+     },
+     {
+      "id": "III-6",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-5",
+       "II-6"
+      ]
+     }
+    ],
+    "mode": "AD"
+   }
+  },
+  "pedigrees-genetic-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Two recessive conditions in one country",
+   "text": "Both conditions are autosomal recessive. The table shows how common carriers are. Partners are assumed to be unrelated, with no affected relatives.",
+   "invented": true,
+   "table": {
+    "caption": "Carrier frequencies (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Share of people who are carriers"
+    ],
+    "rows": [
+     [
+      "K",
+      "1 in 20"
+     ],
+     [
+      "L",
+      "1 in 60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-pedigrees-genetic-disorders-1",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a pedigree, what does a filled circle stand for?",
+   "options": [
+    "A male who has the trait",
+    "A female who does not have the trait",
+    "A female who has the trait",
+    "A female who carries the allele without the trait"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shape shows sex, and fill shows the trait.",
+    "options": [
+     "Males are drawn as squares.",
+     "An unaffected female is an empty circle.",
+     "Right: a circle is a female, and filled means that she has the trait.",
+     "Carriers, if they are marked, are half filled or have a dot."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-2",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What shows that the condition is recessive?",
+   "stimulus": "pedigrees-genetic-disorders-s1",
+   "options": [
+    "Unaffected parents have an affected child, twice",
+    "Fewer than half of the family members are affected",
+    "One male and one female are affected",
+    "Nobody in the first generation is affected"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With a dominant allele, one of the parents would show the condition.",
+    "options": [
+     "Right: I-1 and I-2 have II-3, and II-4 and II-5 have III-3. The allele was hidden in them.",
+     "Numbers in a small family say little. A dominant trait can be rare in a family too.",
+     "That fits both dominant and recessive traits on an autosome.",
+     "By itself that could have other reasons. What matters is that these two are the parents of an affected child."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-3",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that II-2 carries the allele? He is a brother of an affected person and is healthy.",
+   "stimulus": "pedigrees-genetic-disorders-s1",
+   "why": {
+    "correct": "His parents are both <i>Aa</i>. He is not <i>aa</i>, so three boxes are left, and two of them are <i>Aa</i>: 2/3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      0.5,
+      0.75
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Half of all their children are <i>Aa</i>. You already know that he is not <i>aa</i>, which leaves three boxes."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the chance of an affected child."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-4",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "II-1 was tested and does not carry the allele. What is the chance that III-1 is a carrier?",
+   "stimulus": "pedigrees-genetic-disorders-s1",
+   "why": {
+    "correct": "His father carries the allele with a chance of 2/3 and then passes it on half the time: $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is his father’s chance. The father passes the allele on half the time."
+     },
+     {
+      "value": 0.5,
+      "why": "That would be right if the father were known to be a carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-5",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "II-5 married into the family. What do you know about his genotype?",
+   "stimulus": "pedigrees-genetic-disorders-s1",
+   "options": [
+    "He is <i>AA</i>, since the allele runs in his wife’s family",
+    "He is <i>Aa</i>, since his son is affected",
+    "He is <i>aa</i>, since his son is affected",
+    "Nothing, since he was not tested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An affected child reveals both parents of a recessive condition.",
+    "options": [
+     "Then no child of his could be <i>aa</i>.",
+     "Right: III-3 is <i>aa</i> and got one <i>a</i> from each parent.",
+     "He would have the condition.",
+     "His son’s genotype tells you."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-6",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation points most clearly to a dominant allele?",
+   "stimulus": "pedigrees-genetic-disorders-s2",
+   "options": [
+    "The trait appears in both sexes",
+    "The first person in the tree is a woman",
+    "Five of fourteen people have the trait",
+    "Each affected child has an affected parent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If it were recessive, all three people who married into the family would have to be examined as carriers of a rare allele.",
+    "options": [
+     "That is true of recessive traits on an autosome as well.",
+     "Her sex has nothing to do with dominance.",
+     "A count over the whole tree does not settle it.",
+     "Right: the trait does not skip a generation, and nobody who married in has it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-7",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genotype of II-5? Use <i>B</i> for the allele that causes short fingers.",
+   "stimulus": "pedigrees-genetic-disorders-s2",
+   "options": [
+    "<i>BB</i>",
+    "<i>Bb</i>",
+    "<i>bb</i>",
+    "<i>BB</i> or <i>Bb</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a rare dominant condition nearly all affected people are heterozygous.",
+    "options": [
+     "His father does not have the trait, so he gave <i>b</i>.",
+     "Right: he got <i>B</i> from his mother and <i>b</i> from his father.",
+     "He has the trait, so he has a <i>B</i>.",
+     "His unaffected father can give only <i>b</i>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-8",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "II-5 and II-6 expect a third child. What is the chance that the child has short fingers?",
+   "stimulus": "pedigrees-genetic-disorders-s2",
+   "why": {
+    "correct": "<i>Bb</i> × <i>bb</i> gives 1/2 <i>Bb</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Bb",
+      "bb",
+      "B_"
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That needs two heterozygous parents. II-6 does not have the trait, so she is <i>bb</i>."
+     },
+     {
+      "value": 0.25,
+      "why": "That is for a recessive trait with two carriers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-9",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "III-4 worries that her children could have the trait. Her partner’s family does not have it. What is right?",
+   "stimulus": "pedigrees-genetic-disorders-s2",
+   "options": [
+    "Her chance of having an affected child is 1/2, like that of her affected cousins",
+    "She may carry the allele, since her grandmother has the trait",
+    "She does not have the allele, so she cannot pass it on",
+    "Her sons are at risk, but her daughters are not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A dominant allele that always shows cannot hide in an unaffected person.",
+    "options": [
+     "She would need the allele, and then she would show the trait.",
+     "With a dominant allele that shows in everyone, carrying it means having the trait.",
+     "Right: her father is unaffected too, so he had none to give her.",
+     "For a gene on an autosome sons and daughters have equal chances."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-10",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two healthy people have a child. What is the chance that the child has condition K? Give a decimal or a fraction.",
+   "stimulus": "pedigrees-genetic-disorders-s3",
+   "why": {
+    "correct": "Both must be carriers, and then the child must be <i>aa</i>: $\\frac{1}{20} \\times \\frac{1}{20} \\times \\frac{1}{4} = \\frac{1}{1600}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        20
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        20
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": true,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        400
+       ]
+      },
+      "why": "That is the chance that both parents are carriers. Multiply by 1/4 for the child."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        80
+       ]
+      },
+      "why": "You counted one parent as a known carrier. Both have a chance of 1/20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-11",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person learns from a test that they are a carrier of L. Their partner has not been tested. What is the chance that their child has L?",
+   "stimulus": "pedigrees-genetic-disorders-s3",
+   "why": {
+    "correct": "One parent is certain, so 1 × $\\frac{1}{60} \\times \\frac{1}{4} = \\frac{1}{240}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        60
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": true,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        60
+       ]
+      },
+      "why": "That is the chance that the partner is a carrier. The child also has to get both alleles, 1/4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        14400
+       ]
+      },
+      "why": "You used 1/60 for both parents. One is known to be a carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-12",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a child more likely to have a rare recessive condition when the parents are cousins?",
+   "stimulus": "pedigrees-genetic-disorders-s3",
+   "options": [
+    "Cousins may both have the same allele from a shared grandparent",
+    "Cousins have more changes in their DNA than other people",
+    "A recessive allele becomes dominant when it is passed on twice",
+    "Children of cousins get three copies of a gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most children of cousins are healthy. The risk for a rare recessive condition is raised, not certain.",
+    "options": [
+     "Right: that makes it more likely that both are carriers of the same rare allele.",
+     "Being related does not add changes. It makes sharing alleles more likely.",
+     "Dominance does not depend on the family.",
+     "They get two, like everyone else."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-13",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Use 2/3 only when you know that the person is unaffected."
+   },
+   "specific": {
+    "frame": "Two unaffected parents with an affected child point to a ___ allele. For such a condition, each child of two carriers has a ___ chance of being affected and a ___ chance of being a carrier.",
+    "slots": {
+     "a": {
+      "label": "Kind of allele",
+      "options": [
+       "recessive",
+       "dominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One of the parents would then show it."
+      }
+     },
+     "b": {
+      "label": "Affected",
+      "options": [
+       "1/4",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the chance of being heterozygous."
+      }
+     },
+     "c": {
+      "label": "Carrier",
+      "options": [
+       "1/2",
+       "2/3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That holds only for a child who is already known to be unaffected."
+      }
+     }
+    },
+    "model": "Two unaffected parents with an affected child point to a recessive allele. For such a condition, each child of two carriers has a 1/4 chance of being affected and a 1/2 chance of being a carrier."
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-14",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A healthy woman has a brother with cystic fibrosis, which is autosomal recessive. So has her healthy partner. Neither has been tested, and all four of their parents are healthy. Write the setup for the chance that their first child has cystic fibrosis. Then give the number.",
+   "why": {
+    "correct": "Each is a carrier with a chance of 2/3. Two carriers have an affected child with a chance of 1/4: $\\frac{2}{3} \\times \\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{9}$."
+   },
+   "setup": {
+    "answer": "2/3 * 2/3 * 1/4",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2 * 1/4",
+      "why": "Both are known to be healthy, so the <i>aa</i> box is ruled out. That leaves 2 of 3."
+     },
+     {
+      "expr": "2/3 * 1/4",
+      "why": "Both parents have to be carriers, so 2/3 is needed twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         3
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         2,
+         3
+        ]
+       },
+       0.25
+      ]
+     },
+     "prob": true,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-15",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Huntington disease is autosomal dominant. Signs usually start between 30 and 50 years of age. Which statements follow? Select all that apply.",
+   "options": [
+    "Most people who have it had two affected parents",
+    "Many people have children before they know that they have the allele",
+    "It skips a generation, and then it comes back",
+    "An affected man passes it to his sons but not to his daughters"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Late onset can make a dominant condition look as if it skipped someone who died young.",
+    "options": [
+     "Not right: one affected parent is enough.",
+     "Right: the late start is one reason why the allele stays in families.",
+     "Not right: a dominant allele does not hide for a lifetime. It shows late.",
+     "Not right: for an autosome each child has a chance of 1/2."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-16",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can a test of cells from the fluid around a fetus show? Select all that apply.",
+   "options": [
+    "Whether the fetus has two copies of the allele for a known condition",
+    "How severe each future illness of the child will be",
+    "Whether the parents will have more children",
+    "Whether the fetus has an extra chromosome"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The test reads genes and chromosomes. It does not read the future.",
+    "options": [
+     "Right: the cells carry the DNA of the fetus.",
+     "Not right: a genotype often leaves severity open, and most illnesses depend on much more.",
+     "Not right: no test shows that.",
+     "Right: chromosomes can be counted in these cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pedigrees-genetic-disorders-17",
+   "unit": "chromosome-inheritance",
+   "topic": "pedigrees-genetic-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Achondroplasia is autosomal dominant, and everyone with the allele has the condition. Two parents of average height have a child with it. What is the most likely explanation?",
+   "options": [
+    "Both parents are carriers of the allele",
+    "The allele is recessive in this family",
+    "The allele skipped the parents and came from a grandparent",
+    "The allele is new, from a change in one egg or sperm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most people with achondroplasia are the first in their family. Their own children have a chance of 1/2.",
+    "options": [
+     "With a dominant allele that always shows, a carrier would have the condition.",
+     "Whether an allele is dominant does not change from family to family like this.",
+     "A parent who passed it on would have to have it and show it.",
+     "Right: the parents do not have it in their body cells, so it arose in a gamete."
+    ]
+   }
+  }
+ ]
+}
