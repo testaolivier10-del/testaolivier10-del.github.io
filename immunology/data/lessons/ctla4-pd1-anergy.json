@@ -1,0 +1,76 @@
+{
+ "topic": "ctla4-pd1-anergy",
+ "hook": "Mice without one receptor are born healthy. At three to four weeks of age they are dead. No microbe killed them. Their own T cells multiplied without end and filled heart, lungs and pancreas. The missing receptor was a brake.",
+ "prereq": [
+  {
+   "q": "What does CD28 bind?",
+   "options": [
+    "CD80 and CD86",
+    "CD3",
+    "MHC class I"
+   ],
+   "correct": 0,
+   "why": "That pair gives signal 2.",
+   "review": "costimulation-cd28"
+  },
+  {
+   "q": "What happens to a naive T cell that gets signal 1 alone?",
+   "options": [
+    "It is silenced",
+    "It becomes an effector cell",
+    "It moves back to the thymus"
+   ],
+   "correct": 0,
+   "why": "It later fails to respond even to a good stimulus.",
+   "review": "costimulation-cd28"
+  }
+ ],
+ "figure": {
+  "figure": "ctla4-pd1-anergy-competition",
+  "caption": "The same partners, first for the gas pedal and then for the brake."
+ },
+ "chain": [
+  {
+   "cause": "A T cell is activated",
+   "effect": "within a day or two it puts up CTLA-4 and PD-1"
+  },
+  {
+   "cause": "CTLA-4 binds CD80 and CD86 tighter than CD28 does",
+   "effect": "CD28 loses its signal and the T cell slows down"
+  },
+  {
+   "cause": "Interferon gamma makes tissue cells show PD-L1",
+   "effect": "PD-1 is triggered and phosphates are removed"
+  },
+  {
+   "cause": "The antigen is gone",
+   "effect": "the brakes come off and memory cells remain"
+  },
+  {
+   "cause": "The antigen stays for weeks",
+   "effect": "PD-1 stays high and the T cells become exhausted"
+  }
+ ],
+ "ideas": [
+  "CTLA-4 competes for CD80 and CD86. PD-1 binds PD-L1 and PD-L2.",
+  "CTLA-4 acts mostly at the start, PD-1 mostly in the tissue.",
+  "Anergy: signal 1 without signal 2. IL-2 from outside can restore division.",
+  "Exhaustion: too much antigen for too long. Blocking PD-1 restores part of the function.",
+  "CTLA4-Ig covers CD80 and CD86 and lowers T cell responses."
+ ],
+ "misconception": {
+  "wrong": "PD-1 on a T cell means that the cell is exhausted.",
+  "right": "PD-1 appears on freshly activated T cells in general. Exhaustion means that it stays high for weeks while the cell loses its functions."
+ },
+ "check": [
+  "imm-ctla4-pd1-anergy-1",
+  "imm-ctla4-pd1-anergy-3",
+  "imm-ctla4-pd1-anergy-4",
+  "imm-ctla4-pd1-anergy-5",
+  "imm-ctla4-pd1-anergy-8",
+  "imm-ctla4-pd1-anergy-9",
+  "imm-ctla4-pd1-anergy-10",
+  "imm-ctla4-pd1-anergy-12"
+ ],
+ "summary": "Activated T cells put up brakes. CTLA-4 takes CD80 and CD86 away from CD28, mainly while the response is starting. PD-1 meets PD-L1 in the tissue and brings a phosphatase that weakens the signals. Two quiet states must be kept apart. Anergy comes from a first meeting without costimulation. Exhaustion comes from antigen that will not go away."
+}

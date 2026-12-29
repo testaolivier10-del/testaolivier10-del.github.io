@@ -1,0 +1,53 @@
+<p>In 1995 two research groups described mice that lacked a little known receptor of T cells. The animals had ten times too many lymphocytes, and all were dead within about a month. Until then some researchers had thought that this receptor helps to activate T cells. It was the opposite. The immune system had been shown its brake.</p>
+
+<h2>CTLA-4: the brake that competes</h2>
+<p><b>CTLA-4</b> looks like CD28 and binds the same partners, CD80 and CD86. Two things differ.</p>
+<ul>
+<li><b>Time.</b> CD28 is on naive T cells all along. CTLA-4 reaches the surface a day or more after activation. (One group of CD4 T cells that holds others back carries it all the time.)</li>
+<li><b>Grip.</b> CTLA-4 binds about ten times more tightly to CD80, and each CTLA-4 can hold on with two sites.</li>
+</ul>
+<p>So as CTLA-4 appears, CD28 is left with less and less. CTLA-4 even pulls CD80 and CD86 out of the other cell and destroys them.</p>
+<figure id="fig-competition" data-fig="ctla4-pd1-anergy-competition"><figcaption>The brake uses up what the gas pedal needs.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: who gets the ligand?</b> CTLA-4 has a K<sub>d</sub> of 0.4 µM for a ligand, and CD28 has 4 µM. The free ligand is at 1 µM and then falls to 0.1 µM. What share of each receptor is filled?</p>
+<p><b>1. Rule:</b> share = L / (L + K<sub>d</sub>).</p>
+<p><b>2. At 1 µM:</b> CTLA-4 1/1.4 = 71%. CD28 1/5 = 20%.</p>
+<p><b>3. At 0.1 µM:</b> CTLA-4 0.1/0.5 = 20%. CD28 0.1/4.1 = 2.4%.</p>
+<p><b>4. Read it.</b> When the ligand gets scarce, CD28 is the first to fall silent.</p>
+</div>
+<p>People with one damaged copy of the CTLA4 gene can develop lymphocytes in the gut, lungs and brain, and low blood counts. Not everyone with the mutation falls ill. This was described in 2014.</p>
+<p>The same competition is used as a drug. <b>CTLA4-Ig</b> is the outer part of CTLA-4 on an Fc region. It covers CD80 and CD86. Abatacept has been used for rheumatoid arthritis in the United States since the end of 2005. Belatacept, changed at two amino acids so that it binds better, was approved in 2011 for people with a kidney transplant.</p>
+
+<h2>PD-1: the brake at the work site</h2>
+<p><b>PD-1</b> also appears after activation. Its partners are <b>PD-L1</b>, which many kinds of cells can show, and PD-L2, found mostly on antigen-presenting cells. Interferon gamma makes tissue cells put up more PD-L1. So the harder T cells work in a tissue, the more brake they meet. This is feedback, much like SOCS proteins in JAK-STAT signaling.</p>
+<p>When PD-1 is bound, a phosphatase docks on its tail and removes phosphates that kinases have just added. CD28 seems to be a main target, and the T cell receptor complex is another.</p>
+<figure id="fig-pd1" data-fig="ctla4-pd1-anergy-pd1"><figcaption>Kinases write the signal. The phosphatase wipes it off.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>CTLA-4</th><th>PD-1</th></tr></thead>
+<tbody>
+<tr><th>Partners</th><td>CD80, CD86</td><td>PD-L1, PD-L2</td></tr>
+<tr><th>Main way</th><td>takes ligand from CD28</td><td>brings a phosphatase</td></tr>
+<tr><th>Mostly at</th><td>lymph node, start of the response</td><td>tissue, later on</td></tr>
+<tr><th>Mice without it</th><td>die within about 4 weeks</td><td>milder autoimmunity, months later</td></tr>
+</tbody>
+</table>
+<div class="imm-preview"><p><b>Looking ahead.</b> Tumors often show PD-L1. Antibodies that block PD-1, PD-L1 or CTLA-4 are called checkpoint inhibitors and have changed the treatment of several cancers. James Allison and Tasuku Honjo shared the 2018 Nobel Prize for this work. See Chapter 20.</p></div>
+
+<h2>Two kinds of silence</h2>
+<p><b>Anergy</b> is the name for what you met in the last topic. A T cell gets signal 1 without signal 2. Calcium rises and NFAT enters the nucleus, but its partner switches are missing. NFAT alone turns on genes that shut the cell down. Afterward the cell hardly makes IL-2, even when both signals come. If IL-2 is added from outside, many of these cells can divide again.</p>
+<p><b>T cell exhaustion</b> has the opposite history. The T cell was activated properly and worked. But the antigen stays for weeks, as in a lasting virus infection or a tumor. PD-1 and other brakes stay high. The cell loses its functions one after another, IL-2 early and interferon gamma late. Blocking PD-1 brings part of them back.</p>
+<div class="worked">
+<p><b>Worked problem: anergic, exhausted or ignorant?</b> Three T cell clones ignore a tissue that shows their peptide. Clone 1 carries no signs of activation and responds fully to mature dendritic cells. Clone 2 fails there, has little PD-1, and divides when IL-2 is added. Clone 3 fails there, carries much PD-1, and comes from a mouse infected for 10 weeks.</p>
+<p><b>1. Clone 1</b> has never met its peptide in a way that counted. It is ignorant, and still naive.</p>
+<p><b>2. Clone 2</b> fits anergy.</p>
+<p><b>3. Clone 3</b> fits exhaustion.</p>
+<p><b>4. A test that separates them:</b> an antibody that blocks PD-1 should help clone 3 most.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping partners.</b> CTLA-4 goes with CD80 and CD86. PD-1 goes with PD-L1 and PD-L2.</li>
+<li><b>Mixing up CTLA-4 and CTLA4-Ig.</b> Both take CD80 and CD86 from CD28. One is a receptor on the cell, and the other is a drug in the blood.</li>
+<li><b>Using anergy for each quiet T cell.</b> Ask about its history.</li>
+<li><b>Thinking of brakes as faults.</b> Without them a won battle would go on and wreck the tissue.</li>
+</ul>
