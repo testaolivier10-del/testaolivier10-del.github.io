@@ -1,0 +1,203 @@
+{
+ "id": "frq-five-animals-from-a-pier",
+ "type": "problem",
+ "points": 10,
+ "title": "Five animals from a pier",
+ "units": [
+  "invertebrates"
+ ],
+ "topics": [
+  "animal-body-plans",
+  "flatworms-mollusks-annelids",
+  "roundworms-arthropods",
+  "echinoderms-first-chordates",
+  "sponges-cnidarians"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "What grows on a rope",
+  "text": "A class pulls up an old rope from a pier and studies five animals on it. For each one, the students look at the adult and at its young.",
+  "table": {
+   "caption": "Notes on five animals (invented data for practice)",
+   "cols": [
+    "Animal",
+    "True tissues",
+    "Germ layers",
+    "Body cavity",
+    "Other notes"
+   ],
+   "rows": [
+    [
+     "V",
+     "no",
+     "none",
+     "none",
+     "pores, one large opening on top"
+    ],
+    [
+     "W",
+     "yes",
+     "2",
+     "none",
+     "tentacles, one opening to the gut"
+    ],
+    [
+     "X",
+     "yes",
+     "3",
+     "coelom",
+     "rings, bristles, two openings to the gut"
+    ],
+    [
+     "Y",
+     "yes",
+     "3",
+     "coelom (small)",
+     "outer skeleton is shed, 2 pairs of antennae"
+    ],
+    [
+     "Z",
+     "yes",
+     "3",
+     "coelom",
+     "a bag with two openings; the larva has a notochord"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the phylum or group of animals V, W and X, and give one trait from the table for each.",
+   "rubric": [
+    {
+     "point": "V is a sponge: no true tissues, or pores with one large opening.",
+     "accept": [
+      "Porifera"
+     ]
+    },
+    {
+     "point": "W is a cnidarian: two germ layers, or tentacles and one gut opening.",
+     "accept": [
+      "a polyp",
+      "sea anemone or hydroid"
+     ]
+    },
+    {
+     "point": "X is an annelid: rings and bristles.",
+     "accept": [
+      "segmented worm",
+      "polychaete"
+     ]
+    }
+   ],
+   "sample": "V is a sponge, since it has pores and no true tissues. W is a cnidarian, since it has two germ layers and a gut with one opening. X is an annelid, since its body has rings and bristles."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A student says that Z looks like V and must be a sponge. Explain why Z is a chordate instead.",
+   "rubric": [
+    {
+     "point": "The larva of Z has a notochord, which is found in chordates.",
+     "accept": [
+      "a trait at any stage of life counts"
+     ]
+    },
+    {
+     "point": "Z has true tissues with three germ layers and a coelom, and sponges have none of these; similar shapes come from a similar way of life.",
+     "accept": [
+      "filter feeding shaped both adults"
+     ]
+    }
+   ],
+   "sample": "The larva has a notochord, and a trait counts at any stage of life. Z also has three germ layers and a coelom, which a sponge lacks. Both are bags with openings because both filter water."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which two of the five animals are protostomes? Then name the branch of the protostomes for each.",
+   "rubric": [
+    {
+     "point": "X and Y.",
+     "accept": [
+      "the annelid and the crustacean"
+     ]
+    },
+    {
+     "point": "X belongs to Lophotrochozoa and Y to Ecdysozoa, since it sheds its outer layer.",
+     "accept": [
+      "Y molts"
+     ]
+    }
+   ],
+   "sample": "X and Y are protostomes. X, an annelid, belongs to the Lophotrochozoa. Y, a crustacean, sheds its skeleton and belongs to the Ecdysozoa."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Animal V has a volume of 25 mL and pumps 1.8 L of water per hour. How many times its own volume does it pump in one hour? Show your work.",
+   "rubric": [
+    {
+     "point": "Turns 1.8 L into 1,800 mL (or 25 mL into 0.025 L) and divides.",
+     "accept": [
+      "1800 ÷ 25"
+     ]
+    },
+    {
+     "point": "72 times.",
+     "accept": [
+      "72"
+     ]
+    }
+   ],
+   "sample": "1.8 L = 1,800 mL. 1,800 ÷ 25 = 72 times its own volume.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1800,
+       25
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 0.072,
+       "why": "The units do not match. Turn 1.8 L into 1,800 mL first."
+      },
+      {
+       "value": 45,
+       "why": "You multiplied. Divide the water by the volume of the sponge."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Y gets larger in steps, not smoothly. Explain why Y has to molt to grow.",
+   "rubric": [
+    {
+     "point": "The outer skeleton is hard and does not grow, so the animal gets larger while the new one is still soft.",
+     "accept": [
+      "swells before the new skeleton hardens"
+     ]
+    }
+   ],
+   "sample": "The skeleton is a hard, nonliving cover. Y sheds it, takes up water to swell, and then the new and larger skeleton hardens."
+  }
+ ]
+}
