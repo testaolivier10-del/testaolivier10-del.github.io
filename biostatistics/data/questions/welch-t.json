@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "welch-t-s1": {
+   "kind": "quantitative",
+   "title": "Old and young mice look for food",
+   "text": "A bit of cheese is hidden in a box, and each mouse is timed once until it finds it. The old mice vary far more than the young ones.",
+   "invented": true,
+   "table": {
+    "caption": "Seconds until the cheese is found (invented data for practice)",
+    "cols": [
+     "Group",
+     "n",
+     "Mean (s)",
+     "SD (s)"
+    ],
+    "rows": [
+     [
+      "Old",
+      "10",
+      "14.8",
+      "6.4"
+     ],
+     [
+      "Young",
+      "30",
+      "9.1",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "welch-t-s2": {
+   "kind": "quantitative",
+   "title": "Resin in healthy and attacked pines",
+   "text": "Pines defend themselves with resin. A forester measures resin flow in 40 healthy pines and 10 pines under attack by beetles. Software prints two lines.",
+   "invented": true,
+   "table": {
+    "caption": "Attacked (mean 325, SD 60) minus healthy (mean 310, SD 20) (invented data for practice)",
+    "cols": [
+     "",
+     "t",
+     "df",
+     "p, two-sided",
+     "95% CI for the difference (mg)"
+    ],
+    "rows": [
+     [
+      "Equal variances assumed",
+      "1.34",
+      "48",
+      "0.19",
+      "−7 to 37"
+     ],
+     [
+      "Equal variances not assumed",
+      "0.78",
+      "9.5",
+      "0.45",
+      "−28 to 58"
+     ]
+    ]
+   }
+  },
+  "welch-t-s3": {
+   "kind": "quantitative",
+   "title": "How often do the two tests cry wolf?",
+   "text": "A computer draws two samples from populations with the <i>same</i> mean and tests them at α = 0.05. It repeats this 200,000 times for each row. A test that keeps its promise rejects in 5% of the runs.",
+   "source": "LevlPrep simulation of normal populations, December 2026",
+   "table": {
+    "caption": "Rejections when the means are equal",
+    "cols": [
+     "Group 1",
+     "Group 2",
+     "Pooled test rejects",
+     "Welch test rejects"
+    ],
+    "rows": [
+     [
+      "n = 30, σ = 1",
+      "n = 10, σ = 3",
+      "21.0%",
+      "5.0%"
+     ],
+     [
+      "n = 30, σ = 3",
+      "n = 10, σ = 1",
+      "0.4%",
+      "4.9%"
+     ],
+     [
+      "n = 20, σ = 1",
+      "n = 20, σ = 3",
+      "5.4%",
+      "5.0%"
+     ],
+     [
+      "n = 20, σ = 1",
+      "n = 20, σ = 1",
+      "5.0%",
+      "5.0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-welch-t-1",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the standard error of the difference, without pooling. Then give its value.",
+   "stimulus": "welch-t-s1",
+   "why": {
+    "correct": "$\\sqrt{\\frac{6.4^2}{10} + \\frac{2.0^2}{30}} = \\sqrt{4.096 + 0.133} = 2.06$ s."
+   },
+   "setup": {
+    "answer": "sqrt(6.4^2 / 10 + 2.0^2 / 30)",
+    "mistakes": [
+     {
+      "expr": "sqrt(6.4 / 10 + 2.0 / 30)",
+      "why": "Square each standard deviation. Variances add, and standard deviations do not."
+     },
+     {
+      "expr": "6.4 / sqrt(10) + 2.0 / sqrt(30)",
+      "why": "Add the squares of the two standard errors, and take the square root at the end."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "t2",
+      "args": [
+       14.8,
+       6.4,
+       10,
+       9.1,
+       2.0,
+       30
+      ],
+      "pick": "se"
+     },
+     "prob": false,
+     "tol": 0.02
+    },
+    "units": [
+     "s"
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-2",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the Welch <i>t</i> for old minus young.",
+   "stimulus": "welch-t-s1",
+   "why": {
+    "correct": "$t = \\frac{14.8 - 9.1}{2.06} = 2.77$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "t2",
+     "args": [
+      14.8,
+      6.4,
+      10,
+      9.1,
+      2.0,
+      30
+     ],
+     "pick": "t"
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pooledT",
+       "args": [
+        14.8,
+        6.4,
+        10,
+        9.1,
+        2.0,
+        30
+       ],
+       "pick": "t"
+      },
+      "why": "That is the pooled <i>t</i>. It takes the steady young mice as a guide to the spread of the old ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-3",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Working by hand, use the smaller of $n_1 - 1$ and $n_2 - 1$. How many degrees of freedom is that?",
+   "stimulus": "welch-t-s1",
+   "why": {
+    "correct": "The smaller group has 10 mice, so $10 - 1 = 9$. Software gives 9.6, which is close."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "38 belongs to the pooled test, 10 + 30 − 2."
+     },
+     {
+      "value": 29,
+      "why": "29 comes from the larger group. Take the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-4",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pooled test on these data gives a standard error of 1.30 s. Why is that too small?",
+   "stimulus": "welch-t-s1",
+   "options": [
+    "Pooling divides by the total number of mice, and not by the number of mice in each group",
+    "Pooling leaves the standard deviation of the old mice out of the calculation",
+    "The many steady young mice pull the shared spread down",
+    "The old mice are slower, and a larger mean brings a larger standard error with it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pooled standard deviation is 3.6 s, far below the 6.4 s of the old mice.",
+    "options": [
+     "The pooled formula also uses 1/10 and 1/30.",
+     "It is used, but with little weight.",
+     "Right: but the uncertainty sits with the old mice, who have the larger spread and the smaller group.",
+     "The means do not enter the standard error."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-5",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which line should the forester report?",
+   "stimulus": "welch-t-s2",
+   "options": [
+    "The upper one, since it has more degrees of freedom",
+    "The lower one, since the spreads are so different",
+    "The upper one, since its p-value is smaller",
+    "Both of them, and then the mean of the two p-values"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Equal variances not assumed\" is the Welch test.",
+    "options": [
+     "More degrees of freedom do not make a wrong model right.",
+     "Right: 60 against 20, and the smaller group has the larger spread.",
+     "Never choose a test by its p-value.",
+     "An average of two p-values has no meaning here."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-6",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the Welch interval say?",
+   "stimulus": "welch-t-s2",
+   "options": [
+    "Beetles do not change the flow of resin",
+    "Attacked pines give between 28 and 58 mg more resin on average",
+    "The difference is significant, but small",
+    "The mean flow could be much lower or higher in attacked trees"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A wide interval is the honest result of a small and variable group.",
+    "options": [
+     "It holds large changes in both directions.",
+     "The interval starts at minus 28.",
+     "The interval contains 0, and p = 0.45.",
+     "Right: ten very different trees say little about their mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-7",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are there 9.5 degrees of freedom and not 48?",
+   "stimulus": "welch-t-s2",
+   "options": [
+    "Nearly all of the uncertainty comes from the 10 attacked trees",
+    "Welch drops trees until both groups have the same size",
+    "The software divides 48 by the ratio of the two standard deviations",
+    "The healthy trees were measured with less care"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The Welch degrees of freedom lie between the smaller n − 1 and $n_1 + n_2 - 2$.",
+    "options": [
+     "Right: they are a sample of 10, which would give 9 on their own.",
+     "No tree is dropped.",
+     "The formula uses the variances and the group sizes in another way.",
+     "They were measured the same way, and they vary less."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-8",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The forester can measure more trees. Which steps would make the interval clearly narrower? Select all that apply.",
+   "stimulus": "welch-t-s2",
+   "options": [
+    "Measuring 40 more healthy trees",
+    "Measuring 30 more attacked trees",
+    "Pooling the variances of the two groups",
+    "Using 10 of the 40 healthy trees, so that the groups are equal"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Put new effort where the uncertainty is: in the group with the large variance and few units.",
+    "options": [
+     "Their part of the variance is 20²/40 = 10, against 360 from the attacked trees.",
+     "Right: that cuts 60²/10 = 360 down to 60²/40 = 90.",
+     "That prints a narrower interval, but one you cannot trust.",
+     "Throwing data away adds uncertainty."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-9",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the 21.0% in the table mean?",
+   "stimulus": "welch-t-s3",
+   "options": [
+    "The pooled test misses a true difference in 21% of the runs",
+    "The two means differ by 21% in the first row",
+    "The pooled test gives four times the promised false alarms",
+    "The null hypothesis has a chance of 21% of being true"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With equal means, each rejection is a Type I error.",
+    "options": [
+     "There is no true difference here, so there is nothing to miss.",
+     "Both populations have the same mean.",
+     "Right: 21% in place of 5%.",
+     "The null hypothesis is true in every run of this simulation."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-10",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When does the pooled test go most wrong, according to the table?",
+   "stimulus": "welch-t-s3",
+   "options": [
+    "When the group sizes and the spreads are both unequal",
+    "When the group sizes are equal but the spreads are not",
+    "When the group sizes are unequal, whatever the spreads of the two populations",
+    "When both the group sizes and the spreads are equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A small group with a large spread gives false alarms. A small group with a small spread makes the test too shy.",
+    "options": [
+     "Right: the first two rows. The error goes in opposite directions.",
+     "The third row gives 5.4%, close to 5%.",
+     "The table shows trouble when the spreads differ too. With equal spreads, pooling is right for any sizes.",
+     "Then it rejects in 5.0% of the runs, as promised."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-11",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the second row, the pooled test rejects in just 0.4% of the runs. Why is that a problem too?",
+   "stimulus": "welch-t-s3",
+   "options": [
+    "It means that the test gives too many false alarms",
+    "It means that the simulation was run with an error",
+    "It means that the p-values come out too small",
+    "It means that the test will miss many true differences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "α is a promise. A test that stays far below it gives up power for nothing.",
+    "options": [
+     "It gives far fewer than the 5% that were allowed.",
+     "The large group with the large spread raises the pooled variance, as it should.",
+     "They come out too large.",
+     "Right: a test that hardly ever rejects also has low power."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-12",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusions about choosing a test does the table support? Select all that apply.",
+   "stimulus": "welch-t-s3",
+   "options": [
+    "Welch is a safe choice when you are unsure about the spreads",
+    "Pooling is the better choice when the group sizes differ",
+    "With equal group sizes, the choice hardly matters for false alarms",
+    "Welch should be kept for cases where a test has shown unequal spreads"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many statisticians use the Welch test by default. Many textbooks start with the pooled one. Know which one your numbers come from.",
+    "options": [
+     "Right: it stays near 5% in each row.",
+     "With unequal spreads that is just where it fails.",
+     "Right: 5.4% against 5.0%.",
+     "It loses nothing in the row with equal spreads, so there is no need to wait."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-13",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "For two groups, $\\frac{s_1^2}{n_1} = 1.0$ with $n_1 = 5$ and $\\frac{s_2^2}{n_2} = 0.5$ with $n_2 = 11$. Find the Welch degrees of freedom from $\\frac{(a + b)^2}{\\frac{a^2}{n_1 - 1} + \\frac{b^2}{n_2 - 1}}$, where <i>a</i> and <i>b</i> are these two values.",
+   "why": {
+    "correct": "$\\frac{(1.0 + 0.5)^2}{\\frac{1.0^2}{4} + \\frac{0.5^2}{10}} = \\frac{2.25}{0.25 + 0.025} = 8.2$. It lies between 4 and 14, as it should."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        1.5,
+        2
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.25,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "14 is n1 + n2 − 2, for the pooled test."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          0.25
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            4
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            0.25,
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Add <i>a</i> and <i>b</i> first, and then square the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-14",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two groups have 15 plants each, with standard deviations of 2 and 7. How do the pooled and the Welch <i>t</i> compare?",
+   "options": [
+    "The Welch <i>t</i> is smaller, because the spreads differ",
+    "They are equal, but Welch uses fewer degrees of freedom",
+    "The Welch <i>t</i> is larger, because it uses both variances",
+    "It depends on the two means, which are not given here"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With equal n, $s_p^2 \\left(\\frac{1}{n} + \\frac{1}{n}\\right) = \\frac{s_1^2 + s_2^2}{n}$, which is the Welch form.",
+    "options": [
+     "With equal sizes, both formulas give the same standard error.",
+     "Right: so the Welch p-value is a little larger.",
+     "Both tests use both variances.",
+     "The means are the same in both formulas, so just the standard errors matter."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-15",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Welch test compares sleep in 12 shift workers (mean 5.9 h, SD 1.8 h) and 40 day workers (mean 7.2 h, SD 0.7 h). It gives t = −2.45, df = 12, p = 0.03. Complete the report.",
+   "why": {
+    "correct": "Name the version of the test and its degrees of freedom, so that readers can check your work."
+   },
+   "specific": {
+    "frame": "Shift workers slept ___ on average. The Welch test was used because ___. The result shows ___.",
+    "slots": {
+     "a": {
+      "label": "Difference",
+      "options": [
+       "1.3 h less",
+       "1.3 h more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "5.9 h is below 7.2 h."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "the spreads and group sizes differ",
+       "the groups are paired",
+       "the null hypothesis was false"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No shift worker is tied to one day worker.",
+       "2": "You choose the test before you know that."
+      }
+     },
+     "c": {
+      "label": "Conclusion",
+      "options": [
+       "a difference in means, but not its cause",
+       "that shift work takes away sleep"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody assigned the jobs, so other differences between the workers may explain it."
+      }
+     }
+    },
+    "model": "Shift workers slept 1.3 h less on average. The Welch test was used because the spreads and group sizes differ. The result shows a difference in means, but not its cause."
+   }
+  },
+  {
+   "id": "bst-welch-t-16",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the Welch test drop from the list of conditions of the pooled test?",
+   "options": [
+    "Independent units",
+    "Freedom from strong outliers in small groups",
+    "Equal variances in the two populations",
+    "Samples that stand for their populations"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It drops one condition, and the others stay.",
+    "options": [
+     "Both tests need them.",
+     "An outlier harms both tests.",
+     "Right: each group keeps its own variance.",
+     "No test can do without that."
+    ]
+   }
+  },
+  {
+   "id": "bst-welch-t-17",
+   "unit": "comparing-means",
+   "topic": "welch-t",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plan says: \"First test whether the variances are equal. If p is above 0.05, pool. If not, use Welch.\" What is the main weakness?",
+   "options": [
+    "A test of the variances needs more than two groups",
+    "The plan uses α = 0.05 for two different tests, which is not allowed",
+    "The Welch test needs a significant test of the variances",
+    "In small samples the first test misses many real differences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A large p-value does not show that the variances are equal. Choosing Welch from the start avoids the question.",
+    "options": [
+     "It works for two groups.",
+     "Several tests may use the same level. The problem here is another one.",
+     "It needs no such permission.",
+     "Right: it has low power just where pooling is risky."
+    ]
+   }
+  }
+ ]
+}

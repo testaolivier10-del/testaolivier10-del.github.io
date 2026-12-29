@@ -1,0 +1,71 @@
+{
+ "topic": "welch-t",
+ "hook": "Nine perch from one lake hold anything from almost no mercury to five times as much. Sixteen perch from the next lake are nearly identical. If you blend those two spreads into one, whose uncertainty have you measured? Nobody's.",
+ "prereq": [
+  {
+   "q": "What does the pooled two-sample t-test assume about the two populations?",
+   "options": [
+    "They have the same variance",
+    "They have the same mean",
+    "They have the same size"
+   ],
+   "correct": 0,
+   "why": "Pooling makes sense when both samples estimate one shared variance.",
+   "review": "two-sample-t-pooled"
+  },
+  {
+   "q": "What is a Type I error?",
+   "options": [
+    "Rejecting a null hypothesis that is true",
+    "Failing to reject a null hypothesis that is false",
+    "Using the wrong sample size"
+   ],
+   "correct": 0,
+   "why": "It is a false alarm, and α sets how often it may happen.",
+   "review": "type-i-type-ii"
+  }
+ ],
+ "figure": {
+  "figure": "welch-t-perch",
+  "caption": "Nearly all of the doubt about the difference comes from the nine scattered fish of Lake A."
+ },
+ "chain": [
+  {
+   "cause": "The groups differ in spread and in size",
+   "effect": "one pooled variance fits neither of them"
+  },
+  {
+   "cause": "The large group dominates the pooled variance",
+   "effect": "the doubt from a small, scattered group is hidden"
+  },
+  {
+   "cause": "Welch gives each group its own variance divided by its own n",
+   "effect": "the standard error is honest"
+  },
+  {
+   "cause": "The degrees of freedom follow the most uncertain group",
+   "effect": "the critical value is larger and false alarms stay near α"
+  }
+ ],
+ "ideas": [
+  "$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$: no pooling.",
+  "Software works out the degrees of freedom. By hand, use the smaller of $n_1 - 1$ and $n_2 - 1$.",
+  "With equal group sizes both tests give the same t.",
+  "If you are unsure about the spreads, use Welch. It costs almost nothing when they are equal."
+ ],
+ "misconception": {
+  "wrong": "Welch is a weaker test, so use it just when you must.",
+  "right": "When the spreads are equal, Welch loses almost no power. When they are not, it is the one that keeps its promise about false alarms."
+ },
+ "check": [
+  "bst-welch-t-1",
+  "bst-welch-t-2",
+  "bst-welch-t-3",
+  "bst-welch-t-4",
+  "bst-welch-t-5",
+  "bst-welch-t-8",
+  "bst-welch-t-9",
+  "bst-welch-t-15"
+ ],
+ "summary": "When two groups differ in spread, do not pool. The Welch test uses $\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}$ and fewer degrees of freedom. It keeps false alarms near α whether or not the spreads are equal, and so many statisticians use it by default."
+}
