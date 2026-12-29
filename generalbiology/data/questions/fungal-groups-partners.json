@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "fungal-groups-partners-s1": {
+   "kind": "quantitative",
+   "title": "Four finds from a walk",
+   "text": "A student looks at the spores of four fungi under a microscope.",
+   "invented": true,
+   "table": {
+    "caption": "Four fungi (invented data for practice)",
+    "cols": [
+     "Find",
+     "Where it grew",
+     "How its sexual or swimming spores look"
+    ],
+    "rows": [
+     [
+      "1",
+      "on a dead branch, cup-shaped",
+      "8 spores in a row in a long sac"
+     ],
+     [
+      "2",
+      "under a birch, with cap and stem",
+      "4 spores on the tips of a club-shaped cell"
+     ],
+     [
+      "3",
+      "on pollen floating in a ditch",
+      "single cells that swim with one flagellum"
+     ],
+     [
+      "4",
+      "on a moldy strawberry, gray fluff",
+      "one dark, thick-walled, bumpy body between two hyphae"
+     ]
+    ]
+   }
+  },
+  "fungal-groups-partners-s2": {
+   "kind": "quantitative",
+   "title": "Following phosphorus",
+   "text": "Pine seedlings grow in boxes. A mesh with very fine holes lets hyphae through and holds roots back. Radioactive phosphate is put behind the mesh. After ten days the radioactivity in the needles is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Phosphate from behind the mesh (invented data for practice)",
+    "cols": [
+     "Box",
+     "Radioactivity in the needles (counts per minute)"
+    ],
+    "rows": [
+     [
+      "No fungus",
+      "5"
+     ],
+     [
+      "With mycorrhizal fungus",
+      "210"
+     ],
+     [
+      "With fungus, hyphae cut at the mesh each day",
+      "8"
+     ]
+    ]
+   }
+  },
+  "fungal-groups-partners-s3": {
+   "kind": "quantitative",
+   "title": "Frogs and a fungus",
+   "text": "In 2019 a team put together what was known about a skin disease of frogs and salamanders that is caused by chytrid fungi.",
+   "source": "Scheele and others, Science, March 2019, as reported by the University of Maryland",
+   "table": {
+    "caption": "Species of frogs and salamanders",
+    "cols": [
+     "What was counted",
+     "Species"
+    ],
+    "rows": [
+     [
+      "Species that declined because of the disease",
+      "501"
+     ],
+     [
+      "Of these, presumed extinct in the wild",
+      "90"
+     ],
+     [
+      "Of these, hit by the chytrid of salamanders, found in 2013",
+      "1"
+     ],
+     [
+      "Of these, hit by the chytrid found in 1998",
+      "500"
+     ]
+    ]
+   }
+  },
+  "fungal-groups-partners-s4": {
+   "kind": "quantitative",
+   "title": "Lichens on roof tiles",
+   "text": "Lichens on old roofs are counted at five distances from a smelter that gives off sulfur dioxide, a gas that turns to acid in water.",
+   "invented": true,
+   "table": {
+    "caption": "Lichens and distance (invented data for practice)",
+    "cols": [
+     "Distance (km)",
+     "Sulfur dioxide (µg per m<sup>3</sup>)",
+     "Lichen species per roof"
+    ],
+    "rows": [
+     [
+      "1",
+      "95",
+      "1"
+     ],
+     [
+      "3",
+      "60",
+      "3"
+     ],
+     [
+      "6",
+      "32",
+      "8"
+     ],
+     [
+      "12",
+      "14",
+      "15"
+     ],
+     [
+      "24",
+      "6",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fungal-groups-partners-1",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "To which group does find 1 belong?",
+   "stimulus": "fungal-groups-partners-s1",
+   "options": [
+    "Ascomycetes",
+    "Basidiomycetes",
+    "Chytrids",
+    "Zygomycetes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sac: asco. Club: basidio.",
+    "options": [
+     "Right: spores in a sac, the ascus.",
+     "Their spores sit on the outside of a club.",
+     "Their spores swim.",
+     "They form a thick-walled body, as in find 4."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-2",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which find is a basidiomycete?",
+   "stimulus": "fungal-groups-partners-s1",
+   "options": [
+    "Find 1",
+    "Find 2",
+    "Find 3",
+    "Find 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most mushrooms with cap and stem belong here.",
+    "options": [
+     "Its spores are inside a sac.",
+     "Right: four spores on a club-shaped cell, the basidium.",
+     "Swimming spores are the mark of a chytrid.",
+     "The thick-walled body is a zygosporangium."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-3",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In find 1, one diploid nucleus went through meiosis, and then each product divided once by mitosis. Each nucleus became one spore. How many spores does that give?",
+   "stimulus": "fungal-groups-partners-s1",
+   "why": {
+    "correct": "Meiosis gives 4 nuclei, and one mitosis doubles them: $4 \\times 2 = 8$, as in the table."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is after meiosis alone. One round of mitosis follows."
+     },
+     {
+      "value": 16,
+      "why": "One round of mitosis doubles the 4 nuclei once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-4",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the swimming spore of find 3 suggest about the history of fungi?",
+   "stimulus": "fungal-groups-partners-s1",
+   "options": [
+    "Fungi come from bacteria with flagella",
+    "Chytrids are animals",
+    "Fungi first lived on land and moved to water later",
+    "The ancestors of fungi lived in water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Animals have cells with one flagellum too: their sperm. It fits a shared ancestor.",
+    "options": [
+     "A bacterial flagellum is built in another way.",
+     "Their walls contain chitin, and they feed as fungi do.",
+     "A trait for swimming fits a start in water.",
+     "Right: most groups lost the flagellum later, on land."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-5",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more radioactivity is in the needles with the fungus than without it?",
+   "stimulus": "fungal-groups-partners-s2",
+   "why": {
+    "correct": "$\\frac{210}{5} = 42$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      210,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        210,
+        5
+       ]
+      },
+      "why": "That is the difference. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        210,
+        8
+       ]
+      },
+      "why": "Compare with the box without fungus, 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-6",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third box add to the result?",
+   "stimulus": "fungal-groups-partners-s2",
+   "options": [
+    "It shows that cutting roots harms the seedlings",
+    "It shows that phosphate can pass the mesh alone",
+    "It shows that the hyphae carry the phosphate",
+    "It shows that the fungus makes phosphorus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It rules out that the fungus helped in some other way, for example by making the plant healthier.",
+    "options": [
+     "Hyphae were cut, not roots.",
+     "Then the needles would have more than 8.",
+     "Right: with the same fungus but broken hyphae, almost nothing arrives.",
+     "An element cannot be made by a fungus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-7",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The seedlings are now shaded, so that they make little sugar. What happens to the fungus?",
+   "stimulus": "fungal-groups-partners-s2",
+   "options": [
+    "It grows better, as it has less competition",
+    "It grows less, for lack of sugar",
+    "Nothing, because it lives on the phosphate",
+    "It does photosynthesis itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trade needs both sides.",
+    "options": [
+     "It lives on sugar from the seedling.",
+     "Right: the plant pays for the phosphate with sugar.",
+     "Phosphate is a mineral and gives no energy.",
+     "Fungi have no chloroplasts."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-8",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the species that declined are presumed extinct?",
+   "stimulus": "fungal-groups-partners-s3",
+   "why": {
+    "correct": "$\\frac{90}{501} = 0.18$, or 18%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      501
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          501,
+          90
+         ]
+        },
+        501
+       ]
+      },
+      "why": "That is the share that still exists."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-9",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The fungus grows in the skin of frogs. Why can a skin disease kill them?",
+   "stimulus": "fungal-groups-partners-s3",
+   "options": [
+    "Frogs feed through their skin",
+    "The fungus eats the bones through the skin",
+    "Frogs without skin color are seen by birds",
+    "Frogs need the skin for water and salts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is a small itch for one animal can be deadly for another.",
+    "options": [
+     "They catch their food with the mouth.",
+     "It stays in the outer layers of the skin.",
+     "That is not how they die in the lab, where no birds are.",
+     "Right, and for oxygen too. When the skin fails, salts in the blood fall and the heart stops."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-10",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure would slow the spread to new continents most?",
+   "stimulus": "fungal-groups-partners-s3",
+   "options": [
+    "Testing animals before they are shipped",
+    "Giving wild frogs antibiotics",
+    "Removing fungi of any kind from the soil",
+    "Keeping frogs out of water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some scientists have questioned the counts for part of the species. That the disease has done great harm is not in dispute.",
+    "options": [
+     "Right: trade carried the fungus between continents.",
+     "A fungus has none of the bacterial parts that these drugs hit.",
+     "That is impossible, and forests would suffer without them.",
+     "Frogs need water, and most lay their eggs in it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-11",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern in the table?",
+   "stimulus": "fungal-groups-partners-s4",
+   "options": [
+    "More gas goes with more species",
+    "The number of species is the same everywhere",
+    "Less gas goes with more species",
+    "Species numbers rise and then fall with distance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pattern fits harm by the gas. It is a comparison and not yet an experiment.",
+    "options": [
+     "The row at 1 km has the most gas and the fewest species.",
+     "It goes from 1 to 21.",
+     "Right: over all five rows.",
+     "They rise at every step."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-12",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are lichens hit harder by dirty air than most plants?",
+   "stimulus": "fungal-groups-partners-s4",
+   "options": [
+    "They have deep roots that reach the dirt",
+    "They take in rain over their whole surface",
+    "They grow faster, so they take in more",
+    "They live on roofs, close to chimneys and smoke"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why people use them to judge the quality of air.",
+    "options": [
+     "Lichens have no roots.",
+     "Right: they have no waxy layer to keep things out, so whatever is in the rain gets in.",
+     "Most grow about a millimeter a year, or a few.",
+     "They live on rock, bark, soil and roofs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-13",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which test would best show that the gas itself is the cause?",
+   "stimulus": "fungal-groups-partners-s4",
+   "options": [
+    "Counting lichens on more roofs",
+    "Counting birds at the same five distances from the smelter",
+    "Asking the owners when the roofs were built",
+    "Moving lichens to the smelter, some in filtered air"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Change one thing, and keep the rest the same.",
+    "options": [
+     "More of the same comparison leaves other causes open.",
+     "That would not say why lichens are missing.",
+     "Useful to know, but it does not test the gas.",
+     "Right: if only those in unfiltered air die, the gas is the likely cause."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-14",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A round lichen on a gravestone grows outward by 0.6 mm a year on each side. It is now 84 mm across. How old is it, in years, if it has grown steadily?",
+   "why": {
+    "correct": "The width grows by $2 \\times 0.6 = 1.2$ mm a year: $\\frac{84}{1.2} = 70$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        0.6
+       ]
+      },
+      "why": "It grows on both sides, so the width gains 1.2 mm a year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-15",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a lichen, who does what? Select all that apply.",
+   "options": [
+    "The fungus does photosynthesis",
+    "The alga or cyanobacterium makes sugar",
+    "The alga makes the root",
+    "The fungus gives a home that holds water"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Together they live where neither would manage alone, such as on bare rock.",
+    "options": [
+     "Not right: it has no chloroplasts.",
+     "Right: this feeds both.",
+     "Not right: a lichen has none.",
+     "Right: it also takes up minerals and shields from strong light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-16",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which way do the two main kinds of mycorrhiza differ?",
+   "options": [
+    "One is with the roots of trees, and the other is with animals",
+    "One gives sugar to the plant, and the other takes it",
+    "One grows into root cells, and the other stays between them",
+    "One is a fungus, and the other is a bacterium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ecto- means outside.",
+    "options": [
+     "Both are with plants.",
+     "In both, sugar goes from plant to fungus.",
+     "Right: arbuscular hyphae pass the cell walls, and ectomycorrhizal hyphae do not.",
+     "Both partners of roots here are fungi."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-17",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each use or harm.",
+   "why": {
+    "correct": "Fungi feed us, and they feed on us and on our crops."
+   },
+   "specific": {
+    "frame": "Bread rises because yeast gives off ___. Athlete’s foot is a ___. Rust on wheat is caused by a ___.",
+    "slots": {
+     "a": {
+      "label": "Bread",
+      "options": [
+       "CO<sub>2</sub>",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Yeast makes no oxygen. Bread rises by fermentation and respiration."
+      }
+     },
+     "b": {
+      "label": "Athlete’s foot",
+      "options": [
+       "mycosis",
+       "mycorrhiza"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a partnership with roots."
+      }
+     },
+     "c": {
+      "label": "Wheat rust",
+      "options": [
+       "basidiomycete",
+       "chytrid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those have swimming spores."
+      }
+     }
+    },
+    "model": "Yeast gives off CO<sub>2</sub>. Athlete’s foot is a mycosis. Wheat rust is caused by a basidiomycete."
+   }
+  },
+  {
+   "id": "gbi-fungal-groups-partners-18",
+   "unit": "protists-fungi",
+   "topic": "fungal-groups-partners",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All fungi on Earth disappear. What would follow within some years? Select all that apply.",
+   "options": [
+    "Dead wood would pile up in forests",
+    "Most plants would grow better, with no fungi at their roots",
+    "Bread and beer would be made with green algae in place of yeast",
+    "Grain would vanish, because wheat is a fungus"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Fungi do quiet work that few others can do.",
+    "options": [
+     "Right: few other organisms break down lignin.",
+     "Not right: most plants would lose the partners that bring them phosphate.",
+     "Not right: algae do not ferment dough the way yeast does.",
+     "Not right: wheat is a plant, and it would lose some of its diseases."
+    ]
+   }
+  }
+ ]
+}
