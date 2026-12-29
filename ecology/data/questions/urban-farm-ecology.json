@@ -1,0 +1,776 @@
+{
+ "stimuli": {
+  "urban-farm-ecology-s1": {
+   "kind": "quantitative",
+   "title": "From downtown to the farms",
+   "text": "On a calm summer night, sensors record the air temperature along a road that leads out of a city.",
+   "invented": true,
+   "table": {
+    "caption": "A road out of town (invented data for practice)",
+    "cols": [
+     "Distance from the center (km)",
+     "Impervious surface (%)",
+     "Temperature at 2 a.m. (°C)"
+    ],
+    "rows": [
+     [
+      "0",
+      "85",
+      "24.5"
+     ],
+     [
+      "4",
+      "60",
+      "23.1"
+     ],
+     [
+      "8",
+      "40",
+      "21.9"
+     ],
+     [
+      "12",
+      "20",
+      "20.7"
+     ],
+     [
+      "20",
+      "3",
+      "19.7"
+     ]
+    ]
+   }
+  },
+  "urban-farm-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Rain on two hectares",
+   "text": "A storm brings 50 mm of rain. The table gives the share that runs off over the surface.",
+   "invented": true,
+   "table": {
+    "caption": "Where the rain goes (invented data for practice)",
+    "cols": [
+     "Land cover on 2 ha",
+     "Share that runs off"
+    ],
+    "rows": [
+     [
+      "Oak wood",
+      "0.08"
+     ],
+     [
+      "Lawns and houses",
+      "0.30"
+     ],
+     [
+      "Shopping center",
+      "0.60"
+     ]
+    ]
+   }
+  },
+  "urban-farm-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Two cities, two countrysides",
+   "text": "Breeding birds are listed in the centers of two cities 900 km apart, and in the countryside near each.",
+   "invented": true,
+   "table": {
+    "caption": "Birds here and there (invented data for practice)",
+    "cols": [
+     "Pair of places",
+     "Species in the first",
+     "Species in the second",
+     "Species in both"
+    ],
+    "rows": [
+     [
+      "City centers",
+      "20",
+      "18",
+      "14"
+     ],
+     [
+      "Countrysides",
+      "60",
+      "55",
+      "23"
+     ]
+    ]
+   }
+  },
+  "urban-farm-ecology-s4": {
+   "kind": "quantitative",
+   "title": "To spray or not to spray",
+   "text": "A soybean grower checks the plants each week. Advisers say that treatment pays off from 250 aphids per plant. The aphids now double every 4 days.",
+   "invented": true,
+   "table": {
+    "caption": "Checks in one field (invented data for practice)",
+    "cols": [
+     "Day",
+     "Aphids per plant",
+     "Lady beetles per plant"
+    ],
+    "rows": [
+     [
+      "0",
+      "30",
+      "0.1"
+     ],
+     [
+      "4",
+      "60",
+      "0.4"
+     ],
+     [
+      "8",
+      "120",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "urban-farm-ecology-s5": {
+   "kind": "quantitative",
+   "title": "Food and birds on 200 hectares",
+   "text": "A valley of 200 ha has to supply 1,000 tons of grain a year. Plan 1: farm half of it at 10 tons per ha and leave the other half as forest. Plan 2: farm all of it gently at 5 tons per ha.",
+   "invented": true,
+   "table": {
+    "caption": "Two birds in three habitats (invented data for practice)",
+    "cols": [
+     "Bird pairs per ha",
+     "Forest",
+     "Intensive field",
+     "Gentle field"
+    ],
+    "rows": [
+     [
+      "Forest thrush",
+      "4",
+      "0",
+      "1"
+     ],
+     [
+      "Field lark",
+      "0",
+      "0.2",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-urban-farm-ecology-1",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature sets an agroecosystem apart from a prairie?",
+   "options": [
+    "It has no food web",
+    "It gets its energy from sunlight alone",
+    "People carry off much of what grows",
+    "It has no decomposers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ecology applies to a wheat field as it does to a forest. The inputs and outputs differ.",
+    "options": [
+     "Crops, insects, spiders and soil life form a food web.",
+     "It also uses fuel, fertilizer and work.",
+     "Right: the harvest carries nutrients away, so they have to be put back.",
+     "Farm soil is full of them."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-2",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How strong is the urban heat island, measured from the center to the last station?",
+   "stimulus": "urban-farm-ecology-s1",
+   "why": {
+    "correct": "$24.5 - 19.7 = 4.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24.5,
+      19.7
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 24.5,
+      "why": "That is the temperature downtown. Compare it with the country."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-3",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many °C does the temperature rise for each 10 percentage points of impervious surface, from the last station to the center? Write the setup, then give the number.",
+   "stimulus": "urban-farm-ecology-s1",
+   "why": {
+    "correct": "$\\frac{4.8}{82} \\times 10 = 0.59$ °C for each 10 points."
+   },
+   "setup": {
+    "answer": "(24.5 - 19.7) / (85 - 3) * 10",
+    "mistakes": [
+     {
+      "expr": "(24.5 - 19.7) / 85 * 10",
+      "why": "The share changes from 3 to 85, which is 82 points."
+     },
+     {
+      "expr": "(24.5 - 19.7) / 20 * 10",
+      "why": "That is the change per 10 km."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         4.8,
+         82
+        ]
+       },
+       10
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "unit": "°C",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-4",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the city still warm at 2 a.m.?",
+   "stimulus": "urban-farm-ecology-s1",
+   "options": [
+    "The sun heats downtown later than the farms",
+    "Stone gives off heat stored in the day",
+    "Cities lie closer to the equator than farms",
+    "Street lamps give off most of the heat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "According to the U.S. Environmental Protection Agency, cities are about 1 to 7 °F warmer by day and 2 to 5 °F warmer at night than the land around them.",
+    "options": [
+     "The sun has been down for hours.",
+     "Right: and few plants are there to cool the air by evaporation.",
+     "All stations are within 20 km.",
+     "Waste heat adds something. The stored heat of the day is larger here."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-5",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cubic meters run off from the shopping center? (2 ha = 20,000 m², 50 mm = 0.050 m)",
+   "stimulus": "urban-farm-ecology-s2",
+   "why": {
+    "correct": "Rain: $20{,}000 \\times 0.050 = 1{,}000$ m³. Runoff: $0.60 \\times 1{,}000 = 600$ m³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20000,
+      0.05,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "m^3",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is all the rain. 60% of it runs off."
+     },
+     {
+      "value": 600000,
+      "why": "50 mm is 0.050 m, not 50 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-6",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much runs off from the shopping center as from the oak wood?",
+   "stimulus": "urban-farm-ecology-s2",
+   "why": {
+    "correct": "$\\frac{0.60}{0.08} = 7.5$ times as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      0.08
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.52,
+      "why": "That is the difference in shares. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-7",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A stream valley is built over with roofs and parking lots. What change do you expect in the stream?",
+   "stimulus": "urban-farm-ecology-s2",
+   "options": [
+    "Higher peaks after rain and lower flow in dry weeks",
+    "A steadier flow through the year",
+    "Colder water in summer",
+    "More kinds of stream insects, since more water arrives"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many studies find damage to streams from about 10% impervious surface on. Some find it earlier.",
+    "options": [
+     "Right: less water soaks in, so less feeds the stream later.",
+     "Soil that stores water makes a flow steady. It is now covered.",
+     "Hot pavement warms the runoff.",
+     "Floods, warm water and pollution remove sensitive ones."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-8",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Jaccard similarity of the two city centers?",
+   "stimulus": "urban-farm-ecology-s3",
+   "why": {
+    "correct": "Species in at least one place: $20 + 18 - 14 = 24$. $\\frac{14}{24} = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "jaccard",
+     "args": [
+      14,
+      20,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        38
+       ]
+      },
+      "why": "Shared species were counted twice in 38. Subtract the 14 once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-9",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "And of the two countrysides?",
+   "stimulus": "urban-farm-ecology-s3",
+   "why": {
+    "correct": "$60 + 55 - 23 = 92$. $\\frac{23}{92} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "jaccard",
+     "args": [
+      23,
+      60,
+      55
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        115
+       ]
+      },
+      "why": "Subtract the shared species once: 115 − 23 = 92."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-10",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is this pattern called, and what causes it?",
+   "stimulus": "urban-farm-ecology-s3",
+   "options": [
+    "Rescue effect: birds fly from city to city and settle",
+    "Local adaptation: each city makes its own birds",
+    "Vicariance: the countryside was split by roads and towns",
+    "Biotic homogenization: a few species suit most towns"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A study of 147 cities found four bird species in more than 80% of the cities with bird data (Aronson and others, 2014).",
+    "options": [
+     "Movement between cities 900 km apart is not the cause.",
+     "Then the two cities would differ more.",
+     "It is the cities that are alike.",
+     "Right: pigeons, sparrows and others live in cities around the world."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-11",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the doubling goes on, how many days after day 8 will the count reach 250?",
+   "stimulus": "urban-farm-ecology-s4",
+   "why": {
+    "correct": "$120 \\times 2^{t/4} = 250$, so $t = 4 \\times \\frac{\\ln(250/120)}{\\ln 2} = 4.2$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            250,
+            120
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Two doublings give 480. One doubling already gives 240."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-12",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would integrated pest management advise on day 8?",
+   "stimulus": "urban-farm-ecology-s4",
+   "options": [
+    "Spray now, to be on the safe side",
+    "Stop the weekly checks, since the number is below 250",
+    "Check again soon, since the beetles are increasing",
+    "Spray each week from now on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The method does not rule out pesticides. It asks whether they are needed.",
+    "options": [
+     "That kills the beetles too, and the number is below 250.",
+     "It could pass 250 within days.",
+     "Right: they may stop the aphids. If not, there is still time.",
+     "Regular spraying without need speeds up resistance."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-13",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A neighbor sprays early with a broad insecticide. Aphids drop to 5 per plant, and three weeks later they are at 900. What is the likely reason?",
+   "stimulus": "urban-farm-ecology-s4",
+   "options": [
+    "The insecticide feeds the aphids",
+    "Their enemies died too and came back more slowly",
+    "Aphids need three weeks to be affected",
+    "The plants made more aphids in place of the dead ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The Volterra principle predicts this: killing predator and prey alike tends to favor the prey.",
+    "options": [
+     "It kills most of them at first.",
+     "Right: aphids breed faster than beetles.",
+     "They dropped at once.",
+     "Aphids come from aphids."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-14",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pairs of the forest thrush live in the valley under plan 1?",
+   "stimulus": "urban-farm-ecology-s5",
+   "why": {
+    "correct": "100 ha of forest hold $100 \\times 4 = 400$ pairs, and the intensive fields none. Under plan 2 there are $200 \\times 1 = 200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "pairs",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "Just half of the valley is forest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-15",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pairs of the field lark live there under plan 2?",
+   "stimulus": "urban-farm-ecology-s5",
+   "why": {
+    "correct": "$200 \\times 1.5 = 300$ pairs. Under plan 1 there are $100 \\times 0.2 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "pairs",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Under plan 2 all 200 ha are farmed gently."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-16",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the numbers say about land sparing (plan 1) and land sharing (plan 2)?",
+   "stimulus": "urban-farm-ecology-s5",
+   "options": [
+    "Sharing is better, since both birds live on gentle fields",
+    "Sparing is better, since forest holds more birds",
+    "The plans are equal, since both give 1,000 tons",
+    "It depends on the species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In studies from Ghana and northern India, most bird and tree species would do better with sparing (Phalan and others, 2011), provided that the spared land is really protected. Elsewhere the answer can differ.",
+    "options": [
+     "The thrush has half as many pairs there as under plan 1.",
+     "The lark all but vanishes under plan 1.",
+     "They are equal in grain, not in birds.",
+     "Right: the thrush gains from sparing, the lark from sharing."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-17",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grower plants corn after corn in the same field each year, and the larvae of a beetle damage the roots more and more. The beetle lays its eggs in corn fields in late summer. Which steps use the biology of the beetle against it? Select all that apply.",
+   "options": [
+    "Planting soybeans there next year",
+    "Adding more fertilizer to the corn",
+    "Planting the corn rows closer together",
+    "Harvesting the corn some days earlier"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "In parts of the Midwest some beetles have since evolved to lay eggs in soybean fields too. Even rotation selects.",
+    "options": [
+     "Right: the larvae hatch among roots they do not eat and starve.",
+     "It may help the corn but leaves the beetle its food.",
+     "That gives the larvae more roots in reach.",
+     "The eggs lie in the soil by then."
+    ]
+   }
+  },
+  {
+   "id": "eco-urban-farm-ecology-18",
+   "unit": "biogeography-landscapes",
+   "topic": "urban-farm-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Yunnan, rows of blast-prone rice were planted among resistant rice. Complete the statement.",
+   "why": {
+    "correct": "Density matters for the spread of a disease, among plants as among animals."
+   },
+   "specific": {
+    "frame": "Plants of the prone kind stand ___, so fewer spores land on them. Such a mixture is a ___ rather than a uniform field. Less disease allowed farmers to use less ___.",
+    "slots": {
+     "a": {
+      "label": "Distance",
+      "options": [
+       "farther from each other",
+       "closer to each other"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rows of the other rice lie between them."
+      }
+     },
+     "b": {
+      "label": "Kind of planting",
+      "options": [
+       "mixed planting",
+       "monoculture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one variety alone."
+      }
+     },
+     "c": {
+      "label": "Input",
+      "options": [
+       "fungicide",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blast is a fungal disease, not a drought."
+      }
+     }
+    },
+    "model": "Plants of the prone kind stand farther from each other, so fewer spores land on them. Such a mixture is a mixed planting rather than a uniform field. Less disease allowed farmers to use less fungicide."
+   }
+  }
+ ]
+}
