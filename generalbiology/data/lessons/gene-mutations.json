@@ -1,0 +1,72 @@
+{
+ "topic": "gene-mutations",
+ "hook": "In 1929 a grower in Texas saw something odd in an orchard of pink grapefruit. One branch of one tree had fruit that was deep red. Nobody had planned it. A change in the DNA of a single bud cell had been copied into each cell of that branch. Cuttings from it gave the world a new fruit.",
+ "prereq": [
+  {
+   "q": "What does UAA in the reading frame tell a ribosome?",
+   "options": [
+    "Stop",
+    "Start",
+    "Add lysine"
+   ],
+   "correct": 0,
+   "why": "UAA is one of the three stop codons.",
+   "review": "central-dogma-code"
+  },
+  {
+   "q": "An exon of 90 bases is skipped. Is the reading frame kept?",
+   "options": [
+    "Yes, because 90 can be divided by 3",
+    "No, because bases are missing",
+    "No, because 90 is an even number"
+   ],
+   "correct": 0,
+   "why": "Thirty whole codons are gone, and the rest is read as before.",
+   "review": "rna-splicing-processing"
+  }
+ ],
+ "figure": {
+  "figure": "gene-mutations-kinds",
+  "caption": "The changed base has a red background. The red mark shows where a base was lost."
+ },
+ "chain": [
+  {
+   "cause": "A copying error or damage changes a base",
+   "effect": "if it is not repaired, the change is permanent"
+  },
+  {
+   "cause": "The changed gene is copied into mRNA",
+   "effect": "one codon, or all codons from there on, are different"
+  },
+  {
+   "cause": "The ribosome reads the new codons",
+   "effect": "the protein may be the same, changed or cut short"
+  },
+  {
+   "cause": "The cell divides",
+   "effect": "its daughter cells carry the mutation too"
+  }
+ ],
+ "ideas": [
+  "<b>Silent:</b> same amino acid. <b>Missense:</b> another one. <b>Nonsense:</b> stop.",
+  "Bases lost or gained: divide by 3. A remainder means a <b>frameshift</b>.",
+  "A frameshift near the start of a gene does more harm than one near the end.",
+  "<b>Somatic</b> mutations stay in one body. <b>Germline</b> mutations can be passed on.",
+  "Mutations are random: they do not arise because they would help."
+ ],
+ "misconception": {
+  "wrong": "Mutations are always harmful.",
+  "right": "Most have little or no effect. Some do harm, and a few help. All alleles, including the useful ones, began as mutations."
+ },
+ "check": [
+  "gbi-gene-mutations-1",
+  "gbi-gene-mutations-2",
+  "gbi-gene-mutations-3",
+  "gbi-gene-mutations-6",
+  "gbi-gene-mutations-7",
+  "gbi-gene-mutations-10",
+  "gbi-gene-mutations-13",
+  "gbi-gene-mutations-15"
+ ],
+ "summary": "A mutation is a lasting change in DNA. Replacing one base can leave the protein as it was, change one amino acid, or cut the protein short. Adding or losing bases shifts the reading frame unless the number can be divided by three. Mutations come from copying errors and from mutagens. Only those in the germline can reach the next generation."
+}

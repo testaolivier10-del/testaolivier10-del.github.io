@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "gene-mutations-s1": {
+   "kind": "visual",
+   "title": "Four mutants of a tiny gene",
+   "text": "A bee gene codes for a chain of five amino acids. Its mRNA from start codon to stop codon is<br><b>5′-AUG GAA UGG CUU CAC UAA-3′</b><br>Four mutants each have one change. Use the codon table.<br>Mutant 1: GAA becomes GAG. Mutant 2: UGG becomes UGA. Mutant 3: CUU becomes CCU. Mutant 4: the first G of GAA is lost.",
+   "invented": true,
+   "figure": "central-dogma-code-table"
+  },
+  "gene-mutations-s2": {
+   "kind": "quantitative",
+   "title": "New mutations in families from Iceland",
+   "text": "Researchers compared the DNA of 1,548 children with that of their parents. They looked for bases that differ from both parents, so-called new mutations.",
+   "source": "Jónsson and others, Nature, 2017",
+   "table": {
+    "caption": "New mutations and the age of the parents",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Children",
+      "1,548"
+     ],
+     [
+      "New mutations found, in total",
+      "108,778"
+     ],
+     [
+      "Extra new mutations for each year of the father’s age",
+      "1.51"
+     ],
+     [
+      "Extra new mutations for each year of the mother’s age",
+      "0.37"
+     ]
+    ]
+   }
+  },
+  "gene-mutations-s3": {
+   "kind": "quantitative",
+   "title": "Sun, film and yeast",
+   "text": "Pale yeast cells are spread on plates and left in the sun for the same time. A red colony shows that one certain gene no longer works. Windows of ordinary glass block part of the ultraviolet light, and the special film blocks nearly all of it.",
+   "invented": true,
+   "table": {
+    "caption": "Mutants after an hour of sun (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Red colonies per million survivors"
+    ],
+    "rows": [
+     [
+      "Kept in the dark",
+      "2"
+     ],
+     [
+      "Sun, no cover",
+      "42"
+     ],
+     [
+      "Sun, under glass",
+      "14"
+     ],
+     [
+      "Sun, under the film",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-gene-mutations-1",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A base in a gene changes, and a codon for an amino acid becomes a stop codon. What is this called?",
+   "options": [
+    "A silent mutation",
+    "A missense mutation",
+    "A nonsense mutation",
+    "A frameshift mutation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Missense: a wrong word. Nonsense: the sentence breaks off.",
+    "options": [
+     "In that case the protein stays the same.",
+     "Missense means that another amino acid takes the place of the first.",
+     "Right: the ribosome stops early, and the protein is cut short.",
+     "No base was added or lost, so the reading frame is the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-2",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which mutant makes the same protein as before?",
+   "stimulus": "gene-mutations-s1",
+   "options": [
+    "Mutant 1",
+    "Mutant 2",
+    "Mutant 3",
+    "Mutant 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look up both codons. The third base often makes no difference.",
+    "options": [
+     "Right: GAA and GAG both stand for glutamic acid. The mutation is silent.",
+     "UGA is a stop codon.",
+     "CUU is leucine, and CCU is proline.",
+     "One base is missing, so each codon after the start is changed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-3",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids does the chain of mutant 2 have?",
+   "stimulus": "gene-mutations-s1",
+   "why": {
+    "correct": "AUG and GAA are read, and then UGA stops translation: Met-Glu, two amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "amino acids",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The third codon is now a stop codon. It adds no amino acid."
+     },
+     {
+      "value": 5,
+      "why": "That is the length before the mutation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-4",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the chain in mutant 4?",
+   "stimulus": "gene-mutations-s1",
+   "options": [
+    "Met-Glu-Trp-Leu-His",
+    "Met-Trp-Leu-His",
+    "Met-Lys-Trp-Leu-His",
+    "Met-Asn-Gly-Phe-Thr"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Write the bases without gaps, take out the lost one, and mark off threes again from AUG.",
+    "options": [
+     "That is the chain before the mutation.",
+     "Just one base is lost, not a whole codon.",
+     "The frame shifts, so the later codons do not stay the same.",
+     "Right: the bases are now read AUG AAU GGC UUC ACU AA. The old stop codon is out of frame."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-5",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mutant 3 has one new amino acid. Why might its protein still fail?",
+   "stimulus": "gene-mutations-s1",
+   "options": [
+    "One new amino acid changes the ones that follow it",
+    "Proline bends the chain and may disturb its fold",
+    "The ribosome skips a codon that has been changed",
+    "The mutant gene is no longer copied into mRNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missense mutation can do nothing, or a little, or ruin the protein. It depends on the two side chains and on their place.",
+    "options": [
+     "The later codons have not changed.",
+     "Right: its side chain is joined to the backbone, so it breaks up helices. Where the change sits also matters.",
+     "CCU is an ordinary codon and has its tRNA.",
+     "The change is in a codon, not in the promoter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-6",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many new mutations did a child have on average?",
+   "stimulus": "gene-mutations-s2",
+   "why": {
+    "correct": "108,778 ÷ 1,548 = 70.3, out of about 6 billion bases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      108778,
+      1548
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "mutations",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1548,
+        108778
+       ]
+      },
+      "why": "That is upside down. Divide mutations by children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-7",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two fathers are 24 and 44 years old. The mothers are the same age. Write the setup for how many more new mutations the second child is expected to have. Then give the number.",
+   "stimulus": "gene-mutations-s2",
+   "why": {
+    "correct": "20 years × 1.51 per year = 30.2 more new mutations."
+   },
+   "setup": {
+    "answer": "(44 - 24) * 1.51",
+    "mistakes": [
+     {
+      "expr": "44 * 1.51",
+      "why": "Use the difference in age, 20 years."
+     },
+     {
+      "expr": "(44 - 24) * 0.37",
+      "why": "That is the value for the mother."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         44,
+         24
+        ]
+       },
+       1.51
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-8",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact best explains why the father’s age counts more?",
+   "stimulus": "gene-mutations-s2",
+   "options": [
+    "Sperm carry more chromosomes than eggs do",
+    "Fathers are exposed to more sunlight than mothers",
+    "Cells that make sperm keep dividing through life",
+    "Sperm cells do not have enzymes that copy DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mutations come from copying errors and from damage. More rounds of copying give more errors.",
+    "options": [
+     "Both have 23.",
+     "Sunlight does not reach the cells that make sperm.",
+     "Right: each round of copying brings a chance of error. Eggs stop dividing before birth.",
+     "Then they could not have been made. The DNA is copied before meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-9",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child has about 70 new mutations. Why do most of them do no harm?",
+   "stimulus": "gene-mutations-s2",
+   "options": [
+    "Most fall outside codons and control regions",
+    "Most are repaired by the child after birth",
+    "Most are lost when the cells of the child divide",
+    "Most are corrected by the DNA of the other parent"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New mutations are normal. Each of us has them. A few do cause disease, and now and then one helps.",
+    "options": [
+     "Right: less than 2% of human DNA codes for protein, and many changes there are silent or mild.",
+     "A change that has been copied looks like ordinary DNA. Repair enzymes do not see it.",
+     "They are copied with the rest and end up in all cells.",
+     "The copy from the other parent may hide a loss, but it does not change the DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-10",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the experiment include plates that were kept in the dark?",
+   "stimulus": "gene-mutations-s3",
+   "options": [
+    "To show that yeast needs light in order to grow",
+    "To show how many mutants appear without any sun",
+    "To make sure that the sun does not kill the cells",
+    "To test whether the film blocks visible light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mutations that arise without an outside cause are called spontaneous. They come mostly from copying errors and chemical damage in the cell.",
+    "options": [
+     "Yeast grows well in the dark, and that is not the question here.",
+     "Right: mutations also arise by themselves. The sun is responsible only for the number above this level.",
+     "The numbers are per million survivors, so deaths are allowed for.",
+     "The plates in the dark had no film."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-11",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the mutations that the sun causes does the film prevent? Take the plates in the dark into account.",
+   "stimulus": "gene-mutations-s3",
+   "why": {
+    "correct": "The sun causes 42 − 2 = 40 without a cover and 4 − 2 = 2 under the film. (40 − 2) ÷ 40 = 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          42,
+          2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          4,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        42,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38,
+        42
+       ]
+      },
+      "why": "Subtract the 2 spontaneous mutants from both numbers first."
+     },
+     {
+      "value": 5,
+      "why": "That is the share that still gets through. The question asks for the share prevented."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-12",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion about the cause of the extra mutants?",
+   "stimulus": "gene-mutations-s3",
+   "options": [
+    "Heat from the sun is the main cause",
+    "Visible light is the main cause",
+    "The yeast chose to become red to protect itself",
+    "Ultraviolet light is the main cause"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ultraviolet light joins neighboring T bases in DNA (from Proofreading, DNA repair and telomeres). If the damage is copied before it is repaired, a wrong base may go in.",
+    "options": [
+     "Glass and film let warmth through, yet mutants dropped.",
+     "The film lets visible light pass, and it prevents nearly all of the effect.",
+     "Mutations do not arise because they would be useful.",
+     "Right: the more of it is blocked, the fewer mutants there are."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-13",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1929 a grower in Texas found a branch with deep red fruit on a tree of pink grapefruit. Where did the mutation happen?",
+   "options": [
+    "In the pollen that reached a flower on the branch",
+    "In one cell of the bud that grew into the branch",
+    "In the seed from which the whole tree grew",
+    "In each red fruit on the branch, one at a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a somatic mutation. Growers copied the branch by joining cuttings to other trees, and it became the Ruby Red grapefruit.",
+    "options": [
+     "Pollen affects the seeds. The rest of the fruit comes from the tree itself.",
+     "Right: all cells of the branch come from that cell, and the rest of the tree does not.",
+     "Then all of its branches would have red fruit.",
+     "The same rare change would have to happen again and again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-14",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene’s coding part is 1,200 bases long, stop codon included. Of the three bases of codon 50, the last is lost, and in the new frame a stop codon turns up as codon 63. How many amino acids does the protein have now, and not 399?",
+   "why": {
+    "correct": "Codons 1 to 62 add amino acids, and codon 63 stops: 62 amino acids instead of 399."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      63,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "amino acids",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "Codon 63 is the stop codon. It adds no amino acid."
+     },
+     {
+      "value": 50,
+      "why": "Translation goes on past the lost base, in the new frame, until a stop codon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-15",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in the middle of a coding sequence is likely to do the least harm?",
+   "options": [
+    "The loss of one base",
+    "The gain of two bases",
+    "The loss of three bases next to each other",
+    "The loss of four bases next to each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It can still matter. The most common mutation in people with cystic fibrosis is a loss of three bases, and the missing amino acid keeps the protein from folding well.",
+    "options": [
+     "It shifts the frame.",
+     "It shifts the frame.",
+     "Right: the frame is kept. One amino acid is lost, and sometimes one next to it is changed.",
+     "Four cannot be divided by three, so the frame shifts."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-16",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "This is why sun damage to the skin is not inherited."
+   },
+   "specific": {
+    "frame": "A mutation in a skin cell is ___ and can be passed on to ___. A mutation in a cell that makes eggs is ___ and can be passed on to a child.",
+    "slots": {
+     "a": {
+      "label": "Skin cell",
+      "options": [
+       "somatic",
+       "germline",
+       "silent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Germline cells give rise to eggs and sperm.",
+       "2": "Silent describes the effect on a protein, not the kind of cell."
+      }
+     },
+     "b": {
+      "label": "Passed on to",
+      "options": [
+       "the cells that come from it",
+       "all children of the person",
+       "the other cells of the body"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Children come from eggs and sperm, not from skin.",
+       "2": "DNA is not shared with neighbors. It goes to daughter cells."
+      }
+     },
+     "c": {
+      "label": "Egg line",
+      "options": [
+       "germline",
+       "somatic",
+       "missense"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Somatic means belonging to the body, not to eggs or sperm.",
+       "2": "Missense describes the effect on a protein."
+      }
+     }
+    },
+    "model": "A mutation in a skin cell is somatic and can be passed on to the cells that come from it. A mutation in a cell that makes eggs is germline and can be passed on to a child."
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-17",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about mutations are right? Select all that apply.",
+   "options": [
+    "Some mutations have no effect on the organism",
+    "Mutations appear when an organism needs them",
+    "Mutations are found in people with a disease and not in others",
+    "New alleles come from mutations"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Without mutation there would be no new alleles, and evolution would run out of material.",
+    "options": [
+     "Right: many do nothing that we can measure.",
+     "Not right: they happen at random with respect to need. Useful ones are not more likely to arise.",
+     "Not right: we all carry many.",
+     "Right: each allele began as a change in DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gene-mutations-18",
+   "unit": "gene-to-protein",
+   "topic": "gene-mutations",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation changes one base in a gene. The mRNA has the usual length, but the protein is much shorter. What kind of mutation fits? Select all that apply.",
+   "options": [
+    "A silent mutation in the middle of the gene",
+    "A missense mutation near the start of the gene",
+    "A nonsense mutation in the middle of the gene",
+    "A mutation that turns off the promoter"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Many cells also find and destroy mRNAs with an early stop codon, so in real cells the amount of mRNA is often low too.",
+    "options": [
+     "Not right: the protein would be unchanged.",
+     "Not right: the protein would have its full length.",
+     "Right: the RNA is copied in full, but the ribosome stops early.",
+     "Not right: there would be little mRNA."
+    ]
+   }
+  }
+ ]
+}

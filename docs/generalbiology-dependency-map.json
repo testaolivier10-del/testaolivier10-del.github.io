@@ -7837,6 +7837,95 @@
    ]
   },
   {
+   "id": "gene-mutation",
+   "term": "mutation (change in DNA)",
+   "aliases": [],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "dna"
+   ]
+  },
+  {
+   "id": "point-mutation",
+   "term": "point mutation",
+   "aliases": [
+    "base substitution"
+   ],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "gene-mutation"
+   ]
+  },
+  {
+   "id": "silent-mutation",
+   "term": "silent mutation",
+   "aliases": [],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "point-mutation",
+    "codon"
+   ]
+  },
+  {
+   "id": "missense-mutation",
+   "term": "missense mutation",
+   "aliases": [
+    "missense"
+   ],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "point-mutation",
+    "codon"
+   ]
+  },
+  {
+   "id": "nonsense-mutation",
+   "term": "nonsense mutation",
+   "aliases": [
+    "nonsense"
+   ],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "point-mutation",
+    "stop-codon"
+   ]
+  },
+  {
+   "id": "frameshift-mutation",
+   "term": "frameshift mutation",
+   "aliases": [
+    "frameshift"
+   ],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "reading-frame"
+   ]
+  },
+  {
+   "id": "mutagen",
+   "term": "mutagen",
+   "aliases": [],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "gene-mutation"
+   ]
+  },
+  {
+   "id": "somatic-germline-mutation",
+   "term": "somatic and germline mutations",
+   "aliases": [
+    "somatic mutation",
+    "germline mutation",
+    "somatic",
+    "germline"
+   ],
+   "taughtIn": "gene-mutations",
+   "dependsOn": [
+    "gene-mutation",
+    "gamete"
+   ]
+  },
+  {
    "id": "recombinant-dna",
    "term": "recombinant DNA",
    "aliases": [],
@@ -8080,6 +8169,74 @@
    "taughtIn": "sequencing-genomes",
    "dependsOn": [
     "chromosomal-duplication"
+   ]
+  },
+  {
+   "id": "crispr-cas9",
+   "term": "CRISPR-Cas9",
+   "aliases": [
+    "CRISPR",
+    "Cas9"
+   ],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "bacteriophage",
+    "mismatch-repair"
+   ]
+  },
+  {
+   "id": "guide-rna",
+   "term": "guide RNA",
+   "aliases": [
+    "guide RNAs"
+   ],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "base-pairing",
+    "rna"
+   ]
+  },
+  {
+   "id": "double-strand-break",
+   "term": "double-strand break",
+   "aliases": [
+    "double-strand breaks"
+   ],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "mismatch-repair"
+   ]
+  },
+  {
+   "id": "gene-knockout",
+   "term": "gene knockout",
+   "aliases": [
+    "knockout",
+    "knocked out"
+   ],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "reading-frame"
+   ]
+  },
+  {
+   "id": "gene-therapy",
+   "term": "gene therapy",
+   "aliases": [],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "recombinant-dna"
+   ]
+  },
+  {
+   "id": "germline-editing",
+   "term": "germline editing",
+   "aliases": [
+    "somatic editing"
+   ],
+   "taughtIn": "crispr-gene-editing",
+   "dependsOn": [
+    "gamete"
    ]
   },
   {
@@ -8350,6 +8507,974 @@
    "taughtIn": "taxonomy-reading-trees",
    "dependsOn": [
     "clade"
+   ]
+  },
+  {
+   "id": "shared-ancestral-trait",
+   "term": "shared ancestral trait",
+   "aliases": [
+    "shared ancestral traits",
+    "ancestral trait",
+    "shared ancestral character"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "shared-derived-trait",
+   "term": "shared derived trait",
+   "aliases": [
+    "shared derived traits",
+    "derived trait",
+    "derived traits",
+    "shared derived character",
+    "synapomorphy"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "clade"
+   ]
+  },
+  {
+   "id": "outgroup",
+   "term": "outgroup",
+   "aliases": [
+    "outgroups",
+    "ingroup"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "homoplasy",
+   "term": "homoplasy",
+   "aliases": [
+    "homoplasies"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "maximum-parsimony",
+   "term": "maximum parsimony",
+   "aliases": [
+    "parsimony",
+    "most parsimonious"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "maximum-likelihood",
+   "term": "maximum likelihood",
+   "aliases": [],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "molecular-clock",
+   "term": "molecular clock",
+   "aliases": [
+    "molecular clocks"
+   ],
+   "taughtIn": "building-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "land-plant",
+   "term": "land plant",
+   "aliases": [
+    "embryophyte",
+    "embryophytes"
+   ],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "charophyte",
+   "term": "charophyte",
+   "aliases": [
+    "charophytes"
+   ],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": []
+  },
+  {
+   "id": "alternation-of-generations",
+   "term": "alternation of generations",
+   "aliases": [],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "life-cycle",
+    "meiosis"
+   ]
+  },
+  {
+   "id": "gametophyte",
+   "term": "gametophyte",
+   "aliases": [],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "alternation-of-generations",
+    "haploid"
+   ]
+  },
+  {
+   "id": "sporophyte",
+   "term": "sporophyte",
+   "aliases": [],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "alternation-of-generations",
+    "diploid"
+   ]
+  },
+  {
+   "id": "sporangium",
+   "term": "sporangium",
+   "aliases": [
+    "sporangia"
+   ],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "spore"
+   ]
+  },
+  {
+   "id": "cuticle",
+   "term": "cuticle",
+   "aliases": [
+    "waxy cuticle"
+   ],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "lipid"
+   ]
+  },
+  {
+   "id": "sporopollenin",
+   "term": "sporopollenin",
+   "aliases": [],
+   "taughtIn": "plants-move-to-land",
+   "dependsOn": [
+    "spore"
+   ]
+  },
+  {
+   "id": "bryophyte",
+   "term": "bryophyte",
+   "aliases": [
+    "nonvascular plant"
+   ],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "land-plant"
+   ]
+  },
+  {
+   "id": "rhizoid",
+   "term": "rhizoid",
+   "aliases": [],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "bryophyte"
+   ]
+  },
+  {
+   "id": "archegonium",
+   "term": "archegonium",
+   "aliases": [
+    "archegonia"
+   ],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "gametophyte"
+   ]
+  },
+  {
+   "id": "antheridium",
+   "term": "antheridium",
+   "aliases": [
+    "antheridia"
+   ],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "gametophyte"
+   ]
+  },
+  {
+   "id": "protonema",
+   "term": "protonema",
+   "aliases": [
+    "protonemata"
+   ],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "spore"
+   ]
+  },
+  {
+   "id": "moss-capsule",
+   "term": "moss capsule",
+   "aliases": [],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "sporangium"
+   ]
+  },
+  {
+   "id": "peat-moss",
+   "term": "peat moss",
+   "aliases": [
+    "Sphagnum"
+   ],
+   "taughtIn": "mosses-bryophytes",
+   "dependsOn": [
+    "bryophyte"
+   ]
+  },
+  {
+   "id": "vascular-plant",
+   "term": "vascular plant",
+   "aliases": [
+    "tracheophyte"
+   ],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "land-plant"
+   ]
+  },
+  {
+   "id": "vascular-tissue",
+   "term": "vascular tissue",
+   "aliases": [],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "tissue"
+   ]
+  },
+  {
+   "id": "xylem",
+   "term": "xylem",
+   "aliases": [],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "vascular-tissue",
+    "secondary-cell-wall"
+   ]
+  },
+  {
+   "id": "phloem",
+   "term": "phloem",
+   "aliases": [],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "vascular-tissue"
+   ]
+  },
+  {
+   "id": "lycophyte",
+   "term": "lycophyte",
+   "aliases": [
+    "club moss",
+    "club mosses",
+    "spikemoss"
+   ],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "vascular-plant"
+   ]
+  },
+  {
+   "id": "monilophyte",
+   "term": "monilophyte",
+   "aliases": [
+    "horsetail",
+    "whisk fern"
+   ],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "vascular-plant"
+   ]
+  },
+  {
+   "id": "sorus",
+   "term": "sorus",
+   "aliases": [
+    "sori"
+   ],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "sporangium"
+   ]
+  },
+  {
+   "id": "megaphyll",
+   "term": "megaphyll",
+   "aliases": [
+    "microphyll"
+   ],
+   "taughtIn": "ferns-seedless-vascular",
+   "dependsOn": [
+    "vascular-tissue"
+   ]
+  },
+  {
+   "id": "seed-plant",
+   "term": "seed plant (group)",
+   "aliases": [],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "vascular-plant"
+   ]
+  },
+  {
+   "id": "heterospory",
+   "term": "heterospory",
+   "aliases": [
+    "heterosporous",
+    "microspore",
+    "megaspore"
+   ],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "spore"
+   ]
+  },
+  {
+   "id": "ovule",
+   "term": "ovule",
+   "aliases": [],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "heterospory"
+   ]
+  },
+  {
+   "id": "pollen-grain",
+   "term": "pollen grain (structure)",
+   "aliases": [],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "heterospory"
+   ]
+  },
+  {
+   "id": "pollen-tube",
+   "term": "pollen tube (structure)",
+   "aliases": [],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "pollen-grain"
+   ]
+  },
+  {
+   "id": "plant-seed",
+   "term": "seed (plant structure)",
+   "aliases": [
+    "seed coat"
+   ],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "ovule"
+   ]
+  },
+  {
+   "id": "gymnosperm",
+   "term": "gymnosperm",
+   "aliases": [],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "seed-plant"
+   ]
+  },
+  {
+   "id": "conifer",
+   "term": "conifer (group)",
+   "aliases": [
+    "cycad",
+    "gnetophyte"
+   ],
+   "taughtIn": "gymnosperms-seeds",
+   "dependsOn": [
+    "gymnosperm"
+   ]
+  },
+  {
+   "id": "angiosperm",
+   "term": "angiosperm",
+   "aliases": [
+    "flowering plant (group)"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "seed-plant"
+   ]
+  },
+  {
+   "id": "carpel",
+   "term": "carpel",
+   "aliases": [],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "ovule"
+   ]
+  },
+  {
+   "id": "ovary-flower",
+   "term": "ovary",
+   "aliases": [
+    "ovaries"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "carpel"
+   ]
+  },
+  {
+   "id": "cotyledon",
+   "term": "cotyledon",
+   "aliases": [
+    "seed leaf"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "plant-seed"
+   ]
+  },
+  {
+   "id": "monocot",
+   "term": "monocot",
+   "aliases": [
+    "monocotyledon"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "angiosperm",
+    "cotyledon"
+   ]
+  },
+  {
+   "id": "eudicot",
+   "term": "eudicot",
+   "aliases": [
+    "dicot",
+    "dicotyledon"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "angiosperm",
+    "cotyledon"
+   ]
+  },
+  {
+   "id": "magnoliid",
+   "term": "magnoliid",
+   "aliases": [
+    "basal angiosperm"
+   ],
+   "taughtIn": "angiosperms",
+   "dependsOn": [
+    "angiosperm"
+   ]
+  },
+  {
+   "id": "shoot-system",
+   "term": "shoot system",
+   "aliases": [
+    "root system"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "organ-system"
+   ]
+  },
+  {
+   "id": "stem-node",
+   "term": "node (stem)",
+   "aliases": [
+    "internode",
+    "axillary bud"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "shoot-system"
+   ]
+  },
+  {
+   "id": "taproot",
+   "term": "taproot",
+   "aliases": [
+    "fibrous root"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "shoot-system"
+   ]
+  },
+  {
+   "id": "dermal-tissue",
+   "term": "dermal tissue",
+   "aliases": [
+    "epidermis"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "tissue"
+   ]
+  },
+  {
+   "id": "ground-tissue",
+   "term": "ground tissue",
+   "aliases": [
+    "pith"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "tissue"
+   ]
+  },
+  {
+   "id": "vascular-bundle",
+   "term": "vascular bundle",
+   "aliases": [],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "vascular-tissue"
+   ]
+  },
+  {
+   "id": "parenchyma",
+   "term": "parenchyma",
+   "aliases": [
+    "collenchyma",
+    "sclerenchyma"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "ground-tissue"
+   ]
+  },
+  {
+   "id": "mesophyll",
+   "term": "mesophyll (leaf)",
+   "aliases": [
+    "palisade mesophyll",
+    "spongy mesophyll"
+   ],
+   "taughtIn": "plant-organs-tissues",
+   "dependsOn": [
+    "ground-tissue"
+   ]
+  },
+  {
+   "id": "meristem",
+   "term": "meristem",
+   "aliases": [
+    "apical meristem",
+    "lateral meristem"
+   ],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "primary-growth",
+   "term": "primary growth",
+   "aliases": [],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "meristem"
+   ]
+  },
+  {
+   "id": "root-cap",
+   "term": "root cap",
+   "aliases": [],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "meristem"
+   ]
+  },
+  {
+   "id": "pericycle",
+   "term": "pericycle",
+   "aliases": [
+    "lateral root"
+   ],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "vascular-tissue"
+   ]
+  },
+  {
+   "id": "secondary-growth",
+   "term": "secondary growth",
+   "aliases": [],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "meristem"
+   ]
+  },
+  {
+   "id": "vascular-cambium",
+   "term": "vascular cambium",
+   "aliases": [],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "secondary-growth"
+   ]
+  },
+  {
+   "id": "cork-cambium",
+   "term": "cork cambium",
+   "aliases": [
+    "periderm"
+   ],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "secondary-growth"
+   ]
+  },
+  {
+   "id": "tree-ring",
+   "term": "growth ring",
+   "aliases": [
+    "tree ring",
+    "annual ring"
+   ],
+   "taughtIn": "meristems-plant-growth",
+   "dependsOn": [
+    "vascular-cambium"
+   ]
+  },
+  {
+   "id": "water-potential",
+   "term": "water potential",
+   "aliases": [],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "osmosis",
+    "free-energy"
+   ]
+  },
+  {
+   "id": "solute-potential",
+   "term": "solute potential",
+   "aliases": [
+    "osmotic potential"
+   ],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "pressure-potential",
+   "term": "pressure potential",
+   "aliases": [],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "water-potential",
+    "turgor-pressure"
+   ]
+  },
+  {
+   "id": "megapascal",
+   "term": "megapascal",
+   "aliases": [
+    "MPa",
+    "megapascals"
+   ],
+   "taughtIn": "water-potential",
+   "dependsOn": []
+  },
+  {
+   "id": "root-hair",
+   "term": "root hair (of a root)",
+   "aliases": [],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "dermal-tissue"
+   ]
+  },
+  {
+   "id": "apoplast",
+   "term": "apoplast",
+   "aliases": [
+    "apoplastic"
+   ],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "cell-wall"
+   ]
+  },
+  {
+   "id": "symplast",
+   "term": "symplast",
+   "aliases": [
+    "symplastic"
+   ],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "plasmodesma"
+   ]
+  },
+  {
+   "id": "casparian-strip",
+   "term": "Casparian strip",
+   "aliases": [
+    "endodermis"
+   ],
+   "taughtIn": "water-potential",
+   "dependsOn": [
+    "apoplast"
+   ]
+  },
+  {
+   "id": "transpiration",
+   "term": "transpiration",
+   "aliases": [
+    "transpire"
+   ],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "stoma"
+   ]
+  },
+  {
+   "id": "cohesion-tension",
+   "term": "cohesion-tension mechanism",
+   "aliases": [
+    "cohesion-tension theory",
+    "cohesion-tension hypothesis"
+   ],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "cohesion",
+    "water-potential"
+   ]
+  },
+  {
+   "id": "tracheid",
+   "term": "tracheid",
+   "aliases": [],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "xylem"
+   ]
+  },
+  {
+   "id": "vessel-element",
+   "term": "vessel element",
+   "aliases": [],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "xylem"
+   ]
+  },
+  {
+   "id": "root-pressure",
+   "term": "root pressure",
+   "aliases": [
+    "guttation"
+   ],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "guard-cell",
+   "term": "guard cell",
+   "aliases": [],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "stoma",
+    "turgor-pressure"
+   ]
+  },
+  {
+   "id": "cavitation",
+   "term": "cavitation",
+   "aliases": [
+    "embolism"
+   ],
+   "taughtIn": "transpiration-stomata",
+   "dependsOn": [
+    "cohesion-tension"
+   ]
+  },
+  {
+   "id": "phloem-sap",
+   "term": "phloem sap",
+   "aliases": [],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "phloem"
+   ]
+  },
+  {
+   "id": "sugar-source",
+   "term": "source (sugar)",
+   "aliases": [
+    "sugar source"
+   ],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "phloem-sap"
+   ]
+  },
+  {
+   "id": "sugar-sink",
+   "term": "sink (sugar)",
+   "aliases": [
+    "sugar sink"
+   ],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "phloem-sap"
+   ]
+  },
+  {
+   "id": "sieve-tube-element",
+   "term": "sieve-tube element",
+   "aliases": [
+    "sieve tube",
+    "sieve plate",
+    "sieve-tube member"
+   ],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "phloem"
+   ]
+  },
+  {
+   "id": "companion-cell",
+   "term": "companion cell",
+   "aliases": [],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "sieve-tube-element"
+   ]
+  },
+  {
+   "id": "phloem-loading",
+   "term": "phloem loading",
+   "aliases": [
+    "phloem unloading"
+   ],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "cotransport",
+    "sugar-source"
+   ]
+  },
+  {
+   "id": "pressure-flow",
+   "term": "pressure flow",
+   "aliases": [
+    "pressure-flow hypothesis",
+    "pressure-flow mechanism",
+    "bulk flow"
+   ],
+   "taughtIn": "phloem-sugar-transport",
+   "dependsOn": [
+    "pressure-potential",
+    "phloem-loading"
+   ]
+  },
+  {
+   "id": "essential-element",
+   "term": "essential element",
+   "aliases": [
+    "essential elements"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": [
+    "element"
+   ]
+  },
+  {
+   "id": "macronutrient",
+   "term": "macronutrient",
+   "aliases": [
+    "micronutrient"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": [
+    "essential-element"
+   ]
+  },
+  {
+   "id": "soil-texture",
+   "term": "soil texture",
+   "aliases": [
+    "loam"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "humus",
+   "term": "humus",
+   "aliases": [],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "cation-exchange",
+   "term": "cation exchange",
+   "aliases": [
+    "cation exchange capacity"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": [
+    "cation"
+   ]
+  },
+  {
+   "id": "leaching",
+   "term": "leaching",
+   "aliases": [
+    "leached"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": [
+    "anion"
+   ]
+  },
+  {
+   "id": "root-nodule",
+   "term": "root nodule",
+   "aliases": [],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "hydroponics",
+   "term": "hydroponics",
+   "aliases": [
+    "hydroponic"
+   ],
+   "taughtIn": "soil-plant-nutrition",
+   "dependsOn": [
+    "essential-element"
    ]
   }
  ],
