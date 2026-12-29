@@ -1,0 +1,76 @@
+{
+ "topic": "flow-cytometry",
+ "hook": "A drop of blood holds a quarter of a million white blood cells. In half a minute a machine can look at a hundred thousand of them, one by one, and tell you how many are helper T cells.",
+ "prereq": [
+  {
+   "q": "What does CD stand for in names such as CD4?",
+   "options": [
+    "Cluster of differentiation",
+    "Cell division",
+    "Cytokine domain"
+   ],
+   "correct": 0,
+   "why": "It is a numbering system for molecules on cells, and many serve as labels.",
+   "review": "lymphocyte-types"
+  },
+  {
+   "q": "What does a fluorophore on an antibody do?",
+   "options": [
+    "It gives off light of one color where the antibody is",
+    "It makes the antibody bind more tightly",
+    "It breaks open the cell"
+   ],
+   "correct": 0,
+   "why": "It shows where the antibody has bound.",
+   "review": "western-blot-immunofluorescence"
+  }
+ ],
+ "figure": {
+  "figure": "flow-cytometry-plots",
+  "caption": "Each dot is one cell. The right plot shows just the cells inside the gate."
+ },
+ "chain": [
+  {
+   "cause": "Cells are stained with antibodies in different colors",
+   "effect": "each cell type carries its own mix of labels"
+  },
+  {
+   "cause": "The cells pass a laser in single file",
+   "effect": "each one scatters light, and its labels shine"
+  },
+  {
+   "cause": "Detectors turn the light into numbers",
+   "effect": "each cell becomes a dot on a plot"
+  },
+  {
+   "cause": "A gate is drawn around a group",
+   "effect": "the next plot shows this group alone"
+  },
+  {
+   "cause": "In a sorter each drop gets a charge",
+   "effect": "the chosen cells are pulled into a tube, alive"
+  }
+ ],
+ "ideas": [
+  "Forward scatter: size. Side scatter: granules. Colors: markers.",
+  "Gates multiply: 30% of 70% of 60%.",
+  "A percentage has a parent. For cells per µL you need a count as well.",
+  "Percent positive: how many cells. Brightness: how much per cell.",
+  "Controls: isotype control for sticking, single labels for spill between colors."
+ ],
+ "misconception": {
+  "wrong": "If 60% of a patient's T cells are CD4 positive, the patient has enough CD4 T cells.",
+  "right": "A share says nothing about the number. With few T cells, 60% can still be far too few."
+ },
+ "check": [
+  "imm-flow-cytometry-1",
+  "imm-flow-cytometry-2",
+  "imm-flow-cytometry-4",
+  "imm-flow-cytometry-5",
+  "imm-flow-cytometry-6",
+  "imm-flow-cytometry-8",
+  "imm-flow-cytometry-9",
+  "imm-flow-cytometry-17"
+ ],
+ "summary": "In flow cytometry cells carrying labeled antibodies pass a laser one at a time. Forward scatter gives size, side scatter gives granules, and colors give markers. Plots and gates lead from all cells to one kind, and the shares are multiplied along the way. A cell sorter goes on to separate the living cells. Good controls and the right parent population decide whether the numbers mean anything."
+}

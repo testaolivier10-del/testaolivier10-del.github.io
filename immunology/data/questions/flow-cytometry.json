@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "flow-cytometry-s1": {
+   "kind": "quantitative",
+   "title": "Step by step to one cell type",
+   "text": "A drop of blood is stained and its red blood cells are removed. The cytometer records 50,000 cells. Each gate is drawn on the cells of the row above it, except for the last row, which starts from the CD3 positive cells too. The blood holds 2,000 lymphocytes per µL.",
+   "invented": true,
+   "table": {
+    "caption": "Gates on one blood sample (invented data for practice)",
+    "cols": [
+     "Gate",
+     "Share of its parent gate (%)"
+    ],
+    "rows": [
+     [
+      "lymphocytes (of all recorded cells)",
+      "30"
+     ],
+     [
+      "CD3 positive (of lymphocytes)",
+      "70"
+     ],
+     [
+      "CD4 positive (of CD3 positive)",
+      "60"
+     ],
+     [
+      "CD8 positive (of CD3 positive)",
+      "35"
+     ]
+    ]
+   }
+  },
+  "flow-cytometry-s2": {
+   "kind": "visual",
+   "title": "Four corners",
+   "text": "Lymphocytes from healthy blood are stained for CD3 and for CD19. The plot shows one dot per cell. The lines divide it into four corners, and the numbers give the percentage of lymphocytes in each.",
+   "invented": true,
+   "figure": "flow-cytometry-plots"
+  },
+  "flow-cytometry-s3": {
+   "kind": "quantitative",
+   "title": "Which cells are positive?",
+   "text": "T cells are rested or activated for a day and stained for the marker CD69. A cell counts as positive above the brightness that 99% of the isotype control cells stay under.",
+   "invented": true,
+   "table": {
+    "caption": "CD69 on T cells (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Median brightness",
+     "Cells above the limit (%)"
+    ],
+    "rows": [
+     [
+      "resting, isotype control",
+      "12",
+      "1"
+     ],
+     [
+      "resting, anti-CD69",
+      "15",
+      "3"
+     ],
+     [
+      "activated, isotype control",
+      "20",
+      "1"
+     ],
+     [
+      "activated, anti-CD69",
+      "420",
+      "68"
+     ]
+    ]
+   }
+  },
+  "flow-cytometry-s4": {
+   "kind": "quantitative",
+   "title": "Pure, but at what price?",
+   "text": "A lab wants a rare cell type that makes up 4% of 50 million spleen cells. It compares a cell sorter with a column that holds cells tagged with magnetic beads.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to collect one cell type (invented data for practice)",
+    "cols": [
+     "Method",
+     "Cells collected (millions)",
+     "Right cells among them (%)",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Cell sorter",
+      "1.5",
+      "98",
+      "about 80 minutes"
+     ],
+     [
+      "Magnetic column",
+      "2.0",
+      "85",
+      "30 minutes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-flow-cytometry-1",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a flow cytometer measure?",
+   "options": [
+    "Light from single cells, one after another",
+    "The size of the proteins inside the cells",
+    "The average light of a whole tube of cells",
+    "The place of a protein within a cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The strength of the method is numbers: thousands of cells per second, each with its own values.",
+    "options": [
+     "Right: scattered light and the light of the labels, for each cell.",
+     "A western blot does that.",
+     "That would hide a group of rare cells. Cells are measured one at a time here.",
+     "A microscope does that. The cytometer gives one brightness per cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-2",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of all recorded cells are CD4 T cells?",
+   "stimulus": "flow-cytometry-s1",
+   "why": {
+    "correct": "$0.30 \\times 0.70 \\times 0.60 = 0.126$, or 12.6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ofParent",
+     "args": [
+      30,
+      70,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is their share of the CD3 positive cells. Multiply through the gates above."
+     },
+     {
+      "from": {
+       "fn": "ofParent",
+       "args": [
+        70,
+        60
+       ]
+      },
+      "why": "That is their share of the lymphocytes. The first gate is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-3",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 50,000 recorded cells are CD8 T cells?",
+   "stimulus": "flow-cytometry-s1",
+   "why": {
+    "correct": "$50{,}000 \\times 0.30 \\times 0.70 \\times 0.35 = 3{,}675$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50000,
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        {
+         "fn": "mul",
+         "args": [
+          0.7,
+          0.35
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.35
+       ]
+      },
+      "why": "You took 35% of all cells. It is 35% of the CD3 positive cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-4",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many CD4 T cells are there per µL of blood?",
+   "stimulus": "flow-cytometry-s1",
+   "why": {
+    "correct": "Start from the lymphocytes: $2{,}000 \\times 0.70 \\times 0.60 = 840$ per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          {
+           "fn": "mul",
+           "args": [
+            0.7,
+            0.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The 2,000 are lymphocytes already, so the 30% must be left out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-5",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another patient CD4 cells are 60% of the T cells as well, but there are 300 lymphocytes per µL. What does this show?",
+   "stimulus": "flow-cytometry-s1",
+   "options": [
+    "The two patients have the same number of CD4 cells",
+    "A normal percentage can hide a low number",
+    "The CD4 cells of the patient carry less CD4",
+    "The cytometer has missed most of the CD4 cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A percentage always has a parent. Ask \"percent of what?\"",
+    "options": [
+     "They have the same share, of very different totals.",
+     "Right: with the same CD3 share this gives 126 per µL, far below the usual 500 to 1,500.",
+     "The table counts cells, not CD4 per cell.",
+     "It records shares correctly. The total is low."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-6",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cells are in the corner with CD19 but no CD3?",
+   "stimulus": "flow-cytometry-s2",
+   "options": [
+    "B cells",
+    "T cells",
+    "Neutrophils",
+    "Natural killer cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read each corner as a pair of answers: this marker yes or no, that marker yes or no.",
+    "options": [
+     "Right: CD19 is a marker of B cells, and T cells carry CD3.",
+     "They carry CD3 and no CD19.",
+     "They were left out by the first gate.",
+     "They carry neither of the two."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-7",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to show that the cells with neither marker are natural killer cells. What do you add?",
+   "stimulus": "flow-cytometry-s2",
+   "options": [
+    "An antibody against CD4 in the same color as CD3",
+    "A second sample without any antibodies",
+    "An antibody against CD56 with a third color",
+    "More of the antibody against CD3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Negative\" says what a cell is not. A positive marker says what it is.",
+    "options": [
+     "Two markers in one color cannot be told apart.",
+     "That shows the background. It does not name the cells.",
+     "Right: most natural killer cells in blood carry CD56 and no CD3.",
+     "These cells have no CD3 to bind."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-8",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A few dots carry both CD3 and CD19. What are they most likely?",
+   "stimulus": "flow-cytometry-s2",
+   "options": [
+    "Macrophages that carry both markers",
+    "Two cells that passed the laser together",
+    "Cells that are turning from T cells into B cells",
+    "Dead cells that have lost their markers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two peaks from one \"cell\" often mean two cells. The width of the light pulse gives them away.",
+    "options": [
+     "They carry neither, and the first gate left them out.",
+     "Right: a T cell stuck to a B cell gives both signals. Such pairs are usually gated out.",
+     "Mature lymphocytes do not change from one into the other.",
+     "Dead cells may glow because they soak up label. They would not show a clean pair of markers."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-9",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the isotype control for?",
+   "stimulus": "flow-cytometry-s3",
+   "options": [
+    "To see how many cells carry CD69",
+    "To see which class of antibody the T cells make",
+    "To see if the laser reaches the cells",
+    "To see how much antibody sticks without its epitope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells take up a little label through Fc receptors and by chance.",
+    "options": [
+     "The test antibody does that.",
+     "T cells make no antibodies.",
+     "Any bright sample shows that.",
+     "Right: same class and same label, but nothing on the cells for it to find."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-10",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of activated cells are truly positive, if you subtract the background of their control?",
+   "stimulus": "flow-cytometry-s3",
+   "why": {
+    "correct": "$68 - 1 = 67\\%$. With a clean control the correction is small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        68,
+        3
+       ]
+      },
+      "why": "You subtracted the resting cells. The background of this sample is its own isotype control."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-11",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two things rise with activation: the share of positive cells and the median brightness. What does brightness tell you?",
+   "stimulus": "flow-cytometry-s3",
+   "options": [
+    "How large the cells are",
+    "How strongly CD69 signals in the cell",
+    "How many cells were recorded",
+    "How much CD69 a cell carries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Percent positive: how many cells. Brightness: how much per cell.",
+    "options": [
+     "Forward scatter gives an idea of that.",
+     "The label shows how much is there. It does not show what it does.",
+     "That is a count of events, not of light.",
+     "Right: more CD69 binds more label."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-12",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many millions of the wanted cells were in the spleen at the start?",
+   "stimulus": "flow-cytometry-s4",
+   "why": {
+    "correct": "$50 \\times 0.04 = 2.0$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        4
+       ]
+      },
+      "why": "Four percent means 4 of 100. Multiply by 0.04."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-13",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the wanted cells did the sorter recover?",
+   "stimulus": "flow-cytometry-s4",
+   "why": {
+    "correct": "Collected: $1.5 \\times 0.98 = 1.47$ million. $\\frac{1.47}{2.0} = 73.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        0.98
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 98,
+      "why": "That is the purity. Recovery compares what you got with what was there."
+     },
+     {
+      "value": 75,
+      "why": "You forgot that 2% of the collected cells are of another kind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-14",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sorter handles 10,000 cells per second. How many minutes do 50 million cells take?",
+   "stimulus": "flow-cytometry-s4",
+   "why": {
+    "correct": "$\\frac{50{,}000{,}000}{10{,}000} = 5{,}000$ seconds, and $\\frac{5{,}000}{60} = 83$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        50000000.0,
+        10000
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5000,
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-15",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab will read the genes of single cells and cannot accept wrong ones. Which method fits, and why?",
+   "stimulus": "flow-cytometry-s4",
+   "options": [
+    "The column, because it gives more cells",
+    "The sorter, because 2% are wrong and not 15%",
+    "Either, because both start from the same spleen",
+    "The column, because it takes less time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Purity, yield and time pull in different directions. The question decides.",
+    "options": [
+     "It gives 1.7 million right cells, but also 0.3 million wrong ones.",
+     "Right: it gives up some cells and some time for purity.",
+     "The starting point is the same. The purity is not.",
+     "Speed does not remove the wrong cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-16",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells are stained with a green label on CD4 and a yellow label on CD8. Some green light spills into the yellow detector. If nobody corrects for it, what will the plot show?",
+   "options": [
+    "CD8 cells that look slightly CD3 negative",
+    "CD8 cells that turn green in the tube",
+    "CD4 cells that look slightly CD8 positive",
+    "CD4 cells that vanish from the plot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compensation subtracts the spill. Samples with a single label show how much to subtract.",
+    "options": [
+     "CD3 is not stained here.",
+     "The light spills in the machine. The labels stay where they are.",
+     "Right: their strong green light is counted in part as yellow.",
+     "They are still recorded, just shifted."
+    ]
+   }
+  },
+  {
+   "id": "imm-flow-cytometry-17",
+   "unit": "antibody-methods",
+   "topic": "flow-cytometry",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell shows high side scatter and medium forward scatter in healthy blood. Which statements fit? Select all that apply.",
+   "options": [
+    "It contains many granules",
+    "It carries CD3",
+    "It is probably a small lymphocyte",
+    "It is probably a neutrophil"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Three groups of white blood cells can be told apart before any antibody is added.",
+    "options": [
+     "Granules throw light to the side.",
+     "Scatter does not show markers. An antibody would be needed.",
+     "Lymphocytes are low in both.",
+     "Neutrophils are the most common cells in this region of the plot."
+    ]
+   }
+  }
+ ]
+}

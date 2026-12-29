@@ -3983,6 +3983,78 @@
    "dependsOn": []
   },
   {
+   "id": "flow-cytometry-term",
+   "term": "flow cytometry",
+   "aliases": [
+    "flow cytometer"
+   ],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": []
+  },
+  {
+   "id": "forward-scatter",
+   "term": "forward scatter",
+   "aliases": [
+    "FSC"
+   ],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
+   "id": "side-scatter",
+   "term": "side scatter",
+   "aliases": [
+    "SSC"
+   ],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
+   "id": "gating",
+   "term": "gating",
+   "aliases": [],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
+   "id": "isotype-control",
+   "term": "isotype control",
+   "aliases": [],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
+   "id": "fluorescence-compensation",
+   "term": "fluorescence compensation",
+   "aliases": [
+    "spectral overlap"
+   ],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
+   "id": "cell-sorting",
+   "term": "cell sorting",
+   "aliases": [
+    "cell sorter",
+    "FACS"
+   ],
+   "taughtIn": "flow-cytometry",
+   "dependsOn": [
+    "flow-cytometry-term"
+   ]
+  },
+  {
    "id": "gene-segment",
    "term": "gene segment",
    "aliases": [
