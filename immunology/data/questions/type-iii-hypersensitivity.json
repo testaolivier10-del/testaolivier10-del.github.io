@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "type-iii-hypersensitivity-s1": {
+   "kind": "quantitative",
+   "title": "Eight days after the antivenom",
+   "text": "A hiker is bitten by a snake and given a large dose of antivenom made in horses. She goes home well. The clinic follows her blood and her symptoms.",
+   "invented": true,
+   "table": {
+    "caption": "One course of serum sickness (invented data for practice)",
+    "cols": [
+     "Day",
+     "Horse protein in blood",
+     "Her antibody against it",
+     "C3 (% of normal)",
+     "Symptoms"
+    ],
+    "rows": [
+     [
+      "1",
+      "very high",
+      "none",
+      "100",
+      "none"
+     ],
+     [
+      "5",
+      "high",
+      "trace",
+      "98",
+      "none"
+     ],
+     [
+      "8",
+      "falling",
+      "rising",
+      "74",
+      "fever, rash"
+     ],
+     [
+      "11",
+      "low",
+      "high",
+      "52",
+      "joint pain, protein in urine"
+     ],
+     [
+      "18",
+      "none",
+      "high",
+      "96",
+      "gone"
+     ]
+    ]
+   }
+  },
+  "type-iii-hypersensitivity-s2": {
+   "kind": "quantitative",
+   "title": "Four spots on the back",
+   "text": "A volunteer who has high IgG against a harmless protein receives small injections of it into the skin at four sites. Each site gets a different dose. The swelling is measured after 6 hours, and a small sample is taken from the two largest.",
+   "invented": true,
+   "table": {
+    "caption": "A local reaction to injected antigen (invented data for practice)",
+    "cols": [
+     "Site",
+     "Dose (µg)",
+     "Swelling at 6 hours (mm)",
+     "Cells in the sample"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.1",
+      "3",
+      "few"
+     ],
+     [
+      "2",
+      "1",
+      "11",
+      "neutrophils"
+     ],
+     [
+      "3",
+      "10",
+      "26",
+      "neutrophils, some bleeding"
+     ],
+     [
+      "4",
+      "10, plus a drug that empties complement first",
+      "7",
+      "few neutrophils"
+     ]
+    ]
+   }
+  },
+  "type-iii-hypersensitivity-s3": {
+   "kind": "quantitative",
+   "title": "How much antigen, how large the complex?",
+   "text": "Equal amounts of an antibody are mixed with rising amounts of its antigen. After an hour the mixtures are spun, and the complexes left in the fluid are measured for size. Rats are then injected with each mixture, and the kidneys are checked a day later.",
+   "invented": true,
+   "table": {
+    "caption": "Complex size and what it does (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Antigen to antibody",
+     "Complexes in the fluid",
+     "Deposits in the kidney"
+    ],
+    "rows": [
+     [
+      "A",
+      "1 to 4 (antibody in excess)",
+      "few, large, mostly settled out",
+      "none"
+     ],
+     [
+      "B",
+      "1 to 1 (balanced)",
+      "few, very large, settled out",
+      "none"
+     ],
+     [
+      "C",
+      "3 to 1",
+      "many, medium",
+      "many"
+     ],
+     [
+      "D",
+      "20 to 1 (antigen in excess)",
+      "many, small",
+      "few"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-type-iii-hypersensitivity-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the symptoms begin on day 8 rather than on day 1?",
+   "stimulus": "type-iii-hypersensitivity-s1",
+   "options": [
+    "Mast cells took a week to load with IgE against horse protein",
+    "The horse protein needed a week to spread through the tissues",
+    "Her antibody had to rise to meet the horse protein",
+    "The dose was slowly absorbed from the injection site over a week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antigen first, antibody later, illness where they overlap.",
+    "options": [
+     "This reaction uses IgG complexes, and an IgE reaction would come within minutes.",
+     "It spread within hours, and on day 1 it was at its highest.",
+     "Right: complexes form once both are present, which takes a first response of about a week.",
+     "It was given into the blood, and the table shows it highest on day 1."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the fall in C3 to 52% mean?",
+   "stimulus": "type-iii-hypersensitivity-s1",
+   "options": [
+    "Her liver has stopped making complement proteins",
+    "She has inherited a partial deficiency of C3",
+    "Complexes are using complement up fast",
+    "Complement is being carried out of the blood in the urine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A falling C3 with a rising antibody is the fingerprint of an active complex disease.",
+    "options": [
+     "Nothing here points at the liver, and C3 returns to normal by day 18.",
+     "An inherited level does not fall and rise over ten days.",
+     "Right: the liver cannot keep pace, and the level tracks the activity of the disease.",
+     "Protein in the urine is a result of the kidney damage, not the cause of the fall."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage had C3 fallen from day 1 to day 11?",
+   "stimulus": "type-iii-hypersensitivity-s1",
+   "why": {
+    "correct": "$100\\% - 52\\% = 48$ percentage points below a start of 100%, so a fall of 48%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      48,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "That is the value left, not the fall."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        48,
+        52
+       ]
+      },
+      "why": "Compare the fall with the starting value of 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two years later she is bitten again and given the same antivenom. What is the most likely difference?",
+   "stimulus": "type-iii-hypersensitivity-s1",
+   "options": [
+    "The same timing, since a course of serum sickness takes eight days",
+    "A reaction if a larger dose than the first one is given",
+    "No reaction, because she is now immune to horse protein",
+    "Symptoms within a day or two, since her antibody is there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The clinic plans for this: it is a reason to record the reaction and to look for an alternative.",
+    "options": [
+     "The eight days were the time her first response needed.",
+     "Her existing antibody makes the usual dose enough.",
+     "Being immune to it is exactly what makes the complexes form faster.",
+     "Right: memory removes the week of waiting, so complexes form as soon as the protein arrives."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does site 4 show?",
+   "stimulus": "type-iii-hypersensitivity-s2",
+   "options": [
+    "The volunteer lost their IgG when the drug was given",
+    "Most of the damage needs complement",
+    "Complement is what makes the antigen harmful",
+    "The drug blocked the antibody from binding the antigen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "C5a brings the neutrophils, and the neutrophils do most of the damage.",
+    "options": [
+     "A drug that empties complement leaves the antibody where it is.",
+     "Right: with complement gone, the same dose gives a far smaller swelling and few neutrophils.",
+     "The antigen is harmless; the complexes with antibody are the problem.",
+     "Then no complexes would form, and complexes are not what the drug removes."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this reaction take 4 to 12 hours when a type I reaction takes minutes?",
+   "stimulus": "type-iii-hypersensitivity-s2",
+   "options": [
+    "Mast cells release their granules slowly when IgG is involved",
+    "The IgG has to be made first, which takes several hours",
+    "The antigen has to be processed and shown on MHC",
+    "Complexes form, fix complement and draw neutrophils in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Slower than minutes, faster than days: that pairing of timing and mechanism is worth remembering.",
+    "options": [
+     "Mast cell granules empty in seconds, and they are not the main actor here.",
+     "The volunteer already has high IgG, which is why the test works at all.",
+     "No T cell recognition is needed for this reaction.",
+     "Right: each step costs time, and crawling out of a vessel is the slowest part."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the swelling at site 3 larger than at site 2?",
+   "stimulus": "type-iii-hypersensitivity-s2",
+   "why": {
+    "correct": "$\\frac{26}{11} = 2.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      11,
+      26
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in millimeters. A factor is one value divided by the other."
+     },
+     {
+      "value": 10,
+      "why": "That is the ratio of the doses, not of the swellings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farm worker breathes in dust from moldy hay for years and gets fever and breathlessness 6 hours after each exposure, with high IgG against the mold in blood. Which pattern does this match?",
+   "stimulus": "type-iii-hypersensitivity-s2",
+   "options": [
+    "A type I reaction, since it follows an exposure",
+    "The same as these skin sites, in the lung",
+    "A transfusion-type reaction against his own lung cells",
+    "Ordinary pneumonia from the mold growing in his lung"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such lung diseases often have a T cell part as well, so books place them between types III and IV.",
+    "options": [
+     "A type I reaction comes within minutes and goes with wheeze and IgE.",
+     "Right: antigen breathed in meets IgG already there, and complexes form in the lung tissue.",
+     "The antigen here is mold protein in the air spaces, not a surface of his cells.",
+     "The fever follows exposure by hours and settles without the mold growing there."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do mixtures A and B leave no deposits?",
+   "stimulus": "type-iii-hypersensitivity-s3",
+   "options": [
+    "Antibody in excess blocks complement from binding",
+    "No complexes form at those ratios",
+    "Their complexes are too small for the kidney filter to catch",
+    "Their complexes are large and are cleared at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From <i>Agglutination, precipitation and titers</i>: the zone of equivalence builds the largest networks.",
+    "options": [
+     "Large complexes bind C1q well; that is part of why they are cleared.",
+     "The table says complexes form and settle out of the fluid.",
+     "Small complexes are what mixture D makes, and they pass more easily.",
+     "Right: large complexes are taken up by the phagocytes of liver and spleen."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mixture is the most dangerous to the kidney, and why?",
+   "stimulus": "type-iii-hypersensitivity-s3",
+   "options": [
+    "B, because balanced mixtures are the most stable",
+    "C: medium complexes travel and lodge in the filter",
+    "A, because antibody in excess coats each antigen molecule",
+    "D, because the most antigen means the most damage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size is the whole story: too large to travel, too small to be caught, or in between.",
+    "options": [
+     "Balanced mixtures build the largest networks, which are cleared.",
+     "Right: large enough to fix complement, small enough to travel and stick.",
+     "Those complexes settle out of the fluid and are cleared.",
+     "Its complexes are small and mostly pass through."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mixture C holds 90 µg of antigen. How many micrograms of antibody are in it?",
+   "stimulus": "type-iii-hypersensitivity-s3",
+   "why": {
+    "correct": "The ratio is 3 to 1, so $\\frac{90}{3} = 30$ µg of antibody."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "µg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "You multiplied by 3. The antigen is the larger part here."
+     },
+     {
+      "value": 90,
+      "why": "That is the antigen. The question asks for the antibody."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A disease keeps making new antigen for months, while the person makes antibody against it the whole time. What does this predict?",
+   "stimulus": "type-iii-hypersensitivity-s3",
+   "options": [
+    "A single short illness at the time the antibody first appears",
+    "Long-lasting disease, as the ratio keeps passing through the dangerous range",
+    "Damage limited to the site where the antigen is made",
+    "No disease, because the antibody clears the antigen as fast as it appears"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A long infection, a drug taken daily, or an antigen from the person’s own body can all do this.",
+    "options": [
+     "That is the pattern when the antigen is a single dose that is used up.",
+     "Right: a steady supply of antigen with a steady response gives chronic damage.",
+     "Complexes travel in blood and settle where filtering is hardest.",
+     "Clearing complexes is what overloads the system here."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What separates type III from type II?",
+   "options": [
+    "Type III takes minutes and type II takes days",
+    "Type III uses IgE and type II uses IgG",
+    "Type III damage is done by T cells and type II by antibody",
+    "In type III the antigen is dissolved, in type II fixed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dissolved antigen travels, so the damage appears far from where the antigen started.",
+    "options": [
+     "Type III usually takes hours to days, and type II can be quick.",
+     "Neither uses IgE; both use IgG or IgM.",
+     "T cells are the actors in type IV, not here.",
+     "Right: this decides where the damage lands, and it is the whole difference."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A biopsy of a kidney shows lumpy deposits along the filter wall containing IgG and C3. Which conclusions fit? Select all that apply.",
+   "options": [
+    "Complexes have settled there",
+    "Complement has been started in the wall",
+    "A cytotoxic T cell killed the filtering cells",
+    "The antibody was made against a protein of the filter itself",
+    "Neutrophils are likely to be found in the area"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Lumps mean complexes landed. A smooth line means the antibody bound a fixed structure, which is type II.",
+    "options": [
+     "Lumpy deposits of antibody with complement are the picture of settled complexes.",
+     "C3 in the deposit shows the cascade ran there.",
+     "That route leaves no antibody or complement deposits.",
+     "That gives a smooth line along the membrane rather than lumps.",
+     "C5a draws them in, and their enzymes do much of the damage."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person who had a throat infection two weeks ago now has blood in the urine. Their C3 is 38 mg/dL, where the usual lower limit is 90 mg/dL. By what percentage is C3 below that limit?",
+   "why": {
+    "correct": "$90 - 38 = 52$ mg/dL below, and $\\frac{52}{90} = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      52,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "That is the gap in mg/dL. The question asks for a percentage."
+     },
+     {
+      "value": 38,
+      "why": "That is the measured value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of type III hypersensitivity? Select all that apply.",
+   "options": [
+    "Destruction of transfused red cells within minutes",
+    "A rash under a nickel buckle after two days",
+    "Hives within minutes of eating shellfish",
+    "Illness a week after a large dose of antivenom",
+    "Kidney inflammation one to three weeks after a throat infection"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Ask what the antigen was doing: dissolved in blood, or sitting on a cell.",
+    "options": [
+     "The antigen there is fixed on a cell, which makes it type II.",
+     "That is a T cell reaction, type IV.",
+     "That is IgE on mast cells, a type I reaction.",
+     "This is serum sickness, the classic example.",
+     "Complexes of bacterial antigen and antibody settle in the filters."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single measurement best separates an active immune complex disease from a reaction driven by IgE? Select all that apply.",
+   "options": [
+    "A fever",
+    "A fall in blood C3 and C4",
+    "A raised white cell count",
+    "A rash"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Choose the finding that one mechanism produces and the other does not.",
+    "options": [
+     "Fever appears in both and in infection.",
+     "Complexes use complement up; IgE reactions do not.",
+     "It rises in many kinds of inflammation.",
+     "Both can give a rash, and so can much else."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iii-hypersensitivity-18",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iii-hypersensitivity",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a complex disease in order.",
+   "why": {
+    "correct": "Form, settle, start complement, call neutrophils, damage the wall."
+   },
+   "specific": {
+    "frame": "Soluble antigen meets ___ in the blood and forms complexes of middle size. These settle in ___ and start ___. The pieces released call in neutrophils, whose enzymes damage the wall.",
+    "slots": {
+     "a": {
+      "label": "Partner",
+      "options": [
+       "IgG",
+       "IgE"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgE sits on mast cells and does not build complexes in blood."
+      }
+     },
+     "b": {
+      "label": "Where",
+      "options": [
+       "vessel walls, kidney filters and joints",
+       "the inside of macrophages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Complexes taken into a macrophage are destroyed, not deposited."
+      }
+     },
+     "c": {
+      "label": "What starts",
+      "options": [
+       "the complement cascade",
+       "the clotting cascade"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Clotting can follow the damage, but the cascade complexes start is complement."
+      }
+     }
+    },
+    "model": "IgG, vessel walls and filters, the complement cascade."
+   }
+  }
+ ]
+}
