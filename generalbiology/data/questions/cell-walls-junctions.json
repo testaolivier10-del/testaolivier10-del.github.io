@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "cell-walls-junctions-s1": {
+   "kind": "quantitative",
+   "title": "A dye test on sheets of cells",
+   "text": "A lab grows sheets of cells from three organs. It adds a dye above the sheet and measures how much leaks to the other side in an hour. In a second test it stretches each sheet until it tears.",
+   "invented": true,
+   "table": {
+    "caption": "Leaks and strength of three sheets (invented data for practice)",
+    "cols": [
+     "Sheet",
+     "Dye that leaks through (%)",
+     "Stretch at which it tears (%)"
+    ],
+    "rows": [
+     [
+      "Bladder lining",
+      "1",
+      "90"
+     ],
+     [
+      "Intestine lining",
+      "4",
+      "40"
+     ],
+     [
+      "Mutant intestine lining",
+      "62",
+      "38"
+     ]
+    ]
+   }
+  },
+  "cell-walls-junctions-s2": {
+   "kind": "quantitative",
+   "title": "Does the glow spread?",
+   "text": "A lab injects a glowing molecule into one cell in a group and checks the neighbors ten minutes later. Sizes are in daltons.",
+   "invented": true,
+   "table": {
+    "caption": "Spread of three glowing molecules (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Size",
+     "Glow in neighboring heart cells",
+     "Glow in neighboring red blood cells"
+    ],
+    "rows": [
+     [
+      "Glowing dye",
+      "450",
+      "Yes",
+      "No"
+     ],
+     [
+      "Glowing sugar",
+      "700",
+      "Yes",
+      "No"
+     ],
+     [
+      "Glowing protein",
+      "27,000",
+      "No",
+      "No"
+     ]
+    ]
+   }
+  },
+  "cell-walls-junctions-s3": {
+   "kind": "quantitative",
+   "title": "Three layers of a plant",
+   "text": "The table describes the walls of three plant cells.",
+   "invented": true,
+   "table": {
+    "caption": "Walls of three plant cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Wall thickness (µm)",
+     "Still growing?",
+     "Stiff polymer lignin present?"
+    ],
+    "rows": [
+     [
+      "Young leaf cell",
+      "0.2",
+      "Yes",
+      "No"
+     ],
+     [
+      "Wood cell",
+      "4.0",
+      "No (dead)",
+      "Yes"
+     ],
+     [
+      "Pear grit cell",
+      "8.0",
+      "No (dead)",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "cell-walls-junctions-s4": {
+   "kind": "quantitative",
+   "title": "Healing and collagen",
+   "text": "Cells link collagen chains into strong fibers with the help of vitamin C. A lab grows cells with and without it and tests the strips of tissue that they form.",
+   "invented": true,
+   "table": {
+    "caption": "Collagen and strength of two strips (invented data for practice)",
+    "cols": [
+     "Strip",
+     "Collagen made (units)",
+     "Pull needed to break it (units)"
+    ],
+    "rows": [
+     [
+      "With vitamin C",
+      "50",
+      "36"
+     ],
+     [
+      "Without vitamin C",
+      "44",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-cell-walls-junctions-1",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a tight junction do?",
+   "options": [
+    "It lets ions flow from one cell into the next",
+    "It ties the cytoskeletons of two cells together",
+    "It stops fluid from leaking between cells",
+    "It links the wall of one plant cell to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tight seals, desmosomes hold, and gap junctions connect.",
+    "options": [
+     "That is a gap junction.",
+     "That is a desmosome.",
+     "Right: neighboring membranes are pressed together by proteins.",
+     "Tight junctions are found in animals. Plant walls are glued by the middle lamella."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-2",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which junction is most likely faulty in the mutant?",
+   "stimulus": "cell-walls-junctions-s1",
+   "options": [
+    "The tight junction",
+    "The desmosome",
+    "The gap junction",
+    "The plasmodesma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the test that changed with the job of each junction.",
+    "options": [
+     "Right: dye leaks between the cells, while the strength has hardly changed.",
+     "Then the sheet would tear at a much smaller stretch.",
+     "That joins the insides of cells. It does not seal the space between them.",
+     "Plasmodesmata are found in plants."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-3",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more dye leaks through the mutant sheet than through the ordinary intestine sheet?",
+   "stimulus": "cell-walls-junctions-s1",
+   "why": {
+    "correct": "$\\frac{62}{4} = 15.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      62,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the difference in percentage points. Divide for how many times."
+     },
+     {
+      "value": 62,
+      "why": "That compares it with the bladder sheet, at 1%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-4",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bladder fills and empties several times a day. Which feature would best explain its strength in the stretch test?",
+   "stimulus": "cell-walls-junctions-s1",
+   "options": [
+    "More gap junctions, so that the cells share their ions",
+    "More desmosomes, so that the cells hold together",
+    "More lysosomes, so that torn parts are cleared away",
+    "More cilia, so that the fluid is moved along quickly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From The cytoskeleton: intermediate filaments resist pulling. Desmosomes pass the pull from cell to cell.",
+    "options": [
+     "Channels do not add much strength.",
+     "Right: they tie the tough intermediate filaments of one cell to those of the next.",
+     "That would clean up after a tear, not prevent it.",
+     "Moving fluid does not make a sheet stronger."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-5",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What harm would leaky tight junctions do in a real intestine?",
+   "stimulus": "cell-walls-junctions-s1",
+   "options": [
+    "Food molecules could no longer be broken down in the gut",
+    "Cells could no longer send vesicles to their own surface",
+    "Cells would grow walls to make up for the leaks",
+    "Material from the gut could slip between cells into the body"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sealed sheet forces everything to pass <i>through</i> cells, where the membrane can choose.",
+    "options": [
+     "Digestion takes place in the space of the gut, and its proteins would still be there.",
+     "Vesicles travel inside cells on microtubules.",
+     "Animal cells do not make cell walls.",
+     "Right: the cells would lose control over what gets in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-6",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the results say about heart cells?",
+   "stimulus": "cell-walls-junctions-s2",
+   "options": [
+    "They are joined by channels that let molecules of any size through",
+    "They have no junctions, and molecules cross their membranes freely",
+    "They are joined by channels that let small molecules through",
+    "They are joined by seals that keep small molecules from passing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The usual limit for a gap junction is around 1000 daltons.",
+    "options": [
+     "The protein did not pass.",
+     "Then the glow would spread between red blood cells too.",
+     "Right: 450 and 700 daltons pass and 27,000 does not. These are gap junctions.",
+     "The small molecules did pass from cell to cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-7",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heart cells must shorten at nearly the same moment. How do these junctions help?",
+   "stimulus": "cell-walls-junctions-s2",
+   "options": [
+    "Ions flow straight from cell to cell, so a signal spreads in a flash",
+    "Ions are kept out of the heart, so that no signal can disturb it",
+    "Cells share their nuclei, so that they follow the same instructions",
+    "Cells are pulled together, so that the first drags the rest along"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A direct channel is the fastest way to pass a message to the cell next door.",
+    "options": [
+     "Right: the cells act almost like one large cell.",
+     "Ions pass through these junctions. They carry the signal.",
+     "A nucleus is far too large to pass.",
+     "That is not how the signal travels. The channel is for small things."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-8",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An amino acid in a protein adds about 110 daltons. Roughly how many amino acids long is the glowing protein?",
+   "stimulus": "cell-walls-junctions-s2",
+   "why": {
+    "correct": "$\\frac{27{,}000}{110} = 245$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27000,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 2970000,
+      "why": "Divide the mass of the protein by the mass of one unit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-9",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times thicker is the wall of the wood cell than that of the leaf cell?",
+   "stimulus": "cell-walls-junctions-s3",
+   "why": {
+    "correct": "$\\frac{4.0}{0.2} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 3.8,
+      "why": "That is the difference in µm. Divide for how many times."
+     },
+     {
+      "value": 0.05,
+      "why": "That is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-10",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cells in the table have a secondary wall?",
+   "stimulus": "cell-walls-junctions-s3",
+   "options": [
+    "The leaf cell alone",
+    "The wood cell and the grit cell",
+    "The leaf cell and the wood cell",
+    "The three cells alike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thin and stretchy is primary. Thick, stiff and laid down later is secondary.",
+    "options": [
+     "It is thin and still growing, so it has a primary wall.",
+     "Right: thick, stiff walls with lignin, laid down after growth stopped.",
+     "The leaf cell has no thick layer.",
+     "A growing cell would be trapped by a stiff secondary wall."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-11",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would it harm a young leaf cell to build a thick, stiff wall too early?",
+   "stimulus": "cell-walls-junctions-s3",
+   "options": [
+    "The wall would dissolve in the water that the cell takes up",
+    "The wall would use up the DNA that the cell needs to grow",
+    "The wall would turn the cell into an animal cell",
+    "The wall would no longer stretch as the cell grew"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why the secondary wall comes after growth has ended. It is laid down inside the first one.",
+    "options": [
+     "Cellulose does not dissolve in water.",
+     "A wall is made of sugars and other polymers, not of DNA.",
+     "Animal cells have no walls at all.",
+     "Right: growth needs a wall that gives way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-12",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pear softens as it ripens because proteins break down the pectin between its cells. Which layer is being weakened?",
+   "stimulus": "cell-walls-junctions-s3",
+   "options": [
+    "The middle lamella",
+    "The secondary wall",
+    "The plasma membrane",
+    "The tight junction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cells stay whole and come apart from each other, so the fruit feels soft.",
+    "options": [
+     "Right: this sticky layer rich in pectin glues one cell wall to the next.",
+     "The grit cells keep theirs, and that is why a ripe pear can still feel sandy.",
+     "It is made of phospholipids and proteins, not pectin.",
+     "Plants do not have tight junctions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-13",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its strength does the strip keep without vitamin C?",
+   "stimulus": "cell-walls-junctions-s4",
+   "why": {
+    "correct": "$\\frac{6}{36} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        36
+       ]
+      },
+      "why": "That is the share lost. The question asks what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-14",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of the two columns?",
+   "stimulus": "cell-walls-junctions-s4",
+   "options": [
+    "Without vitamin C the cells make almost no collagen, so the strip is weak",
+    "Without vitamin C the cells make collagen that forms weak fibers",
+    "Without vitamin C the cells make another protein that dissolves the strip",
+    "Without vitamin C the cells grow walls, and these break easily"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare how much each column changes. Amount and quality are two different things.",
+    "options": [
+     "They made 44 units against 50, which is only a little less.",
+     "Right: the amount hardly fell, and the strength fell a lot.",
+     "No other protein was measured.",
+     "Animal cells do not make walls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-15",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sailors who went months without fresh fruit got scurvy. Which sign fits these results?",
+   "stimulus": "cell-walls-junctions-s4",
+   "options": [
+    "Cells that swelled and burst in water",
+    "Cilia that no longer cleared the airways",
+    "Gums that bled and old scars that opened",
+    "Hair that grew faster than it had before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where the matrix is weak, tissues come apart.",
+    "options": [
+     "That concerns water balance and not collagen.",
+     "Cilia are made of microtubules.",
+     "Right: these tissues depend on strong collagen in the matrix.",
+     "Weak collagen would not speed up hair."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-16",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these let small molecules pass directly from the inside of one cell to the inside of the next? Select all that apply.",
+   "options": [
+    "Tight junctions",
+    "Gap junctions",
+    "Desmosomes",
+    "Plasmodesmata"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Plasmodesmata and gap junctions do the same job in different kingdoms, and they are built differently.",
+    "options": [
+     "Not these. They seal the space between cells.",
+     "Right: these are channels between animal cells.",
+     "Not these. They fasten cells together.",
+     "Right: these are channels through plant cell walls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-17",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is outside the plasma membrane of an animal cell? Select all that apply.",
+   "options": [
+    "Collagen",
+    "Keratin filaments",
+    "Cellulose",
+    "Actin filaments"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Two sets of protein fibers: the cytoskeleton inside and the matrix outside. Integrins link the two.",
+    "options": [
+     "Right: it is a main part of the extracellular matrix.",
+     "Not this one. They are part of the cytoskeleton, inside.",
+     "Not in animals. It is in plant cell walls.",
+     "Not this one. They are inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-walls-junctions-18",
+   "unit": "cell-structure",
+   "topic": "cell-walls-junctions",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell in your skin is attached to the material below it. Complete the statement.",
+   "why": {
+    "correct": "Because of this link, a cell can feel how stiff its surroundings are and respond."
+   },
+   "specific": {
+    "frame": "Outside, the cell holds on to the ___. The link through the plasma membrane is a protein called an ___. Inside, it is tied to the ___.",
+    "slots": {
+     "a": {
+      "label": "Outside",
+      "options": [
+       "extracellular matrix",
+       "cell wall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Animal cells have no cell wall."
+      }
+     },
+     "b": {
+      "label": "Link",
+      "options": [
+       "integrin",
+       "collagen",
+       "amylase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Collagen is part of the matrix. It does not cross the membrane.",
+       "2": "That is a protein in saliva that splits starch."
+      }
+     },
+     "c": {
+      "label": "Inside",
+      "options": [
+       "cytoskeleton",
+       "nucleolus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That makes parts of ribosomes."
+      }
+     }
+    },
+    "model": "Outside, the cell holds on to the extracellular matrix. The link through the plasma membrane is a protein called an integrin. Inside, it is tied to the cytoskeleton."
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "id": "frq-nucleus-endomembrane-leech-gland",
+ "type": "problem",
+ "points": 8,
+ "title": "A gland cell from a leech",
+ "units": [
+  "cell-structure"
+ ],
+ "topics": [
+  "cell-theory-size",
+  "prokaryotic-eukaryotic",
+  "nucleus-endomembrane",
+  "mitochondria-chloroplasts",
+  "cytoskeleton-movement"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Inside a salivary gland",
+  "invented": true,
+  "text": "A leech releases a protein into a wound that keeps blood from clotting. A lab studies the gland cells that make it. An electron microscope picture at ×12,000 shows one mitochondrion that is 30 mm long in the picture. The lab also treats some cells with a drug that breaks up microtubules, and then measures how much of the protein is in each place.",
+  "table": {
+   "caption": "Where the protein is found after one hour (invented data for practice)",
+   "cols": [
+    "Place",
+    "No drug (%)",
+    "With drug (%)"
+   ],
+   "rows": [
+    [
+     "Rough ER",
+     "12",
+     "14"
+    ],
+    [
+     "Golgi apparatus",
+     "18",
+     "20"
+    ],
+    [
+     "Vesicles inside the cell",
+     "10",
+     "58"
+    ],
+    [
+     "Outside the cell",
+     "60",
+     "8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How long is the real mitochondrion, in µm? Show your work.",
+   "rubric": [
+    {
+     "point": "Divides the picture size by the magnification: 30 mm ÷ 12,000 = 0.0025 mm.",
+     "accept": [
+      "30,000 µm ÷ 12,000"
+     ]
+    },
+    {
+     "point": "2.5 µm.",
+     "accept": [
+      "2.5 micrometers"
+     ]
+    }
+   ],
+   "sample": "Real size = picture size ÷ magnification. 30 mm is 30,000 µm, and 30,000 ÷ 12,000 = 2.5 µm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "realSize",
+        "args": [
+         30,
+         12000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "µm",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 0.0025,
+       "why": "That is in mm. Multiply by 1000 for µm."
+      },
+      {
+       "value": 360000,
+       "why": "Divide by the magnification. The real object is smaller than its picture."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "List, in order, the structures that the protein passes through from the place where it is built to the outside of the cell.",
+   "rubric": [
+    {
+     "point": "It is built by ribosomes on the rough ER and goes in a vesicle to the Golgi apparatus.",
+     "accept": [
+      "rough ER, then vesicle, then Golgi"
+     ]
+    },
+    {
+     "point": "From the Golgi it goes in a vesicle to the plasma membrane and out.",
+     "accept": [
+      "vesicle, then plasma membrane"
+     ]
+    }
+   ],
+   "sample": "Ribosomes on the rough ER build the protein, and it enters the ER. A vesicle carries it to the Golgi apparatus, where it is changed and sorted. Another vesicle carries it to the plasma membrane and empties it outside."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the table to say which step the drug blocks, and explain how breaking up microtubules could cause this.",
+   "rubric": [
+    {
+     "point": "The step from vesicle to the outside: protein in vesicles rises from 10% to 58%, and protein outside falls from 60% to 8%.",
+     "accept": [
+      "vesicles do not reach the plasma membrane, with numbers from the table"
+     ]
+    },
+    {
+     "point": "Motor proteins carry vesicles along microtubules, so without these tracks the vesicles are not taken to the plasma membrane.",
+     "accept": [
+      "no tracks for motor proteins"
+     ]
+    }
+   ],
+   "sample": "With the drug, 58% of the protein sits in vesicles against 10% without it, and only 8% gets out against 60%. So vesicles form but do not reach the plasma membrane. Vesicles are carried by motor proteins that walk on microtubules. With no tracks, they stay where they are."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Bacteria live in the gut of the leech and also release proteins. Explain why the route in part b cannot be the one that they use.",
+   "rubric": [
+    {
+     "point": "Bacteria are prokaryotes and have no ER, Golgi apparatus or vesicles between them.",
+     "accept": [
+      "no endomembrane system"
+     ]
+    },
+    {
+     "point": "Their ribosomes are in the cytoplasm or at the plasma membrane, so a protein can pass straight out across that membrane.",
+     "accept": [
+      "protein crosses the plasma membrane directly"
+     ]
+    }
+   ],
+   "sample": "Bacteria are prokaryotes. They have ribosomes but no ER or Golgi apparatus, so there is no such route. Their proteins are built in the cytoplasm or at the plasma membrane and pass directly across it."
+  }
+ ]
+}
