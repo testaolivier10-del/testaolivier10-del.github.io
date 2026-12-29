@@ -1,0 +1,759 @@
+{
+ "stimuli": {
+  "nutrients-diet-s1": {
+   "kind": "quantitative",
+   "title": "Food for a sled trip",
+   "text": "A team plans meals for a week on the ice. The table gives the nutrients in 100 g of three dry foods. Carbohydrate and protein give 4 kcal per gram, and fat gives 9.",
+   "invented": true,
+   "table": {
+    "caption": "Nutrients in dry foods (invented data for practice)",
+    "cols": [
+     "Food (100 g)",
+     "Carbohydrate (g)",
+     "Protein (g)",
+     "Fat (g)"
+    ],
+    "rows": [
+     [
+      "Oat flakes",
+      "60",
+      "14",
+      "6"
+     ],
+     [
+      "Mixed nuts",
+      "20",
+      "20",
+      "50"
+     ],
+     [
+      "White rice",
+      "80",
+      "7",
+      "1"
+     ]
+    ]
+   }
+  },
+  "nutrients-diet-s2": {
+   "kind": "quantitative",
+   "title": "Feed for young turkeys",
+   "text": "Growing birds need every essential amino acid in the right share. The table compares two feeds for two of them. In the mix, half of the protein comes from each feed.",
+   "invented": true,
+   "table": {
+    "caption": "Two essential amino acids in feed (invented data for practice)",
+    "cols": [
+     "Amino acid",
+     "Need (g per 100 g protein)",
+     "Corn",
+     "Soybean",
+     "Mix"
+    ],
+    "rows": [
+     [
+      "Lysine",
+      "6.0",
+      "3.0",
+      "6.4",
+      "4.7"
+     ],
+     [
+      "Methionine",
+      "2.0",
+      "2.0",
+      "1.4",
+      "1.7"
+     ]
+    ]
+   },
+   "figure": "nutrients-diet-barrel"
+  },
+  "nutrients-diet-s3": {
+   "kind": "quantitative",
+   "title": "Leaving out one vitamin",
+   "text": "Young rats and young guinea pigs get one of three diets for four weeks. All diets hold the same energy.",
+   "invented": true,
+   "table": {
+    "caption": "Mean gain in mass (invented data for practice)",
+    "cols": [
+     "Diet",
+     "Rats: gain (g)",
+     "Guinea pigs: gain (g)"
+    ],
+    "rows": [
+     [
+      "Full diet",
+      "112",
+      "128"
+     ],
+     [
+      "Full diet without vitamin C",
+      "110",
+      "14"
+     ],
+     [
+      "Full diet without thiamine (vitamin B1)",
+      "21",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nutrients-diet-1",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Set up the energy in 100 g of oat flakes, in kcal.",
+   "stimulus": "nutrients-diet-s1",
+   "why": {
+    "correct": "$60 \\times 4 + 14 \\times 4 + 6 \\times 9 = 240 + 56 + 54 = 350$ kcal."
+   },
+   "setup": {
+    "answer": "60*4+14*4+6*9",
+    "mistakes": [
+     {
+      "expr": "(60+14+6)*4",
+      "why": "Fat gives 9 kcal per gram, not 4."
+     },
+     {
+      "expr": "60*4+14*9+6*4",
+      "why": "You swapped protein and fat. Fat has the 9."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         60,
+         4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         14,
+         4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         6,
+         9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-2",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the energy in the nuts comes from fat?",
+   "stimulus": "nutrients-diet-s1",
+   "why": {
+    "correct": "Fat: $50 \\times 9 = 450$ kcal. All: $80 + 80 + 450 = 610$ kcal. $\\frac{450}{610} = 0.74$, or 74%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        9
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the share by mass. Turn grams into kcal first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        90
+       ]
+      },
+      "why": "That is the share of the mass of the three nutrients. A gram of fat holds more energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-3",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person on the sled uses 4,880 kcal per day. How many grams of nuts would supply this for one day?",
+   "stimulus": "nutrients-diet-s1",
+   "why": {
+    "correct": "100 g of nuts give 610 kcal. $\\frac{4{,}880}{610} = 8$ portions of 100 g, so 800 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4880,
+        610
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of 100 g portions. Multiply by 100 for grams."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4880,
+          350
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You used the energy of the oats. Nuts give 610 kcal per 100 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-4",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone suggests packing just white rice and butter. The energy would be enough for a week. What is the best objection for a trip of several months?",
+   "stimulus": "nutrients-diet-s1",
+   "options": [
+    "Rice and butter give no energy in the cold",
+    "Muscles are not able to use fat as a fuel during hard work",
+    "Vitamins, minerals and some amino acids would run short",
+    "Rice has too much protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A diet can hold plenty of energy and still lack essential nutrients.",
+    "options": [
+     "Food gives the same energy in the cold.",
+     "Muscles use fatty acids all the time.",
+     "Right: energy is one need, and building blocks are another.",
+     "It has 7 g per 100 g, the least of the three foods."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-5",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the lysine that a turkey needs does corn protein supply?",
+   "stimulus": "nutrients-diet-s2",
+   "why": {
+    "correct": "$\\frac{3.0}{6.0} = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the amount in grams. Compare it with the need."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-6",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acid limits growth on soybean protein alone?",
+   "stimulus": "nutrients-diet-s2",
+   "options": [
+    "Lysine, since soybean has more of it than of methionine",
+    "Methionine, since it covers just 70% of the need",
+    "Both equally",
+    "Neither, since soybean is rich in protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide supply by need for each, and look for the smallest result.",
+    "options": [
+     "Compare with the need, not with each other. Soybean has more lysine than needed.",
+     "Right: 1.4 out of 2.0. It is the shortest board of the barrel.",
+     "Lysine covers more than 100% of the need, and methionine 70%.",
+     "The total amount of protein does not repair a gap in one amino acid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-7",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For each feed, the scarcest amino acid sets the limit. What percent of the need does the mix cover at its scarcest point?",
+   "stimulus": "nutrients-diet-s2",
+   "why": {
+    "correct": "Lysine: $\\frac{4.7}{6.0} = 78$%. Methionine: $\\frac{1.7}{2.0} = 85$%. The lower one counts: 78%. That beats corn (50%) and soybean (70%)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        4.7,
+        6
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        1.7,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.7,
+        2
+       ]
+      },
+      "why": "That is the value for methionine. Lysine is scarcer in the mix."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         {
+          "fn": "pct",
+          "args": [
+           4.7,
+           6
+          ]
+         },
+         {
+          "fn": "pct",
+          "args": [
+           1.7,
+           2
+          ]
+         }
+        ]
+       ]
+      },
+      "why": "You took the mean. The scarcest one sets the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-8",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What lesson for people who eat no meat follows from this table?",
+   "stimulus": "nutrients-diet-s2",
+   "options": [
+    "Different plant foods can fill each other’s gaps",
+    "Plants contain no essential amino acids",
+    "One plant food in larger amounts is the best plan",
+    "Protein should be replaced by fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The foods do not have to be eaten at the same meal.",
+    "options": [
+     "Right: grains are often low in lysine, and beans are often low in methionine.",
+     "Both plant feeds contain them, in different shares.",
+     "That adds energy too, and the same amino acid stays scarce.",
+     "Fat does not supply amino acids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-9",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the rats show about vitamin C?",
+   "stimulus": "nutrients-diet-s3",
+   "options": [
+    "Rats do not use vitamin C",
+    "Vitamin C is harmful to rats",
+    "Rats store enough vitamin C at birth for life",
+    "Rats can make their own vitamin C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "“Essential” is said of a nutrient for a certain animal.",
+    "options": [
+     "The data show that they can do without it in food. They may still use it.",
+     "The gain is the same with and without it in the diet.",
+     "This would need a much longer test, and there is a simpler reading.",
+     "Right: they need it in their cells but not in their food."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-10",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene for one enzyme of the vitamin C pathway is broken in guinea pigs, as it is in humans. Why could such a mutation spread in their ancestors?",
+   "stimulus": "nutrients-diet-s3",
+   "options": [
+    "It gave them more vitamin C",
+    "Their food held plenty of the vitamin",
+    "The enzyme used up too much oxygen for a small animal",
+    "Vitamin C stopped being needed by their cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What a species gets every day from food it does not have to make.",
+    "options": [
+     "A broken enzyme gives less.",
+     "Right: with fresh plants each day, losing the enzyme did no harm.",
+     "Nothing in the table points to this.",
+     "The table shows that they still need it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-11",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions about thiamine does the table support? Select all that apply.",
+   "stimulus": "nutrients-diet-s3",
+   "options": [
+    "It is needed in the diet of both animals",
+    "It gives the animals energy",
+    "Rats need twice as much of it as guinea pigs",
+    "Its lack slows growth although there is enough energy"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Small amounts are enough, because a coenzyme is used again and again.",
+    "options": [
+     "Right: both hardly gained without it.",
+     "Not right: all diets held the same energy. Vitamins are not fuel.",
+     "Not right: amounts were not compared.",
+     "Right: thiamine becomes a coenzyme in respiration, so the food cannot be used well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-12",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hedgehog goes into its winter sleep with 250 g of body fat. It uses 15 kcal per day. For how many days does the fat last?",
+   "why": {
+    "correct": "$250 \\times 9 = 2{,}250$ kcal, and $\\frac{2{,}250}{15} = 150$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        9
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          250,
+          4
+         ]
+        },
+        15
+       ]
+      },
+      "why": "That is the value for carbohydrate. Fat holds 9 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        15
+       ]
+      },
+      "why": "You divided grams by kcal. First turn the fat into energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-13",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why would the hedgehog be worse off with the same energy stored as glycogen?",
+   "options": [
+    "Glycogen is hard to break down in the cold",
+    "Glycogen holds no energy",
+    "The store would weigh far more",
+    "Glycogen is found just in plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why migrating birds and sleeping hedgehogs carry fat.",
+    "options": [
+     "It can. Liver and muscle use it in winter as well.",
+     "It holds about 4 kcal per gram.",
+     "Right: more than twice the mass as dry matter, and glycogen also binds water.",
+     "Glycogen is the animal store. Plants store starch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-14",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an essential nutrient for a human?",
+   "options": [
+    "Glycine, an amino acid that our cells make from another one",
+    "Iodine, which the thyroid gland needs",
+    "Cholesterol, which membranes contain",
+    "Glucose, the main fuel of the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions: is it needed, and can the body make it?",
+    "options": [
+     "What the body can make is not essential in the diet.",
+     "Right: no element can be made by a body.",
+     "The liver makes it.",
+     "The liver can make glucose from other molecules."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-15",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child eats enough rice to feel full, and grows poorly. Blood tests show too little iron and vitamin A. Which word fits?",
+   "options": [
+    "Malnourished, with enough energy",
+    "Undernourished in energy",
+    "Overnourished",
+    "Well nourished"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Feeling full says something about volume and energy, not about vitamins and minerals.",
+    "options": [
+     "Right: the energy is there, and essential nutrients are missing.",
+     "The child gets enough energy.",
+     "Too much of something is not the problem here.",
+     "Growth and blood tests show a lack."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-16",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Very large doses of vitamin A over months can harm a person. The same is rare with vitamin B1. What explains the difference?",
+   "options": [
+    "Vitamin A is a mineral, and minerals are poisons",
+    "Vitamin B1 is made by human cells when it is needed",
+    "Vitamin A holds more energy",
+    "Vitamin A dissolves in fat and is stored"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Polar or nonpolar: the chemistry decides whether a vitamin is kept or lost.",
+    "options": [
+     "Vitamin A is an organic molecule.",
+     "It is essential, so the cells do not make it.",
+     "Vitamins are not used as fuel.",
+     "Right: extra vitamin B1 dissolves in water and leaves with the urine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nutrients-diet-17",
+   "unit": "digestion-excretion",
+   "topic": "nutrients-diet",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pairs of nutrient and use are right? Select all that apply.",
+   "options": [
+    "Vitamin D: carries oxygen in the blood",
+    "Calcium: hardens bones and helps blood to clot",
+    "Iron: part of hemoglobin",
+    "Vitamin K: becomes the pigment of the eye"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Learn each one together with the problem that its lack causes.",
+    "options": [
+     "Not right: iron in hemoglobin does this. Vitamin D helps to take up calcium.",
+     "Right: it has both jobs.",
+     "Right: oxygen binds to it.",
+     "Not right: that is vitamin A. Vitamin K is needed for clotting factors."
+    ]
+   }
+  }
+ ]
+}
