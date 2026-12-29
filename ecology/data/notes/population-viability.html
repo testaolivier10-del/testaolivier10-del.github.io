@@ -1,0 +1,54 @@
+<p>By the early 1990s the Florida panther was down to 20 to 30 adults, cut off from all other pumas. Kinked tails and heart defects were common. Most males born from 1990 to 1992 had at least one testis that had not descended. In 1995 managers released eight female pumas from Texas. Five of them bred. Warren Johnson and coworkers reported in 2010 that the number of panthers had tripled. Kittens with a Texas ancestor survived about twice as well as the others.</p>
+<p>Something had been wrong that more land alone would not have cured.</p>
+
+<h2>Why mating with kin does harm</h2>
+<p>Most individuals carry a few harmful gene versions without knowing it. One working copy is usually enough, so nothing shows. Relatives often carry the <i>same</i> harmful version. If they mate, some of their young get it twice. <b>Inbreeding</b> is mating between relatives, and the drop in survival or fertility that follows is <b>inbreeding depression</b>.</p>
+<p>In a small, closed population no one needs to choose a relative. After a few generations all possible mates are kin.</p>
+
+<h2>Heads and genes: the effective size</h2>
+<p>How fast is variety lost? Drift takes $\frac{1}{2N}$ of the heterozygosity per generation, if all adults breed equally. They rarely do. So we use the <b>effective population size</b>, $N_e$: the size of an ideal population that would lose variety at the same speed. If the sexes breed in unequal numbers,</p>
+<p>$$N_e = \frac{4 N_m N_f}{N_m + N_f}$$</p>
+<p>Here $N_m$ is the number of breeding males and $N_f$ of breeding females. Large differences in family size and years of low numbers also press $N_e$ down. In many wild species it is around 0.1 to 0.2 of the adults counted.</p>
+<div class="worked">
+<p><b>Worked problem: a herd with few fathers.</b> In a herd of antelope 8 males and 72 females breed. How large is $N_e$, and how much variety is left after 6 generations?</p>
+<p><b>1. Effective size:</b> 4 × 8 × 72 / 80 = 28.8.</p>
+<p><b>2. Loss per generation:</b> 1/(2 × 28.8) = 0.0174, so the factor is 0.9826.</p>
+<p><b>3. Six generations:</b> 0.9826<sup>6</sup> = 0.90. A tenth of the variety is gone.</p>
+<p><b>4. Compare:</b> if 40 males and 40 females bred, $N_e$ would be 80 and 96% would be left.</p>
+</div>
+
+<h2>The vortex</h2>
+<p>Now put the dangers together. A small population becomes inbred. Fewer young survive, so it gets smaller. Chance, bad years and Allee effects bite harder. The next generation is more inbred still. Michael Gilpin and Michael Soulé called this the <b>extinction vortex</b> in 1986.</p>
+<figure id="fig-vortex" data-fig="viability-vortex"><figcaption>Each problem feeds the next.</figcaption></figure>
+<p>A way out is <b>genetic rescue</b>: a few unrelated individuals are brought in and breed. It worked for the panther. In Illinois, hatching in a small flock of prairie chickens rose from 38% to 94% after birds from other states were released. Yet the flock stayed small, because little prairie was left. Rescue has risks too. Newcomers may bring disease, or genes that fit a different place.</p>
+
+<h2>How many are enough?</h2>
+<p>The <b>minimum viable population</b> (MVP) is the smallest size with a high chance of lasting for a set time. Mark Shaffer, who made the idea known in 1981, asked for 99% over 1,000 years. Many plans use 95% over 100 years.</p>
+<p>A quick guide is the <b>50/500 rule</b> from 1980: an effective size of 50 to avoid strong inbreeding for a few generations, and 500 to keep the ability to evolve. In 2014 Richard Frankham and coworkers argued for 100 and 1,000. Others think that 50 and 500 are still useful. All of these are <i>effective</i> sizes, so the number of adults must be several times larger.</p>
+<p>A <b>population viability analysis</b> (PVA) goes further. It takes the births, deaths and yearly swings of a real population, lets a computer roll the dice, and repeats this many times. The share of runs that end in extinction is the risk.</p>
+<figure id="fig-mvp" data-fig="viability-mvp-curves"><figcaption>Calculated for an average growth rate of 1% a year. The dashed line is a risk of 5%. The numbers mark where each curve crosses it.</figcaption></figure>
+<p>Look at the two curves. The average growth is the same. If years differ more, a much larger population is needed for the same safety.</p>
+<div class="worked">
+<p><b>Worked problem: which plan for the toads?</b> A PVA for 60 toads is run 2,000 times over 50 years. With no action 900 runs die out. If the road is fenced, 340 do. If 40 more toads are released once, 620 do. The money is enough for one plan. Which?</p>
+<p><b>1. Turn counts into risks:</b> 900/2000 = 45%, 340/2000 = 17%, 620/2000 = 31%.</p>
+<p><b>2. Compare:</b> the fence cuts the risk by 28 points, the release by 14.</p>
+<p><b>3. Why this makes sense:</b> the fence lowers deaths every year. The release helps once.</p>
+<p><b>4. Before you decide:</b> change the uncertain inputs a little and run it again. If the fence stays ahead, the choice is safe even if 17% is not exact.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>50/500 rule</th><th>PVA</th></tr></thead>
+<tbody>
+<tr><th>Looks at</th><td>Genes</td><td>Births, deaths, chance, sometimes genes</td></tr>
+<tr><th>Needs</th><td>A guess at <i>N</i><sub>e</sub></td><td>Years of data</td></tr>
+<tr><th>Gives</th><td>A rough target</td><td>Risk for each plan</td></tr>
+<tr><th>Weak point</th><td>The same number for all species</td><td>Poor data, and dangers left out of the model</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the head count where the effective size belongs.</b></li>
+<li><b>Giving an MVP without a chance and a time.</b></li>
+<li><b>Thinking that a population below the MVP is lost.</b> Its risk is higher than we want. Many have come back with help.</li>
+<li><b>Curing the genes and forgetting the cause.</b> A flock without a home stays small.</li>
+</ul>

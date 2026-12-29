@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "population-viability-s1": {
+   "kind": "quantitative",
+   "title": "Two seal beaches",
+   "text": "On each beach 100 adult seals breed. On the north beach a few large males father all pups.",
+   "invented": true,
+   "table": {
+    "caption": "Who breeds (invented data for practice)",
+    "cols": [
+     "Beach",
+     "Breeding males",
+     "Breeding females"
+    ],
+    "rows": [
+     [
+      "North",
+      "5",
+      "95"
+     ],
+     [
+      "South",
+      "40",
+      "60"
+     ]
+    ]
+   }
+  },
+  "population-viability-s2": {
+   "kind": "quantitative",
+   "title": "Prairie chickens in Illinois",
+   "text": "Greater prairie chickens once numbered in the millions in Illinois. By the 1960s a small flock was left, cut off from others by farmland. From 1992 on, birds from Minnesota, Kansas and Nebraska were released there.",
+   "source": "University of Illinois news release, November 1998, on Westemeier and others 1998, Science 282:1695-1698",
+   "table": {
+    "caption": "Birds in Jasper County, and hatching",
+    "cols": [
+     "Year",
+     "Birds",
+     "Eggs that hatched"
+    ],
+    "rows": [
+     [
+      "1930",
+      "",
+      "93%"
+     ],
+     [
+      "1962",
+      "about 2,000",
+      ""
+     ],
+     [
+      "1990",
+      "",
+      "38%"
+     ],
+     [
+      "1994",
+      "fewer than 50",
+      ""
+     ],
+     [
+      "1996, after the releases",
+      "",
+      "94%"
+     ]
+    ]
+   }
+  },
+  "population-viability-s3": {
+   "kind": "quantitative",
+   "title": "What the model says about a hare",
+   "text": "A team runs a model with chance in it 1,000 times for each starting size of a mountain hare population. It counts the runs that die out within 100 years. One site is modeled at a time.",
+   "invented": true,
+   "table": {
+    "caption": "1,000 runs for each size (invented data for practice)",
+    "cols": [
+     "Hares at the start",
+     "Runs that died out"
+    ],
+    "rows": [
+     [
+      "25",
+      "620"
+     ],
+     [
+      "50",
+      "380"
+     ],
+     [
+      "100",
+      "170"
+     ],
+     [
+      "200",
+      "60"
+     ],
+     [
+      "400",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-population-viability-1",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a minimum viable population?",
+   "options": [
+    "The smallest number of animals that can still find mates and breed",
+    "The number at which a population stops growing for lack of food",
+    "The smallest number with a high chance of lasting for a set time",
+    "The number of animals left when a species gets legal protection"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without \"how likely\" and \"for how long\", the term has no meaning.",
+    "options": [
+     "Two could do that, but their future would be very uncertain.",
+     "That is close to the carrying capacity.",
+     "Right: both the chance and the time have to be stated.",
+     "Laws use other tests. This is a result of a calculation."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-2",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With $N_e = \\frac{4 N_m N_f}{N_m + N_f}$, what is the effective population size on the north beach?",
+   "stimulus": "population-viability-s1",
+   "why": {
+    "correct": "$N_e = \\frac{4 \\times 5 \\times 95}{5 + 95} = \\frac{1900}{100} = 19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      5,
+      95
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the head count. With five fathers the genes come through a narrow gate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          95
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You left out the 4 in front. Multiply the product of males and females by 4 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-3",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Heterozygosity falls by the factor $1 - \\frac{1}{2N_e}$ per generation. Write the setup for the share that is left on the north beach after 10 generations, with $N_e = 19$. Then give the number.",
+   "stimulus": "population-viability-s1",
+   "why": {
+    "correct": "$\\left(1 - \\frac{1}{38}\\right)^{10} = 0.9737^{10} = 0.766$. About 23% of the variety is lost."
+   },
+   "setup": {
+    "answer": "(1-1/(2*19))^10",
+    "mistakes": [
+     {
+      "expr": "(1-1/(2*100))^10",
+      "why": "That uses the head count. Use the effective size, 19."
+     },
+     {
+      "expr": "1-10/(2*19)",
+      "why": "The loss compounds. Raise the factor to the power 10."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           1,
+           38
+          ]
+         }
+        ]
+       },
+       10
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-population-viability-4",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would raise the effective size of the north beach most?",
+   "stimulus": "population-viability-s1",
+   "options": [
+    "Five more males breed: 10 males and 95 females",
+    "Fifty more females breed: 5 males and 145 females",
+    "Each female has two pups a year instead of one pup",
+    "Two hundred seals that do not breed move to the beach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When one sex is scarce among breeders, adding more of the other does almost nothing.",
+    "options": [
+     "Right: $4 \\times 10 \\times 95/105 = 36$. The rarer sex sets the limit.",
+     "$4 \\times 5 \\times 145/150 = 19.3$, hardly more than 19.",
+     "More pups, but still from the same five fathers.",
+     "They raise the head count and pass on no genes."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-5",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the south beach have to fear less than the north beach?",
+   "stimulus": "population-viability-s1",
+   "options": [
+    "A storm that kills most of the pups in one year",
+    "A fall in the number of fish in the sea nearby",
+    "A bad year in which few adults survive",
+    "The loss of gene variety through chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Effective size is about genes. The other dangers depend on heads, food and weather.",
+    "options": [
+     "That hits both beaches, whatever their genes.",
+     "Both herds have 100 adults to feed.",
+     "The head counts are the same.",
+     "Right: its effective size is 96, five times as large."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-6",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take 2,000 birds in 1962 and 50 in 1994. By what factor did the flock multiply per year, on average?",
+   "stimulus": "population-viability-s2",
+   "why": {
+    "correct": "$\\left(\\frac{50}{2000}\\right)^{1/32} = 0.025^{1/32} = 0.89$. The flock lost about 11% a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        50,
+        2000
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        2000
+       ]
+      },
+      "why": "That is the factor for all 32 years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.025,
+        32
+       ]
+      },
+      "why": "Take the 32nd root. Do not divide by 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-7",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of the data points to inbreeding, and not just to a lack of prairie?",
+   "stimulus": "population-viability-s2",
+   "options": [
+    "The flock fell from about 2,000 birds to fewer than 50",
+    "Hatching recovered once unrelated birds arrived",
+    "Hatching was high in 1930, when birds were common",
+    "The birds came from three states with more prairie"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A repair that works is good evidence for the cause, though a flock without new birds for comparison would make it stronger.",
+    "options": [
+     "Loss of prairie alone could do that.",
+     "Right: the land was the same. What changed was the genes.",
+     "It shows a decline, and many things changed in 60 years.",
+     "Where they came from does not show what was wrong."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-8",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study in 2017 found that the flock stayed small and still depended on help. What explains this best?",
+   "stimulus": "population-viability-s2",
+   "options": [
+    "The new birds were too closely related to each other",
+    "The new genes were lost again within a single year",
+    "New genes do not add prairie, and little of it was left",
+    "The birds had become used to being fed by people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small numbers are often a symptom. The cause that made them small has to be treated as well.",
+    "options": [
+     "They came from three states and hatching rose to 94%.",
+     "Hatching stood at 94% in 1996, four years after the first releases.",
+     "Right: genetic rescue removes one brake. It does not bring back habitat.",
+     "Nothing in the text says so."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-9",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The goal is a chance of at least 95% to last 100 years. Which is the smallest starting size in the table that meets it?",
+   "stimulus": "population-viability-s3",
+   "why": {
+    "correct": "95% to last means at most 5% lost, or 50 runs of 1,000. With 200 hares 60 runs died out, 6%. With 400 it was 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "hares",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "With 200 hares 6% of the runs died out, just over the limit of 5%."
+     },
+     {
+      "value": 25,
+      "why": "A smaller number has a larger risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-10",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Plan 1 keeps 200 hares at one site. Plan 2 keeps 100 hares at each of two sites whose fates are independent. Write the setup for the chance that plan 2 loses all hares within 100 years. Then give the number.",
+   "stimulus": "population-viability-s3",
+   "why": {
+    "correct": "Both sites must fail: $0.17 \\times 0.17 = 0.029$. That is less than the 0.06 of plan 1."
+   },
+   "setup": {
+    "answer": "(170/1000)^2",
+    "mistakes": [
+     {
+      "expr": "2*170/1000",
+      "why": "That adds the risks. All hares are lost only if both sites fail: multiply."
+     },
+     {
+      "expr": "1-(170/1000)^2",
+      "why": "That is the chance that at least one site keeps its hares."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.17,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "eco-population-viability-11",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In truth the two sites share the same hard winters. How does this change the result for plan 2?",
+   "stimulus": "population-viability-s3",
+   "options": [
+    "The chance of total loss becomes lower than the 0.029 above",
+    "The chance of total loss is higher than 0.029",
+    "Nothing changes, because each site still has 100 hares",
+    "Plan 2 can now be treated as one site with 200 hares"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check the assumption of independence before you multiply chances.",
+    "options": [
+     "Shared bad years make double losses more likely, not less.",
+     "Right: when one site has a bad year, so does the other. Multiplying the two chances is then too hopeful.",
+     "The number of hares is the same. The link between the fates is new.",
+     "Only if the two shared all luck, good and bad."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-12",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is a model like this most reliable for?",
+   "stimulus": "population-viability-s3",
+   "options": [
+    "Naming the year in which the hares will die out",
+    "Proving that 400 hares are safe from extinction",
+    "Replacing counts of the hares in the coming years",
+    "Comparing plans that are run with the same assumptions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treat the output as a comparison between choices, not as a forecast.",
+    "options": [
+     "Each run gives another year. The model gives chances.",
+     "Twenty of 1,000 runs with 400 hares still ended in extinction.",
+     "Counts are what the model is built on and checked with.",
+     "Right: errors in the inputs affect all plans in a like way, so the ranking is often safer than the numbers."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-13",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The effective size over several generations is the harmonic mean of the sizes. A newt population had 500, 20 and 500 breeders in three generations. What was its effective size?",
+   "why": {
+    "correct": "$\\frac{3}{1/500 + 1/20 + 1/500} = \\frac{3}{0.054} = 55.6$, about 56. One crash counts far more than two good generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          500
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 340,
+      "why": "That is the ordinary mean. The harmonic mean is pulled toward the smallest value."
+     },
+     {
+      "value": 0.054,
+      "why": "That is the sum of the inverses. Divide 3 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-14",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In many wild species the effective size is only about 0.15 of the head count. How many adults are needed for an effective size of 100?",
+   "why": {
+    "correct": "$\\frac{100}{0.15} = 667$ adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "adults",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        0.15
+       ]
+      },
+      "why": "The head count must be larger than the effective size. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-15",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vole population multiplies by 1.4 in good years and by 0.6 in bad years, and the two kinds alternate. What is the average factor per year in the long run?",
+   "why": {
+    "correct": "Use the geometric mean: $\\sqrt{1.4 \\times 0.6} = \\sqrt{0.84} = 0.917$. The population shrinks by about 8% a year, though the plain average of the two is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.4,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the ordinary mean. Growth multiplies, so take the square root of the product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-viability-16",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain of the extinction vortex.",
+   "why": {
+    "correct": "Each turn makes the next one stronger."
+   },
+   "specific": {
+    "frame": "In a small population more matings are between ___. Their young show ___ harmful gene versions in double copy, so fewer survive. Numbers ___, and the next generation is ___ related.",
+    "slots": {
+     "a": {
+      "label": "Matings between",
+      "options": [
+       "relatives",
+       "strangers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a small group nearly all possible mates are kin."
+      }
+     },
+     "b": {
+      "label": "Harmful versions",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Kin tend to carry the same harmful versions, so double copies become more common."
+      }
+     },
+     "c": {
+      "label": "Numbers",
+      "options": [
+       "fall",
+       "rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fewer survivors mean fewer adults."
+      }
+     },
+     "d": {
+      "label": "Next generation",
+      "options": [
+       "more closely",
+       "less closely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fewer parents mean more shared ancestors."
+      }
+     }
+    },
+    "model": "In a small population more matings are between relatives. Their young show more harmful gene versions in double copy, so fewer survive. Numbers fall, and the next generation is more closely related."
+   }
+  },
+  {
+   "id": "eco-population-viability-17",
+   "unit": "conservation-ecology",
+   "topic": "population-viability",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Managers plan to bring in animals from another population for genetic rescue. Which points should worry them? Select all that apply.",
+   "options": [
+    "The newcomers could carry a disease that is new to the residents",
+    "The newcomers would bring gene versions that the residents lack",
+    "The residents might have more surviving young than before",
+    "The newcomers come from a very different climate"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Choose a source that is healthy, from a like habitat, and not separated for too long.",
+    "options": [
+     "Right: health checks and quarantine come first.",
+     "That is the purpose of the plan.",
+     "That is the hoped for result.",
+     "Right: their genes may fit badly here, and mixed young could do worse."
+    ]
+   }
+  }
+ ]
+}

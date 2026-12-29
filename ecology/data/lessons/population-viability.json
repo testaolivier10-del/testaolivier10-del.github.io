@@ -1,0 +1,71 @@
+{
+ "topic": "population-viability",
+ "hook": "In the early 1990s the Florida panther was down to 20 or 30 adults. Many had kinked tails, and many males had an undescended testis. In 1995 eight females from Texas were let go in south Florida. Within about ten years there were three times as many panthers.",
+ "prereq": [
+  {
+   "q": "How does genetic drift act in a small population?",
+   "options": [
+    "Variety is lost by chance, and quickly",
+    "Variety builds up by chance",
+    "It has no effect when numbers are small"
+   ],
+   "correct": 0,
+   "why": "Each generation passes on only a sample of the genes.",
+   "review": "drift-gene-flow-speciation"
+  },
+  {
+   "q": "What is demographic stochasticity?",
+   "options": [
+    "The luck of single lives and births",
+    "Good and bad years for all",
+    "A steady fall in births"
+   ],
+   "correct": 0,
+   "why": "It matters most when there are few individuals.",
+   "review": "allee-effects-chance"
+  }
+ ],
+ "figure": {
+  "figure": "viability-vortex",
+  "caption": "Each turn of the loop makes the population smaller and the next turn faster."
+ },
+ "chain": [
+  {
+   "cause": "A population is small and cut off",
+   "effect": "mates are often relatives"
+  },
+  {
+   "cause": "Relatives share rare harmful gene versions",
+   "effect": "more young get two copies, and fewer survive"
+  },
+  {
+   "cause": "Numbers drop further",
+   "effect": "drift and bad luck gain strength: the vortex"
+  },
+  {
+   "cause": "Unrelated animals join and habitat is restored",
+   "effect": "survival rises and numbers can grow"
+  }
+ ],
+ "ideas": [
+  "<i>N</i><sub>e</sub> = 4<i>N</i><sub>m</sub><i>N</i><sub>f</sub> / (<i>N</i><sub>m</sub> + <i>N</i><sub>f</sub>) when the sexes breed in unequal numbers.",
+  "Variety left after <i>t</i> generations: (1 − 1/(2<i>N</i><sub>e</sub>))<sup><i>t</i></sup>.",
+  "An MVP needs a chance and a time: for example 95% for 100 years.",
+  "A PVA compares plans. It does not name the year of extinction."
+ ],
+ "misconception": {
+  "wrong": "A herd of 1,000 animals has the genetic safety of 1,000.",
+  "right": "If few of them breed, the effective size may be 100 or less."
+ },
+ "check": [
+  "eco-population-viability-1",
+  "eco-population-viability-2",
+  "eco-population-viability-3",
+  "eco-population-viability-6",
+  "eco-population-viability-7",
+  "eco-population-viability-9",
+  "eco-population-viability-10",
+  "eco-population-viability-15"
+ ],
+ "summary": "Small populations lose gene variety and become inbred, and inbred young often do worse. Together with bad luck this can pull a population down in a vortex. The effective size tells how fast variety is lost, and it is usually far below the head count. A population viability analysis runs a model with chance many times to find how risk depends on size and on what managers do. New blood can help, but the cause of the decline must be fixed as well."
+}
