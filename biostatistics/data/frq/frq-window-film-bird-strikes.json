@@ -1,0 +1,205 @@
+{
+ "id": "frq-window-film-bird-strikes",
+ "type": "problem",
+ "points": 10,
+ "title": "Window film and bird strikes",
+ "units": [
+  "study-design"
+ ],
+ "topics": [
+  "confounding-cause",
+  "controls-blinding",
+  "randomization-replication",
+  "blocking-factorial-designs"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Twelve buildings, one autumn",
+  "invented": true,
+  "text": "Birds die when they fly into glass. A campus tests a film with a dot pattern that birds can see. It sorts 12 buildings into 6 pairs with nearly the same area of glass. In each pair a coin decides which building gets the film. Two students walk around all the buildings each morning for 10 weeks and count dead birds. Each building has about 40 windows.",
+  "table": {
+   "caption": "Dead birds found in 10 weeks (invented data for practice)",
+   "cols": [
+    "Pair (from least to most glass)",
+    "With film",
+    "Without film"
+   ],
+   "rows": [
+    [
+     "1",
+     "5",
+     "11"
+    ],
+    [
+     "2",
+     "9",
+     "17"
+    ],
+    [
+     "3",
+     "10",
+     "19"
+    ],
+    [
+     "4",
+     "12",
+     "26"
+    ],
+    [
+     "5",
+     "14",
+     "31"
+    ],
+    [
+     "6",
+     "22",
+     "40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is this an experiment or an observational study? Give the reason, and name the explanatory variable and the response.",
+   "rubric": [
+    {
+     "point": "An experiment, because the campus (by coin) decided which buildings got the film.",
+     "accept": [
+      "the researchers set the condition",
+      "the treatment was assigned"
+     ]
+    },
+    {
+     "point": "Explanatory variable: film or no film. Response: the number of dead birds found at a building.",
+     "accept": [
+      "bird deaths in 10 weeks"
+     ]
+    }
+   ],
+   "sample": "It is an experiment, because the campus set the condition: a coin decided which building got the film. The explanatory variable is film or no film. The response is the number of dead birds found at each building."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A report says, \"480 windows were tested, so n = 480.\" What is the experimental unit, and what is this mistake called?",
+   "rubric": [
+    {
+     "point": "The unit is a building, so there are 12 units (6 for each treatment).",
+     "accept": [
+      "a building; 12",
+      "6 pairs of buildings"
+     ]
+    },
+    {
+     "point": "Pseudoreplication.",
+     "accept": [
+      "counting windows of one building as independent"
+     ]
+    }
+   ],
+   "sample": "The film was given to whole buildings, so the building is the unit. There are 12 units, 6 with film and 6 without. Counting the windows is pseudoreplication."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why were the buildings paired by area of glass before the coin was tossed? What did the coin add?",
+   "rubric": [
+    {
+     "point": "More glass means more strikes, so pairing takes this difference out of the comparison.",
+     "accept": [
+      "blocks remove a known source of variation",
+      "compares like with like"
+     ]
+    },
+    {
+     "point": "The coin spreads other differences, such as trees nearby, over the two groups by chance.",
+     "accept": [
+      "prevents confounding by unknown variables",
+      "keeps people from choosing the buildings"
+     ]
+    }
+   ],
+   "sample": "Buildings with more glass kill more birds, whatever is on the glass. Within a pair the area is nearly equal, so it drops out. The coin takes care of what the pairs do not match, such as trees or lamps nearby."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the mean difference within the pairs (without film minus with film).",
+   "rubric": [
+    {
+     "point": "Differences: 6, 8, 9, 14, 17 and 18.",
+     "accept": [
+      "six correct differences"
+     ]
+    },
+    {
+     "point": "Mean: 72/6 = 12 birds per building.",
+     "accept": [
+      "12"
+     ]
+    }
+   ],
+   "sample": "The differences are 6, 8, 9, 14, 17 and 18. Their sum is 72, and 72/6 = 12. On average 12 fewer birds died at the building with film.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mean",
+      "args": [
+       [
+        6,
+        8,
+        9,
+        14,
+        17,
+        18
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 72,
+       "why": "That is the sum of the differences. Divide by the 6 pairs."
+      },
+      {
+       "value": 24,
+       "why": "That is the mean count without film. Subtract the mean with film, which is 12, in each pair."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The students can see which buildings have the film. How could this bias the counts, and what could be done? State also one limit of the conclusion.",
+   "rubric": [
+    {
+     "point": "They might search harder, or count doubtful cases differently, at one kind of building. A fixed route and time for each building, or finds checked by someone who is not told where they came from, would help.",
+     "accept": [
+      "any reasonable measurement bias with a matching cure"
+     ]
+    },
+    {
+     "point": "The result holds for this film, this campus or this season, and not for each building everywhere.",
+     "accept": [
+      "one campus",
+      "one autumn",
+      "spring migration was not studied"
+     ]
+    }
+   ],
+   "sample": "A student who believes in the film may look less carefully where it is installed. Searching each building for the same time, along the same route, reduces this. The result comes from one campus in one autumn, so it may differ elsewhere or in spring."
+  }
+ ]
+}
