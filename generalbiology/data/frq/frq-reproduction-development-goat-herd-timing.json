@@ -29,7 +29,7 @@
     "Day 0",
     "Day 10",
     "Day 21",
-    "Day 40"
+    "Day 33"
    ],
    "rows": [
     [
@@ -91,19 +91,19 @@
      ]
     },
     {
-     "point": "Her progesterone is still high on day 21 (6.6) and on day 40 (7.0), so the corpus luteum did not break down.",
+     "point": "Her progesterone is still high on day 21 (6.6) and on day 33 (7.0), so the corpus luteum did not break down.",
      "accept": [
       "high on day 21 while that of Alma has fallen",
       "no drop at the end of the cycle"
      ]
     }
    ],
-   "sample": "Bee. On day 21 her progesterone is 6.6 ng/mL, when that of a goat that is not pregnant has dropped, as in Alma (0.3). It is still 7.0 on day 40. Her corpus luteum was kept alive by the signal of an embryo."
+   "sample": "Bee. On day 21 her progesterone is 6.6 ng/mL, when that of a goat that is not pregnant has dropped, as in Alma (0.3). It is still 7.0 on day 33. Her corpus luteum was kept alive by the signal of an embryo."
   },
   {
    "label": "c",
    "points": 2,
-   "prompt": "Alma was not pregnant and came into heat again. On which day did she ovulate the second time, and how old was her new corpus luteum on day 40? Show your work.",
+   "prompt": "Alma was not pregnant and came into heat again. On which day did she ovulate the second time, and how old was her new corpus luteum on day 33? Show your work.",
    "rubric": [
     {
      "point": "Second ovulation at about day 21, one cycle after day 0.",
@@ -112,20 +112,20 @@
      ]
     },
     {
-     "point": "40 − 21 = 19 days after the second ovulation.",
+     "point": "33 − 21 = 12 days after the second ovulation.",
      "accept": [
-      "19 days"
+      "12 days"
      ]
     }
    ],
-   "sample": "The cycle lasts 21 days, so she ovulated again on about day 21. On day 40 that was 40 − 21 = 19 days ago. (The value of 5.8 is still high, so this corpus luteum lasted a little longer than average, or she became pregnant after a second mating.)",
+   "sample": "The cycle lasts 21 days, so she ovulated again on about day 21. On day 33 that was 33 − 21 = 12 days ago. That fits her high progesterone, 5.8, since a corpus luteum works for about 17 days.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "sub",
       "args": [
-       40,
+       33,
        21
       ]
      },
@@ -135,7 +135,7 @@
      "tol": 0.4,
      "mistakes": [
       {
-       "value": 40,
+       "value": 33,
        "why": "That counts from the first ovulation. The second was on day 21."
       },
       {
