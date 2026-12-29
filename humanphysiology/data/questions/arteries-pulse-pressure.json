@@ -510,10 +510,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A capillary is 0.6 mm long. How long does blood spend in it, in seconds?",
+   "q": "In a hard run the flow is four times as large, 20 L/min, and twice as many capillaries are open. How long does blood now spend in a capillary that is 0.6 mm long, in seconds?",
    "stimulus": "arteries-pulse-pressure-s3",
    "why": {
-    "correct": "The velocity is 83/3000 = 0.028 cm/s, or 0.28 mm/s. Time = 0.6/0.28 = 2.2 s."
+    "correct": "The flow is 20,000/60 = 333 cm³/s and the area 6000 cm², so the velocity is 0.056 cm/s, or 0.56 mm/s. Time = 0.6/0.56 = 1.1 s. At rest it is 2.2 s. Without the extra capillaries it would be only 0.54 s."
    },
    "numeric": {
     "from": {
@@ -526,24 +526,24 @@
         {
          "fn": "div",
          "args": [
-          5000,
+          20000,
           60
          ]
         },
-        3000
+        6000
        ]
       }
      ]
     },
     "prob": false,
     "unit": "s",
-    "tol": 0.08,
+    "tol": 0.04,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        0.6,
+        0.06,
         {
          "fn": "div",
          "args": [
@@ -559,7 +559,29 @@
         }
        ]
       },
-      "why": "The length is in mm and the velocity in cm/s. Change 0.6 mm to 0.06 cm."
+      "why": "That is the time at rest. The flow is now four times as large and the area twice as large."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.06,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            20000,
+            60
+           ]
+          },
+          3000
+         ]
+        }
+       ]
+      },
+      "why": "Twice as many open capillaries make the total area 6000 cm², not 3000."
      }
     ]
    }
@@ -572,22 +594,22 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Water speeds up when a river narrows. A capillary is much narrower than the aorta, yet blood is slowest there. Why?",
+   "q": "On the way from the capillaries to the venae cavae the pressure keeps falling, yet the blood speeds up again. Why?",
    "stimulus": "arteries-pulse-pressure-s3",
    "options": [
-    "The pressure is lower there, and a low pressure means slow blood",
-    "All the capillaries together make a much wider path",
-    "The red cells rub on the wall, and this drags on the blood",
-    "Most of the blood goes back to the heart before it gets there"
+    "The low pressure pulls the blood along faster",
+    "The veins join, and the total area gets smaller",
+    "The veins hold more blood, so more passes each second",
+    "The blood gets thinner once its oxygen is gone"
    ],
    "correct": 1,
    "why": {
-    "correct": "The river does not narrow. It spreads out into a huge, shallow delta. The slow flow gives time for exchange.",
+    "correct": "Velocity is flow over total area. The same 83 cm³ passes each second, through 3000 cm² in the capillaries and only 8 cm² in the venae cavae.",
     "options": [
-     "The venae cavae have a lower pressure still, and blood moves faster in them.",
-     "Right: 3000 cm² against 4 cm². It is the total area that counts.",
-     "They do rub, but the flow through the whole level is still 83 cm³ per second.",
-     "The whole output passes through the capillaries."
+     "A pressure value says nothing about speed. The aorta has the highest pressure and the fastest blood.",
+     "Right: small veins merge into fewer, larger ones, and the area falls from 3000 to 8 cm².",
+     "The flow is 83 cm³ per second at every level. How much a vessel holds does not change that.",
+     "Giving up oxygen does not make blood thinner."
     ]
    }
   },

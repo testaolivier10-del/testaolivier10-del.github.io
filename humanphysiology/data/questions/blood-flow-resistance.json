@@ -53,7 +53,7 @@
   },
   "blood-flow-resistance-s2": {
    "kind": "quantitative",
-   "title": "Where the pressure is lost",
+   "title": "Five stretches of the circulation",
    "text": "Average pressures along the systemic circulation of an adult at rest. The cardiac output is 5.0 L/min.",
    "invented": true,
    "table": {
@@ -363,42 +363,35 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What is the total peripheral resistance, in mmHg per L/min?",
+   "q": "What is the resistance of all the capillaries together, in mmHg per L/min?",
    "stimulus": "blood-flow-resistance-s2",
    "why": {
-    "correct": "(94 − 4)/5.0 = 90/5.0 = 18 mmHg per L/min."
+    "correct": "The drop across the capillaries is 34 − 16 = 18 mmHg, and 18/5.0 = 3.6 mmHg per L/min. The arterioles have 42/5.0 = 8.4, more than twice as much."
    },
    "numeric": {
     "from": {
-     "fn": "tpr",
+     "fn": "flow",
      "args": [
-      94,
-      4,
+      {
+       "fn": "sub",
+       "args": [
+        34,
+        16
+       ]
+      },
       5
      ]
     },
     "prob": false,
-    "tol": 0.2,
+    "tol": 0.05,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        94,
-        5
-       ]
-      },
-      "why": "Subtract the pressure at the end of the veins first."
+      "value": 18,
+      "why": "That is the pressure drop in mmHg. Divide it by the flow, 5.0 L/min."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        5,
-        90
-       ]
-      },
-      "why": "That is upside down. Resistance is pressure difference over flow."
+      "value": 6.8,
+      "why": "That uses the pressure at the start alone. Take the drop across the capillaries, 34 − 16."
      }
     ]
    }
