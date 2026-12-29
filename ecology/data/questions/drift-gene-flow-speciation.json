@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "drift-gene-flow-speciation-s1": {
+   "kind": "quantitative",
+   "title": "Two lizards per island",
+   "text": "In 2004 a hurricane wiped out the brown anoles (<i>Anolis sagrei</i>) on some tiny Bahamian islands. In 2005 researchers put one male and one female on each of seven of these islands. All came from one large island with tall, thick bushes. The small islands have low, thin bushes.",
+   "source": "Kolbe and others, Science 335 (2012)",
+   "table": {
+    "caption": "What happened on the islands",
+    "cols": [
+     "What was measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Numbers after two years",
+      "about 13 times the starting number, on average"
+     ],
+     [
+      "Number of gene variants, compared with the source",
+      "46% lower"
+     ],
+     [
+      "Relative length of the hind legs of males, 2006 to 2009",
+      "fell on all seven islands, by 6.5% on average"
+     ],
+     [
+      "Order of the islands by leg length",
+      "the 2006 order still predicted the 2009 order"
+     ]
+    ]
+   }
+  },
+  "drift-gene-flow-speciation-s2": {
+   "kind": "quantitative",
+   "title": "Frogs in four ponds",
+   "text": "Researchers count the gene variants in frogs from four ponds of the same age and depth.",
+   "invented": true,
+   "table": {
+    "caption": "Frog ponds (invented data for practice)",
+    "cols": [
+     "Pond",
+     "Breeding adults",
+     "Distance to the next pond (km)",
+     "Variants per gene"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "800",
+      "0.5",
+      "8.2"
+     ],
+     [
+      "Birch",
+      "760",
+      "13",
+      "7.0"
+     ],
+     [
+      "Cedar",
+      "40",
+      "0.6",
+      "6.6"
+     ],
+     [
+      "Dogwood",
+      "36",
+      "14",
+      "2.8"
+     ]
+    ]
+   }
+  },
+  "drift-gene-flow-speciation-s3": {
+   "kind": "quantitative",
+   "title": "Salt grass beside a road",
+   "text": "Salt is spread on a road in winter. A strip of grass beside it is mostly salt tolerant. Pollen blows in from a wide pasture. The tolerance allele has a frequency of 0.80 in the strip and 0.10 in the pasture. In each generation, 15% of the gene copies in the new seeds of the strip come from the pasture.",
+   "invented": true,
+   "table": {
+    "caption": "Grass and salt (invented data for practice)",
+    "cols": [
+     "Place",
+     "Frequency of the tolerance allele"
+    ],
+    "rows": [
+     [
+      "Strip",
+      "0.80"
+     ],
+     [
+      "Pasture",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "drift-gene-flow-speciation-s4": {
+   "kind": "quantitative",
+   "title": "A new grass in Southampton Water",
+   "text": "In the 1800s an American cordgrass came to the south coast of England, probably with ships. There it crossed with the local cordgrass. The hybrid was sterile. Before 1900 a fertile plant had arisen from it by a doubling of its chromosomes. It spread over mudflats along many coasts.",
+   "source": "Gray and Benham (editors), Spartina anglica: a research review, 1990; counts by C. J. Marchant",
+   "table": {
+    "caption": "Four cordgrasses",
+    "cols": [
+     "Plant",
+     "Chromosomes in a body cell"
+    ],
+    "rows": [
+     [
+      "Local cordgrass (<i>Spartina maritima</i>)",
+      "60"
+     ],
+     [
+      "American cordgrass (<i>Spartina alterniflora</i>)",
+      "62"
+     ],
+     [
+      "Sterile hybrid",
+      "?"
+     ],
+     [
+      "Fertile new species (<i>Spartina anglica</i>)",
+      "120 to 124"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-drift-gene-flow-speciation-1",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is gene flow?",
+   "options": [
+    "The passing of genes from parents to their own young",
+    "The arrival of genes in a population from another one",
+    "The chance loss of genes from a small population",
+    "The spread of a helpful gene through a population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A visitor that never breeds brings no gene flow.",
+    "options": [
+     "That is inheritance inside one population.",
+     "Right: by animals, pollen, seeds or larvae that move and then breed.",
+     "That is genetic drift.",
+     "That is natural selection."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-2",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For one gene, what is the largest number of different variants that a new island can start with? Each lizard has two copies of the gene.",
+   "stimulus": "drift-gene-flow-speciation-s1",
+   "why": {
+    "correct": "Two lizards with two copies each carry $2 \\times 2 = 4$ copies, so at most 4 different variants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That counts the lizards. Each one carries two copies."
+     },
+     {
+      "value": 14,
+      "why": "That is the number of lizards on all seven islands."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-3",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Averaged over genes, suppose the large island has 6.0 variants per gene. How many per gene does a small island have, if the number is 46% lower?",
+   "stimulus": "drift-gene-flow-speciation-s1",
+   "why": {
+    "correct": "54% remain: $6.0 \\times 0.54 = 3.2$ variants per gene. That fits a start with at most 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      0.54
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        0.46
+       ]
+      },
+      "why": "That is the number lost. Take the part that remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-4",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leg length fell on all seven islands. Which process does this point to?",
+   "stimulus": "drift-gene-flow-speciation-s1",
+   "options": [
+    "Natural selection by the thin bushes",
+    "Genetic drift, since the populations are small",
+    "Gene flow from the large island",
+    "A founder effect, since each began with two lizards"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same change again and again is the mark of selection. Chance scatters.",
+    "options": [
+     "Right: seven separate populations changed in the same direction in the same kind of habitat.",
+     "Drift has no direction. Some islands should then have gone up.",
+     "The large island has long-legged lizards, so new arrivals would have slowed the change.",
+     "It explains why the islands started out different, not why all moved the same way."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-5",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The islands that began with longer legs still had longer legs four years later. What does this show?",
+   "stimulus": "drift-gene-flow-speciation-s1",
+   "options": [
+    "Selection had no effect on these islands",
+    "The islands exchanged many lizards",
+    "The islands had different kinds of bushes",
+    "Chance at the start can leave a lasting mark"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The authors conclude that both processes shaped the lizards.",
+    "options": [
+     "Legs became shorter on every one of them.",
+     "Exchange would have made them more alike.",
+     "They might, but this result is about the starting order being kept.",
+     "Right: founder effects and selection worked together."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-6",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows best what small population size does, without help from neighbors?",
+   "stimulus": "drift-gene-flow-speciation-s2",
+   "options": [
+    "Alder with Cedar",
+    "Cedar with Dogwood",
+    "Birch with Dogwood",
+    "Alder with Dogwood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one factor at a time: here size, with distance held long.",
+    "options": [
+     "Both have a neighbor close by, and gene flow hides much of the effect.",
+     "Both are small. This pair shows the effect of distance.",
+     "Right: both are isolated, and they differ in size: 7.0 against 2.8.",
+     "They differ in size and in distance, so the two causes are mixed."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-7",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the number of variants in Dogwood lower than in Cedar?",
+   "stimulus": "drift-gene-flow-speciation-s2",
+   "why": {
+    "correct": "$\\frac{6.6 - 2.8}{6.6} = 0.58$, so 58% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.6,
+        2.8
+       ]
+      },
+      6.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.8,
+        6.6
+       ]
+      },
+      "why": "That is what remains. Find the part that is missing."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8.2,
+          2.8
+         ]
+        },
+        8.2
+       ]
+      },
+      "why": "That compares with Alder. The question asks about Cedar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-8",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cedar is almost as small as Dogwood but has more than twice as many variants. What is the best explanation?",
+   "stimulus": "drift-gene-flow-speciation-s2",
+   "options": [
+    "The frogs in Cedar mutate faster",
+    "Frogs from the pond nearby bring variants in",
+    "Natural selection favors variety in small ponds",
+    "Cedar has more adults than Dogwood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Drift takes variation out of a population. Gene flow puts it back.",
+    "options": [
+     "Nothing suggests that, and mutation is far too slow to matter here.",
+     "Right: gene flow replaces what drift removes.",
+     "Dogwood is small too and has little variety.",
+     "40 against 36 is a tiny difference."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-9",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A highway cuts Cedar off from its neighbor. No frog crosses it. What do you expect over the next decades?",
+   "stimulus": "drift-gene-flow-speciation-s2",
+   "options": [
+    "No change, since the pond itself is the same",
+    "More variants, since the frogs now need to adapt",
+    "A slow loss of variants, toward the level of Dogwood",
+    "A rapid change into a new species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why road crossings for wildlife can matter for genes as well as for safety.",
+    "options": [
+     "The pond is the same, but its frogs have lost their source of new variants.",
+     "Need does not create variants.",
+     "Right: drift goes on and nothing makes up for it.",
+     "Isolation is a first step. Splitting takes far longer, if it happens."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-10",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the allele frequency among the new seeds of the strip, before any seed is killed by salt. Then give the number.",
+   "stimulus": "drift-gene-flow-speciation-s3",
+   "why": {
+    "correct": "85% of the copies come from the strip and 15% from the pasture: $0.85 \\times 0.80 + 0.15 \\times 0.10 = 0.680 + 0.015 = 0.695$."
+   },
+   "setup": {
+    "answer": "0.85*0.80 + 0.15*0.10",
+    "mistakes": [
+     {
+      "expr": "0.15*0.80 + 0.85*0.10",
+      "why": "You swapped the shares. Only 15% comes from the pasture."
+     },
+     {
+      "expr": "(0.80 + 0.10)/2",
+      "why": "That would be right if half of the copies came from each place."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.85,
+         0.8
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.15,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-11",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among the adult plants of the strip the frequency is 0.80 again, year after year. Why?",
+   "stimulus": "drift-gene-flow-speciation-s3",
+   "options": [
+    "Salt kills many of the seedlings without the allele",
+    "The pasture stops sending pollen once the strip is full",
+    "Drift brings the frequency back to its earlier value",
+    "Plants gain the allele when they meet salt"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection and gene flow pull in opposite directions, and the strip sits where they balance.",
+    "options": [
+     "Right: selection takes out in each generation what gene flow brings in.",
+     "The wind blows every year.",
+     "Drift has no memory and no preferred value.",
+     "Meeting salt does not change the genes in a useful direction."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-12",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hedge is planted that blocks most of the pollen from the pasture. What do you expect in the strip?",
+   "stimulus": "drift-gene-flow-speciation-s3",
+   "options": [
+    "The allele becomes rarer, since the strip is now small and alone",
+    "No change, since the salt is the same as before",
+    "The allele spreads into the pasture",
+    "The allele becomes more common than 0.80"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Less gene flow lets a population match its place more closely.",
+    "options": [
+     "Drift could act, but strong selection for tolerance goes on.",
+     "The balance depends on both forces, and one of them has become weaker.",
+     "The hedge reduces exchange, and the allele does not help there.",
+     "Right: selection is as strong as before, and fewer pasture genes arrive."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-13",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes should the hybrid have in a body cell? A gamete carries half of the number of its parent.",
+   "stimulus": "drift-gene-flow-speciation-s4",
+   "why": {
+    "correct": "30 from one parent and 31 from the other: 61."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      30,
+      31
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 122,
+      "why": "Gametes carry half. Adding the full numbers gives the doubled plant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-14",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The chromosomes of the hybrid then doubled. What number does this give?",
+   "stimulus": "drift-gene-flow-speciation-s4",
+   "why": {
+    "correct": "$2 \\times 61 = 122$, in the middle of the range counted in the new species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      61
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is the hybrid before doubling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-15",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The new grass arose next to both of its parents. Why did it not melt back into them?",
+   "stimulus": "drift-gene-flow-speciation-s4",
+   "options": [
+    "It grew too far away for their pollen to reach it",
+    "Crosses with a parent have chromosomes that do not pair well",
+    "It flowered on a coast where the parents were absent",
+    "Its larger size keeps pollen of the parents out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the best known way for a species to arise without separation in space. It is common in plants and rare in animals.",
+    "options": [
+     "It arose in the same estuary.",
+     "Right: such crosses are sterile or fail, so the new grass was isolated from the start.",
+     "It arose where both of them grew.",
+     "Size is no barrier to pollen carried by the wind."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-16",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two frogs live in the same pond. One breeds in March and the other in June. They have never been seen to mate. What do you call this?",
+   "options": [
+    "A population bottleneck",
+    "A founder effect",
+    "Reproductive isolation",
+    "Local adaptation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Season, place, courtship, gametes that do not match, and weak or sterile hybrids can all isolate two species.",
+    "options": [
+     "That is a crash in numbers.",
+     "That concerns a new population begun by a few.",
+     "Right: the difference in season is in the frogs, and it stops the exchange of genes.",
+     "Each may be adapted to its season, but the question is about mating."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-17",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would work <i>against</i> the splitting of one species into two? Select all that apply.",
+   "options": [
+    "Strong winds that carry seeds between two valleys",
+    "A lava flow that divides a forest",
+    "Birds that fly between two islands and breed on both",
+    "Different food plants on the two sides of a mountain"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Gene flow keeps populations alike. Barriers and different selection let them part.",
+    "options": [
+     "Right: seeds mix the two populations.",
+     "A barrier helps populations to go separate ways.",
+     "Right: that is gene flow.",
+     "Selection in different directions helps them to differ."
+    ]
+   }
+  },
+  {
+   "id": "eco-drift-gene-flow-speciation-18",
+   "unit": "evolution-behavior",
+   "topic": "drift-gene-flow-speciation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A measure of genetic variety called heterozygosity falls by a share of $\\frac{1}{2N}$ in each generation of $N$ breeding adults. A storm leaves 5 adults of a bird whose heterozygosity is 0.60. What is it expected to be one generation later?",
+   "why": {
+    "correct": "The loss is $\\frac{1}{10}$, so $0.60 \\times 0.90 = 0.54$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "driftHet",
+     "args": [
+      0.6,
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.8
+       ]
+      },
+      "why": "You used 1/N. Each adult has two copies, so use 1/(2N) = 1/10."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.1
+       ]
+      },
+      "why": "That is the amount lost. Subtract it from 0.60."
+     }
+    ]
+   }
+  }
+ ]
+}
