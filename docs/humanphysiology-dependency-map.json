@@ -2419,6 +2419,83 @@
    ]
   },
   {
+   "id": "simple-diffusion",
+   "term": "diffusion",
+   "aliases": [
+    "simple diffusion",
+    "net diffusion"
+   ],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": []
+  },
+  {
+   "id": "flux",
+   "term": "flux",
+   "aliases": [
+    "net flux"
+   ],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "simple-diffusion"
+   ]
+  },
+  {
+   "id": "ficks-law",
+   "term": "Fick's law",
+   "aliases": [
+    "Fick's law of diffusion",
+    "Fick's first law"
+   ],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "flux",
+    "diffusion-coefficient"
+   ]
+  },
+  {
+   "id": "diffusion-coefficient",
+   "term": "diffusion coefficient",
+   "aliases": [],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "simple-diffusion"
+   ]
+  },
+  {
+   "id": "membrane-permeability",
+   "term": "membrane permeability",
+   "aliases": [
+    "permeability coefficient",
+    "permeability"
+   ],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "ficks-law",
+    "partition-coefficient"
+   ]
+  },
+  {
+   "id": "partition-coefficient",
+   "term": "partition coefficient",
+   "aliases": [],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "simple-diffusion"
+   ]
+  },
+  {
+   "id": "selectively-permeable",
+   "term": "selectively permeable",
+   "aliases": [
+    "semipermeable",
+    "selective permeability"
+   ],
+   "taughtIn": "diffusion-ficks-law",
+   "dependsOn": [
+    "membrane-permeability"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [

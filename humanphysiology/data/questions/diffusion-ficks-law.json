@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "diffusion-ficks-law-s1": {
+   "kind": "quantitative",
+   "title": "Clearing urea in a dialyzer",
+   "text": "In a dialyzer, blood runs on one side of a thin plastic membrane and clean fluid on the other. Urea crosses by diffusion. In this model the membrane has an area of 18,000 cm<sup>2</sup>, a permeability to urea of 7.0 × 10<sup>−4</sup> cm/s, and an average concentration difference of 20 mmol/L (0.020 mmol/cm<sup>3</sup>).",
+   "invented": true,
+   "table": {
+    "caption": "The model dialyzer (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Membrane area",
+      "18,000 cm<sup>2</sup>"
+     ],
+     [
+      "Permeability to urea",
+      "7.0 × 10<sup>−4</sup> cm/s"
+     ],
+     [
+      "Concentration difference",
+      "0.020 mmol/cm<sup>3</sup>"
+     ]
+    ]
+   }
+  },
+  "diffusion-ficks-law-s2": {
+   "kind": "quantitative",
+   "title": "Five molecules and one bilayer",
+   "text": "Pure lipid bilayers, with no proteins, are tested with five invented molecules. The partition coefficient is the ratio of concentrations in oil and in water.",
+   "invented": true,
+   "table": {
+    "caption": "Five molecules and one bilayer (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Mass (g/mol)",
+     "Charge",
+     "Partition coefficient",
+     "Permeability (cm/s)"
+    ],
+    "rows": [
+     [
+      "P",
+      "58",
+      "0",
+      "0.8",
+      "4 × 10<sup>−3</sup>"
+     ],
+     [
+      "Q",
+      "60",
+      "0",
+      "0.0004",
+      "2 × 10<sup>−6</sup>"
+     ],
+     [
+      "R",
+      "290",
+      "0",
+      "0.7",
+      "8 × 10<sup>−4</sup>"
+     ],
+     [
+      "S",
+      "182",
+      "0",
+      "0.00003",
+      "6 × 10<sup>−8</sup>"
+     ],
+     [
+      "T",
+      "39",
+      "+1",
+      "below 0.000001",
+      "5 × 10<sup>−12</sup>"
+     ]
+    ]
+   }
+  },
+  "diffusion-ficks-law-s3": {
+   "kind": "quantitative",
+   "title": "How far from a capillary?",
+   "text": "For a small molecule in tissue fluid, take D = 1000 μm<sup>2</sup>/s. The average time to spread a distance <i>x</i> in one direction is about <i>x</i><sup>2</sup>/(2<i>D</i>).",
+   "invented": true,
+   "table": {
+    "caption": "Diffusion distances (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Farthest cell from a capillary"
+    ],
+    "rows": [
+     [
+      "Working heart muscle",
+      "10 μm"
+     ],
+     [
+      "Resting skin",
+      "60 μm"
+     ],
+     [
+      "A lab-grown disc with no vessels",
+      "600 μm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-diffusion-ficks-law-1",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the rate at which urea crosses, and give it in mmol per second.",
+   "stimulus": "diffusion-ficks-law-s1",
+   "why": {
+    "correct": "J = P × A × ΔC = 7.0 × 10<sup>−4</sup> cm/s × 18,000 cm<sup>2</sup> × 0.020 mmol/cm<sup>3</sup> = 0.25 mmol/s. The units check: cm × cm<sup>2</sup> ÷ cm<sup>3</sup> cancels."
+   },
+   "setup": {
+    "answer": "7.0*10^(-4) * 18000 * 0.020",
+    "mistakes": [
+     {
+      "expr": "7.0*10^(-4) * 18000 * 20",
+      "why": "20 is the difference per liter. With area in cm², use mmol per cm³, which is 1000 times smaller."
+     },
+     {
+      "expr": "7.0*10^(-4) * 18000 / 0.020",
+      "why": "A larger difference gives faster diffusion, so it goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.0007,
+       18000,
+       0.02
+      ]
+     },
+     "prob": false,
+     "unit": "mmol/s",
+     "askUnit": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-2",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Clots block a third of the membrane. Nothing else changes. What happens to the rate?",
+   "stimulus": "diffusion-ficks-law-s1",
+   "options": [
+    "It falls to one third",
+    "It falls to two thirds",
+    "It falls to one ninth",
+    "It stays as it was"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rate and area go up and down together, in the same proportion.",
+    "options": [
+     "One third is what was lost. Two thirds of the area still works.",
+     "Right: rate is proportional to area.",
+     "Area is not squared in this law.",
+     "Fewer places to cross means less urea crosses."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-3",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clean fluid stops flowing and just sits there. Why does the rate of urea removal fall with time?",
+   "stimulus": "diffusion-ficks-law-s1",
+   "options": [
+    "The membrane becomes thicker as urea builds up inside it",
+    "The urea molecules stop moving when they have crossed",
+    "The permeability to urea falls as the fluid gets older",
+    "Urea collects in the fluid, so the difference shrinks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fresh fluid keeps the concentration difference large. Blood flow does the same job in your tissues.",
+    "options": [
+     "Its thickness is fixed.",
+     "They keep moving at random on both sides.",
+     "Permeability belongs to the membrane and the solute.",
+     "Right: the flow back grows until it matches the flow across."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-4",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new cartridge has a membrane half as thick, with 1.5 times the area. The average difference is still 20 mmol/L. How many times the first rate is the new one?",
+   "stimulus": "diffusion-ficks-law-s1",
+   "why": {
+    "correct": "Rate goes as area ÷ thickness: 1.5 ÷ 0.5 = 3.0 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "Thickness is in the bottom of the fraction. Half the thickness doubles the rate."
+     },
+     {
+      "value": 2,
+      "why": "That uses the thickness only. The area went up as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-5",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare P with Q. What does the pair show?",
+   "stimulus": "diffusion-ficks-law-s2",
+   "options": [
+    "At equal size, entering lipid easily raises permeability",
+    "At equal charge, the heavier of two molecules crosses much more slowly",
+    "Small molecules cross a bilayer at about the same rate",
+    "Molecules that enter lipid easily get stuck inside the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair comparison changes one thing. Here size and charge are held steady.",
+    "options": [
+     "Right: the masses match, and the partition coefficient and permeability both differ about 2000 times.",
+     "The two have nearly the same mass, so mass cannot explain the gap.",
+     "These two differ 2000-fold.",
+     "P crosses faster, not slower."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-6",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair is best for seeing the effect of size?",
+   "stimulus": "diffusion-ficks-law-s2",
+   "options": [
+    "P and Q",
+    "Q and T",
+    "P and R",
+    "S and T"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "R crosses about five times more slowly than P.",
+    "options": [
+     "These have the same size.",
+     "T has a charge, which is a second difference.",
+     "Right: both are uncharged with similar partition coefficients, and R is five times heavier.",
+     "They differ in charge as well as size."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-7",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "T is the smallest molecule but crosses most slowly. What explains this?",
+   "stimulus": "diffusion-ficks-law-s2",
+   "options": [
+    "Its small size lets it slip back out each time",
+    "Its charge holds on to water, and it will not enter oil",
+    "Its charge sticks it to the lipid tails in the core",
+    "Its small size gives it a low diffusion coefficient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An ion must give up its shell of water to enter lipid, and that costs a lot of energy. So ions need proteins to cross.",
+    "options": [
+     "Slipping back is as likely as slipping in for any solute.",
+     "Right: the oily core of the bilayer shuts out charged particles.",
+     "The tails are oily and do not attract charge.",
+     "Small particles have high diffusion coefficients."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-8",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "S is a sugar. Which changes would make more S cross the pure bilayer each second? Select all that apply.",
+   "stimulus": "diffusion-ficks-law-s2",
+   "options": [
+    "Add ATP to both sides",
+    "Double the difference in concentration",
+    "Make the bilayer twice as thick",
+    "Double the area of the bilayer"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Only the terms of Fick's law matter: D and the partition coefficient, area, difference and distance.",
+    "options": [
+     "Diffusion through lipid uses no ATP.",
+     "Right: rate is proportional to the difference.",
+     "A longer path slows diffusion.",
+     "Right: rate is proportional to area."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-9",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does the molecule take, on average, to spread 60 μm? Answer in seconds.",
+   "stimulus": "diffusion-ficks-law-s3",
+   "why": {
+    "correct": "60<sup>2</sup> ÷ (2 × 1000) = 3600 ÷ 2000 = 1.8 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        60,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.03,
+      "why": "That is 60 ÷ 2000. The distance has to be squared."
+     },
+     {
+      "value": 3.6,
+      "why": "The bottom is 2D, which is 2000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-10",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times longer does it take to reach the farthest cell of the lab-grown disc than the farthest cell of heart muscle?",
+   "stimulus": "diffusion-ficks-law-s3",
+   "why": {
+    "correct": "The distance is 60 times longer, so the time is 60<sup>2</sup> = 3600 times longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        600,
+        10
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 40,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "Time grows with the square of the distance, so square this ratio."
+     },
+     {
+      "value": 120,
+      "why": "Square the ratio. Do not double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-11",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells in the middle of the thick disc die, though the fluid around the disc is full of oxygen. What is the most direct cause?",
+   "stimulus": "diffusion-ficks-law-s3",
+   "options": [
+    "Their membranes are not permeable to oxygen",
+    "Oxygen has to be pumped into tissue, and the disc has no pumps of its own",
+    "Oxygen has a lower diffusion coefficient at the center",
+    "Oxygen is used up on the long way in before it reaches them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Diffusion is fast over a cell and slow over a millimeter. That is why tissues have capillaries.",
+    "options": [
+     "Oxygen is small and enters lipid easily, so it crosses the membrane well.",
+     "Oxygen moves by diffusion. There is no oxygen pump.",
+     "The material is the same all through the disc.",
+     "Right: a long path means slow delivery, and the outer cells take their share first."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-12",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What drives net diffusion of an uncharged solute?",
+   "options": [
+    "ATP that the cell spends on moving it",
+    "Attraction between molecules on the two sides",
+    "The random motion of unequal numbers on the two sides",
+    "A push from the solvent, which flows the same way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each particle wanders at random. The net movement comes from there being more of them on one side.",
+    "options": [
+     "Diffusion uses no energy from the cell.",
+     "Particles move at random. They are not pulled.",
+     "Right: more particles leave the crowded side than come back.",
+     "Solute can diffuse with no flow of solvent at all."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-13",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solute has reached equal concentrations on both sides of a membrane. Which statement is right?",
+   "options": [
+    "The solute particles have stopped crossing",
+    "Particles cross both ways at equal rates",
+    "Particles cross one way until the membrane is full",
+    "The membrane has lost its permeability"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zero net flux is a balance of two flows.",
+    "options": [
+     "They still move at random.",
+     "Right: the net flux is zero, but each one-way flux goes on.",
+     "Nothing favors one direction now.",
+     "Permeability has not changed. The difference has gone."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-14",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gas exchange crosses about 70 m<sup>2</sup> of lung in a healthy adult. In a model of a lung disease, the area falls to 28 m<sup>2</sup> and the wall thickens from 0.6 to 0.9 μm. With the same gradient, what percent of the healthy rate remains?",
+   "why": {
+    "correct": "Area: 28/70 = 0.40. Thickness: 0.6/0.9 = 0.667. Together 0.40 × 0.667 = 0.27, so 27%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        28,
+        70
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.6,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That counts the lost area and leaves out the thicker wall."
+     },
+     {
+      "value": 60,
+      "why": "Thicker walls slow diffusion. Multiply by 0.6/0.9, not 0.9/0.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-15",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances cross a pure lipid bilayer quickly? Select all that apply.",
+   "options": [
+    "Oxygen",
+    "Sodium ions",
+    "Steroid hormones",
+    "Glucose"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask two questions: does it like oil, and is it small? Charge is close to a complete barrier.",
+    "options": [
+     "Right: small, uncharged and at home in lipid.",
+     "Their charge keeps them out of the oily core.",
+     "Right: made from cholesterol, they enter lipid easily.",
+     "Its many OH groups hold on to water, and it is fairly large."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-16",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would lower the diffusion coefficient of a solute in a fluid? Select all that apply.",
+   "options": [
+    "A smaller concentration difference",
+    "A smaller surface area",
+    "A thicker, more syrupy fluid",
+    "A warmer fluid"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "D depends on the particle, the material and the temperature. Area, distance and gradient are the other terms.",
+    "options": [
+     "That lowers the flux, but D describes the solute and the fluid.",
+     "Area is a separate term of the law.",
+     "Right: particles move more slowly through it.",
+     "Warmth speeds up random motion, so D rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-diffusion-ficks-law-17",
+   "unit": "membrane-transport",
+   "topic": "diffusion-ficks-law",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strip of tissue swells with extra fluid, so the distance from capillary to cell doubles. Complete the prediction for oxygen.",
+   "why": {
+    "correct": "Fick's law gives the rate, which goes as 1/x. The spreading time goes as x squared."
+   },
+   "specific": {
+    "frame": "For the same concentration difference, the rate of diffusion becomes ___. The time for a molecule to make the trip becomes ___. The diffusion coefficient ___.",
+    "slots": {
+     "a": {
+      "label": "Rate",
+      "options": [
+       "half as large",
+       "twice as large",
+       "a quarter as large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Distance is in the bottom of Fick's law.",
+       "2": "Rate goes as 1 over distance. It is the time that goes as distance squared."
+      }
+     },
+     "b": {
+      "label": "Time",
+      "options": [
+       "four times as long",
+       "twice as long",
+       "half as long"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Time goes with the square of the distance.",
+       "2": "A longer path takes more time."
+      }
+     },
+     "c": {
+      "label": "D",
+      "options": [
+       "does not change",
+       "falls by half",
+       "doubles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "D describes the molecule and the fluid, not the path.",
+       "2": "D describes the molecule and the fluid, not the path."
+      }
+     }
+    },
+    "model": "The rate becomes half as large. The time for one trip becomes four times as long. The diffusion coefficient does not change."
+   }
+  }
+ ]
+}

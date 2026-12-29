@@ -1,0 +1,63 @@
+<p>Put a tea bag in still, hot water and color creeps out from it. Nothing pushes the tea. Its molecules jostle at random, and there are more of them near the bag, so more wander away than wander back. Every breath and every meal ends with the same process.</p>
+
+<h2>Random motion, net movement</h2>
+<p><b>Diffusion</b> is the spreading of particles by their own random motion. No single particle knows where the gradient is. The one-way movement in each direction depends on how many particles are on that side. The difference between the two is the <b>net flux</b>, and it runs from higher to lower concentration. When the two sides are equal, crossing goes on in both directions and the net flux is zero.</p>
+<p>Diffusion needs no ATP. Its energy is the heat that keeps particles moving, so warmth speeds it up.</p>
+
+<h2>Fick's law: what sets the rate</h2>
+<p>$$J = D \times A \times \frac{\Delta C}{\Delta x}$$</p>
+<ul>
+<li><b>J</b> is the net flux, an amount per time, such as mmol/s.</li>
+<li><b>D</b> is the <b>diffusion coefficient</b>. It is larger for small particles, in warm fluid and in runny fluid.</li>
+<li><b>A</b> is the area that is open to diffusion.</li>
+<li><b>ΔC</b> is the concentration difference, and <b>Δx</b> is the distance. Together, ΔC/Δx is the gradient.</li>
+</ul>
+<p>This is the pattern from Flow down gradients: a driving difference over a resistance. Books often put a minus sign in front to show that flow runs downhill. Many divide by A and call the amount per area the flux. Check which one your class uses.</p>
+<figure id="fig-panels" data-fig="diffusion-ficks-law-panels"><figcaption>Each panel changes one term. The arrow shows the new rate compared with the starting point.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two changes at once.</b> In a model placenta, the exchange area is cut by 20% and the average distance between the two bloods goes from 4 to 5 μm. What happens to the diffusion of a small solute, if the gradient in concentration is the same?</p>
+<p><b>1. Area.</b> A 20% cut leaves 0.80 of it, so the rate is multiplied by 0.80.</p>
+<p><b>2. Distance.</b> It is on the bottom, so the rate is multiplied by 4/5 = 0.80.</p>
+<p><b>3. Combine.</b> 0.80 × 0.80 = 0.64. The rate falls to 64%.</p>
+<p><b>4. Check the direction.</b> Less area and a longer path both slow diffusion, so an answer above 100% would be wrong.</p>
+</div>
+
+<h2>Crossing a membrane: permeability</h2>
+<p>To cross a lipid bilayer a molecule has to leave water, enter oil, cross it and leave again. Two things decide how well it does this.</p>
+<ul>
+<li><b>Does it enter oil?</b> The <b>partition coefficient</b> is its concentration in oil divided by that in water. This matters most.</li>
+<li><b>How big is it?</b> Larger molecules move more slowly inside the membrane.</li>
+</ul>
+<p>We pack these together with the thickness into one number, the <b>permeability</b> P, in cm/s. Then $J = P \times A \times \Delta C$.</p>
+<table class="compare">
+<thead><tr><th>Substance</th><th>Pure lipid bilayer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub></th><td>Crosses very fast</td><td>Small, no charge, enters lipid</td></tr>
+<tr><th>Steroid hormones, ethanol</th><td>Crosses fast</td><td>Enter lipid well</td></tr>
+<tr><th>Water, urea</th><td>Crosses moderately or slowly</td><td>Very small, but polar</td></tr>
+<tr><th>Glucose, amino acids</th><td>Crosses very slowly</td><td>Polar and larger</td></tr>
+<tr><th>Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup></th><td>Almost never crosses</td><td>Charged, with a shell of water</td></tr>
+</tbody>
+</table>
+<p>So the membrane is <b>selectively permeable</b>. A real cell adds proteins that let chosen polar solutes and ions through. They come next, in Channels and carriers.</p>
+<div class="worked">
+<p><b>Worked problem: a flux with units.</b> A patch of cell layer has an area of 2.0 cm<sup>2</sup>. A drug has a permeability of 5.0 × 10<sup>−5</sup> cm/s and is at 3.0 mM on one side and 0 on the other. How much crosses in 1 minute at the start?</p>
+<p><b>1. Match the units.</b> 3.0 mM is 3.0 mmol/L, which is 0.0030 mmol/cm<sup>3</sup>, since 1 L is 1000 cm<sup>3</sup>.</p>
+<p><b>2. Multiply.</b> J = 5.0 × 10<sup>−5</sup> × 2.0 × 0.0030 = 3.0 × 10<sup>−7</sup> mmol/s.</p>
+<p><b>3. Use the time.</b> × 60 s = 1.8 × 10<sup>−5</sup> mmol, or 18 nmol.</p>
+</div>
+
+<h2>Distance is the catch</h2>
+<p>How long does one trip take? For spreading in one direction, the average time is about:</p>
+<p>$$t = \frac{x^2}{2D}$$</p>
+<p>The square is what matters. Ten times the distance takes 100 times as long. (For spreading in three directions the 2 becomes a 6. The pattern is the same.)</p>
+<figure id="fig-time" data-fig="diffusion-ficks-law-time"><figcaption>Computed for a small molecule with D = 1000 μm<sup>2</sup>/s. Both axes are log scales, so each step is ten times.</figcaption></figure>
+<p>The body is built around this limit. Few cells sit more than about 100 μm from a capillary, and in busy tissue the distance is much less. Blood flow covers the long distances, and diffusion covers the last few micrometers. Exchange surfaces are large and thin: the lungs offer something like 50 to 100 m<sup>2</sup> of wall that is mostly under 1 μm thick. Flow on both sides carries solute away, which keeps ΔC large.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Diffusion stops at equal concentrations."</b> Net diffusion stops. The particles do not.</li>
+<li><b>Mixing up rate and time.</b> Twice the distance halves the rate and makes the trip take four times as long.</li>
+<li><b>Mixing liters and cm<sup>3</sup>.</b> Change mM to mmol/cm<sup>3</sup> by dividing by 1000.</li>
+<li><b>Using a concentration in place of a difference.</b> 100 mM on both sides gives a net flux of zero.</li>
+</ul>
