@@ -145,7 +145,7 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "A memory aid: 8 × 1 = 8 and 4 × 2 = 8.",
+    "correct": "A memory aid: 8 \u00d7 1 = 8 and 4 \u00d7 2 = 8.",
     "options": [
      "Right: CD8 binds to class I, away from the peptide.",
      "A coreceptor is what matches a T cell to a class of MHC molecule.",
@@ -357,22 +357,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Mature red blood cells have no nucleus and no MHC class I. What follows if a parasite lives inside one?",
+   "q": "The malaria parasite grows first in liver cells and later in red blood cells. Judging by the table, in which of the two can CD8 T cells find it?",
    "stimulus": "mhc-class-i-ii-structure-s2",
    "options": [
-    "CD8 T cells cannot spot the infected cell directly",
-    "The cell makes new class I when interferon arrives",
-    "CD8 T cells destroy the infected cell very quickly",
-    "CD4 T cells read the parasite on that cell instead"
+    "In liver cells, since these show class I",
+    "In red blood cells, once interferon raises class I",
+    "In both, since both hold proteins of the parasite",
+    "In neither, since both of them lack class II"
    ],
    "correct": 0,
    "why": {
-    "correct": "The malaria parasite spends part of its life in red blood cells. The immune response there leans on antibodies and on phagocytes.",
+    "correct": "The same parasite is within reach of CD8 T cells at one stage and hidden at the next. Against the blood stage the body leans on antibodies and phagocytes.",
     "options": [
-     "Right: with no class I molecule there is no peptide to read.",
-     "It has no nucleus, so it cannot switch on a gene. The table shows no change.",
-     "They need class I to find it.",
-     "The cell shows no class II either."
+     "Right: a liver cell has class I (35, and more after interferon), so it can show peptides of the parasite.",
+     "The red blood cell stays at 1 after interferon. It has no nucleus, so it cannot switch on a gene.",
+     "Holding the protein is not enough. Without class I the red blood cell cannot show a piece of it.",
+     "CD8 T cells read class I. Class II is for CD4 T cells."
     ]
    }
   },
@@ -438,17 +438,36 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A viral protein has 310 amino acids. How many different stretches of 9 neighboring amino acids does it contain?",
+   "q": "A small virus makes three proteins, with 120, 250 and 410 amino acids. How many stretches of 9 neighboring amino acids do they contain in all?",
    "stimulus": "mhc-class-i-ii-structure-s3",
    "why": {
-    "correct": "The first stretch starts at 1 and the last at 302, because it needs 9 places: $310 - 9 + 1 = 302$."
+    "correct": "A chain of N amino acids holds N \u2212 8 stretches of 9. So $112 + 242 + 402 = 756$. No stretch runs from one protein into the next."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "add",
      "args": [
-      310,
-      8
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        250,
+        8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        410,
+        8
+       ]
+      }
      ]
     },
     "prob": false,
@@ -458,17 +477,27 @@
       "from": {
        "fn": "sub",
        "args": [
-        310,
-        9
+        780,
+        8
        ]
       },
-      "why": "Close. Count the first one too: 310 − 9 + 1."
+      "why": "That treats the three proteins as one long chain. Each protein loses 8 starting places of its own."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        780,
+        27
+       ]
+      },
+      "why": "Close. Count the first stretch of each protein too: N \u2212 9 + 1."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        310,
+        780,
         9
        ]
       },
@@ -485,31 +514,31 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "If about 1 in 200 of those stretches has the right anchors for a given class I molecule, how many would you expect it to bind? One decimal place is enough.",
+   "q": "If about 1 in 200 of all those stretches has the right anchors for a given class I molecule, how many would you expect it to bind? One decimal place is enough.",
    "stimulus": "mhc-class-i-ii-structure-s3",
    "why": {
-    "correct": "$\\frac{302}{200} = 1.5$ peptides. So a small protein may give one MHC molecule just one or two peptides to show."
+    "correct": "$\\frac{756}{200} = 3.8$ peptides. So a small virus may give one kind of MHC molecule just a handful of peptides to show."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      302,
+      756,
       200
      ]
     },
     "prob": false,
-    "tol": 0.03,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        310,
+        780,
         200
        ]
       },
-      "why": "Use the number of stretches, 302, not the number of amino acids."
+      "why": "Use the number of stretches, 756, not the number of amino acids."
      }
     ]
    }
