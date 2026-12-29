@@ -13,3 +13,11 @@ Order of work, since web lookups are limited (about 25 searches a reviewer):
    or question too close to one is rewritten.
 6. Every figure, looked at.
 Say plainly what you did not check. Never write "checked" for a result title.
+
+## Tonight (2026-12-29): no web
+The session's 1,000 web searches are used up, and opening pages asks the sleeping owner. So use **no web tool at all**. Do steps 1, 4, 5 and 6 in full. For step 2, judge each fact from what you
+know: fix what is wrong, soften or remove what you doubt, and list what still needs a source under "Needs a source". For step 3, rewrite any set that you recognize as a standard textbook problem
+and list the sets most worth searching under "Lookalike search still to do". Both lists are for a later pass, so keep them short, most important first.
+Also fix every order failure of `node scripts/check-<key>-map.mjs` and the content check inside your chapters. When a later topic claimed a common word too broadly ("calibration", "survival time",
+"food web"), narrow that term in the map instead of rewriting good text, and say so. "AP-1", the transcription factor, is written AP-1 (allowed by the check since tonight).
+A long review is done chapter by chapter: commit after each chapter.

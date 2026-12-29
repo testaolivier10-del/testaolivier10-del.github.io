@@ -48,3 +48,8 @@ Then tools, covers, the lead's trial build of every page, and the owner looks. A
 
 Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Biology 36 chapters and 182 topics, Biostatistics 18 and 110, Human Physiology 22 and
 140, Ecology 19 and 115, Immunology 20 and 117. 664 topics. Sources and close calls: `docs/college-courses-3-reviews/<key>-outline.md`.
+
+## Not done by design tonight, for a new session (2026-12-29)
+- **Lookalike search:** the authors searched only a few data sets and written problems, mostly by result titles. The session's search limit (1,000) ran out at about 00:10. Each self report and accuracy
+  report lists what was not searched. Do this pass before launch, written problems first.
+- **Facts from memory:** listed the same way ("Needs a source").
