@@ -1,0 +1,72 @@
+{
+ "topic": "t-helper-differentiation",
+ "hook": "Two people have the same number of helper T cells against the same microbe. One recovers in weeks. In the other the microbe spreads for years. The T cells recognize the right thing in both. They have been given different jobs.",
+ "prereq": [
+  {
+   "q": "A helper T cell reads a peptide on which molecule?",
+   "options": [
+    "MHC class II",
+    "MHC class I",
+    "An antibody"
+   ],
+   "correct": 0,
+   "why": "CD4 binds MHC class II.",
+   "review": "mhc-class-i-ii-structure"
+  },
+  {
+   "q": "What does a STAT protein do after a JAK has added a phosphate?",
+   "options": [
+    "It pairs up and switches on genes",
+    "It leaves the cell as a cytokine",
+    "It cuts the receptor"
+   ],
+   "correct": 0,
+   "why": "STATs carry the message from the receptor to the DNA.",
+   "review": "jak-stat-cytokine-signaling"
+  }
+ ],
+ "figure": {
+  "figure": "t-helper-differentiation-four",
+  "caption": "Signal on top, gene switch inside, product and job below."
+ },
+ "chain": [
+  {
+   "cause": "A dendritic cell senses a certain kind of microbe",
+   "effect": "it releases a matching set of cytokines"
+  },
+  {
+   "cause": "A naive helper T cell recognizes its peptide amid these cytokines",
+   "effect": "its STAT proteins switch on one master transcription factor"
+  },
+  {
+   "cause": "That switch feeds itself and holds the others down",
+   "effect": "the choice becomes firm within days"
+  },
+  {
+   "cause": "The daughter cells release their own set of cytokines",
+   "effect": "the right helpers are called: macrophages, eosinophils, neutrophils or B cells"
+  }
+ ],
+ "ideas": [
+  "Antigen decides <i>which</i> T cell responds. Cytokines decide <i>what it becomes</i>.",
+  "Th1: IL-12, T-bet, interferon gamma.",
+  "Th2: IL-4, GATA3, then IL-4, IL-5 and IL-13.",
+  "Th17: IL-6 with TGF-β, RORγt, then IL-17 and IL-22.",
+  "Tfh: BCL6, IL-21, and a move into the follicle."
+ ],
+ "misconception": {
+  "wrong": "Th1 and Th2 cells recognize different antigens from birth.",
+  "right": "Naive cells with the same receptor can become either kind. The signals during activation decide."
+ },
+ "check": [
+  "imm-t-helper-differentiation-1",
+  "imm-t-helper-differentiation-2",
+  "imm-t-helper-differentiation-3",
+  "imm-t-helper-differentiation-6",
+  "imm-t-helper-differentiation-7",
+  "imm-t-helper-differentiation-9",
+  "imm-t-helper-differentiation-12",
+  "imm-t-helper-differentiation-13"
+ ],
+ "summary": "A naive helper T cell can become a Th1, Th2, Th17 or Tfh cell. The cytokines around it during activation act through STAT proteins and raise one master transcription factor. That switch strengthens itself and blocks the others, so the choice becomes firm in days, though some cells can still shift later. Each kind releases its own cytokines and suits its own kind of enemy."
+}
