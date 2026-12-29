@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "sir-model-s1": {
+   "kind": "quantitative",
+   "title": "A virus among seals",
+   "text": "A virus reaches a colony of seals. New infections per day are <i>βSI</i>. Infected seals leave that group at the rate <i>γ</i> + <i>v</i>, by recovery or death.",
+   "invented": true,
+   "table": {
+    "caption": "The seal colony today (invented data for practice)",
+    "cols": [
+     "Symbol",
+     "Meaning",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>β</i>",
+      "transmission rate",
+      "0.0005 per infected seal per day"
+     ],
+     [
+      "<i>γ</i>",
+      "recovery rate",
+      "0.08 per day"
+     ],
+     [
+      "<i>v</i>",
+      "death rate from the disease",
+      "0.02 per day"
+     ],
+     [
+      "<i>S</i>",
+      "susceptible seals",
+      "600"
+     ],
+     [
+      "<i>I</i>",
+      "infected seals",
+      "20"
+     ]
+    ]
+   }
+  },
+  "sir-model-s2": {
+   "kind": "quantitative",
+   "title": "An outbreak from start to end",
+   "text": "A cold virus comes into a colony of 1,000 bats. The table is computed from an SIR model with <i>β</i> = 0.0005 per infected bat per day and a recovery rate of 0.20 per day. No bat dies of it.",
+   "invented": true,
+   "table": {
+    "caption": "The outbreak (invented data for practice)",
+    "cols": [
+     "Day",
+     "Susceptible",
+     "Infected",
+     "Recovered"
+    ],
+    "rows": [
+     [
+      "0",
+      "1,000",
+      "5",
+      "0"
+     ],
+     [
+      "10",
+      "865",
+      "82",
+      "58"
+     ],
+     [
+      "20",
+      "347",
+      "235",
+      "423"
+     ],
+     [
+      "30",
+      "150",
+      "96",
+      "759"
+     ],
+     [
+      "40",
+      "115",
+      "25",
+      "866"
+     ],
+     [
+      "60",
+      "106",
+      "1",
+      "898"
+     ]
+    ]
+   }
+  },
+  "sir-model-s3": {
+   "kind": "quantitative",
+   "title": "Three diseases and a vaccine",
+   "text": "The table gives <i>R</i><sub>0</sub> for three diseases of farm animals (invented values).",
+   "invented": true,
+   "table": {
+    "caption": "Three diseases (invented data for practice)",
+    "cols": [
+     "Disease",
+     "<i>R</i><sub>0</sub>"
+    ],
+    "rows": [
+     [
+      "A",
+      "1.5"
+     ],
+     [
+      "B",
+      "4"
+     ],
+     [
+      "C",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-sir-model-1",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an <i>R</i><sub>0</sub> of 4 mean for a disease?",
+   "options": [
+    "One case leads to four new cases at the start",
+    "Four of ten hosts will become infected before the end",
+    "The disease lasts for four days in each host",
+    "The disease kills four times as many as a mild one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a different <i>R</i><sub>0</sub> from the one in life tables. Both count successors: daughters there, new infections here.",
+    "options": [
+     "Right: it is a mean for a population in which all others can catch it.",
+     "<i>R</i><sub>0</sub> is not a share of the population.",
+     "The time enters <i>R</i><sub>0</sub>, but it is not the same thing.",
+     "<i>R</i><sub>0</sub> says how a disease spreads, not how deadly it is."
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-2",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many seals become infected per day now?",
+   "stimulus": "sir-model-s1",
+   "why": {
+    "correct": "$\\beta S I = 0.0005 \\times 600 \\times 20 = 6$ seals per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0005,
+      600,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "seals per day",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is per infected seal. There are 20 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-3",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the number of infected seals change now?",
+   "stimulus": "sir-model-s1",
+   "why": {
+    "correct": "Six join the group. $(0.08 + 0.02) \\times 20 = 2$ leave it. The change is $6 - 2 = +4$ seals per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "seals per day",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.4,
+      "why": "You counted recovery alone. Seals that die leave the group too."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of new infections. Subtract recoveries and deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-4",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was <i>R</i><sub>0</sub> when the virus arrived in a colony of 600 susceptible seals?",
+   "stimulus": "sir-model-s1",
+   "why": {
+    "correct": "$R_0 = \\frac{\\beta S}{\\gamma + v} = \\frac{0.0005 \\times 600}{0.10} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "epiR0",
+     "args": [
+      0.0005,
+      600,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3.75,
+      "why": "You divided by 0.08. Death ends an infection too, so add 0.02."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the number infected per day. An infection lasts 1/0.10 = 10 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-5",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "setup",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the smallest number of susceptible seals at which the virus can spread. Then give the number.",
+   "stimulus": "sir-model-s1",
+   "why": {
+    "correct": "Set $R_0 = 1$: $S = \\frac{\\gamma + v}{\\beta} = \\frac{0.10}{0.0005} = 200$ seals. This is the threshold density."
+   },
+   "setup": {
+    "answer": "(0.08 + 0.02) / 0.0005",
+    "mistakes": [
+     {
+      "expr": "(0.08 - 0.02) / 0.0005",
+      "why": "Add the deaths. They also end infections."
+     },
+     {
+      "expr": "0.0005 / (0.08 + 0.02)",
+      "why": "This is upside down."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.1,
+       0.0005
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "eco-sir-model-6",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second colony has 150 seals, all susceptible. An infected seal joins it. What does the model predict?",
+   "stimulus": "sir-model-s1",
+   "options": [
+    "A large outbreak, since no seal is immune",
+    "An outbreak of the same size as in the first colony",
+    "A slow but lasting spread through the colony",
+    "A few cases at most, and then the end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "By chance one seal might infect two or three. But the chain breaks soon.",
+    "options": [
+     "There are too few seals to keep the chain going.",
+     "<i>R</i><sub>0</sub> is 0.75 here, not 3.",
+     "Below the threshold each case leaves less than one new case.",
+     "Right: 150 is below 200, so on average each case causes 0.75 others."
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-7",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many susceptible bats are left when the number of infected bats is at its peak?",
+   "stimulus": "sir-model-s2",
+   "why": {
+    "correct": "At the peak, new infections equal recoveries: $\\beta S = 0.20$, so $S = \\frac{0.20}{0.0005} = 400$. In the table this lies between day 10 and day 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      0.0005
+     ]
+    },
+    "prob": false,
+    "unit": "bats",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The peak comes long before the susceptible bats run out."
+     },
+     {
+      "value": 500,
+      "why": "That is half of the colony. The peak depends on <i>β</i> and recovery."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-8",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 1,000 susceptible bats caught the virus by day 60?",
+   "stimulus": "sir-model-s2",
+   "why": {
+    "correct": "$1000 - 106 = 894$ bats, or 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        106
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10.6,
+      "why": "That is the share that escaped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-9",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the outbreak end although 106 bats could still catch the virus?",
+   "stimulus": "sir-model-s2",
+   "options": [
+    "The virus became weaker with time",
+    "Each case led to less than one new case",
+    "The last 106 bats had been immune from the start",
+    "The infected bats died"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An epidemic ends for lack of infected hosts, not for lack of susceptible ones.",
+    "options": [
+     "In the model <i>β</i> stays the same.",
+     "Right: with so few left, infected bats recovered before they met enough of them.",
+     "They are listed as susceptible.",
+     "None died. They recovered."
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-10",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the effective reproduction number on day 20?",
+   "stimulus": "sir-model-s2",
+   "why": {
+    "correct": "$\\frac{\\beta S}{\\gamma} = \\frac{0.0005 \\times 347}{0.20} = 0.87$. It is below 1, so the number of infected bats is already falling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.0005,
+        347
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is <i>R</i><sub>0</sub>, with 1,000 susceptible bats. On day 20 there are 347."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-11",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the animals must be immune to stop disease B from spreading?",
+   "stimulus": "sir-model-s3",
+   "why": {
+    "correct": "$1 - \\frac{1}{R_0} = 1 - \\frac{1}{4} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "herd",
+       "args": [
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the share that may stay susceptible."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-12",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine against disease C protects 97% of the animals that get it. What percent of the herd must be vaccinated?",
+   "stimulus": "sir-model-s3",
+   "why": {
+    "correct": "Immune share needed: $1 - \\frac{1}{15} = 0.933$. Since the vaccine works in 97%, vaccinate $\\frac{0.933}{0.97} = 0.962$, or 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "herd",
+         "args": [
+          15
+         ]
+        },
+        0.97
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 93.3,
+      "why": "That is the share that must be immune. Some vaccinated animals are not."
+     },
+     {
+      "value": 90.5,
+      "why": "You multiplied by 0.97. More animals are needed, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-13",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a herd, 40% are immune to disease A. An infected animal arrives. What happens?",
+   "stimulus": "sir-model-s3",
+   "options": [
+    "A large outbreak, since 60% are susceptible",
+    "The susceptible 60% of the herd fall ill, one by one",
+    "The disease dies out after a few cases",
+    "The disease stays in the herd for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The 60% are protected by the immune 40%. This is herd immunity.",
+    "options": [
+     "Each case causes fewer than one new case.",
+     "That would need a spread to all susceptible animals.",
+     "Right: 1.5 × 0.60 = 0.9 new cases per case.",
+     "For that the number of cases must not shrink."
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-14",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare two diseases of the same insect. One spreads by mating, the other through the air in crowded groups. Complete the statement.",
+   "why": {
+    "correct": "A disease that does not fade when its host becomes rare can drive the host to extinction."
+   },
+   "specific": {
+    "frame": "The disease spread by mating has ___ transmission. As the insects become rare, it can ___. The airborne one ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of transmission",
+      "options": [
+       "frequency-dependent",
+       "density-dependent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insects look for mates even when they are few, so contacts do not fall with density."
+      }
+     },
+     "b": {
+      "label": "When insects are rare",
+      "options": [
+       "go on spreading",
+       "no longer spread"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what happens to the other disease."
+      }
+     },
+     "c": {
+      "label": "Airborne disease",
+      "options": [
+       "dies out below a threshold density",
+       "spreads fastest when insects are rare"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fewer insects mean fewer contacts through the air."
+      }
+     }
+    },
+    "model": "The disease spread by mating has frequency-dependent transmission. As the insects become rare, it can go on spreading. The airborne one dies out below a threshold density."
+   }
+  },
+  {
+   "id": "eco-sir-model-15",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A disease of foxes needs at least 1.0 susceptible fox per km² to spread. There are 2.8 foxes per km². What percent must be made immune with vaccine baits?",
+   "why": {
+    "correct": "At most 1.0 of the 2.8 may stay susceptible: $\\frac{2.8 - 1.0}{2.8} = 0.64$, or 64%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.8,
+        1
+       ]
+      },
+      2.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        2.8
+       ]
+      },
+      "why": "That is the share that may stay susceptible."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-16",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes lower the <i>R</i><sub>0</sub> of a disease in a wild population? Select all that apply.",
+   "options": [
+    "Infected animals live longer with the disease",
+    "Fewer contacts between animals per day",
+    "Faster recovery",
+    "More young are born each spring"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look at the formula: contacts and susceptible hosts on top, the end of infection below.",
+    "options": [
+     "They have more time to infect others, so <i>R</i><sub>0</sub> rises.",
+     "Right: <i>β</i> falls.",
+     "Right: the time in which a host can infect others gets shorter.",
+     "More susceptible hosts raise <i>R</i><sub>0</sub>."
+    ]
+   }
+  },
+  {
+   "id": "eco-sir-model-17",
+   "unit": "parasites-mutualists",
+   "topic": "sir-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Measles needs large human populations to stay around. In small, isolated island towns it used to vanish after each outbreak. Why?",
+   "options": [
+    "The virus dies quickly in the damp air of the sea",
+    "People in small towns are born immune",
+    "Measles is not contagious in small groups",
+    "Births add susceptible people too slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a large city there are always enough new children. There the disease becomes endemic.",
+    "options": [
+     "It spread well each time that it was brought in.",
+     "Then there would have been no outbreaks.",
+     "It is among the most contagious diseases known.",
+     "Right: after an outbreak, the last case finds no one to infect before enough children are born."
+    ]
+   }
+  }
+ ]
+}

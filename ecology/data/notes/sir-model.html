@@ -1,0 +1,60 @@
+<p>A virus gets into a colony of 1,000 bats. For ten days little seems to happen. On day 19 a quarter of the colony is ill. By day 60 the virus is gone. Some 900 bats have had it, and about 100 never did. Nobody treated them and the virus did not change. The course of the outbreak follows from two rates and a count.</p>
+
+<h2>Three groups of hosts</h2>
+<p>The <b>SIR model</b> sorts all hosts into three groups:</p>
+<ul>
+<li><b>S, susceptible:</b> can catch the disease.</li>
+<li><b>I, infected:</b> have it and can pass it on.</li>
+<li><b>R, recovered:</b> had it and are immune.</li>
+</ul>
+<p>Hosts move from S to I to R. New infections need a meeting between a susceptible and an infected host, so their number per day is <i>βSI</i>. The <b>transmission rate</b> <i>β</i> (beta) combines how often hosts meet and how easily the disease passes. Infected hosts recover at the rate <i>γ</i> (gamma). If an infection lasts 5 days on average, <i>γ</i> = 1/5 = 0.20 per day.</p>
+<p>$$\frac{dS}{dt} = -\beta S I \qquad \frac{dI}{dt} = \beta S I - \gamma I \qquad \frac{dR}{dt} = \gamma I$$</p>
+<p>If the disease also kills, infected hosts leave the group at <i>γ</i> plus the death rate from the disease.</p>
+<p>Some classes write <i>βSI/N</i>, with <i>N</i> hosts in all, or use shares in place of counts. Then <i>β</i> has another size and unit, and <i>R</i><sub>0</sub> becomes <i>β/γ</i>. Check which form your class uses.</p>
+<figure id="fig-epidemic" data-fig="sir-epidemic-curves"><figcaption>The bat colony. The number of infected bats peaks when just enough susceptible bats are left for each case to cause one more.</figcaption></figure>
+
+<h2>The number that decides</h2>
+<p>One infected host infects <i>βS</i> others per day and does so for 1/<i>γ</i> days. The product is the <b>basic reproduction number</b>:</p>
+<p>$$R_0 = \frac{\beta S}{\gamma}$$</p>
+<p>It is the number of new cases per case when all others are susceptible. Above 1, cases increase. Below 1, they die out. For measles the figure most often quoted is 12 to 18, though a 2017 review found estimates outside that range. It is one of the most contagious diseases known.</p>
+<p>During an outbreak <i>S</i> falls. Put the current <i>S</i> into the formula and you get the <b>effective reproduction number</b>. When it passes below 1, the peak is over.</p>
+<div class="worked">
+<p><b>Worked problem: will it spread?</b> A skin disease reaches a group of 80 mountain goats. <i>β</i> = 0.002 per infected goat per day. An infection lasts 25 days.</p>
+<p><b>1. Recovery rate:</b> 1/25 = 0.04 per day.</p>
+<p><b>2. <i>R</i><sub>0</sub>:</b> 0.002 × 80/0.04 = 4. It spreads.</p>
+<p><b>3. Threshold:</b> <i>S</i> = 0.04/0.002 = 20 goats.</p>
+<p><b>4. When is the peak?</b> When 20 susceptible goats are left. By then up to 60 have been infected.</p>
+</div>
+
+<h2>A disease needs a crowd</h2>
+<p>Set <i>R</i><sub>0</sub> to 1 and solve for <i>S</i>. The result, <i>γ/β</i>, is the <b>threshold density</b>. Below it an outbreak cannot take off. So diseases of this kind act as density dependence: they hit crowded populations and spare thin ones.</p>
+<p>After an outbreak most hosts are immune. Births slowly add new susceptible ones. In a small population the last case recovers long before there are enough, and the disease is gone until someone brings it back. In a large one it stays for good, as an <b>endemic disease</b>.</p>
+<p>Not all diseases need a crowd. If hosts seek each other out, as in mating, the number of contacts hardly depends on density. What counts is the share of infected partners. This is <b>frequency-dependent transmission</b>. Such a disease has no threshold density and can go on while its host becomes rare. That makes it far more dangerous to a species.</p>
+
+<h2>Protecting those who are not immune</h2>
+<p>If enough hosts are immune, chains of infection break, and the rest are safe too. This is <b>herd immunity</b>. Of <i>R</i><sub>0</sub> possible new cases, at most one may happen. So at least this share must be immune:</p>
+<p>$$1 - \frac{1}{R_0}$$</p>
+<figure id="fig-herd" data-fig="sir-herd-immunity"><figcaption>With <i>R</i><sub>0</sub> = 3, two thirds immune is the limit. Above it, chains get shorter and end.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: baits for foxes.</b> A disease of foxes has <i>R</i><sub>0</sub> = 2.5. Vaccine baits make 85% of the foxes that eat them immune. What share of foxes must eat a bait?</p>
+<p><b>1. Immune share needed:</b> 1 − 1/2.5 = 0.60.</p>
+<p><b>2. The vaccine fails in some:</b> 0.60/0.85 = 0.71.</p>
+<p><b>3. Answer:</b> 71% of the foxes, and again for young foxes the next year.</p>
+</div>
+<p>Baits like these are used against rabies. The first field trial was in Switzerland in 1978, and by 2010 much of western and central Europe was free of rabies in foxes.</p>
+
+<h2>What the simple model leaves out</h2>
+<ul>
+<li>All hosts are treated alike. In fact a few often cause most new cases.</li>
+<li>Hosts mix at random. Real ones live in families and groups.</li>
+<li>Immunity lasts. For some diseases it fades.</li>
+<li>Many diseases have a delay before a host can infect others. Models add a group E, exposed, for it.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Two meanings of <i>R</i><sub>0</sub>.</b> In a life table it counts daughters. Here it counts new cases.</li>
+<li><b>Three meanings of <i>R</i>.</b> The R in SIR is the number recovered.</li>
+<li><b>Taking <i>R</i><sub>0</sub> as a fixed trait of a germ.</b> It also depends on the host density and behavior.</li>
+<li><b>Mixing up duration and rate.</b> Ten days of illness is a rate of 0.10 per day.</li>
+</ul>

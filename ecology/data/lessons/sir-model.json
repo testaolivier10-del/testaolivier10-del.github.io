@@ -1,0 +1,71 @@
+{
+ "topic": "sir-model",
+ "hook": "One sick bat comes into a colony of a thousand. Two weeks later hundreds are ill. Two months later the virus is gone, and about a hundred bats never caught it. What spared them?",
+ "prereq": [
+  {
+   "q": "What is a microparasite?",
+   "options": [
+    "A tiny parasite that multiplies in its host",
+    "A tick that sucks blood",
+    "A wasp that kills its host"
+   ],
+   "correct": 0,
+   "why": "For these it is enough to count infected hosts.",
+   "review": "parasites-parasitoids"
+  },
+  {
+   "q": "What is an equilibrium in a model?",
+   "options": [
+    "A point where a quantity does not change",
+    "The highest value of a quantity",
+    "The start of a run"
+   ],
+   "correct": 0,
+   "why": "Set the rate of change to zero to find it.",
+   "review": "ecological-models"
+  }
+ ],
+ "figure": {
+  "figure": "sir-epidemic-curves",
+  "caption": "Computed from an SIR model with <i>R</i><sub>0</sub> = 2.5."
+ },
+ "chain": [
+  {
+   "cause": "An infected host meets susceptible ones",
+   "effect": "it infects <i>R</i><sub>0</sub> others on average"
+  },
+  {
+   "cause": "Hosts recover and are immune",
+   "effect": "each new case meets fewer that can catch it"
+  },
+  {
+   "cause": "Fewer than one new case follows each case",
+   "effect": "the number of infected hosts falls"
+  },
+  {
+   "cause": "The last infected host recovers",
+   "effect": "the outbreak ends, and some hosts were never ill"
+  }
+ ],
+ "ideas": [
+  "New infections = <i>βSI</i>. Infections end at the rate <i>γ</i> (plus deaths).",
+  "<i>R</i><sub>0</sub> = <i>βS</i>/<i>γ</i>. Above 1 a disease spreads, below 1 it fades.",
+  "Threshold: <i>S</i> = <i>γ</i>/<i>β</i>. Below it no outbreak can start.",
+  "Immune share needed to stop the spread: 1 − 1/<i>R</i><sub>0</sub>."
+ ],
+ "misconception": {
+  "wrong": "An outbreak stops when everyone has had the disease.",
+  "right": "It stops when too few can still catch it. Some hosts are never infected."
+ },
+ "check": [
+  "eco-sir-model-1",
+  "eco-sir-model-2",
+  "eco-sir-model-4",
+  "eco-sir-model-7",
+  "eco-sir-model-9",
+  "eco-sir-model-11",
+  "eco-sir-model-13",
+  "eco-sir-model-14"
+ ],
+ "summary": "The SIR model sorts hosts into susceptible, infected and recovered. A disease spreads when one case leads to more than one new case, that is, when <i>R</i><sub>0</sub> is above 1. That takes enough susceptible hosts. As immunity builds up, the outbreak slows, peaks and ends before all are infected. Vaccination uses the same rule: a share of 1 − 1/<i>R</i><sub>0</sub> immune hosts protects the rest."
+}
