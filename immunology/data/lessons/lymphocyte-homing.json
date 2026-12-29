@@ -1,0 +1,76 @@
+{
+ "topic": "lymphocyte-homing",
+ "hook": "One drug for multiple sclerosis empties the blood of most lymphocytes within hours. Not one of them is killed. They are locked in the lymph nodes. To see how, follow a naive T cell on its daily round.",
+ "prereq": [
+  {
+   "q": "In which order does a neutrophil leave the blood?",
+   "options": [
+    "Roll, signal, stick, cross",
+    "Stick, roll, signal, cross",
+    "Signal, cross, stick, roll"
+   ],
+   "correct": 0,
+   "why": "Selectins, chemokine, integrins, then the wall.",
+   "review": "leukocyte-extravasation"
+  },
+  {
+   "q": "What brings mature dendritic cells into the lymph node?",
+   "options": [
+    "CCR7",
+    "Their T cell receptor",
+    "CD8"
+   ],
+   "correct": 0,
+   "why": "They follow chemokines read by CCR7.",
+   "review": "dendritic-cells-cross-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "lymphocyte-homing-entry",
+  "caption": "The four steps again, with the molecules of a naive T cell."
+ },
+ "chain": [
+  {
+   "cause": "L-selectin on a naive T cell grips sugars of a high endothelial venule",
+   "effect": "the cell rolls"
+  },
+  {
+   "cause": "CCR7 reads CCL21 on the wall",
+   "effect": "LFA-1 opens and the cell stops and crosses"
+  },
+  {
+   "cause": "It scans dendritic cells for hours without a match",
+   "effect": "its S1P receptor comes back to the surface"
+  },
+  {
+   "cause": "It follows S1P into the lymph",
+   "effect": "it returns to the blood and tries another node"
+  },
+  {
+   "cause": "If it finds a match",
+   "effect": "it stays, multiplies, and gets a new address"
+  }
+ ],
+ "ideas": [
+  "In: L-selectin, CCR7, LFA-1. Out: S1P receptor.",
+  "Dendritic cells come with the lymph. Naive T cells come with the blood. They meet in the T cell zone.",
+  "The spleen has no high endothelial venules, so it needs none of the entry molecules.",
+  "Effector cells lose L-selectin and CCR7 and gain an address, such as α4β7 for the gut.",
+  "Drugs can block an entrance or the exit."
+ ],
+ "misconception": {
+  "wrong": "Fingolimod lowers the blood count by killing lymphocytes.",
+  "right": "It takes away their S1P receptor. The cells are alive and held in the lymph nodes."
+ },
+ "check": [
+  "imm-lymphocyte-homing-1",
+  "imm-lymphocyte-homing-3",
+  "imm-lymphocyte-homing-4",
+  "imm-lymphocyte-homing-7",
+  "imm-lymphocyte-homing-8",
+  "imm-lymphocyte-homing-10",
+  "imm-lymphocyte-homing-11",
+  "imm-lymphocyte-homing-17"
+ ],
+ "summary": "Naive T cells travel from blood to lymph node to lymph and back. They enter through high endothelial venules in four steps: L-selectin rolls, CCR7 reads the chemokine, LFA-1 holds, and the cell crosses. If they find no match in some hours, they follow S1P out. Activated cells stay, multiply and leave with new homing molecules that send them to the tissue where the alarm began."
+}

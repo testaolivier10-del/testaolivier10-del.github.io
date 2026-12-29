@@ -1,0 +1,57 @@
+<p>There may be 100 naive T cells in a mouse that fit a given viral peptide, and a virus that has landed in one toe. The dendritic cell with the peptide goes to the node behind the knee. The T cells could be anywhere. They find each other within a day or two, because none of them ever stays in one place.</p>
+
+<h2>A round without end</h2>
+<p>Naive lymphocytes move from the blood into a lymphoid organ, look around, leave with the lymph and return to the blood. This is <b>lymphocyte recirculation</b>. A T cell visits a node or the spleen about once or twice a day.</p>
+<figure id="fig-round" data-fig="lymphocyte-homing-round"><figcaption>Two streams meet in the node: T cells from the blood, and antigen from the tissue.</figcaption></figure>
+<p>Movement into a certain tissue is called <b>homing</b>. It follows the steps you know from Chemokines and leukocyte extravasation. What differs is the set of molecules.</p>
+
+<h2>Getting in</h2>
+<p>In the T cell zone run small veins with an unusual lining of tall cells: <b>high endothelial venules</b>. Three molecules on the naive T cell fit them.</p>
+<table class="compare">
+<thead><tr><th>Step</th><th>On the T cell</th><th>On the venule</th></tr></thead>
+<tbody>
+<tr><th>Roll</th><td><b>L-selectin</b> (CD62L)</td><td>sugars on mucin-like proteins</td></tr>
+<tr><th>Signal</th><td>CCR7</td><td>the chemokines CCL21 and CCL19</td></tr>
+<tr><th>Stop</th><td>LFA-1, opened by the signal</td><td>ICAM-1</td></tr>
+<tr><th>Cross</th><td colspan="2">between the tall cells, into the node</td></tr>
+</tbody>
+</table>
+<figure id="fig-entry" data-fig="lymphocyte-homing-entry"><figcaption>One T cell at four moments.</figcaption></figure>
+<p>Naive B cells enter by the same door. Then they part. T cells stay where CCL21 is, and B cells follow another chemokine, CXCL13, into the follicle.</p>
+<p>The spleen is an exception. Blood pours out into its tissue, so no rolling is needed. Mice without L-selectin or CCR7 have small, poorly working lymph nodes, while their spleens still fill with T cells.</p>
+
+<h2>Getting out</h2>
+<p>The exit sign is a lipid, <b>sphingosine-1-phosphate</b> (S1P). There is much of it in blood and lymph, and little inside the node, where an enzyme destroys it. A T cell with an S1P receptor moves toward the lymph vessels.</p>
+<p>Why does the cell not leave at once? In the blood the high S1P has driven the receptor inside the cell. In the node it takes hours to come back. That delay is the time for the search, some 8 to 24 hours.</p>
+<p>If the T cell finds its peptide, it makes CD69. This protein keeps the S1P receptor off the surface for a few days. The cell stays and divides.</p>
+<p>The drug <b>fingolimod</b> uses this. It binds the S1P receptor so firmly that the cell pulls it in and destroys it. The exits are closed for naive cells, and the lymphocyte count in the blood falls, by up to about 70% in people. In 2010 it became the first medicine for multiple sclerosis in the United States that is taken by mouth. Fewer activated T cells reach the brain. The price is a higher risk of some infections.</p>
+<div class="worked">
+<p><b>Worked problem: which door is stuck?</b> Labeled naive T cells are injected into mice. After 2 hours and after 24 hours the share in lymph nodes is measured. Ordinary cells: 20%, then 21%. Cells P: 2%, then 2%. Cells Q: 20%, then 55%. What is wrong with P and Q?</p>
+<p><b>1. Cells P</b> are low from the start. They cannot get in. L-selectin, CCR7 or LFA-1 may be missing.</p>
+<p><b>2. Cells Q</b> enter normally and then pile up. They cannot get out. The S1P receptor may be missing.</p>
+<p><b>3. Check with ordinary cells.</b> Their share is steady, because as many leave as enter.</p>
+</div>
+
+<h2>A new address</h2>
+<p>An effector T cell has no more business in resting lymph nodes. It loses most of its L-selectin and CCR7 and puts up other molecules.</p>
+<ul>
+<li><b>Any inflamed tissue:</b> sugars that E-selectin and P-selectin grip, and receptors such as CXCR3 for chemokines of inflammation.</li>
+<li><b>Gut:</b> the <b>α4β7 integrin</b>, which holds on to MAdCAM-1 on vessels of the gut wall, and the chemokine receptor CCR9.</li>
+<li><b>Skin:</b> sugars for E-selectin, and the chemokine receptors CCR4 and CCR10.</li>
+</ul>
+<p>The address is given out during activation. Dendritic cells of the gut make retinoic acid from vitamin A, and that switches on the gut molecules. So the daughters go back to the kind of tissue where the microbe was found. The antibody vedolizumab blocks α4β7 and is used in inflammatory bowel disease.</p>
+<div class="worked">
+<p><b>Worked problem: how good is the search?</b> A node takes in 150,000 T cells an hour. One in 250,000 fits. How long until there is a 95% chance that at least one fitting cell has come through?</p>
+<p><b>1. Rate:</b> 150,000 / 250,000 = 0.6 fitting cells an hour.</p>
+<p><b>2. Chance of none</b> after a time with an average of m arrivals: e<sup>−m</sup>. For 5% we need m = 3, since e<sup>−3</sup> = 0.05.</p>
+<p><b>3. Time:</b> 3 / 0.6 = 5 hours.</p>
+<p><b>4. Read it.</b> The average wait is under 2 hours, but to be nearly sure takes 5.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the three selectins.</b> L is on leukocytes. E and P are on the vessel wall, and P is on platelets too.</li>
+<li><b>Sending dendritic cells through the venules.</b> They arrive with the lymph. CCR7 guides both, by different roads.</li>
+<li><b>Using S1P for the way in.</b> It is the way out.</li>
+<li><b>Reading a low blood count as death.</b> Ask where the cells are.</li>
+</ul>

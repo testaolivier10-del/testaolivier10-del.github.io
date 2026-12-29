@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "lymphocyte-homing-s1": {
+   "kind": "quantitative",
+   "title": "Four strains, one address",
+   "text": "Equal numbers of labeled naive T cells from four mouse strains are injected into the blood of ordinary mice. After an hour the labeled cells are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Where labeled T cells are found (invented data for practice)",
+    "cols": [
+     "Donor of the T cells",
+     "Cells rolling in the venules (per min)",
+     "Cells in the lymph node (thousands)",
+     "Cells in the spleen (thousands)"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "64",
+      "500",
+      "900"
+     ],
+     [
+      "L-selectin missing",
+      "5",
+      "20",
+      "980"
+     ],
+     [
+      "CCR7 missing",
+      "61",
+      "45",
+      "880"
+     ],
+     [
+      "LFA-1 missing",
+      "66",
+      "130",
+      "850"
+     ]
+    ]
+   }
+  },
+  "lymphocyte-homing-s2": {
+   "kind": "quantitative",
+   "title": "The way out",
+   "text": "The lipid S1P is measured in mice. Then T cells are followed with and without the drug fingolimod.",
+   "invented": true,
+   "table": {
+    "caption": "S1P and T cells (invented data for practice)",
+    "cols": [
+     "Measured",
+     "No drug",
+     "After fingolimod"
+    ],
+    "rows": [
+     [
+      "S1P in blood (nM)",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "S1P inside the lymph node (nM)",
+      "10",
+      "10"
+     ],
+     [
+      "S1P receptor on naive T cells (% of usual)",
+      "100",
+      "8"
+     ],
+     [
+      "T cells in the blood (per µL)",
+      "3,000",
+      "600"
+     ],
+     [
+      "T cells in a lymph node (millions)",
+      "4",
+      "7"
+     ]
+    ]
+   }
+  },
+  "lymphocyte-homing-s3": {
+   "kind": "quantitative",
+   "title": "Change of address",
+   "text": "T cells are taken from different places in mice that are fighting an infection of the gut. The share of cells with each molecule is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Homing molecules on T cells (invented data for practice)",
+    "cols": [
+     "T cells from",
+     "L-selectin (%)",
+     "CCR7 (%)",
+     "α4β7 integrin (%)"
+    ],
+    "rows": [
+     [
+      "Blood, naive",
+      "96",
+      "97",
+      "9"
+     ],
+     [
+      "Gut wall, effector",
+      "6",
+      "11",
+      "88"
+     ],
+     [
+      "Inflamed skin, effector",
+      "9",
+      "14",
+      "7"
+     ]
+    ]
+   }
+  },
+  "lymphocyte-homing-s4": {
+   "kind": "quantitative",
+   "title": "The search in numbers",
+   "text": "A mouse lymph node holds 2.4 million T cells. Each stays for 12 hours on average, and the number is steady. One T cell in 300,000 fits a certain peptide.",
+   "invented": true,
+   "table": {
+    "caption": "One lymph node (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "T cells in the node",
+      "2,400,000"
+     ],
+     [
+      "Average stay",
+      "12 hours"
+     ],
+     [
+      "Share that fits the peptide",
+      "1 in 300,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-lymphocyte-homing-1",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do naive T cells enter a lymph node from the blood?",
+   "options": [
+    "Through the vessel that carries lymph out",
+    "Through arteries in the capsule of the node",
+    "Through high endothelial venules",
+    "Through the vessels that bring lymph in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tall lining cells give the vessel its name.",
+    "options": [
+     "That is the exit.",
+     "Lymphocytes leave the blood in small veins, where the flow is slow.",
+     "Right: these small veins show the sugars and chemokines that naive cells read.",
+     "Dendritic cells and antigen come that way. Few naive cells arrive with the lymph from tissue."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-2",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the usual number of T cells reaches the lymph node when L-selectin is missing?",
+   "stimulus": "lymphocyte-homing-s1",
+   "why": {
+    "correct": "$\\frac{20}{500} = 4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-3",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which step do T cells without CCR7 fail?",
+   "stimulus": "lymphocyte-homing-s1",
+   "options": [
+    "After they have entered the node",
+    "On the way out of the node",
+    "Before they start to roll",
+    "Between rolling and sticking"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Slow, signal, stop, cross: the same order as for neutrophils.",
+    "options": [
+     "Few have entered: 45,000 against 500,000.",
+     "After one hour most cells that entered are still there.",
+     "61 cells a minute roll, close to the 64 of complete cells.",
+     "Right: they roll as usual. Without the chemokine signal the integrins do not open."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-4",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show about the spleen?",
+   "stimulus": "lymphocyte-homing-s1",
+   "options": [
+    "It takes in T cells after they leave the node",
+    "It lets T cells in without these molecules",
+    "It destroys the T cells that fail in the node",
+    "It holds on to T cells through L-selectin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So people whose cells cannot enter lymph nodes can still answer microbes in the blood.",
+    "options": [
+     "The count was made after one hour, before most cells have left a node.",
+     "Right: the spleen has no high endothelial venules. Blood flows out into its tissue.",
+     "The cells are counted there as labeled, living cells.",
+     "Cells without L-selectin get there as well as others."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-5",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some T cells without LFA-1 still get in. Which experiment tests whether another integrin does the job?",
+   "stimulus": "lymphocyte-homing-s1",
+   "options": [
+    "Inject twice as many of the cells into each mouse",
+    "Count the cells in the spleen for a whole week",
+    "Block other integrins with antibodies on these cells",
+    "Block L-selectin with an antibody on these cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Redundancy is common: α4β1 integrin can take over some of the work.",
+    "options": [
+     "More cells would raise the count without showing the cause.",
+     "The spleen does not use this route.",
+     "Right: if a second integrin helps, entry should fall further.",
+     "That stops rolling, which comes before any integrin."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-6",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage does the drug lower the T cell count in the blood?",
+   "stimulus": "lymphocyte-homing-s2",
+   "why": {
+    "correct": "$1 - \\frac{600}{3000} = 0.80$, so 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          600,
+          3000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is what remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-7",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the fall in the blood?",
+   "stimulus": "lymphocyte-homing-s2",
+   "options": [
+    "T cells die in the blood because of the drug",
+    "T cells enter the nodes and do not get out",
+    "T cells no longer enter the lymph nodes",
+    "T cells stop being made in the bone marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The traffic jam is at the exit.",
+    "options": [
+     "The missing cells turn up in the lymph nodes.",
+     "Right: without the receptor they cannot read the S1P gradient, and the nodes fill up.",
+     "Then the node count would fall. It rises from 4 to 7 million.",
+     "They are made in the thymus, and one drug dose acts within hours."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-8",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the S1P gradient that a T cell follows?",
+   "stimulus": "lymphocyte-homing-s2",
+   "options": [
+    "From 3,000 cells in the blood to 600",
+    "From 100% of the receptor to 8% of it",
+    "From 10 nM in the node to 1,000 nM outside",
+    "From 1,000 nM in the node to 10 nM outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the blood the receptor is pulled into the cell because S1P is so high. In the node it comes back over some hours, and then the cell can leave.",
+    "options": [
+     "Cell counts are the result. The gradient is of the lipid.",
+     "That is the effect of the drug on the receptor.",
+     "Right: a hundredfold rise points to the exit.",
+     "It is the other way round."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-9",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "During an infection, activated T cells make a protein (CD69) that pulls the S1P receptor off the surface. What is the use of this?",
+   "stimulus": "lymphocyte-homing-s2",
+   "options": [
+    "The cells enter the node again from the blood",
+    "The cells become blind to their antigen",
+    "The cells stay in the node while they multiply",
+    "The cells leave the node sooner than usual"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After some days CD69 falls, the receptor returns, and the finished effector cells go out.",
+    "options": [
+     "Entry depends on L-selectin and CCR7.",
+     "The T cell receptor is not affected.",
+     "Right: leaving early would waste cells that are not ready.",
+     "Without the receptor they cannot follow S1P out."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-10",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change do both groups of effector cells share?",
+   "stimulus": "lymphocyte-homing-s3",
+   "options": [
+    "They lost the molecules for entering lymph nodes",
+    "They gained more CCR7 than naive cells",
+    "They lost their T cell receptor",
+    "They gained the molecule for entering the gut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Naive cells tour the nodes. Effector cells go where the trouble is.",
+    "options": [
+     "Right: L-selectin and CCR7 are low in both.",
+     "CCR7 falls from 97% to 11% and 14%.",
+     "It is not in the table, and effector cells need it.",
+     "That is seen in the gut group alone."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-11",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An antibody drug blocks α4β7 integrin. Which effect do you expect?",
+   "stimulus": "lymphocyte-homing-s3",
+   "options": [
+    "Fewer T cells enter the gut wall",
+    "Fewer T cells enter inflamed skin",
+    "Fewer naive T cells enter the spleen",
+    "Fewer T cells leave lymph nodes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drug aimed at one address leaves the others mostly open.",
+    "options": [
+     "Right: this integrin grips MAdCAM-1 on vessels of the gut. Vedolizumab works in this way in inflammatory bowel disease.",
+     "Cells in the skin hardly carry this integrin.",
+     "The spleen needs no such step.",
+     "The exit depends on S1P."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-12",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dendritic cell from the gut activates a T cell. Why does it make sense that this cell gets the gut address?",
+   "stimulus": "lymphocyte-homing-s3",
+   "options": [
+    "The microbe was found there",
+    "The T cell receptor binds to the gut wall",
+    "The thymus lies next to the gut",
+    "The gut has no blood vessels of its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gut dendritic cells make retinoic acid from vitamin A, and this turns on the gut molecules.",
+    "options": [
+     "Right: the daughters are sent back to the kind of tissue that raised the alarm.",
+     "The receptor binds peptide and MHC. The address is a matter of integrins and chemokine receptors.",
+     "The thymus is in the chest, and it does not set this address.",
+     "The gut has many, and T cells come in through them."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-13",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many T cells enter the node per hour?",
+   "stimulus": "lymphocyte-homing-s4",
+   "why": {
+    "correct": "In a steady state entry equals exit. The whole content turns over once in 12 hours: $\\frac{2{,}400{,}000}{12} = 200{,}000$ an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400000.0,
+      12
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2400000.0,
+        12
+       ]
+      },
+      "why": "Divide by the time of stay. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-14",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many T cells that fit the peptide pass through this node in 3 days?",
+   "stimulus": "lymphocyte-homing-s4",
+   "why": {
+    "correct": "$200{,}000 \\times 72 = 14.4$ million cells. $\\frac{14{,}400{,}000}{300{,}000} = 48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200000.0,
+        72
+       ]
+      },
+      300000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number in the node at one moment."
+     },
+     {
+      "value": 16,
+      "why": "That is for one day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-15",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Inflammation triples the flow of T cells into the node. Write the setup for the average wait, in minutes, between two fitting cells. Then give the number.",
+   "stimulus": "lymphocyte-homing-s4",
+   "why": {
+    "correct": "Flow: $3 \\times 200{,}000 = 600{,}000$ an hour, so 2 fitting cells an hour. Wait: $\\frac{60}{2} = 30$ minutes."
+   },
+   "setup": {
+    "answer": "60 / (3 * 2400000 / 12 / 300000)",
+    "mistakes": [
+     {
+      "expr": "60 / (2400000 / 12 / 300000)",
+      "why": "You left out the threefold rise."
+     },
+     {
+      "expr": "3 * 2400000 / 12 / 300000",
+      "why": "That is the number of fitting cells per hour. Turn it into a wait."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-16",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these do naive T cells need to enter a lymph node? Select all that apply.",
+   "options": [
+    "L-selectin",
+    "CCR7",
+    "α4β7 integrin",
+    "The S1P receptor"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "LFA-1 is the third one that they need.",
+    "options": [
+     "For rolling.",
+     "For the signal that opens the integrins.",
+     "That is the address of the gut wall.",
+     "That is for leaving."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-homing-17",
+   "unit": "t-cell-activation",
+   "topic": "lymphocyte-homing",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the entry of a naive T cell into words.",
+   "why": {
+    "correct": "Slow, signal, stop, cross."
+   },
+   "specific": {
+    "frame": "The cell rolls when ___ grips sugars on the venule. The chemokine CCL21 on the wall binds to ___. This opens ___, which holds on to ICAM-1. The cell crosses into the T cell zone.",
+    "slots": {
+     "a": {
+      "label": "Rolling",
+      "options": [
+       "L-selectin",
+       "LFA-1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "LFA-1 is an integrin. It stops the cell."
+      }
+     },
+     "b": {
+      "label": "Signal",
+      "options": [
+       "CCR7",
+       "the T cell receptor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The T cell receptor finds peptide and MHC later, on dendritic cells."
+      }
+     },
+     "c": {
+      "label": "Sticking",
+      "options": [
+       "LFA-1",
+       "L-selectin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Selectins roll. They do not hold."
+      }
+     }
+    },
+    "model": "L-selectin, then CCR7, then LFA-1."
+   }
+  }
+ ]
+}
