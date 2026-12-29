@@ -22,8 +22,11 @@ Written problem: `frq-carbohydrates-polymers-jellyfish-samples`, 9 points. Every
 - Many countries limit trans fats (no date given in the text).
 
 ## Originality
-Web searches were made for two data sets only (bird fuel, termite gut microbes). They returned titles, and no matching problem was seen. The other data
-sets and the written problem were invented here and **not searched**.
+Searched by setting and task: bird fuel, termite gut microbes, four base compositions, four polysaccharide jars, protein variants, jellyfish written
+problem. The search tool returned titles only. One near relative was opened: a problem in Sanders, Genetics (3rd ed., ch. 1), gives base percentages of four nucleic acid
+samples and asks DNA or RNA, one strand or two. Ours (nucleic-acids-intro sets 1 and 3) share that skill, with other samples, tests and questions. A
+reviewer may want to compare them. **Not searched:** fragrance molecules, hydrocarbon skeletons, plant molecule versions, scent forms, chain masses, free ends,
+unknown lipids, leaf wax, heating a protein, short DNA pieces, differences between animals.
 
 ## Open points
 - "Macromolecule" is an alias of polymer. Some books also call fats macromolecules.

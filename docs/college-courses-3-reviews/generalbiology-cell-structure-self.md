@@ -22,7 +22,9 @@ Written problem: `frq-nucleus-endomembrane-leech-gland`, 8 points. Every figure 
 - Tay-Sachs disease, primary ciliary dyskinesia, scurvy; penicillin and ribosome antibiotics.
 
 ## Originality
-One web search, for the leech gland problem: titles only, no match seen. Every other data set was invented here and **not searched**. Two follow classic
+Searched by setting and task: snail gland pulse, crawling cell with two drugs, dye leak through sheets, spinach organelle tubes, leech written problem. The tool
+returned titles only. One was opened (Life, 11th ed., ch. 5: amoebas, cytochalasin and controls, percent rounded); the structure and questions differ. **The
+other data sets were not searched.** Two follow classic
 designs with new settings and numbers: the pulse of glowing amino acids (snail gland) and the cubes for surface and volume.
 
 ## Open points
