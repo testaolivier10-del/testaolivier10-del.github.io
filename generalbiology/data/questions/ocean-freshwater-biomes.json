@@ -2,77 +2,71 @@
  "stimuli": {
   "ocean-freshwater-biomes-s1": {
    "kind": "quantitative",
-   "title": "A lake in August",
-   "text": "A team lowers a probe into a deep lake in a cool country.",
+   "title": "A pump at the bottom",
+   "text": "Two drinking water reservoirs lie side by side. Both are 12 m deep. In one of them a pump blows air bubbles in at the bottom all summer, so that the water keeps turning over.",
    "invented": true,
    "table": {
-    "caption": "From the surface to the bottom (invented data for practice)",
+    "caption": "Two reservoirs in August (invented data for practice)",
     "cols": [
-     "Depth (m)",
-     "Temperature (°C)",
-     "Oxygen (mg/L)"
+     "",
+     "No pump",
+     "With a pump"
     ],
     "rows": [
      [
-      "0",
-      "22.6",
-      "8.6"
+      "Temperature at 1 m (°C)",
+      "23.0",
+      "19.6"
      ],
      [
-      "5",
-      "22.1",
-      "8.5"
+      "Temperature at 11 m (°C)",
+      "8.0",
+      "19.1"
      ],
      [
-      "8",
-      "13.4",
-      "6.0"
+      "Oxygen at 1 m (mg/L)",
+      "8.4",
+      "8.7"
      ],
      [
-      "12",
-      "8.2",
-      "2.3"
-     ],
-     [
-      "25",
-      "6.0",
-      "0.4"
+      "Oxygen at 11 m (mg/L)",
+      "0.6",
+      "7.8"
      ]
     ]
    }
   },
   "ocean-freshwater-biomes-s2": {
    "kind": "quantitative",
-   "title": "Two lakes, one valley",
-   "text": "Two lakes of the same size lie in one valley. A white disk is lowered until it can no longer be seen.",
+   "title": "One lake in three years",
+   "text": "A lake once lay between rock and forest. Later farms and a town grew around it. After 1995 the town cleaned its waste water, and farmers left strips of grass along the shore. A white disk is lowered until it can no longer be seen.",
    "invented": true,
    "table": {
-    "caption": "Two lakes compared (invented data for practice)",
+    "caption": "The lake in late summer (invented data for practice)",
     "cols": [
      "",
-     "Lake Alder",
-     "Lake Birch"
+     "1960",
+     "1990",
+     "2020"
     ],
     "rows": [
      [
       "Phosphorus (µg/L)",
       "4",
-      "85"
+      "85",
+      "20"
      ],
      [
       "Disk disappears at (m)",
       "8.0",
-      "0.8"
+      "0.8",
+      "3.5"
      ],
      [
-      "Oxygen at the bottom, late summer (mg/L)",
+      "Oxygen at the bottom (mg/L)",
       "9.1",
-      "0.2"
-     ],
-     [
-      "Land around the lake",
-      "rock and forest",
-      "farms and a town"
+      "0.2",
+      "5.4"
      ]
     ]
    }
@@ -92,10 +86,10 @@
     ],
     "rows": [
      [
-      "Width (m)",
-      "3",
-      "40",
-      "600"
+      "Depth (m)",
+      "0.3",
+      "2",
+      "11"
      ],
      [
       "Temperature (°C)",
@@ -191,10 +185,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By how many °C does the water cool for each meter between 5 m and 8 m?",
+   "q": "In the reservoir without a pump, by how many °C does the water cool per meter on average between 1 m and 11 m?",
    "stimulus": "ocean-freshwater-biomes-s1",
    "why": {
-    "correct": "$\\frac{22.1 - 13.4}{8 - 5} = \\frac{8.7}{3} = 2.9$ °C per meter. This is the thermocline."
+    "correct": "$\\frac{23.0 - 8.0}{11 - 1} = \\frac{15}{10} = 1.5$ °C per meter. This is an average. In the thermocline the change is much steeper."
    },
    "numeric": {
     "from": {
@@ -203,11 +197,11 @@
       {
        "fn": "sub",
        "args": [
-        22.1,
-        13.4
+        23.0,
+        8.0
        ]
       },
-      3
+      10
      ]
     },
     "prob": false,
@@ -217,17 +211,17 @@
      "°C"
     ],
     "askUnit": false,
-    "tol": 0.06,
+    "tol": 0.03,
     "mistakes": [
      {
       "from": {
        "fn": "sub",
        "args": [
-        22.1,
-        13.4
+        23.0,
+        8.0
        ]
       },
-      "why": "That is the change over 3 m. Divide by 3."
+      "why": "That is the change over 10 m. Divide by 10."
      },
      {
       "from": {
@@ -236,14 +230,14 @@
         {
          "fn": "sub",
          "args": [
-          22.1,
-          13.4
+          23.0,
+          8.0
          ]
         },
-        8
+        11
        ]
       },
-      "why": "Divide by the distance between the two depths, 3 m, not by the lower depth."
+      "why": "Divide by the distance between the two depths, 10 m, not by the lower depth."
      }
     ]
    }
@@ -256,7 +250,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why is there so little oxygen at 25 m?",
+   "q": "Why is there so little oxygen at 11 m in the reservoir without a pump?",
    "stimulus": "ocean-freshwater-biomes-s1",
    "options": [
     "Cold water can hold less oxygen",
@@ -283,22 +277,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What happens in fall, when the surface cools to the temperature of the deep water?",
+   "q": "In fall, oxygen reaches the bottom of the reservoir without a pump too. What brings it down?",
    "stimulus": "ocean-freshwater-biomes-s1",
    "options": [
-    "The lake freezes at the bottom first",
-    "The layers separate more sharply",
-    "The deep water loses its last oxygen",
-    "Wind mixes it to the bottom"
+    "Ice that forms at the bottom and rises",
+    "A sharper border between the layers",
+    "Algae that grow at the bottom in the dark",
+    "Wind, once the surface has cooled"
    ],
    "correct": 3,
    "why": {
     "correct": "In places with ice in winter a second turnover follows in spring.",
     "options": [
      "Water is densest at about 4 °C. Ice floats and forms on top.",
-     "Layers need a difference in density. It disappears.",
-     "It gets new oxygen from above.",
-     "Right: oxygen goes down and nutrients come up. This is the fall turnover."
+     "A sharp border keeps oxygen out. In fall it disappears.",
+     "Algae need light to make oxygen.",
+     "Right: when all the water has nearly the same temperature, wind can mix it to the bottom. This is the fall turnover."
     ]
    }
   },
@@ -310,10 +304,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "As a rule of thumb, there is enough light for photosynthesis down to about 2.5 times the depth of the disk. How deep is the photic zone of Lake Alder, in meters?",
+   "q": "As a rule of thumb, there is enough light for photosynthesis down to about 2.5 times the depth of the disk. How deep was the photic zone in 1960, in meters?",
    "stimulus": "ocean-freshwater-biomes-s2",
    "why": {
-    "correct": "$2.5 \\times 8.0 = 20$ m. In Lake Birch it is just 2 m."
+    "correct": "$2.5 \\times 8.0 = 20$ m. In 1990 it was just 2 m."
    },
    "numeric": {
     "from": {
@@ -340,7 +334,7 @@
      },
      {
       "value": 2,
-      "why": "That is Lake Birch. Use the 8.0 m of Lake Alder."
+      "why": "That is 1990. Use the 8.0 m of 1960."
      }
     ]
    }
@@ -353,22 +347,22 @@
    "practice": "1",
    "level": "apply",
    "diff": 1,
-   "q": "Which words fit the two lakes?",
+   "q": "Which words fit the lake?",
    "stimulus": "ocean-freshwater-biomes-s2",
    "options": [
-    "Alder oligotrophic, Birch eutrophic",
-    "Alder eutrophic, Birch oligotrophic",
-    "Alder photic, Birch aphotic",
-    "Alder tropical, Birch temperate"
+    "Oligotrophic in 1960, eutrophic in 1990",
+    "Eutrophic in 1960, oligotrophic in 1990",
+    "Photic in 1960, aphotic in 1990",
+    "Benthic in 1960, pelagic in 1990"
    ],
    "correct": 0,
    "why": {
-    "correct": "The words describe nutrients. They do not mean “good” or “bad”.",
+    "correct": "The words describe nutrients. They do not mean “good” or “bad”. In 2020 the lake was on its way back.",
     "options": [
-     "Right: Alder is poor in nutrients and clear, Birch rich and green.",
+     "Right: it was poor in nutrients and clear at first, then rich and green.",
      "That is the reverse. “Eu” stands for well fed.",
      "These words name layers, not lakes.",
-     "They lie in one valley."
+     "These words name the bottom and the open water."
     ]
    }
   },
@@ -380,7 +374,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "How do more nutrients lead to less oxygen at the bottom of Lake Birch?",
+   "q": "How did more nutrients lead to less oxygen at the bottom by 1990?",
    "stimulus": "ocean-freshwater-biomes-s2",
    "options": [
     "Phosphorus reacts with the oxygen",
@@ -434,22 +428,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What would probably happen in the mountain stream if the trees along it were cut?",
+   "q": "Trout eggs in this region need water below 13 °C with at least 9 mg/L of oxygen. Where can trout lay their eggs?",
    "stimulus": "ocean-freshwater-biomes-s3",
    "options": [
-    "Little, since the animals live under water",
-    "It would get warmer, with fewer leaf eaters",
-    "It would get colder and richer in oxygen",
-    "It would turn into a eutrophic lake"
+    "At all three places",
+    "In the mountain stream alone",
+    "In the stream and the middle course",
+    "Near the mouth alone"
    ],
    "correct": 1,
    "why": {
-    "correct": "A stream is fed by the land around it.",
+    "correct": "Check each limit for each place. One that fails is enough to rule a place out.",
     "options": [
-     "They live on leaves that fall from the trees.",
-     "Right: more sun and less leaf litter. Algae and their grazers would gain.",
-     "Without shade it warms, and warm water holds less oxygen.",
-     "A fast stream does not become a lake for lack of trees."
+     "Near the mouth it is 23 °C, with 6.8 mg/L.",
+     "Right: 9 °C and 11.2 mg/L meet both limits.",
+     "The middle course has 9.0 mg/L but is too warm, 17 °C.",
+     "That place fails both limits."
     ]
    }
   },

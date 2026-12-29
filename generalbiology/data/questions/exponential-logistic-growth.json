@@ -372,22 +372,22 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "The growth is the same at 200 and at 600. What differs?",
+   "q": "At 600 boar the room left is 0.25. What does this mean in the model?",
    "stimulus": "exponential-logistic-growth-s2",
    "options": [
-    "At 200 each boar adds more",
-    "At 600 each boar adds more",
-    "At 200 the forest is fuller",
-    "At 600 the forest can support more boar"
+    "Each boar adds a quarter of the most it could add",
+    "A quarter of the forest has no trees",
+    "A quarter of the boar die each year",
+    "The number will grow by a quarter in a year"
    ],
    "correct": 0,
    "why": {
-    "correct": "Few animals that breed well, or many that breed badly: the total can be the same.",
+    "correct": "The bracket $1 - N/K$ shrinks the growth per head, from r in an empty forest to 0 at K.",
     "options": [
-     "Right: $75/200 = 0.375$ per head, against $75/600 = 0.125$.",
-     "Divide by the number of boar: $75/600$ is less than $75/200$.",
-     "A quarter is used at 200, three quarters at 600.",
-     "K stays at 800."
+     "Right: $0.50 \\times 0.25 = 0.125$ per boar per year, against 0.50 in an almost empty forest.",
+     "“Room” stands for food, shelter and all else that runs short, not for bare ground.",
+     "The model gives births minus deaths. It does not give deaths alone.",
+     "Growth is 75 a year, and $75/600$ is one eighth."
     ]
    }
   },
@@ -630,21 +630,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Reindeer brought to an island without predators rose far above what the slow-growing lichens could feed. Then most of them starved in one winter, and fewer were left than K had been before. Why might K itself be lower after such an overshoot?",
+   "q": "Geese multiplied in a salt marsh and pulled up the grass with its roots. The bare mud dried and became too salty for new grass. Then most of the geese starved. Later the marsh fed fewer geese than before. What does this show about K?",
    "options": [
-    "The food plants were eaten down",
-    "The survivors need more food per head",
-    "The island has become smaller",
-    "The value of r has become larger"
+    "The geese themselves lowered it",
+    "It stays the same as long as the species is the same",
+    "It rises after each crash",
+    "It became the growth rate r"
    ],
    "correct": 0,
    "why": {
     "correct": "An overshoot can damage the resource on which K depends.",
     "options": [
-     "Right: lichens take decades to grow back, so the island supports fewer animals for a long time.",
-     "They are not a new kind of animal.",
-     "Its area is the same.",
-     "A higher r does not raise or lower the food supply."
+     "Right: K is set by the food, and the crowd destroyed plants that cannot soon grow back.",
+     "K belongs to the place as well as to the species.",
+     "A crash does not bring back the grass.",
+     "K is a number of animals. The rate r is something else."
     ]
    }
   },

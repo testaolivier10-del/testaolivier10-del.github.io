@@ -7,3 +7,4 @@
 - 12.7 hook credits the 2025 Nobel Prize in Physiology or Medicine to the regulatory T cell work. Confirm against `history-of-immunology`, which already lists it.
 - Chapter 15 quotes no real vaccine figures (measles 93% and 97%, R₀ 12 to 18) because the web limit was reached. If the owner wants them in the text, add them with their CDC or WHO date.
 - Not mine, found while checking the map: the alias "blocking antibody" (organ-specific-autoimmunity) and "drift"/"shift" (immune-evasion) match ordinary uses in several earlier topics, which fails `check-immunology-map.mjs`.
+- General Biology 34.6: the Thailand birth and death rates (table and figure) were read through Wikipedia. Confirm at UN World Population Prospects 2024 before they are credited to the United Nations.

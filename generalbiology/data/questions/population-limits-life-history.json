@@ -2,92 +2,92 @@
  "stimuli": {
   "population-limits-life-history-s1": {
    "kind": "quantitative",
-   "title": "Wild goats in four valleys",
-   "text": "Wild goats live at different densities in four valleys. In one winter a storm with deep snow killed 30% of the goats in each valley. The table gives the other data for normal years.",
+   "title": "Four winters on an island",
+   "text": "Wild sheep live on an island. They are counted at the start of each winter. In spring a team finds the dead and notes the cause: hunger, or an accident on the icy cliffs. The table shows four winters that began with different numbers.",
    "invented": true,
    "table": {
-    "caption": "Four valleys in normal years (invented data for practice)",
+    "caption": "Sheep and their deaths (invented data for practice)",
     "cols": [
-     "Goats per km²",
-     "Kids per female per year",
-     "Adults that die per year (%)"
+     "Sheep at the start",
+     "Died of hunger",
+     "Died on the cliffs"
     ],
     "rows": [
      [
+      "200",
       "10",
-      "1.4",
-      "4"
+      "12"
      ],
      [
-      "20",
-      "1.3",
-      "5"
+      "300",
+      "27",
+      "18"
      ],
      [
-      "40",
-      "0.9",
-      "11"
+      "500",
+      "100",
+      "30"
      ],
      [
-      "80",
-      "0.5",
-      "25"
+      "650",
+      "195",
+      "39"
      ]
     ]
    }
   },
   "population-limits-life-history-s2": {
    "kind": "quantitative",
-   "title": "Grouse with and without worms",
-   "text": "On moorland, a game bird is counted each spring. A gut worm spreads faster when birds are dense. On one moor, birds were caught and given a drug against the worms before each expected crash.",
+   "title": "Lemmings with and without extra food",
+   "text": "On a northern island, lemmings are counted in spring in two valleys. When there are many, they gnaw the moss and grass down to the ground, and the plants take years to recover. In one of the valleys, a team puts out food every winter.",
    "invented": true,
    "table": {
-    "caption": "Birds per km² in spring (invented data for practice)",
+    "caption": "Lemmings per hectare in spring (invented data for practice)",
     "cols": [
      "Year",
-     "Untreated moor",
-     "Treated moor"
+     "No extra food",
+     "Extra food"
     ],
     "rows": [
      [
       "1",
-      "120",
-      "120"
+      "9",
+      "10"
      ],
      [
       "2",
-      "220",
-      "210"
+      "21",
+      "20"
      ],
      [
       "3",
-      "310",
-      "290"
+      "38",
+      "35"
      ],
      [
       "4",
-      "60",
-      "240"
+      "3",
+      "29"
      ],
      [
       "5",
-      "110",
-      "250"
+      "8",
+      "30"
      ],
      [
       "6",
-      "230",
-      "260"
+      "24",
+      "33"
      ],
      [
       "7",
-      "320",
-      "280"
+      "41",
+      "31"
      ],
      [
       "8",
-      "70",
-      "230"
+      "4",
+      "28"
      ]
     ]
    }
@@ -164,43 +164,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent is the number of kids per female lower at 80 goats per km² than at 10?",
+   "q": "What percent of the sheep died of hunger in the winter that began with 650?",
    "stimulus": "population-limits-life-history-s1",
    "why": {
-    "correct": "$\\frac{1.4 - 0.5}{1.4} = 0.64$, or 64%."
+    "correct": "$\\frac{195}{650} = 0.30$, or 30%. In the winter with 200 sheep it was 5%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        1.4,
-        0.5
-       ]
-      },
-      1.4
+      195,
+      650
      ]
     },
     "prob": false,
     "unit": "%",
     "askUnit": false,
-    "tol": 0.6,
+    "tol": 0.5,
     "mistakes": [
+     {
+      "value": 195,
+      "why": "That is the number of sheep. Divide by 650."
+     },
      {
       "from": {
        "fn": "pct",
        "args": [
-        0.5,
-        1.4
+        234,
+        650
        ]
       },
-      "why": "That is what is left. Ask for the drop."
-     },
-     {
-      "value": 0.9,
-      "why": "That is the difference in kids. Divide it by 1.4."
+      "why": "That counts both causes. Use the deaths from hunger alone."
      }
     ]
    }
@@ -213,43 +207,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "The most crowded valley covers 15 km². How many goats did the storm kill there?",
+   "q": "Suppose that a winter begins with 800 sheep. How many deaths on the cliffs do you expect?",
    "stimulus": "population-limits-life-history-s1",
    "why": {
-    "correct": "$80 \\times 15 = 1{,}200$ goats, and 30% of them is $1200 \\times 0.30 = 360$. In a valley of the same size with 10 goats per km² it would be 45, the same share."
+    "correct": "In each winter the share is the same: $\\frac{12}{200} = \\frac{39}{650} = 6\\%$. So expect $800 \\times 0.06 = 48$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        80,
-        15
-       ]
-      },
-      0.3
+      800,
+      0.06
      ]
     },
     "prob": false,
-    "unit": "goats",
+    "unit": "sheep",
     "askUnit": false,
     "tol": 1,
     "mistakes": [
      {
-      "value": 1200,
-      "why": "That is how many lived there. Take 30% of them."
+      "value": 39,
+      "why": "That is the number at 650. The share stays the same, so the number rises."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        80,
-        0.3
-       ]
-      },
-      "why": "That is the number per km². Multiply by 15 km²."
+      "value": 12,
+      "why": "That is the number at 200 sheep. Work out the share first."
      }
     ]
    }
@@ -262,21 +244,21 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What kind of factors were the storm and the deaths in normal years?",
+   "q": "What kind of factors are the cliffs and hunger?",
    "stimulus": "population-limits-life-history-s1",
    "options": [
     "Both density-dependent",
     "Both density-independent",
-    "Storm independent, normal deaths dependent",
-    "Storm dependent, normal deaths independent"
+    "Cliffs independent, hunger dependent",
+    "Cliffs dependent, hunger independent"
    ],
    "correct": 2,
    "why": {
-    "correct": "The storm killed more goats in the crowded valley, but the same share.",
+    "correct": "Turn each number into a share of the sheep at the start.",
     "options": [
-     "The storm took the same share in each valley.",
-     "In normal years the share that dies rises from 4% to 25%.",
-     "Right: 30% everywhere against a share that rises with crowding.",
+     "The cliffs took 6% each winter.",
+     "Hunger took 5%, 9%, 20% and 30%.",
+     "Right: 6% every time against a share that rises with crowding.",
      "That is the reverse."
     ]
    }
@@ -289,22 +271,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which explanation fits the data for normal years best?",
+   "q": "Which explanation fits the deaths from hunger best?",
    "stimulus": "population-limits-life-history-s1",
    "options": [
-    "Predators are missing from the crowded valleys",
-    "Each goat gets less food where it is crowded",
-    "Goats in crowded valleys are older",
-    "Snow is deeper where there are more goats"
+    "Other grazers take the food in some winters",
+    "Each sheep finds less food where it is crowded",
+    "Sheep in large herds are older",
+    "Winters are colder when there are more sheep"
    ],
    "correct": 1,
    "why": {
-    "correct": "Both births and deaths change in the direction you expect when food per head falls.",
+    "correct": "The food on an island is limited. More mouths mean less for each.",
     "options": [
-     "Fewer predators would mean fewer deaths there.",
-     "Right: hungry females have fewer kids, and weak adults die more often.",
+     "Nothing in the text points to other grazers.",
+     "Right: the grass that is left in winter is shared by more animals, and the weakest starve.",
      "The table says nothing on age, and why would they be?",
-     "Snow does not depend on goats."
+     "The weather does not depend on sheep."
     ]
    }
   },
@@ -316,22 +298,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Which of the two can hold a population near a certain level, and why?",
+   "q": "Which of the two can hold the herd near a certain level, and why?",
    "stimulus": "population-limits-life-history-s1",
    "options": [
-    "The storm, since it takes many at once",
-    "The storm, since it comes in cold years",
-    "Normal deaths, since they are smaller each year",
-    "Normal deaths, since they rise with crowding"
+    "The cliffs, since they take some every winter",
+    "The cliffs, since ice comes in cold years",
+    "Hunger, since it kills fewer sheep each year",
+    "Hunger, since its share rises with crowding"
    ],
    "correct": 3,
    "why": {
     "correct": "Only density-dependent factors regulate a population. The others push it up and down.",
     "options": [
-     "It takes the same share of a small population. So it cannot tell “too many” from “too few”.",
-     "The date has nothing to do with the number of goats.",
-     "Their size is not the point. Their response is.",
-     "Right: high density brings more deaths and fewer births, low density the opposite. This is negative feedback."
+     "They take the same share of a small herd. So they cannot tell “too many” from “too few”.",
+     "The weather has nothing to do with the number of sheep.",
+     "The table shows no such trend. It shows that the share depends on the number of sheep.",
+     "Right: at high density a large share dies, at low density few do. This is negative feedback."
     ]
    }
   },
@@ -343,7 +325,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many years pass from one low on the untreated moor to the next?",
+   "q": "How many years pass from one low to the next in the valley without extra food?",
    "stimulus": "population-limits-life-history-s2",
    "why": {
     "correct": "The lows are in year 4 and year 8, so the cycle takes 4 years."
@@ -376,22 +358,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the treated moor show?",
+   "q": "What does the valley with extra food show?",
    "stimulus": "population-limits-life-history-s2",
    "options": [
-    "Worms play a large part in the crashes",
-    "Worms have no effect on the birds",
-    "The drug makes birds lay more eggs",
+    "Lack of food plays a large part in the crashes",
+    "Food has no effect on the lemmings",
+    "Extra food lets the lemmings multiply without end",
     "The weather causes the crashes"
    ],
    "correct": 0,
    "why": {
-    "correct": "Treating one moor and leaving the other alone is an experiment. Real tests of this kind with red grouse in northern England reached a similar result.",
+    "correct": "Changing one valley and leaving the other alone is an experiment. More pairs of valleys would make the case stronger.",
     "options": [
-     "Right: with the worms held down, the deep lows did not come.",
-     "Then both moors would have crashed.",
-     "The treated moor did not rise above the peaks of the other.",
-     "Two moors with similar weather behaved differently."
+     "Right: where food did not run out, the deep lows did not come.",
+     "Then both valleys would have crashed.",
+     "The number stayed near 30 and never rose above the peaks of the other valley.",
+     "Two valleys on one island with the same weather behaved differently."
     ]
    }
   },
@@ -407,7 +389,7 @@
    "stimulus": "population-limits-life-history-s2",
    "options": [
     "A delay makes the factor independent of density",
-    "A delay gives the birds time to adapt",
+    "A delay gives the lemmings time to adapt",
     "The brake comes too late",
     "The factor stops working after a while"
    ],
@@ -415,9 +397,9 @@
    "why": {
     "correct": "A heating system with a slow sensor does the same: too warm, too cold, too warm.",
     "options": [
-     "It still depends on density, just on that of last year.",
+     "It still depends on density, just on that of the years before.",
      "Adaptation takes many generations.",
-     "Right: the birds are far too many before the worms strike, and worms are still common when the birds are few.",
+     "Right: the lemmings are far too many before hunger strikes, and the plants are still short when the lemmings are few.",
      "It works each time."
     ]
    }
@@ -551,7 +533,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A small fish has 40 surviving young in each breeding season. It has a 0.50 chance of living to a second season and a 0.25 chance of living to a third, the last. How many surviving young does it have in its life, on average?",
+   "q": "A small fish has 40 surviving young in each breeding season. Of all fish that breed once, 50% live to a second season and 25% to a third, the last. How many surviving young does a fish have in its life, on average?",
    "why": {
     "correct": "$40 + 0.50 \\times 40 + 0.25 \\times 40 = 40 + 20 + 10 = 70$. A mutant that put all into one season would need more than 70 to do better."
    },
