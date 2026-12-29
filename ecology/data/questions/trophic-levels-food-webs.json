@@ -693,6 +693,72 @@
      "Right: one step above the food in each case."
     ]
    }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-17",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bear eats 60% berries (position 1), 30% salmon (position 4) and 10% deer (position 2). What is its trophic position?",
+   "why": {
+    "correct": "Its food averages $0.60 + 1.20 + 0.20 = 2.0$. One step above that is 3.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the average position of the food. Add 1 for the bear."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          7,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "You gave the three foods equal weight. Use their shares of the diet."
+     }
+    ]
+   }
   }
  ]
 }
