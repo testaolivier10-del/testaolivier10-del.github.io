@@ -1,0 +1,769 @@
+{
+ "stimuli": {
+  "sampling-distribution-idea-s1": {
+   "kind": "quantitative",
+   "title": "Honey from four hives",
+   "text": "A beekeeper has just four hives. This year they gave 10, 14, 18 and 30 kg of honey, so the true mean is 18 kg. Suppose that you did not know this and could weigh the honey of only two hives, drawn at random. The table lists the pairs you could get. One mean is left out.",
+   "invented": true,
+   "table": {
+    "caption": "Every possible sample of two hives (invented data for practice)",
+    "cols": [
+     "Pair of hives (kg)",
+     "Sample mean (kg)"
+    ],
+    "rows": [
+     [
+      "10 and 14",
+      "12"
+     ],
+     [
+      "10 and 18",
+      "14"
+     ],
+     [
+      "10 and 30",
+      "20"
+     ],
+     [
+      "14 and 18",
+      "16"
+     ],
+     [
+      "14 and 30",
+      "?"
+     ],
+     [
+      "18 and 30",
+      "24"
+     ]
+    ]
+   }
+  },
+  "sampling-distribution-idea-s2": {
+   "kind": "quantitative",
+   "title": "A thousand imaginary studies",
+   "text": "In a large population of children, a certain fever lasts 30 hours on average. The values are skewed right. A computer draws 1,000 random samples of 10 children and works out each mean. Then it does the same with 40 children per sample.",
+   "invented": true,
+   "table": {
+    "caption": "Where 1,000 sample means landed (invented data for practice)",
+    "cols": [
+     "Sample mean (hours)",
+     "Samples of 10",
+     "Samples of 40"
+    ],
+    "rows": [
+     [
+      "below 24",
+      "152",
+      "19"
+     ],
+     [
+      "24 to 27",
+      "154",
+      "120"
+     ],
+     [
+      "27 to 30",
+      "211",
+      "347"
+     ],
+     [
+      "30 to 33",
+      "200",
+      "367"
+     ],
+     [
+      "33 to 36",
+      "139",
+      "126"
+     ],
+     [
+      "36 or more",
+      "144",
+      "21"
+     ]
+    ]
+   }
+  },
+  "sampling-distribution-idea-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to estimate one number",
+   "text": "A lake holds exactly 1,200 pike. To compare three ways of estimating that number, a computer carries out each of them 500 times.",
+   "invented": true,
+   "table": {
+    "caption": "Estimates of the number of pike in a lake with 1,200 (invented data for practice)",
+    "cols": [
+     "Method",
+     "Mean of the 500 estimates",
+     "Standard deviation of the 500 estimates"
+    ],
+    "rows": [
+     [
+      "Nets",
+      "1,200",
+      "240"
+     ],
+     [
+      "Sonar",
+      "1,140",
+      "30"
+     ],
+     [
+      "Tags",
+      "1,200",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sampling-distribution-idea-1",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the sampling distribution of the mean show?",
+   "options": [
+    "The values of the individuals that make up the whole population",
+    "The values of the individuals in the sample you drew",
+    "The means of the samples of one size you could draw",
+    "The sizes of the samples used in a set of studies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what one dot stands for. Here it stands for one sample.",
+    "options": [
+     "That is the population distribution. Its dots are individuals.",
+     "That is the distribution of one sample.",
+     "Right: each dot is a whole sample, boiled down to its mean.",
+     "The sample size is fixed. What varies is the mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-2",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the missing sample mean, in kg?",
+   "stimulus": "sampling-distribution-idea-s1",
+   "why": {
+    "correct": "$\\frac{14 + 30}{2} = 22$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       14,
+       30
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is the sum. Divide by the 2 hives in the sample."
+     },
+     {
+      "value": 18,
+      "why": "18 kg is the mean of all four hives. This sample holds just two of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-3",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean of the six sample means, in kg?",
+   "stimulus": "sampling-distribution-idea-s1",
+   "why": {
+    "correct": "The six means add to 108, and $\\frac{108}{6} = 18$ kg. That is exactly the true mean of the four hives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       12,
+       14,
+       20,
+       16,
+       22,
+       24
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         14,
+         20,
+         16,
+         24
+        ]
+       ]
+      },
+      "why": "That leaves out the pair 14 and 30, whose mean is 22 kg."
+     },
+     {
+      "from": {
+       "fn": "median",
+       "args": [
+        [
+         12,
+         14,
+         16,
+         20,
+         24
+        ]
+       ]
+      },
+      "why": "That is a middle value of the listed means. Add all six means and divide by 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-4",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "All six pairs are equally likely. What is the probability that your sample mean lands within 3 kg of the true mean?",
+   "stimulus": "sampling-distribution-idea-s1",
+   "why": {
+    "correct": "Within 3 kg means from 15 to 21 kg. Two pairs do that, with means of 16 and 20 kg. So the probability is $\\frac{2}{6} = 0.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        4
+       ]
+      },
+      "why": "There are six equally likely samples, not four. The four hives are individuals."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        6
+       ]
+      },
+      "why": "The means 14 and 22 are 4 kg away, so they do not count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-5",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now suppose that you draw three hives and not two. What is the largest sample mean you could get, in kg?",
+   "stimulus": "sampling-distribution-idea-s1",
+   "why": {
+    "correct": "Take the three largest values: $\\frac{14 + 18 + 30}{3} = 20.7$ kg. With two hives it could reach 24 kg. Larger samples keep the mean closer to 18 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       14,
+       18,
+       30
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the largest mean for two hives. The third hive pulls it down."
+     },
+     {
+      "value": 30,
+      "why": "A sample mean of 30 kg would need three hives with 30 kg each. There is just one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-6",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of the samples of 10 gave a mean of at least 27 but below 33 hours?",
+   "stimulus": "sampling-distribution-idea-s2",
+   "why": {
+    "correct": "$\\frac{211 + 200}{1000} = 0.411$. So with 10 children, fewer than half of the studies land within 3 hours of the truth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        211,
+        200
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          347,
+          367
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the column for samples of 40."
+     },
+     {
+      "value": 0.211,
+      "why": "That is just one of the two rows. Add the row from 30 to 33 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-7",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study of 40 children lands within 3 hours of the truth more often than a study of 10. Write the setup for how many <i>times</i> as often, using the table. Then give the number.",
+   "stimulus": "sampling-distribution-idea-s2",
+   "why": {
+    "correct": "$\\frac{347 + 367}{211 + 200} = \\frac{714}{411} = 1.74$ times as often."
+   },
+   "setup": {
+    "answer": "(347+367)/(211+200)",
+    "mistakes": [
+     {
+      "expr": "(211+200)/(347+367)",
+      "why": "This is upside down. Put the samples of 40 on top."
+     },
+     {
+      "expr": "(367+126)/(200+139)",
+      "why": "Those rows run from 30 to 36 hours. Within 3 hours of 30 means from 27 to 33."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         347,
+         367
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         211,
+         200
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-8",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the means of 40 children less spread out than the means of 10?",
+   "stimulus": "sampling-distribution-idea-s2",
+   "options": [
+    "Fevers last a more similar time in studies that take in more children",
+    "In a larger sample, long and short fevers balance out better",
+    "The computer drew more samples when each sample had 40 children",
+    "Larger samples remove the bias that small samples have"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More individuals per sample means less sampling variability.",
+    "options": [
+     "The children come from the same population. They differ just as much.",
+     "Right: one extreme child moves a mean of 40 far less than a mean of 10.",
+     "It drew 1,000 samples both times.",
+     "Both columns center near 30 hours. The difference is in spread, not in bias."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-9",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A real study of 10 children finds a mean of 37 hours. What does the table say about it?",
+   "stimulus": "sampling-distribution-idea-s2",
+   "options": [
+    "The study contains an error, since 37 is far above the true mean",
+    "The true mean of the population has changed from 30 to about 37 hours",
+    "The study was biased toward the children who have long fevers",
+    "Such a result is no surprise for a random sample of this size"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sampling distribution tells you which results chance alone can give.",
+    "options": [
+     "144 of 1,000 honest random samples came out at 36 hours or more.",
+     "The parameter does not move when you draw a sample.",
+     "A random sample can land high by luck alone.",
+     "Right: about 14% of the samples of 10 gave 36 hours or more."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-10",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much does Sonar miss the true number on average? Give the size of its bias, in pike.",
+   "stimulus": "sampling-distribution-idea-s3",
+   "why": {
+    "correct": "$1200 - 1140 = 60$ pike too few."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1200,
+      1140
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "30 is the spread of the Sonar estimates. Bias compares their mean with the truth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-11",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which methods behave as unbiased estimators here? Select all that apply.",
+   "stimulus": "sampling-distribution-idea-s3",
+   "options": [
+    "Nets",
+    "Sonar",
+    "Tags"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Unbiased says that the center is right. It says nothing about the spread.",
+    "options": [
+     "Right: its estimates center on 1,200, even though they scatter widely.",
+     "Its estimates center on 1,140, which is too low.",
+     "Right: its estimates center on 1,200."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-12",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You can carry out one study with one of these methods. Why is Tags a better choice than Nets?",
+   "stimulus": "sampling-distribution-idea-s3",
+   "options": [
+    "Both center on the truth, but Tags scatters less around it",
+    "Tags is unbiased, while the estimates from Nets lean away from the truth",
+    "Tags will give exactly 1,200 pike, while Nets can miss it by hundreds",
+    "Tags takes a smaller share of the pike out of the lake than Nets does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You get just one draw from the sampling distribution. A narrow one centered on the truth is what you want.",
+    "options": [
+     "Right: 80 is a third of 240, so a single estimate misses by much less.",
+     "Both have a mean of 1,200.",
+     "Tags has a standard deviation of 80, so it misses too.",
+     "The table does not say anything about that."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-13",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Tags estimates form a bell-shaped histogram. About how many of the 500 lie between 1,040 and 1,360 pike?",
+   "stimulus": "sampling-distribution-idea-s3",
+   "why": {
+    "correct": "1,040 and 1,360 are $2 \\times 80$ from 1,200, so they lie 2 standard deviations away. By the 68-95-99.7 rule that is about 95%: $0.95 \\times 500 = 475$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      0.95
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.68
+       ]
+      },
+      "why": "68% goes with 1 standard deviation, 1,120 to 1,280 pike."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.997
+       ]
+      },
+      "why": "99.7% goes with 3 standard deviations, 960 to 1,440 pike."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-14",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a population of toads, 40% have a pale throat. You catch 5 at random. What is the probability that your sample proportion is exactly 0.6?",
+   "why": {
+    "correct": "A proportion of 0.6 means 3 of 5 toads. The binomial formula gives $10 \\times 0.4^3 \\times 0.6^2 = 0.230$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      5,
+      3,
+      0.4
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        5,
+        2,
+        0.4
+       ]
+      },
+      "why": "That is the chance of 2 of 5, a sample proportion of 0.4."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.4,
+          3
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.6,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of one particular order. There are 10 ways to place 3 pale toads among 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-15",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher draws one random sample of 80 patients and makes a histogram of their 80 blood sugar values. What does the histogram show?",
+   "options": [
+    "The sampling distribution of the mean for samples of 80",
+    "The distribution of one sample of patients",
+    "The population distribution, since 80 is a large sample",
+    "The bias of the sample mean as an estimator"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three distributions are in play: population, sample and sampling distribution. Ask what each bar counts.",
+    "options": [
+     "That would need many samples of 80, with one mean from each.",
+     "Right: each bar counts patients, so it resembles the population. The larger the sample, the closer the resemblance.",
+     "It estimates the population distribution. It is not the same thing.",
+     "A histogram of one sample cannot show bias."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-16",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A biologist wants the length of the <i>longest</i> eel in a lake and uses the longest eel in a random sample of 30. How does this estimator behave?",
+   "options": [
+    "It is unbiased, because the 30 eels were drawn at random from the lake",
+    "It is too high on average, because it uses an extreme value",
+    "It is too low on average, because it can miss the longest eel",
+    "It is correct on average, because the misses cancel out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Not every natural-looking estimator is unbiased.",
+    "options": [
+     "Random drawing makes the sample mean unbiased. It does not do that for a maximum.",
+     "The longest eel of a sample cannot be longer than the longest eel of the lake.",
+     "Right: it can fall short but it can never overshoot.",
+     "Each miss is in the same direction, so nothing cancels."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-distribution-idea-17",
+   "unit": "estimation",
+   "topic": "sampling-distribution-idea",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You double the sample size and still draw at random. Which of these changes? Select all that apply.",
+   "options": [
+    "The mean of the population",
+    "The spread of the sampling distribution of the mean",
+    "The center of the sampling distribution of the mean",
+    "The spread of the individuals in the population"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "More data buys less sampling variability, and nothing else on this list.",
+    "options": [
+     "The population does not know about your sample.",
+     "Right: it gets narrower.",
+     "The sample mean is unbiased at any sample size, so the center stays at μ.",
+     "Individuals differ just as much as before."
+    ]
+   }
+  }
+ ]
+}

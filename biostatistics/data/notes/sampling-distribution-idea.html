@@ -1,0 +1,58 @@
+<p>Five sea otters live in one cove. They weigh 18, 21, 24, 27 and 35 kg (invented numbers), so their true mean is 25 kg. You do not know that. You can catch and weigh just two. What will your sample mean be?</p>
+<p>It depends on which two you catch. With the lightest pair you get 19.5 kg, with the heaviest pair 31 kg. This is <b>sampling variability</b>: a statistic changes from one random sample to the next. For once the population is so small that you can list <i>every</i> result.</p>
+
+<h2>Every sample you could draw</h2>
+<div class="worked">
+<p><b>Worked problem: ten pairs of otters.</b> List all the samples of two. Where do their means center, and how often does a sample mean land within 3 kg of the truth?</p>
+<p><b>1. Count the samples.</b> There are 10 ways to choose 2 of 5.</p>
+<p><b>2. List the means, in kg.</b> 19.5, 21, 22.5, 22.5, 24, 25.5, 26.5, 28, 29.5 and 31.</p>
+<p><b>3. Average them.</b> They add to 250, and $\frac{250}{10} = 25$ kg. That is exactly the true mean.</p>
+<p><b>4. Count the close ones.</b> From 22 to 28 kg there are six: 22.5, 22.5, 24, 25.5, 26.5 and 28. So the probability is $\frac{6}{10} = 0.6$.</p>
+</div>
+<p>That list of ten means is a distribution, and it has a name. The <b>sampling distribution</b> of a statistic is the distribution of its values over all the samples of one size that you could draw.</p>
+<figure id="fig-otters" data-fig="sampling-distribution-otters"><figcaption>Each dot is one possible sample. With more otters per sample, the dots crowd around the true mean.</figcaption></figure>
+
+<h2>Three distributions, three kinds of dots</h2>
+<p>Real populations are too large to list. But the idea stays the same, and so does the main source of confusion: there are three distributions, and you see just one of them.</p>
+<table class="compare">
+<thead><tr><th></th><th>What one dot is</th><th>Do you see it?</th></tr></thead>
+<tbody>
+<tr><th>Population distribution</th><td>one individual in the population</td><td>almost never</td></tr>
+<tr><th>Distribution of your sample</th><td>one individual in your sample</td><td>yes, it is your data</td></tr>
+<tr><th>Sampling distribution</th><td>the statistic of one whole sample</td><td>no, you have one dot of it</td></tr>
+</tbody>
+</table>
+<figure id="fig-three" data-fig="sampling-distribution-three"><figcaption>Hours of fever in children (invented). The dashed line is the true mean, 30 hours. The orange triangle marks the mean of this one sample, 28.7 hours. It is a single draw from graph 3.</figcaption></figure>
+<p>How can anyone know a distribution that nobody sees? In two ways. A computer can draw thousands of samples from a made-up population and plot their means. This is called a simulation. Or mathematics can work it out from the population and the sample size. The next two topics do that.</p>
+
+<h2>The center: right on average</h2>
+<p>A rule that turns a sample into an estimate is an <b>estimator</b>. "Add up the values and divide by <i>n</i>" is one. "Take the middle value" is another.</p>
+<p>An <b>unbiased estimator</b> has a sampling distribution whose mean is the parameter. For random samples, the sample mean is an unbiased estimator of μ. The otters showed it: the ten means average 25 kg. The sample proportion is an unbiased estimator of <i>p</i>. The sample variance is an unbiased estimator of σ<sup>2</sup>, and that is the reason for dividing by $n - 1$.</p>
+<p>Unbiased does not mean correct. Not one of the ten pairs has a mean of 25 kg. It means that the misses do not lean to one side.</p>
+<p>Some estimators do lean. Take the heaviest otter in your sample as an estimate of the heaviest in the cove. It can be too low, and it can never be too high. On average it is too low.</p>
+
+<h2>The spread: how far off is one study?</h2>
+<p>You carry out your study once. You get one dot from the sampling distribution, and you do not know which. If the distribution is narrow, any dot is close to the truth. That makes the spread the most useful thing to know.</p>
+<p>The spread depends on the sample size. A single otter can be off by 10 kg. The mean of four is off by 2.5 kg at worst. In a larger sample a very heavy animal and a very light one tend to balance.</p>
+<p>The center does not depend on the sample size. Small random samples are not biased. They are unreliable.</p>
+
+<h2>It works for proportions too</h2>
+<div class="worked">
+<p><b>Worked problem: five frogs.</b> In a large population, 30% of the frogs carry a skin fungus. You swab 5 at random. How is the sample proportion distributed, and how likely is it to land within 0.1 of the truth?</p>
+<p><b>1. Possible values.</b> 0 to 5 infected frogs give proportions of 0, 0.2, 0.4, 0.6, 0.8 and 1.</p>
+<p><b>2. Their probabilities.</b> The number infected is binomial with $n = 5$ and $p = 0.3$. The probabilities are 0.168, 0.360, 0.309, 0.132, 0.028 and 0.002.</p>
+<p><b>3. Center.</b> The expected count is $5 \times 0.3 = 1.5$ frogs, and $\frac{1.5}{5} = 0.3$. Unbiased.</p>
+<p><b>4. Within 0.1.</b> That means 0.2 or 0.4: $0.360 + 0.309 = 0.67$.</p>
+<p><b>5. Read it.</b> One study in three misses by more than 0.1. And about one in six finds no fungus at all, in a population where 30% have it.</p>
+</div>
+
+<h2>Why this matters</h2>
+<p>Turn the question around. You know your sample mean and you want the true mean. If you know that sample means rarely land more than 4 hours from the truth, then the truth is probably within 4 hours of your sample mean. Every interval and every test in the rest of the course is built on that step.</p>
+<p>All of it needs random samples. A sampling distribution describes luck. It does not describe a net that lets small fish escape.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a histogram of data a sampling distribution.</b> Ask what one dot is: an individual or a sample.</li>
+<li><b>Mixing up the sample size and the number of samples.</b> Drawing 10,000 samples in a simulation makes a smoother picture. It does not make it narrower. Larger samples do.</li>
+<li><b>Thinking that a larger sample makes the population less variable.</b> It makes the <i>mean</i> less variable.</li>
+</ul>

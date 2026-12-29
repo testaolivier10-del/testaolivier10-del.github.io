@@ -1,0 +1,71 @@
+{
+ "topic": "sampling-distribution-idea",
+ "hook": "Two teams study the same illness in the same town. One reports a mean of 27 hours of fever, the other 34. Neither made a mistake. How far apart can two honest studies be? The answer is a distribution that you never see, and that all of the next chapters rest on.",
+ "prereq": [
+  {
+   "q": "What is a parameter?",
+   "options": [
+    "A number that describes the population",
+    "A number that describes a sample",
+    "A number that changes from study to study"
+   ],
+   "correct": 0,
+   "why": "The parameter is fixed and usually unknown. The statistic varies.",
+   "review": "populations-parameters"
+  },
+  {
+   "q": "What is sampling error?",
+   "options": [
+    "The luck of the draw in a random sample",
+    "A mistake made while measuring",
+    "A sample that favors some individuals"
+   ],
+   "correct": 0,
+   "why": "It is there even when nobody makes a mistake.",
+   "review": "sampling-bias-error"
+  }
+ ],
+ "figure": {
+  "figure": "sampling-distribution-three",
+  "caption": "Look at what is counted: children in 1 and 2, whole samples in 3."
+ },
+ "chain": [
+  {
+   "cause": "Each random sample holds different individuals",
+   "effect": "each sample has its own mean"
+  },
+  {
+   "cause": "You imagine drawing every possible sample",
+   "effect": "the means form a distribution of their own"
+  },
+  {
+   "cause": "The high and low misses balance",
+   "effect": "this distribution centers on the true mean"
+  },
+  {
+   "cause": "Each sample holds more individuals",
+   "effect": "extremes cancel better, and the distribution gets narrower"
+  }
+ ],
+ "ideas": [
+  "A sampling distribution is a distribution of a <b>statistic</b>. One dot is one sample.",
+  "For random samples, the sample mean and the sample proportion are unbiased estimators.",
+  "Larger samples do not move the center. They shrink the spread.",
+  "You draw one sample, so you see one dot. Theory tells you about the rest."
+ ],
+ "misconception": {
+  "wrong": "With a large enough sample, the histogram of my data becomes the sampling distribution.",
+  "right": "A histogram of data approaches the population distribution. The sampling distribution is about the means of many samples."
+ },
+ "check": [
+  "bst-sampling-distribution-idea-1",
+  "bst-sampling-distribution-idea-2",
+  "bst-sampling-distribution-idea-4",
+  "bst-sampling-distribution-idea-6",
+  "bst-sampling-distribution-idea-8",
+  "bst-sampling-distribution-idea-10",
+  "bst-sampling-distribution-idea-15",
+  "bst-sampling-distribution-idea-17"
+ ],
+ "summary": "A statistic changes from sample to sample. Its values over all possible samples of one size form the sampling distribution. For random samples, that distribution centers on the parameter, for the mean and for a proportion. It gets narrower as the sample grows. This is why one sample can tell you something about a population, and how much."
+}
