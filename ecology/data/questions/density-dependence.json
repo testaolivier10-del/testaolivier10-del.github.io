@@ -2,66 +2,66 @@
  "stimuli": {
   "density-dependence-s1": {
    "kind": "quantitative",
-   "title": "Puffins on three islets",
-   "text": "On three islets with the same kind of soil and fish nearby, puffins dig burrows at different densities. One pair uses each burrow. A June storm hits all three.",
+   "title": "Owls in a wood",
+   "text": "A wood has room for 24 owl territories. Each year, biologists count the adults in March and the young that leave the nests in summer. Owls without a territory do not breed.",
    "invented": true,
    "table": {
-    "caption": "Puffin burrows (invented data for practice)",
+    "caption": "Owls in three years (invented data for practice)",
     "cols": [
-     "Islet",
-     "Burrows per 100 m²",
-     "Chicks fledged per pair, calm year",
-     "Share of burrows flooded by the storm"
+     "Year",
+     "Adults in March",
+     "Pairs with a territory",
+     "Young per pair with a territory"
     ],
     "rows": [
      [
-      "North",
-      "10",
-      "0.80",
-      "22%"
+      "A",
+      "30",
+      "15",
+      "2.0"
      ],
      [
-      "Middle",
-      "20",
-      "0.70",
-      "21%"
+      "B",
+      "60",
+      "24",
+      "2.0"
      ],
      [
-      "South",
-      "40",
-      "0.45",
-      "23%"
+      "C",
+      "96",
+      "24",
+      "2.0"
      ]
     ]
    }
   },
   "density-dependence-s2": {
    "kind": "quantitative",
-   "title": "Mustard in trays",
-   "text": "White mustard is sown at four densities in trays with the same soil and light. All seedlings live. After 7 weeks each tray is cut, dried and weighed.",
+   "title": "Beets on a farm plot",
+   "text": "A farmer grows fodder beet at four densities on like plots with the same soil and water. All plants live until the harvest.",
    "invented": true,
    "table": {
-    "caption": "Mustard at four densities (invented data for practice)",
+    "caption": "Beet harvest (invented data for practice)",
     "cols": [
-     "Plants per m²",
-     "Mean dry mass per plant (g)"
+     "Beets per m²",
+     "Harvest (kg per m²)"
     ],
     "rows": [
      [
+      "2",
+      "3.0"
+     ],
+     [
+      "5",
+      "5.5"
+     ],
+     [
+      "10",
+      "7.0"
+     ],
+     [
       "20",
-      "15.0"
-     ],
-     [
-      "100",
-      "6.2"
-     ],
-     [
-      "300",
-      "2.4"
-     ],
-     [
-      "600",
-      "1.2"
+      "7.0"
      ]
     ]
    }
@@ -125,31 +125,39 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "In a calm year, how many chicks fledge per 100 m² on South?",
+   "q": "How many young per adult are raised in year C?",
    "stimulus": "density-dependence-s1",
    "why": {
-    "correct": "$40 \\times 0.45 = 18$ chicks per 100 m²."
+    "correct": "$24 \\times 2.0 = 48$ young, and $\\frac{48}{96} = 0.50$ young per adult."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      40,
-      0.45
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        2
+       ]
+      },
+      96
      ]
     },
     "prob": false,
-    "unit": "chicks",
-    "askUnit": false,
-    "tol": 0.2,
+    "tol": 0.005,
     "mistakes": [
      {
-      "value": 0.45,
-      "why": "That is per pair. Multiply by the 40 pairs."
+      "value": 2,
+      "why": "That is per pair with a territory. Divide the 48 young by all 96 adults."
      },
      {
-      "value": 32,
-      "why": "That uses the success of the North pairs. Crowded pairs raise fewer."
+      "value": 1,
+      "why": "That is what an owl with a territory raises. Half of the adults have none."
+     },
+     {
+      "value": 48,
+      "why": "That is the number of young. Divide it by the number of adults."
      }
     ]
    }
@@ -162,22 +170,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What do the calm year data show?",
+   "q": "What do the three years show?",
    "stimulus": "density-dependence-s1",
    "options": [
-    "Crowded pairs do better, since South fledges the most chicks per 100 m²",
-    "Success per pair falls with density: the effect is density dependent",
-    "Success per pair does not depend on density",
-    "South is over its carrying capacity, so its puffins are dying out"
+    "There is no density dependence, since a pair raises 2.0 young in each year",
+    "Births per adult fall with density, since more and more owls have no territory",
+    "Births per adult rise with density, since more young are raised in year C than in year A",
+    "The owls are dying out, since the number of pairs has stopped growing"
    ],
    "correct": 1,
    "why": {
-    "correct": "Look down the column for one pair. The total for the islet mixes the two effects.",
+    "correct": "Births per head means young divided by all adults, breeders or not.",
     "options": [
-     "The total is highest there, but each pair does worst.",
-     "Right: 0.80, 0.70 and 0.45 as burrows go from 10 to 40.",
-     "It nearly halves from North to South.",
-     "Lower success per pair does not tell you whether the islet gains or loses birds."
+     "Pairs with a territory do equally well. The owls that have none pull the rate per adult down.",
+     "Right: 1.0, then 0.80, then 0.50 young per adult as the wood fills.",
+     "The total goes from 30 to 48, but the adults go from 30 to 96.",
+     "The number of adults rises. The pairs stop at 24 because the wood is full."
     ]
    }
   },
@@ -189,22 +197,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "How would you classify the flooding of burrows?",
+   "q": "What kind of competition for territories is this?",
    "stimulus": "density-dependence-s1",
    "options": [
-    "Density independent, since the share flooded hardly differs",
-    "Density dependent, since more burrows are flooded on South than on North",
-    "Density dependent, since storms come from the environment",
-    "Density independent, since no adult puffins were killed"
+    "Contest: owners raise a full brood, and the others raise none",
+    "Scramble: all owls get an equal share of the wood",
+    "Scramble: the same number of pairs breeds in years B and C",
+    "Contest: the owls without a territory die at once"
    ],
    "correct": 0,
    "why": {
-    "correct": "Same share at every density means density independent.",
+    "correct": "Ask how the losses are shared. In a contest a few win all they need.",
     "options": [
-     "Right: 21% to 23%, whatever the density.",
-     "More burrows are flooded there because there are more. The share is the same.",
-     "The source of a factor does not decide this. The share affected does.",
-     "It would be the same if adults had died: check the share."
+     "Right: 2.0 young for each pair of owners, however many owls are in the wood.",
+     "Then all pairs would raise fewer young in a crowded year.",
+     "A steady number of breeders is the mark of a contest.",
+     "They live on without breeding, which is why 96 adults are counted."
     ]
    }
   },
@@ -216,43 +224,31 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "In a storm year, a flooded burrow loses its chick and the others do as in a calm year. How many chicks fledge per 100 m² on Middle?",
+   "q": "In March of year C, 10 pairs of owners are killed by poison. Pairs without a territory move in before the nesting season and breed like the others. How many young does the wood raise that year?",
    "stimulus": "density-dependence-s1",
    "why": {
-    "correct": "$20 \\times 0.70 \\times (1 - 0.21) = 14 \\times 0.79 = 11.1$ chicks."
+    "correct": "All 24 territories are filled again: $24 \\times 2.0 = 48$ young. The waiting owls make up for the loss."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        20,
-        0.7
-       ]
-      },
-      0.79
+      24,
+      2
      ]
     },
     "prob": false,
-    "unit": "chicks",
+    "unit": "young",
     "askUnit": false,
-    "tol": 0.15,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 14,
-      "why": "That is a calm year. Take away the 21% that flooded."
+      "value": 28,
+      "why": "That leaves the 10 territories empty. There are 48 owls waiting for one."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        14,
-        0.21
-       ]
-      },
-      "why": "That is the number lost, not the number fledged."
+      "value": 20,
+      "why": "That counts just the 10 pairs that moved in."
      }
     ]
    }
@@ -265,33 +261,31 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "At 300 plants per m², what is the total dry mass on one square meter, in grams?",
+   "q": "What is the mean mass of one beet at 5 beets per m², in kilograms?",
    "stimulus": "density-dependence-s2",
    "why": {
-    "correct": "$300 \\times 2.4 = 720$ g per m²."
+    "correct": "$\\frac{5.5}{5} = 1.1$ kg."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      300,
-      2.4
+      5.5,
+      5
      ]
     },
     "prob": false,
-    "unit": "g",
+    "unit": "kg",
     "askUnit": false,
-    "tol": 4,
+    "tol": 0.02,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        300,
-        2.4
-       ]
-      },
-      "why": "Multiply plants per square meter by grams per plant."
+      "value": 27.5,
+      "why": "Divide the harvest by the number of beets."
+     },
+     {
+      "value": 1.5,
+      "why": "That is a beet at 2 per square meter."
      }
     ]
    }
@@ -304,22 +298,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What happens to the total mass per m² from 300 to 600 plants?",
+   "q": "What changes when the farmer goes from 10 to 20 beets per m²?",
    "stimulus": "density-dependence-s2",
    "options": [
-    "It doubles, because there are twice as many plants",
-    "It halves, because each plant is half as large",
-    "It falls to 600 g, one gram for each plant",
-    "It stays at 720 g, as more plants share the supplies"
+    "The harvest per m² doubles, because there are twice as many beets",
+    "Nothing changes, because the harvest per m² is the same",
+    "The harvest per m² halves, because the beets take light from one another",
+    "Each beet weighs half as much, and the harvest per m² stays the same"
    ],
    "correct": 3,
    "why": {
     "correct": "Above a certain density the plot makes the same mass, however many plants share it. That is constant final yield.",
     "options": [
-     "Each plant is half as large, which cancels that.",
-     "There are twice as many of them, which cancels that.",
-     "Each plant weighs 1.2 g, not 1.0 g.",
-     "Right: 300 × 2.4 and 600 × 1.2 are both 720."
+     "It is 7.0 kg at both densities.",
+     "The harvest is the same, but it is split among twice as many beets.",
+     "It is 7.0 kg at both densities. The mass of one beet is what halves.",
+     "Right: 7.0/10 = 0.70 kg and 7.0/20 = 0.35 kg."
     ]
    }
   },
@@ -331,37 +325,31 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "At 900 plants per m², and if all still live, what mean dry mass do you expect for one plant?",
+   "q": "A buyer takes beets with a mean mass of 0.50 kg. How many beets per m² should the farmer grow?",
    "stimulus": "density-dependence-s2",
    "why": {
-    "correct": "The total stays at 720 g, so each plant has $\\frac{720}{900} = 0.80$ g."
+    "correct": "That lies between 10 and 20 beets, where the harvest stays at 7.0 kg per m². $\\frac{7.0}{0.50} = 14$ beets per m²."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      720,
-      900
+      7,
+      0.5
      ]
     },
     "prob": false,
-    "unit": "g",
+    "unit": "beets/m²",
     "askUnit": false,
-    "tol": 0.01,
+    "tol": 0.3,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        1.2,
-        1.5
-       ]
-      },
-      "why": "More plants make each one smaller, not larger."
+      "value": 15,
+      "why": "You took the middle of 10 and 20. Divide the steady harvest by the mass of one beet."
      },
      {
-      "value": 0.6,
-      "why": "That halves the mass again. The number went up 1.5 times, not 2."
+      "value": 3.5,
+      "why": "Divide 7.0 kg by 0.50 kg. You multiplied."
      }
     ]
    }
@@ -637,7 +625,7 @@
    "options": [
     "A cold night kills 60 of 100 lizards on one islet and 600 of 1,000 on another",
     "Mites kill 5% of bees in sparse colonies and 30% in crowded ones",
-    "Wolves take 4% of a small elk herd and 9% when the herd is three times as large",
+    "Crabs eat 10% of the clams in a thin bed and 35% in a dense one",
     "More trout die in a full lake than in a nearly empty lake"
    ],
    "correct": [
@@ -649,7 +637,7 @@
     "options": [
      "No: the share is 60% on both.",
      "Right: the share that dies rises with crowding.",
-     "Right: the risk per elk is higher in the larger herd.",
+     "Right: the risk for one clam is higher in the dense bed.",
      "Not shown: with more trout, more deaths are expected even at the same share."
     ]
    }
