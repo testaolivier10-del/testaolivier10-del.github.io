@@ -3,23 +3,23 @@
   "mark-recapture-s1": {
    "kind": "quantitative",
    "title": "Crayfish in a stream pool",
-   "text": "On Monday, 64 crayfish are caught by hand at night, marked with a dot of paint on the shell and set free. On Thursday, 80 are caught, and 16 of them have a dot.",
+   "text": "At night, 64 crayfish are caught by hand, marked with a stripe of white paint on the shell and put back. Three nights later 80 are caught, and 16 of them have a stripe.",
    "invented": true,
    "table": {
     "caption": "Two nights of catching (invented data for practice)",
     "cols": [
      "Night",
      "Caught",
-     "With a dot"
+     "With a stripe"
     ],
     "rows": [
      [
-      "Monday",
+      "First",
       "64",
       "none yet"
      ],
      [
-      "Thursday",
+      "Fourth",
       "80",
       "16"
      ]
@@ -151,10 +151,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the crayfish caught on Thursday had a dot?",
+   "q": "What percent of the crayfish caught on the fourth night had a stripe?",
    "stimulus": "mark-recapture-s1",
    "why": {
-    "correct": "$\\frac{16}{80} = 20\\%$. If the catch is a fair sample, about 20% of all crayfish in the pool have a dot."
+    "correct": "$\\frac{16}{80} = 20\\%$. If the catch is a fair sample, about 20% of all crayfish in the pool have a stripe."
    },
    "numeric": {
     "from": {
@@ -278,10 +278,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Later the team learns that a quarter of the dots had washed off by Thursday. What is the better estimate with the Lincoln-Petersen formula?",
+   "q": "Crayfish shed their shell as they grow, and the paint goes with it. The team learns that a quarter of the marked crayfish did so before the second catch. What is the better estimate with the Lincoln-Petersen formula?",
    "stimulus": "mark-recapture-s1",
    "why": {
-    "correct": "Only $0.75 \\times 64 = 48$ dots were left: $\\frac{48 \\times 80}{16} = 240$. Lost marks had made the estimate too high."
+    "correct": "Only $0.75 \\times 64 = 48$ stripes were left: $\\frac{48 \\times 80}{16} = 240$. Lost marks had made the estimate too high."
    },
    "numeric": {
     "from": {
@@ -299,7 +299,7 @@
     "mistakes": [
      {
       "value": 320,
-      "why": "That uses all 64 dots."
+      "why": "That uses all 64 stripes."
      },
      {
       "from": {
@@ -733,7 +733,7 @@
    "q": "Which of these are assumptions of the Lincoln-Petersen method? Select all that apply.",
    "options": [
     "Marks are not lost or overlooked",
-    "At least half of the population gets a mark",
+    "The size of the population is roughly known beforehand",
     "Marked and unmarked animals are equally likely to be caught",
     "The two catches have the same size"
    ],
@@ -745,7 +745,7 @@
     "correct": "The third one is that the population is closed between the two catches.",
     "options": [
      "Right: lost marks make <i>R</i> too small.",
-     "No such share is needed, although more marks give a steadier result.",
+     "That is what the method is meant to find out. A rough guess helps to plan the catch, no more.",
      "Right: the second catch must mirror the population.",
      "They may differ. <i>C</i> takes care of that."
     ]
