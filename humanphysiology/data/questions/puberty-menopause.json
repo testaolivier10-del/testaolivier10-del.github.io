@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "puberty-menopause-s1": {
+   "kind": "quantitative",
+   "title": "Three children",
+   "text": "Three invented children were examined. LH was measured before and 30 minutes after an injection of GnRH. In this laboratory a peak above 5 IU/L shows that the pituitary has been getting regular GnRH pulses.",
+   "invented": true,
+   "table": {
+    "caption": "Signs and hormones (invented data for practice)",
+    "cols": [
+     "Child",
+     "Age",
+     "Signs",
+     "LH before (IU/L)",
+     "LH peak (IU/L)",
+     "Estradiol (pmol/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "7, girl",
+      "none",
+      "under 0.1",
+      "2.0",
+      "under 20"
+     ],
+     [
+      "2",
+      "6, girl",
+      "breast growth, fast growth",
+      "0.9",
+      "19",
+      "95"
+     ],
+     [
+      "3",
+      "6, girl",
+      "breast growth, one large ovarian cyst",
+      "under 0.1",
+      "0.4",
+      "410"
+     ]
+    ]
+   }
+  },
+  "puberty-menopause-s2": {
+   "kind": "quantitative",
+   "title": "Two growth charts",
+   "text": "Height of an invented sister and brother, in cm.",
+   "invented": true,
+   "table": {
+    "caption": "Height by age (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Sister",
+     "Brother"
+    ],
+    "rows": [
+     [
+      "8",
+      "128",
+      "128"
+     ],
+     [
+      "10",
+      "139",
+      "139"
+     ],
+     [
+      "12",
+      "155",
+      "149"
+     ],
+     [
+      "14",
+      "163",
+      "164"
+     ],
+     [
+      "16",
+      "165",
+      "176"
+     ],
+     [
+      "18",
+      "165",
+      "179"
+     ]
+    ]
+   }
+  },
+  "puberty-menopause-s3": {
+   "kind": "quantitative",
+   "title": "Three ages",
+   "text": "Blood was taken from three invented women, in the early follicular phase if they had cycles.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones at three ages (invented data for practice)",
+    "cols": [
+     "",
+     "Age 32, regular cycles",
+     "Age 47, irregular cycles",
+     "Age 55, no period for 3 years"
+    ],
+    "rows": [
+     [
+      "AMH (pmol/L)",
+      "20",
+      "0.5",
+      "undetectable"
+     ],
+     [
+      "Inhibin B (ng/L)",
+      "90",
+      "25",
+      "under 5"
+     ],
+     [
+      "FSH (IU/L)",
+      "6",
+      "21",
+      "84"
+     ],
+     [
+      "Estradiol (pmol/L)",
+      "160",
+      "310",
+      "35"
+     ]
+    ]
+   }
+  },
+  "puberty-menopause-s4": {
+   "kind": "quantitative",
+   "title": "The narrow zone",
+   "text": "Volunteers were warmed and cooled slowly while core temperature was recorded with great precision. The means are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Thresholds (invented data for practice)",
+    "cols": [
+     "Group",
+     "Shivering starts below (°C)",
+     "Sweating starts above (°C)"
+    ],
+    "rows": [
+     [
+      "No hot flashes",
+      "36.95",
+      "37.35"
+     ],
+     [
+      "Frequent hot flashes",
+      "37.02",
+      "37.08"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-puberty-menopause-1",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What starts puberty?",
+   "options": [
+    "GnRH pulses that grow stronger and faster",
+    "Ovaries or testes that ripen by themselves",
+    "A pituitary that becomes large enough",
+    "Growth plates that close at the end of growth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The brain holds the axis back in childhood and lets go in puberty.",
+    "options": [
+     "Right: the pituitary, ovaries and testes could have answered earlier. The orders were missing.",
+     "They wait for LH and FSH.",
+     "It responds to GnRH pulses even in a young child.",
+     "They close late in puberty, as a result of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-2",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is the source of the early changes in child 2?",
+   "stimulus": "puberty-menopause-s1",
+   "options": [
+    "In the ovary, which works on its own",
+    "In the brain, which has begun its pulses early",
+    "In the adrenal glands, which make cortisol",
+    "In the breast tissue, which makes hormones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is central precocious puberty: the usual order of events, but too early.",
+    "options": [
+     "Then LH would be suppressed, as in child 3.",
+     "Right: the pituitary answers strongly, so it has been in use.",
+     "Cortisol does not cause breast growth or raise LH.",
+     "Breast tissue responds to estradiol from elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-3",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is LH in child 3 lower than in child 1, even after GnRH?",
+   "stimulus": "puberty-menopause-s1",
+   "options": [
+    "Her pituitary has not formed yet",
+    "Her cyst takes up the LH from the blood",
+    "High estradiol from the cyst holds it down",
+    "She is younger, and LH rises year by year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High end hormone, low pituitary hormone: the gland is acting without orders.",
+    "options": [
+     "It is present from before birth.",
+     "LH is hardly released in the first place.",
+     "Right: the source is the ovary, and feedback keeps the pituitary quiet.",
+     "One year makes little difference. Estradiol makes much."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-4",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Child 2 receives a long-acting drug that stimulates GnRH receptors without a pause. What happens?",
+   "stimulus": "puberty-menopause-s1",
+   "options": [
+    "LH stays high, and puberty goes faster",
+    "LH stays high, but the ovaries stop answering",
+    "LH falls, because the drug destroys the pituitary",
+    "LH falls, because the receptors need pauses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same hormone can switch the axis on or off. The rhythm decides.",
+    "options": [
+     "There is a short rise at first. Then the receptors are pulled in.",
+     "The effect is on the pituitary.",
+     "The effect ends when the drug is stopped.",
+     "Right: constant stimulation desensitizes the cells, and puberty stops for the time being."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-5",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Child 2 is tall for her age now. Why might she end up short without treatment?",
+   "stimulus": "puberty-menopause-s1",
+   "options": [
+    "Estradiol closes her growth plates early",
+    "Estradiol blocks the release of growth hormone",
+    "LH breaks down the bone that she has formed",
+    "Her bones use up calcium that is needed later"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Height is speed multiplied by time. Early estradiol raises the speed and cuts the time.",
+    "options": [
+     "Right: she grows fast for a while but stops years before other girls.",
+     "It raises growth hormone and IGF-1 in puberty.",
+     "LH does not act on bone in this way.",
+     "Bone needs calcium throughout life. This does not set her height."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-6",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the brother’s mean growth rate between 12 and 14, in cm per year?",
+   "stimulus": "puberty-menopause-s2",
+   "why": {
+    "correct": "(164 − 149)/2 = 7.5 cm per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        164,
+        149
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "cm/year",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is over two years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          163,
+          155
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the growth rate of the sister. Use the column of the brother."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-7",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the 14 cm between them at age 18, how much had he gained on her by age 14, in cm?",
+   "stimulus": "puberty-menopause-s2",
+   "why": {
+    "correct": "At 14 he is 164 and she is 163 cm, so 1 cm. The other 13 cm come after that age, when she has almost stopped growing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      164,
+      163
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the part gained after age 14."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-8",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains why he ends up taller?",
+   "stimulus": "puberty-menopause-s2",
+   "options": [
+    "He was taller than she was in childhood",
+    "He grows for two more years before his plates close",
+    "He has no estradiol, so his plates stay open",
+    "He makes growth hormone, and she no longer does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Men who cannot make estradiol, because aromatase is missing, go on growing well into adult life.",
+    "options": [
+     "They were the same height at 8 and 10.",
+     "Right: his spurt starts later, from a greater height, and it is a little steeper.",
+     "He makes it from testosterone, and it closes his plates too.",
+     "Both make it for life."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-9",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Estradiol is higher at 47 than at 32, although fewer follicles are left. How can that be?",
+   "stimulus": "puberty-menopause-s3",
+   "options": [
+    "The adrenal glands have taken over from the ovaries",
+    "The pituitary makes estradiol when FSH is high",
+    "Estradiol is cleared more slowly as age goes up",
+    "High FSH drives the follicles that remain harder"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In perimenopause estradiol swings up and down. A single value says little.",
+    "options": [
+     "They supply weak androgens, which give little estradiol.",
+     "The pituitary makes no steroids.",
+     "This would not explain a doubling, and it is very low at 55.",
+     "Right: with less inhibin, FSH rises, and levels of estradiol can overshoot."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-10",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is FSH so high at 55?",
+   "stimulus": "puberty-menopause-s3",
+   "options": [
+    "The pituitary grows larger with age",
+    "The kidneys no longer clear FSH from plasma",
+    "No follicles are left to hold it back",
+    "GnRH is released without any pulses now"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Menopause is a change in the ovary. Brain and pituitary respond as they should.",
+    "options": [
+     "Its size does not explain this. It is driven by less feedback.",
+     "The change follows the loss of follicles, not of kidney function.",
+     "Right: both brakes, inhibin and estradiol, come from follicles.",
+     "GnRH pulses continue. A steady level would lower FSH."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-11",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "AMH in adults comes from small growing follicles. What can it tell the woman of 32?",
+   "stimulus": "puberty-menopause-s3",
+   "options": [
+    "Roughly how many follicles she has left",
+    "Whether she ovulated in the last cycle",
+    "The exact age at which her periods will end",
+    "Whether her eggs have the right chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The hormone that removes ducts in a male fetus has a second use in women.",
+    "options": [
+     "Right: it falls as the store shrinks. It does not say whether she can become pregnant this month.",
+     "Progesterone in the luteal phase shows that.",
+     "It gives a rough idea at best.",
+     "AMH counts follicles. It says nothing about chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-12",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How wide is the zone between shivering and sweating in the group with frequent hot flashes, in °C?",
+   "stimulus": "puberty-menopause-s4",
+   "why": {
+    "correct": "37.08 − 37.02 = 0.06 °C. In the other group it is 0.40 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      37.08,
+      37.02
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the group without hot flashes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-13",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Core temperature rises from 37.05 to 37.12 °C as each group drinks hot tea. What happens?",
+   "stimulus": "puberty-menopause-s4",
+   "options": [
+    "Both groups start to sweat",
+    "The group with hot flashes starts to sweat",
+    "The group without hot flashes starts to sweat",
+    "Both groups start to shiver as they get warmer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The change in temperature is ordinary. The threshold is not.",
+    "options": [
+     "The first group starts only at 37.35 °C.",
+     "Right: 37.12 is above its threshold of 37.08 °C.",
+     "Its threshold has not been reached.",
+     "Shivering starts when temperature falls."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-14",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After menopause, neurons that make kisspeptin and neurokinin B are overactive. A drug that blocks the receptor for neurokinin B reduces hot flashes. What does this suggest?",
+   "stimulus": "puberty-menopause-s4",
+   "options": [
+    "The drug replaces the estradiol that has been lost",
+    "The drug cools the skin by closing its vessels",
+    "The drug makes the last follicles release hormone",
+    "These neurons reach the center that controls heat loss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a drug, fezolinetant, was approved in the United States in 2023.",
+    "options": [
+     "It blocks a receptor and acts without estrogen.",
+     "It acts in the hypothalamus.",
+     "It does not act on the ovary.",
+     "Right: estradiol usually holds them back. Without it they disturb the thermostat."
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-15",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a simple model, a woman loses 2% of her bone mineral density per year for 6 years after her last period. What percentage of the starting value is left?",
+   "why": {
+    "correct": "100 × 0.98<sup>6</sup> = 88.6%. She has lost more than a tenth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.98,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is about what is lost, and only if the loss is added up in a straight line."
+     },
+     {
+      "value": 98,
+      "why": "That is after one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-16",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the usual order in a girl together.",
+   "why": {
+    "correct": "In boys the first sign is growth of the testes, and the growth spurt comes later."
+   },
+   "specific": {
+    "frame": "First come breast buds, called ___. The growth spurt follows. About two to three years after the start comes ___. Ovulation in the first year of cycles is ___.",
+    "slots": {
+     "a": {
+      "label": "First sign",
+      "options": [
+       "thelarche",
+       "menarche"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Menarche is the first period, which comes later."
+      }
+     },
+     "b": {
+      "label": "Later event",
+      "options": [
+       "menarche",
+       "adrenarche"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Adrenarche is the rise of adrenal androgens, and it comes first of all."
+      }
+     },
+     "c": {
+      "label": "Early cycles",
+      "options": [
+       "often absent",
+       "present each month"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive feedback takes time to mature, so early cycles are irregular."
+      }
+     }
+    },
+    "model": "First come breast buds, called thelarche. The growth spurt follows. About two to three years after the start comes menarche. Ovulation in the first year of cycles is often absent."
+   }
+  },
+  {
+   "id": "hph-puberty-menopause-17",
+   "unit": "reproductive-physiology",
+   "topic": "puberty-menopause",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about aging men and women are right? Select all that apply.",
+   "options": [
+    "Women lose most of their estradiol within a few years",
+    "Men lose their testosterone within a few years",
+    "Men stop making sperm at about age 55",
+    "Women stop making any estrogen after menopause"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A fixed store runs out. A line of stem cells slows down.",
+    "options": [
+     "Right: it falls when the last follicles are gone.",
+     "Not right: it falls slowly, by about 1% a year.",
+     "Not right: production falls but goes on.",
+     "Not right: fat tissue still turns adrenal androgens into a weak estrogen, estrone."
+    ]
+   }
+  }
+ ]
+}
