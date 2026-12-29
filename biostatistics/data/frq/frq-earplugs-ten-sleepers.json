@@ -1,0 +1,177 @@
+{
+ "id": "frq-earplugs-ten-sleepers",
+ "type": "problem",
+ "points": 9,
+ "title": "Ten sleepers and a pair of earplugs",
+ "units": [
+  "assumptions-nonparametric"
+ ],
+ "topics": [
+  "sign-signed-rank",
+  "permutation-tests",
+  "bootstrap-intervals"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Minutes until asleep",
+  "invented": true,
+  "text": "Ten people sleep one night with earplugs and one night without them, in random order. A sensor measures the minutes until they fall asleep. The table gives the time without earplugs minus the time with earplugs. A positive value means that the person fell asleep faster with earplugs.",
+  "table": {
+   "caption": "Time without minus time with earplugs (invented data for practice)",
+   "cols": [
+    "Person",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "rows": [
+    [
+     "Difference (min)",
+     "6",
+     "−1",
+     "4",
+     "11",
+     "−3",
+     "2",
+     "8",
+     "5",
+     "29",
+     "7"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Why might a signed-rank test be a better choice than a paired t-test here? Then find the sum of the ranks of the negative differences and the sum for the positive ones.",
+   "rubric": [
+    {
+     "point": "The difference of 29 minutes is an outlier, and the sample is small.",
+     "accept": [
+      "outlier in a small sample"
+     ]
+    },
+    {
+     "point": "The negative differences, −1 and −3, have ranks 1 and 3, with a sum of 4.",
+     "accept": [
+      "4"
+     ]
+    },
+    {
+     "point": "The positive ranks add up to 51.",
+     "accept": [
+      "55 − 4"
+     ]
+    }
+   ],
+   "sample": "One difference, 29 minutes, is far from the others, and there are just 10 pairs. Ranks limit the pull of that value. Sorted by size, the differences are 1, 2, 3, 4, 5, 6, 7, 8, 11 and 29. The negative ones, −1 and −3, have ranks 1 and 3, which add up to 4. All ranks add up to 55, so the positive ones add up to 51.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "signedRank",
+      "args": [
+       [
+        6,
+        -1,
+        4,
+        11,
+        -3,
+        2,
+        8,
+        5,
+        29,
+        7
+       ]
+      ],
+      "pick": "minus"
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "There are 2 negative differences. Add up their ranks, 1 and 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For 10 pairs, a two-sided signed-rank test at α = 0.05 rejects if the smaller sum is 8 or less. State the conclusion in context.",
+   "rubric": [
+    {
+     "point": "Reject the null hypothesis, since 4 is not above 8.",
+     "accept": [
+      "reject"
+     ]
+    },
+    {
+     "point": "People tend to fall asleep faster with earplugs than without them.",
+     "accept": [
+      "direction in context"
+     ]
+    }
+   ],
+   "sample": "The smaller sum, 4, is not above 8, so reject the null hypothesis. People tend to fall asleep faster on nights with earplugs. The order of the nights was random, so the earplugs are a fair explanation."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe how to run a permutation test on the <i>mean</i> difference with these data. How many equally likely patterns are there?",
+   "rubric": [
+    {
+     "point": "Flip the sign of each difference or not, by coin toss, find the mean each time, and count how often it is at least as far from 0 as the real mean, 6.8 minutes.",
+     "accept": [
+      "sign flipping, compare with the real mean"
+     ]
+    },
+    {
+     "point": "There are $2^{10} = 1024$ patterns.",
+     "accept": [
+      "1,024"
+     ]
+    }
+   ],
+   "sample": "If earplugs did nothing, each difference could just as well have had the other sign. So keep the ten sizes, give each one a plus or a minus by coin toss, and find the mean. Do this for all patterns. The p-value is the share of patterns with a mean at least as far from 0 as the real one, 6.8 minutes, in either direction. There are $2^{10} = 1024$ patterns."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A computer draws 10,000 bootstrap samples of the ten differences. The 2.5th and 97.5th percentiles of their medians are 1.5 and 9.0 minutes. Interpret this interval. Then name one problem that more bootstrap samples would <i>not</i> solve.",
+   "rubric": [
+    {
+     "point": "With 95% confidence, the median time gained with earplugs in the population is between 1.5 and 9 minutes.",
+     "accept": [
+      "interval for the population median difference, in context"
+     ]
+    },
+    {
+     "point": "Any one of: the sample is small, the ten people may not stand for the population, or the people knew when they wore earplugs.",
+     "accept": [
+      "small sample",
+      "biased sample",
+      "no blinding"
+     ]
+    }
+   ],
+   "sample": "We are 95% confident that the median gain with earplugs lies between 1.5 and 9.0 minutes in the population that these people stand for. More bootstrap samples would make the ends of the interval steadier, but there would still be just ten people. They would also not help if these ten are not typical sleepers."
+  }
+ ]
+}
