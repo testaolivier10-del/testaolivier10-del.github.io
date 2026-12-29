@@ -44,6 +44,10 @@ celiac disease in roughly 1 in 100 people.
   the text as mouse findings.
 - `oral-tolerance` needed a word that chapter 16 owns (food allergy). The treatment by slowly rising doses is described without that
   term and points at Chapter 16.
+- Two terms of this chapter were already used in passing by earlier chapters, so those two sentences were reworded instead:
+  "colonization resistance" in `barriers-antimicrobial-peptides` (now points at Chapter 13) and "retinoic acid" in `lymphocyte-homing`
+  (now "a signal from vitamin A"). "Tolerogenic dendritic cell" is owned by chapter 12 (`peripheral-tolerance`), so this chapter's
+  concept is narrowed to "CD103 dendritic cell" and the notes point back at that topic.
 - `gut-microbiota-immunity` uses "dysbiosis" and says plainly that a link is not a cause; nothing there recommends a diet or a product.
 - Originality: searches for the germ-free mouse table, the oral tolerance design and the polio-style shedding table found no published
   item with this structure. The C. difficile numbers are the real trial's and are cited.
