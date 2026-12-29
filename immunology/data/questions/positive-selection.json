@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "positive-selection-s1": {
+   "kind": "quantitative",
+   "title": "Marrow from one mouse, thymus from another",
+   "text": "F1 mice carry both H-2<sup>k</sup> and H-2<sup>d</sup>. Their marrow is given to irradiated mice of three kinds. Later the new mice are infected with a virus, and their T cells are tested on infected target cells.",
+   "invented": true,
+   "table": {
+    "caption": "Killing of infected targets (invented data for practice, in the pattern of experiments from 1977 and 1978)",
+    "cols": [
+     "Marrow",
+     "Host",
+     "Killing of H-2<sup>k</sup> targets (%)",
+     "Killing of H-2<sup>d</sup> targets (%)"
+    ],
+    "rows": [
+     [
+      "F1",
+      "F1",
+      "44",
+      "41"
+     ],
+     [
+      "F1",
+      "H-2<sup>k</sup>",
+      "46",
+      "4"
+     ],
+     [
+      "F1",
+      "H-2<sup>d</sup>",
+      "3",
+      "43"
+     ]
+    ]
+   }
+  },
+  "positive-selection-s2": {
+   "kind": "quantitative",
+   "title": "One receptor, three backgrounds",
+   "text": "Mice receive finished genes for one T cell receptor. It reads a viral peptide on K<sup>b</sup>, a class I molecule. The mice are never infected. Single-positive cells in the thymus are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Single-positive cells in mice with one receptor (invented data for practice)",
+    "cols": [
+     "Background",
+     "CD4 cells (millions)",
+     "CD8 cells (millions)"
+    ],
+    "rows": [
+     [
+      "H-2<sup>b</sup>",
+      "2",
+      "24"
+     ],
+     [
+      "H-2<sup>d</sup>",
+      "2",
+      "1"
+     ],
+     [
+      "H-2<sup>b</sup>, beta-2 microglobulin missing",
+      "2",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "positive-selection-s3": {
+   "kind": "quantitative",
+   "title": "When a class is missing",
+   "text": "T cells are counted in the blood of mice with different MHC defects.",
+   "invented": true,
+   "table": {
+    "caption": "T cells in the blood (invented data for practice)",
+    "cols": [
+     "Strain",
+     "CD4 T cells per µL",
+     "CD8 T cells per µL"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "2,400",
+      "1,500"
+     ],
+     [
+      "Class II missing",
+      "130",
+      "1,900"
+     ],
+     [
+      "Beta-2 microglobulin missing",
+      "2,600",
+      "20"
+     ],
+     [
+      "Both missing",
+      "110",
+      "15"
+     ]
+    ]
+   }
+  },
+  "positive-selection-s4": {
+   "kind": "quantitative",
+   "title": "Several tries for alpha",
+   "text": "A double-positive cell can replace its alpha chain until it is selected or its time runs out. In a simple model each new receptor has a 6% chance of gripping a self MHC molecule well enough.",
+   "invented": true,
+   "table": {
+    "caption": "Tries and survival in a model (invented data for practice)",
+    "cols": [
+     "Tries in the time allowed",
+     "Cells saved out of 1,000"
+    ],
+    "rows": [
+     [
+      "1",
+      "60"
+     ],
+     [
+      "3",
+      "169"
+     ],
+     [
+      "5",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-positive-selection-1",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a thymocyte need for positive selection?",
+   "options": [
+    "A weak grip on the body's own MHC",
+    "A receptor that ignores MHC molecules",
+    "A strong grip on a microbe's protein",
+    "A signal from antibody in the cortex"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test asks: can you read what our own cells display?",
+    "options": [
+     "Right: that contact gives the signal to survive.",
+     "Such a cell gets no signal and dies.",
+     "Microbes are normally not in the thymus. The test uses the body's own molecules.",
+     "Antibody plays no part in this test."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-2",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All T cells in this table grew from F1 marrow. What decides which targets they can use?",
+   "stimulus": "positive-selection-s1",
+   "options": [
+    "The MHC of the virus that infected the mice",
+    "The MHC of the host in which they matured",
+    "The number of T cells that the host produced",
+    "The MHC of the marrow from which they came"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "T cells keep the MHC they were raised on.",
+    "options": [
+     "A virus has no MHC molecules, and the virus is the same in each row.",
+     "Right: the same marrow gives different T cells in different hosts.",
+     "Killing is high for one target type in each host. The difference lies in the type.",
+     "The marrow is F1 in each row, yet the results differ."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-3",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An F1 mouse has its own thymus removed and gets a thymus from an H-2<sup>d</sup> mouse. It is then irradiated and given F1 marrow. Which infected targets will its T cells kill?",
+   "stimulus": "positive-selection-s1",
+   "options": [
+    "Mainly H-2<sup>k</sup> targets",
+    "Mainly H-2<sup>d</sup> targets",
+    "Neither kind of target",
+    "Both kinds equally well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This experiment narrows \"the host\" down to the thymus.",
+    "options": [
+     "No k is shown by the framework of this thymus.",
+     "Right: the thymus is the part of the host that counts, and this one shows d.",
+     "T cells develop in the graft, so they do have a type to use.",
+     "The body is F1, and so is the marrow. But the thymus framework is d."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-4",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now marrow from an H-2<sup>k</sup> mouse is given to an H-2<sup>d</sup> host. The new T cells work poorly in infections. What is the best explanation?",
+   "stimulus": "positive-selection-s1",
+   "options": [
+    "They look for d, but dendritic cells show k",
+    "They look for k, and the dendritic cells show d",
+    "They have joined their receptor genes wrongly",
+    "They fail to find the thymus of another strain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Donor and host must share at least some MHC. This matters when people get blood stem cells.",
+    "options": [
+     "Right: the thymus framework taught them d. The dendritic cells come from the marrow and carry k.",
+     "It is the other way round. Marrow gives rise to dendritic cells, and the host gives the framework.",
+     "The joining of receptor genes does not depend on the MHC type.",
+     "Progenitors of any strain enter it, as the table shows."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-5",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more CD8 cells do H-2<sup>b</sup> mice have than H-2<sup>d</sup> mice?",
+   "stimulus": "positive-selection-s2",
+   "why": {
+    "correct": "$\\frac{24}{1} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      24,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the ratio of CD8 to CD4 cells in the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-6",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do so few CD8 cells ripen in H-2<sup>d</sup> mice?",
+   "stimulus": "positive-selection-s2",
+   "options": [
+    "Their receptor grips K<sup>d</sup> too firmly",
+    "Their thymus is short of the viral peptide",
+    "Their marrow does not produce progenitors",
+    "Their receptor finds no K<sup>b</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The viral peptide is absent in all three. Self peptides on K<sup>b</sup> did the job.",
+    "options": [
+     "Nothing in the table suggests that it grips K<sup>d</sup> at all.",
+     "The H-2<sup>b</sup> mice have no virus either, and they make many CD8 cells.",
+     "The CD4 count is the same in both strains.",
+     "Right: without the fitting MHC molecule there is no survival signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-7",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Other mice get a receptor that reads a peptide on I-A<sup>b</sup>, a class II molecule. Which cells pile up in an H-2<sup>b</sup> thymus?",
+   "stimulus": "positive-selection-s2",
+   "options": [
+    "CD4 single-positive cells",
+    "B cells of the marrow",
+    "Double-negative cells",
+    "CD8 single-positive cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The receptor chooses the MHC class, and the class sets the coreceptor.",
+    "options": [
+     "Right: a receptor that fits class II sends the cell toward CD4.",
+     "A T cell receptor gene does not favor B cells.",
+     "These come before the receptor is tested.",
+     "That happens with receptors for class I, such as K<sup>b</sup>."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-8",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the loss of beta-2 microglobulin lower the CD8 count?",
+   "stimulus": "positive-selection-s3",
+   "why": {
+    "correct": "$1 - \\frac{20}{1500} = 0.987$, so about 98.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          1500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        1500
+       ]
+      },
+      "why": "That is what remains. Subtract it from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-9",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the middle two rows show together?",
+   "stimulus": "positive-selection-s3",
+   "options": [
+    "Each T cell type destroys the other class",
+    "Each T cell type needs its own class",
+    "Each class blocks the opposite T cell type",
+    "Each T cell type needs both classes to ripen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A child who lacks class II has few CD4 T cells for the same reason.",
+    "options": [
+     "The T cells do not cause the defect. The strains were bred that way.",
+     "Right: class II is needed for CD4 cells, and class I for CD8 cells.",
+     "Then losing class II would lower the CD8 count, and it does not.",
+     "Then losing one class would lower both counts."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-10",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the thymus of the strain without either class, which stage would you expect to be nearly normal in number?",
+   "stimulus": "positive-selection-s3",
+   "options": [
+    "Exported naive T cells",
+    "Double-positive",
+    "CD8 single-positive",
+    "CD4 single-positive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the last stage that does not need the missing part.",
+    "options": [
+     "Hardly any cell finishes, as the blood counts show.",
+     "Right: the beta test needs no MHC. The cells get stuck at the test that follows.",
+     "These need class I.",
+     "These need class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-11",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of cells saved out of 1,000 with five tries. Then give the number.",
+   "stimulus": "positive-selection-s4",
+   "why": {
+    "correct": "A cell fails all five with a chance of $0.94^5 = 0.734$. So $1000 \\times (1 - 0.734) = 266$."
+   },
+   "setup": {
+    "answer": "1000 * (1 - 0.94^5)",
+    "mistakes": [
+     {
+      "expr": "1000 * 5 * 0.06",
+      "why": "Chances of separate tries do not simply add. Use 1 minus the chance that all fail."
+     },
+     {
+      "expr": "1000 * 0.06^5",
+      "why": "That is the chance that all five succeed."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "pow",
+          "args": [
+           0.94,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "imm-positive-selection-12",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With five tries, how many of the 1,000 cells die by neglect?",
+   "stimulus": "positive-selection-s4",
+   "why": {
+    "correct": "$1000 \\times 0.94^5 = 734$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "pow",
+       "args": [
+        0.94,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.94
+       ]
+      },
+      "why": "That is after a single try."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-13",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation makes alpha joining stop after the first joint. What follows in the thymus?",
+   "stimulus": "positive-selection-s4",
+   "options": [
+    "More cells pass with gamma delta",
+    "More cells keep CD4 and CD8 for life",
+    "More cells fail the beta test",
+    "More cells die by neglect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Further tries are what makes a severe test affordable.",
+    "options": [
+     "Joining alpha has already removed the delta genes.",
+     "A cell that is not selected dies within days.",
+     "That test is over before alpha is joined.",
+     "Right: a cell with a useless receptor gets no second chance."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-14",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Human T cells from one person often fail to read viral peptides on the cells of an unrelated person. How does positive selection explain this?",
+   "options": [
+    "They were selected before HLA molecules were made",
+    "They were selected on the first person's own HLA",
+    "They were selected to spare the cells of other people",
+    "They were selected on viral peptides in the thymus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Restriction is learned by selection. It is not written into the receptor genes in advance.",
+    "options": [
+     "The epithelial cells of the cortex show HLA during the whole test.",
+     "Right: they learned to grip the molecules shown in that thymus.",
+     "No such test exists. In fact many T cells attack foreign tissue.",
+     "Self peptides do the selecting, and the virus was not there."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-15",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the story of one cell.",
+   "why": {
+    "correct": "One grip gives life and a job."
+   },
+   "specific": {
+    "frame": "A double-positive cell joins a new ___ chain. On an epithelial cell of the ___ it grips a self peptide on class II ___. It survives and keeps ___.",
+    "slots": {
+     "a": {
+      "label": "Chain",
+      "options": [
+       "alpha",
+       "beta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beta was finished before the cell became double-positive."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "cortex",
+       "medulla"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cell goes there after this test."
+      }
+     },
+     "c": {
+      "label": "Strength",
+      "options": [
+       "weakly",
+       "very strongly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A very strong grip on self is a danger sign."
+      }
+     },
+     "d": {
+      "label": "Coreceptor",
+      "options": [
+       "CD4",
+       "CD8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD8 goes with class I."
+      }
+     }
+    },
+    "model": "Alpha, cortex, weak grip, and CD4 because the molecule is class II."
+   }
+  },
+  {
+   "id": "imm-positive-selection-16",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about positive selection are right? Select all that apply.",
+   "options": [
+    "It picks cells that bind the MHC of other people",
+    "It adds the CD4 and CD8 markers to a cell without them",
+    "It takes place mostly in the cortex",
+    "It uses self peptides on self MHC molecules"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "It selects for usefulness: a T cell that cannot read local MHC would be of no use.",
+    "options": [
+     "Cells are tested on the body's own MHC alone.",
+     "That happens after beta selection.",
+     "Cortical epithelial cells show both classes of MHC.",
+     "No microbe is needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-positive-selection-17",
+   "unit": "lymphocyte-development",
+   "topic": "positive-selection",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mouse is given a chemical that kills the cortical epithelial cells and spares everything else. What do you expect a week later? Select all that apply.",
+   "options": [
+    "A gain in cells that read foreign MHC",
+    "A shift of selection toward class I",
+    "Fewer single-positive cells of both kinds",
+    "A lack of immature B cells in the marrow"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The framework does the teaching, even though it is not made of blood cells.",
+    "options": [
+     "A gain needs selection by foreign MHC, and none is there.",
+     "Both classes were shown by the same lost cells.",
+     "No cell shows MHC in the right place, so few are selected.",
+     "B cells mature without the thymus."
+    ]
+   }
+  }
+ ]
+}
