@@ -1,6 +1,6 @@
 # Immunology, t-cell-activation: review (2026-12-29)
 
-85 questions and one written problem solved without the key, then compared. Every numeric key was recomputed by hand from the table in the item. **Wrong keys: none.** No web tool was used, so no
+85 questions and one written problem solved without the key, then compared. Every numeric key was recomputed in plain Python. **Wrong keys: none.** No web tool was used, so no
 fact was looked up.
 
 ## Changed
