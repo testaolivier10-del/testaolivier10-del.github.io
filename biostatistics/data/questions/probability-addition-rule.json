@@ -652,6 +652,58 @@
    "id": "bst-probability-addition-rule-16",
    "unit": "probability-rules",
    "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At a kennel, 40% of the dogs have fleas, 35% have ticks and 58% have fleas or ticks or both. What is the probability that a randomly picked dog has both?",
+   "why": {
+    "correct": "Turn the addition rule around: P(both) = P(fleas) + P(ticks) − P(fleas or ticks) = $0.40 + 0.35 - 0.58 = 0.17$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.4,
+        0.35
+       ]
+      },
+      0.58
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        0.35
+       ]
+      },
+      "why": "You multiplied. That would hold just for events that do not affect each other, and it does not use the 58%."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.58
+       ]
+      },
+      "why": "That is the probability of neither."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-17",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
    "type": "specific",
    "practice": "2",
    "level": "apply",
