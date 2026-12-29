@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "indirect-interactions-s1": {
+   "kind": "quantitative",
+   "title": "Hares on two moors",
+   "text": "On the west moor, sheep carcasses feed many ravens and foxes. On the east moor carcasses are taken away. In year 3, carcasses are taken away on the west moor too.",
+   "invented": true,
+   "table": {
+    "caption": "Foxes and hares (invented data for practice)",
+    "cols": [
+     "Moor and time",
+     "Foxes per 100 km²",
+     "Hares per km²"
+    ],
+    "rows": [
+     [
+      "West, with carcasses (years 1 and 2)",
+      "24",
+      "6"
+     ],
+     [
+      "West, without carcasses (years 5 and 6)",
+      "9",
+      "15"
+     ],
+     [
+      "East, without carcasses (years 1 and 2)",
+      "8",
+      "16"
+     ],
+     [
+      "East, without carcasses (years 5 and 6)",
+      "8",
+      "17"
+     ]
+    ]
+   }
+  },
+  "indirect-interactions-s2": {
+   "kind": "quantitative",
+   "title": "Ponds, dragonflies and flowers",
+   "text": "Near eight ponds, researchers watch a shrub that is pollinated by insects. Four ponds have fish. Fish eat the young of dragonflies in the water. Grown dragonflies hunt bees and flies.",
+   "invented": true,
+   "table": {
+    "caption": "From fish to flowers (invented data for practice)",
+    "cols": [
+     "Ponds",
+     "Dragonflies per 10 m of shore",
+     "Insect visits per shrub and hour",
+     "Seeds per flower"
+    ],
+    "rows": [
+     [
+      "With fish",
+      "4",
+      "12",
+      "30"
+     ],
+     [
+      "Without fish",
+      "22",
+      "5",
+      "18"
+     ]
+    ]
+   }
+  },
+  "indirect-interactions-s3": {
+   "kind": "quantitative",
+   "title": "Grasshoppers with glued jaws",
+   "text": "In field cages, grasshoppers feed on a tender herb and hide in tough grass. Some cages get spiders whose jaws were glued shut, so that they can scare but not kill.",
+   "invented": true,
+   "table": {
+    "caption": "Scaring and killing (invented data for practice)",
+    "cols": [
+     "Cage",
+     "Grasshoppers alive after 3 weeks",
+     "Share of time on the herb",
+     "Herb left (g)"
+    ],
+    "rows": [
+     [
+      "No spiders",
+      "9.8",
+      "60%",
+      "14"
+     ],
+     [
+      "Spiders with glued jaws",
+      "9.7",
+      "25%",
+      "29"
+     ],
+     [
+      "Spiders that can kill",
+      "6.2",
+      "25%",
+      "33"
+     ]
+    ]
+   }
+  },
+  "indirect-interactions-s4": {
+   "kind": "quantitative",
+   "title": "Pigs, eagles and foxes",
+   "text": "On Santa Cruz Island off California, wild pigs had lived for over a century. In the 1990s golden eagles settled there. They hunt piglets, small island foxes and skunks. Foxes and skunks compete.",
+   "source": "Roemer, Donlan and Courchamp, PNAS 99 (2002)",
+   "table": {
+    "caption": "Trapping success on Santa Cruz Island",
+    "cols": [
+     "Animal",
+     "Caught per 100 trap nights, 1993",
+     "Caught per 100 trap nights, 1999"
+    ],
+    "rows": [
+     [
+      "Island fox",
+      "28.3",
+      "4.3"
+     ],
+     [
+      "Island spotted skunk",
+      "0.8",
+      "13.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-indirect-interactions-1",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is apparent competition?",
+   "options": [
+    "Two species fight openly over a shared food",
+    "Two species use up the same food",
+    "Two species look so much alike that their predators mix them up",
+    "Two prey species do harm through a shared enemy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More of prey A feeds more predators, and these also eat prey B.",
+    "options": [
+     "That is interference competition.",
+     "That is exploitation competition.",
+     "That is mimicry.",
+     "Right: from outside it looks like competition, but no resource needs to be shared."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-2",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hares on the west moor rose by 9 per km². How much of this is due to the change in carcasses, if both moors would otherwise have changed alike?",
+   "stimulus": "indirect-interactions-s1",
+   "why": {
+    "correct": "West: +9. East: +1. The difference is $9 - 1 = 8$ hares per km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        15,
+        6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        17,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hares/km²",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The east moor rose too, by 1. Take that away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-3",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do dead sheep harm hares?",
+   "stimulus": "indirect-interactions-s1",
+   "options": [
+    "They feed foxes, which also eat hares",
+    "They cover the grass that the hares need",
+    "They scare the hares away",
+    "They carry diseases that spread among hares"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The hares and the sheep share an enemy and not a resource.",
+    "options": [
+     "Right: sheep → foxes ↑ → hares ↓.",
+     "A few carcasses cover next to no grass.",
+     "Nothing in the table points to that. Foxes changed along with hares.",
+     "This is possible in nature, but the table shows a change in foxes."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-4",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team wants more hares on a third moor with many carcasses. It can shoot foxes each year or remove carcasses. What speaks for removing carcasses?",
+   "stimulus": "indirect-interactions-s1",
+   "options": [
+    "It feeds the hares",
+    "It works at once, while shooting takes many years",
+    "It takes away the cause of the many foxes",
+    "It has no effect on other animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With a shared enemy, the food of the enemy is part of the problem.",
+    "options": [
+     "Hares do not eat carcasses.",
+     "Foxes decline slowly when food is taken away.",
+     "Right: with the food still there, new foxes move in after each round of shooting.",
+     "Ravens and other scavengers lose food as well."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-5",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent are seeds per flower higher near ponds with fish?",
+   "stimulus": "indirect-interactions-s2",
+   "why": {
+    "correct": "$\\frac{30 - 18}{18} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "You divided by 30. The ponds without fish are the point of comparison."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-6",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the signs along the chain from fish to seeds?",
+   "stimulus": "indirect-interactions-s2",
+   "options": [
+    "Fish +, dragonflies +, pollinators +, seeds +",
+    "Fish +, dragonflies −, pollinators +, seeds +",
+    "Fish +, dragonflies −, pollinators −, seeds +",
+    "Fish +, dragonflies +, pollinators −, seeds − (as if fish fed dragonflies)"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiply the signs of the links: (−) × (−) × (+) = +.",
+    "options": [
+     "Fish lower the dragonflies.",
+     "Right: two harmful links in a row make a benefit, and pollinators help the plant.",
+     "Fewer dragonflies means more pollinators.",
+     "This would be the result if fish fed the dragonflies."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-7",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best test of whether pollinators are the missing link?",
+   "stimulus": "indirect-interactions-s2",
+   "options": [
+    "Count the fish in the ponds each month",
+    "Measure the height of the shrubs near each pond",
+    "Add fertilizer to the shrubs near the ponds without fish",
+    "Put pollen on flowers by hand near all ponds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tiffany Knight and colleagues found this kind of link between ponds and flowers in Florida (2005). The numbers here are invented.",
+    "options": [
+     "This does not touch the step from insects to seeds.",
+     "Height does not show whether pollen is short.",
+     "This tests for lack of nutrients.",
+     "Right: if pollen is what is missing, added pollen should lift the seeds near ponds without fish."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-8",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the cages with glued spiders the herb gains. What kind of effect is this?",
+   "stimulus": "indirect-interactions-s3",
+   "options": [
+    "Trait-mediated: grasshoppers feed elsewhere",
+    "Density-mediated: there are fewer grasshoppers",
+    "Direct: spiders do not eat the herb, but protect it",
+    "Apparent competition between herb and grass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oswald Schmitz and colleagues did experiments of this kind in the 1990s.",
+    "options": [
+     "Right: their number is the same as without spiders, 9.7 against 9.8, but they spend less time on the herb.",
+     "Hardly one was lost.",
+     "The effect runs through the grasshoppers, so it is indirect.",
+     "That needs a shared enemy that grows in number."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-9",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What share of the total gain in herb (spiders that can kill against no spiders) is there with scaring alone? Give a percent.",
+   "stimulus": "indirect-interactions-s3",
+   "why": {
+    "correct": "Scaring: $29 - 14 = 15$ g. Total: $33 - 14 = 19$ g. $\\frac{15}{19} = 79\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        29,
+        14
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        33,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        33
+       ]
+      },
+      "why": "Take away the 14 g that are left without spiders from both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-10",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the grass in the cages with spiders?",
+   "stimulus": "indirect-interactions-s3",
+   "options": [
+    "It gains, since spiders protect plants",
+    "It stays as it was, since grasshoppers eat nothing but herbs",
+    "It loses some, since scared grasshoppers feed there",
+    "It dies out, since grasshoppers increase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fear changes who gets eaten, not just how much.",
+    "options": [
+     "They push the feeding from one plant to the other.",
+     "The table shows that they spend time elsewhere.",
+     "Right: a trait-mediated effect can help one plant and harm another.",
+     "Their number does not rise."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-11",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the trapping success for foxes fall?",
+   "stimulus": "indirect-interactions-s4",
+   "why": {
+    "correct": "$\\frac{28.3 - 4.3}{28.3} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        28.3,
+        4.3
+       ]
+      },
+      28.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the fall in catches per 100 trap nights. Divide by 28.3."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.3,
+        28.3
+       ]
+      },
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-12",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the pigs matter for the foxes?",
+   "stimulus": "indirect-interactions-s4",
+   "options": [
+    "Pigs ate the food of the foxes until the foxes starved",
+    "Piglets fed the eagles, which also hunted foxes",
+    "Pigs killed the foxes in fights over dens",
+    "Pigs brought the eagles to the island on ships"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pigs, common and fast to breed, hardly suffered. The foxes, with few young, did.",
+    "options": [
+     "The two had shared the island for over a century.",
+     "Right: without pigs, there would have been too little prey for eagles to settle. This is hyperpredation.",
+     "The study found eagle kills.",
+     "Eagles flew there on their own."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-13",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the skunks increase?",
+   "stimulus": "indirect-interactions-s4",
+   "options": [
+    "They ate the piglets left by eagles",
+    "Eagles leave skunks alone, so that these are safe",
+    "Pigs prepared the ground for skunks",
+    "Their strong competitor, the fox, became scarce"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One newcomer set off several indirect effects at once. Later the pigs and eagles were removed, and the foxes recovered.",
+    "options": [
+     "Nothing points to that.",
+     "They do, but less than foxes.",
+     "The pigs had been there long before.",
+     "Right: eagles harm foxes, foxes harm skunks, so eagles help skunks on balance."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-14",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two species of plant grow side by side and use different soil layers, so they do not compete. When plant A is planted, plant B declines. Which findings would point to apparent competition? Select all that apply.",
+   "options": [
+    "Plant A shades plant B in the afternoon",
+    "Beetles that eat both plants become more common where A grows",
+    "Plant B grows badly on this soil even alone",
+    "A sticky toxin from A is found in the soil around B"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "If you remove the beetles, B should do as well with A as without A.",
+    "options": [
+     "Not right: this is competition for light.",
+     "Right: A feeds a shared enemy.",
+     "Not right: then A is not the cause.",
+     "Not right: that is allelopathy, a direct effect."
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-15",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the indirect effect in each case.",
+   "why": {
+    "correct": "Draw the species and give each arrow a sign before you choose the name."
+   },
+   "specific": {
+    "frame": "A wasp lays eggs in two kinds of leafhopper. One of them comes in from abroad and feeds many wasps, and the native one declines: ___. An otter eats urchins, and kelp increases: ___. Ants and mice both eat seeds, but ants prefer small seeds and mice large ones. Mice hold back the plants with large seeds, and so plants with small seeds, the food of the ants, increase: ___.",
+    "slots": {
+     "a": {
+      "label": "Two hosts, one wasp",
+      "options": [
+       "apparent competition",
+       "exploitation competition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They share an enemy here. A shared food is not mentioned."
+      }
+     },
+     "b": {
+      "label": "Otter and kelp",
+      "options": [
+       "trophic cascade",
+       "apparent competition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The chain runs from top to bottom: otter, urchin, kelp."
+      }
+     },
+     "c": {
+      "label": "Mice and ants",
+      "options": [
+       "indirect facilitation of ants by mice",
+       "direct harm of ants by mice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The mice change the plants, and this helps the ants."
+      }
+     }
+    },
+    "model": "Apparent competition; trophic cascade; indirect facilitation of ants by mice."
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-16",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ladybirds eat two kinds of aphid. On nettles alone there are 200 nettle aphids per plot. Where bean plants with bean aphids stand next to them, there are 70, and four times as many ladybirds. By what percent are the nettle aphids lower near the beans?",
+   "why": {
+    "correct": "$\\frac{200 - 70}{200} = 65\\%$. The bean aphids harm the nettle aphids by feeding a shared enemy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      130,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the share that is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        70
+       ]
+      },
+      "why": "Divide by the number without beans, 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-indirect-interactions-17",
+   "unit": "food-webs-energy",
+   "topic": "indirect-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Seven links lead from A to B through six other species. Three of the links are harmful and four are helpful. What is the net sign of this path?",
+   "options": [
+    "Positive, since there are more helpful links",
+    "Negative, since three minus signs multiply to a minus",
+    "Zero, since harm and help cancel each other",
+    "It depends on which of the links comes first in the path"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count the harmful links: an even number gives help, an odd number gives harm.",
+    "options": [
+     "You do not take a vote. Multiply the signs.",
+     "Right: an odd number of harmful links gives harm.",
+     "Signs are multiplied, not added.",
+     "The order does not change a product."
+    ]
+   }
+  }
+ ]
+}
