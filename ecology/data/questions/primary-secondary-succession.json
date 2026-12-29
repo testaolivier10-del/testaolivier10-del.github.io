@@ -1,0 +1,752 @@
+{
+ "stimuli": {
+  "primary-secondary-succession-s1": {
+   "kind": "quantitative",
+   "title": "A farm given back",
+   "text": "Fields in one valley were abandoned at different times. Ecologists record how much of the ground each group of plants covers. Layers overlap, so a row can add up to more than 100%.",
+   "invented": true,
+   "table": {
+    "caption": "Percent cover (invented data for practice)",
+    "cols": [
+     "Years since plowing",
+     "Annual weeds",
+     "Grasses and asters",
+     "Pines",
+     "Oaks and hickories"
+    ],
+    "rows": [
+     [
+      "1",
+      "80",
+      "15",
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "10",
+      "85",
+      "5",
+      "0"
+     ],
+     [
+      "25",
+      "0",
+      "20",
+      "85",
+      "5"
+     ],
+     [
+      "70",
+      "0",
+      "5",
+      "75",
+      "40"
+     ],
+     [
+      "160",
+      "0",
+      "5",
+      "10",
+      "90"
+     ]
+    ]
+   }
+  },
+  "primary-secondary-succession-s2": {
+   "kind": "quantitative",
+   "title": "Lava flows on one island",
+   "text": "Four lava flows of known age lie at the same height and get the same rain. The table gives the nitrogen stored in the soil.",
+   "invented": true,
+   "table": {
+    "caption": "Soil and plants on four flows (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Soil nitrogen (g per m²)",
+     "Plant species"
+    ],
+    "rows": [
+     [
+      "20",
+      "3",
+      "6"
+     ],
+     [
+      "100",
+      "35",
+      "21"
+     ],
+     [
+      "400",
+      "170",
+      "48"
+     ],
+     [
+      "2,000",
+      "420",
+      "55"
+     ]
+    ]
+   }
+  },
+  "primary-secondary-succession-s3": {
+   "kind": "quantitative",
+   "title": "Who grows under whom?",
+   "text": "In a forest, trees are replaced one by one. Ecologists count which young trees stand under each old tree. In 50 years, a spot under a birch is filled by a birch with a chance of 0.20 and by a maple with 0.80. A spot under a maple is filled by a birch with 0.10 and by a maple with 0.90.",
+   "invented": true,
+   "table": {
+    "caption": "Chances of replacement (invented data for practice)",
+    "cols": [
+     "Tree now",
+     "Birch 50 years later",
+     "Maple 50 years later"
+    ],
+    "rows": [
+     [
+      "Birch",
+      "0.20",
+      "0.80"
+     ],
+     [
+      "Maple",
+      "0.10",
+      "0.90"
+     ]
+    ]
+   }
+  },
+  "primary-secondary-succession-s4": {
+   "kind": "quantitative",
+   "title": "What makes a pioneer?",
+   "text": "The two species grow on the same mountain.",
+   "invented": true,
+   "table": {
+    "caption": "Two plants (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Species A",
+     "Species B"
+    ],
+    "rows": [
+     [
+      "Mass of a seed (mg)",
+      "0.3",
+      "900"
+     ],
+     [
+      "Seeds per plant per year",
+      "40,000",
+      "60"
+     ],
+     [
+      "Growth in full sun (cm a year)",
+      "70",
+      "25"
+     ],
+     [
+      "Seedlings alive after one year in deep shade",
+      "0%",
+      "64%"
+     ],
+     [
+      "Life span (years)",
+      "35",
+      "400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-primary-secondary-succession-1",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes succession after a glacier melts back primary and not secondary?",
+   "options": [
+    "It happens in a cold place",
+    "It goes faster than on a field",
+    "It ends in a forest of large trees",
+    "It starts without soil or seeds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what was left at the start. Soil and living remains mean secondary succession.",
+    "options": [
+     "Climate does not decide it. A burned forest in Alaska has secondary succession.",
+     "Primary succession is the slower of the two.",
+     "Both kinds can end in forest.",
+     "Right: the ice leaves bare rock and gravel."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-2",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group fills the role of pioneer species here?",
+   "stimulus": "primary-secondary-succession-s1",
+   "options": [
+    "Annual weeds",
+    "Grasses and asters",
+    "Pines",
+    "Oaks and hickories"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Annual weeds sprout from seeds in the soil, live fast and leave many seeds.",
+    "options": [
+     "Right: they cover 80% in the first year and are gone by year 25.",
+     "They peak at year 5, after the weeds.",
+     "They are the first trees, but not the first plants.",
+     "They come last."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-3",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points a year did pine cover grow on average from year 5 to year 25?",
+   "stimulus": "primary-secondary-succession-s1",
+   "why": {
+    "correct": "$\\frac{85 - 5}{25 - 5} = 4$ percentage points a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        85,
+        5
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        85,
+        25
+       ]
+      },
+      "why": "Start at year 5, when cover was already 5%."
+     },
+     {
+      "value": 80,
+      "why": "That is the total gain. Divide it by the 20 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-4",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What must be true for the table to show how a single field changes?",
+   "stimulus": "primary-secondary-succession-s1",
+   "options": [
+    "The fields have the same size and shape",
+    "The fields have few or no species in common",
+    "The fields differ in little but their age",
+    "The fields lie next to each other in a row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the weak point of a chronosequence. If the oldest field had better soil from the start, age is not the only cause.",
+    "options": [
+     "Size matters little for percent cover.",
+     "They share many, since they are stages of one change.",
+     "Right: same soil, same climate, same history of farming.",
+     "They need to be alike, not in a row."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-5",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 70 year old field burns, and the tops of all trees die. Which start of succession is most likely?",
+   "stimulus": "primary-secondary-succession-s1",
+   "options": [
+    "Lichens on rock, since the fire took the plants away",
+    "Oak sprouts and weeds, since roots and seeds are in the soil",
+    "Pines of the same age as before, since pines came after grass",
+    "No plants for some decades, since burned soil is dead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What a disturbance leaves behind shapes what comes next.",
+    "options": [
+     "The soil is still there, so this is not primary succession.",
+     "Right: living remains give the new community a head start.",
+     "The pines were killed. New ones start from seed.",
+     "Seeds and roots below the top layer survive most fires."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-6",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much nitrogen did the soil gain per year on average between ages 20 and 100, in g per m² per year?",
+   "stimulus": "primary-secondary-succession-s2",
+   "why": {
+    "correct": "$\\frac{35 - 3}{100 - 20} = 0.40$ g per m² per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        35,
+        3
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "g/m^2/yr",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35,
+        100
+       ]
+      },
+      "why": "Take the difference between the two flows, for both nitrogen and age."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-7",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Find the same rate between ages 400 and 2,000, then divide the first rate (0.40) by it. How many times faster was the early gain?",
+   "stimulus": "primary-secondary-succession-s2",
+   "why": {
+    "correct": "Late: $\\frac{420 - 170}{2000 - 400} = 0.156$. $\\frac{0.40}{0.156} = 2.6$. The gain slows as the soil grows older."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.4,
+      {
+       "fn": "div",
+       "args": [
+        250,
+        1600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        1600
+       ]
+      },
+      "why": "That is the late rate. Divide 0.40 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-8",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "New lava holds almost no nitrogen. Where does most of the early gain come from?",
+   "stimulus": "primary-secondary-succession-s2",
+   "options": [
+    "From the lava rock itself, as it slowly breaks up",
+    "From older flows, through the roots of trees",
+    "From rain that washes it down to the sea",
+    "From the air, by bacteria, dust and rain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other elements come out of the rock. Nitrogen has to be brought in, which is one reason why primary succession is slow.",
+    "options": [
+     "Most volcanic rock gives plants phosphorus and calcium but next to no nitrogen.",
+     "Trees do not send nitrogen from flow to flow in such amounts.",
+     "That would be a loss.",
+     "Right: some bacteria turn nitrogen gas into a form that living things can use."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-9",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would test most directly whether these flows show true change over time?",
+   "stimulus": "primary-secondary-succession-s2",
+   "options": [
+    "Measuring the four flows again on the next day",
+    "Adding four more flows of the same four ages",
+    "Marking plots on the young flows to measure for decades",
+    "Counting the insects on the four flows as well as the plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where long records exist, they sometimes confirm the row of sites and sometimes do not.",
+    "options": [
+     "A day is too short to see change.",
+     "That checks the averages, but still compares different places.",
+     "Right: this follows the same ground through time.",
+     "More groups do not solve the problem of comparing places."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-10",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stand is all birch today. What fraction of it is birch after 100 years, which is two steps?",
+   "stimulus": "primary-secondary-succession-s3",
+   "why": {
+    "correct": "After one step: 0.20 birch and 0.80 maple. After two: $0.20 \\times 0.20 + 0.80 \\times 0.10 = 0.12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0.2,
+        0.1
+       ],
+       [
+        0.8,
+        0.9
+       ]
+      ],
+      [
+       1,
+       0
+      ],
+      2,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "You counted spots that stay birch. Birch also fills 10% of the spots under maple."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the value after one step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-11",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the fraction of birch at which the forest stays the same. Call it <i>b</i>, and use $b = 0.20b + 0.10(1 - b)$. Write the setup for <i>b</i>, then give the number.",
+   "stimulus": "primary-secondary-succession-s3",
+   "why": {
+    "correct": "$b - 0.20b + 0.10b = 0.10$, so $b = \\frac{0.10}{0.90} = 0.11$."
+   },
+   "setup": {
+    "answer": "0.10 / (1 - 0.20 + 0.10)",
+    "mistakes": [
+     {
+      "expr": "0.10 / (1 - 0.20)",
+      "why": "Do not lose the term −0.10<i>b</i>. It moves to the left side as +0.10<i>b</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-12",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this balance of 11% birch mean for the idea of a climax community?",
+   "stimulus": "primary-secondary-succession-s3",
+   "options": [
+    "The mix can hold steady while single spots change",
+    "The birch dies out in time, since maple wins each spot in the end",
+    "The forest stops changing and trees stop dying",
+    "The balance depends on how much birch there was at first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The model also assumes that the chances stay fixed for centuries. A new climate, pest or fire changes them.",
+    "options": [
+     "Right: trees die and are replaced, and gaps let some birch in.",
+     "Birch wins one in ten spots under maple.",
+     "Trees die at each step. The gains and losses balance.",
+     "With fixed chances, each start leads to the same 11%."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-13",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the two species is best supported?",
+   "stimulus": "primary-secondary-succession-s4",
+   "options": [
+    "A comes late, since it grows fast",
+    "B can replace A, since its young live in shade",
+    "A lasts longer at one place, since it has more seeds",
+    "B comes first, since its seeds hold more food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "There is a trade-off. Small seeds reach new ground. Large seeds survive in the shade of others.",
+    "options": [
+     "Fast growth in sun fits the open ground of an early stage.",
+     "Right: A's own young die under A.",
+     "Its seedlings die in shade, so it has to move on to new open ground.",
+     "Heavy seeds travel slowly. The food helps the seedling in shade."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-14",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much seed mass does each species make per plant and year? Give the mass for A divided by the mass for B.",
+   "stimulus": "primary-secondary-succession-s4",
+   "why": {
+    "correct": "A: $0.3 \\times 40{,}000 = 12{,}000$ mg. B: $900 \\times 60 = 54{,}000$ mg. $\\frac{12000}{54000} = 0.22$. A makes many more seeds from much less material."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        40000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        900,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000,
+        60
+       ]
+      },
+      "why": "That compares the number of seeds. Multiply by the mass of a seed first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-15",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hot fire clears the slope down to the soil, and seeds of both species are close by. Which species is likely to cover more ground ten years later, and why?",
+   "stimulus": "primary-secondary-succession-s4",
+   "options": [
+    "B, since its seedlings can live in deep shade",
+    "B, since its trees live more than ten times as long as A",
+    "A, since it grows fast in full sun and seeds heavily",
+    "A, since its seeds hold more food for the seedling"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The order depends on what the ground is like at the start. The same traits that lose in the shade win in the open.",
+    "options": [
+     "There is no deep shade on an open slope.",
+     "Life span matters later, not in the first ten years.",
+     "Right: 70 cm a year against 25, and far more seeds.",
+     "Its seeds are the light ones, 0.3 mg."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-16",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases does secondary succession follow? Select all that apply.",
+   "options": [
+    "A new volcanic island rises from the sea",
+    "A pasture is no longer grazed or mowed",
+    "A storm flattens a forest",
+    "A landslide strips a slope down to bedrock"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look at the ground, not at the size of the event.",
+    "options": [
+     "There is no soil and no seed: primary.",
+     "Right: soil, seeds and roots are there.",
+     "Right: the soil and many small trees remain.",
+     "The soil is gone: primary."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-secondary-succession-17",
+   "unit": "disturbance-succession",
+   "topic": "primary-secondary-succession",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about change during succession in a forest region.",
+   "why": {
+    "correct": "The plants change the place, and the changed place favors other plants."
+   },
+   "specific": {
+    "frame": "As the years pass, the mass of living plants ___. Light at the ground ___. The young trees that do best are then those that ___.",
+    "slots": {
+     "a": {
+      "label": "Plant mass",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Trees store wood year after year."
+      }
+     },
+     "b": {
+      "label": "Light",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The closing crowns shade the ground."
+      }
+     },
+     "c": {
+      "label": "Young trees",
+      "options": [
+       "stand shade",
+       "need full sun"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They would do best on open ground, at the start."
+      }
+     }
+    },
+    "model": "As the years pass, the mass of living plants rises. Light at the ground falls. The young trees that do best are then those that stand shade."
+   }
+  }
+ ]
+}
