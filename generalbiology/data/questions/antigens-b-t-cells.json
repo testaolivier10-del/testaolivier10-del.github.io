@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "antigens-b-t-cells-s1": {
+   "kind": "quantitative",
+   "title": "Counting receptors in a pike",
+   "text": "In a fish studied for its immune genes (numbers invented), each young B cell builds a light chain and a heavy chain. It picks one segment of each type at random and joins them.",
+   "invented": true,
+   "table": {
+    "caption": "Segments in the DNA (invented data for practice)",
+    "cols": [
+     "Chain",
+     "V segments",
+     "D segments",
+     "J segments"
+    ],
+    "rows": [
+     [
+      "Light",
+      "24",
+      "none",
+      "5"
+     ],
+     [
+      "Heavy",
+      "30",
+      "8",
+      "4"
+     ]
+    ]
+   }
+  },
+  "antigens-b-t-cells-s2": {
+   "kind": "quantitative",
+   "title": "Raw and boiled",
+   "text": "A protein from goat milk is offered to receptors in three forms: folded, boiled so that it unfolds, and cut into pieces of 10 to 15 amino acids. Four clones of lymphocytes are tested. For the T cells, cells that can show pieces of protein on their surface are added too.",
+   "invented": true,
+   "table": {
+    "caption": "Which form is recognized? (invented data for practice)",
+    "cols": [
+     "Clone",
+     "Folded protein",
+     "Boiled protein",
+     "Short pieces"
+    ],
+    "rows": [
+     [
+      "B cell clone 1",
+      "binds",
+      "no",
+      "no"
+     ],
+     [
+      "B cell clone 2",
+      "binds",
+      "binds",
+      "binds"
+     ],
+     [
+      "T cell clone 3",
+      "responds",
+      "responds",
+      "responds"
+     ],
+     [
+      "T cell clone 4",
+      "no",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "antigens-b-t-cells-s3": {
+   "kind": "quantitative",
+   "title": "From few to many",
+   "text": "A mouse gets an injection of a virus protein. Researchers count the T cells in the spleen that fit one piece of it.",
+   "invented": true,
+   "table": {
+    "caption": "T cells for one antigen (invented data for practice)",
+    "cols": [
+     "Day",
+     "T cells that fit"
+    ],
+    "rows": [
+     [
+      "0",
+      "150"
+     ],
+     [
+      "3",
+      "2,400"
+     ],
+     [
+      "6",
+      "153,600"
+     ],
+     [
+      "7",
+      "307,200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-antigens-b-t-cells-1",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different light chains can be built?",
+   "stimulus": "antigens-b-t-cells-s1",
+   "why": {
+    "correct": "One V and one J: $24 \\times 5 = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "You added. Each V can go with each J, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-2",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of different receptors, each with one light and one heavy chain. Then give the number.",
+   "stimulus": "antigens-b-t-cells-s1",
+   "why": {
+    "correct": "Light: $24 \\times 5 = 120$. Heavy: $30 \\times 8 \\times 4 = 960$. Together: $120 \\times 960 = 115{,}200$."
+   },
+   "setup": {
+    "answer": "(24*5)*(30*8*4)",
+    "mistakes": [
+     {
+      "expr": "(24*5)+(30*8*4)",
+      "why": "Any light chain can pair with any heavy chain, so multiply 120 by 960."
+     },
+     {
+      "expr": "30*8*4",
+      "why": "That is the number of heavy chains. Multiply by the light chains too."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         24,
+         5
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           30,
+           8
+          ]
+         },
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-3",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The real number of receptors is far larger than this. Which process adds the most?",
+   "stimulus": "antigens-b-t-cells-s1",
+   "options": [
+    "Older B cells join their segments again each day",
+    "Enzymes add and remove nucleotides at the joints",
+    "Each B cell makes many kinds of receptor",
+    "Microbes bring in new gene segments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random joining, sloppy joints and random pairing of chains: chance is the source of variety.",
+    "options": [
+     "Once a working gene is joined, that cell keeps it.",
+     "Right: the joints lie in the part that touches the antigen, so each change can give a new fit.",
+     "One cell makes one kind.",
+     "The segments are part of the animal’s own genome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-4",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two B cells of one pike are compared with a liver cell of the same fish. What differs in the DNA?",
+   "stimulus": "antigens-b-t-cells-s1",
+   "options": [
+    "The B cells have more chromosomes than the liver cell",
+    "Nothing, since body cells have the same DNA",
+    "The receptor genes, cut and joined differently",
+    "The liver cell has lost its receptor genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a lasting change of the DNA, unlike the switching on and off of genes in other cells.",
+    "options": [
+     "The number of chromosomes stays the same.",
+     "That is the general rule. Lymphocytes are an exception to it.",
+     "Right: the DNA between the chosen segments is lost for good.",
+     "It still has all segments, not yet joined and not used."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-5",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the epitope of clone 1 look like?",
+   "stimulus": "antigens-b-t-cells-s2",
+   "options": [
+    "A shape made by the folded chain",
+    "A short run of amino acids in a row",
+    "A sugar that boiling makes",
+    "A piece held by an MHC molecule"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "B cells can bind shapes, which exist only while the protein is folded.",
+    "options": [
+     "Right: unfolding destroys it, although the order of the amino acids is unchanged.",
+     "That would survive boiling, as with clone 2.",
+     "Clone 1 does not bind the boiled form.",
+     "That is what T cells see. B cell receptors bind the antigen itself."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-6",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clone 3 responds to all three forms. Why does folding not matter to it?",
+   "stimulus": "antigens-b-t-cells-s2",
+   "options": [
+    "T cell receptors bind any protein they meet",
+    "T cells unfold the protein with their receptors",
+    "Clone 3 has many kinds of receptor",
+    "Other cells cut the protein up before T cells see it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "B cell: the antigen as it is. T cell: a piece on a plate.",
+    "options": [
+     "Clone 4 responds to none of the forms.",
+     "A receptor binds. It does not cut or unfold.",
+     "One clone has one kind.",
+     "Right: a T cell sees a short piece in an MHC molecule, whatever the protein looked like before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-7",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the most likely reason that clone 4 does not respond?",
+   "stimulus": "antigens-b-t-cells-s2",
+   "options": [
+    "It is not a real T cell",
+    "Its receptor fits another antigen",
+    "The protein killed it",
+    "It has not been boiled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For any antigen, the cells that fit are rare.",
+    "options": [
+     "Nothing points to that.",
+     "Right: most lymphocytes do not fit any one antigen.",
+     "The same protein did no harm to clone 3.",
+     "The protein was boiled, not the cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-8",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Clones 1 and 2 bind the same milk protein. Which conclusions fit? Select all that apply.",
+   "stimulus": "antigens-b-t-cells-s2",
+   "options": [
+    "They have the same receptor",
+    "One protein can have several epitopes",
+    "They come from the same young B cell",
+    "Clone 2 binds sugars and clone 1 binds fats"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "An antigen is the whole thing. An epitope is the part that is gripped.",
+    "options": [
+     "Not right: they respond differently to boiled protein.",
+     "Right: the two clones bind different parts or shapes of it.",
+     "Not right: then they would share one receptor.",
+     "Not right: both bind a protein, and nothing here shows a sugar or fat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-9",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times did these cells double from day 3 to day 6?",
+   "stimulus": "antigens-b-t-cells-s3",
+   "why": {
+    "correct": "$\\frac{153{,}600}{2{,}400} = 64 = 2^6$, so 6 doublings in 3 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          153600,
+          2400
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is how many times larger the number became. Count how often you double 1 to reach 64."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            153600,
+            150
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "log10",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That counts from day 0. Start at day 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-10",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pace of days 3 to 6 is kept, how many hours does one doubling take?",
+   "stimulus": "antigens-b-t-cells-s3",
+   "why": {
+    "correct": "Three days are 72 hours, and $\\frac{72}{6} = 12$ hours. From day 6 to day 7 there is just one doubling, so the pace is slowing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is in days. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-11",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where do the 307,200 cells of day 7 come from?",
+   "stimulus": "antigens-b-t-cells-s3",
+   "options": [
+    "T cells changed their receptors to fit the protein",
+    "The protein was built into many T cells",
+    "The few that fitted divided again and again",
+    "The liver made new T cells for this protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The antigen selects. It does not instruct.",
+    "options": [
+     "A mature T cell keeps the receptor it has.",
+     "The antigen is bound. It does not become part of the cell.",
+     "Right: this is clonal selection.",
+     "T cells mature in the thymus, before they meet the antigen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-12",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the count for a different, unrelated antigen look like over the same week?",
+   "stimulus": "antigens-b-t-cells-s3",
+   "options": [
+    "It would stay about the same",
+    "It would rise just as fast",
+    "It would fall to zero by day 3",
+    "It would rise after day 7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The response is specific: only the clones that fit grow.",
+    "options": [
+     "Right: cells that do not fit are not selected and do not divide.",
+     "Division starts after an antigen has been bound.",
+     "Cells for other antigens are left alone.",
+     "Nothing has selected those cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-13",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an epitope?",
+   "options": [
+    "A cell that swallows microbes and shows pieces",
+    "A protein that holds pieces of antigen for T cells",
+    "An enzyme that cuts and joins receptor genes",
+    "The part of an antigen that a receptor binds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One microbe has many antigens, and one antigen can have many epitopes.",
+    "options": [
+     "That is a phagocyte.",
+     "That is an MHC molecule.",
+     "That is recombinase.",
+     "Right: it is often just a few amino acids or sugars wide."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-14",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two cells.",
+   "why": {
+    "correct": "B for bone marrow, T for thymus."
+   },
+   "specific": {
+    "frame": "B cells mature in the ___. T cells mature in the ___. A T cell receptor binds a piece of antigen that is held by ___.",
+    "slots": {
+     "a": {
+      "label": "B cells",
+      "options": [
+       "bone marrow",
+       "thymus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T cells mature there."
+      }
+     },
+     "b": {
+      "label": "T cells",
+      "options": [
+       "thymus",
+       "bone marrow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T cells start there but leave before they mature."
+      }
+     },
+     "c": {
+      "label": "Held by",
+      "options": [
+       "an MHC molecule",
+       "an antibody"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibodies are released by the B cell line and bind the antigen itself."
+      }
+     }
+    },
+    "model": "B cells mature in the bone marrow and T cells in the thymus. A T cell receptor binds a piece of antigen held by an MHC molecule."
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-15",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 naive T cell in 200,000 fits a certain piece of a virus. A mouse has about 40 million such cells. How many of them fit?",
+   "why": {
+    "correct": "$\\frac{40{,}000{,}000}{200{,}000} = 200$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40000000.0,
+      200000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000000.0,
+        20000
+       ]
+      },
+      "why": "Check the zeros: 200,000 goes into 40 million 200 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-16",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the thymus, a young T cell binds one of the body’s own pieces very strongly. What usually happens to it?",
+   "options": [
+    "It is sent out first, because it binds so well",
+    "It goes through apoptosis",
+    "It turns into a B cell",
+    "It cuts its receptor gene until it fits a virus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong binding to self is a danger sign during training, not a success.",
+    "options": [
+     "It would attack healthy tissue.",
+     "Right: this removes many cells that could attack the body.",
+     "The two lines have separated by then.",
+     "Cells are not steered toward a virus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-17",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about MHC molecules are right? Select all that apply.",
+   "options": [
+    "Class I is found on nearly all cells with a nucleus",
+    "Class I holds whole viruses on the cell surface",
+    "Class II is found on a few kinds of immune cell",
+    "Class II is a kind of antibody"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Class I says what is made inside this cell. Class II says what this cell has swallowed.",
+    "options": [
+     "Right: so nearly any cell can show that it is infected.",
+     "Not right: the groove holds a short piece of protein.",
+     "Right: dendritic cells, macrophages and B cells have it.",
+     "Not right: it stays on the cell and shows pieces of antigen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-18",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child has no working recombinase. What do you expect in the blood?",
+   "options": [
+    "No neutrophils and no macrophages",
+    "B cells that fit many antigens at once",
+    "Neither mature B cells nor mature T cells",
+    "T cells but no B cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One enzyme serves both lines, so both fail together.",
+    "options": [
+     "Their receptors do not need joined gene segments.",
+     "Without joining there is no receptor at all.",
+     "Right: without a receptor, the young cells die. This is one form of severe combined immunodeficiency.",
+     "Both kinds need the same enzyme."
+    ]
+   }
+  }
+ ]
+}
