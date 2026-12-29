@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "residuals-r-squared-s1": {
+   "kind": "quantitative",
+   "title": "Eggs in a warm drawer",
+   "text": "A hatchery keeps 20 duck eggs, each in its own drawer at a set temperature, and counts the days to hatching. The slope of days on temperature is negative.",
+   "invented": true,
+   "table": {
+    "caption": "Regression of days to hatching on temperature (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom"
+    ],
+    "rows": [
+     [
+      "Regression",
+      "160",
+      "1"
+     ],
+     [
+      "Residual",
+      "90",
+      "18"
+     ],
+     [
+      "Total",
+      "250",
+      "19"
+     ]
+    ]
+   }
+  },
+  "residuals-r-squared-s2": {
+   "kind": "quantitative",
+   "title": "A mold on bread",
+   "text": "A student measures the area of one mold spot on each of six slices, a different slice every day. The least-squares line is: area = −7.33 + 5.00 × day, with <i>R</i>² = 0.92.",
+   "invented": true,
+   "table": {
+    "caption": "Area of mold and residuals from the line (invented data for practice)",
+    "cols": [
+     "Day",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Area (cm²)",
+      "1",
+      "2",
+      "5",
+      "10",
+      "17",
+      "26"
+     ],
+     [
+      "Residual",
+      "3.33",
+      "?",
+      "−2.67",
+      "−2.67",
+      "−0.67",
+      "3.33"
+     ]
+    ]
+   }
+  },
+  "residuals-r-squared-s3": {
+   "kind": "quantitative",
+   "title": "Twenty ponds, two odd ones",
+   "text": "Newts are counted in 20 ponds and compared with the area of each pond. Pond P has an average area and an unusually high count. Pond Q is five times larger than any other pond.",
+   "invented": true,
+   "table": {
+    "caption": "The same regression with and without single ponds (invented data for practice)",
+    "cols": [
+     "Ponds used",
+     "Slope (newts per 100 m²)",
+     "<i>R</i>²"
+    ],
+    "rows": [
+     [
+      "All 20",
+      "0.82",
+      "0.71"
+     ],
+     [
+      "Without P",
+      "0.80",
+      "0.76"
+     ],
+     [
+      "Without Q",
+      "0.31",
+      "0.12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-residuals-r-squared-1",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for <i>R</i>², then give its value.",
+   "stimulus": "residuals-r-squared-s1",
+   "why": {
+    "correct": "$R^2 = 1 - \\frac{90}{250} = \\frac{160}{250} = 0.64$."
+   },
+   "setup": {
+    "answer": "1 - 90 / 250",
+    "mistakes": [
+     {
+      "expr": "160 / 90 - 1",
+      "why": "Compare with the total, 250."
+     },
+     {
+      "expr": "1 - 160 / 250",
+      "why": "That is the share that is left over. Subtract the residual part from 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       160,
+       250
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-2",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the correlation between temperature and days?",
+   "stimulus": "residuals-r-squared-s1",
+   "why": {
+    "correct": "$\\sqrt{0.64} = 0.80$. The slope is negative, so $r = -0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "The square root loses the sign. Take it from the slope."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.64,
+        2
+       ]
+      },
+      "why": "Take the square root of <i>R</i>². Do not square it again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-3",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this <i>R</i>² say?",
+   "stimulus": "residuals-r-squared-s1",
+   "options": [
+    "64% of the eggs hatched on the predicted day",
+    "The line gives the right day 64% of the time",
+    "64% of the variation goes along with heat",
+    "Each degree explains 0.64 days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say what varies: “of the variation in days to hatching”.",
+    "options": [
+     "<i>R</i>² is about variation, not about the number of eggs.",
+     "A line is not simply right or wrong for each egg. It leaves residuals.",
+     "Right: the other 36% is scatter around the line.",
+     "That would be a slope. The slope is not in the table."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-4",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days does a typical egg lie from the line? Find the residual standard deviation.",
+   "stimulus": "residuals-r-squared-s1",
+   "why": {
+    "correct": "$s = \\sqrt{\\frac{90}{18}} = \\sqrt{5} = 2.2$ days. Unlike <i>R</i>², this number has units and tells how good a prediction is."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the residual variance. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          90,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "Divide by <i>n</i> − 2 = 18."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-5",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the missing residual, for day 2.",
+   "stimulus": "residuals-r-squared-s2",
+   "why": {
+    "correct": "Predicted: $-7.33 + 5.00 \\times 2 = 2.67$. Residual: $2 - 2.67 = -0.67$ cm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      {
+       "fn": "predict",
+       "args": [
+        [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ],
+        [
+         1,
+         2,
+         5,
+         10,
+         17,
+         26
+        ],
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.67,
+      "why": "Observed minus predicted: the point lies below the line."
+     },
+     {
+      "value": 2.67,
+      "why": "That is the predicted value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-6",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the six residuals show?",
+   "stimulus": "residuals-r-squared-s2",
+   "options": [
+    "The line fits these six slices well, since <i>R</i>² is 0.92",
+    "A curve: positive at the ends, negative in the middle",
+    "A funnel: the residuals grow with time",
+    "An outlier on day 6, which should be checked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the signs in order: + − − − − +. Chance rarely sorts them like that.",
+    "options": [
+     "A high <i>R</i>² can go with the wrong form.",
+     "Right: the points bend, and the line cannot follow.",
+     "The first and the last residual have the same size.",
+     "Day 1 has the same residual. The pattern is smooth."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-7",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best next step?",
+   "stimulus": "residuals-r-squared-s2",
+   "options": [
+    "Report the line, since the slope is significant",
+    "Leave out days 1 and 6, which have the largest residuals",
+    "Collect more slices and keep the straight line",
+    "Fit a form that bends, or transform the area"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the residuals show a curve, change the model and not the data.",
+    "options": [
+     "Significant does not mean that a line is the right form.",
+     "They carry the information on the curve.",
+     "More data would show the same curve more clearly.",
+     "Right: the last topic of this chapter shows how."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-8",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pond is influential for the slope, and how can you tell?",
+   "stimulus": "residuals-r-squared-s3",
+   "options": [
+    "Q, because the slope drops a lot without it",
+    "Q, because its count of newts is unusually high",
+    "P, because it lies far from the line",
+    "P, because <i>R</i>² rises when it is left out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Influence means: the line changes when the point leaves.",
+    "options": [
+     "Right: from 0.82 to 0.31. One pond made more than half of the slope.",
+     "The text says nothing about that. It is its area that is unusual.",
+     "It does, but the slope hardly moves without it.",
+     "A better <i>R</i>² is not a change of the line."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-9",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does pond P hardly change the slope?",
+   "stimulus": "residuals-r-squared-s3",
+   "options": [
+    "It lies exactly on the line",
+    "Its count was checked twice",
+    "Its area is close to the mean area",
+    "A single pond of 20 has no weight"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A seesaw does not tilt if you push in the middle. That is what leverage is about.",
+    "options": [
+     "It lies far above it.",
+     "Checking does not alter the calculation.",
+     "Right: near the middle a point can lift the line, but it cannot tilt it.",
+     "Pond Q is a single pond too."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-10",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the researchers do about pond Q? Select all that apply.",
+   "stimulus": "residuals-r-squared-s3",
+   "options": [
+    "Delete it and report the fit without it as the result",
+    "Check its data, and report the fit with and without it",
+    "Look for more ponds with areas between Q and the others",
+    "Keep it without comment, since <i>R</i>² is higher with it"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Be open about a result that rests on one unit.",
+    "options": [
+     "It is a real pond, unless someone finds an error.",
+     "Right: readers should see how much hangs on one pond.",
+     "Right: they would show whether the trend holds there.",
+     "A high <i>R</i>² that rests on one pond is fragile."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-11",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The correlation between ear length and body length in 70 bats is 0.60. What is <i>R</i>² for the line?",
+   "why": {
+    "correct": "$0.60^2 = 0.36$. So 36% of the variation in one length goes along with the other."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.6,
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is <i>r</i>. Square it."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        0.6
+       ]
+      },
+      "why": "Square <i>r</i>. Do not take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-12",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a residual plot, the points form a narrow band on the left and a wide band on the right. What is the problem?",
+   "options": [
+    "The form is not linear",
+    "The spread is not constant",
+    "The residuals do not add up to 0",
+    "The correlation is too low"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Try the logarithm of <i>y</i>, or a method that allows unequal spread.",
+    "options": [
+     "A curved form would bend the band.",
+     "Right: a funnel. Standard errors from the usual formulas are off.",
+     "They always do for a least-squares line.",
+     "A funnel can go with any correlation."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-13",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two studies fit the same true line with the same scatter. One uses doses from 1 to 3 mg, the other from 1 to 30 mg. Which one gets the higher <i>R</i>²?",
+   "options": [
+    "The study with doses from 1 to 3 mg",
+    "Neither: <i>R</i>² depends just on the scatter",
+    "Neither: the same line gives the same <i>R</i>²",
+    "The study with doses from 1 to 30 mg"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So do not compare <i>R</i>² between studies with different ranges. Compare slopes and <i>s</i>.",
+    "options": [
+     "With little change in dose, the scatter makes up most of the variation.",
+     "It compares the scatter with the total variation, and that depends on the doses.",
+     "The slope is the same, and <i>R</i>² is not.",
+     "Right: more spread in <i>x</i> gives the line more to explain."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-14",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about <i>R</i>² is correct? Select all that apply.",
+   "options": [
+    "A value of 0.90 proves that <i>x</i> causes <i>y</i>",
+    "A value of 0.10 means that the slope is not significant",
+    "A value of 0 means that the least-squares line is flat",
+    "A value of 0.90 shows that a line is the right form"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "<i>R</i>² answers one question: how much smaller is the scatter around the line than around the mean?",
+    "options": [
+     "It measures fit. Causes come from the design.",
+     "With many units a small <i>R</i>² can go with a very small p.",
+     "Right: then the line explains nothing.",
+     "A curve can have a high <i>R</i>² too. Look at the residuals."
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-15",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line for 30 hives has a residual standard deviation of 2.0 kg of honey. Find the residual sum of squares.",
+   "why": {
+    "correct": "$s^2 = \\frac{SS_{residual}}{n - 2}$, so $SS_{residual} = 2.0^2 \\times 28 = 112$ kg²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      28
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "Square <i>s</i> first: 2.0² = 4.0."
+     },
+     {
+      "value": 120,
+      "why": "Multiply by <i>n</i> − 2 = 28, not by <i>n</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-16",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A total sum of squares is 500, and <i>R</i>² is 0.70. A better thermometer cuts the residual sum of squares in half, and the regression sum of squares stays the same. What is <i>R</i>² now?",
+   "why": {
+    "correct": "Before: regression 350, residual 150. After: residual 75, total 425. $R^2 = \\frac{350}{425} = 0.82$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      350,
+      425
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.85,
+      "why": "The total falls too, from 500 to 425."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.7,
+        0.5
+       ]
+      },
+      "why": "<i>R</i>² can never pass 1. Work with the sums of squares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-residuals-r-squared-17",
+   "unit": "linear-regression",
+   "topic": "residuals-r-squared",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the checklist for a fitted line.",
+   "why": {
+    "correct": "Three looks at the same plot: form, spread, single points."
+   },
+   "specific": {
+    "frame": "A curve in the residual plot means that the ___ condition fails. A funnel means that the ___ condition fails. A point with an extreme <i>x</i> value has high ___.",
+    "slots": {
+     "a": {
+      "label": "Curve",
+      "options": [
+       "linear",
+       "normal",
+       "independent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about the shape of the residuals at one place, not about a bend along the line.",
+       "2": "That is judged mainly from the design."
+      }
+     },
+     "b": {
+      "label": "Funnel",
+      "options": [
+       "equal spread",
+       "linear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A funnel can sit around a perfectly straight line."
+      }
+     },
+     "c": {
+      "label": "Extreme <i>x</i>",
+      "options": [
+       "leverage",
+       "correlation",
+       "residual"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>r</i> belongs to the whole data set, not to one point.",
+       "2": "Such a point may lie very close to the line, because it pulls the line toward itself."
+      }
+     }
+    },
+    "model": "A curve in the residual plot means that the linear condition fails. A funnel means that the equal spread condition fails. A point with an extreme <i>x</i> value has high leverage."
+   }
+  }
+ ]
+}
