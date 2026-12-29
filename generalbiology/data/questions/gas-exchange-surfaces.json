@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "gas-exchange-surfaces-s1": {
+   "kind": "quantitative",
+   "title": "Turn the blood around",
+   "text": "A lab keeps a perch gill alive and pumps blood through it. In run 1, blood flows against the water. In run 2, the pump is reversed, so blood and water flow the same way. Oxygen is given as a percent of its value in fresh water.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in water and blood (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Run 1: opposite flow",
+     "Run 2: same direction"
+    ],
+    "rows": [
+     [
+      "Water that enters",
+      "100",
+      "100"
+     ],
+     [
+      "Water that leaves",
+      "25",
+      "58"
+     ],
+     [
+      "Blood that enters",
+      "15",
+      "15"
+     ],
+     [
+      "Blood that leaves",
+      "90",
+      "57"
+     ]
+    ]
+   },
+   "figure": "gas-exchange-surfaces-countercurrent"
+  },
+  "gas-exchange-surfaces-s2": {
+   "kind": "quantitative",
+   "title": "Getting 60 mL of oxygen",
+   "text": "A trout and a mole each use 60 mL of oxygen per hour. The table shows what they breathe and how much of the oxygen in it they take up.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen from water and from air (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Oxygen in 1 liter of its medium (mL)",
+     "Share taken up (%)"
+    ],
+    "rows": [
+     [
+      "Trout in cool water",
+      "8",
+      "75"
+     ],
+     [
+      "Mole in air",
+      "200",
+      "20"
+     ]
+    ]
+   }
+  },
+  "gas-exchange-surfaces-s3": {
+   "kind": "quantitative",
+   "title": "Sealing the openings of a beetle",
+   "text": "A resting beetle has 10 pairs of spiracles. A lab closes some with drops of wax and measures how much oxygen the beetle uses.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use of a resting beetle (invented data for practice)",
+    "cols": [
+     "Pairs left open",
+     "Oxygen use (mL per hour)"
+    ],
+    "rows": [
+     [
+      "10",
+      "2.0"
+     ],
+     [
+      "6",
+      "2.0"
+     ],
+     [
+      "3",
+      "1.5"
+     ],
+     [
+      "1",
+      "0.6"
+     ],
+     [
+      "0",
+      "0.1"
+     ]
+    ]
+   },
+   "figure": "gas-exchange-surfaces-insect"
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-gas-exchange-surfaces-1",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the oxygen in the water does the gill take up in run 1?",
+   "stimulus": "gas-exchange-surfaces-s1",
+   "why": {
+    "correct": "The water enters with 100 and leaves with 25, so 75% was taken up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the part that stays in the water."
+     },
+     {
+      "value": 90,
+      "why": "That is the oxygen level of the blood that leaves, not the share taken from the water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-2",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much oxygen does run 1 take from each liter of water as run 2?",
+   "stimulus": "gas-exchange-surfaces-s1",
+   "why": {
+    "correct": "Run 1 takes 75 and run 2 takes $100 - 58 = 42$. $\\frac{75}{42} = 1.79$, close to 1.8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        25
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        58
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        57
+       ]
+      },
+      "why": "You compared the blood that leaves. Compare what the water loses."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58,
+        25
+       ]
+      },
+      "why": "You compared what is left in the water. Compare what is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-3",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In run 1, blood leaves with 90, although the water that leaves has just 25. How is this possible?",
+   "stimulus": "gas-exchange-surfaces-s1",
+   "options": [
+    "The gill pumps oxygen into the blood with ATP",
+    "Blood takes up oxygen faster than water can lose it",
+    "Blood leaves at the end where fresh water enters",
+    "The water warms up as it passes, so it gives off more"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare neighbors, not the two ends. At each point the water beside the blood has a bit more oxygen.",
+    "options": [
+     "Oxygen crosses a gill by diffusion. No pump is involved.",
+     "What the blood gains comes from the water, at the same rate.",
+     "Right: there the water still has 100, so diffusion into the blood goes on.",
+     "Temperature was not changed, and it would act in both runs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-4",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gill in run 2 is made twice as long. What happens to the oxygen level of the blood that leaves?",
+   "stimulus": "gas-exchange-surfaces-s1",
+   "options": [
+    "It stays near 57",
+    "It doubles to 114",
+    "It rises to 90, as in run 1",
+    "It falls to 15"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With flow in the same direction, both fluids stop at a common level, however long the gill.",
+    "options": [
+     "Right: water and blood have almost the same level already, so nothing more moves.",
+     "Blood cannot end up higher than the water that supplies it.",
+     "That needs a difference along the whole way. Here the difference is gone.",
+     "Blood does not lose oxygen to water that has the same level or more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-5",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the number of liters of water that the trout must pass over its gills per hour.",
+   "stimulus": "gas-exchange-surfaces-s2",
+   "why": {
+    "correct": "From each liter the trout gets $8 \\times 0.75 = 6$ mL. $\\frac{60}{6} = 10$ liters per hour."
+   },
+   "setup": {
+    "answer": "60/(8*0.75)",
+    "mistakes": [
+     {
+      "expr": "60/(8*75)",
+      "why": "75% is 0.75 as a decimal. The trout cannot take 75 times the oxygen in a liter."
+     },
+     {
+      "expr": "60*8*0.75",
+      "why": "You multiplied by the oxygen per liter. Divide the need by what one liter gives."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       {
+        "fn": "mul",
+        "args": [
+         8,
+         0.75
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-6",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters of air must the mole breathe to get its 60 mL?",
+   "stimulus": "gas-exchange-surfaces-s2",
+   "why": {
+    "correct": "From each liter it gets $200 \\times 0.20 = 40$ mL. $\\frac{60}{40} = 1.5$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That assumes all the oxygen is used. The mole takes up 20%."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        20
+       ]
+      },
+      "why": "You divided by the percent. First find the mL gained per liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-7",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water is also about 800 times as dense as air. What does all this mean for fish?",
+   "stimulus": "gas-exchange-surfaces-s2",
+   "options": [
+    "Fish use more oxygen than mammals of the same size",
+    "Moving water takes much of their energy",
+    "Fish breathe less often in warm water",
+    "Fish need the same volume of water as mammals need of air"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Little oxygen in a heavy fluid: take a one-way path and get as much as you can from it.",
+    "options": [
+     "They use less. Here both were set to the same use.",
+     "Right: stopping and turning a heavy fluid at each breath would be costly.",
+     "Warm water holds less oxygen, so they have to breathe more.",
+     "The trout needs 10 liters where the mole needs 1.5."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-8",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does oxygen use fall when 9 of the 10 pairs are closed?",
+   "stimulus": "gas-exchange-surfaces-s3",
+   "why": {
+    "correct": "With 1 pair open, use falls from 2.0 to 0.6 mL per hour: $\\frac{1.4}{2.0} = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2,
+        0.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the share that remains. The question asks for the fall."
+     },
+     {
+      "value": 90,
+      "why": "That is the share of closed openings. Use the column for oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-9",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with 6 open pairs suggest?",
+   "stimulus": "gas-exchange-surfaces-s3",
+   "options": [
+    "Four of the pairs lead to no tubes",
+    "Wax does not really close spiracles",
+    "The beetle takes up its oxygen mostly through its thin legs",
+    "It has more openings than it needs at rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A system built for flight has spare capacity at rest.",
+    "options": [
+     "The data cannot show this. A simpler reading fits.",
+     "With all pairs waxed, oxygen use almost stops. So wax works.",
+     "Then sealing all the spiracles would change little.",
+     "Right: six pairs still supply the full resting use."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-10",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The beetle’s hemolymph is replaced by a salt solution. For the first hours, oxygen use hardly changes. Why?",
+   "stimulus": "gas-exchange-surfaces-s3",
+   "options": [
+    "Air tubes bring oxygen to the cells",
+    "Salt solution carries more oxygen than hemolymph does",
+    "Insect cells switch to fermentation at once",
+    "The heart makes new hemolymph within minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why insects can be so active with an open circulatory system.",
+    "options": [
+     "Right: in most insects the hemolymph has little to do with oxygen.",
+     "Salt water carries very little oxygen.",
+     "Then oxygen use would fall.",
+     "A heart pumps. It does not make the fluid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-11",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A healthy pair of lungs has about 480 million alveoli with 0.20 mm² of surface each. In a lung disease, walls between alveoli break down: 150 million larger sacs of 0.36 mm² remain. What percent of the surface is left?",
+   "why": {
+    "correct": "Healthy: $480 \\times 0.20 = 96$ million mm², which is 96 m². Diseased: $150 \\times 0.36 = 54$ m². $\\frac{54}{96} = 0.56$, or 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        0.36
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        480,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        480
+       ]
+      },
+      "why": "That compares the number of sacs. The remaining sacs are larger, so multiply by the area."
+     },
+     {
+      "value": 180,
+      "why": "That compares single sacs. Multiply by how many there are."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-12",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do gills, tracheae, lungs and the skin of a frog have in common?",
+   "options": [
+    "They are hollow and filled with air",
+    "They are thin, moist and large in area",
+    "They use ATP to pump oxygen inward",
+    "They pass oxygen on to blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fast diffusion: large area, thin barrier, large difference.",
+    "options": [
+     "Gills are covered with water.",
+     "Right: this is what fast diffusion needs.",
+     "Oxygen moves by diffusion in each of them.",
+     "Insect tracheae lead straight to the cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-13",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Oxygen makes up 21% of the air. On a mountain the air pressure is 500 mmHg. What is the partial pressure of oxygen there, in mmHg?",
+   "why": {
+    "correct": "$0.21 \\times 500 = 105$ mmHg. At sea level it is $0.21 \\times 760 = 160$ mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.21,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.21,
+        760
+       ]
+      },
+      "why": "That is the value at sea level. Use the pressure on the mountain."
+     },
+     {
+      "value": 21,
+      "why": "That is the percent. Take 21% of the pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-14",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On that mountain, a climber is short of breath. Why?",
+   "options": [
+    "The air holds less than 21% oxygen up there",
+    "Cold air stops in the windpipe and does not reach the alveoli",
+    "A smaller difference in partial pressure slows diffusion",
+    "Carbon dioxide from the air fills the alveoli"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same share, lower pressure, smaller difference.",
+    "options": [
+     "The share stays 21%. The total pressure is lower.",
+     "Air is warmed on its way in and does reach them.",
+     "Right: a lower partial pressure in the alveoli means a smaller push into the blood.",
+     "Air holds very little carbon dioxide at any height, and the body makes its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-15",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trout is lifted out of the water. The air holds far more oxygen than the stream, and still the fish suffocates. Which facts explain this? Select all that apply.",
+   "options": [
+    "Its gill lamellae stick together without water",
+    "Oxygen from air does not diffuse into a wet surface",
+    "Its blood flows backward in air",
+    "Its gills dry out, and oxygen crosses a moist surface"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A respiratory surface needs both area and moisture. Lungs keep both by lying inside the body.",
+    "options": [
+     "Right: the surface collapses to a small part of what it was.",
+     "Not right: that is what happens in a lung.",
+     "Not right: the heart still pumps the same way.",
+     "Right: gases must dissolve before they cross the cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-16",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would raise the rate at which oxygen diffuses into the blood in a lung? Select all that apply.",
+   "options": [
+    "Fluid that collects in the alveoli",
+    "Blood that arrives with less oxygen",
+    "Scars that thicken the alveolar wall",
+    "Alveoli that join into fewer, larger sacs"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Rate rises with area and difference, and falls with thickness.",
+    "options": [
+     "Not right: the way for diffusion gets longer.",
+     "Right: the difference between air and blood is larger.",
+     "Not right: a thicker barrier slows diffusion.",
+     "Not right: the total area gets smaller."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gas-exchange-surfaces-17",
+   "unit": "circulation-gas-exchange",
+   "topic": "gas-exchange-surfaces",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Trace a breath of air into a mouse.",
+   "why": {
+    "correct": "All the branches together make up a tree with a huge number of tips."
+   },
+   "specific": {
+    "frame": "Air passes the trachea and enters a ___. It reaches the ___, where the gases are exchanged. Oxygen crosses into the blood by ___.",
+    "slots": {
+     "a": {
+      "label": "First branch",
+      "options": [
+       "bronchus",
+       "spiracle",
+       "capillary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Spiracles are openings in the body wall of insects.",
+       "2": "Capillaries carry blood, not air."
+      }
+     },
+     "b": {
+      "label": "Exchange site",
+      "options": [
+       "alveoli",
+       "bronchioles",
+       "lamellae"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their walls are too thick for much exchange. They lead the air further.",
+       "2": "Lamellae are the plates on a fish gill."
+      }
+     },
+     "c": {
+      "label": "Process",
+      "options": [
+       "diffusion",
+       "active transport"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No pump moves oxygen. It follows its partial pressure."
+      }
+     }
+    },
+    "model": "Trachea, bronchus, bronchioles, alveoli; there oxygen diffuses into the blood."
+   }
+  }
+ ]
+}
