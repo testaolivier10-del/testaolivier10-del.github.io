@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "graft-versus-host-s1": {
+   "kind": "quantitative",
+   "title": "Who can attack whom?",
+   "text": "F<sub>1</sub> mice carry MHC types k and d. Their own marrow is destroyed by radiation, and they get marrow from a parent strain, K, or from other F<sub>1</sub> mice. Some marrow has its T cells removed first.",
+   "invented": true,
+   "table": {
+    "caption": "Marrow transplants in mice (invented data for practice)",
+    "cols": [
+     "Group",
+     "Marrow from",
+     "T cells in the marrow",
+     "Alive after 60 days (%)",
+     "Skin and gut damage"
+    ],
+    "rows": [
+     [
+      "1",
+      "F<sub>1</sub>",
+      "yes",
+      "95",
+      "none"
+     ],
+     [
+      "2",
+      "K",
+      "yes",
+      "10",
+      "severe"
+     ],
+     [
+      "3",
+      "K",
+      "removed",
+      "90",
+      "none"
+     ],
+     [
+      "4",
+      "no marrow",
+      "",
+      "0",
+      "none seen; no blood cells by day 14"
+     ]
+    ]
+   }
+  },
+  "graft-versus-host-s2": {
+   "kind": "quantitative",
+   "title": "Leukemia: too much and too little attack",
+   "text": "Three groups of patients with the same kind of leukemia got a stem cell transplant. The table shows what happened within three years.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of donor (invented data for practice)",
+    "cols": [
+     "Donor",
+     "Severe graft-versus-host disease (%)",
+     "Leukemia came back (%)"
+    ],
+    "rows": [
+     [
+      "sibling, HLA matched, T cells left in",
+      "24",
+      "18"
+     ],
+     [
+      "sibling, HLA matched, T cells removed",
+      "6",
+      "41"
+     ],
+     [
+      "identical twin",
+      "0",
+      "45"
+     ]
+    ]
+   }
+  },
+  "graft-versus-host-s3": {
+   "kind": "quantitative",
+   "title": "A trial of prevention",
+   "text": "About 430 people with blood cancers got stem cells from closely matched donors. Half got the usual two drugs to prevent graft-versus-host disease. The other half got three drugs, one of them cyclophosphamide, which kills dividing cells. It was given a few days after the transplant.",
+   "source": "Phase 3 trial of the Blood and Marrow Transplant Clinical Trials Network, N Engl J Med 2023, as summarized by the National Cancer Institute",
+   "table": {
+    "caption": "Results after one year",
+    "cols": [
+     "Group",
+     "Alive after one year without severe graft-versus-host disease and without relapse (%)"
+    ],
+    "rows": [
+     [
+      "two drugs (tacrolimus, methotrexate)",
+      "35"
+     ],
+     [
+      "three drugs (cyclophosphamide, tacrolimus, mycophenolate)",
+      "53"
+     ]
+    ]
+   }
+  },
+  "graft-versus-host-s4": {
+   "kind": "quantitative",
+   "title": "Whose cells are these?",
+   "text": "A woman got stem cells from her brother because of leukemia. The lab uses DNA differences to work out which share of each kind of cell comes from him.",
+   "invented": true,
+   "table": {
+    "caption": "Donor cells after a transplant (invented data for practice)",
+    "cols": [
+     "Day",
+     "Neutrophils per µL",
+     "Neutrophils from the donor (%)",
+     "T cells per µL",
+     "T cells from the donor (%)"
+    ],
+    "rows": [
+     [
+      "14",
+      "90",
+      "40",
+      "10",
+      "35"
+     ],
+     [
+      "30",
+      "2,900",
+      "99",
+      "60",
+      "82"
+     ],
+     [
+      "100",
+      "3,400",
+      "100",
+      "210",
+      "96"
+     ],
+     [
+      "365",
+      "3,800",
+      "100",
+      "780",
+      "99"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-graft-versus-host-1",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In graft-versus-host disease, which cells attack which tissue?",
+   "options": [
+    "T cells of the recipient attack cells of the donor",
+    "T cells of the donor attack tissues of the recipient",
+    "Leukemia cells attack the T cells that came with the graft",
+    "Antibodies of the recipient attack vessels of the graft"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the name from left to right: the graft against the host.",
+    "options": [
+     "That is rejection, the opposite direction.",
+     "Right: the graft contains an immune system of its own.",
+     "Leukemia cells are targets here, not attackers.",
+     "This is what happens in hyperacute rejection of an organ."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-2",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group shows graft-versus-host disease?",
+   "stimulus": "graft-versus-host-s1",
+   "options": [
+    "Group 4",
+    "Group 2",
+    "Group 1",
+    "Group 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The comparison of groups 2 and 3 shows that T cells cause the damage.",
+    "options": [
+     "These mice die because they have no marrow at all.",
+     "Right: T cells of strain K meet type d on all tissues of the mouse and attack.",
+     "Donor and recipient are genetically alike here.",
+     "The same marrow without T cells does no harm."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-3",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the F<sub>1</sub> mice not simply reject the marrow of strain K?",
+   "stimulus": "graft-versus-host-s1",
+   "options": [
+    "It carries nothing that is foreign to them",
+    "F<sub>1</sub> mice have T cells that attack type d alone",
+    "Marrow cells have no MHC molecules, so T cells ignore them",
+    "Marrow cells are given into a vein, where T cells do not go"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acceptance has a direction, and so does attack. Here one side is blind and the other is not.",
+    "options": [
+     "Right: K cells carry k alone, and the F<sub>1</sub> mouse makes k itself. Radiation has also weakened its own T cells.",
+     "T cells against their own type d were removed in the thymus.",
+     "Marrow cells carry MHC class I.",
+     "T cells travel through the blood day and night."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-4",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict what happens if marrow with T cells is taken from F<sub>1</sub> mice and given to irradiated mice of strain K.",
+   "stimulus": "graft-versus-host-s1",
+   "options": [
+    "No attack on the recipient, since K carries nothing new",
+    "Severe attack on the recipient, since marrow with T cells tends to do this",
+    "Severe attack on the recipient, as in group 2 of the table",
+    "No blood cells will form, since the MHC types are not equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what the recipient carries that the donor lacks. For rejection, ask the reverse.",
+    "options": [
+     "Right: type k is self for the F<sub>1</sub> donor. Any recipient T cells that survive could reject the marrow because of type d.",
+     "Group 1 had T cells and no damage.",
+     "There the donor T cells met type d, which they did not know. Here they meet k.",
+     "Stem cells can settle across MHC differences when rejection is held back."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-5",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conditions for graft-versus-host disease follow from this experiment? Select all that apply.",
+   "stimulus": "graft-versus-host-s1",
+   "options": [
+    "The recipient must carry something that the donor lacks",
+    "The recipient has to have an infection",
+    "The recipient has to be of a different species",
+    "The graft must contain T cells"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Rupert Billingham named a third condition in 1966: the recipient must be unable to reject the graft.",
+    "options": [
+     "F<sub>1</sub> marrow in F<sub>1</sub> mice did no harm.",
+     "None of the groups was infected on purpose.",
+     "All were mice.",
+     "Without them there was no disease."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-6",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results suggest about T cells of the donor?",
+   "stimulus": "graft-versus-host-s2",
+   "options": [
+    "They harm the patient and hold back leukemia",
+    "They harm the patient and make the leukemia grow",
+    "They have no effect on the leukemia",
+    "They protect the skin and gut of the patient"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The second effect is called graft-versus-leukemia.",
+    "options": [
+     "Right: with them there is more disease of skin and gut, and fewer relapses.",
+     "Relapse is lowest in the group with T cells.",
+     "Relapse is 18% with T cells and 41% without them.",
+     "Severe disease is most common when they are left in."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-7",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does an identical twin give so little protection against relapse?",
+   "stimulus": "graft-versus-host-s2",
+   "options": [
+    "Their T cells are weaker than the T cells of other people",
+    "Their stem cells turn into leukemia cells more often",
+    "Their stem cells do not settle in the marrow",
+    "Their T cells see little that is foreign on leukemia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The perfect match for a kidney is not the perfect donor for a leukemia patient.",
+    "options": [
+     "They work normally against infections.",
+     "Relapse comes from leukemia cells that survived the treatment.",
+     "They settle very well, since nothing is foreign.",
+     "Right: without minor antigens that differ, there is no strong attack, whether on skin or on leukemia."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-8",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 300 patients with a matched sibling donor and T cells left in, how many more were free of relapse than in a group of 300 with T cells removed?",
+   "stimulus": "graft-versus-host-s2",
+   "why": {
+    "correct": "Relapse: $300 \\times 0.18 = 54$ against $300 \\times 0.41 = 123$. The difference is 69 patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      {
+       "fn": "sub",
+       "args": [
+        0.41,
+        0.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "patients",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the difference in percentage points. Take 23% of 300 patients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-9",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyclophosphamide is given on days 3 and 4 after the stem cells. Why does it hit the harmful T cells more than others?",
+   "stimulus": "graft-versus-host-s3",
+   "options": [
+    "T cells that met foreign antigen are dividing then",
+    "The other T cells have not yet left the marrow",
+    "The drug binds to the foreign HLA on the harmful T cells",
+    "Harmful T cells are the ones that carry CD4 and lack CD8"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Timing turns a blunt drug into a selective one. Stem cells also carry an enzyme that breaks the drug down.",
+    "options": [
+     "Right: resting T cells and the stem cells are mostly spared.",
+     "Mature T cells were in the graft and are already in the blood.",
+     "It is a small molecule that damages DNA. It does not read HLA.",
+     "T cells with CD4 and with CD8 can both do harm."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-10",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many patients must be treated with the three drugs instead of two for one more to reach the good outcome after a year?",
+   "stimulus": "graft-versus-host-s3",
+   "why": {
+    "correct": "The gain is $0.53 - 0.35 = 0.18$. $\\frac{1}{0.18} = 5.6$, so about 6 patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.53,
+        0.35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the gain in percentage points. Take 1 divided by 0.18."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-11",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Overall survival did not differ between the groups after a median of one year. What can you say?",
+   "stimulus": "graft-versus-host-s3",
+   "options": [
+    "The three drugs lower the number of deaths, since 53% is more than 35%",
+    "The three drugs do not work, since survival is what counts",
+    "Severe disease or relapse fell, and longer follow-up is needed",
+    "The two groups had the same amount of severe disease"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always ask what exactly was counted.",
+    "options": [
+     "The 53% is not survival alone.",
+     "Fewer serious complications also count, and one year is short.",
+     "Right: the measure in the table combines several outcomes. An effect on survival may show later or not at all.",
+     "The combined measure differed by 18 points."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-12",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By which day has engraftment of neutrophils taken place?",
+   "stimulus": "graft-versus-host-s4",
+   "options": [
+    "Day 365",
+    "Day 30",
+    "Day 100",
+    "Day 14"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Centers usually count engraftment from the first of three days in a row with at least 500 neutrophils per µL.",
+    "options": [
+     "By then T cells are recovering as well, but neutrophils came much sooner.",
+     "Right: 2,900 per µL, nearly all from the donor.",
+     "The neutrophils were back well before that.",
+     "There are 90 per µL, and less than half come from the donor."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-13",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many T cells per µL come from the donor on day 100?",
+   "stimulus": "graft-versus-host-s4",
+   "why": {
+    "correct": "$210 \\times 0.96 = 202$ per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      210,
+      [
+       96
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "per µL",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the percentage. Multiply it by the number of T cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-14",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 100 her neutrophils are normal. Which infections still worry her doctors most?",
+   "stimulus": "graft-versus-host-s4",
+   "options": [
+    "No infections, since the new immune system is complete",
+    "Those that T cells hold in check, such as old herpesviruses",
+    "Those that neutrophils hold in check, such as skin bacteria",
+    "Those that her brother had before he gave the cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Different cells return at different speeds.",
+    "options": [
+     "T cells need about a year or longer to recover.",
+     "Right: 210 T cells per µL is few, and old viruses can wake up.",
+     "Her neutrophils are back in number.",
+     "His past infections leave memory cells, which help rather than harm."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-15",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has three brothers and sisters with the same parents. What is the chance that at least one is HLA identical? Give a percentage.",
+   "why": {
+    "correct": "Each fails to match with a chance of $\\frac{3}{4}$. $1 - \\left(\\frac{3}{4}\\right)^3 = 1 - 0.42 = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "siblingMatch",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "You added three times 25%. With four siblings that would give 100%, which cannot be right."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.75,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that none matches."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-16",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a stem cell transplant from a donor in order.",
+   "options": [
+    "The patient gets a conditioning regimen",
+    "Stem cells of the donor run into a vein",
+    "The cells find their way to the marrow",
+    "Neutrophils of the donor appear in the blood",
+    "New T cells from the thymus slowly fill the gaps"
+   ],
+   "why": {
+    "correct": "The danger of infection is greatest before new neutrophils appear. T cells need a year or more."
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-17",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are more HLA genes compared, and more exactly, for stem cells than for a kidney?",
+   "options": [
+    "Attack can go both ways and reach each organ",
+    "Stem cells carry more HLA genes than kidney cells do",
+    "A kidney can grow new HLA molecules that suit the patient",
+    "Stem cells have to share the blood group of the patient"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For unrelated donors, HLA-A, B, C and DRB1 are matched at the level of the exact protein: 8 of 8 is the goal, and many centers add DQ.",
+    "options": [
+     "Right: a mismatch can lead to rejection or to graft-versus-host disease.",
+     "The genes are the same in all cells with a nucleus.",
+     "HLA types of a graft do not change.",
+     "They do not. The blood group of the patient changes to that of the donor."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-versus-host-18",
+   "unit": "transplant-immunology",
+   "topic": "graft-versus-host",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man of blood group A gets stem cells from a sister of group O. All goes well. Which statement is true a year later? Select all that apply.",
+   "options": [
+    "His liver cells carry two X chromosomes",
+    "His skin cells carry the DNA of his sister",
+    "His red blood cells are group O",
+    "His children will inherit the genes of his sister"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A transplant changes the blood and immune system. The rest of the body stays.",
+    "options": [
+     "Liver cells do not come from blood stem cells.",
+     "Skin does not come from blood stem cells.",
+     "They come from the marrow, which is now that of his sister.",
+     "Germ cells are not replaced."
+    ]
+   }
+  }
+ ]
+}
