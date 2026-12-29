@@ -13,7 +13,7 @@
     ],
     "rows": [
      [
-      "Sand",
+      "Coarse sand",
       "0.25"
      ],
      [
@@ -93,7 +93,7 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "Which list has the soil particles in order from largest to smallest?",
+   "q": "You rub three pure samples between wet fingers. The first feels gritty, the second is smooth like flour, and the third is sticky. Which particles are they, in that order?",
    "options": [
     "Clay, silt, sand",
     "Silt, sand, clay",
@@ -102,12 +102,12 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "Sand is 0.05 to 2 mm across, silt 0.002 to 0.05 mm, and clay below 0.002 mm (U.S. system).",
+    "correct": "Size makes the difference. Sand is 0.05 to 2 mm across, silt 0.002 to 0.05 mm, and clay below 0.002 mm (U.S. system).",
     "options": [
-     "That is from smallest to largest.",
-     "Sand is larger than silt.",
-     "Right: sand grains can be seen and felt, and clay particles are too small for an ordinary microscope to show well.",
-     "Clay is smaller than silt."
+     "Clay is the sticky one, and sand is the gritty one.",
+     "Silt is too fine to feel gritty.",
+     "Right: they go from the largest particles to the smallest.",
+     "Clay is sticky when wet, and silt feels like flour."
     ]
    }
   },
@@ -192,10 +192,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "How many days would a sand supply the same meadow with the same roots?",
+   "q": "How many days would a coarse sand supply the same meadow with the same roots?",
    "stimulus": "soil-ecology-s1",
    "why": {
-    "correct": "$0.25 \\times 3.0 = 0.75$ inch, and $\\frac{0.75}{0.30} = 2.5$ days. The same dry spell that a silt loam bridges is a drought on sand."
+    "correct": "$0.25 \\times 3.0 = 0.75$ inch, and $\\frac{0.75}{0.30} = 2.5$ days. The same dry spell that a silt loam bridges is a drought on coarse sand."
    },
    "numeric": {
     "from": {
@@ -528,16 +528,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Soil is shaken with water in a jar and left to settle. After two days there are 4.5 cm of sand at the bottom, 3.5 cm of silt above it and 2.0 cm of clay on top. What percent of the soil is clay?",
+   "q": "Soil is shaken with water in a jar and left to settle. After two days there are 3.6 cm of sand at the bottom, 4.2 cm of silt above it and 4.2 cm of clay on top. What percent of the soil is clay?",
    "why": {
-    "correct": "The layers add to 10.0 cm. $\\frac{2.0}{10.0} = 20\\%$ clay. With 45% sand and 35% silt this is a loam."
+    "correct": "The layers add to 12.0 cm. $\\frac{4.2}{12.0} = 35\\%$ clay. With 30% sand and 35% silt this is a clay loam."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      2,
-      10
+      4.2,
+      12
      ]
     },
     "prob": false,
@@ -548,11 +548,11 @@
       "from": {
        "fn": "pct",
        "args": [
-        2,
-        8
+        4.2,
+        7.8
        ]
       },
-      "why": "You left the clay out of the total. Divide by all three layers, 10.0 cm."
+      "why": "You left the clay out of the total. Divide by all three layers, 12.0 cm."
      }
     ]
    }
@@ -644,7 +644,7 @@
     "correct": "In the U.S. system these are Oxisols, Mollisols and Histosols."
    },
    "specific": {
-    "frame": "Under old rainy tropical forest, soils are ___. Under dry-summer grassland, soils are ___. Where water stands all year, soils are ___.",
+    "frame": "Under old rainy tropical forest, soils are ___. Under prairie grassland, soils are ___. Where water stands all year, soils are ___.",
     "slots": {
      "a": {
       "label": "Wet tropics",
@@ -680,7 +680,7 @@
       }
      }
     },
-    "model": "Under old rainy tropical forest, soils are deep, red and poor in nutrients. Under grassland they are dark and fertile. Where water stands all year, they are full of partly rotted plants, as in peat."
+    "model": "Under old rainy tropical forest, soils are deep, red and poor in nutrients. Under prairie grassland they are dark and fertile. Where water stands all year, they are full of partly rotted plants, as in peat."
    }
   }
  ]

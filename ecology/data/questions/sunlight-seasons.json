@@ -105,21 +105,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "What causes the seasons on Earth?",
+   "q": "What stays the same while Earth travels around the sun, and so gives us seasons?",
    "options": [
-    "Earth is closer to the sun in summer",
-    "The sun gives off more energy in summer",
-    "Earth's axis is tilted",
-    "Clouds block more of the light in winter"
+    "Its distance from the sun",
+    "The number of daylight hours",
+    "The direction in which its axis leans",
+    "The height of the noon sun"
    ],
    "correct": 2,
    "why": {
-    "correct": "If distance were the cause, both halves of Earth would have summer at the same time.",
+    "correct": "The axis always leans the same way. So in June the north leans toward the sun, and in December the south does.",
     "options": [
-     "Earth is closest in early January, in the northern winter.",
-     "The sun's output is nearly steady through the year.",
-     "Right: each half leans toward the sun for part of the year and away for the other part.",
-     "Clouds matter from day to day. They do not set the seasons."
+     "It changes by a few percent. Earth is closest in early January, in the northern winter.",
+     "That changes with the seasons everywhere except at the equator.",
+     "Right: because the lean does not turn with the orbit, each half leans toward the sun for part of the year.",
+     "It rises and falls over the year. That is a result of the lean."
     ]
    }
   },
@@ -460,20 +460,20 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Sunlight of 400 W/m² falls on fresh snow with an albedo of 0.85. How many watts per square meter does the snow absorb?",
+   "q": "Shrubs spread over pale desert sand and lower the albedo of the ground from 0.40 to 0.22. Sunlight of 500 W/m² falls on it. How many more watts per square meter does the ground absorb than before?",
    "why": {
-    "correct": "The snow reflects 85% and absorbs 15%: $400 \\times 0.15 = 60$ W/m²."
+    "correct": "Before, it absorbed $500 \\times 0.60 = 300$ W/m². Now it absorbs $500 \\times 0.78 = 390$ W/m². That is 90 W/m² more."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      400,
+      500,
       {
        "fn": "sub",
        "args": [
-        1,
-        0.85
+        0.4,
+        0.22
        ]
       }
      ]
@@ -487,11 +487,21 @@
       "from": {
        "fn": "mul",
        "args": [
-        400,
-        0.85
+        500,
+        0.78
        ]
       },
-      "why": "That is the reflected part. The question asks for what is absorbed."
+      "why": "That is all the light absorbed now. Take off what the bare sand absorbed, 300 W/m²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.22
+       ]
+      },
+      "why": "That is the light reflected now. The question asks for the change in what is absorbed."
      }
     ]
    }
