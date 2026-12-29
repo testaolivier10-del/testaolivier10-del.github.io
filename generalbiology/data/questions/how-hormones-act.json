@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "how-hormones-act-s1": {
+   "kind": "quantitative",
+   "title": "Two hormones on a dish of liver cells",
+   "text": "Cells get hormone P or hormone Q. The response is measured in percent of the largest possible one. In a second run, a drug blocks transcription.",
+   "invented": true,
+   "table": {
+    "caption": "Response of the cells (%) (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "After 2 minutes",
+     "After 6 hours",
+     "After 6 hours, transcription blocked"
+    ],
+    "rows": [
+     [
+      "P, added once",
+      "90",
+      "5",
+      "5"
+     ],
+     [
+      "Q, added once",
+      "0",
+      "85",
+      "2"
+     ]
+    ]
+   }
+  },
+  "how-hormones-act-s2": {
+   "kind": "quantitative",
+   "title": "How long does a hormone last?",
+   "text": "After a gland stops releasing them, two hormones disappear from the blood. The half-life is the time in which half of the hormone is lost.",
+   "invented": true,
+   "table": {
+    "caption": "Loss from the blood (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "Kind",
+     "Level at the start (units)",
+     "Half-life"
+    ],
+    "rows": [
+     [
+      "R",
+      "small peptide",
+      "80",
+      "5 minutes"
+     ],
+     [
+      "S",
+      "steroid, mostly bound to carrier proteins",
+      "80",
+      "90 minutes"
+     ]
+    ]
+   }
+  },
+  "how-hormones-act-s3": {
+   "kind": "quantitative",
+   "title": "A tadpole loses its tail",
+   "text": "Tadpoles of one age are kept with different amounts of a hormone from a gland in the neck. The same hormone makes a tadpole turn into a frog.",
+   "invented": true,
+   "table": {
+    "caption": "One hormone, two responses (invented data for practice)",
+    "cols": [
+     "Hormone in the water (units)",
+     "Tail after 10 days (mm)",
+     "Hind legs after 10 days (mm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "30",
+      "3"
+     ],
+     [
+      "1",
+      "18",
+      "8"
+     ],
+     [
+      "5",
+      "6",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-how-hormones-act-1",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which hormone is more likely a steroid, and why?",
+   "stimulus": "how-hormones-act-s1",
+   "options": [
+    "P, because its effect is stronger at first",
+    "P, because its effect fades",
+    "Q, because it acts slowly and needs transcription",
+    "Q, because it does nothing to the cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "New proteins take time. Switching enzymes that are already there does not.",
+    "options": [
+     "Strength does not tell the class. Speed and the need for new RNA do.",
+     "Quick fading fits a water-soluble hormone.",
+     "Right: steroids bind receptors inside the cell that switch genes.",
+     "It reaches 85% after 6 hours."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-2",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the receptor for hormone P most likely found?",
+   "stimulus": "how-hormones-act-s1",
+   "options": [
+    "In the nucleus, bound to DNA",
+    "In the plasma membrane",
+    "In the blood, on a carrier protein",
+    "In the mitochondria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "P probably cannot cross the membrane at all.",
+    "options": [
+     "Then the response would need transcription and more time.",
+     "Right: an effect within 2 minutes fits a receptor on the surface and messengers inside.",
+     "Carriers move hormones that dissolve poorly. They are not receptors.",
+     "Surface signals of this kind start at the membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-3",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation removes the receptor for Q. The cells still get Q. What does the table look like for them?",
+   "stimulus": "how-hormones-act-s1",
+   "options": [
+    "Q acts faster, since nothing slows it down",
+    "Q acts on the receptor for P",
+    "Both hormones stop working",
+    "P acts as before, and Q has no effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A hormone is a message. Without a reader, nothing happens.",
+    "options": [
+     "Without a receptor there is no action.",
+     "Receptors fit their own hormone.",
+     "The receptor for P is untouched.",
+     "Right: Q still enters the cells, but nothing reads it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-4",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent of the maximum does blocking transcription lower the response to Q after 6 hours?",
+   "stimulus": "how-hormones-act-s1",
+   "why": {
+    "correct": "$85 - 2 = 83$. Nearly the whole response depends on new RNA. For P the drug changes nothing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      85,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the result for P. Compare 85 with 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-5",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many units of R are left after 20 minutes?",
+   "stimulus": "how-hormones-act-s2",
+   "why": {
+    "correct": "20 minutes are 4 half-lives: 80, 40, 20, 10, 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      80,
+      5,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is after 2 half-lives, or 10 minutes."
+     },
+     {
+      "value": 0,
+      "why": "Each half-life halves what is there. It does not remove a fixed amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-6",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many hours has S fallen to 10 units?",
+   "stimulus": "how-hormones-act-s2",
+   "why": {
+    "correct": "80, 40, 20, 10: 3 half-lives of 90 minutes are 270 minutes, or 4.5 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        90,
+        3
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "That is in minutes. Divide by 60."
+     },
+     {
+      "value": 12,
+      "why": "You divided 90 by 7.5. Count the halvings instead: there are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-7",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which one is the better choice for a condition that has to be adjusted from minute to minute?",
+   "stimulus": "how-hormones-act-s2",
+   "options": [
+    "R, since old signals vanish quickly",
+    "S, since it stays in the blood for longer",
+    "S, since carrier proteins make it stronger",
+    "Neither, since hormones are too slow for that"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A signal that has to be exact also has to end.",
+    "options": [
+     "Right: the level in the blood follows the gland closely.",
+     "A lasting signal cannot be taken back quickly.",
+     "Carriers keep it in the blood. The bound part does not act.",
+     "Some hormones act within seconds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-8",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the tail shorter with 5 units than without the hormone?",
+   "stimulus": "how-hormones-act-s3",
+   "why": {
+    "correct": "$\\frac{30 - 6}{30} = 0.80$, or 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        6
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share that is left."
+     },
+     {
+      "value": 24,
+      "why": "That is the difference in mm. Divide by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-9",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can one hormone make the tail shrink and the legs grow?",
+   "stimulus": "how-hormones-act-s3",
+   "options": [
+    "The tail gets more of the hormone than the legs",
+    "The hormone turns into a different molecule in each place",
+    "The cells use different genes in response",
+    "The legs feed on the tail and take over its cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a hormone does depends on the cell.",
+    "options": [
+     "Both are reached by the same blood.",
+     "Even so, the question remains why the cells answer differently.",
+     "Right: leg cells divide, and tail cells start apoptosis. The message is the same, and the readers differ.",
+     "Some material is reused, but no cells move over."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-10",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tadpole is born without this gland. What do you predict in clean water?",
+   "stimulus": "how-hormones-act-s3",
+   "options": [
+    "It becomes a frog sooner",
+    "It stays a tadpole and keeps growing",
+    "It loses its tail but gets no legs",
+    "It dies at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give it the hormone, and it changes after all. That is a test for cause.",
+    "options": [
+     "The table shows that no hormone means a long tail and tiny legs.",
+     "Right: such giant tadpoles have been produced in experiments.",
+     "Both changes need the hormone.",
+     "A tadpole can live without this change."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-11",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a gland an endocrine gland?",
+   "options": [
+    "It lies deep inside the body",
+    "It makes a watery fluid",
+    "It is controlled by the brain",
+    "It has no duct and releases into the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pancreas is both: digestive juice through a duct, hormones into the blood.",
+    "options": [
+     "Many exocrine glands do so as well, such as those of the stomach.",
+     "Sweat glands do, and they are exocrine.",
+     "Some are, and so are many exocrine glands.",
+     "Right: the blood carries the product to all parts of the body."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-12",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell in the brain of a moth releases a peptide into the body fluid. It acts on a gland in the chest. What is this kind of signal called?",
+   "options": [
+    "A neurohormone",
+    "A paracrine signal",
+    "A steroid",
+    "A signal through a gap junction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A small region at the base of your own brain works in the same way.",
+    "options": [
+     "Right: made by a nerve cell, carried by the body fluid.",
+     "That would act on close neighbors.",
+     "A peptide is a short chain of amino acids.",
+     "Gap junctions join cells that touch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-13",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hormone circulates in the blood of a rat. Which statements are right? Select all that apply.",
+   "options": [
+    "It affects each cell that it meets",
+    "It can act at very low concentrations",
+    "It gives energy to its target cells",
+    "It carries out reactions as an enzyme does"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A radio broadcast reaches all houses. It is heard where a radio is tuned to it.",
+    "options": [
+     "Not right: only cells with its receptor respond.",
+     "Right: receptors bind tightly, and each one starts a chain that amplifies the signal.",
+     "Not right: it is a signal, not a fuel.",
+     "Not right: it changes what the cell does with its own enzymes and genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-14",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucagon raises blood sugar, and insulin lowers it. Why is it useful to have both?",
+   "options": [
+    "Each one makes the other work faster",
+    "The level can be corrected quickly from either side",
+    "One works by day and the other one works by night",
+    "One acts on animals that eat meat, the other on plant eaters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antagonistic hormones share one condition. Calcium in the blood is held in a similar way.",
+    "options": [
+     "They pull in opposite directions.",
+     "Right: with a brake and a gas pedal you hold a speed better than with one of them.",
+     "Both are released day and night, in changing amounts.",
+     "All mammals have both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-15",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemical from a factory binds to the estrogen receptor of fish and switches it on. What would you expect in male fish downstream?",
+   "options": [
+    "No change, since male fish have no estrogen receptors",
+    "The loss of the other hormones of the fish",
+    "Egg proteins that males do not normally make",
+    "A change of their DNA sequence into that of a female"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such effects have been found in rivers below sewage plants. The chemical is an endocrine disruptor.",
+    "options": [
+     "Males have these receptors too, and normally little estrogen.",
+     "The chemical imitates one signal. It does not remove the others.",
+     "Right: the receptor cannot tell the chemical from the hormone, so genes for egg yolk are switched on.",
+     "The use of genes changes, not their sequence."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-16",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A gland releases 30 µg of a hormone per day into 5 L of blood. If none were lost, how many µg per liter would there be after one day?",
+   "why": {
+    "correct": "$\\frac{30}{5} = 6$ µg/L. The real level is far lower, because the hormone is removed all the time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "µg/L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "You multiplied. Spread the amount over the volume: divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-hormones-act-17",
+   "unit": "animal-body-hormones",
+   "topic": "how-hormones-act",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people have low activity of the same hormone system. Read the blood tests.",
+   "why": {
+    "correct": "The level of a hormone tells you half of the story. The response is the other half."
+   },
+   "specific": {
+    "frame": "Person 1 has little of the hormone in the blood. The problem lies in the ___, and giving the hormone would ___. Person 2 has a lot of the hormone, and the cells do not respond. The problem lies in the ___.",
+    "slots": {
+     "a": {
+      "label": "Person 1",
+      "options": [
+       "gland",
+       "receptor",
+       "target organ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the hormone level would not be low.",
+       "2": "It answers when it gets the signal."
+      }
+     },
+     "b": {
+      "label": "Giving the hormone",
+      "options": [
+       "help",
+       "change nothing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cells are able to respond. They lack the signal."
+      }
+     },
+     "c": {
+      "label": "Person 2",
+      "options": [
+       "receptor or the steps after it",
+       "gland",
+       "blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The gland releases plenty.",
+       "2": "The blood delivers the hormone."
+      }
+     }
+    },
+    "model": "In person 1 the gland makes too little, so giving the hormone would help. In person 2 the receptor or the steps after it fail."
+   }
+  }
+ ]
+}
