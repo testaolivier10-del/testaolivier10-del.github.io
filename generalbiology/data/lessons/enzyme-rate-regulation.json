@@ -1,0 +1,71 @@
+{
+ "topic": "enzyme-rate-regulation",
+ "hook": "A Siamese cat has a pale body and dark ears, paws and tail. The pattern is a map of temperature. The enzyme that makes its dark color works in the cool tips of the body and fails in the warm middle.",
+ "prereq": [
+  {
+   "q": "What does an enzyme do to the activation energy of a reaction?",
+   "options": [
+    "It lowers it",
+    "It raises it",
+    "It does not change it"
+   ],
+   "correct": 0,
+   "why": "A lower hill means a faster reaction.",
+   "review": "enzyme-action"
+  },
+  {
+   "q": "What happens to a protein that is denatured?",
+   "options": [
+    "It loses its shape, and its peptide bonds stay",
+    "It is cut into amino acids",
+    "It gains new amino acids"
+   ],
+   "correct": 0,
+   "why": "Without its shape, an enzyme has no working active site.",
+   "review": "protein-structure"
+  }
+ ],
+ "figure": {
+  "figure": "enzyme-rate-regulation-curves",
+  "caption": "Two peaks and a ceiling."
+ },
+ "chain": [
+  {
+   "cause": "Warmth speeds molecules up",
+   "effect": "the rate rises, until the enzyme starts to unfold"
+  },
+  {
+   "cause": "More substrate fills more active sites",
+   "effect": "the rate rises, until they are all busy"
+  },
+  {
+   "cause": "An inhibitor blocks or bends the active site",
+   "effect": "the rate falls"
+  },
+  {
+   "cause": "The end product slows the first enzyme",
+   "effect": "the pathway makes no more than is needed"
+  }
+ ],
+ "ideas": [
+  "Below the optimum, 10 °C more roughly doubles the rate. Above it, the enzyme unfolds.",
+  "<b>Competitive:</b> in the active site. Lots of substrate beats it.",
+  "<b>Noncompetitive:</b> somewhere else. Substrate does not beat it.",
+  "<b>Allosteric</b> molecules can turn an enzyme up or down. <b>Feedback inhibition</b> uses one to stop waste."
+ ],
+ "misconception": {
+  "wrong": "Cold destroys enzymes, just as heat does.",
+  "right": "Cold slows them, and they recover when warmed. Heat unfolds them, and most do not recover."
+ },
+ "check": [
+  "gbi-enzyme-rate-regulation-1",
+  "gbi-enzyme-rate-regulation-2",
+  "gbi-enzyme-rate-regulation-4",
+  "gbi-enzyme-rate-regulation-5",
+  "gbi-enzyme-rate-regulation-8",
+  "gbi-enzyme-rate-regulation-10",
+  "gbi-enzyme-rate-regulation-14",
+  "gbi-enzyme-rate-regulation-17"
+ ],
+ "summary": "The rate of an enzyme depends on temperature, pH, and the amounts of enzyme and substrate. Inhibitors slow it, in the active site or away from it. Cells control pathways with allosteric molecules, most often by letting the end product slow the first step."
+}

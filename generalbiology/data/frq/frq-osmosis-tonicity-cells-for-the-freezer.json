@@ -1,0 +1,180 @@
+{
+ "id": "frq-osmosis-tonicity-cells-for-the-freezer",
+ "type": "problem",
+ "points": 9,
+ "title": "Packing cells for the freezer",
+ "units": [
+  "membranes-transport"
+ ],
+ "topics": [
+  "osmosis-tonicity",
+  "diffusion-channels",
+  "active-bulk-transport"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Cells in glycerol",
+  "invented": true,
+  "text": "Animal cells are often frozen with glycerol, which stops sharp ice crystals from forming. A lab moves cells from a salt solution (150 mM NaCl, isotonic to the cells) into the same salt solution with 1,000 mM glycerol added. NaCl does not cross the membrane. Water crosses fast. Glycerol, a small polar molecule, crosses slowly.",
+  "table": {
+   "caption": "Volume of the cells after the move (invented data for practice)",
+   "cols": [
+    "Time (min)",
+    "Volume (% of start)"
+   ],
+   "rows": [
+    [
+     "0",
+     "100"
+    ],
+    [
+     "1",
+     "57"
+    ],
+    [
+     "5",
+     "78"
+    ],
+    [
+     "15",
+     "97"
+    ],
+    [
+     "30",
+     "100"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the osmolarity of the solution with glycerol, in mOsm/L.",
+   "rubric": [
+    {
+     "point": "Counts each NaCl as two particles: 150 × 2 = 300 mOsm/L.",
+     "accept": [
+      "NaCl gives Na+ and Cl−"
+     ]
+    },
+    {
+     "point": "Adds glycerol as one particle each: 300 + 1,000 = 1,300 mOsm/L.",
+     "accept": [
+      "1,300 with work shown"
+     ]
+    }
+   ],
+   "sample": "NaCl splits into two ions, so it gives 150 × 2 = 300 mOsm/L. Glycerol stays whole and adds 1,000. The total is 1,300 mOsm/L.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         150,
+         2
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mOsm/L",
+     "units": [
+      "mOsm/L"
+     ],
+     "tol": 5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         150,
+         1000
+        ]
+       },
+       "why": "Count two particles for each NaCl, because it splits into two ions."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Explain why the cells shrink in the first minute and why they return to their first volume by 30 minutes.",
+   "rubric": [
+    {
+     "point": "At first there is more solute outside, so water leaves by osmosis and the cells shrink.",
+     "accept": [
+      "the solution is hypertonic at first"
+     ]
+    },
+    {
+     "point": "Glycerol slowly diffuses into the cells, down its concentration gradient.",
+     "accept": [
+      "glycerol enters by passive transport"
+     ]
+    },
+    {
+     "point": "Water follows the glycerol in, and once glycerol is equal on both sides only the NaCl counts, which is isotonic.",
+     "accept": [
+      "solute inside rises, so water returns until the volume is as before"
+     ]
+    }
+   ],
+   "sample": "At first the fluid outside has 1,300 mOsm/L against 300 inside. Water leaves by osmosis and the cells shrink. Glycerol crosses slowly, down its gradient. As it builds up inside, water follows it back in. When glycerol is equal on both sides, what is left is the NaCl outside, which balances the solutes that the cells started with, so the volume returns to 100%."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "After thawing, a student moves the cells, now full of glycerol, straight into the salt solution with no glycerol. Predict what happens to the cells and explain.",
+   "rubric": [
+    {
+     "point": "The cells swell quickly and may burst.",
+     "accept": [
+      "they lyse"
+     ]
+    },
+    {
+     "point": "There is much more solute inside than outside, and water enters faster than glycerol can leave.",
+     "accept": [
+      "the salt solution is hypotonic to cells that hold glycerol"
+     ]
+    }
+   ],
+   "sample": "The cells hold about 1,300 mOsm/L of solutes and the fluid holds 300. Water rushes in much faster than glycerol leaves, so the cells swell and may burst. In practice the glycerol is washed out in small steps."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another student claims that the cells take up glycerol by active transport. Describe one result that would count against this claim, and say why.",
+   "rubric": [
+    {
+     "point": "Names a fitting result, such as uptake that continues when the cell has no ATP, or glycerol inside that never rises above the level outside.",
+     "accept": [
+      "glycerol stops at equal concentrations",
+      "a poison that stops ATP production has no effect"
+     ]
+    },
+    {
+     "point": "Links it to the claim: active transport needs energy and can move a substance against its gradient.",
+     "accept": [
+      "passive transport stops at equal concentrations and needs no ATP"
+     ]
+    }
+   ],
+   "sample": "Block the making of ATP and measure glycerol uptake. If uptake goes on as before, the cell is not paying for it, so it is not active transport. It would also count against the claim if glycerol inside never rose above the level outside, because a pump could push it higher."
+  }
+ ]
+}

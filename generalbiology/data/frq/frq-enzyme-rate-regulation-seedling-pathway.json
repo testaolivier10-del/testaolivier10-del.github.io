@@ -1,0 +1,166 @@
+{
+ "id": "frq-enzyme-rate-regulation-seedling-pathway",
+ "type": "problem",
+ "points": 9,
+ "title": "A pathway in a seedling",
+ "units": [
+  "energy-enzymes"
+ ],
+ "topics": [
+  "enzyme-rate-regulation",
+  "atp-energy-coupling",
+  "enzyme-action"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Making compound Z",
+  "invented": true,
+  "text": "A bean seedling makes compound Z in two steps: W → X → Z. The first step has ΔG = +18 kJ/mol and is coupled to the hydrolysis of one ATP, which gives −50 kJ/mol in this cell. Enzyme 1 carries out the first step. The lab measures its rate with low and high amounts of W.",
+  "table": {
+   "caption": "Rate of enzyme 1 (invented data for practice)",
+   "cols": [
+    "Mixture",
+    "Rate with 2 mM W (units per minute)",
+    "Rate with 80 mM W (units per minute)"
+   ],
+   "rows": [
+    [
+     "Enzyme 1",
+     "40",
+     "96"
+    ],
+    [
+     "Enzyme 1 + Z",
+     "10",
+     "24"
+    ],
+    [
+     "Enzyme 1 + drug D",
+     "12",
+     "93"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find ΔG for the coupled first step, and say whether it can go forward.",
+   "rubric": [
+    {
+     "point": "+18 + (−50) = −32 kJ/mol.",
+     "accept": [
+      "−32 with work shown"
+     ]
+    },
+    {
+     "point": "The sum is negative, so the coupled step is exergonic and goes forward.",
+     "accept": [
+      "free energy falls overall"
+     ]
+    }
+   ],
+   "sample": "Add the two: +18 + (−50) = −32 kJ/mol. The sum is negative, so the coupled step goes forward without any other source of energy.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       18,
+       -50
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         18,
+         50
+        ]
+       },
+       "why": "ATP hydrolysis releases free energy, so it enters the sum as −50."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A classmate says that enzyme 1 is what makes the first step possible, because it lowers ΔG. Correct the statement.",
+   "rubric": [
+    {
+     "point": "The enzyme lowers the activation energy, so the step goes faster.",
+     "accept": [
+      "it lowers the energy of the transition state"
+     ]
+    },
+    {
+     "point": "It does not change ΔG. The coupling to ATP makes the sum negative.",
+     "accept": [
+      "ATP supplies the free energy"
+     ]
+    }
+   ],
+   "sample": "Enzyme 1 lowers the activation energy, which makes the step faster. It does not change the ΔG of the reaction that it carries out. The step goes forward because it is coupled to ATP hydrolysis, which makes the total ΔG negative."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Use the data to decide where Z and drug D each act on enzyme 1. Then say what Z does for the seedling.",
+   "rubric": [
+    {
+     "point": "Z lowers the rate by 75% at both amounts of W, so W does not push it aside. Z binds away from the active site.",
+     "accept": [
+      "Z is a noncompetitive or allosteric inhibitor"
+     ]
+    },
+    {
+     "point": "D slows the enzyme at low W and hardly at all at high W, so it binds in the active site.",
+     "accept": [
+      "D is a competitive inhibitor"
+     ]
+    },
+    {
+     "point": "When there is plenty of Z it slows its own pathway, so W and ATP are not wasted.",
+     "accept": [
+      "feedback inhibition"
+     ]
+    }
+   ],
+   "sample": "With Z the rate falls from 40 to 10 and from 96 to 24, a loss of 75% both times. More W does not help, so Z binds at another site. With D the rate falls from 40 to 12 at low W but from 96 to just 93 at high W, so W pushes D aside: D sits in the active site. Z is the end product, so this is feedback inhibition. It slows the pathway when there is enough Z and saves W and ATP."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The seedling is warmed from 15 °C to 25 °C, still below the optimum of enzyme 1. Predict roughly how the rate changes, and explain why the same change from 45 °C to 55 °C might have the opposite effect.",
+   "rubric": [
+    {
+     "point": "The rate rises, to roughly double, because molecules move faster and more of them reach the activation energy.",
+     "accept": [
+      "about two times faster"
+     ]
+    },
+    {
+     "point": "Above the optimum the enzyme unfolds and its active site loses its shape, so the rate falls.",
+     "accept": [
+      "denaturation"
+     ]
+    }
+   ],
+   "sample": "Below the optimum, a rise of 10 °C roughly doubles the rate, because more molecules have enough energy to cross the hill. From 45 °C to 55 °C the enzyme may unfold. Its active sites lose their shape, and the rate drops."
+  }
+ ]
+}
