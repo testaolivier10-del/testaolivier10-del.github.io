@@ -2,27 +2,31 @@
  "stimuli": {
   "fluid-mosaic-model-s1": {
    "kind": "quantitative",
-   "title": "Two sheets or one?",
-   "text": "A student wants to know how thick a membrane is, counted in lipid molecules. She collects red blood cells from human blood, whose only membrane is the one around the cell. She takes out the lipids and lets them spread over water in a layer one molecule thick.",
+   "title": "How crowded is the sheet?",
+   "text": "A biologist counts what is in a flat patch of plasma membrane. The proteins reach right through it, and lipids fill the rest of both layers.",
    "invented": true,
    "table": {
-    "caption": "Lipids from red blood cells (invented data for practice)",
+    "caption": "One patch of membrane (invented data for practice)",
     "cols": [
      "Measurement",
      "Value"
     ],
     "rows": [
      [
-      "Number of cells",
-      "5.0 × 10<sup>9</sup>"
+      "Area of the patch",
+      "1,000,000 nm<sup>2</sup> (1 µm<sup>2</sup>)"
      ],
      [
-      "Surface of one cell",
-      "140 µm<sup>2</sup>"
+      "Proteins in the patch",
+      "20,000"
      ],
      [
-      "Area covered by the lipids, one molecule thick",
-      "1.4 m<sup>2</sup>"
+      "Area that one protein covers",
+      "12 nm<sup>2</sup>"
+     ],
+     [
+      "Area that one lipid covers in its layer",
+      "0.50 nm<sup>2</sup>"
      ]
     ]
    }
@@ -152,44 +156,50 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the total surface of all the cells, in square meters? (1 µm<sup>2</sup> = 10<sup>−12</sup> m<sup>2</sup>)",
+   "q": "What percent of the patch do the proteins cover?",
    "stimulus": "fluid-mosaic-model-s1",
    "why": {
-    "correct": "5.0 × 10<sup>9</sup> × 140 µm<sup>2</sup> = 7.0 × 10<sup>11</sup> µm<sup>2</sup>. Times 10<sup>−12</sup> that is 0.70 m<sup>2</sup>."
+    "correct": "20,000 × 12 nm<sup>2</sup> = 240,000 nm<sup>2</sup>. $\\frac{240000}{1000000} = 24\\%$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
       {
        "fn": "mul",
        "args": [
-        5000000000.0,
-        140
+        20000,
+        12
        ]
       },
-      1e-12
+      1000000
      ]
     },
     "prob": false,
-    "unit": "m^2",
-    "rel": 0.02,
+    "unit": "%",
+    "tol": 0.3,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
+        100,
         {
-         "fn": "mul",
+         "fn": "pct",
          "args": [
-          5000000000.0,
-          140
+          {
+           "fn": "mul",
+           "args": [
+            20000,
+            12
+           ]
+          },
+          1000000
          ]
-        },
-        1e-06
+        }
        ]
       },
-      "why": "A micrometer is 10<sup>−6</sup> m, so a square micrometer is 10<sup>−12</sup> m<sup>2</sup>."
+      "why": "That is the share left for the lipids. The question asks for the proteins."
      }
     ]
    }
@@ -202,55 +212,77 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many layers of lipid cover each cell?",
+   "q": "How many lipids does the patch hold, counting both layers?",
    "stimulus": "fluid-mosaic-model-s1",
    "why": {
-    "correct": "$\\frac{1.4}{0.70} = 2$. There is enough lipid to cover each cell twice."
+    "correct": "The proteins leave 1,000,000 − 240,000 = 760,000 nm<sup>2</sup> in each layer. That holds $\\frac{760000}{0.50} = 1{,}520{,}000$ lipids. Two layers hold 3,040,000, about 150 lipids for each protein."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      1.4,
+      2,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
-          5000000000.0,
-          140
+          1000000,
+          {
+           "fn": "mul",
+           "args": [
+            20000,
+            12
+           ]
+          }
          ]
         },
-        1e-12
+        0.5
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "rel": 0.02,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
+          1000000,
           {
            "fn": "mul",
            "args": [
-            5000000000.0,
-            140
+            20000,
+            12
            ]
-          },
-          1e-12
+          }
          ]
         },
-        1.4
+        0.5
        ]
       },
-      "why": "That is upside down. Divide the lipid area by the cell area."
+      "why": "That is one layer. A bilayer has two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          1000000,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "Take away the area of the proteins first. No lipid can sit there."
      }
     ]
    }
@@ -263,22 +295,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Suppose she had used cells that also have a nucleus and many inner membranes, and had measured only the outer surface. What would she have found?",
+   "q": "Proteins cover about a quarter of this patch, yet they make up about half of its mass. What explains the difference?",
    "stimulus": "fluid-mosaic-model-s1",
    "options": [
-    "A ratio below 2, since inner membranes take up lipid from the outer one",
-    "A ratio above 2, since lipids from inner membranes are counted as well",
-    "A ratio of 2, since each membrane in a cell is a double layer",
-    "A ratio of 1, since inner membranes are a single layer"
+    "Proteins are built from heavier kinds of atom than lipids are",
+    "Proteins are large, and many stick out far beyond the two layers",
+    "Proteins soak up water, and the lipids push it away",
+    "Proteins sit in just one of the layers, and the lipids sit in both of them"
    ],
    "correct": 1,
    "why": {
-    "correct": "The method works because these red blood cells have just one membrane. Choosing the right cell is half of the experiment.",
+    "correct": "Area is what you see from above. Mass also counts what stands above and below the sheet.",
     "options": [
-     "The lipids of the inner membranes are collected too, so the total area goes up.",
-     "Right: more lipid is divided by the same outer surface.",
-     "Each one is a double layer, but only the outer surface went into the bottom of the fraction.",
-     "Inner membranes are double layers as well."
+     "Both are mostly carbon, hydrogen, oxygen and nitrogen. The kinds of atom are much alike.",
+     "Right: the parts outside the bilayer add mass and cover no more area.",
+     "The water around a protein is not part of its mass.",
+     "These proteins reach through both layers."
     ]
    }
   },
@@ -658,7 +690,7 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "Which of these are jobs done by membrane proteins? Select all that apply.",
+   "q": "A cell loses the use of all its membrane proteins. Which of these jobs would stop? Select all that apply.",
    "options": [
     "Carrying a substance across the membrane",
     "Storing the cell's genetic information",
