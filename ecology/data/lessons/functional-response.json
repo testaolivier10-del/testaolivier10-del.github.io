@@ -1,0 +1,71 @@
+{
+ "topic": "functional-response",
+ "hook": "Put one fly in front of a hungry mantis, and it is gone. Put in a hundred, and most are safe. The mantis is as good a hunter as before. It just has its hands full. In the Lotka-Volterra model a predator is never full. How does that change once it can be?",
+ "prereq": [
+  {
+   "q": "What is handling time?",
+   "options": [
+    "The time to catch, eat and digest one prey",
+    "The time to find one prey",
+    "The time between two meals"
+   ],
+   "correct": 0,
+   "why": "It starts when the prey is found. While it lasts, the predator does not search.",
+   "review": "optimal-foraging"
+  },
+  {
+   "q": "In the term <i>aNP</i>, how much does one predator eat when prey double?",
+   "options": [
+    "Twice as much",
+    "The same",
+    "Half as much"
+   ],
+   "correct": 0,
+   "why": "One predator eats <i>aN</i>, a straight line without a limit.",
+   "review": "lotka-volterra-predation"
+  }
+ ],
+ "figure": {
+  "figure": "functional-response-types",
+  "caption": "The same three curves twice: as the number eaten and as the share of prey eaten."
+ },
+ "chain": [
+  {
+   "cause": "Prey density rises",
+   "effect": "a predator finds the next prey sooner"
+  },
+  {
+   "cause": "It catches more prey",
+   "effect": "more of its time goes into handling"
+  },
+  {
+   "cause": "Handling fills nearly all of the time",
+   "effect": "intake levels off at 1/<i>h</i>"
+  },
+  {
+   "cause": "Prey go on rising",
+   "effect": "the share eaten falls, and prey can escape control"
+  }
+ ],
+ "ideas": [
+  "Functional response: what <i>one</i> predator eats. Numerical response: <i>how many</i> predators there are.",
+  "Type II: <i>aN</i>/(1 + <i>ahN</i>). The ceiling is 1/<i>h</i>.",
+  "The share eaten falls from the start in Type II. It rises first in Type III.",
+  "A rising share acts as density dependence and can hold prey steady. A falling share does not."
+ ],
+ "misconception": {
+  "wrong": "More prey eaten means that the predator has better control of the prey.",
+  "right": "Control depends on the share eaten. A full predator eats many prey and still takes a tiny share of a huge population."
+ },
+ "check": [
+  "eco-functional-response-1",
+  "eco-functional-response-2",
+  "eco-functional-response-3",
+  "eco-functional-response-8",
+  "eco-functional-response-9",
+  "eco-functional-response-10",
+  "eco-functional-response-13",
+  "eco-functional-response-14"
+ ],
+ "summary": "As prey become more common, each predator eats more, but not without limit. Handling time bends the curve into Type II. If prey are hard to find or ignored when they are rare, the curve is S-shaped, Type III. The number of predators can rise too. Multiply both responses to get the total kill, and divide by the prey to see whether the predators can hold them back."
+}
