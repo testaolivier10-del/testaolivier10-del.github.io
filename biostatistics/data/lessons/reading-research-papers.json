@@ -1,0 +1,72 @@
+{
+ "topic": "reading-research-papers",
+ "hook": "A headline says that a new diet \"doubles your energy\". The paper behind it has eight pages. You do not have to read all of it to find out if the headline is true. You have to know where to look.",
+ "prereq": [
+  {
+   "q": "What does intention-to-treat mean?",
+   "options": [
+    "People are analyzed in the group that they were assigned to",
+    "People choose their own treatment",
+    "People who quit are left out"
+   ],
+   "correct": 0,
+   "why": "It keeps the groups that chance has made.",
+   "review": "clinical-trials-ethics"
+  },
+  {
+   "q": "A 95% interval for a difference in means runs from −6 to 24. Is the difference significant at α = 0.05?",
+   "options": [
+    "No, because 0 is inside",
+    "Yes, because 24 is far from 0",
+    "You need the sample size to tell"
+   ],
+   "correct": 0,
+   "why": "Values inside the interval would not be rejected.",
+   "review": "tests-match-intervals"
+  }
+ ],
+ "figure": {
+  "figure": "papers-participant-flow",
+  "caption": "Each step where people leave can change the answer."
+ },
+ "chain": [
+  {
+   "cause": "You read the question and the main outcome in the methods",
+   "effect": "you know what the study promised to answer"
+  },
+  {
+   "cause": "You find this one outcome in the results, with its interval",
+   "effect": "you know the answer and how sure it is"
+  },
+  {
+   "cause": "You check who was asked, assigned and lost",
+   "effect": "you know if the comparison is fair and whom it is about"
+  },
+  {
+   "cause": "You compare the conclusion with the numbers",
+   "effect": "you notice spin"
+  }
+ ],
+ "ideas": [
+  "Read the methods with the most care. The discussion is opinion.",
+  "A good result sentence has direction, size, unit, interval and exact p.",
+  "± needs a label: SD describes the data, SE describes the mean.",
+  "Checklists: CONSORT for trials, STROBE for observational studies, PRISMA for reviews.",
+  "Internal validity: is the answer right for these people? External validity: does it hold for others?"
+ ],
+ "misconception": {
+  "wrong": "If a paper is published in a good journal, its conclusion can be taken as it stands.",
+  "right": "Reviewers catch many problems, but not all. Look at the main outcome, the interval and the losses yourself. It takes five minutes."
+ },
+ "check": [
+  "bst-reading-research-papers-1",
+  "bst-reading-research-papers-2",
+  "bst-reading-research-papers-3",
+  "bst-reading-research-papers-5",
+  "bst-reading-research-papers-6",
+  "bst-reading-research-papers-10",
+  "bst-reading-research-papers-13",
+  "bst-reading-research-papers-14"
+ ],
+ "summary": "To read a paper, find the question, the design and the main outcome, then the estimate with its interval, then who was lost and who is described. Only then read the conclusion, and see if it fits. To write one, say what you planned, what you did, and what came out, with sizes and intervals, so that others can check it and use it."
+}

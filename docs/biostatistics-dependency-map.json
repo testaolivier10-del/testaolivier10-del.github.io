@@ -7662,6 +7662,18 @@
    ]
   },
   {
+   "id": "number-at-risk",
+   "term": "number at risk",
+   "aliases": [
+    "risk set",
+    "numbers at risk"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "censored-observation"
+   ]
+  },
+  {
    "id": "life-table",
    "term": "life table",
    "aliases": [
@@ -7681,6 +7693,55 @@
    "taughtIn": "censoring-life-tables",
    "dependsOn": [
     "life-table"
+   ]
+  },
+  {
+   "id": "kaplan-meier-estimate",
+   "term": "Kaplan-Meier",
+   "aliases": [
+    "product-limit estimate",
+    "Kaplan-Meier curve",
+    "Kaplan-Meier curves"
+   ],
+   "taughtIn": "kaplan-meier",
+   "dependsOn": [
+    "survival-function",
+    "censored-observation"
+   ]
+  },
+  {
+   "id": "survival-curve",
+   "term": "survival curve",
+   "aliases": [
+    "survival curves"
+   ],
+   "taughtIn": "kaplan-meier",
+   "dependsOn": [
+    "kaplan-meier-estimate"
+   ]
+  },
+  {
+   "id": "median-survival-time",
+   "term": "median survival time",
+   "aliases": [
+    "median survival"
+   ],
+   "taughtIn": "kaplan-meier",
+   "dependsOn": [
+    "survival-curve",
+    "median"
+   ]
+  },
+  {
+   "id": "greenwood-formula",
+   "term": "Greenwood's formula",
+   "aliases": [
+    "Greenwood formula"
+   ],
+   "taughtIn": "kaplan-meier",
+   "dependsOn": [
+    "kaplan-meier-estimate",
+    "standard-error"
    ]
   },
   {
@@ -8147,6 +8208,84 @@
    "dependsOn": [
     "publication-bias",
     "standard-error"
+   ]
+  },
+  {
+   "id": "imrad-structure",
+   "term": "IMRaD structure",
+   "aliases": [
+    "IMRaD"
+   ],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": []
+  },
+  {
+   "id": "reporting-guideline",
+   "term": "reporting guideline",
+   "aliases": [
+    "reporting guidelines",
+    "CONSORT",
+    "STROBE",
+    "PRISMA"
+   ],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "randomized-controlled-trial",
+    "systematic-review"
+   ]
+  },
+  {
+   "id": "participant-flow-diagram",
+   "term": "participant flow diagram",
+   "aliases": [
+    "flow diagram",
+    "flow diagrams"
+   ],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "loss-to-follow-up",
+    "intention-to-treat"
+   ]
+  },
+  {
+   "id": "baseline-table",
+   "term": "baseline table",
+   "aliases": [
+    "baseline tables"
+   ],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "random-assignment"
+   ]
+  },
+  {
+   "id": "spin-in-reports",
+   "term": "spin (in a report)",
+   "aliases": [],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "selective-reporting"
+   ]
+  },
+  {
+   "id": "internal-validity",
+   "term": "internal validity",
+   "aliases": [],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "confounding-variable",
+    "measurement-bias"
+   ]
+  },
+  {
+   "id": "external-validity",
+   "term": "external validity",
+   "aliases": [
+    "generalizability"
+   ],
+   "taughtIn": "reading-research-papers",
+   "dependsOn": [
+    "sampling-bias"
    ]
   }
  ],
