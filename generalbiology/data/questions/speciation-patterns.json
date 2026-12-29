@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "speciation-patterns-s1": {
+   "kind": "quantitative",
+   "title": "Geckos on four pairs of islands",
+   "text": "Geckos of one kind live on several islands and do not swim between them. About 20,000 years ago the sea was some 120 m lower than today. For each pair of islands, researchers noted the deepest water between them and compared DNA. They also put geckos of the two islands together and counted how many pairs mated.",
+   "invented": true,
+   "table": {
+    "caption": "Water depth, DNA and mating (invented data for practice)",
+    "cols": [
+     "Island pair",
+     "Deepest water between (m)",
+     "DNA difference (%)",
+     "Pairs that mated"
+    ],
+    "rows": [
+     [
+      "A and B",
+      "35",
+      "0.3",
+      "44 of 50"
+     ],
+     [
+      "C and D",
+      "70",
+      "0.4",
+      "41 of 50"
+     ],
+     [
+      "E and F",
+      "410",
+      "2.6",
+      "12 of 50"
+     ],
+     [
+      "G and H",
+      "900",
+      "4.8",
+      "1 of 50"
+     ]
+    ]
+   }
+  },
+  "speciation-patterns-s2": {
+   "kind": "quantitative",
+   "title": "A primrose born in a greenhouse",
+   "text": "In 1899 a gardener at Kew, near London, noticed an odd seedling. It was a hybrid of two primroses, <i>Primula floribunda</i> and <i>Primula verticillata</i>. It grew well but set no seed, and was multiplied from cuttings. About 1905 one flower did set seed. The plants from those seeds were fertile.",
+   "source": "Newton and Pellew, Primula kewensis and its derivatives, Journal of Genetics, 1929",
+   "table": {
+    "caption": "Chromosome counts of the primroses",
+    "cols": [
+     "Plant",
+     "Chromosomes in a body cell",
+     "Fertile?"
+    ],
+    "rows": [
+     [
+      "<i>P. floribunda</i>",
+      "18",
+      "yes"
+     ],
+     [
+      "<i>P. verticillata</i>",
+      "18",
+      "yes"
+     ],
+     [
+      "First hybrid",
+      "18",
+      "no"
+     ],
+     [
+      "Plants from the seeds of 1905",
+      "36",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "speciation-patterns-s3": {
+   "kind": "quantitative",
+   "title": "Snails that learn to say no",
+   "text": "Two land snails, R and S, have mostly weak hybrids. They live side by side on some hills, and on other hills R lives alone. Females of R from both kinds of hills were offered a male of S.",
+   "invented": true,
+   "table": {
+    "caption": "Females of R offered a male of S (invented data for practice)",
+    "cols": [
+     "Hills the R females came from",
+     "Females tested",
+     "Mated with S"
+    ],
+    "rows": [
+     [
+      "R lives alone",
+      "80",
+      "36"
+     ],
+     [
+      "R and S live together",
+      "80",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-speciation-patterns-1",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pairs of islands could the geckos have crossed on dry land 20,000 years ago? Select all that apply.",
+   "stimulus": "speciation-patterns-s1",
+   "options": [
+    "A and B",
+    "C and D",
+    "E and F",
+    "G and H"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A channel shallower than 120 m was land at that time.",
+    "options": [
+     "Right: the water is 35 m deep now, less than 120 m.",
+     "Right: 70 m is less than 120 m.",
+     "Not right: with the sea 120 m lower, 290 m of water remained.",
+     "Not right: the channel was still 780 m deep."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-2",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pairs from islands E and F mated?",
+   "stimulus": "speciation-patterns-s1",
+   "why": {
+    "correct": "$\\frac{12}{50} = 0.24$, or 24%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of pairs. Divide it by 50."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38,
+        50
+       ]
+      },
+      "why": "That is the share that did not mate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-3",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table as a whole suggest?",
+   "stimulus": "speciation-patterns-s1",
+   "options": [
+    "Deep water itself makes the geckos on an island choosy about mates",
+    "Longer separation goes with more DNA difference and less mating",
+    "Geckos on small islands lose the ability to mate",
+    "DNA differences build up because the geckos refuse to mate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pairs that were joined recently are still one species. The longest separated are nearly isolated.",
+    "options": [
+     "Depth itself does nothing to a gecko on land. It tells how long gene flow has been cut.",
+     "Right: this is what allopatric speciation predicts.",
+     "The table says nothing on island size, and the geckos of the first pair mate well.",
+     "The order is the other way around: changes add up while gene flow is cut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-4",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sea drops 120 m again and joins C and D. What is most likely?",
+   "stimulus": "speciation-patterns-s1",
+   "options": [
+    "The geckos stay apart, because each island has its own species",
+    "New species form faster, because the islands are joined",
+    "The geckos of D die out, because C is larger",
+    "Gene flow starts again and the small differences blur"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Separation starts speciation. It counts as finished when barriers hold after contact.",
+    "options": [
+     "41 of 50 pairs mated, so they are hardly isolated.",
+     "Joining restores gene flow, and that slows splitting.",
+     "The data do not say that.",
+     "Right: without barriers in the animals, the two groups become one again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-5",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes did the first hybrid get from <i>P. verticillata</i>?",
+   "stimulus": "speciation-patterns-s2",
+   "why": {
+    "correct": "A gamete carries half of the parent’s 18 chromosomes: 9. The other 9 came from <i>P. floribunda</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the number in a body cell. A gamete has half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-6",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the first hybrid sterile although it grew well?",
+   "stimulus": "speciation-patterns-s2",
+   "options": [
+    "It had too few chromosomes to live a normal life",
+    "Its cells had no way to divide by mitosis and grow",
+    "Its chromosomes had no partners in meiosis",
+    "Its two parents bloomed in different months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth needs mitosis, which works without pairs. Gametes need meiosis, which does not.",
+    "options": [
+     "It had 18, as many as either parent, and grew well.",
+     "It grew into a full plant, so mitosis worked.",
+     "Right: 9 came from each species, and they did not match well enough.",
+     "That would prevent the cross. It does not affect a hybrid that exists."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-7",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the plants with 36 chromosomes?",
+   "stimulus": "speciation-patterns-s2",
+   "options": [
+    "Allopolyploids",
+    "Autopolyploids",
+    "Diploids of a new species",
+    "Hybrids with one extra chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After doubling, every chromosome has a partner. So meiosis works again.",
+    "options": [
+     "Right: four sets, two from each of two species.",
+     "Their extra sets would all come from one species.",
+     "They have two sets from each parent species, four in all.",
+     "Then the count would be 19, not 36."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-8",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gardener crosses a 36-chromosome plant with <i>P. floribunda</i>. Write the setup for the chromosome number of the offspring. Then give the number.",
+   "stimulus": "speciation-patterns-s2",
+   "why": {
+    "correct": "The gametes have 18 and 9 chromosomes: $18 + 9 = 27$. One set has no partners, so these offspring would be mostly sterile."
+   },
+   "setup": {
+    "answer": "36/2 + 18/2",
+    "mistakes": [
+     {
+      "expr": "36 + 18",
+      "why": "Each parent gives a gamete with half of its chromosomes."
+     },
+     {
+      "expr": "36/2 * 18/2",
+      "why": "The gametes fuse, so their chromosomes add up."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         36,
+         2
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         18,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-9",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is mating with S lower in females from shared hills?",
+   "stimulus": "speciation-patterns-s3",
+   "why": {
+    "correct": "45% against 8.75%: the difference is 36.25 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        36,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        7,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "That is the difference in the number of females. Change both to percent first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        36
+       ]
+      },
+      "why": "That is the drop relative to the first group. The question asks for the difference between the two percentages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-10",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the name for this pattern, and what causes it?",
+   "stimulus": "speciation-patterns-s3",
+   "options": [
+    "Fusion: hybrids mix the two species together",
+    "Reinforcement: choosy females waste fewer eggs",
+    "Polyploidy: the females have an extra set of chromosomes",
+    "Allopatry: the hills cut the gene flow between the snails"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selection strengthens the prezygotic barrier where hybrids can happen.",
+    "options": [
+     "Fusion would make females on shared hills less choosy, not more.",
+     "Right: fewer weak hybrids. This advantage exists only where S is around.",
+     "Nothing here is about chromosome sets.",
+     "Hills with both snails show the stronger barrier, so distance is not the cause."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-11",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose hybrids of R and S were as healthy and fertile as pure snails. What would you expect on the shared hills over time?",
+   "stimulus": "speciation-patterns-s3",
+   "options": [
+    "Females would become choosier still",
+    "R would stop breeding with its own kind",
+    "R and S would exchange genes and may fuse",
+    "Hybrids would split off at once as a new polyploid species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fate of a hybrid zone depends on how well the hybrids do.",
+    "options": [
+     "There would be no cost to mating with S, so nothing favors choosiness.",
+     "Nothing in the change makes own mates worse.",
+     "Right: weak barriers and good hybrids let genes flow both ways.",
+     "Healthy hybrids are not polyploid because of that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-12",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A wild potato relative has 24 chromosomes in its body cells. An error in cell division gives a fertile autopolyploid with four sets. How many chromosomes does it have?",
+   "why": {
+    "correct": "24 chromosomes are two sets of 12. Four sets are $4 \\times 12 = 48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        24
+       ]
+      },
+      "why": "24 is already two sets. Four sets are twice as many."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24,
+        1
+       ]
+      },
+      "why": "That is one extra chromosome, not a whole extra pair of sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-13",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Allopatric or sympatric? Decide how each split began.",
+   "why": {
+    "correct": "Ask whether geography stopped the gene flow."
+   },
+   "specific": {
+    "frame": "A lava flow cuts a forest of beetles in two: ___. A few finches are blown to a far island: ___. Doubled chromosome sets appear in one plant of a meadow: ___.",
+    "slots": {
+     "a": {
+      "label": "Lava flow",
+      "options": [
+       "allopatric",
+       "sympatric"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lava is a geographic barrier between the two parts."
+      }
+     },
+     "b": {
+      "label": "Far island",
+      "options": [
+       "allopatric",
+       "sympatric"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The island birds are cut off by the sea."
+      }
+     },
+     "c": {
+      "label": "Doubled sets",
+      "options": [
+       "sympatric",
+       "allopatric"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The new plant stands among its parents."
+      }
+     }
+    },
+    "model": "The lava flow and the far island are allopatric. The doubled chromosome sets are sympatric."
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-14",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new road cuts a population of large, fast-flying dragonflies and a population of wingless beetles. In which one is speciation more likely, and why?",
+   "options": [
+    "The beetles, because the road stops their gene flow",
+    "The dragonflies, because they are larger",
+    "The dragonflies, because they meet more habitats",
+    "Both alike, because the road is the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A river can be a wall for a beetle and nothing to a bird.",
+    "options": [
+     "Right: whether something is a barrier depends on how well the organism moves.",
+     "Size matters little here. They fly across the road.",
+     "They keep meeting each other too, so genes keep flowing.",
+     "The road is the same, but the animals are not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-15",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fossil clam looks the same through 6 million years of rock. Then, within a layer that took about 40,000 years to form, a second species appears beside it. Which statements fit? Select all that apply.",
+   "options": [
+    "The new species appeared in one generation",
+    "This is the pattern called punctuated equilibrium",
+    "It shows that natural selection was absent",
+    "The whole older species turned into the new one"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Fast in rock can still be slow in a lifetime.",
+    "options": [
+     "Not right: 40,000 years are thousands of generations of clams.",
+     "Right: long stability, then a new species in a geologically short time.",
+     "Not right: selection can keep a form stable and can also change it fast.",
+     "Not right: the older one was still there beside it, so a branch split off."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-16",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Apple trees and hawthorns grow in one orchard. Some flies mate on the fruit where they grew up, and the two fruits ripen weeks apart. Which statement is best?",
+   "options": [
+    "No split can begin, because the flies share one orchard",
+    "No split can begin until a polyploid fly appears",
+    "This is allopatric, because the trees are different objects",
+    "A split can begin, because the two groups seldom mate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such flies have been studied in North America since the 1800s. The two groups differ, but they still exchange some genes.",
+    "options": [
+     "Sharing an area does not guarantee gene flow.",
+     "Polyploidy is one route to sympatric speciation, mostly in plants.",
+     "No geographic barrier separates the flies.",
+     "Right: a switch of habitat cuts gene flow within one place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-17",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sterile hybrid plant has 9 chromosomes from one parent and 8 from the other. Its chromosome sets double. How many chromosomes does the fertile plant have?",
+   "why": {
+    "correct": "The hybrid has $9 + 8 = 17$. Doubling gives $2 \\times 17 = 34$, and each chromosome has a partner."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        9,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the sterile hybrid, before doubling."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "add",
+         "args": [
+          9,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "The sets double once. That is twice 17, not four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-speciation-patterns-18",
+   "unit": "species-phylogeny",
+   "topic": "speciation-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event starts most speciation?",
+   "options": [
+    "Gene flow between two groups stops",
+    "One individual decides to breed with a different kind",
+    "A species runs out of food and has to become another",
+    "Two species fuse in a hybrid zone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without gene flow, differences can build up.",
+    "options": [
+     "Right: from then on each group changes on its own.",
+     "Evolution needs no decisions, and one mating does not split a species.",
+     "Need does not make a new species. Populations can simply die out.",
+     "That turns two into one."
+    ]
+   }
+  }
+ ]
+}
