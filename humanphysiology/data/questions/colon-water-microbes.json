@@ -2,47 +2,31 @@
  "stimuli": {
   "colon-water-microbes-s1": {
    "kind": "quantitative",
-   "title": "Where the water goes",
-   "text": "All of the fluid that enters the gut of an invented adult in one day was measured.",
+   "title": "Four checkpoints",
+   "text": "In an invented volunteer, thin tubes measure how much fluid flows past three points of the gut in a day. The stool is collected as well. Each value is what is left at that point.",
    "invented": true,
    "table": {
-    "caption": "Fluid in one day (invented data for practice)",
+    "caption": "Fluid flowing past (invented data for practice)",
     "cols": [
-     "Place",
-     "Fluid entering (mL/day)"
+     "Point",
+     "Fluid (mL/day)"
     ],
     "rows": [
      [
-      "Drinks and food",
-      "2000"
+      "End of the duodenum",
+      "8800"
      ],
      [
-      "Saliva",
-      "1500"
+      "End of the jejunum",
+      "4200"
      ],
      [
-      "Stomach juice",
-      "2000"
+      "End of the ileum",
+      "1400"
      ],
      [
-      "Pancreatic juice",
-      "1500"
-     ],
-     [
-      "Bile",
-      "500"
-     ],
-     [
-      "Juice of the small intestine",
-      "1500"
-     ],
-     [
-      "Reaching the colon",
-      "1500"
-     ],
-     [
-      "Leaving in the stool",
-      "150"
+      "Stool",
+      "170"
      ]
     ]
    }
@@ -80,7 +64,7 @@
   },
   "colon-water-microbes-s3": {
    "kind": "quantitative",
-   "title": "Four days of fiber",
+   "title": "Four weeks of fiber",
    "text": "An invented volunteer eats the same food for four weeks, with different amounts of fiber each week.",
    "invented": true,
    "table": {
@@ -155,27 +139,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much fluid does the small intestine take back, in mL a day?",
+   "q": "How much fluid do the jejunum and the ileum take back together (net), in mL a day?",
    "stimulus": "colon-water-microbes-s1",
    "why": {
-    "correct": "In: 9000 mL. What reaches the colon is 1500 mL, so the small intestine takes back 7500."
+    "correct": "8800 mL enter the jejunum and 1400 leave the ileum. The difference is 7400 mL."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      {
-       "fn": "add",
-       "args": [
-        2000,
-        1500,
-        2000,
-        1500,
-        500,
-        1500
-       ]
-      },
-      1500
+      8800,
+      1400
      ]
     },
     "prob": false,
@@ -184,17 +158,11 @@
     "tol": 20,
     "mistakes": [
      {
-      "from": {
-       "fn": "sub",
-       "args": [
-        2000,
-        1500
-       ]
-      },
-      "why": "Count all that enters, not just the drinks."
+      "value": 4600,
+      "why": "That is the jejunum alone. Go on to the end of the ileum."
      },
      {
-      "value": 1500,
+      "value": 1400,
       "why": "That is what passes on to the colon."
      }
     ]
@@ -211,7 +179,7 @@
    "q": "What percentage of the fluid that reaches the colon leaves in the stool?",
    "stimulus": "colon-water-microbes-s1",
    "why": {
-    "correct": "150/1500 = 10%."
+    "correct": "170/1400 = 12%."
    },
    "numeric": {
     "from": {
@@ -221,15 +189,15 @@
       {
        "fn": "div",
        "args": [
-        150,
-        1500
+        170,
+        1400
        ]
       }
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.2,
+    "tol": 0.3,
     "mistakes": [
      {
       "from": {
@@ -239,13 +207,29 @@
         {
          "fn": "div",
          "args": [
-          150,
-          9000
+          170,
+          8800
          ]
         }
        ]
       },
-      "why": "The question asks about the fluid that reaches the colon, which is 1500 mL."
+      "why": "The question asks about the fluid that reaches the colon, which is 1400 mL."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1230,
+          1400
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that the colon takes back."
      }
     ]
    }
@@ -258,13 +242,13 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "The colon can take back about 4 L a day at most. What happens if the small intestine passes on 5 L instead of 1.5?",
+   "q": "The colon can take back about 4 L a day at most. What happens if the ileum passes on 5.5 L instead of 1.4?",
    "stimulus": "colon-water-microbes-s1",
    "options": [
     "Nothing, since the colon takes more time",
     "The stool stays as it is, and the rest goes to the kidneys",
     "The colon stretches and stores the extra fluid",
-    "About 1 L a day leaves in the stool as diarrhea"
+    "About 1.5 L a day leaves in the stool as diarrhea"
    ],
    "correct": 3,
    "why": {
@@ -273,7 +257,7 @@
      "The limit is the rate of transport, not the time.",
      "Fluid in the gut does not go to the kidneys.",
      "It can hold only a few hundred mL for a short time.",
-     "Right: 5 − 4 = 1 L. A small change upstream becomes a large change at the end."
+     "Right: 5.5 − 4 = 1.5 L. A small change upstream becomes a large change at the end."
     ]
    }
   },
@@ -285,22 +269,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the cholera toxin, which makes the small intestine pour out Cl<sup>−</sup> and water, cause such dangerous diarrhea?",
+   "q": "Compare what each part receives with what it takes back. Which part takes back the largest share?",
    "stimulus": "colon-water-microbes-s1",
    "options": [
-    "It stops the colon from taking back any water",
-    "The load goes far beyond what the colon can take",
-    "It makes the stool thick and hard to pass",
-    "The water that is lost is taken from the cells of the gut wall"
+    "The jejunum, which also takes back the largest volume",
+    "The colon, although the jejunum takes back a larger volume",
+    "The ileum, since it gets the content that is left",
+    "Each part takes back the same share of what it gets"
    ],
    "correct": 1,
    "why": {
-    "correct": "Oral rehydration works because SGLT1 still pulls sodium and water in when glucose is there.",
+    "correct": "Volume and share are two different questions. The jejunum does the bulk work, and the colon does the fine work.",
     "options": [
-     "The colon still works, but what arrives is far beyond its limit.",
-     "Right: the loss can be a liter an hour, and that empties the extracellular fluid fast.",
-     "The stools are watery.",
-     "It comes from the plasma and the interstitial fluid."
+     "Its volume is the largest, 4600 mL. But that is 52% of the 8800 mL it gets.",
+     "Right: 1230 of 1400 mL is 88%. The ileum takes back 67% and the jejunum 52%.",
+     "It takes back 2800 of 4200 mL, which is 67%.",
+     "The shares are 52%, 67% and 88%."
     ]
    }
   },
@@ -366,7 +350,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "The gut has 60 cm of such tube. By how many mL a day does the uptake rise with short-chain fatty acids, compared with the salt solution?",
+   "q": "If the piece worked like this all day, by how many mL a day would short-chain fatty acids raise the uptake, compared with the salt solution?",
    "stimulus": "colon-water-microbes-s2",
    "why": {
     "correct": "22 − 14 = 8 mL/h, and over 24 hours that is 192 mL a day."
@@ -473,7 +457,7 @@
    "q": "Why does the stool get heavier?",
    "stimulus": "colon-water-microbes-s3",
    "options": [
-    "Because the fiber itself adds weight",
+    "Because of the weight of the fiber alone",
     "Because the colon takes up less sodium",
     "Because fiber is absorbed and then released again",
     "Fiber holds water, and more bacteria grow on it"

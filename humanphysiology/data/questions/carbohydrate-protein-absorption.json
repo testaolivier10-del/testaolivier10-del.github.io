@@ -481,72 +481,65 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A small intestine is a tube 3.0 m long and 2.5 cm wide. Folds, villi and microvilli make its surface about 130 times larger than that of a smooth tube. What is the surface, in m²?",
+   "q": "A person eats 90 g of protein in a day. Another 70 g reach the gut in digestive juices and dead cells. The stool holds 10 g of protein. What percentage of all the protein in the gut was absorbed?",
    "why": {
-    "correct": "Smooth tube: π × 0.025 × 3.0 = 0.236 m². Times 130 gives 31 m², a bit less than half a badminton court."
+    "correct": "90 + 70 = 160 g in the gut. 160 − 10 = 150 g absorbed, and 150/160 = 94%."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      130,
+      100,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        3.14159,
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
-          3,
-          0.025
+          160,
+          10
          ]
-        }
+        },
+        160
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "m²",
-    "askUnit": false,
-    "tol": 0.7,
+    "unit": "%",
+    "tol": 0.6,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        3.14159,
+        100,
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          3,
-          0.025
+          80,
+          90
          ]
         }
        ]
       },
-      "why": "That is the smooth tube. Multiply by 130."
+      "why": "The gut also digests its own 70 g. Add them to the 90 g."
      },
      {
       "from": {
        "fn": "mul",
        "args": [
-        130,
+        100,
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          3.14159,
-          {
-           "fn": "mul",
-           "args": [
-            3,
-            2.5
-           ]
-          }
+          10,
+          160
          ]
         }
        ]
       },
-      "why": "2.5 cm is 0.025 m. Turn both lengths into meters first."
+      "why": "That is the share lost in the stool. Subtract it from 100%."
      }
     ]
    }

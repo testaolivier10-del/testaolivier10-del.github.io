@@ -382,7 +382,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "In which person is the high gastrin the cause rather than an answer?",
+   "q": "Whose very high gastrin drives the acid, rather than answering a lack of it?",
    "stimulus": "stomach-acid-s3",
    "options": [
     "Ana",
@@ -409,7 +409,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does Ben risk anemia after some years?",
+   "q": "Why does Ben risk a lack of vitamin B<sub>12</sub> after some years?",
    "stimulus": "stomach-acid-s3",
    "options": [
     "Without acid, iron is harder to take up",
@@ -421,7 +421,7 @@
    "why": {
     "correct": "One cell, two products. Lose the cell and you lose both.",
     "options": [
-     "True in part, but the lasting problem here is another one.",
+     "That is true and can add to an anemia, but it does not explain the missing vitamin.",
      "Red cells are not made or broken down there.",
      "Nothing suggests bleeding.",
      "Right: vitamin B12 needs it to be taken up in the ileum, and the stores last a few years."
@@ -510,28 +510,28 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "The cytosol of a parietal cell is at pH 7.2 and the juice it makes is at pH 1.2. How many times more H<sup>+</sup> is in the juice?",
+   "q": "The cytosol of a parietal cell is at pH 7.2 and the juice it makes is at pH 1.7. How many times more H<sup>+</sup> is in the juice?",
    "why": {
-    "correct": "10<sup>7.2 − 1.2</sup> = 10<sup>6</sup>, a million times."
+    "correct": "10<sup>7.2 − 1.7</sup> = 10<sup>5.5</sup>, about 320,000 times."
    },
    "numeric": {
     "from": {
      "fn": "ratio",
      "args": [
       7.2,
-      1.2
+      1.7
      ]
     },
     "prob": false,
-    "tol": 10000,
+    "tol": 5000,
     "mistakes": [
      {
-      "value": 6,
+      "value": 5.5,
       "why": "That is the difference in pH units. Turn it into a factor."
      },
      {
-      "value": 600000,
-      "why": "Close, but count the units exactly: 7.2 − 1.2 = 6.0, so the factor is 10 to the sixth."
+      "value": 550000,
+      "why": "Raise 10 to the power of 5.5. That is about 3.2 × 100,000."
      }
     ]
    }
@@ -544,9 +544,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Moving 1 mol of H<sup>+</sup> against that gradient, with no help from voltage, costs about 5.9 kJ for each factor of 10. How much ATP does the stomach need for 50 mmol of acid, if hydrolyzing 1 mol of ATP gives about 50 kJ under cell conditions? Give mol of ATP.",
+   "q": "Moving 1 mol of H<sup>+</sup> against that gradient, with no help from voltage, costs about 5.9 kJ for each factor of 10. How much ATP does the stomach need at least for 80 mmol of acid, if hydrolyzing 1 mol of ATP gives about 50 kJ under cell conditions? Give mol of ATP.",
    "why": {
-    "correct": "The gradient is 6 powers of 10, so 6 × 5.9 = 35.4 kJ/mol. For 0.050 mol that is 1.77 kJ, and 1.77/50 = 0.035 mol of ATP."
+    "correct": "The gradient is 5.5 powers of 10, so 5.5 × 5.9 = 32.5 kJ/mol. For 0.080 mol that is 2.60 kJ, and 2.60/50 = 0.052 mol of ATP. The real pump spends more, about one ATP for each H<sup>+</sup>."
    },
    "numeric": {
     "from": {
@@ -555,11 +555,11 @@
       {
        "fn": "mul",
        "args": [
-        0.05,
+        0.08,
         {
          "fn": "mul",
          "args": [
-          6,
+          5.5,
           5.9
          ]
         }
@@ -579,17 +579,17 @@
         {
          "fn": "mul",
          "args": [
-          0.05,
+          0.08,
           5.9
          ]
         },
         50
        ]
       },
-      "why": "The gradient is 6 powers of 10, so multiply 5.9 by 6 first."
+      "why": "The gradient is 5.5 powers of 10, so multiply 5.9 by 5.5 first."
      },
      {
-      "value": 1.77,
+      "value": 2.6,
       "why": "That is the energy in kJ. Divide by the 50 kJ that a mol of ATP gives."
      }
     ]
