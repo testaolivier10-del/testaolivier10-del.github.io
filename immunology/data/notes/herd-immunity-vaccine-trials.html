@@ -1,0 +1,57 @@
+<p>In a town where 90% of people are vaccinated, nearly 40% of the cases in an outbreak can be in vaccinated people. Newspapers run that number as evidence that the vaccine failed. Work out the rates and the same table shows a vaccine that cut the risk by more than nine tenths. This topic is about doing that arithmetic properly, and about the second thing a vaccine does: protecting people who never received it.</p>
+
+<h2>Measuring what a vaccine does</h2>
+<p><b>Vaccine efficacy</b> is measured in a trial. People are assigned by chance to the vaccine or to a placebo, cases are counted, and the two rates are compared:</p>
+<p>$$\text{efficacy} = \frac{\text{rate in the control group} - \text{rate in the vaccinated group}}{\text{rate in the control group}}$$</p>
+<p><b>Vaccine effectiveness</b> is the same number measured in ordinary use, where doses are stored by many hands, intervals slip, people differ and the circulating strain may have changed. It is usually a little lower, and that gap is expected rather than a sign that something went wrong.</p>
+<div class="worked">
+<p><b>Worked problem: read a trial.</b> 9,500 people get the vaccine and 9,500 get a placebo. Over six months there are 38 cases in the vaccinated group and 380 in the placebo group, of which 1 and 26 are severe. Work out both efficacies.</p>
+<p><b>1. Rates, any severity:</b> $\frac{38}{9{,}500} = 0.40\%$ and $\frac{380}{9{,}500} = 4.0\%$.</p>
+<p><b>2. Efficacy:</b> $\frac{4.0 - 0.4}{4.0} = 90\%$.</p>
+<p><b>3. Severe disease:</b> $1 - \frac{1/9{,}500}{26/9{,}500} = 1 - \frac{1}{26} = 96\%$.</p>
+<p><b>4. Read it:</b> protection against severe disease is often higher than against any disease, and the two are reported separately for that reason. With only 1 and 26 severe cases, the second number also carries much more uncertainty.</p>
+</div>
+<p>An efficacy of 90% does not mean that 10% of vaccinated people fall ill. It means their risk is 90% lower, whatever that risk was. A <b>breakthrough infection</b> is simply a case in a vaccinated person, and the number of them depends as much on how many people are vaccinated as on the vaccine.</p>
+
+<h2>Counts mislead, rates do not</h2>
+<div class="worked">
+<p><b>Worked problem: the headline and the table.</b> A town of 20,000 has 18,000 vaccinated and 2,000 not. Over a winter there are 360 cases among the vaccinated and 600 among the unvaccinated. A headline reads: "Nearly 4 in 10 cases were vaccinated."</p>
+<p><b>1. Rates:</b> $\frac{360}{18{,}000} = 2\%$ and $\frac{600}{2{,}000} = 30\%$.</p>
+<p><b>2. Effectiveness:</b> $\frac{30 - 2}{30} = 93\%$.</p>
+<p><b>3. Where the headline comes from:</b> $\frac{360}{960} = 37.5\%$ of cases. True, and it follows from 90% of the town being vaccinated.</p>
+<p><b>4. A useful number instead:</b> at the unvaccinated rate, the vaccinated group would have had 0.30 × 18,000 = 5,400 cases rather than 360.</p>
+</div>
+<p>The general rule is worth memorizing: when nearly everyone is vaccinated, most of the few cases will be in vaccinated people, even for a very good vaccine. Compare rates between groups, never counts.</p>
+
+<h2>Herd immunity</h2>
+<figure id="fig-chains" data-fig="herd-immunity-chains"><figcaption>Same first case, same microbe. Only the share immune differs.</figcaption></figure>
+<p>An infection that passes from person to person needs a new host each time. The <b>basic reproduction number</b>, R₀, is how many new cases one case causes when nobody is immune. If a share <i>p</i> of contacts is immune, each case passes it on to about R₀ × (1 − <i>p</i>) people. The outbreak stops growing when that falls to 1, which gives the <b>herd immunity threshold</b>:</p>
+<p>$$\text{threshold} = 1 - \frac{1}{R_0}$$</p>
+<figure id="fig-curve" data-fig="herd-immunity-threshold-curve"><figcaption>The curve is steep at first and then flattens, which is why very contagious infections need nearly everyone.</figcaption></figure>
+<p>Vaccinating is not the same as making someone immune, so the coverage needed is higher than the threshold:</p>
+<p>$$\text{coverage} = \frac{\text{threshold}}{\text{how well the vaccine stops infection}}$$</p>
+<div class="worked">
+<p><b>Worked problem: two infections.</b> Infection P has R₀ = 4 with a vaccine that stops infection in 95% of people. Infection Q has R₀ = 16 with a vaccine that stops infection in 80%. What coverage does each need?</p>
+<p><b>1. P:</b> threshold $1 - \frac{1}{4} = 75\%$; coverage $\frac{75}{95} = 79\%$.</p>
+<p><b>2. Q:</b> threshold $1 - \frac{1}{16} = 93.75\%$; coverage $\frac{93.75}{80} = 117\%$.</p>
+<p><b>3. Read it:</b> above 100% is not a coverage you can reach. With this vaccine, Q cannot be held by vaccination alone. A better vaccine, more doses or other measures would be needed.</p>
+</div>
+
+<h2>What the model leaves out</h2>
+<ul>
+<li><b>People do not mix evenly.</b> A national average above the threshold can hide a town or a school far below it, and that is where outbreaks start.</li>
+<li><b>Protection against infection is not protection against illness.</b> A vaccine that prevents disease but lets people carry and pass the microbe protects the person much more than the people around them.</li>
+<li><b>Immunity fades.</b> The share immune is not the share ever vaccinated.</li>
+<li><b>It does nothing for infections that do not pass between people.</b> Tetanus comes from soil. No amount of coverage protects an unvaccinated person from it.</li>
+</ul>
+
+<h2>Correlates of protection</h2>
+<p>Counting cases takes a large trial and a lot of time. A <b>correlate of protection</b> is a measurement, usually an antibody level, that goes with protection closely enough to stand in for counting. Where one is established, a new version of a vaccine can be judged by whether it reaches that level. Correlates are known for relatively few diseases, a level that works for one vaccine does not always fit another, and T cell protection is harder to capture this way than antibody.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Comparing counts of cases.</b> Compare rates, and say what the denominator is.</li>
+<li><b>Reading 95% efficacy as "5% fall ill".</b> It is a drop in risk.</li>
+<li><b>Mixing coverage with immunity.</b> Immune share = coverage × how well the vaccine works.</li>
+<li><b>Treating R₀ as a constant of the microbe.</b> It depends on how people live together, so published ranges are wide.</li>
+</ul>

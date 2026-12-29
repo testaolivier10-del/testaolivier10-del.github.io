@@ -1,0 +1,757 @@
+{
+ "stimuli": {
+  "herd-immunity-vaccine-trials-s1": {
+   "kind": "quantitative",
+   "title": "A trial of one vaccine",
+   "text": "Invented data in the shape of a vaccine trial. Volunteers are assigned by chance to the vaccine or to a placebo, and cases of the disease are counted over six months.",
+   "invented": true,
+   "table": {
+    "caption": "Six months of follow-up (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Cases",
+     "Severe cases"
+    ],
+    "rows": [
+     [
+      "vaccine",
+      "9,500",
+      "38",
+      "1"
+     ],
+     [
+      "placebo",
+      "9,500",
+      "380",
+      "26"
+     ]
+    ]
+   }
+  },
+  "herd-immunity-vaccine-trials-s2": {
+   "kind": "quantitative",
+   "title": "Who gets sick in a well vaccinated town",
+   "text": "Invented data. A town of 20,000 people meets a virus. The table shows the vaccinated and unvaccinated groups and what happened over one winter.",
+   "invented": true,
+   "table": {
+    "caption": "One winter (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Cases",
+     "Hospital stays"
+    ],
+    "rows": [
+     [
+      "vaccinated",
+      "18,000",
+      "360",
+      "6"
+     ],
+     [
+      "not vaccinated",
+      "2,000",
+      "600",
+      "40"
+     ]
+    ]
+   }
+  },
+  "herd-immunity-vaccine-trials-s3": {
+   "kind": "quantitative",
+   "title": "Three diseases, three thresholds",
+   "text": "Invented but realistic figures. For three infections that pass from person to person, the table gives the basic reproduction number and how well a vaccine stops infection.",
+   "invented": true,
+   "table": {
+    "caption": "Three infections (invented data for practice)",
+    "cols": [
+     "Disease",
+     "R₀",
+     "Vaccine stops infection in"
+    ],
+    "rows": [
+     [
+      "P",
+      "4",
+      "95%"
+     ],
+     [
+      "Q",
+      "9",
+      "90%"
+     ],
+     [
+      "R",
+      "16",
+      "80%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-herd-immunity-vaccine-trials-1",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rate of disease in the placebo group, per 1,000 people?",
+   "stimulus": "herd-immunity-vaccine-trials-s1",
+   "why": {
+    "correct": "$\\frac{380}{9{,}500} \\times 1{,}000 = 40$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      380,
+      9500,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "/1000",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 380,
+      "why": "That is the number of cases, not a rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-2",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the efficacy of this vaccine against disease of any severity?",
+   "stimulus": "herd-immunity-vaccine-trials-s1",
+   "why": {
+    "correct": "Rates: $\\frac{38}{9{,}500} = 0.4\\%$ and $\\frac{380}{9{,}500} = 4.0\\%$. Efficacy $= \\frac{4.0 - 0.4}{4.0} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "efficacy",
+       "args": [
+        38,
+        9500,
+        380,
+        9500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share of the risk that is left."
+     },
+     {
+      "value": 342,
+      "why": "That is the difference in the number of cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-3",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the efficacy against severe disease?",
+   "stimulus": "herd-immunity-vaccine-trials-s1",
+   "why": {
+    "correct": "$1 - \\frac{1/9{,}500}{26/9{,}500} = 1 - \\frac{1}{26} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "efficacy",
+       "args": [
+        1,
+        9500,
+        26,
+        9500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the efficacy against disease of any severity. Use the severe column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-4",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the two groups the same size and assigned by chance?",
+   "stimulus": "herd-immunity-vaccine-trials-s1",
+   "options": [
+    "So that the efficacy formula can be used",
+    "So that the trial finishes faster",
+    "So that everyone has the same chance of catching the disease",
+    "So that the groups differ in the vaccine and little else"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the design that turns a comparison into a test of a cause.",
+    "options": [
+     "Rates can be compared even when groups differ in size.",
+     "Speed depends on how many cases occur, not on how people were assigned.",
+     "Assignment by chance does not make exposures equal for each person.",
+     "Right: age, health and behavior then even out, so the difference in cases can be read as the vaccine’s effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-5",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same vaccine is later used in a country and the drop in disease is 78%, not 90%. Name two reasons that are not a failure of the vaccine.",
+   "stimulus": "herd-immunity-vaccine-trials-s1",
+   "options": [
+    "People in the country were counted twice",
+    "The trial result was a mistake",
+    "The vaccine was changed after the trial",
+    "Different people and conditions of use"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A trial measures efficacy. Ordinary use measures effectiveness. The second is usually a little lower.",
+    "options": [
+     "Double counting would be a fault in the measurement, not an ordinary reason.",
+     "A gap between trial and field use is expected, not a sign of error.",
+     "Nothing says it was, and this would be a change of the product.",
+     "Right: age, health, storage, timing between doses and the circulating strain all differ outside a trial."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-6",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of all cases is in vaccinated people?",
+   "stimulus": "herd-immunity-vaccine-trials-s2",
+   "why": {
+    "correct": "$360 + 600 = 960$ cases in all. $\\frac{360}{960} \\times 100 = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        360,
+        960
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the share of the town that was unvaccinated, as a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-7",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the effectiveness of the vaccine against disease here?",
+   "stimulus": "herd-immunity-vaccine-trials-s2",
+   "why": {
+    "correct": "Rates: $\\frac{360}{18{,}000} = 2\\%$ and $\\frac{600}{2{,}000} = 30\\%$. Effectiveness $= \\frac{30 - 2}{30} = 93\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "efficacy",
+       "args": [
+        360,
+        18000,
+        600,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is the share of cases that were vaccinated. Compare rates, not counts."
+     },
+     {
+      "value": 40,
+      "why": "That is the difference in the two rates in percentage points, not the effectiveness."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-8",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper writes that the vaccine failed because 37.5% of cases were vaccinated. What is wrong with that reading?",
+   "stimulus": "herd-immunity-vaccine-trials-s2",
+   "options": [
+    "Hospital stays should be counted instead of cases",
+    "Nearly everyone in the town was vaccinated",
+    "The vaccinated group had more exposure",
+    "The groups were assigned by chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare rates. A count of cases in each group says as much about group sizes as about the vaccine.",
+    "options": [
+     "Both are useful. The error is comparing counts rather than rates.",
+     "Right: when 90% of people are vaccinated, even a good vaccine leaves a large share of the few cases among them.",
+     "Nothing here says that, and it would be a separate claim.",
+     "In a town nobody assigned anything, and that is not the error here."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-9",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many hospital stays would the vaccinated group have had at the unvaccinated group’s rate?",
+   "stimulus": "herd-immunity-vaccine-trials-s2",
+   "why": {
+    "correct": "The unvaccinated rate is $\\frac{40}{2{,}000} = 0.02$. $0.02 \\times 18{,}000 = 360$ stays, against the 6 that happened."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      18000,
+      {
+       "fn": "div",
+       "args": [
+        40,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the number in the unvaccinated group, not the expected number in a group nine times larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-10",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which number in this table is the best measure of what the vaccine did for the town?",
+   "stimulus": "herd-immunity-vaccine-trials-s2",
+   "options": [
+    "The 37.5% of cases who were vaccinated",
+    "360 expected stays against 6 actual",
+    "The 18,000 vaccinated people",
+    "The 960 cases of the winter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rates first, then the number of events avoided. That is what a health department reports.",
+    "options": [
+     "That depends mostly on how many people were vaccinated.",
+     "Right: that says how much serious illness was avoided, in people.",
+     "That is the size of the group, not an outcome.",
+     "A total with no comparison says nothing about the vaccine."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-11",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of people must be immune to stop disease P from growing?",
+   "stimulus": "herd-immunity-vaccine-trials-s3",
+   "why": {
+    "correct": "$1 - \\frac{1}{4} = 0.75$, so 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "herd",
+       "args": [
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is 1/R₀, the share that may remain able to catch it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-12",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of people must be vaccinated against disease Q?",
+   "stimulus": "herd-immunity-vaccine-trials-s3",
+   "why": {
+    "correct": "Threshold: $1 - \\frac{1}{9} = 88.9\\%$ immune. With a vaccine that works in 90%: $\\frac{88.9}{0.9} = 98.8\\%$ vaccinated."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "coverage",
+       "args": [
+        9,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 88.9,
+      "why": "That is the share that must be immune. Not everyone vaccinated becomes immune."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-13",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does your answer for disease R say about controlling it by vaccination alone?",
+   "stimulus": "herd-immunity-vaccine-trials-s3",
+   "options": [
+    "It cannot be done with this vaccine",
+    "It needs a second dose of the same vaccine",
+    "It needs about 94% of people vaccinated",
+    "It is easier than for disease Q"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out the number before you judge. A vaccine can be useful and still unable to reach a threshold on its own.",
+    "options": [
+     "Right: the threshold is 93.75% immune, and a vaccine that works in 80% cannot reach that even at full coverage.",
+     "The table gives one figure for how well the vaccine works, so a second dose is not in it.",
+     "94% vaccinated would leave only 75% immune.",
+     "Its threshold is higher and its vaccine weaker."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-14",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The model behind the threshold assumes that people mix evenly. What goes wrong when they do not?",
+   "stimulus": "herd-immunity-vaccine-trials-s3",
+   "options": [
+    "Herd immunity stops working anywhere",
+    "R₀ falls when people cluster",
+    "The threshold formula gives a number that is too low for everyone",
+    "Pockets of unvaccinated people can still have outbreaks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Measles outbreaks in well vaccinated countries nearly always start in a group with low coverage.",
+    "options": [
+     "It still works where coverage is high.",
+     "Clustering can make local spread worse, not better.",
+     "It is not uniformly too low. It is the wrong question for a clustered population.",
+     "Right: a national average above the threshold hides groups that are far below it."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-15",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "For which of these would herd immunity not help a person who is not immune?",
+   "stimulus": "herd-immunity-vaccine-trials-s3",
+   "options": [
+    "Whooping cough in a newborn",
+    "Tetanus, which comes from soil",
+    "Measles, which passes easily between people",
+    "A winter lung virus in a care home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask one question: does this infection pass from person to person?",
+    "options": [
+     "Here it is one of the main protections available.",
+     "Right: it does not pass between people, and that chain is what herd immunity breaks.",
+     "Herd immunity works best for infections like this.",
+     "People pass it to each other, so coverage around them helps."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-16",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does R₀ measure?",
+   "options": [
+    "The share of people who must be vaccinated",
+    "New cases from one case, in a group with no immunity",
+    "How deadly an infection is",
+    "How long immunity lasts after infection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "R₀ is not fixed by the microbe alone: crowding, season and behavior change it.",
+    "options": [
+     "That is the threshold, worked out from R₀.",
+     "Right: it depends on the microbe and on how people live together.",
+     "R₀ is about spread, not severity.",
+     "That is a different question."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-17",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about vaccine efficacy are right? Select all that apply.",
+   "options": [
+    "It compares rates in two groups",
+    "It is measured in a trial, with people assigned by chance",
+    "It says how long protection lasts",
+    "Efficacy against severe disease can differ from efficacy against any disease",
+    "An efficacy of 95% means 5% of vaccinated people fall ill"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Read it as a drop in risk, in a stated group, over a stated time, against a stated outcome.",
+    "options": [
+     "Rate in the vaccinated group against the control group.",
+     "That is what separates efficacy from effectiveness.",
+     "Duration is measured separately, over time.",
+     "They are often different, and both are worth reporting.",
+     "It means the risk is 95% lower, whatever that risk was."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-18",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is a correlate of protection, and why is it useful?",
+   "options": [
+    "A measurement that stands in for counting cases",
+    "The number of cases avoided in a trial",
+    "The share of people vaccinated",
+    "The level of antibody that a vaccine always reaches"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Correlates are known for few diseases, and a level that works for one vaccine may not fit another.",
+    "options": [
+     "Right: an antibody level that goes with protection lets a new vaccine be judged without a trial that waits for cases.",
+     "That is the outcome itself, not a stand-in for it.",
+     "That is coverage.",
+     "A correlate is about protection, not about what one vaccine reaches."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-19",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine lowers disease by 70% but does not stop people from carrying and passing the microbe. What follows for herd immunity?",
+   "options": [
+    "It protects the person more than the people around them",
+    "It raises herd immunity in proportion to its efficacy against disease",
+    "It removes the need for coverage targets",
+    "It makes no difference to anyone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why trials now try to measure infection as well as disease.",
+    "options": [
+     "Right: herd immunity needs transmission to fall, not only illness.",
+     "The threshold formula uses protection against infection, not against illness.",
+     "Targets matter more when a vaccine protects the individual mainly.",
+     "It prevents most illness in the person who gets it."
+    ]
+   }
+  },
+  {
+   "id": "imm-herd-immunity-vaccine-trials-20",
+   "unit": "vaccination",
+   "topic": "herd-immunity-vaccine-trials",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the calculation for an infection with R₀ = 5 and a vaccine that stops infection in 80% of people.",
+   "why": {
+    "correct": "With this vaccine there is no margin at all, which is a practical way of saying that a better vaccine or another measure is needed."
+   },
+   "specific": {
+    "frame": "The threshold is ___ immune, so the share that must be vaccinated is ___.",
+    "slots": {
+     "a": {
+      "label": "Threshold",
+      "options": [
+       "80%",
+       "20%",
+       "50%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1/R₀, the share that may stay able to catch it.",
+       "2": "Work out 1 − 1/5."
+      }
+     },
+     "b": {
+      "label": "Coverage",
+      "options": [
+       "100%",
+       "80%",
+       "64%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vaccinating 80% would leave only 64% immune.",
+       "2": "That is the immune share after vaccinating 80%."
+      }
+     }
+    },
+    "model": "The threshold is 80% immune, so the share that must be vaccinated is 100%."
+   }
+  }
+ ]
+}

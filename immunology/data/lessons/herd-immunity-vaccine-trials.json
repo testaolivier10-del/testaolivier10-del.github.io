@@ -1,0 +1,72 @@
+{
+ "topic": "herd-immunity-vaccine-trials",
+ "hook": "A measles outbreak can start in a country where 92% of children are vaccinated and stop in one where 95% are. Three percentage points sound like nothing. For a virus this contagious, they are the difference between chains that die out and chains that keep going.",
+ "prereq": [
+  {
+   "q": "What does a vaccine give a person, in one phrase?",
+   "options": [
+    "Active immunity with memory",
+    "Borrowed antibody for a few weeks",
+    "A mild form of the disease that lasts"
+   ],
+   "correct": 0,
+   "why": "The antigen is met safely and memory cells stay.",
+   "review": "active-passive-immunization"
+  },
+  {
+   "q": "Which vaccine kind works in babies against a capsule-coated bacterium?",
+   "options": [
+    "A conjugate",
+    "A pure sugar vaccine",
+    "A toxoid"
+   ],
+   "correct": 0,
+   "why": "Joining the sugar to a protein brings in T cell help.",
+   "review": "vaccine-types"
+  }
+ ],
+ "figure": {
+  "figure": "herd-immunity-chains",
+  "caption": "The same first case in two groups that differ only in how many are immune."
+ },
+ "chain": [
+  {
+   "cause": "A vaccinated person becomes immune",
+   "effect": "they are much less likely to catch and pass the microbe"
+  },
+  {
+   "cause": "Enough people around a case are immune",
+   "effect": "each case passes it to fewer than one new person"
+  },
+  {
+   "cause": "The chain of transmission shrinks",
+   "effect": "people who cannot be vaccinated are protected too"
+  },
+  {
+   "cause": "Coverage falls below the threshold",
+   "effect": "chains grow again, usually first where coverage is lowest"
+  }
+ ],
+ "ideas": [
+  "R₀ is the number of new cases one case causes when nobody is immune.",
+  "The threshold is 1 − 1/R₀, and the share vaccinated must be threshold ÷ how well the vaccine works.",
+  "Efficacy is measured in a trial, effectiveness in ordinary use; the second is usually a little lower.",
+  "Compare rates between groups, never counts of cases.",
+  "Herd immunity needs transmission to fall, and it does nothing for infections that do not pass between people."
+ ],
+ "misconception": {
+  "wrong": "If many cases are in vaccinated people, the vaccine is not working.",
+  "right": "Where nearly everyone is vaccinated, even a good vaccine leaves a large share of the few cases among them. Compare rates."
+ },
+ "check": [
+  "imm-herd-immunity-vaccine-trials-2",
+  "imm-herd-immunity-vaccine-trials-3",
+  "imm-herd-immunity-vaccine-trials-8",
+  "imm-herd-immunity-vaccine-trials-9",
+  "imm-herd-immunity-vaccine-trials-12",
+  "imm-herd-immunity-vaccine-trials-14",
+  "imm-herd-immunity-vaccine-trials-16",
+  "imm-herd-immunity-vaccine-trials-17"
+ ],
+ "summary": "Herd immunity is the protection that people who are not immune get from those who are. The simplest model puts the threshold at 1 − 1/R₀, and the share that must be vaccinated at that threshold divided by how well the vaccine stops infection. Efficacy comes from a trial with people assigned by chance; effectiveness comes from ordinary use and is usually a little lower. Both compare rates, never counts, which is why a large share of cases among vaccinated people is expected where coverage is high. Herd immunity needs transmission to fall and does nothing for infections that do not pass from person to person."
+}
