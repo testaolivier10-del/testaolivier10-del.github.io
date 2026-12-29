@@ -31,7 +31,7 @@
      [
       "4",
       "Call rate",
-      "0.040"
+      "0.038"
      ],
      [
       "5",
@@ -187,7 +187,7 @@
    "q": "How many are significant with the Benjamini-Hochberg procedure at a false discovery rate of 0.05?",
    "stimulus": "multiple-testing-s1",
    "why": {
-    "correct": "The cutoffs $\\frac{i}{5} \\times 0.05$ are 0.01, 0.02, 0.03, 0.04 and 0.05. The largest rank that meets its cutoff is 4, since $0.040 \\le 0.04$. So ranks 1 to 4 count."
+    "correct": "The cutoffs $\\frac{i}{5} \\times 0.05$ are 0.01, 0.02, 0.03, 0.04 and 0.05. The largest rank that meets its cutoff is 4, since $0.038 \\le 0.04$. So ranks 1 to 4 count."
    },
    "numeric": {
     "from": {
@@ -206,7 +206,7 @@
      },
      {
       "value": 3,
-      "why": "Check rank 4 as well: 0.040 is at its cutoff of 0.04, which is enough."
+      "why": "Check rank 4 as well: 0.038 is below its cutoff of 0.04."
      }
     ]
    }
