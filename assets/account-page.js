@@ -39,7 +39,7 @@
     { key: 'evolution', paid: true },
   ];
   // courses:end
-  var PATH = { nremt: '/nremt/', ochem: '/ochem/', anp: '/anatomy-physiology/', apbio: '/bio/', apchem: '/chem/', apphys: '/physics/', apcalc: '/calculus/', apstat: '/statistics/', apenv: '/environmental-science/', genetics: '/genetics/', biostatistics: '/biostatistics/', humanphysiology: '/humanphysiology/', ecology: '/ecology/', evolution: '/evolution/', collegephysics: '/collegephysics/', generalchemistry: '/generalchemistry/', cellbiology: '/cellbiology/', microbiology: '/microbiology/', biochemistry: '/biochemistry/', appsych: '/psychology/', apprecalc: '/precalculus/', apcalcbc: '/calculus-bc/', apmacro: '/macroeconomics/', apmicro: '/microeconomics/', aphug: '/human-geography/' };
+  var PATH = { nremt: '/nremt/', ochem: '/ochem/', anp: '/anatomy-physiology/', apbio: '/bio/', apchem: '/chem/', apphys: '/physics/', apcalc: '/calculus/', apstat: '/statistics/', apenv: '/environmental-science/', genetics: '/genetics/', immunology: '/immunology/', biostatistics: '/biostatistics/', humanphysiology: '/humanphysiology/', ecology: '/ecology/', evolution: '/evolution/', collegephysics: '/collegephysics/', generalchemistry: '/generalchemistry/', cellbiology: '/cellbiology/', microbiology: '/microbiology/', biochemistry: '/biochemistry/', appsych: '/psychology/', apprecalc: '/precalculus/', apcalcbc: '/calculus-bc/', apmacro: '/macroeconomics/', apmicro: '/microeconomics/', aphug: '/human-geography/' };
   var COURSE_ORDER = COURSE_LIST.filter(function (c) { return c.paid; }).map(function (c) { return c.key; });
 
   var A, P;

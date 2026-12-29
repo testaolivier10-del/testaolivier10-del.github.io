@@ -116,6 +116,8 @@
     blurb: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.' };
   COURSES.biostatistics = { name: 'Biostatistics', home: '/biostatistics/', dash: '/biostatistics/dashboard.html', path: '/assets/path/biostatistics.json',
     blurb: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.' };
+  COURSES.immunology = { name: 'Immunology', home: '/immunology/', dash: '/immunology/dashboard.html', path: '/assets/path/immunology.json',
+    blurb: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.' };
   var PATHS = {};
 
   function esc(s){

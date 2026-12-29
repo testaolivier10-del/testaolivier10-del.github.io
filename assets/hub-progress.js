@@ -250,6 +250,16 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/immunology-spec.md).
+    immunology: [
+      { min: 1, title: 'Barrier Guard' },
+      { min: 3, title: 'Antigen Spotter' },
+      { min: 6, title: 'Complement Caller' },
+      { min: 10, title: 'Antibody Builder' },
+      { min: 15, title: 'T Cell Trainer' },
+      { min: 20, title: 'Memory Keeper' },
+      { min: 30, title: 'Immunology Legend' },
+    ],
     // Provisional (docs/biostatistics-spec.md).
     biostatistics: [
       { min: 1, title: 'Data Collector' },

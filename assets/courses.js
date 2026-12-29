@@ -219,6 +219,12 @@
       path: '/biostatistics/', dir: 'biostatistics', storagePrefix: 'biostatistics_', rankLabel: 'Biostatistics rank',
       searchLabel: 'Biostatistics', aliases: ['biostats', 'bst'], paid: false, status: 'hidden', order: 24,
     },
+    {
+      // A college course on the Genetics engine (docs/immunology-spec.md). Hidden, and unpaid until its launch.
+      key: 'immunology', short: 'Immunology', name: 'Immunology', productName: 'Immunology',
+      path: '/immunology/', dir: 'immunology', storagePrefix: 'immunology_', rankLabel: 'Immunology rank',
+      searchLabel: 'Immunology', aliases: ['immuno', 'immunobiology', 'imm'], paid: false, status: 'hidden', order: 27,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

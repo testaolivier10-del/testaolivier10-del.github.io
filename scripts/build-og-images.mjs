@@ -278,6 +278,13 @@ const CARDS = [
     title: 'College biostatistics, one data set at a time',
     sub: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.',
   },
+  {
+    out: 'immunology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College immunology, one cell at a time',
+    sub: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

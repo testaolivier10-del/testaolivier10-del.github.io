@@ -260,6 +260,16 @@ const COURSE_RULES = {
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
+  immunology: [
+    '',
+    'This student is taking a college immunology course. Additional guidance:',
+    '- Name the cell, the receptor and what it binds, then the signal and the result. Say where in the body and when it happens.',
+    '- Keep innate and adaptive, B and T, and class I and class II apart.',
+    '- Teach infection and vaccines at the level of a general college course. Never explain how a microbe could be made to escape immunity or become more dangerous.',
+    '- Do not diagnose or give medical or vaccine advice for a real person; suggest a doctor or pharmacist.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
   biostatistics: [
     '',
     'This student is taking a college biostatistics course. Additional guidance:',

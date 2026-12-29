@@ -1113,6 +1113,51 @@
         });
       }],
     ],
+    // Immunology: the same, from scripts/build-immunology.mjs (empty until a chapter is published; the course is hidden).
+    immunology: [
+      ['lessons', function () {
+        return loadScript('immunology/assets/imm-curriculum.js').then(function () {
+          return apbioStructureChunks(window.ImmCurriculum, 'immunology', 'immunology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('immunology/assets/imm-math.js').catch(function () {}).then(function () {
+          return getJson('immunology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('immunology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('immunology/assets/imm-math.js').catch(function () {}).then(function () {
+          return getJson('immunology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'immunology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.imm-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.imm-crumb,.imm-onward,.imm-share,.imm-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'immunology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
     // Biostatistics: the same, from scripts/build-biostatistics.mjs (empty until a chapter is published; the course is hidden).
     biostatistics: [
       ['lessons', function () {

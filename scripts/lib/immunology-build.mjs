@@ -51,7 +51,7 @@ export const IDENTITY = {
 // of Chapters 1 and 2; every notes page is free. Change it here and in
 // assets/premium.js COURSES.immunology.freeChapters (scripts/test/immunology-build.test.mjs
 // compares the two), then rebuild.
-export const FREE_CHAPTERS = ['genes-cell-division', 'mendel-probability'];
+export const FREE_CHAPTERS = ['immune-overview', 'innate-immune-recognition'];
 export const MAP_PATH = join(ROOT, 'docs', 'immunology-dependency-map.json');
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -436,6 +436,25 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['immunology'] = [
+  // The Immunology shell: the recipes, the expression parser and the grader every question page loads.
+  'immunology/index.html',
+  'immunology/learn.html',
+  'immunology/search.html',
+  'immunology/tools.html',
+  'immunology/dashboard.html',
+  'immunology/manifest.json',
+  'immunology/assets/imm.css',
+  'immunology/assets/imm-curriculum.js',
+  'immunology/assets/imm-core.js',
+  'immunology/assets/imm-math.js',
+  'immunology/assets/imm-calc.js',
+  'immunology/assets/imm-expr.js',
+  'immunology/assets/imm-grade.js',
+  'immunology/assets/imm-questions.js',
+  'immunology/assets/imm-nav.js',
+  'immunology/assets/glossary.json',
+];
 COURSE_URLS['biostatistics'] = [
   // The Biostatistics shell: the recipes, the expression parser and the grader every question page loads.
   'biostatistics/index.html',
