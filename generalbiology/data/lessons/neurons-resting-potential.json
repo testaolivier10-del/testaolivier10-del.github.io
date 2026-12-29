@@ -1,0 +1,71 @@
+{
+ "topic": "neurons-resting-potential",
+ "hook": "A giraffe has nerve cells that run from the base of its spine to its hoof, more than two meters in one cell. A message has to travel the whole way, and it must not fade. The cell manages it with nothing more than salt, water and a thin membrane.",
+ "prereq": [
+  {
+   "q": "What does the sodium-potassium pump do in each cycle?",
+   "options": [
+    "Three Na+ out, two K+ in",
+    "Three K+ out, two Na+ in",
+    "One Na+ and one K+ out"
+   ],
+   "correct": 0,
+   "why": "It uses one ATP per cycle and keeps both gradients up.",
+   "review": "active-bulk-transport"
+  },
+  {
+   "q": "Why do ions need a channel to cross a membrane?",
+   "options": [
+    "The middle of the membrane is nonpolar",
+    "Ions are larger than proteins",
+    "Ions do not diffuse at all"
+   ],
+   "correct": 0,
+   "why": "Charged particles are held back by the oily middle of the bilayer.",
+   "review": "diffusion-channels"
+  }
+ ],
+ "figure": {
+  "figure": "neurons-resting-potential-parts",
+  "caption": "Signals come in at the dendrites and leave at the axon terminals."
+ },
+ "chain": [
+  {
+   "cause": "The pump keeps K<sup>+</sup> high inside and Na<sup>+</sup> high outside",
+   "effect": "both ions have a gradient to run down"
+  },
+  {
+   "cause": "At rest, many K<sup>+</sup> channels and few Na<sup>+</sup> channels are open",
+   "effect": "mostly K<sup>+</sup> leaks out"
+  },
+  {
+   "cause": "Positive charge leaves",
+   "effect": "the inside becomes negative"
+  },
+  {
+   "cause": "The negative inside pulls K<sup>+</sup> back",
+   "effect": "the voltage settles near −70 mV"
+  }
+ ],
+ "ideas": [
+  "Dendrites receive, the cell body combines, the axon sends.",
+  "Sensory neurons bring news in. Interneurons connect. Motor neurons send orders out.",
+  "Resting potential: about −60 to −80 mV, inside negative.",
+  "Equilibrium potential: the voltage at which one ion has no net movement. About −90 mV for K<sup>+</sup> and +60 mV for Na<sup>+</sup>."
+ ],
+ "misconception": {
+  "wrong": "The pump makes the resting potential by itself, because it sends out three charges for two.",
+  "right": "That adds a few millivolts. The pump’s main job is to build the gradients. The voltage comes mostly from K<sup>+</sup> that leaks back out through open channels."
+ },
+ "check": [
+  "gbi-neurons-resting-potential-1",
+  "gbi-neurons-resting-potential-2",
+  "gbi-neurons-resting-potential-5",
+  "gbi-neurons-resting-potential-6",
+  "gbi-neurons-resting-potential-8",
+  "gbi-neurons-resting-potential-10",
+  "gbi-neurons-resting-potential-12",
+  "gbi-neurons-resting-potential-15"
+ ],
+ "summary": "Neurons receive signals at dendrites and send them along an axon. At rest, the inside is about 70 mV more negative than the outside. The sodium-potassium pump builds the gradients, and K<sup>+</sup> leaking out through open channels makes most of the voltage. Each ion has an equilibrium potential, and the resting potential lies close to that of K<sup>+</sup>."
+}

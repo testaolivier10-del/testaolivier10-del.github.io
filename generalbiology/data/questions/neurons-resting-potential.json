@@ -1,0 +1,821 @@
+{
+ "stimuli": {
+  "neurons-resting-potential-s1": {
+   "kind": "quantitative",
+   "title": "Four cells from a newt",
+   "text": "A student fills four cells of a newt with dye and follows every branch.",
+   "invented": true,
+   "table": {
+    "caption": "Shape and position of four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Cell body lies in",
+     "Its branches",
+     "Length of longest branch"
+    ],
+    "rows": [
+     [
+      "P",
+      "spinal cord",
+      "many dendrites, one axon that ends on a leg muscle",
+      "42 mm"
+     ],
+     [
+      "Q",
+      "beside the spinal cord",
+      "one end in the skin of a toe, one in the spinal cord",
+      "55 mm"
+     ],
+     [
+      "R",
+      "brain",
+      "many dendrites, one axon; both ends touch neurons in the brain",
+      "0.3 mm"
+     ],
+     [
+      "S",
+      "brain",
+      "flat arms wrapped around axons of other cells",
+      "0.05 mm"
+     ]
+    ]
+   }
+  },
+  "neurons-resting-potential-s2": {
+   "kind": "quantitative",
+   "title": "Ions around a crab’s neuron",
+   "text": "Crabs live in salt water, so their body fluid is salty. These are the concentrations at a neuron of one crab, whose resting potential is −65 mV. At 20 °C the equilibrium potential of an ion with one positive charge is $E = 58 \\times \\log_{10}\\left(\\frac{\\text{outside}}{\\text{inside}}\\right)$ in mV.",
+   "invented": true,
+   "table": {
+    "caption": "Ion concentrations (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Outside (mM)",
+     "Inside (mM)"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "11",
+      "350"
+     ],
+     [
+      "Na<sup>+</sup>",
+      "460",
+      "46"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "520",
+      "40"
+     ]
+    ]
+   }
+  },
+  "neurons-resting-potential-s3": {
+   "kind": "quantitative",
+   "title": "Shutting doors in a slug neuron",
+   "text": "A large neuron of a slug lies in a dish. Its resting potential is measured after different treatments.",
+   "invented": true,
+   "table": {
+    "caption": "Resting potential of one neuron (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Voltage (mV)"
+    ],
+    "rows": [
+     [
+      "None",
+      "−56"
+     ],
+     [
+      "Most open K<sup>+</sup> channels blocked",
+      "−29"
+     ],
+     [
+      "Most open Na<sup>+</sup> channels blocked",
+      "−71"
+     ],
+     [
+      "Sodium-potassium pump blocked, after 2 minutes",
+      "−53"
+     ],
+     [
+      "Sodium-potassium pump blocked, after 4 hours",
+      "−9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-neurons-resting-potential-1",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "A neuron receives signals at one end and sends them from the other. Which part carries the signal over a long distance?",
+   "options": [
+    "A dendrite, one of the short branches",
+    "The nucleus, in the middle of the cell body",
+    "The axon, a long extension",
+    "A glial cell, which is wrapped around the neuron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dendrites bring signals in. The axon takes them away.",
+    "options": [
+     "Dendrites receive signals. Most of them are short.",
+     "The nucleus holds the DNA. It carries no electrical signal.",
+     "Right: it runs from the cell body to the next cells.",
+     "That is a separate cell which supports the neuron."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-2",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell is a motor neuron?",
+   "stimulus": "neurons-resting-potential-s1",
+   "options": [
+    "Cell P",
+    "Cell Q",
+    "Cell R",
+    "Cell S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask where the cell gets its message and where it delivers it.",
+    "options": [
+     "Right: it carries signals out of the spinal cord to a muscle.",
+     "It brings signals in from the skin, so it is a sensory neuron.",
+     "Both of its ends lie among neurons, so it is an interneuron.",
+     "It has no axon. It wraps around the axons of others."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-3",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely job of cell S?",
+   "stimulus": "neurons-resting-potential-s1",
+   "options": [
+    "To send signals from the brain to muscles",
+    "To sense touch and report it to the brain",
+    "To compare the signals of many neurons",
+    "To insulate the axons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glia do the support work: insulation, food, cleaning and defense.",
+    "options": [
+     "It has no axon and does not leave the brain.",
+     "It has no ending in the skin.",
+     "That is what an interneuron such as R does. S has no branches that receive signals.",
+     "Right: it is a glial cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-4",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cell body of P is 30 µm wide. How many times longer is its axon than its cell body is wide?",
+   "stimulus": "neurons-resting-potential-s1",
+   "why": {
+    "correct": "42 mm is 42,000 µm. $\\frac{42{,}000}{30} = 1{,}400$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        42,
+        1000
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1.4,
+      "why": "You divided 42 by 30. Turn millimeters into micrometers first: 1 mm = 1,000 µm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42,
+        30
+       ]
+      },
+      "why": "You multiplied. “How many times longer” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-5",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The toe is touched and the leg moves. In which order can the message pass through these cells?",
+   "stimulus": "neurons-resting-potential-s1",
+   "options": [
+    "P, then R, then Q",
+    "Q, then R, then P",
+    "Q, then S, then P",
+    "R, then Q, then P"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sensory neuron in, interneuron between, motor neuron out.",
+    "options": [
+     "P ends on a muscle, so it comes last.",
+     "Right: in from the skin, through an interneuron, out to the muscle.",
+     "S does not pass signals along. It wraps axons.",
+     "R lies in the brain and has no contact with the skin. Q must come first."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-6",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium potential of K<sup>+</sup>, in mV?",
+   "stimulus": "neurons-resting-potential-s2",
+   "why": {
+    "correct": "$58 \\times \\log_{10}\\left(\\frac{11}{350}\\right) = 58 \\times (-1.50) = -87$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      58,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          11,
+          350
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        58,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            350,
+            11
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You put the inside on top. Outside goes on top, so the log is negative here."
+     },
+     {
+      "from": {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          11,
+          350
+         ]
+        }
+       ]
+      },
+      "why": "That is the log alone. Multiply it by 58 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-7",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium potential of Na<sup>+</sup>, in mV?",
+   "stimulus": "neurons-resting-potential-s2",
+   "why": {
+    "correct": "The ratio is 10, and the log of 10 is 1: $58 \\times 1 = +58$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      58,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          460,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": -58,
+      "why": "The outside is higher for sodium, so the log is positive."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        58,
+        10
+       ]
+      },
+      "why": "You used the ratio itself. Take its log first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-8",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The membrane sits at −65 mV. Which ion is it closer to, and what does that tell you?",
+   "stimulus": "neurons-resting-potential-s2",
+   "options": [
+    "To Na<sup>+</sup>, so more sodium channels are open at rest",
+    "To K<sup>+</sup>, so more potassium channels are open at rest",
+    "To K<sup>+</sup>, so the pump moves potassium and no sodium",
+    "To neither ion, so no channels are open at rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The resting voltage lies nearest the equilibrium potential of the ion that crosses most easily.",
+    "options": [
+     "−65 is 123 mV away from +58. Sodium has little say at rest.",
+     "Right: −65 is 22 mV away from −87.",
+     "The pump moves both ions. The voltage follows the channels that are open.",
+     "With no open channels, there would be no leak and hardly any voltage."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-9",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At −65 mV, which way does K<sup>+</sup> move through its open channels, overall?",
+   "stimulus": "neurons-resting-potential-s2",
+   "options": [
+    "In, because the inside is negative",
+    "In, because the pump carries it that way",
+    "Neither way, because the cell is at rest",
+    "Out, since −65 mV is too weak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the voltage with the equilibrium potential of the ion.",
+    "options": [
+     "The voltage does pull it in, but the concentration gradient is stronger here.",
+     "The question is about channels. The pump is a separate protein.",
+     "Rest means a steady voltage. K<sup>+</sup> would stand still at −87 mV.",
+     "Right: it would take −87 mV to balance its gradient."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-10",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mV does the voltage change when most K<sup>+</sup> channels are blocked? Give the size of the change.",
+   "stimulus": "neurons-resting-potential-s3",
+   "why": {
+    "correct": "From −56 to −29 mV is a change of 27 mV, toward zero."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      56,
+      29
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 85,
+      "why": "You added the two numbers. Both are negative, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-11",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the inside become <i>more</i> negative when Na<sup>+</sup> channels are blocked?",
+   "stimulus": "neurons-resting-potential-s3",
+   "options": [
+    "Positive charge no longer leaks in",
+    "Negative sodium ions are trapped inside",
+    "The pump begins to run backward",
+    "Potassium flows in to take the place of sodium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At rest a little sodium leaks in and makes the voltage less negative than potassium alone would.",
+    "options": [
+     "Right: the leak of sodium normally cancels part of the effect of potassium.",
+     "Sodium ions are positive.",
+     "The pump still sends out three sodium ions for two potassium ions.",
+     "Potassium keeps leaking out, and that is why the inside is negative."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-12",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two rows about the pump show together?",
+   "stimulus": "neurons-resting-potential-s3",
+   "options": [
+    "The pump makes most of the voltage directly, within a few seconds",
+    "The pump has nothing to do with the voltage",
+    "The pump keeps up the gradients, and they run down slowly",
+    "The pump opens the potassium channels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pump charges the battery. The open channels turn the gradients into a voltage.",
+    "options": [
+     "After 2 minutes without it, the voltage had changed by just 3 mV.",
+     "After 4 hours without it, the voltage was almost gone.",
+     "Right: the leaks use up the gradients over hours when nothing restores them.",
+     "Blocking those channels has a different effect, and at once."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-13",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small neuron has 1,000,000 sodium-potassium pumps, and each runs 50 cycles per second. Per cycle, three Na<sup>+</sup> go out and two K<sup>+</sup> come in. Set up the net number of positive charges that leave the cell per second.",
+   "why": {
+    "correct": "Each cycle moves out one net charge. $1{,}000{,}000 \\times 50 \\times 1 = 5 \\times 10^7$ charges per second."
+   },
+   "setup": {
+    "answer": "1000000*50*(3-2)",
+    "mistakes": [
+     {
+      "expr": "1000000*50*3",
+      "why": "That counts sodium alone. Two potassium ions bring positive charge back in."
+     },
+     {
+      "expr": "1000000*50*(3+2)",
+      "why": "The two ions move in opposite directions, so subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000,
+       50,
+       {
+        "fn": "sub",
+        "args": [
+         3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-14",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a mouse neuron, K<sup>+</sup> is 4.0 mM outside and 140 mM inside. At 37 °C, $E = 62 \\times \\log_{10}\\left(\\frac{\\text{outside}}{\\text{inside}}\\right)$. What is the equilibrium potential of K<sup>+</sup>, in mV?",
+   "why": {
+    "correct": "$62 \\times \\log_{10}\\left(\\frac{4.0}{140}\\right) = 62 \\times (-1.54) = -96$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      62,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          140
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            140,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The sign is wrong. Outside goes on top of the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-15",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The K<sup>+</sup> outside a neuron doubles, and nothing else changes at first. What happens to the resting potential?",
+   "options": [
+    "It becomes more negative, since more K<sup>+</sup> is around",
+    "It becomes less negative, since less K<sup>+</sup> leaks out",
+    "It stays the same, since the pump makes up for it",
+    "It jumps to the equilibrium potential of Na<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why doctors watch K<sup>+</sup> in the blood closely.",
+    "options": [
+     "More K<sup>+</sup> outside means a smaller gradient, so less of it leaks out.",
+     "Right: the gradient for potassium is smaller.",
+     "The pump works slowly. The voltage follows the gradient right away.",
+     "That needs many open sodium channels."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-16",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a resting neuron are right? Select all that apply.",
+   "options": [
+    "It uses no energy, because it sends no signal",
+    "It has more K<sup>+</sup> inside than outside",
+    "Its inside holds far more negative than positive ions",
+    "Most of its open channels let K<sup>+</sup> through"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Rest is a steady state that costs energy.",
+    "options": [
+     "Not right: the pump uses ATP the whole time.",
+     "Right: the pump brings potassium in.",
+     "Not right: the excess is tiny, and it lies right along the membrane.",
+     "Right: that is why the voltage lies near the equilibrium potential of potassium."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-17",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these jobs do glial cells do? Select all that apply.",
+   "options": [
+    "They wrap axons in layers of membrane",
+    "They carry orders from the brain to muscles",
+    "They detect light and sound in the sense organs",
+    "They link one neuron with the next and add up signals"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Glia also feed neurons, clean up around them and defend the brain.",
+    "options": [
+     "Right: this insulates the axon.",
+     "Not right: motor neurons do that.",
+     "Not right: receptor cells and sensory neurons do that.",
+     "Not right: this describes an interneuron."
+    ]
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-18",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of how the resting potential arises.",
+   "why": {
+    "correct": "Gradient first, then leak, then voltage."
+   },
+   "specific": {
+    "frame": "The pump builds a gradient with more K<sup>+</sup> ___ the cell. K<sup>+</sup> then leaks ___ through open channels, which leaves the inside ___.",
+    "slots": {
+     "a": {
+      "label": "Side",
+      "options": [
+       "inside",
+       "outside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pump brings potassium in and sends sodium out."
+      }
+     },
+     "b": {
+      "label": "Leak",
+      "options": [
+       "out",
+       "in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ion moves down its concentration gradient, so potassium leaves."
+      }
+     },
+     "c": {
+      "label": "Charge",
+      "options": [
+       "negative",
+       "positive",
+       "neutral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each potassium ion that leaves takes a positive charge away.",
+       "2": "Charge has moved, so the two sides differ."
+      }
+     }
+    },
+    "model": "The pump keeps K<sup>+</sup> high inside the cell. K<sup>+</sup> leaks out through open channels and leaves the inside negative."
+   }
+  },
+  {
+   "id": "gbi-neurons-resting-potential-19",
+   "unit": "nervous-system",
+   "topic": "neurons-resting-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A membrane is 7.0 nm thick and carries 70 mV. How strong is the field across it, in volts per centimeter? (1 cm = 10<sup>7</sup> nm)",
+   "why": {
+    "correct": "70 mV is 0.070 V, and 7.0 nm is $7.0 \\times 10^{-7}$ cm. $\\frac{0.070}{7.0 \\times 10^{-7}} = 100{,}000$ volts per centimeter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.07,
+      {
+       "fn": "div",
+       "args": [
+        7,
+        10000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V/cm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 100000000.0,
+      "why": "You used 70 instead of 0.070 V. Turn millivolts into volts."
+     },
+     {
+      "value": 10,
+      "why": "That is in millivolts per nanometer. Change both units."
+     }
+    ]
+   }
+  }
+ ]
+}

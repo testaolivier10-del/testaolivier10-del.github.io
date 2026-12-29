@@ -1,0 +1,61 @@
+<p>Stub your toe. The cell that reports it starts in your toe and ends near the bottom of your spine. It is one single cell, about a meter long and thinner than a hair. Cells like this are the wires of your body. To see how they work, look first at one that is doing nothing.</p>
+
+<h2>What a neuron looks like</h2>
+<p>A <b>neuron</b> is a nerve cell. It takes in signals, combines them and passes a signal on.</p>
+<figure id="fig-parts" data-fig="neurons-resting-potential-parts"><figcaption>A simplified neuron. Real ones can have thousands of branches.</figcaption></figure>
+<ul>
+<li><b>Dendrites</b> are short, branched extensions that receive signals.</li>
+<li>The cell body holds the nucleus and most of the organelles.</li>
+<li>The <b>axon</b> is one long extension. It carries the signal away. At its end it splits into axon terminals, which pass the signal to the next cell.</li>
+</ul>
+<p>What you call a nerve is a bundle of many axons, packed together like wires in a cable.</p>
+<p>Neurons do three kinds of work:</p>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Carries signals</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Sensory neuron</th><td>in, from the body or the outside world</td><td>from the skin of a toe to the spinal cord</td></tr>
+<tr><th>Interneuron</th><td>between neurons</td><td>almost all the neurons of your brain</td></tr>
+<tr><th>Motor neuron</th><td>out, to muscles or glands</td><td>from the spinal cord to a leg muscle</td></tr>
+</tbody>
+</table>
+<p>Neurons do not work alone. <b>Glia</b> (glial cells) feed them, insulate their axons, clean up around them and defend them. A human brain has about 86 billion neurons and roughly as many glia. Older books say ten glia for each neuron. Newer counts do not support that.</p>
+
+<h2>A voltage at rest</h2>
+<p>In Active transport, endocytosis and exocytosis you met the membrane potential, the voltage across a membrane. In a neuron that is not sending a signal it is called the <b>resting potential</b>. It is usually between −60 and −80 mV. The minus sign means that the inside is negative compared with the outside.</p>
+<p>Two things create it: gradients and open channels.</p>
+<figure id="fig-membrane" data-fig="neurons-resting-potential-membrane"><figcaption>The voltage comes from which ions can cross, and which way they lean.</figcaption></figure>
+<ol>
+<li><b>The pump builds gradients.</b> The sodium-potassium pump sends three Na<sup>+</sup> out and takes two K<sup>+</sup> in, for each ATP. So K<sup>+</sup> is high inside and Na<sup>+</sup> is high outside.</li>
+<li><b>K<sup>+</sup> leaks out.</b> At rest, many K<sup>+</sup> channels are open. Potassium ions leave, down their gradient. Each takes a positive charge along. Large negative molecules, such as proteins, cannot follow.</li>
+<li><b>The inside becomes negative.</b> Now the voltage pulls K<sup>+</sup> back. The more leaves, the stronger the pull.</li>
+<li><b>A little Na<sup>+</sup> leaks in.</b> Few Na<sup>+</sup> channels are open at rest. This makes the inside a bit less negative than K<sup>+</sup> alone would.</li>
+</ol>
+<p>Only a tiny number of ions has to move to make this voltage. The concentrations inside and outside hardly change.</p>
+
+<h2>The equilibrium potential</h2>
+<p>Imagine a membrane with open channels for K<sup>+</sup> and nothing else. K<sup>+</sup> leaves until the voltage pulls it in exactly as hard as its gradient pushes it out. That voltage is the <b>equilibrium potential</b> of K<sup>+</sup>. The Nernst equation gives it. For an ion with one positive charge at body temperature (37 °C):</p>
+<p>$$E = 62 \text{ mV} \times \log_{10}\left(\frac{\text{outside}}{\text{inside}}\right)$$</p>
+<p>For a negative ion such as Cl<sup>−</sup>, the sign flips. At room temperature the factor is about 58 instead of 62. Some classes skip the equation. The idea matters more: each ion pulls the membrane toward its own value.</p>
+<div class="worked">
+<p><b>Worked problem: two ions, two values.</b> A mammal’s neuron has K<sup>+</sup> at 5 mM outside and 140 mM inside, and Na<sup>+</sup> at 150 mM outside and 15 mM inside. Find both equilibrium potentials.</p>
+<p><b>1. K<sup>+</sup>.</b> $\frac{5}{140} = 0.036$, and its log is −1.45. $62 \times (-1.45) = -90$ mV.</p>
+<p><b>2. Na<sup>+</sup>.</b> $\frac{150}{15} = 10$, and its log is 1. $62 \times 1 = +62$ mV.</p>
+<p><b>3. Compare with rest.</b> The neuron rests at −70 mV. That is 20 mV from K<sup>+</sup> and 132 mV from Na<sup>+</sup>. So at rest the membrane lets K<sup>+</sup> through far more easily.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: what if more channels open?</b> The same neuron opens many extra Na<sup>+</sup> channels. Which way does its voltage move, and how far could it go?</p>
+<p><b>1. Direction.</b> Both the gradient and the negative inside pull Na<sup>+</sup> in. Positive charge enters, so the voltage rises from −70 mV toward zero and beyond.</p>
+<p><b>2. Limit.</b> The influx would stop at the equilibrium potential of Na<sup>+</sup>, +62 mV.</p>
+<p><b>3. Why this matters.</b> A neuron can swing its voltage simply by opening channels. The next topic shows how it turns that into a signal.</p>
+</div>
+
+<h2>What the pump does, and what it does not</h2>
+<p>The pump sends out one more charge than it takes in, which adds a few millivolts. Its main job is to keep the gradients from running down. If you poison it, the voltage hardly changes in the first minutes. Over hours the leaks win, and the voltage fades away. Keeping the pumps going is one reason why the brain, about 2% of your weight, uses about 20% of your energy at rest.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping the ions.</b> K<sup>+</sup> is high in the cell. Na<sup>+</sup> is high out in the salty fluid.</li>
+<li><b>Thinking that rest means no movement.</b> Ions leak and pumps run all the time. The voltage stays steady because the flows balance.</li>
+<li><b>Turning the fraction upside down.</b> Outside goes on top. Check the sign: for K<sup>+</sup> it must be negative.</li>
+<li><b>Calling an axon a nerve.</b> A nerve is a bundle of many axons.</li>
+</ul>
