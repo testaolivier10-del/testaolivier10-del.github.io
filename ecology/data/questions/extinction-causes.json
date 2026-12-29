@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "extinction-causes-s1": {
+   "kind": "quantitative",
+   "title": "Watching species since they were named",
+   "text": "To estimate a rate, Stuart Pimm and coworkers counted species from the year each was described. A bird described in 1950 and still alive in 2010 gives 60 species-years. The table covers species described since 1900.",
+   "source": "Pimm and others 2014, Science 344:1246752, Table 1",
+   "table": {
+    "caption": "Extinctions among species described since 1900",
+    "cols": [
+     "Group",
+     "Species",
+     "Extinctions",
+     "Species-years"
+    ],
+    "rows": [
+     [
+      "Birds",
+      "1,230",
+      "13",
+      "98,334"
+     ],
+     [
+      "Mammals",
+      "2,523",
+      "43",
+      "176,858"
+     ],
+     [
+      "Amphibians",
+      "4,972",
+      "22",
+      "206,187"
+     ]
+    ]
+   }
+  },
+  "extinction-causes-s2": {
+   "kind": "quantitative",
+   "title": "Islands and new hunters",
+   "text": "Tim Doherty and coworkers looked at birds, mammals and reptiles that have died out in modern times. In 142 of these extinctions, mammal predators brought by people played a part. A species may be listed under several predators.",
+   "source": "Doherty and others 2016, Proceedings of the National Academy of Sciences 113:11261-11265",
+   "table": {
+    "caption": "Predators brought by people",
+    "cols": [
+     "Extinctions linked to introduced mammal predators",
+     "Species"
+    ],
+    "rows": [
+     [
+      "Birds",
+      "87"
+     ],
+     [
+      "Mammals",
+      "45"
+     ],
+     [
+      "Reptiles",
+      "10"
+     ],
+     [
+      "Of all 142: found on islands only",
+      "124"
+     ],
+     [
+      "Linked to cats",
+      "63"
+     ],
+     [
+      "Linked to rats and other rodents",
+      "75"
+     ]
+    ]
+   }
+  },
+  "extinction-causes-s3": {
+   "kind": "quantitative",
+   "title": "Forest loss and its toll",
+   "text": "A mountain range had 32,000 km² of cloud forest with 600 plant species found nowhere else. Now 2,000 km² are left. Use $S = cA^z$ from Species-area curves with <i>z</i> = 0.25.",
+   "invented": true,
+   "table": {
+    "caption": "One mountain range (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "Now"
+    ],
+    "rows": [
+     [
+      "Cloud forest (km²)",
+      "32,000",
+      "2,000"
+     ],
+     [
+      "Endemic plant species",
+      "600",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-extinction-causes-1",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an extinction rate of 2 E/MSY mean?",
+   "options": [
+    "Two percent of the species in a group are lost in each million years",
+    "Two species are lost on Earth in each year",
+    "Each species lasts for two million years",
+    "Of a million species, two are lost per year on average"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Species-years are species times years, so the unit works for groups of any size.",
+    "options": [
+     "The unit counts lost species for each million species-years, not a percentage.",
+     "The number lost depends on how many species there are.",
+     "At this rate a species lasts half a million years on average, the inverse of 2.",
+     "Right: it is extinctions per million species-years."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-2",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the extinction rate for mammals, in E/MSY?",
+   "stimulus": "extinction-causes-s1",
+   "why": {
+    "correct": "$\\frac{43}{176858} \\times 10^6 = 243$ E/MSY."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        43,
+        176858
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "E/MSY",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "div",
+         "args": [
+          43,
+          2523
+         ]
+        }
+       ]
+      },
+      "why": "You divided by species. Divide by species-years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        176858,
+        43
+       ]
+      },
+      "why": "Turn the fraction over: extinctions go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-3",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the background rate is 1 E/MSY, a common older estimate. Write the setup for how many times higher the rate for amphibians is. Then give the number.",
+   "stimulus": "extinction-causes-s1",
+   "why": {
+    "correct": "$\\frac{22}{206187} \\times 10^6 = 107$ E/MSY, and $107/1 = 107$ times the background."
+   },
+   "setup": {
+    "answer": "(22/206187)*10^6/1",
+    "mistakes": [
+     {
+      "expr": "(22/4972)*10^6/1",
+      "why": "Divide by species-years, not by the number of species."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000.0,
+       {
+        "fn": "div",
+        "args": [
+         22,
+         206187
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "eco-extinction-causes-4",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For birds described before 1900 the same study found 49 E/MSY. Why might species that were described later show a higher rate?",
+   "stimulus": "extinction-causes-s1",
+   "options": [
+    "Species found late tend to be rare, in small areas",
+    "Species found late have been watched for more years than the others",
+    "Species found late belong to groups that evolve faster",
+    "Species found late are counted twice in the table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the rates of well known species may be too low a guide for the many that nobody has found yet.",
+    "options": [
+     "Right: common birds with wide ranges were named first. The late finds are those most at risk.",
+     "They have been watched for fewer years, and the unit corrects for that.",
+     "Nothing in the data shows this, and it would not kill them.",
+     "Each species appears once, in the group of its date."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-5",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 142 species lived on islands only?",
+   "stimulus": "extinction-causes-s2",
+   "why": {
+    "correct": "$\\frac{124}{142} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      124,
+      142
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        87,
+        142
+       ]
+      },
+      "why": "That is the share of birds. Island species are 124."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-6",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The 142 species were 58% of all modern extinctions in these three groups. How many extinctions is that in all?",
+   "stimulus": "extinction-causes-s2",
+   "why": {
+    "correct": "$\\frac{142}{0.58} = 245$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      142,
+      0.58
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        142,
+        0.58
+       ]
+      },
+      "why": "142 is the part, not the whole. Divide by 0.58."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-7",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are island birds hit so hard by cats and rats?",
+   "stimulus": "extinction-causes-s2",
+   "options": [
+    "Islands have more cats and rats per person than the continents do",
+    "Island birds have larger clutches than mainland birds",
+    "Many evolved without such hunters and lack defenses",
+    "Island birds feed mostly on the same food as cats"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Traits that were cheap and useful on an island without hunters became deadly when hunters came.",
+    "options": [
+     "The share per person is not the point. Mainland birds meet predators as well.",
+     "Large clutches would help them to make up losses.",
+     "Right: they nest on the ground, may not fly and show no fear. Their ranges are small as well.",
+     "Cats eat the birds. They do not starve them."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-8",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cats are linked to 63 species and rodents to 75. That makes 138. What follows for the number of extinctions caused by other predators?",
+   "stimulus": "extinction-causes-s2",
+   "options": [
+    "It is 142 − 138 = 4",
+    "It is unknown, since the lists can overlap",
+    "It is zero, since cats and rodents explain the whole list of 142",
+    "It is 138, the same as for cats and rodents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most extinctions have more than one cause. Lists of causes overlap.",
+    "options": [
+     "This would hold only if no species had two predators.",
+     "Right: the lists overlap, so they do not add up to a number of species.",
+     "The text says that several predators may be listed for one species.",
+     "The table does not give the others, and 138 is not a count of species."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-9",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 600 species does the equation expect to last?",
+   "stimulus": "extinction-causes-s3",
+   "why": {
+    "correct": "$600 \\times \\left(\\frac{2000}{32000}\\right)^{0.25} = 600 \\times 0.0625^{0.25} = 600 \\times 0.5 = 300$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2000,
+          32000
+         ]
+        },
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        {
+         "fn": "div",
+         "args": [
+          2000,
+          32000
+         ]
+        }
+       ]
+      },
+      "why": "Species do not fall in step with area. Raise 1/16 to the power 0.25."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        {
+         "fn": "mul",
+         "args": [
+          0.0625,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "Raise 0.0625 to the power 0.25. Do not multiply by 0.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-10",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A survey today still finds 520 of the 600 species. What explains the difference best?",
+   "stimulus": "extinction-causes-s3",
+   "options": [
+    "The species lost their need for forest",
+    "The equation counts each species more than once in small areas",
+    "The survey probably mixed up several of the species that look alike",
+    "Some species are still there but doomed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The equation gives the end point. The way there can take a century or more.",
+    "options": [
+     "Nothing suggests that they can live elsewhere.",
+     "It counts species once. It just does not say when they are lost.",
+     "That is possible for a few, not for 220.",
+     "Right: this is an extinction debt, unless forest comes back. Long-lived plants can hang on for decades."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-11",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step has the best chance of making the final loss smaller than the equation says?",
+   "stimulus": "extinction-causes-s3",
+   "options": [
+    "Counting the plants again each year",
+    "Letting forest grow back while the species still live",
+    "Making the list of endemic species shorter",
+    "Waiting until the losses have stopped"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A delay is also a chance to act.",
+    "options": [
+     "Counting informs. It does not change the outcome.",
+     "Right: the debt can be reduced as long as the species are there to use the new forest.",
+     "A shorter list changes the paperwork, not the plants.",
+     "By then the species are gone for good."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-12",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fossils of a group of sea snails show that a species lasts 5 million years on average. If the rate is one over the lifetime, what is it in E/MSY?",
+   "why": {
+    "correct": "One extinction per 5 million species-years is $\\frac{1}{5} = 0.2$ E/MSY."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "E/MSY",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the lifetime in millions of years. The rate is its inverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-13",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are about 11,000 species of birds. At a background rate of 0.1 E/MSY, how many bird extinctions would you expect in 500 years?",
+   "why": {
+    "correct": "$11000 \\times 500 = 5.5$ million species-years, and $5.5 \\times 0.1 = 0.55$. So about one bird would be lost in 1,000 years. In the last 500 years more than 150 have been."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        11000,
+        500
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        1000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "extinctions",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5500000.0,
+        0.1
+       ]
+      },
+      "why": "The rate is per <i>million</i> species-years. Divide by a million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-14",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about lost partners.",
+   "why": {
+    "correct": "Species are tied to each other, so losses spread."
+   },
+   "specific": {
+    "frame": "A louse that lived on a single bird species died out with it. This is a ___. A shark that is now too rare to affect its prey is ___. Both show that an extinction ___.",
+    "slots": {
+     "a": {
+      "label": "The louse",
+      "options": [
+       "coextinction",
+       "mass extinction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the loss of a large share of all species."
+      }
+     },
+     "b": {
+      "label": "The shark",
+      "options": [
+       "functionally extinct",
+       "extinct on the Red List"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some of these sharks are still alive."
+      }
+     },
+     "c": {
+      "label": "Lesson",
+      "options": [
+       "reaches beyond one species",
+       "concerns one species at a time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Partners, prey and competitors feel it too."
+      }
+     }
+    },
+    "model": "A louse that lived on a single bird species died out with it. This is a coextinction. A shark that is now too rare to affect its prey is functionally extinct. Both show that an extinction reaches beyond one species."
+   }
+  },
+  {
+   "id": "eco-extinction-causes-15",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In July 2026 the Red List had assessed 175,909 species and rated 49,505 as threatened, which is 28%. Which conclusions are sound? Select all that apply.",
+   "options": [
+    "About 28% of the species on Earth are threatened",
+    "Well over 40,000 species are known to be at high risk",
+    "The other 72% of the assessed species are safe",
+    "The share would stay the same if more species were assessed"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Percentages are trustworthy for groups in which nearly all species have been assessed. For amphibians the share is about 41%.",
+    "options": [
+     "Not sound: the assessed species are not a random sample. Some were picked because people worried about them.",
+     "Right: this is what a count of assessed species can show.",
+     "Not sound: some have too little data to rate, and some are close to the limit.",
+     "Not sound: it depends on which ones come next."
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-16",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A clam lives in one river. A dam covered half of its gravel, mud from fields covers more, collectors take the largest clams, and a drought killed many. What is the best summary?",
+   "options": [
+    "The drought is the cause, since it came last and killed many at once",
+    "The dam is the cause, since it came first",
+    "Several causes add up and make each other worse",
+    "Collectors are the cause, since they act on purpose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what started the decline, what goes on now, and what could finish it.",
+    "options": [
+     "The last blow gets the attention, but the clam was already weak.",
+     "It did part of the harm. The others added to it.",
+     "Right: this is the common pattern. Helping means dealing with more than one cause.",
+     "Intent does not measure the effect."
+    ]
+   }
+  }
+ ]
+}
