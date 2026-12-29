@@ -48,16 +48,16 @@
     [
      "town",
      "vaccinated",
-     "27,000",
-     "540",
-     "9"
+     "25,000",
+     "600",
+     "12"
     ],
     [
      "town",
      "not vaccinated",
-     "3,000",
-     "900",
-     "60"
+     "5,000",
+     "1,100",
+     "110"
     ]
    ]
   }
@@ -75,13 +75,13 @@
      ]
     },
     {
-     "point": "Town: 540/27,000 = 2% against 900/3,000 = 30%, so effectiveness = (30 − 2)/30 = 93%.",
+     "point": "Town: 600/25,000 = 2.4% against 1,100/5,000 = 22%, so effectiveness = (22 − 2.4)/22 = 89%.",
      "accept": [
-      "93% in the town"
+      "89% in the town"
      ]
     }
    ],
-   "sample": "In the trial the rates are 24/12,000 = 0.2% and 300/12,000 = 2.5%, so efficacy is (2.5 − 0.2)/2.5 = 92%. In the town they are 540/27,000 = 2% and 900/3,000 = 30%, so effectiveness is (30 − 2)/30 = 93%.",
+   "sample": "In the trial the rates are 24/12,000 = 0.2% and 300/12,000 = 2.5%, so efficacy is (2.5 − 0.2)/2.5 = 92%. In the town they are 600/25,000 = 2.4% and 1,100/5,000 = 22%, so effectiveness is (22 − 2.4)/22 = 89%, a little below the trial figure.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -119,19 +119,19 @@
    "prompt": "A local news site writes: \"Most cases in town were in vaccinated people, so the vaccine is not working.\" Say whether the claim about the cases is true, and explain why the conclusion does not follow.",
    "rubric": [
     {
-     "point": "The claim about counts is true: 540 of 1,440 cases, which is 37.5%, were vaccinated people (and most hospital stays were not).",
+     "point": "The claim about counts is wrong as stated: 600 of 1,700 cases, 35%, were vaccinated people, which is a large share but not most (and 12 of 122 hospital stays).",
      "accept": [
-      "the count is correct but is not most; state the share"
+      "about a third of cases, not most; state the share"
      ]
     },
     {
-     "point": "Nine of ten people in the town were vaccinated, so even a very effective vaccine leaves a large share of the few cases among them; the comparison must be of rates, which differ 15-fold.",
+     "point": "Five of every six people in the town were vaccinated, so even a very effective vaccine leaves a large share of the few cases among them; the comparison must be of rates, which differ about ninefold.",
      "accept": [
       "counts depend on group size, rates do not"
      ]
     }
    ],
-   "sample": "The arithmetic is nearly right: 540 of the 1,440 cases, 37.5%, were in vaccinated people, although that is not most of them. The conclusion does not follow. Nine of ten people in the town were vaccinated, so a large share of the few cases will be in that group whatever the vaccine does. The right comparison is the rates, 2% against 30%, which is a fifteenfold difference."
+   "sample": "The arithmetic behind it is close but the word is wrong: 600 of the 1,700 cases, 35%, were in vaccinated people, which is not most of them. The conclusion does not follow either. Five of every six people in the town were vaccinated, so a large share of the few cases will be in that group whatever the vaccine does. The right comparison is the rates, 2.4% against 22%, about a ninefold difference."
   },
   {
    "label": "c",
@@ -180,13 +180,13 @@
    "prompt": "What share of the town must be vaccinated to reach that threshold, and does this town reach it?",
    "rubric": [
     {
-     "point": "87.5/0.90 = 97.2% must be vaccinated; the town has 27,000 of 30,000, which is 90%, so it falls short.",
+     "point": "87.5/0.90 = 97.2% must be vaccinated; the town has 25,000 of 30,000, which is 83%, so it falls short.",
      "accept": [
-      "97% needed, 90% reached"
+      "97% needed, 83% reached"
      ]
     }
    ],
-   "sample": "Coverage must be 87.5/0.90 = 97.2%. The town vaccinated 27,000 of 30,000 people, which is 90%, so it is below what the model asks for. That fits the outbreak it had.",
+   "sample": "Coverage must be 87.5/0.90 = 97.2%. The town vaccinated 25,000 of 30,000 people, which is 83%, so it is well below what the model asks for. That fits the outbreak it had.",
    "check": {
     "type": "numeric",
     "numeric": {

@@ -60,11 +60,11 @@
   },
   "herd-immunity-vaccine-trials-s3": {
    "kind": "quantitative",
-   "title": "Three diseases, three thresholds",
-   "text": "Invented but realistic figures. For three infections that pass from person to person, the table gives the basic reproduction number and how well a vaccine stops infection.",
+   "title": "Three infections, three thresholds",
+   "text": "Invented but realistic figures. Three infections spread by close contact between people. Each row gives how many new cases one case makes where nobody is immune, and the share of vaccinated people in whom the vaccine stops infection.",
    "invented": true,
    "table": {
-    "caption": "Three infections (invented data for practice)",
+    "caption": "Three infections and their vaccines (invented data for practice)",
     "cols": [
      "Disease",
      "R₀",
@@ -72,18 +72,18 @@
     ],
     "rows": [
      [
-      "P",
-      "4",
+      "F",
+      "6",
       "95%"
      ],
      [
-      "Q",
-      "9",
-      "90%"
+      "G",
+      "10",
+      "95%"
      ],
      [
-      "R",
-      "16",
+      "H",
+      "20",
       "80%"
      ]
     ]
@@ -448,10 +448,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What share of people must be immune to stop disease P from growing?",
+   "q": "What share of people must be immune to stop infection F from growing?",
    "stimulus": "herd-immunity-vaccine-trials-s3",
    "why": {
-    "correct": "$1 - \\frac{1}{4} = 0.75$, so 75%."
+    "correct": "$1 - \\frac{1}{6} = 0.833$, so 83.3%."
    },
    "numeric": {
     "from": {
@@ -461,7 +461,7 @@
       {
        "fn": "herd",
        "args": [
-        4
+        6
        ]
       }
      ]
@@ -472,7 +472,7 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 25,
+      "value": 16.7,
       "why": "That is 1/R₀, the share that may remain able to catch it."
      }
     ]
@@ -486,10 +486,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What share of people must be vaccinated against disease Q?",
+   "q": "What share of people must be vaccinated against infection G?",
    "stimulus": "herd-immunity-vaccine-trials-s3",
    "why": {
-    "correct": "Threshold: $1 - \\frac{1}{9} = 88.9\\%$ immune. With a vaccine that works in 90%: $\\frac{88.9}{0.9} = 98.8\\%$ vaccinated."
+    "correct": "Threshold: $1 - \\frac{1}{10} = 90\\%$ immune. With a vaccine that works in 95%: $\\frac{90}{0.95} = 94.7\\%$ vaccinated."
    },
    "numeric": {
     "from": {
@@ -499,8 +499,8 @@
       {
        "fn": "coverage",
        "args": [
-        9,
-        0.9
+        10,
+        0.95
        ]
       }
      ]
@@ -511,7 +511,7 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 88.9,
+      "value": 90,
       "why": "That is the share that must be immune. Not everyone vaccinated becomes immune."
      }
     ]
@@ -525,21 +525,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What does your answer for disease R say about controlling it by vaccination alone?",
+   "q": "What does your answer for infection H say about controlling it by vaccination alone?",
    "stimulus": "herd-immunity-vaccine-trials-s3",
    "options": [
     "It cannot be done with this vaccine",
     "It needs a second dose of the same vaccine",
-    "It needs about 94% of people vaccinated",
-    "It is easier than for disease Q"
+    "It needs about 95% of people vaccinated",
+    "It is easier than for infection G"
    ],
    "correct": 0,
    "why": {
     "correct": "Work out the number before you judge. A vaccine can be useful and still unable to reach a threshold on its own.",
     "options": [
-     "Right: the threshold is 93.75% immune, and a vaccine that works in 80% cannot reach that even at full coverage.",
+     "Right: the threshold is 95% immune, and a vaccine that works in 80% leaves only 80% immune even at full coverage.",
      "The table gives one figure for how well the vaccine works, so a second dose is not in it.",
-     "94% vaccinated would leave only 75% immune.",
+     "95% vaccinated would leave only 76% immune.",
      "Its threshold is higher and its vaccine weaker."
     ]
    }

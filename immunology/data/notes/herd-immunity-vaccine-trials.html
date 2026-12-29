@@ -25,16 +25,16 @@
 
 <h2>Herd immunity</h2>
 <figure id="fig-chains" data-fig="herd-immunity-chains"><figcaption>Same first case, same microbe. Only the share immune differs.</figcaption></figure>
-<p>An infection that passes from person to person needs a new host each time. The <b>basic reproduction number</b>, R₀, is how many new cases one case causes when nobody is immune. If a share <i>p</i> of contacts is immune, each case passes it on to about R₀ × (1 − <i>p</i>) people. The outbreak stops growing when that falls to 1, which gives the <b>herd immunity threshold</b>:</p>
+<p>Spread is a chain, and every link has to find someone who can still be infected. The <b>basic reproduction number</b>, R₀, is how many new cases one case causes when nobody is immune. If a share <i>p</i> of contacts is immune, each case passes it on to about R₀ × (1 − <i>p</i>) people. The outbreak stops growing when that falls to 1, which gives the <b>herd immunity threshold</b>:</p>
 <p>$$\text{threshold} = 1 - \frac{1}{R_0}$$</p>
-<figure id="fig-curve" data-fig="herd-immunity-threshold-curve"><figcaption>The curve is steep at first and then flattens, which is why very contagious infections need nearly everyone.</figcaption></figure>
+<figure id="fig-curve" data-fig="herd-immunity-threshold-curve"><figcaption>The climb is fast at low R₀ and almost level at high R₀, so the most contagious infections leave hardly any room.</figcaption></figure>
 <p>Vaccinating is not the same as making someone immune, so the coverage needed is higher than the threshold:</p>
 <p>$$\text{coverage} = \frac{\text{threshold}}{\text{how well the vaccine stops infection}}$$</p>
 <div class="worked">
-<p><b>Worked problem: two infections.</b> Infection P has R₀ = 4 with a vaccine that stops infection in 95% of people. Infection Q has R₀ = 16 with a vaccine that stops infection in 80%. What coverage does each need?</p>
-<p><b>1. P:</b> threshold $1 - \frac{1}{4} = 75\%$; coverage $\frac{75}{95} = 79\%$.</p>
-<p><b>2. Q:</b> threshold $1 - \frac{1}{16} = 93.75\%$; coverage $\frac{93.75}{80} = 117\%$.</p>
-<p><b>3. Read it:</b> above 100% is not a coverage you can reach. With this vaccine, Q cannot be held by vaccination alone. A better vaccine, more doses or other measures would be needed.</p>
+<p><b>Worked problem: two infections.</b> Infection S has R₀ = 4 with a vaccine that stops infection in 95% of people. Infection T has R₀ = 16 with a vaccine that stops infection in 80%. What coverage does each need?</p>
+<p><b>1. S:</b> threshold $1 - \frac{1}{4} = 75\%$; coverage $\frac{75}{95} = 79\%$.</p>
+<p><b>2. T:</b> threshold $1 - \frac{1}{16} = 93.75\%$; coverage $\frac{93.75}{80} = 117\%$.</p>
+<p><b>3. Read it:</b> above 100% is not a coverage you can reach. With this vaccine, T cannot be held by vaccination alone. A better vaccine, more doses or other measures would be needed.</p>
 </div>
 
 <h2>What the model leaves out</h2>
