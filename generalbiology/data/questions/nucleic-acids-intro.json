@@ -1,0 +1,779 @@
+{
+ "stimuli": {
+  "nucleic-acids-intro-s1": {
+   "kind": "quantitative",
+   "title": "Counting bases in four samples",
+   "text": "A lab breaks DNA from four sources into nucleotides and counts the share of each base. One number is missing for sample 2.",
+   "invented": true,
+   "table": {
+    "caption": "Share of each base in DNA (invented data for practice)",
+    "cols": [
+     "Sample",
+     "A (%)",
+     "T (%)",
+     "G (%)",
+     "C (%)"
+    ],
+    "rows": [
+     [
+      "1: a soil bacterium",
+      "18",
+      "18",
+      "32",
+      "32"
+     ],
+     [
+      "2: a fern",
+      "?",
+      "?",
+      "19",
+      "?"
+     ],
+     [
+      "3: a small virus",
+      "24",
+      "33",
+      "25",
+      "18"
+     ],
+     [
+      "4: a sea snail",
+      "30",
+      "30",
+      "20",
+      "20"
+     ]
+    ]
+   }
+  },
+  "nucleic-acids-intro-s2": {
+   "kind": "quantitative",
+   "title": "Three short pieces of DNA",
+   "text": "Each piece has two strands of ten bases. The table shows one strand of each.",
+   "invented": true,
+   "table": {
+    "caption": "One strand of each piece (invented data for practice)",
+    "cols": [
+     "Piece",
+     "One strand"
+    ],
+    "rows": [
+     [
+      "I",
+      "A T G C C G T A A G"
+     ],
+     [
+      "II",
+      "A T T A T A A T T A"
+     ],
+     [
+      "III",
+      "G G C G C C G C G G"
+     ]
+    ]
+   }
+  },
+  "nucleic-acids-intro-s3": {
+   "kind": "quantitative",
+   "title": "Three unknown nucleic acids",
+   "text": "A lab gets nucleic acid from three viruses and tests the sugar and the bases.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on three nucleic acids (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Sugar",
+     "Bases found",
+     "Amounts"
+    ],
+    "rows": [
+     [
+      "X",
+      "Deoxyribose",
+      "A, G, C, T",
+      "A = T and G = C"
+     ],
+     [
+      "Y",
+      "Ribose",
+      "A, G, C, U",
+      "A and U differ, and so do G and C"
+     ],
+     [
+      "Z",
+      "Ribose",
+      "A, G, C, U",
+      "A = U and G = C"
+     ]
+    ]
+   }
+  },
+  "nucleic-acids-intro-s4": {
+   "kind": "quantitative",
+   "title": "The same stretch in four animals",
+   "text": "A team reads the same stretch of 800 bases in four animals and counts the positions at which each differs from animal 1.",
+   "invented": true,
+   "table": {
+    "caption": "Differences from animal 1 in 800 bases (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Positions that differ from animal 1"
+    ],
+    "rows": [
+     [
+      "2",
+      "12"
+     ],
+     [
+      "3",
+      "56"
+     ],
+     [
+      "4",
+      "200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nucleic-acids-intro-1",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the three parts of a nucleotide?",
+   "options": [
+    "An amino group, a carboxyl group and a side chain",
+    "A glycerol, a phosphate group and two fatty acids",
+    "A sugar, a phosphate group and a nitrogenous base",
+    "A sugar, a peptide bond and a nitrogenous base"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sugar and phosphate build the backbone. The base carries the information.",
+    "options": [
+     "Those belong to an amino acid.",
+     "Those make a phospholipid.",
+     "Right: the sugar sits in the middle and holds the other two.",
+     "Peptide bonds join amino acids in proteins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-2",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sample 2 is ordinary DNA with two paired strands. What percent of its bases are A?",
+   "stimulus": "nucleic-acids-intro-s1",
+   "why": {
+    "correct": "G pairs with C, so C is 19% too. That leaves 100 − 38 = 62% for A and T, which are equal: 31% each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          19
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "A is equal to T, not to G."
+     },
+     {
+      "value": 62,
+      "why": "That is A and T together. Split it between the two."
+     },
+     {
+      "value": 81,
+      "why": "Take away C as well as G, then halve what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-3",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sample is most likely DNA with a single strand?",
+   "stimulus": "nucleic-acids-intro-s1",
+   "options": [
+    "Sample 1, because it has more G and C than A and T",
+    "Sample 2, because two of the bases are missing",
+    "Sample 3, because A does not equal T and G does not equal C",
+    "Sample 4, because A and T make up more than half"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The matching amounts come from pairing. No pairing, no reason to match.",
+    "options": [
+     "Here A equals T, and G equals C, as they should in paired strands.",
+     "They were not reported. Nothing says that they do not match.",
+     "Right: with no partner strand, nothing forces the bases to match.",
+     "More A and T is fine as long as A equals T."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-4",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The strands of samples 1 and 4 are pulled apart by gentle heating. Which needs the higher temperature, if the lengths are the same?",
+   "stimulus": "nucleic-acids-intro-s1",
+   "options": [
+    "Sample 1, because it has more G–C pairs",
+    "Sample 4, because it has more A–T pairs",
+    "Both the same, because each has two strands",
+    "Neither, because covalent bonds join the strands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "G–C pairs hold a little more tightly than A–T pairs. Close stacking of the bases adds to this.",
+    "options": [
+     "Right: a G–C pair has three hydrogen bonds and an A–T pair has two.",
+     "A–T pairs have fewer hydrogen bonds, so they come apart more easily.",
+     "The number of strands is the same, but the mix of pairs differs.",
+     "The two strands are held together by weak bonds, which heat can break."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-5",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bases in sample 4 are purines?",
+   "stimulus": "nucleic-acids-intro-s1",
+   "why": {
+    "correct": "The purines are A and G: 30 + 20 = 50%. In paired DNA this is true every time, because each pair has one purine and one pyrimidine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      30,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That adds A and T. T is a pyrimidine."
+     },
+     {
+      "value": 40,
+      "why": "That adds G and C. C is a pyrimidine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-6",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which row of bases lies opposite the strand shown for piece I, read in the same left to right order as the table?",
+   "stimulus": "nucleic-acids-intro-s2",
+   "options": [
+    "A T G C C G T A A G",
+    "T A C G G C A T T C",
+    "C G T A A T G C C T",
+    "U A C G G C A U U C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go one base at a time: A to T, T to A, G to C, C to G.",
+    "options": [
+     "That is the same strand again. Partners are A with T and G with C.",
+     "Right: each A meets T and each G meets C.",
+     "This swaps A with C and G with T, which do not pair.",
+     "U is in RNA. DNA has T."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-7",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hydrogen bonds hold the two strands of piece I together?",
+   "stimulus": "nucleic-acids-intro-s2",
+   "why": {
+    "correct": "Five positions are A or T, with 2 bonds each. Five are G or C, with 3 bonds each: 10 + 15 = 25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That gives every pair two bonds. G–C pairs have three."
+     },
+     {
+      "value": 30,
+      "why": "That gives every pair three bonds. A–T pairs have two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-8",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pieces are warmed slowly. In what order do their strands come apart?",
+   "stimulus": "nucleic-acids-intro-s2",
+   "options": [
+    "III first, then I, then II",
+    "I first, then II, then III",
+    "Together, since each has ten pairs",
+    "II first, then I, then III"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rank them by their share of G–C pairs.",
+    "options": [
+     "III has G–C pairs all along, so it holds on the longest.",
+     "II has fewer hydrogen bonds than I.",
+     "The number of pairs is the same, but the hydrogen bonds differ: 25, 20 and 30.",
+     "Right: 20 hydrogen bonds, then 25, then 30."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-9",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many nucleotides are in piece I, counting both strands?",
+   "stimulus": "nucleic-acids-intro-s2",
+   "why": {
+    "correct": "Ten in each strand and two strands make 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is one strand. The piece has two."
+     },
+     {
+      "value": 25,
+      "why": "That is the number of hydrogen bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-10",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is sample Y?",
+   "stimulus": "nucleic-acids-intro-s3",
+   "options": [
+    "DNA with a single strand",
+    "RNA with a single strand",
+    "RNA with two paired strands",
+    "DNA with two paired strands"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sugar and U or T tell you which acid. The amounts tell you about pairing.",
+    "options": [
+     "Ribose and U both point to RNA.",
+     "Right: ribose and U mean RNA, and the bases do not match up.",
+     "In paired strands A would equal U and G would equal C.",
+     "DNA has deoxyribose and T."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-11",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion about sample Z is best supported?",
+   "stimulus": "nucleic-acids-intro-s3",
+   "options": [
+    "It is probably RNA made of two paired strands",
+    "It is probably DNA, because the bases match in pairs",
+    "It is probably a mix of DNA and RNA in equal parts",
+    "It is probably a protein, because it is not DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "RNA is usually one strand in cells, but RNA bases can pair, and in some viruses two full strands do.",
+    "options": [
+     "Right: it has ribose and U, and its bases match in pairs. Some viruses, such as rotavirus, carry RNA like this.",
+     "Pairing is not special to DNA. The sugar here is ribose.",
+     "A mix would show deoxyribose and T as well.",
+     "Proteins have amino acids, not sugars and bases."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-12",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab adds a chemical that destroys any nucleic acid with an –OH on carbon 2 of its sugar. Which samples are destroyed?",
+   "stimulus": "nucleic-acids-intro-s3",
+   "options": [
+    "X alone",
+    "Y alone",
+    "X and Z",
+    "Y and Z"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Deoxy means \"without oxygen\". That one missing oxygen is part of why DNA lasts longer than RNA.",
+    "options": [
+     "Deoxyribose has a plain H on carbon 2.",
+     "Z has ribose too.",
+     "X has deoxyribose, which lacks that –OH.",
+     "Right: ribose has an –OH on carbon 2, and deoxyribose does not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-13",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the 800 bases are the same in animals 1 and 2?",
+   "stimulus": "nucleic-acids-intro-s4",
+   "why": {
+    "correct": "800 − 12 = 788 are the same, and $\\frac{788}{800} = 98.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        12
+       ]
+      },
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the share that differ. The question asks for the share that match."
+     },
+     {
+      "value": 88,
+      "why": "Divide by the total, 800, not by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-14",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animal probably shared an ancestor with animal 1 most recently?",
+   "stimulus": "nucleic-acids-intro-s4",
+   "options": [
+    "Animal 2, because it has the fewest differences",
+    "Animal 4, because it has the most differences",
+    "Animal 3, because its number is in the middle",
+    "They are equal, because they share the stretch"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "DNA is passed from parent to offspring, so it keeps a record of family history.",
+    "options": [
+     "Right: changes build up with time, so few changes suggest a recent split.",
+     "More differences suggest a longer time apart.",
+     "Being in the middle does not make it the closest.",
+     "They share the stretch, but the number of changes in it differs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-15",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many differences would you expect between animals 1 and 4 in a similar stretch of 2,000 bases?",
+   "stimulus": "nucleic-acids-intro-s4",
+   "why": {
+    "correct": "The share that differs is $\\frac{200}{800} = 0.25$. In 2,000 bases that is 500."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        200,
+        800
+       ]
+      },
+      2000
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the count in 800 bases. A longer stretch has more."
+     },
+     {
+      "value": 1400,
+      "why": "The number of differences grows in proportion. Do not add the extra 1,200 bases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-16",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different DNA strands are possible that are 6 bases long?",
+   "why": {
+    "correct": "Each of the 6 places can hold any of 4 bases: 4 × 4 × 4 × 4 × 4 × 4 = 4096."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      4,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is 4 × 6. The choices multiply at each place."
+     },
+     {
+      "value": 1296,
+      "why": "That is 6<sup>4</sup>. There are 4 choices at each of 6 places."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-17",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of RNA but not of DNA? Select all that apply.",
+   "options": [
+    "It has the sugar ribose",
+    "It has phosphate groups in its backbone",
+    "It has the base guanine",
+    "It has the base uracil"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two chemical differences to know: the sugar, and U in place of T.",
+    "options": [
+     "Right: DNA has deoxyribose.",
+     "Not special to RNA. DNA has them too.",
+     "Not special to RNA. Both have G.",
+     "Right: DNA has thymine in its place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-18",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bond joins one nucleotide to the next along a single strand? Select all that apply.",
+   "options": [
+    "A hydrogen bond between two bases",
+    "A covalent bond between a sugar and a phosphate group",
+    "A peptide bond between two bases",
+    "An ionic bond between two phosphate groups"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Strong bonds along the strand and weak bonds across it. The order is safe, and the strands can still be opened.",
+    "options": [
+     "Not this one. Those hold two strands together.",
+     "Right: these make the backbone.",
+     "Not this one. Peptide bonds are in proteins.",
+     "Not this one. Both are negative, so they repel each other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleic-acids-intro-19",
+   "unit": "molecules-of-life",
+   "topic": "nucleic-acids-intro",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A ladder is a good first model of DNA. Complete the statement.",
+   "why": {
+    "correct": "A purine always meets a pyrimidine, so every rung has the same width."
+   },
+   "specific": {
+    "frame": "The sides of the ladder are ___. Each rung is a pair of ___, one with ___ and one with one ring.",
+    "slots": {
+     "a": {
+      "label": "Sides",
+      "options": [
+       "sugars and phosphate groups",
+       "bases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bases point inward and form the rungs."
+      }
+     },
+     "b": {
+      "label": "Rungs",
+      "options": [
+       "bases",
+       "amino acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amino acids are the parts of proteins."
+      }
+     },
+     "c": {
+      "label": "Partner",
+      "options": [
+       "two rings",
+       "one ring as well"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two small bases would leave a gap. A purine has two rings."
+      }
+     }
+    },
+    "model": "The sides of the ladder are sugars and phosphate groups. Each rung is a pair of bases, one with two rings and one with one ring."
+   }
+  }
+ ]
+}

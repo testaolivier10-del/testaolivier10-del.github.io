@@ -1,0 +1,175 @@
+{
+ "id": "frq-carbohydrates-polymers-jellyfish-samples",
+ "type": "problem",
+ "points": 9,
+ "title": "Five samples from a jellyfish",
+ "units": [
+  "molecules-of-life"
+ ],
+ "topics": [
+  "carbon-functional-groups",
+  "carbohydrates-polymers",
+  "lipids-fats",
+  "protein-structure",
+  "nucleic-acids-intro"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sorting the molecules",
+  "invented": true,
+  "text": "A biologist separates the molecules of a jellyfish into four samples and tests what each is made of. In sample 3 the chains are all 81 monomers long.",
+  "table": {
+   "caption": "Tests on four samples (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Nitrogen",
+    "Phosphorus",
+    "Mixes with water",
+    "Products of full hydrolysis"
+   ],
+   "rows": [
+    [
+     "1",
+     "No",
+     "No",
+     "No",
+     "Glycerol and fatty acids"
+    ],
+    [
+     "2",
+     "Yes",
+     "Yes",
+     "Yes",
+     "Sugar, phosphate and four bases, one of them thymine"
+    ],
+    [
+     "3",
+     "Yes",
+     "No",
+     "Yes",
+     "Amino acids"
+    ],
+    [
+     "4",
+     "No",
+     "No",
+     "Yes",
+     "Glucose"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the class of molecule in each of the four samples.",
+   "rubric": [
+    {
+     "point": "Samples 1 and 4: a fat (lipid) and a carbohydrate made of glucose.",
+     "accept": [
+      "sample 1 lipid or triglyceride, sample 4 polysaccharide or glycogen"
+     ]
+    },
+    {
+     "point": "Samples 2 and 3: DNA (a nucleic acid) and protein.",
+     "accept": [
+      "sample 2 nucleic acid, sample 3 polypeptide"
+     ]
+    }
+   ],
+   "sample": "Sample 1 gives glycerol and fatty acids, so it is fat. Sample 2 gives sugar, phosphate and bases with thymine, so it is DNA. Sample 3 gives amino acids, so it is protein. Sample 4 gives glucose, so it is a polysaccharide. In an animal that is glycogen."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many water molecules are used to hydrolyze one chain from sample 3 completely? Explain your number.",
+   "rubric": [
+    {
+     "point": "80 water molecules.",
+     "accept": [
+      "80"
+     ]
+    },
+    {
+     "point": "A straight chain of 81 has 80 bonds, and splitting each bond uses one water.",
+     "accept": [
+      "one fewer bond than monomers, one water per bond"
+     ]
+    }
+   ],
+   "sample": "A chain of 81 amino acids has 80 peptide bonds. Hydrolysis uses one water for each bond, so 80 waters are used.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       81,
+       1
+      ]
+     },
+     "prob": false,
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 81,
+       "why": "The first amino acid has nothing before it, so there is one bond fewer than there are amino acids."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why sample 1 does not mix with water while sample 4 does. Name the parts of the molecules that matter.",
+   "rubric": [
+    {
+     "point": "Fat is mostly long hydrocarbon tails, which are nonpolar, so water is not attracted to them.",
+     "accept": [
+      "nonpolar C–H chains"
+     ]
+    },
+    {
+     "point": "Glucose units carry many hydroxyl groups, which are polar and form hydrogen bonds with water.",
+     "accept": [
+      "polar –OH groups"
+     ]
+    }
+   ],
+   "sample": "A fat molecule is mostly nonpolar C–H chains, and polar water is not attracted to them. Each glucose unit has several –OH groups. These are polar and form hydrogen bonds with water."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The biologist warms samples 2 and 3 to 85 °C for ten minutes, then cools them slowly. The DNA strands come apart and then pair up again. The protein does not recover. Explain both results.",
+   "rubric": [
+    {
+     "point": "Heat breaks weak bonds (such as hydrogen bonds) in both samples and leaves the covalent backbones whole.",
+     "accept": [
+      "hydrogen bonds break, covalent or peptide bonds do not"
+     ]
+    },
+    {
+     "point": "Each DNA strand still has its order of bases, so matching strands can pair again, A with T and G with C.",
+     "accept": [
+      "base pairing re-forms"
+     ]
+    },
+    {
+     "point": "The unfolded protein chains stick together through their exposed nonpolar side chains, so they do not find their shape again.",
+     "accept": [
+      "the protein is denatured and clumps"
+     ]
+    }
+   ],
+   "sample": "At 85 °C the weak bonds in both molecules break, but the covalent bonds along each chain hold. The DNA strands keep their order of bases, so as the sample cools they can pair again, A with T and G with C. The protein chains unfold and show their nonpolar side chains. These stick to those of other chains, so the protein stays denatured."
+  }
+ ]
+}
