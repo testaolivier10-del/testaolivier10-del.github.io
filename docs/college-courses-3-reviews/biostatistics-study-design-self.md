@@ -1,6 +1,6 @@
 # Biostatistics Chapter 3, Designing studies: author's self check (2026-12-28)
 
-- Topics written: 7 of 7, 17 items each (119). Figures: 11, all drawn in code and looked at.
+- Topics written: 7 of 7, 17 items each (119). Figures: 12, all drawn in code and looked at.
 - Written problem: `frq-window-film-bird-strikes` (10 points, paired buildings).
 - Every calculated key was recomputed in plain Python without course code. All seven topics pass the content check and the map check.
 
