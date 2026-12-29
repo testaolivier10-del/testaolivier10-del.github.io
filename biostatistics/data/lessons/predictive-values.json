@@ -1,0 +1,71 @@
+{
+ "topic": "predictive-values",
+ "hook": "You feel fine. A routine test for a rare disease comes back positive, and it is a good test. How worried should you be? For a disease that 1 person in 100 has, the answer may be: about 15%.",
+ "prereq": [
+  {
+   "q": "What does sensitivity divide by?",
+   "options": [
+    "Everyone who has the condition",
+    "Everyone who tests positive",
+    "Everyone who was tested"
+   ],
+   "correct": 0,
+   "why": "It looks only at people with the condition. Today we look at people with a positive test.",
+   "review": "sensitivity-specificity"
+  },
+  {
+   "q": "What does Bayes' theorem let you do?",
+   "options": [
+    "Turn P(B | A) into P(A | B)",
+    "Add up chances that exclude each other",
+    "Find the chance that two events both happen"
+   ],
+   "correct": 0,
+   "why": "We know the chance of a positive test in ill people, and we want the chance of illness after a positive test.",
+   "review": "bayes-rule-events"
+  }
+ ],
+ "figure": {
+  "figure": "predictive-values-tree",
+  "caption": "Count people, not percents. Healthy people are so many that even 5% of them is a crowd."
+ },
+ "chain": [
+  {
+   "cause": "A condition is rare",
+   "effect": "nearly everyone who is tested is healthy"
+  },
+  {
+   "cause": "Even a good test errs on a few percent of healthy people",
+   "effect": "that few percent is a large number of people"
+  },
+  {
+   "cause": "False alarms outnumber true cases",
+   "effect": "a positive result is more often wrong than right"
+  },
+  {
+   "cause": "You test a group in which the condition is common",
+   "effect": "the same positive result becomes convincing"
+  }
+ ],
+ "ideas": [
+  "PPV = true positives / all positive tests.",
+  "NPV = true negatives / all negative tests.",
+  "Higher prevalence: PPV up, NPV down. Sensitivity and specificity stay about the same.",
+  "Quick method: take 10,000 people and count."
+ ],
+ "misconception": {
+  "wrong": "The test has a sensitivity of 90%, so a positive result means a 90% chance of illness.",
+  "right": "At a prevalence of 1% and a specificity of 95%, it means a chance of about 15%."
+ },
+ "check": [
+  "bst-predictive-values-1",
+  "bst-predictive-values-2",
+  "bst-predictive-values-3",
+  "bst-predictive-values-4",
+  "bst-predictive-values-8",
+  "bst-predictive-values-11",
+  "bst-predictive-values-15",
+  "bst-predictive-values-16"
+ ],
+ "summary": "Predictive values start from the test result: how likely is it to be right? They depend on sensitivity, on specificity and on how common the condition is in the group tested. For a rare condition, most positive tests can be false alarms even when the test is good. Take 10,000 people, split them by the truth, apply the test and count."
+}

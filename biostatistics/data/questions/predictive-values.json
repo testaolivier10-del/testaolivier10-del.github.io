@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "predictive-values-s1": {
+   "kind": "quantitative",
+   "title": "One blood test in two places",
+   "text": "A blood test for a gut disease has a sensitivity of 90% and a specificity of 95%. It is used in a town survey and in a specialist clinic. Each row shows 10,000 people.",
+   "invented": true,
+   "table": {
+    "caption": "Expected results for 10,000 people (invented data for practice)",
+    "cols": [
+     "Place",
+     "Prevalence",
+     "True positives",
+     "False positives",
+     "False negatives",
+     "True negatives"
+    ],
+    "rows": [
+     [
+      "Town survey",
+      "1%",
+      "90",
+      "495",
+      "10",
+      "9,405"
+     ],
+     [
+      "Clinic",
+      "30%",
+      "2,700",
+      "350",
+      "300",
+      "6,650"
+     ]
+    ]
+   }
+  },
+  "predictive-values-s2": {
+   "kind": "quantitative",
+   "title": "A test for a deer infection",
+   "text": "A lab tries a new test on 100 deer known to be infected and 100 deer known to be free of the infection. In the wild herd, about 2% of deer are infected.",
+   "invented": true,
+   "table": {
+    "caption": "Results in the lab (invented data for practice)",
+    "cols": [
+     "Test result",
+     "Infected deer",
+     "Deer without the infection"
+    ],
+    "rows": [
+     [
+      "Positive",
+      "95",
+      "10"
+     ],
+     [
+      "Negative",
+      "5",
+      "90"
+     ]
+    ]
+   }
+  },
+  "predictive-values-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to improve a test program",
+   "text": "A program screens a population with a prevalence of 1%. Today the test has a sensitivity of 90% and a specificity of 90%, and the positive predictive value is 8.3%.",
+   "invented": true,
+   "table": {
+    "caption": "Three possible changes (invented data for practice)",
+    "cols": [
+     "Change",
+     "Sensitivity",
+     "Specificity",
+     "Prevalence in those tested"
+    ],
+    "rows": [
+     [
+      "Better at finding cases",
+      "99%",
+      "90%",
+      "1%"
+     ],
+     [
+      "Better at clearing the healthy",
+      "90%",
+      "99%",
+      "1%"
+     ],
+     [
+      "Test a high-risk group",
+      "90%",
+      "90%",
+      "10%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-predictive-values-1",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question does the positive predictive value answer?",
+   "options": [
+    "Of the people who are ill, how many test positive?",
+    "Of the people who are well, how many test negative?",
+    "Of the people who test positive, how many are ill?",
+    "Of the people tested, how many are ill?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A patient knows the result and wants to know about the disease. That is the predictive value.",
+    "options": [
+     "That is sensitivity.",
+     "That is specificity.",
+     "Right: it starts from the result, as a patient does.",
+     "That is prevalence."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-2",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the town survey, what proportion of the people with a positive test have the disease?",
+   "stimulus": "predictive-values-s1",
+   "why": {
+    "correct": "There are $90 + 495 = 585$ positive tests, and 90 are right: $\\frac{90}{585} = 0.154$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.01,
+      0.9,
+      0.95
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the sensitivity. Divide by the people with a positive test, 585."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        495
+       ]
+      },
+      "why": "Divide by all 585 positive tests, not just by the false ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-3",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the clinic, what proportion of the people with a positive test have the disease?",
+   "stimulus": "predictive-values-s1",
+   "why": {
+    "correct": "$\\frac{2700}{2700 + 350} = \\frac{2700}{3050} = 0.885$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.3,
+      0.9,
+      0.95
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2700,
+        3000
+       ]
+      },
+      "why": "That is the sensitivity. Divide by all the positive tests, 3,050."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-4",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a positive test so much more trustworthy in the clinic?",
+   "stimulus": "predictive-values-s1",
+   "options": [
+    "In the town, healthy people are so many that their few false alarms outnumber the true cases",
+    "In the clinic, the test makes fewer mistakes for each healthy person that it is used on",
+    "In the clinic, the test finds a larger proportion of the people who have the disease",
+    "In the town, people are more likely to have the disease without knowing that they have it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test is the same. The mix of people is not.",
+    "options": [
+     "Right: 5% of 9,900 people is far more than 90% of 100 people.",
+     "The specificity is 95% in both places.",
+     "The sensitivity is 90% in both places.",
+     "That does not enter the calculation."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-5",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the clinic, a person tests negative. What is the chance that the person has the disease after all?",
+   "stimulus": "predictive-values-s1",
+   "why": {
+    "correct": "There are $300 + 6650 = 6950$ negative tests, and 300 are wrong: $\\frac{300}{6950} = 0.043$. The negative predictive value is 0.957."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      6950
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        3000
+       ]
+      },
+      "why": "That is the false negative rate, 10%. Divide by the negative tests."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6650,
+        6950
+       ]
+      },
+      "why": "That is the chance of not having the disease. The question asks for the opposite."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-6",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of the positive tests <i>in this lab study</i> are from infected deer?",
+   "stimulus": "predictive-values-s2",
+   "why": {
+    "correct": "$\\frac{95}{105} = 0.905$. This holds just for a group in which half of the deer are infected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      95,
+      105
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.95,
+      "why": "That is the sensitivity. Divide by all 105 positive tests."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-7",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the positive predictive value in the wild herd. Then give its value.",
+   "stimulus": "predictive-values-s2",
+   "why": {
+    "correct": "$\\frac{0.02 \\times 0.95}{0.02 \\times 0.95 + 0.98 \\times 0.10} = \\frac{0.019}{0.117} = 0.16$. About 1 positive in 6 is a true one."
+   },
+   "setup": {
+    "answer": "(0.02 * 0.95) / (0.02 * 0.95 + 0.98 * 0.10)",
+    "mistakes": [
+     {
+      "expr": "(0.02 * 0.95) / (0.02 * 0.95 + 0.98 * 0.90)",
+      "why": "0.90 is the specificity. The false positives come from 1 − 0.90 = 0.10."
+     },
+     {
+      "expr": "0.95 / (0.95 + 0.10)",
+      "why": "That treats both groups as equally large. Weight them by 0.02 and 0.98."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ppv",
+      "args": [
+       0.02,
+       0.95,
+       0.9
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "bst-predictive-values-8",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why may the predictive value from the lab study not be used for the herd?",
+   "stimulus": "predictive-values-s2",
+   "options": [
+    "A test is less exact in the lab than it is in the field",
+    "The lab used the same number of deer in each group by accident",
+    "A predictive value may be worked out just for people",
+    "The researchers set the share of infected deer at one half"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take sensitivity and specificity from such a study. Then bring in the prevalence of the group you care about.",
+    "options": [
+     "Nothing here says so, and the test itself is the same.",
+     "It was a choice, and it is a fine design for finding sensitivity.",
+     "It works for any tested group.",
+     "Right: the herd has 2%. Predictive values need the real prevalence."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-9",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the positive predictive value after the change \"better at clearing the healthy\"?",
+   "stimulus": "predictive-values-s3",
+   "why": {
+    "correct": "Per 10,000 people: 90 true positives and $9900 \\times 0.01 = 99$ false positives. $\\frac{90}{189} = 0.476$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.01,
+      0.9,
+      0.99
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ppv",
+       "args": [
+        0.01,
+        0.9,
+        0.9
+       ]
+      },
+      "why": "That is the value today. The false positive rate falls from 10% to 1%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-10",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the positive predictive value after the change \"test a high-risk group\"?",
+   "stimulus": "predictive-values-s3",
+   "why": {
+    "correct": "Per 10,000 people: 900 true positives and $9000 \\times 0.10 = 900$ false positives. $\\frac{900}{1800} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.1,
+      0.9,
+      0.9
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ppv",
+       "args": [
+        0.01,
+        0.9,
+        0.9
+       ]
+      },
+      "why": "That uses a prevalence of 1%. In this group it is 10%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-11",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The change \"better at finding cases\" raises the predictive value just from 8.3% to 9.1%. Why so little?",
+   "stimulus": "predictive-values-s3",
+   "options": [
+    "A sensitivity of 99% is not really higher than 90%",
+    "Nearly all the positive tests are false alarms, and this change leaves them in place",
+    "A higher sensitivity makes more healthy people test positive",
+    "The predictive value depends on the prevalence and on nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a rare condition, specificity rules the positive predictive value.",
+    "options": [
+     "It misses 1 in 100 instead of 10. That is a big gain for ill people.",
+     "Right: 990 false alarms stay, while true positives go from 90 to 99.",
+     "Sensitivity is about ill people. The specificity did not change.",
+     "It depends on all three numbers."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-12",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country screens 50,000 people for a condition that 0.4% of them have. Sensitivity is 85% and specificity 97%. How many false positives do you expect?",
+   "why": {
+    "correct": "There are 200 people with the condition and 49,800 without. $49800 \\times 0.03 = 1494$ false positives, against 170 true ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.996
+       ]
+      },
+      0.03
+     ]
+    },
+    "prob": false,
+    "tol": 7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.996
+       ]
+      },
+      "why": "That is the number of people without the condition. Take 3% of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.15
+       ]
+      },
+      "why": "Those are the missed cases, the false negatives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-13",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After one positive test, a person has a 15.4% chance of having a disease. The person now takes a second test whose mistakes are independent of the first. It has a sensitivity of 90% and a specificity of 95%, and it is positive too. What is the chance now?",
+   "why": {
+    "correct": "Use 0.154 as the new starting chance: $\\frac{0.154 \\times 0.90}{0.154 \\times 0.90 + 0.846 \\times 0.05} = \\frac{0.1386}{0.1809} = 0.77$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.154,
+      0.9,
+      0.95
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the sensitivity. It does not take the healthy people into account."
+     },
+     {
+      "from": {
+       "fn": "ppv",
+       "args": [
+        0.01,
+        0.9,
+        0.95
+       ]
+      },
+      "why": "You started again from 1%. After a positive test, the starting chance is 15.4%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-14",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a town, 3% of people have a condition. A careless lab prints \"negative\" for everyone without testing. What is the negative predictive value of this worthless report?",
+   "why": {
+    "correct": "Of all these negatives, the 97% of people without the condition are correct: 0.97. A high negative predictive value can come from a rare condition alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.03
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The sensitivity is 0. The negative predictive value looks at the negative reports, and most of them happen to be right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-15",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A condition becomes rarer in a population. The test stays the same. What happens? Select all that apply.",
+   "options": [
+    "Its sensitivity falls",
+    "Its positive predictive value falls",
+    "Its negative predictive value rises",
+    "Its specificity falls"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Prevalence moves the predictive values. It leaves sensitivity and specificity alone.",
+    "options": [
+     "Sensitivity is worked out among people with the condition. It stays about the same.",
+     "Right: fewer true positives, and about as many false ones.",
+     "Right: a negative result is even more likely to be correct.",
+     "Specificity is worked out among people without the condition."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-16",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"The test is 95% accurate and mine is positive, so I have a 95% chance of being ill.\" What is missing from this reasoning?",
+   "options": [
+    "How common the illness is in people like this one",
+    "How many people have been tested with this test so far",
+    "Whether the test was done in the morning or in the evening",
+    "Whether the person already feels well or ill at the moment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This slip is called base rate neglect. The \"base rate\" is the prevalence.",
+    "options": [
+     "Right: without the prevalence, nobody can tell. If it is rare, the chance may be far below 95%.",
+     "That affects how well we know the 95%, not what follows from it.",
+     "That is about how the test is done, not about the reasoning.",
+     "Symptoms do matter, but because they change how likely the illness was to start with."
+    ]
+   }
+  },
+  {
+   "id": "bst-predictive-values-17",
+   "unit": "rates-risk-screening",
+   "topic": "predictive-values",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 5,000 people, 500 have a condition. A test has a sensitivity of 80% and a specificity of 90%. Complete the statement.",
+   "why": {
+    "correct": "Choose a round number of people and count. It is quicker and safer than a formula."
+   },
+   "specific": {
+    "frame": "There are ___ true positives and ___ false positives, so ___ of the positive tests are right.",
+    "slots": {
+     "a": {
+      "label": "True positives",
+      "options": [
+       "400",
+       "4,000"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Take 80% of the 500 people who have the condition."
+      }
+     },
+     "b": {
+      "label": "False positives",
+      "options": [
+       "450",
+       "4,050",
+       "50"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the true negatives. Take the other 10%.",
+       "2": "Take 10% of the 4,500 people without the condition, not of 500."
+      }
+     },
+     "c": {
+      "label": "Share that are right",
+      "options": [
+       "47%",
+       "80%",
+       "89%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the sensitivity. Divide 400 by 850.",
+       "2": "That is 400 out of 450. Divide by all the positive tests, 850."
+      }
+     }
+    },
+    "model": "There are 400 true positives and 450 false positives, so 47% of the positive tests are right."
+   }
+  }
+ ]
+}

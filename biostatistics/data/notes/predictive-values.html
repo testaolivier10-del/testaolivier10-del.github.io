@@ -1,0 +1,57 @@
+<p>A town offers everyone a blood test for a gut disease. The test is a good one: its sensitivity is 90% and its specificity is 95%. Rosa has no complaints, takes the test and is positive. She asks her doctor, "So do I have it?" The doctor needs one more number to answer. How common is the disease among people like Rosa?</p>
+
+<h2>Count 10,000 people</h2>
+<p>Suppose that 1% of the people in the town have the disease. Do not reach for a formula. Picture 10,000 people and count.</p>
+<figure id="fig-tree" data-fig="predictive-values-tree"><figcaption>First split by the truth, then by the test.</figcaption></figure>
+<p>Of 585 people with a positive test, just 90 have the disease. So Rosa's chance is 90/585, about 15%. It is far more than the 1% before the test. It is also far less than 90%.</p>
+<p>Nothing is wrong with the test. There are 99 healthy people for each ill one, so a small error rate among the healthy makes many false alarms.</p>
+
+<h2>Two predictive values</h2>
+<p>The <b>positive predictive value</b> (PPV) is the proportion of positive tests that are right. The <b>negative predictive value</b> (NPV) is the proportion of negative tests that are right.</p>
+<p>$$\text{PPV} = \frac{TP}{TP + FP} \qquad \text{NPV} = \frac{TN}{TN + FN}$$</p>
+<p>In the town, NPV = 9,405/9,415 = 0.999. A negative result is very good news here. It was likely to be good news before the test as well, since 99% of people do not have the disease.</p>
+<p>This is Bayes' theorem (from the topic of that name) in the language of medicine. With <i>P</i> for the prevalence, it reads</p>
+<p>$$\text{PPV} = \frac{\text{sens} \times P}{\text{sens} \times P + (1 - \text{spec}) \times (1 - P)}$$</p>
+<p>The top is the share of all people who are true positives. The bottom adds the false positives.</p>
+
+<h2>The same test, another place</h2>
+<div class="worked">
+<p><b>Worked problem: a specialist clinic.</b> People sent to the clinic have had symptoms for months, and 30% of them have the disease. What are the PPV and the NPV there?</p>
+<p><b>1. Split 10,000 people:</b> 3,000 with the disease, 7,000 without.</p>
+<p><b>2. True positives:</b> 0.90 × 3,000 = 2,700. False negatives: 300.</p>
+<p><b>3. False positives:</b> 0.05 × 7,000 = 350. True negatives: 6,650.</p>
+<p><b>4. PPV:</b> $\frac{2700}{3050} = 0.885$. <b>NPV:</b> $\frac{6650}{6950} = 0.957$.</p>
+<p><b>5. Compare with the town.</b> A positive result is now convincing. A negative one is a little less safe than before.</p>
+</div>
+<figure id="fig-curve" data-fig="predictive-values-prevalence"><figcaption>One test with fixed sensitivity (90%) and specificity (95%). Only the group changes.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Looks within</th><th>When the condition is more common</th></tr></thead>
+<tbody>
+<tr><th>Sensitivity</th><td>people with the condition</td><td>about the same</td></tr>
+<tr><th>Specificity</th><td>people without it</td><td>about the same</td></tr>
+<tr><th>PPV</th><td>positive tests</td><td>goes up</td></tr>
+<tr><th>NPV</th><td>negative tests</td><td>goes down</td></tr>
+</tbody>
+</table>
+
+<h2>What to do with a weak positive</h2>
+<p>A PPV of 15% does not make the screening useless. It has cut the search from 10,000 people to 585. The next step is a second test, best of a different kind, for those 585. For them the disease is no longer rare.</p>
+<div class="worked">
+<p><b>Worked problem: test again.</b> Rosa takes a second test that works in another way, so that its mistakes are independent of those of the first. It has a sensitivity of 80% and a specificity of 99%. It is positive. What is her chance now?</p>
+<p><b>1. New starting point.</b> Among people like Rosa, with one positive test, 15.4% have the disease. Use that as the prevalence.</p>
+<p><b>2. Count 10,000 such people:</b> 1,540 with the disease and 8,460 without.</p>
+<p><b>3. Positive on the second test:</b> 0.80 × 1,540 = 1,232 true and 0.01 × 8,460 = 85 false.</p>
+<p><b>4. PPV:</b> $\frac{1232}{1317} = 0.94$. Two positives together are strong evidence.</p>
+</div>
+<p>If the same test is simply repeated, its mistakes are often not independent. Whatever fooled it the first time may fool it again.</p>
+
+<h2>Beware of the predictive value in a study</h2>
+<p>To judge a new test, researchers often take 100 people with a condition and 100 without. Then half of the group is ill, by design. A PPV worked out from that table belongs to a world in which half of all people are ill. Take the sensitivity and the specificity from the study, and bring in the real prevalence yourself.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Base rate neglect.</b> Reading 90% sensitivity as a 90% chance of illness leaves out how rare the condition is.</li>
+<li><b>Swapping the two conditionals.</b> $P(+ \mid \text{ill})$ is not $P(\text{ill} \mid +)$.</li>
+<li><b>Using the specificity for the false positives.</b> Healthy people test positive at the rate 1 − specificity.</li>
+<li><b>Forgetting symptoms.</b> A person with typical symptoms does not belong to the "1%" group. The starting chance is higher.</li>
+</ul>
