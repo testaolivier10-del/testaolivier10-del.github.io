@@ -1,0 +1,71 @@
+{
+ "topic": "regression-prediction",
+ "hook": "The bigger a sea turtle, the more eggs she lays. A turtle with a shell of 105 cm comes ashore. The line says 140 eggs. Should you expect 140? Or anything from 109 to 170?",
+ "prereq": [
+  {
+   "q": "What does the residual standard deviation tell you?",
+   "options": [
+    "How far points typically lie from the line",
+    "How steep the line is",
+    "How far <i>x</i> values lie from their mean"
+   ],
+   "correct": 0,
+   "why": "It has the units of <i>y</i>.",
+   "review": "regression-slope-inference"
+  },
+  {
+   "q": "What happens to a standard error if you take four times as many units?",
+   "options": [
+    "It is cut in half",
+    "It is cut to a quarter",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "It shrinks with the square root of <i>n</i>.",
+   "review": "standard-error-bars"
+  }
+ ],
+ "figure": {
+  "figure": "prediction-two-bands",
+  "caption": "Same line, two questions, two bands."
+ },
+ "chain": [
+  {
+   "cause": "The line itself is uncertain",
+   "effect": "the mean response at <i>x</i> has a standard error, smallest at the mean of <i>x</i>"
+  },
+  {
+   "cause": "A new unit also scatters around the line",
+   "effect": "add its variance: the 1 under the root"
+  },
+  {
+   "cause": "More data pin down the line but do not make units alike",
+   "effect": "the prediction interval stays wide"
+  },
+  {
+   "cause": "Outside the data the pattern may change",
+   "effect": "no formula warns you about extrapolation"
+  }
+ ],
+ "ideas": [
+  "Mean response: $\\hat{y} \\pm t^* s\\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{\\sum (x - \\bar{x})^2}}$.",
+  "One new unit: the same with $1 + \\frac{1}{n} + \\dots$ under the root.",
+  "Both are narrowest at the mean of <i>x</i>.",
+  "Predict inside the range of the data."
+ ],
+ "misconception": {
+  "wrong": "About 95% of new units fall inside the 95% confidence interval for the mean.",
+  "right": "That interval is about the mean. For single units use the prediction interval, which is much wider."
+ },
+ "check": [
+  "bst-regression-prediction-1",
+  "bst-regression-prediction-2",
+  "bst-regression-prediction-3",
+  "bst-regression-prediction-5",
+  "bst-regression-prediction-6",
+  "bst-regression-prediction-10",
+  "bst-regression-prediction-12",
+  "bst-regression-prediction-13"
+ ],
+ "summary": "A confidence interval at a given <i>x</i> is about the mean response. A prediction interval is about one new unit and is always wider. Both are narrowest near the mean of <i>x</i>. Beyond the range of the data a line may fail without warning."
+}

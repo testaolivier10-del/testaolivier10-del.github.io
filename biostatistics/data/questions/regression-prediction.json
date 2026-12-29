@@ -1,0 +1,759 @@
+{
+ "stimuli": {
+  "regression-prediction-s1": {
+   "kind": "quantitative",
+   "title": "The heart of a water flea",
+   "text": "A water flea is transparent, so you can count its heartbeats under a microscope. A class measures five fleas, each at another temperature. The line is: rate = 10 + 10 × temperature, with <i>s</i> = 7.07 beats per minute (bpm). The mean temperature is 20 °C, and the squared deviations of temperature add up to 250.",
+   "invented": true,
+   "table": {
+    "caption": "Heart rate of five water fleas (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "10",
+     "15",
+     "20",
+     "25",
+     "30"
+    ],
+    "rows": [
+     [
+      "Heart rate (bpm)",
+      "110",
+      "165",
+      "200",
+      "265",
+      "310"
+     ]
+    ]
+   }
+  },
+  "regression-prediction-s2": {
+   "kind": "quantitative",
+   "title": "From egg to chick",
+   "text": "A breeder weighs 60 eggs, from 46 to 72 g, and the chick that hatches from each one. The mean egg mass is 60 g.",
+   "invented": true,
+   "table": {
+    "caption": "Output for two egg masses (invented data for practice)",
+    "cols": [
+     "Egg mass (g)",
+     "Predicted chick (g)",
+     "95% interval 1",
+     "95% interval 2"
+    ],
+    "rows": [
+     [
+      "50",
+      "33.0",
+      "31.6 to 34.4",
+      "27.8 to 38.2"
+     ],
+     [
+      "60",
+      "40.0",
+      "39.4 to 40.6",
+      "35.0 to 45.0"
+     ]
+    ]
+   }
+  },
+  "regression-prediction-s3": {
+   "kind": "quantitative",
+   "title": "A seal pup on milk",
+   "text": "A biologist weighs harbor seal pups from birth to day 24, while they drink milk. The least-squares line is: mass = 10 + 0.60 × day.",
+   "invented": true,
+   "table": {
+    "caption": "Mass of seal pups while nursing (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Days covered",
+      "0 to 24"
+     ],
+     [
+      "Intercept",
+      "10 kg"
+     ],
+     [
+      "Slope",
+      "0.60 kg per day"
+     ],
+     [
+      "<i>R</i>²",
+      "0.93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-regression-prediction-1",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Predict the heart rate at 25 °C.",
+   "stimulus": "regression-prediction-s1",
+   "why": {
+    "correct": "$10 + 10 \\times 25 = 260$ bpm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "predict",
+     "args": [
+      [
+       10,
+       15,
+       20,
+       25,
+       30
+      ],
+      [
+       110,
+       165,
+       200,
+       265,
+       310
+      ],
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "bpm",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 265,
+      "why": "That is the flea that was measured. The prediction is the height of the line."
+     },
+     {
+      "value": 250,
+      "why": "Add the intercept of 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-2",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the standard error of the <i>mean</i> heart rate at 25 °C, then give its value.",
+   "stimulus": "regression-prediction-s1",
+   "why": {
+    "correct": "$7.07\\sqrt{\\frac{1}{5} + \\frac{25}{250}} = 7.07 \\times \\sqrt{0.30} = 3.87$ bpm."
+   },
+   "setup": {
+    "answer": "7.07 * sqrt(1/5 + (25 - 20)^2 / 250)",
+    "mistakes": [
+     {
+      "expr": "7.07 * sqrt(1 + 1/5 + (25 - 20)^2 / 250)",
+      "why": "The extra 1 belongs to a single new flea, not to the mean."
+     },
+     {
+      "expr": "7.07 * sqrt(1/5 + (25 - 20) / 250)",
+      "why": "Square the distance from the mean temperature."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "seFit",
+      "args": [
+       [
+        10,
+        15,
+        20,
+        25,
+        30
+       ],
+       [
+        110,
+        165,
+        200,
+        265,
+        310
+       ],
+       25
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "bst-regression-prediction-3",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The standard error for <i>one new flea</i> at 25 °C is 8.06 bpm. The <i>t</i> multiplier for 3 degrees of freedom is 3.182. What is the upper end of the 95% prediction interval?",
+   "stimulus": "regression-prediction-s1",
+   "why": {
+    "correct": "$260 + 3.182 \\times 8.06 = 260 + 25.6 = 286$ bpm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      260,
+      {
+       "fn": "mul",
+       "args": [
+        3.182,
+        {
+         "fn": "seFit",
+         "args": [
+          [
+           10,
+           15,
+           20,
+           25,
+           30
+          ],
+          [
+           110,
+           165,
+           200,
+           265,
+           310
+          ],
+          25,
+          true
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bpm",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        260,
+        {
+         "fn": "mul",
+         "args": [
+          3.182,
+          {
+           "fn": "seFit",
+           "args": [
+            [
+             10,
+             15,
+             20,
+             25,
+             30
+            ],
+            [
+             110,
+             165,
+             200,
+             265,
+             310
+            ],
+            25
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the upper end for the mean. A single flea needs the larger standard error."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        260,
+        8.06
+       ]
+      },
+      "why": "Multiply the standard error by 3.182."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-4",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which temperature is the interval for the mean heart rate narrowest?",
+   "stimulus": "regression-prediction-s1",
+   "options": [
+    "At 10 °C, where the heart beats slowest",
+    "At 20 °C, the mean of the temperatures",
+    "At 30 °C, where the residual is 0",
+    "It has the same width everywhere"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bands around a line are narrow in the middle and flare at both ends.",
+    "options": [
+     "The height of the line does not matter. The distance from the mean <i>x</i> does.",
+     "Right: the term (<i>x</i> − mean)² is 0 there.",
+     "A single residual of 0 is luck. It does not narrow the interval.",
+     "An uncertain slope swings the ends of the line more than its middle."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-5",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which interval should the breeder use for the chick from one egg of 60 g?",
+   "stimulus": "regression-prediction-s2",
+   "options": [
+    "39.4 to 40.6 g, since it is the more precise one",
+    "39.4 to 40.6 g, since the egg has the mean mass",
+    "Either one, since both are 95% intervals",
+    "35.0 to 45.0 g, since single chicks scatter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One unit: prediction interval. The mean of all such units: confidence interval.",
+    "options": [
+     "It is narrow because it is about the mean of many chicks.",
+     "The mean mass makes both intervals narrow. It does not turn a mean into one chick.",
+     "Both have 95%, but they answer different questions.",
+     "Right: this is the prediction interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-6",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The breeder plans to weigh 6,000 eggs in place of 60. What will happen to the intervals at 60 g?",
+   "stimulus": "regression-prediction-s2",
+   "options": [
+    "Interval 1 almost vanishes, interval 2 barely changes",
+    "Both almost vanish",
+    "Interval 2 almost vanishes, interval 1 stays the same",
+    "Both stay the same, since the scatter stays the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The interval for the mean shrinks with <i>n</i>. The prediction interval cannot shrink below the scatter of single units.",
+    "options": [
+     "Right: more data fix the line, but chicks still differ by about ±5 g.",
+     "No sample size makes the chicks alike.",
+     "It is the other way around.",
+     "The scatter stays, but the line is known much better."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-7",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is interval 2 at 50 g?",
+   "stimulus": "regression-prediction-s2",
+   "why": {
+    "correct": "$38.2 - 27.8 = 10.4$ g. It is a little wider than at 60 g (10.0 g), because 50 g is farther from the mean egg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38.2,
+      27.8
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34.4,
+        31.6
+       ]
+      },
+      "why": "That is interval 1, for the mean chick."
+     },
+     {
+      "value": 5.2,
+      "why": "That is half of the width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-8",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What mass does the line predict for day 20?",
+   "stimulus": "regression-prediction-s3",
+   "why": {
+    "correct": "$10 + 0.60 \\times 20 = 22$ kg. Day 20 lies inside the data."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Add the mass at birth, 10 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-9",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine uses the line for a seal that is one year old (day 365). What does it get?",
+   "stimulus": "regression-prediction-s3",
+   "why": {
+    "correct": "$10 + 0.60 \\times 365 = 229$ kg. That is more than twice the mass of a typical grown harbor seal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        365
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 219,
+      "why": "Add the 10 kg at birth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-10",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the line fail so badly at day 365?",
+   "stimulus": "regression-prediction-s3",
+   "options": [
+    "<i>R</i>² of 0.93 is not high enough",
+    "A year has too many days for a standard error",
+    "After weaning, pups stop gaining at this rate",
+    "The pups were not weighed often enough before day 24"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is extrapolation. The data hold no information about what happens later.",
+    "options": [
+     "Even a perfect fit up to day 24 would say nothing about day 365.",
+     "A formula would print an interval. The trouble is the form of the line.",
+     "Right: the pattern changes outside the data.",
+     "More weighings before day 24 would not help."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-11",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab measures how much light a dye absorbs at known concentrations. The line is: absorbance = 0.020 + 0.150 × concentration (mg/L). An unknown sample has an absorbance of 0.47. Write the setup for its concentration, then give the value.",
+   "why": {
+    "correct": "Use the line backward: $x = \\frac{y - a}{b} = \\frac{0.47 - 0.020}{0.150} = 3.0$ mg/L."
+   },
+   "setup": {
+    "answer": "(0.47 - 0.020) / 0.150",
+    "mistakes": [
+     {
+      "expr": "0.020 + 0.150 * 0.47",
+      "why": "That puts an absorbance in the place of a concentration."
+     },
+     {
+      "expr": "(0.47 + 0.020) / 0.150",
+      "why": "Subtract the intercept. Do not add it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.45,
+       0.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-regression-prediction-12",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic wants to tell one patient which blood level to expect after her dose. What should it report?",
+   "options": [
+    "The predicted level alone, to keep it simple",
+    "The predicted level with a prediction interval",
+    "The predicted level with a confidence interval for the mean",
+    "The <i>R</i>² of the line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match the interval to the question: one person or the average?",
+    "options": [
+     "Without a range the patient may expect that exact value.",
+     "Right: she is one new unit.",
+     "That tells how well the average patient is known. She may lie far outside.",
+     "It describes the whole data set, not her."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-13",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts make a prediction interval wide? Select all that apply.",
+   "options": [
+    "Single units scatter widely around the line",
+    "The slope is steep",
+    "The sample is very large",
+    "The new <i>x</i> is far from the mean of <i>x</i>"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Scatter, small samples and distance from the center all add width.",
+    "options": [
+     "Right: this is the part that more data cannot remove.",
+     "Steepness alone adds nothing. What counts is how uncertain the slope is.",
+     "That makes it narrower.",
+     "Right: there, an uncertain slope makes a larger difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-14",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The residuals of a line are strongly skewed. Which result suffers most, even in a large sample?",
+   "options": [
+    "The slope of the line",
+    "The confidence interval for the slope",
+    "The prediction interval for a single unit",
+    "The predicted mean response"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Averages become normal in large samples. Single units never do.",
+    "options": [
+     "It still describes the average trend.",
+     "In a large sample the central limit theorem helps.",
+     "Right: it takes the normal shape of single values literally.",
+     "A mean can be predicted with skewed residuals."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-15",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At one value of <i>x</i>, a program gives 52 as the predicted mean and a 95% confidence interval from 49 to 55. The <i>t</i> multiplier was 2.0. What is the standard error of the predicted mean?",
+   "why": {
+    "correct": "The interval reaches 3 to each side. $\\frac{3}{2.0} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the margin of error. Divide by the multiplier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-16",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For very large samples, a 95% prediction interval is close to the prediction ± 1.96<i>s</i>. A line for thousands of trees predicts 24 m, with <i>s</i> = 2.5 m. What is the lower end for one tree?",
+   "why": {
+    "correct": "$24 - 1.96 \\times 2.5 = 24 - 4.9 = 19.1$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      {
+       "fn": "mul",
+       "args": [
+        1.96,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 21.5,
+      "why": "Go down 1.96 standard deviations, not one."
+     },
+     {
+      "value": 24,
+      "why": "That is close to the interval for the mean. A single tree scatters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-prediction-17",
+   "unit": "linear-regression",
+   "topic": "regression-prediction",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line for lizards of 5 to 12 cm is used for a lizard of 9 cm and one of 30 cm. Complete the comment.",
+   "why": {
+    "correct": "The interval grows with the distance from the mean of <i>x</i>, but it still assumes that the line goes on."
+   },
+   "specific": {
+    "frame": "The prediction for 9 cm is ___. The prediction for 30 cm is ___, and the printed interval ___ for the chance that the pattern changes.",
+    "slots": {
+     "a": {
+      "label": "9 cm",
+      "options": [
+       "interpolation",
+       "extrapolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "9 cm lies between 5 and 12 cm."
+      }
+     },
+     "b": {
+      "label": "30 cm",
+      "options": [
+       "extrapolation",
+       "interpolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "30 cm is far outside the data."
+      }
+     },
+     "c": {
+      "label": "The interval",
+      "options": [
+       "does not allow",
+       "allows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The formula takes the straight line for granted everywhere."
+      }
+     }
+    },
+    "model": "The prediction for 9 cm is interpolation. The prediction for 30 cm is extrapolation, and the printed interval does not allow for the chance that the pattern changes."
+   }
+  }
+ ]
+}
