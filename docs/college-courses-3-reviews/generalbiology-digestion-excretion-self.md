@@ -26,6 +26,6 @@ All data sets are invented and marked. Searched on the web: turtle problem, quai
 lab; the shaking tube and the numbers are ours. "Why not drink seawater" is a common question with our own numbers. The other sets were not searched.
 
 ## Open points
-- ADH and aldosterone are named in full in 28.5 but not claimed as terms, since 26.5 and 26.6 were not written yet. If they do not claim them, 28.5 should.
+- ADH is taught in 26.5, and 28.5 refers back to it. Aldosterone is explained in 28.5 but not claimed; 26.6 was not written yet. If 26.6 does not claim it, 28.5 should.
 - `kilocalorie` carries a label, because earlier chapters use kcal.
 - 28.1 explains herbivore, carnivore and omnivore in one line without claiming them; no topic owned them yet.
