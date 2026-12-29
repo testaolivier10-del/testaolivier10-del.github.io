@@ -1,0 +1,62 @@
+<p>In 1964 Herman Eisen and Gregory Siskind measured the antibodies of rabbits week after week. The antibodies of week eight held the antigen far more firmly than those of week two. The antigen was the same, and no rabbit had been given a second dose. Somehow the antibodies had improved.</p>
+
+<h2>Two steps: change, then choose</h2>
+<p>The improvement is called <b>affinity maturation</b>. It takes place in germinal centers and has two parts.</p>
+<ul>
+<li><b>Change.</b> In the dark zone the V region genes of dividing B cells pick up single base changes. This is <b>somatic hypermutation</b>. Somatic means in body cells, so the changes are not passed on to children.</li>
+<li><b>Choose.</b> In the light zone B cells compete for antigen and T cell help. Those that bind better win.</li>
+</ul>
+<p>No step in this has foresight. The changes are random, and the choice gives them a direction. It is natural selection with a generation time of hours.</p>
+<figure id="fig-clones" data-fig="somatic-hypermutation-clones"><figcaption>Invented but typical numbers. Two spots are hit in nearly all late cells: those changes helped, and cells that had them won.</figcaption></figure>
+
+<h2>The enzyme that writes the errors</h2>
+<p>Activated B cells make an enzyme called <b>AID</b> (activation-induced cytidine deaminase). It works on DNA whose strands are open, as they are during transcription. It removes an amino group from cytosine. What is left is uracil, a letter that does not belong in DNA.</p>
+<figure id="fig-endings" data-fig="somatic-hypermutation-three-endings"><figcaption>The changed letter pair is red. In the ending on the right, the C itself is repaired and a neighbor is changed.</figcaption></figure>
+<p>What happens next decides the kind of mutation.</p>
+<ol>
+<li><b>U is copied.</b> It pairs with A, so C becomes T.</li>
+<li><b>U is removed.</b> The enzyme UNG leaves a gap. An <b>error-prone polymerase</b> puts any base across from it.</li>
+<li><b>A longer piece is replaced.</b> Mismatch repair cuts out DNA around the U. Polymerase η refills it with mistakes, mostly at A and T.</li>
+</ol>
+<p>In other cells these repairs are careful. In a germinal center B cell they are sloppy at this one place. The rate reaches about $10^{-3}$ mutations per base pair per division, compared with about $10^{-9}$ elsewhere in the genome. AID also prefers certain short sequences, and the CDRs are rich in them.</p>
+<div class="worked">
+<p><b>Worked problem: how many mutations?</b> The V exons of heavy and light chain have about 700 base pairs together. A B cell divides 10 times at a rate of $10^{-3}$. How many mutations does one of its descendants carry? How many would there be at the normal rate?</p>
+<p><b>1. One division:</b> $700 \times 10^{-3} = 0.7$.</p>
+<p><b>2. Ten divisions:</b> $0.7 \times 10 = 7$ mutations.</p>
+<p><b>3. Normal rate:</b> $700 \times 10^{-9} \times 10 = 7 \times 10^{-6}$. You would have to look at more than 100,000 cells to find one mutation.</p>
+</div>
+
+<h2>What becomes of the mutants</h2>
+<table class="compare">
+<thead><tr><th>The change</th><th>The receptor</th><th>The cell</th></tr></thead>
+<tbody>
+<tr><td>is silent</td><td>stays the same</td><td>goes on as before</td></tr>
+<tr><td>spoils the fold or adds a stop</td><td>is missing or broken</td><td>dies</td></tr>
+<tr><td>weakens binding</td><td>gathers less antigen</td><td>mostly dies</td></tr>
+<tr><td>improves binding</td><td>gathers more antigen</td><td>gets help, divides, mutates again</td></tr>
+<tr><td>makes it bind the body itself</td><td>binds self</td><td>usually finds no T cell help</td></tr>
+</tbody>
+</table>
+<p>The last row is a real risk. Some antibodies in autoimmune disease carry many mutations, and the unmutated version did not bind self.</p>
+
+<h2>Reading the traces</h2>
+<p>Sequences show whether selection took place. A <b>replacement mutation</b> changes an amino acid and a silent one does not. In the CDRs, winners carry many replacements, because these can improve binding. In the framework, replacements are rare among survivors, because they often spoil the fold.</p>
+<div class="worked">
+<p><b>Worked problem: rebuild the history.</b> Four B cells of one clone are read. Cell A has no mutation and a Kd of 150 nM. Cell B has mutation p and 40 nM. Cell C has p and q and 5 nM. Cell D has p, q and s and 5 nM; s is silent. In which order did the mutations arise, and which helped?</p>
+<p><b>1. Shared means early.</b> p is in three cells, q in two, s in one. The order is p, q, s.</p>
+<p><b>2. p:</b> 150 to 40 nM, a gain of $\frac{150}{40} = 3.75$ times.</p>
+<p><b>3. q:</b> 40 to 5 nM, a gain of 8 times. Both together: 30 times.</p>
+<p><b>4. s:</b> no change, as expected for a silent mutation. It came along by chance.</p>
+</div>
+
+<h2>How strict is the contest?</h2>
+<p>When antigen is plentiful, even modest receptors gather enough of it. When it becomes scarce, the best win. So affinity goes on rising while antigen fades. This is one reason why vaccine doses are often given months apart. The time between lets B cells improve.</p>
+<p>There is a ceiling. B cells hardly gain from a Kd much below 0.1 nM, because the receptor is then taken in, antigen and all, before it would let go.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing it up with V(D)J recombination.</b> That takes place in the marrow, with RAG and without antigen. Hypermutation takes place in germinal centers, with AID and after antigen.</li>
+<li><b>Looking for it in T cells.</b> T cell receptors are not changed in this way.</li>
+<li><b>Expecting it in the constant region.</b> The mutations fall in and near the V exon. So the target can change, and the class does not.</li>
+<li><b>Saying that the Kd rises.</b> Affinity rises, and the Kd falls.</li>
+</ul>

@@ -6493,6 +6493,81 @@
     "plasma-cell",
     "germinal-center"
    ]
+  },
+  {
+   "id": "somatic-hypermutation-term",
+   "term": "somatic hypermutation",
+   "aliases": [
+    "hypermutation",
+    "SHM"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "germinal-center",
+    "variable-region"
+   ]
+  },
+  {
+   "id": "aid-enzyme",
+   "term": "AID",
+   "aliases": [
+    "activation-induced cytidine deaminase",
+    "activation-induced deaminase"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "somatic-hypermutation-term"
+   ]
+  },
+  {
+   "id": "uracil-dna-glycosylase",
+   "term": "uracil-DNA glycosylase",
+   "aliases": [
+    "UNG"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "aid-enzyme"
+   ]
+  },
+  {
+   "id": "error-prone-polymerase",
+   "term": "error-prone polymerase",
+   "aliases": [
+    "error-prone polymerases",
+    "polymerase eta",
+    "polymerase η"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "aid-enzyme"
+   ]
+  },
+  {
+   "id": "affinity-maturation",
+   "term": "affinity maturation",
+   "aliases": [
+    "affinity matured"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "somatic-hypermutation-term",
+    "affinity"
+   ]
+  },
+  {
+   "id": "replacement-mutation",
+   "term": "replacement mutation",
+   "aliases": [
+    "replacement mutations",
+    "silent mutation",
+    "silent mutations",
+    "R/S ratio"
+   ],
+   "taughtIn": "somatic-hypermutation",
+   "dependsOn": [
+    "somatic-hypermutation-term"
+   ]
   }
  ],
  "circularDependencies": []

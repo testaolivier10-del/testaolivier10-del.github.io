@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "somatic-hypermutation-s1": {
+   "kind": "quantitative",
+   "title": "Better and better",
+   "text": "Mice get a protein vaccine once. At four times the lab takes single B cells that bind the protein, reads their heavy chain V exons and measures the affinity of each antibody.",
+   "invented": true,
+   "table": {
+    "caption": "B cells that bind the vaccine protein (invented data for practice)",
+    "cols": [
+     "Day",
+     "Mutations per V exon (mean)",
+     "Kd (nM, typical)"
+    ],
+    "rows": [
+     [
+      "7",
+      "0.1",
+      "900"
+     ],
+     [
+      "14",
+      "1.8",
+      "240"
+     ],
+     [
+      "28",
+      "5.2",
+      "36"
+     ],
+     [
+      "60",
+      "8.0",
+      "6"
+     ]
+    ]
+   }
+  },
+  "somatic-hypermutation-s2": {
+   "kind": "quantitative",
+   "title": "Where do the mutations fall?",
+   "text": "The lab reads the heavy chain V exons of 60 B cells from germinal centers and sorts the changes. A silent change leaves the amino acid as it was.",
+   "invented": true,
+   "table": {
+    "caption": "Mutations in 60 V exons (invented data for practice)",
+    "cols": [
+     "Part of the V exon",
+     "Length (base pairs)",
+     "Replacement mutations",
+     "Silent mutations"
+    ],
+    "rows": [
+     [
+      "loops that touch antigen (CDRs)",
+      "90",
+      "126",
+      "18"
+     ],
+     [
+      "framework between them",
+      "270",
+      "90",
+      "60"
+     ]
+    ]
+   }
+  },
+  "somatic-hypermutation-s3": {
+   "kind": "quantitative",
+   "title": "Taking the machine apart",
+   "text": "Mice of four strains get the same vaccine. Three weeks later the lab reads the V exons of germinal center B cells.",
+   "invented": true,
+   "table": {
+    "caption": "Mutations in four strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Mutations per 1,000 base pairs",
+     "At C or G (%)",
+     "At A or T (%)"
+    ],
+    "rows": [
+     [
+      "ordinary",
+      "12",
+      "46",
+      "54"
+     ],
+     [
+      "no AID",
+      "0",
+      "",
+      ""
+     ],
+     [
+      "no UNG",
+      "11",
+      "43, nearly all C to T or G to A",
+      "57"
+     ],
+     [
+      "no polymerase η",
+      "7",
+      "88",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-somatic-hypermutation-1",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does affinity rise from day 7 to day 60?",
+   "stimulus": "somatic-hypermutation-s1",
+   "why": {
+    "correct": "A lower $K_d$ means a higher affinity. $\\frac{900}{6} = 150$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        900,
+        36
+       ]
+      },
+      "why": "You stopped at day 28."
+     },
+     {
+      "value": 894,
+      "why": "That is a difference in nM. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-2",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement goes beyond what the table shows?",
+   "stimulus": "somatic-hypermutation-s1",
+   "options": [
+    "Affinity still rises after day 28",
+    "Mutations and affinity rise in the same weeks",
+    "B cells of day 7 are close to their inherited sequence",
+    "Each mutation lowers the Kd"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You see the winners. The B cells that lost are no longer there to be counted.",
+    "options": [
+     "The Kd falls from 36 to 6 nM.",
+     "Both columns change step by step from day 7 to day 60.",
+     "They have 0.1 mutations per V exon.",
+     "Right: the table gives means. Many mutations do nothing or do harm, and those B cells are often lost."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-3",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The protein is present at 6 nM. What percentage of the sites of a day 60 antibody is filled? Use share = L/(L + Kd).",
+   "stimulus": "somatic-hypermutation-s1",
+   "why": {
+    "correct": "$\\frac{6}{6 + 6} = 0.50$, so 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        6,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          6,
+          900
+         ]
+        }
+       ]
+      },
+      "why": "That is the share for a day 7 antibody."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          6,
+          36
+         ]
+        }
+       ]
+      },
+      "why": "That is the share for a day 28 antibody."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-4",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a second group the dose of vaccine is 50 times higher. Their antibodies reach a typical Kd of 60 nM on day 28 instead of 36. Why?",
+   "stimulus": "somatic-hypermutation-s1",
+   "options": [
+    "With plenty of antigen, AID stops making mutations",
+    "With plenty of antigen, weaker receptors gather enough too",
+    "With plenty of antigen, B cells leave their follicles early",
+    "With plenty of antigen, the Kd of each antibody goes up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Scarcity makes the contest strict.",
+    "options": [
+     "The dose does not switch AID off. What changes is the choice among the cells.",
+     "Right: competition is softer, so weaker cells are kept.",
+     "Nothing in the data points to this, and it would not explain a middle value.",
+     "The Kd is a property of the site and does not depend on the dose."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-5",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio of replacement to silent mutations in the CDRs?",
+   "stimulus": "somatic-hypermutation-s2",
+   "why": {
+    "correct": "$\\frac{126}{18} = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      126,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the ratio in the framework."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        126,
+        144
+       ]
+      },
+      "why": "That is the share of all CDR mutations. The question asks for a ratio of the two kinds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-6",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The ratio in the framework is 1.5. Why is it so much lower there?",
+   "stimulus": "somatic-hypermutation-s2",
+   "options": [
+    "B cells do not make mutations in the framework part of the exon",
+    "B cells do not translate the framework into amino acids",
+    "B cells with a changed framework often lose out",
+    "B cells turn framework changes into silent ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Silent changes are a yardstick: selection hardly sees them.",
+    "options": [
+     "It has 150 of them.",
+     "The framework is protein, like the loops.",
+     "Right: the framework holds the fold. Many changes spoil the receptor, and the cell dies.",
+     "A cell cannot choose which kind a mutation is."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-7",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many mutations (both kinds) per 100 base pairs did the CDRs of an average cell carry? There are 60 cells.",
+   "stimulus": "somatic-hypermutation-s2",
+   "why": {
+    "correct": "$\\frac{126 + 18}{60 \\times 90} = 0.0267$ per base pair, or 2.67 per 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        144,
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          150,
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            270
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the framework."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        144,
+        60
+       ]
+      },
+      "why": "That is per cell. Divide by the 90 base pairs too, then take 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-8",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row without AID show?",
+   "stimulus": "somatic-hypermutation-s3",
+   "options": [
+    "AID starts the process",
+    "AID picks the best B cells",
+    "AID repairs the mistakes",
+    "AID makes changes at A and T alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "AID changes C to U. All the rest follows from that one step.",
+    "options": [
+     "Right: without it there are no mutations of either kind.",
+     "Selection takes place between cells. AID acts on DNA.",
+     "Then losing it would leave more mutations.",
+     "Changes at C and G are missing as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-9",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without UNG, changes at C are nearly all C to T. Why?",
+   "stimulus": "somatic-hypermutation-s3",
+   "options": [
+    "The uracil stays and is copied as if it were T",
+    "The uracil turns into thymine inside the DNA by itself",
+    "The uracil is removed, and T is put into the gap",
+    "The uracil blocks copying, so the cell adds T at the end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With UNG there is a gap instead, and any base may be put across from it.",
+    "options": [
+     "Right: U pairs with A, so after copying there is a T where the C was.",
+     "It stays uracil until the strand is copied.",
+     "UNG removes the uracil, and it is missing in this strain.",
+     "Copying runs through uracil without a halt."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-10",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which job does polymerase η have, judging by the last row?",
+   "stimulus": "somatic-hypermutation-s3",
+   "options": [
+    "It makes most of the changes at C and G",
+    "It turns C into U in the V exon",
+    "It copies the genome before each division",
+    "It makes most of the changes at A and T"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "AID hits C. The careless filling of the DNA around it spreads changes to A and T.",
+    "options": [
+     "Their share rises to 88% when it is missing.",
+     "That is AID.",
+     "Then the cells could not divide at all.",
+     "Right: these fall from 54% to 12% without it."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-11",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does somatic hypermutation differ from V(D)J recombination? Select all that apply.",
+   "options": [
+    "It changes single letters instead of joining segments",
+    "It uses the RAG enzymes",
+    "It takes place in T cells too",
+    "It takes place after the B cell has met antigen",
+    "It adds bases with TdT"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two rounds of diversity: one before antigen, by RAG, and one after it, by AID.",
+    "options": [
+     "RAG cuts and joins whole segments. AID changes one base at a time.",
+     "Its enzyme is AID.",
+     "T cells join V, D and J segments. They do not hypermutate.",
+     "The joining of segments takes place in the marrow, before any antigen.",
+     "TdT works at the joints between segments, in the marrow."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-12",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vaccine is given to a child whose B cells lack AID. What do you expect of the antibodies against it after two months?",
+   "options": [
+    "They are missing, because B cells need AID to become plasma cells",
+    "They bind the vaccine and many other things, because AID is a filter",
+    "They bind better than usual, because no harmful mutations arise",
+    "They are there, with an affinity close to that of the first week"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selection can choose among the cells that exist. It cannot create new ones.",
+    "options": [
+     "AID changes DNA. Plasma cells can form without it.",
+     "AID makes variants. T cell help and competition do the filtering.",
+     "Without mutations no helpful ones arise either.",
+     "Right: B cells can still be activated and divide. Without mutations there is nothing better to choose."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-13",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about affinity maturation is true? Select all that apply.",
+   "options": [
+    "B cells sense which change would help and make it",
+    "It takes both random mutation and selection",
+    "Each single antibody molecule binds better as weeks go by",
+    "Plasma cells in the marrow improve their antibody year by year"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It is evolution in fast motion, inside one lymph node.",
+    "options": [
+     "AID does not know which change will help. Most changes do not.",
+     "One makes variants, and the other keeps the few that bind better.",
+     "A molecule does not change. New cells make other molecules.",
+     "They no longer divide or mutate. They keep what they had."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-14",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two V exons of a B cell (heavy and light) have 700 base pairs together. The mutation rate is 0.001 per base pair per division. How many mutations do you expect in one cell line after 8 divisions?",
+   "why": {
+    "correct": "$700 \\times 0.001 = 0.7$ per division. $0.7 \\times 8 = 5.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      700,
+      0.001,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That is for one division."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        700,
+        0.001,
+        256
+       ]
+      },
+      "why": "You used the number of cells, 2 to the 8th power. Each line of descent has gone through 8 divisions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-15",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A B cell line takes the changes in this order. The start has a Kd of 200 nM. Change 1 gives 50 nM. Then one daughter gets change 2 and has 8 nM, and another gets change 3 and no longer binds. Which cells will be common two weeks later?",
+   "options": [
+    "Those without any change",
+    "Those with changes 1 and 3",
+    "Those with change 1 and nothing more",
+    "Those with changes 1 and 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good changes add up because each winner goes around again.",
+    "options": [
+     "They bind worst of all that still bind.",
+     "Without binding they get no antigen, no help, and die.",
+     "They do fairly well at first and then lose to a cell that binds six times better.",
+     "Right: they grip best, gather most antigen and get most help."
+    ]
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-16",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of one useful mutation in order.",
+   "options": [
+    "The V gene is being transcribed, and its strands open",
+    "AID turns a C into a U",
+    "A sloppy repair leaves a different base",
+    "The new receptor grips the antigen better",
+    "The cell gets more T cell help and divides again"
+   ],
+   "why": {
+    "correct": "First chemistry, then competition."
+   }
+  },
+  {
+   "id": "imm-somatic-hypermutation-17",
+   "unit": "b-cell-responses",
+   "topic": "somatic-hypermutation",
+   "type": "specific",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the sentence about AID.",
+   "why": {
+    "correct": "C to U is the first step of all that follows."
+   },
+   "specific": {
+    "frame": "AID removes an amino group from ___ in DNA, which turns it into ___. It works mostly on genes that are being ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "cytosine",
+       "adenine",
+       "serine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "AID acts on C. Changes at A come later, during repair.",
+       "2": "That is an amino acid. AID acts on DNA."
+      }
+     },
+     "b": {
+      "label": "Product",
+      "options": [
+       "uracil",
+       "thymine",
+       "guanine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T appears after the strand has been copied.",
+       "2": "AID removes a group. It does not build a G."
+      }
+     },
+     "c": {
+      "label": "Genes",
+      "options": [
+       "transcribed",
+       "translated",
+       "spliced"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Translation takes place on mRNA in the cytoplasm.",
+       "2": "Splicing changes RNA. AID needs open DNA strands."
+      }
+     }
+    },
+    "model": "Cytosine, uracil, transcribed."
+   }
+  }
+ ]
+}

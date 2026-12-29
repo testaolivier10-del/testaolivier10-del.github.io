@@ -1,0 +1,72 @@
+{
+ "topic": "somatic-hypermutation",
+ "hook": "Your cells guard their DNA carefully. Yet one kind of cell attacks its own genes on purpose, letter by letter, about a million times faster than normal. Out of that damage come the best antibodies you will ever make.",
+ "prereq": [
+  {
+   "q": "What do B cells compete for in the light zone?",
+   "options": [
+    "Antigen and help from Tfh cells",
+    "Space next to a blood vessel",
+    "Peptides from macrophages"
+   ],
+   "correct": 0,
+   "why": "More antigen means more peptide and more help.",
+   "review": "germinal-centers"
+  },
+  {
+   "q": "What does a low Kd mean?",
+   "options": [
+    "High affinity",
+    "Low affinity",
+    "High valence"
+   ],
+   "correct": 0,
+   "why": "Less antigen is enough to fill half of the sites.",
+   "review": "affinity-avidity"
+  }
+ ],
+ "figure": {
+  "figure": "somatic-hypermutation-clones",
+  "caption": "From top to bottom: more mutations, lower Kd."
+ },
+ "chain": [
+  {
+   "cause": "A B cell divides in the dark zone",
+   "effect": "AID turns some C in the V exons into U"
+  },
+  {
+   "cause": "Copying and careless repair follow",
+   "effect": "single letters of the V exons change at random"
+  },
+  {
+   "cause": "In the light zone each new receptor is tested",
+   "effect": "better binders gather more antigen and get more help"
+  },
+  {
+   "cause": "Winners divide and mutate again",
+   "effect": "the average affinity rises week by week"
+  }
+ ],
+ "ideas": [
+  "AID turns C into U in transcribed V genes. That one step starts it all.",
+  "The rate is about 1 in 1,000 base pairs per division, some million times the normal rate.",
+  "Mutation is random. Selection gives it a direction.",
+  "Many replacement mutations in the CDRs are a sign of selection for binding.",
+  "Little antigen means a strict contest."
+ ],
+ "misconception": {
+  "wrong": "B cells change their receptor so that it fits the antigen.",
+  "right": "Changes are random, and most do not help. The few cells that happen to bind better are kept."
+ },
+ "check": [
+  "imm-somatic-hypermutation-1",
+  "imm-somatic-hypermutation-2",
+  "imm-somatic-hypermutation-3",
+  "imm-somatic-hypermutation-5",
+  "imm-somatic-hypermutation-6",
+  "imm-somatic-hypermutation-8",
+  "imm-somatic-hypermutation-9",
+  "imm-somatic-hypermutation-12"
+ ],
+ "summary": "In the dark zone AID turns C into U in the V exons of antibody genes. Copying and careless repair turn this into random mutations, about one per thousand base pairs in each division. In the light zone B cells with better receptors gather more antigen, get more help and live on. After several rounds the average affinity has risen, often a hundredfold or more. This is affinity maturation."
+}
