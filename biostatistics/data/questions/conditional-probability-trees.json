@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "conditional-probability-trees-s1": {
+   "kind": "quantitative",
+   "title": "Turtle nests and high water",
+   "text": "Rangers follow 500 turtle nests on a beach. Some are flooded by high water. They note which nests hatch.",
+   "invented": true,
+   "table": {
+    "caption": "500 nests (invented data for practice)",
+    "cols": [
+     "",
+     "Hatched",
+     "Did not hatch",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Flooded",
+      "30",
+      "90",
+      "120"
+     ],
+     [
+      "Not flooded",
+      "304",
+      "76",
+      "380"
+     ],
+     [
+      "Total",
+      "334",
+      "166",
+      "500"
+     ]
+    ]
+   }
+  },
+  "conditional-probability-trees-s2": {
+   "kind": "quantitative",
+   "title": "From seedling to fruit",
+   "text": "A garden plants young shrubs. The table shows what happens at each step to plants that got that far.",
+   "invented": true,
+   "table": {
+    "caption": "Three steps in the life of a shrub (invented data for practice)",
+    "cols": [
+     "Step",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "survives the winter",
+      "0.70"
+     ],
+     [
+      "flowers, given that it survived",
+      "0.40"
+     ],
+     [
+      "sets fruit, given that it flowered",
+      "0.50"
+     ]
+    ]
+   }
+  },
+  "conditional-probability-trees-s3": {
+   "kind": "quantitative",
+   "title": "Honey from three farms",
+   "text": "A shop buys jars of honey from three farms. Some jars ferment on the shelf.",
+   "invented": true,
+   "table": {
+    "caption": "Where the jars come from (invented data for practice)",
+    "cols": [
+     "Farm",
+     "Share of the jars",
+     "Ferments, given the farm"
+    ],
+    "rows": [
+     [
+      "Hill",
+      "0.50",
+      "0.02"
+     ],
+     [
+      "Lake",
+      "0.30",
+      "0.05"
+     ],
+     [
+      "Wood",
+      "0.20",
+      "0.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-conditional-probability-trees-1",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you read P(flowers | shade)?",
+   "options": [
+    "The probability that a plant flowers and stands in the shade",
+    "The probability that a plant in flower stands in the shade",
+    "The probability of flowers divided by that of shade",
+    "The probability that a plant in the shade flowers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What stands after the bar is taken as known. It names the group you look at.",
+    "options": [
+     "That is P(flowers and shade), out of all the plants.",
+     "That is P(shade | flowers). The two parts are swapped.",
+     "The bar is not a division sign.",
+     "Right: look just at the plants in the shade, and ask how many flower."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-2",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that a nest hatches, given that it is not flooded?",
+   "stimulus": "conditional-probability-trees-s1",
+   "why": {
+    "correct": "Look just at the row \"not flooded\": $\\frac{304}{380} = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      304,
+      380
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        304,
+        500
+       ]
+      },
+      "why": "That is P(not flooded and hatched). \"Given\" cuts the group down to 380 nests."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        304,
+        334
+       ]
+      },
+      "why": "That is P(not flooded | hatched). The known part is \"not flooded\", so divide by its total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-3",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nest has hatched. What is the probability that it was not flooded?",
+   "stimulus": "conditional-probability-trees-s1",
+   "why": {
+    "correct": "Now the known part is \"hatched\". Look at that column: $\\frac{304}{334} = 0.910$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      304,
+      334
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        304,
+        380
+       ]
+      },
+      "why": "That is the other way around: hatched, given not flooded."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        380,
+        500
+       ]
+      },
+      "why": "That is the share of nests that stayed dry. You know more than that: this one hatched."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-4",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that a random nest is flooded and does not hatch?",
+   "stimulus": "conditional-probability-trees-s1",
+   "why": {
+    "correct": "\"And\" without \"given\": divide by all nests. $\\frac{90}{500} = 0.18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      500
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        120
+       ]
+      },
+      "why": "That is P(does not hatch | flooded). Here no part is known beforehand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-5",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do hatching and flooding depend on each other in these nests?",
+   "stimulus": "conditional-probability-trees-s1",
+   "options": [
+    "No, because some flooded nests did hatch",
+    "Yes, since P(hatched | flooded) is not P(hatched)",
+    "No, because there are fewer flooded nests than others",
+    "Yes, because P(hatched) is far from P(flooded)"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Independence would mean that the share of nests that hatch is the same with and without a flood.",
+    "options": [
+     "A few hatched, but the share is what counts: 0.25 against 0.80.",
+     "Right: 0.25 against 0.668. Knowing about the flood changes the chance.",
+     "The sizes of the groups do not decide it.",
+     "Two unrelated events can have very different probabilities."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-6",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a young shrub survives the winter and flowers?",
+   "stimulus": "conditional-probability-trees-s2",
+   "why": {
+    "correct": "Multiply along the path: $0.70 \\times 0.40 = 0.28$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.7,
+      0.4
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.7,
+        0.4
+       ]
+      },
+      "why": "Adding passes 1. Of the 70% that survive, 40% flower."
+     },
+     {
+      "value": 0.4,
+      "why": "That is the chance for a shrub that has survived. The question starts before the winter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-7",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that it survives the winter but does not flower?",
+   "stimulus": "conditional-probability-trees-s2",
+   "why": {
+    "correct": "After surviving, 0.60 do not flower: $0.70 \\times 0.60 = 0.42$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.7,
+      0.6
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.28
+       ]
+      },
+      "why": "That includes the shrubs that died in the winter."
+     },
+     {
+      "value": 0.6,
+      "why": "That holds for survivors. Multiply by the chance of surviving."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-8",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Of 1,000 shrubs planted, how many would you expect to set fruit?",
+   "stimulus": "conditional-probability-trees-s2",
+   "why": {
+    "correct": "$1000 \\times 0.70 \\times 0.40 \\times 0.50 = 140$. Step by step: 700 survive, 280 flower, 140 set fruit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          0.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "shrubs",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "You used the last step alone. Just the shrubs that flowered can set fruit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-9",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The garden can afford one improvement: a shelter that raises winter survival to 0.84, or pollen by hand that raises fruit set to 0.60. Which gives more shrubs with fruit?",
+   "stimulus": "conditional-probability-trees-s2",
+   "options": [
+    "The shelter, because it acts first",
+    "The pollen, because 0.60 is 0.10 more than before and 0.84 is 0.14 more",
+    "Both give the same, 0.168",
+    "Neither, because flowering stays at 0.40"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each one raises its step by one fifth, so each raises the product by one fifth.",
+    "options": [
+     "Order does not matter in a product. Work out both.",
+     "What counts is by what factor each step grows.",
+     "Right: $0.84 \\times 0.40 \\times 0.50 = 0.168$ and $0.70 \\times 0.40 \\times 0.60 = 0.168$.",
+     "The other factors still raise the product."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-10",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a random jar comes from Wood and ferments?",
+   "stimulus": "conditional-probability-trees-s3",
+   "why": {
+    "correct": "$0.20 \\times 0.10 = 0.02$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      0.1
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is the chance for a jar from Wood. Multiply it by the share of jars from Wood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-11",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the probability that a random jar ferments? Write the setup, then give the number.",
+   "stimulus": "conditional-probability-trees-s3",
+   "why": {
+    "correct": "Add the three paths: $0.010 + 0.015 + 0.020 = 0.045$."
+   },
+   "setup": {
+    "answer": "0.50*0.02 + 0.30*0.05 + 0.20*0.10",
+    "mistakes": [
+     {
+      "expr": "(0.02 + 0.05 + 0.10) / 3",
+      "why": "The farms do not send equally many jars. Weight each figure by its share."
+     },
+     {
+      "expr": "0.02 + 0.05 + 0.10",
+      "why": "Each figure holds for the jars of one farm alone. Multiply by the shares before you add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         0.02
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.3,
+           0.05
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.2,
+           0.1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": true,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-12",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Next year the shop buys twice as large a share from Hill and less from the other two. What happens to the overall probability of fermenting?",
+   "stimulus": "conditional-probability-trees-s3",
+   "options": [
+    "It falls, although no farm got better",
+    "It stays, because the three farms are the same as before",
+    "It rises, because more jars come from one farm",
+    "It is unknown until there are new data on the farms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An overall probability depends on the parts and on the mix. Always ask what the mix is.",
+    "options": [
+     "Right: more of the jars now come from the farm with the lowest figure.",
+     "The mix has changed, and the overall figure is a weighted mean.",
+     "That farm has the lowest figure of the three.",
+     "If the farms work as before, the direction is clear."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-13",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A tank holds 5 male and 7 female newts. You net two, one after the other, without putting the first one back. What is the probability that both are female?",
+   "why": {
+    "correct": "After one female is out, 6 of the 11 left are female: $\\frac{7}{12} \\times \\frac{6}{11} = \\frac{42}{132} = 0.318$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7,
+        12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          7,
+          12
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That puts the first newt back. Without that, the second step has 6 females among 11."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        12
+       ]
+      },
+      "why": "That is the first newt alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-14",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among people with a broken wrist, 70% had fallen. Which statements follow? Select all that apply.",
+   "options": [
+    "70% of people who fall break a wrist",
+    "P(fall | broken wrist) = 0.70",
+    "P(fall and broken wrist) = 0.70",
+    "Falling and a broken wrist are independent"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Turn each percentage into \"of whom?\" before you use it.",
+    "options": [
+     "Not right: that is P(broken wrist | fall). Most falls break nothing.",
+     "Right: the known part, and so the group, is people with a broken wrist.",
+     "Not right: that would be 70% of all people.",
+     "Not right: for that, 70% of all people would have to have fallen as well."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-15",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "P(cough) = 0.08 in a school. P(cough | has a cold) = 0.60. P(cough | plays chess) = 0.08. What can you say?",
+   "options": [
+    "Coughing is independent of having a cold",
+    "Coughing and playing chess exclude each other",
+    "Coughing is independent of playing chess",
+    "Coughing makes children stop playing chess"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the probability with and without the condition. If they match, the condition tells you nothing.",
+    "options": [
+     "0.60 is far from 0.08, so a cold tells you a lot about coughing.",
+     "8% of the chess players cough, so both do occur together.",
+     "Right: knowing that a child plays chess leaves the chance at 0.08.",
+     "Then coughing would be rarer among chess players."
+    ]
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-16",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a zoo, 60% of the visitors see the penguins. Of those, 25% also buy a drink. Of the others, 10% buy a drink. Complete the statement.",
+   "why": {
+    "correct": "0.60 × 0.25 = 0.15 and 0.40 × 0.10 = 0.04. Together they make 0.19."
+   },
+   "specific": {
+    "frame": "The 25% is a ___ probability. The share of all visitors who see the penguins and buy a drink is ___. The share of all visitors who buy a drink is ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "conditional",
+       "joint",
+       "marginal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A joint probability is out of all visitors. This one is out of those who saw the penguins.",
+       "2": "A marginal probability takes in all visitors, whatever they saw."
+      }
+     },
+     "b": {
+      "label": "Both",
+      "options": [
+       "0.15",
+       "0.85",
+       "0.25"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You added. Of the 60%, a quarter buy a drink.",
+       "2": "That is out of the penguin visitors."
+      }
+     },
+     "c": {
+      "label": "Any drink",
+      "options": [
+       "0.19",
+       "0.35",
+       "0.175"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You added 25% and 10%. Weight them by 0.60 and 0.40.",
+       "2": "That is the plain average. The two groups are not equally large."
+      }
+     }
+    },
+    "model": "The 25% is a conditional probability. The share of all visitors who see the penguins and buy a drink is 0.15. The share of all visitors who buy a drink is 0.19."
+   }
+  },
+  {
+   "id": "bst-conditional-probability-trees-17",
+   "unit": "probability-rules",
+   "topic": "conditional-probability-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A page says, \"Most accidents with garden tools happen to right-handed people, so left-handed people are safer.\" What is missing?",
+   "options": [
+    "The number of accidents with other tools",
+    "The share of right-handed people in general",
+    "The kind of accident that people had",
+    "The age of the people who had accidents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "P(right-handed | accident) is given. The claim is about P(accident | right-handed).",
+    "options": [
+     "That is a different question.",
+     "Right: most people are right-handed, so most accidents happen to them even if the chance is the same.",
+     "That would add detail, but the comparison would still be wrong.",
+     "Age could matter, but it is not the main gap here."
+    ]
+   }
+  }
+ ]
+}

@@ -4814,6 +4814,75 @@
    "dependsOn": [
     "welch-degrees-of-freedom"
    ]
+  },
+  {
+   "id": "chi-square-distribution",
+   "term": "chi-square distribution",
+   "aliases": [],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "degrees-of-freedom",
+    "variance"
+   ]
+  },
+  {
+   "id": "chi-square-test-variance",
+   "term": "chi-square test for a variance",
+   "aliases": [
+    "chi-square interval for a variance"
+   ],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "chi-square-distribution",
+    "test-statistic"
+   ]
+  },
+  {
+   "id": "f-distribution",
+   "term": "F distribution",
+   "aliases": [],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "chi-square-distribution"
+   ]
+  },
+  {
+   "id": "f-test-variances",
+   "term": "F-test for two variances",
+   "aliases": [
+    "F-test of equal variances",
+    "variance ratio test"
+   ],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "f-distribution",
+    "unequal-variances"
+   ]
+  },
+  {
+   "id": "f-max-test",
+   "term": "Fmax test",
+   "aliases": [
+    "Hartley's test",
+    "Hartley test"
+   ],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "f-test-variances"
+   ]
+  },
+  {
+   "id": "levene-test",
+   "term": "Levene's test",
+   "aliases": [
+    "Levene test",
+    "Brown-Forsythe test"
+   ],
+   "taughtIn": "comparing-variances",
+   "dependsOn": [
+    "f-test-variances",
+    "two-sample-t-test"
+   ]
   }
  ],
  "circularDependencies": []

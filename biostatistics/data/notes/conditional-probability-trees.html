@@ -1,0 +1,62 @@
+<p>On one beach 334 of 500 turtle nests hatched, or 67%. A ranger finds a nest that was under water last night and wants to know its chances. The 67% is the wrong number to use. Among the 120 flooded nests just 30 hatched. For this nest the chance is about 25%. Knowing something about a case changes the group you should compare it with.</p>
+
+<h2>Given that</h2>
+<p>A <b>conditional probability</b> is the probability of one thing among the cases where another is true. We write P(hatched | flooded) and read the bar as "given". What stands behind the bar is taken as known.</p>
+<p>$$P(\text{A} \mid \text{B}) = \frac{P(\text{A and B})}{P(\text{B})}$$</p>
+<figure id="fig-nests" data-fig="nests-given-flood"><figcaption>The bar in P(hatched | flooded) tells you to look into the upper box and to forget the other one.</figcaption></figure>
+<p>In a two-way table there are three kinds of probability. They differ in what you divide by.</p>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Example</th><th>Divide by</th></tr></thead>
+<tbody>
+<tr><th>Joint: P(A and B)</th><td>flooded and hatched: 30/500 = 0.06</td><td>all cases</td></tr>
+<tr><th>Marginal: P(A)</th><td>hatched: 334/500 = 0.668</td><td>all cases</td></tr>
+<tr><th>Conditional: P(A | B)</th><td>hatched, given flooded: 30/120 = 0.25</td><td>the cases with B</td></tr>
+</tbody>
+</table>
+<p>The name "<b>marginal probability</b>" comes from the margins of the table, where the totals stand. A <b>joint probability</b> comes from an inner cell.</p>
+
+<h2>Do not swap the two sides</h2>
+<p>P(A | B) and P(B | A) sound alike and are different questions. Nearly all people who win a marathon own running shoes. Very few people who own running shoes win a marathon.</p>
+<div class="worked">
+<p><b>Worked problem: read the table both ways.</b> Of 300 rescued hedgehogs, 90 were underweight. 54 of the underweight ones and 63 of the others had lungworm. Find P(lungworm | underweight) and P(underweight | lungworm).</p>
+<p><b>1. Totals:</b> 90 underweight, 210 others, and $54 + 63 = 117$ with lungworm.</p>
+<p><b>2. Given underweight:</b> $\frac{54}{90} = 0.60$.</p>
+<p><b>3. Given lungworm:</b> $\frac{54}{117} = 0.46$.</p>
+<p><b>4. In words:</b> 60% of the underweight animals have lungworm. 46% of the animals with lungworm are underweight. The cell on top is the same, and the group underneath is not.</p>
+<p><b>5. Independent?</b> $P(\text{lungworm}) = \frac{117}{300} = 0.39$. That differs from 0.60, so no.</p>
+</div>
+<p>This gives a clean way to state independence: A and B are independent if P(A | B) = P(A). Knowing B changes nothing.</p>
+
+<h2>Step by step: the general multiplication rule</h2>
+<p>Turn the formula around, and you get a rule for "and" that always works:</p>
+<p>$$P(\text{A and B}) = P(\text{A}) \times P(\text{B} \mid \text{A})$$</p>
+<p>This is the <b>general multiplication rule</b>. For independent events P(B | A) is just P(B), and you are back at the simple rule of the last topic. Drawing without putting back is the classic case where they differ. From 7 female and 5 male newts, the chance of two females is $\frac{7}{12} \times \frac{6}{11} = 0.318$, since one female is gone at the second draw.</p>
+<p>If the population is much larger than the sample, the difference is tiny. Drawing 50 people from a million leaves the shares as they were, and treating the draws as independent is fine.</p>
+
+<h2>Trees</h2>
+<p>A <b>probability tree</b> puts the steps in order. The first branches carry plain probabilities. The later ones carry conditional probabilities, given the branch they grow from.</p>
+<figure id="fig-tree" data-fig="honey-tree"><figcaption>Wood sends the fewest jars and still accounts for the most fermented ones.</figcaption></figure>
+<ul>
+<li><b>Multiply along a path</b> to get the probability of that whole story.</li>
+<li><b>Add across paths</b> that end in the same outcome.</li>
+<li>Branches from one point add to 1, and so do all the path ends together.</li>
+</ul>
+<p>Adding the paths is called the <b>law of total probability</b>. The result is a weighted mean of the conditional probabilities, and the weights are the shares of the groups.</p>
+<div class="worked">
+<p><b>Worked problem: draw the tree.</b> 35% of the bees that visit a flower bed are honey bees, and the rest are wild bees. A honey bee carries pollen of the rare orchid with probability 0.02, a wild bee with probability 0.12. What is the probability that a random bee carries it?</p>
+<p><b>1. First branches:</b> honey bee 0.35, wild bee 0.65.</p>
+<p><b>2. Second branches:</b> pollen given honey bee 0.02, pollen given wild bee 0.12.</p>
+<p><b>3. Multiply along the paths:</b> $0.35 \times 0.02 = 0.007$ and $0.65 \times 0.12 = 0.078$.</p>
+<p><b>4. Add:</b> $0.007 + 0.078 = 0.085$.</p>
+<p><b>5. Check:</b> the answer has to lie between 0.02 and 0.12, and closer to the figure of the larger group. It does.</p>
+</div>
+<p>If the numbers confuse you, imagine 1,000 bees. 350 are honey bees, 7 of them with pollen. 650 are wild, 78 of them with pollen. Together that is 85 in 1,000. Counts are easier to think with than decimals, and the answer is the same.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the grand total when something is given.</b> "Of the flooded nests" means that 120 goes underneath.</li>
+<li><b>Hearing "and" where the text says "of those who".</b> "Of those", "among" and "if" all signal a condition.</li>
+<li><b>Swapping the sides.</b> Say the group first: "Among hatched nests, the share that..."</li>
+<li><b>Averaging without weights.</b> Three farms with 2%, 5% and 10% do not give 5.7%, unless they send equally many jars.</li>
+<li><b>Reading a condition as a cause.</b> P(hatched | flooded) is low. That fits with flooding doing the harm, but it does not prove it.</li>
+</ul>
