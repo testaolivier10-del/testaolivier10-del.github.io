@@ -1,0 +1,56 @@
+<p>A supplier's handbook says that zebrafish eggs hatch after a mean of 60 hours. A lab with a new incubator takes one egg from each of 10 clutches and times them (invented data): 58, 63, 61, 66, 59, 64, 67, 62, 60 and 65 hours. The mean is 62.5 hours. Is hatching really later in this lab, or could ten eggs from a 60-hour population do this by luck?</p>
+
+<h2>The same idea as the z-test, with one change</h2>
+<p>In Significance levels and critical values you tested a mean with a known σ. You divided the gap by $\sigma/\sqrt{n}$. Here nobody knows σ. All you have is the standard deviation of the sample, <i>s</i>. Put it in σ's place, and the test statistic gets a new name, the <b>t statistic</b>:</p>
+<p>$$t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}$$</p>
+<p>$\bar{x}$ is the sample mean and $\mu_0$ is the <b>hypothesized mean</b>, the value that the null hypothesis states. Read <i>t</i> as a distance: how many standard errors lie between what you saw and what the null hypothesis says.</p>
+<p>The change matters because <i>s</i> is a guess. In a small sample it can be well off, and then <i>t</i> is off too. So <i>t</i> strays further from 0 than <i>z</i> does. The t distribution, from The t distribution and an interval for a mean, has thicker tails to allow for this. Which t distribution you need depends on the degrees of freedom, n − 1.</p>
+
+<h2>The test, step by step</h2>
+<div class="worked">
+<p><b>Worked problem: slow eggs?</b> For the 10 eggs, <i>s</i> = 3.03 hours. Test at α = 0.05 whether the mean time in this lab differs from 60 hours.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: μ = 60 hours. <i>H</i><sub>A</sub>: μ ≠ 60 hours. Here μ is the mean for all eggs hatched in this incubator.</p>
+<p><b>2. Conditions.</b> The eggs come from different clutches, so they are independent. The values have no outlier and no strong skew.</p>
+<p><b>3. Standard error.</b> $\frac{3.03}{\sqrt{10}} = 0.957$ hours.</p>
+<p><b>4. Statistic.</b> $t = \frac{62.5 - 60}{0.957} = 2.61$, with $10 - 1 = 9$ degrees of freedom.</p>
+<p><b>5. Compare.</b> The two-sided critical value for 9 degrees of freedom is 2.262. Since 2.61 is larger, reject. Software gives p = 0.028.</p>
+<p><b>6. Conclusion.</b> The mean hatching time in this incubator differs from 60 hours (t = 2.61, df = 9, p = 0.028). It is about 2.5 hours longer, with a 95% interval for the mean of 60.3 to 64.7 hours.</p>
+</div>
+<figure id="fig-hatching" data-fig="one-sample-t-hatching"><figcaption>The gap between the two means is 2.61 times as long as the standard error.</figcaption></figure>
+<figure id="fig-curve" data-fig="one-sample-t-curve"><figcaption>If the mean were 60 hours, only 2.8% of samples would give a <i>t</i> this far from 0, on either side.</figcaption></figure>
+<p>What does the test not show? It does not say <i>why</i> the eggs are late. The incubator may be cool, or the clutches may differ from the supplier's. With no comparison group in the same lab, you cannot tell.</p>
+
+<h2>If the result is not significant</h2>
+<div class="worked">
+<p><b>Worked problem: iron in porridge.</b> A package promises 4.5 mg of iron per serving. One serving from each of 15 packages gives a mean of 4.32 mg with <i>s</i> = 0.45 mg. Does the mean differ from the promise?</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: μ = 4.5 mg. <i>H</i><sub>A</sub>: μ ≠ 4.5 mg.</p>
+<p><b>2. Statistic.</b> $t = \frac{4.32 - 4.5}{0.45/\sqrt{15}} = \frac{-0.18}{0.116} = -1.55$, with 14 degrees of freedom.</p>
+<p><b>3. Decision.</b> The critical values are ±2.145, and p = 0.14. Fail to reject.</p>
+<p><b>4. Interval.</b> $4.32 \pm 2.145 \times 0.116$ gives 4.07 to 4.57 mg.</p>
+<p><b>5. Conclusion.</b> These packages do not give clear evidence that the mean differs from 4.5 mg. The data fit the promise, but they also fit a mean as low as 4.1 mg.</p>
+</div>
+<p>As you saw in How tests and confidence intervals agree, the two answers match: 4.5 lies inside the interval, so the test does not reject it.</p>
+
+<h2>One tail or two?</h2>
+<p>A two-sided test is the usual choice. If only one direction matters and you said so before seeing the data, put all of α in one tail. For 9 degrees of freedom the one-sided critical value is 1.833 in place of 2.262. When the data fall on the side you named, the one-sided p-value is half of the two-sided one.</p>
+
+<h2>What the test needs</h2>
+<table class="compare">
+<thead><tr><th>Condition</th><th>How to check it</th></tr></thead>
+<tbody>
+<tr><th>The sample stands for the population</th><td>Ask how it was chosen.</td></tr>
+<tr><th>The values are independent</th><td>Count real units: animals, patients, plots. Ten readings from one animal are one unit.</td></tr>
+<tr><th>The sample mean varies like a normal curve</th><td>Small sample: plot the data and look for strong skew or outliers. Large sample: the central limit theorem helps. Many classes use 30 as a rough guide.</td></tr>
+</tbody>
+</table>
+
+<h2>Reading software output</h2>
+<p>Every program prints the same pieces: the mean, the standard error, <i>t</i>, the degrees of freedom (df), the p-value and an interval. Find the hypothesized mean first. Some programs use 0 unless you type another value, and then <i>t</i> answers a question that nobody asked. Some print an interval for the difference from the hypothesized mean, so compare that one with 0.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>s</i>.</b> Divide by $s/\sqrt{n}$. The test is about a mean, not about one egg.</li>
+<li><b>Using 1.96 with a small sample.</b> Look up the critical value for n − 1 degrees of freedom.</li>
+<li><b>Writing the hypotheses about $\bar{x}$.</b> You know the sample mean. The question is about μ.</li>
+<li><b>Writing "the mean is 4.5 mg"</b> after a large p-value. You failed to find a difference. You did not show that there is none.</li>
+</ul>

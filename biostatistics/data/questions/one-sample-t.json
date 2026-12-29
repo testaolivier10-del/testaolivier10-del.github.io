@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "one-sample-t-s1": {
+   "kind": "quantitative",
+   "title": "Nine sleeping dormice",
+   "text": "A hibernating dormouse lets its body cool almost to the temperature of its nest. Nine nest boxes were held at 5.0 °C, with one dormouse in each. The body temperatures are in the table. Their mean is 5.52 °C and their standard deviation is 0.479 °C. Is the mean body temperature of hibernating dormice in such boxes different from 5.0 °C?",
+   "invented": true,
+   "table": {
+    "caption": "Body temperature in hibernation (invented data for practice)",
+    "cols": [
+     "Dormouse",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "rows": [
+     [
+      "Body temperature (°C)",
+      "5.6",
+      "5.2",
+      "6.1",
+      "4.9",
+      "5.8",
+      "5.5",
+      "6.3",
+      "5.0",
+      "5.3"
+     ]
+    ]
+   }
+  },
+  "one-sample-t-s2": {
+   "kind": "quantitative",
+   "title": "Vitamin C in hospital juice",
+   "text": "The label on a carton of juice promises 40 mg of vitamin C per cup. A dietitian measures one cup from each of 20 cartons, picked at random from a delivery. Software prints this table.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a one-sample t-test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "n",
+      "20"
+     ],
+     [
+      "Mean",
+      "37.1 mg"
+     ],
+     [
+      "Standard deviation",
+      "5.2 mg"
+     ],
+     [
+      "Standard error",
+      "1.16 mg"
+     ],
+     [
+      "Test value",
+      "40 mg"
+     ],
+     [
+      "t",
+      "−2.49"
+     ],
+     [
+      "df",
+      "19"
+     ],
+     [
+      "p, two-sided",
+      "0.022"
+     ],
+     [
+      "95% CI for the mean",
+      "34.7 to 39.5 mg"
+     ]
+    ]
+   }
+  },
+  "one-sample-t-s3": {
+   "kind": "quantitative",
+   "title": "Four questions, four plans",
+   "text": "Each student has a question and must pick a test.",
+   "invented": true,
+   "table": {
+    "caption": "Plans of four students (invented data for practice)",
+    "cols": [
+     "Student",
+     "Question",
+     "Data"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "Do 14 tame ravens weigh the 1,150 g given for wild ones, on average?",
+      "14 weights"
+     ],
+     [
+      "Ben",
+      "Is a machine filling vials with a mean of 2.00 mL? Its σ is known from years of records to be 0.03 mL.",
+      "25 volumes"
+     ],
+     [
+      "Chloe",
+      "Do more than half of all patients read the leaflet?",
+      "Yes or no from 90 patients"
+     ],
+     [
+      "Dev",
+      "Is the mean pH of a bog 4.5?",
+      "12 readings, all from one hole in one hour"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-one-sample-t-1",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which test fits this question, and why?",
+   "stimulus": "one-sample-t-s1",
+   "options": [
+    "A z-test for a mean, because nine animals is a small sample",
+    "A z-test for a proportion, because each animal is either warmer or not",
+    "A one-sample t-test, because σ is not known",
+    "No test, because the nests were held at different temperatures"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One group of numbers, one stated mean, σ unknown: one-sample t-test.",
+    "options": [
+     "A small sample is the case where using z in place of t does the most harm.",
+     "The measurement is a temperature. Turning it into yes or no would throw information away.",
+     "Right: there is one sample, one stated value, and a standard deviation that comes from the sample.",
+     "They were: all of the boxes were held at 5.0 °C."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-2",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the <i>t</i> statistic from the mean and standard deviation in the text. Then give its value.",
+   "stimulus": "one-sample-t-s1",
+   "why": {
+    "correct": "The standard error is $\\frac{0.479}{\\sqrt{9}} = 0.160$ °C, so $t = \\frac{5.52 - 5.0}{0.160} = 3.26$."
+   },
+   "setup": {
+    "answer": "(5.52 - 5.0) / (0.479 / sqrt(9))",
+    "mistakes": [
+     {
+      "expr": "(5.52 - 5.0) / 0.479",
+      "why": "That divides by the spread of single animals. Divide by the standard error of the mean, 0.479/√9."
+     },
+     {
+      "expr": "(5.52 - 5.0) / (0.479 / 9)",
+      "why": "The standard error uses the square root of n: divide 0.479 by 3, not by 9."
+     },
+     {
+      "expr": "(5.52 - 5.0) / (0.479 / sqrt(8))",
+      "why": "8 is the degrees of freedom. The standard error uses n = 9."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "t1",
+      "args": [
+       5.52,
+       5.0,
+       0.479,
+       9
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-one-sample-t-3",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many degrees of freedom does this test have?",
+   "stimulus": "one-sample-t-s1",
+   "why": {
+    "correct": "One mean was estimated from 9 values, so $9 - 1 = 8$ are free to vary."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Subtract 1, because the sample mean was estimated from the same data."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-4",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 8 degrees of freedom the two-sided critical value at α = 0.05 is 2.306, and software gives p = 0.011. Which conclusion fits?",
+   "stimulus": "one-sample-t-s1",
+   "options": [
+    "Hibernating dormice are 11 times out of 1,000 as cool as their nest",
+    "Mean body temperature in such boxes is not 5.0 °C but higher",
+    "Each dormouse stays warmer than its nest, by about half a degree",
+    "The mean body temperature equals 5.0 °C, since 5.52 is so close to it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say it in the words of the study, and add the size: about half a degree, with a 95% interval of 5.15 to 5.89 °C.",
+    "options": [
+     "The p-value is a chance for data under the null hypothesis. It is not a share of animals.",
+     "Right: it is about the population mean, and it gives the direction. The estimate is half a degree.",
+     "One of the nine was at 4.9 °C. The test is about the mean.",
+     "Close in degrees is still more than 3 standard errors away."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-5",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the minus sign of <i>t</i> tell you?",
+   "stimulus": "one-sample-t-s2",
+   "options": [
+    "That the test has to be one-sided",
+    "That the p-value is not valid",
+    "That the result is not significant",
+    "That the sample mean lies below 40 mg"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$t = \\frac{37.1 - 40}{1.16} = -2.49$. The sign follows the numerator.",
+    "options": [
+     "The sign shows the side the data fell on. The number of tails is chosen before the study.",
+     "A negative <i>t</i> is as valid as a positive one.",
+     "Significance depends on the size of <i>t</i>, whatever its sign.",
+     "Right: 37.1 − 40 is negative."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-6",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements does the output support? Select all that apply.",
+   "stimulus": "one-sample-t-s2",
+   "options": [
+    "At α = 0.05, the mean of the delivery differs from the label",
+    "A typical carton holds between 34.7 and 39.5 mg",
+    "A mean of 39 mg would fit these data at the 95% level",
+    "There is a 2.2% chance that the label is right"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The interval lists the means that fit the data. The label value, 40 mg, is just outside it.",
+    "options": [
+     "Right: p = 0.022 is below 0.05.",
+     "The interval is about where the mean lies. Single cartons spread much more, with a standard deviation of 5.2 mg.",
+     "Right: 39 lies inside the interval.",
+     "The p-value takes the label as right. It cannot give the chance of that."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-7",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The dietitian had planned, before measuring, to test only whether the mean is <i>below</i> 40 mg. What is the p-value of that test?",
+   "stimulus": "one-sample-t-s2",
+   "why": {
+    "correct": "The data fell on the side that the alternative names, so take one tail: $\\frac{0.022}{2} = 0.011$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "tP",
+     "args": [
+      -2.494,
+      19,
+      "less"
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "tP",
+       "args": [
+        -2.494,
+        19,
+        "greater"
+       ]
+      },
+      "why": "That is the other tail. The alternative says \"below\", so take the area below −2.49."
+     },
+     {
+      "from": {
+       "fn": "tP",
+       "args": [
+        -2.494,
+        19,
+        "two"
+       ]
+      },
+      "why": "That is the two-sided value. A test for \"below\" uses one tail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-8",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that a second delivery gives the same mean and standard deviation from 80 cartons. What happens to <i>t</i>?",
+   "stimulus": "one-sample-t-s2",
+   "options": [
+    "It doubles in size, to about −5.0",
+    "It becomes 4 times as large, about −10",
+    "It stays at −2.49, because the mean and the spread are the same",
+    "It shrinks to about −1.2, because more cartons vary more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\frac{5.2}{\\sqrt{80}} = 0.58$ mg, and $\\frac{-2.9}{0.58} = -5.0$.",
+    "options": [
+     "Right: 4 times the cartons halve the standard error.",
+     "The standard error falls with the square root of n, so by a factor of 2.",
+     "The mean is now known more exactly, so the same gap counts for more.",
+     "More cartons make the mean steadier, not less steady."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-9",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose question calls for a one-sample t-test and has data that suit it?",
+   "stimulus": "one-sample-t-s3",
+   "options": [
+    "Ana",
+    "Ben",
+    "Chloe",
+    "Dev"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the kind of data, then what is known about σ, then how the sample was taken.",
+    "options": [
+     "Right: one sample of independent measurements, one stated mean, σ unknown.",
+     "σ is known here, so the z-test for a mean fits.",
+     "Yes or no answers give a proportion, not a mean.",
+     "The question fits, but 12 readings from one hole are not 12 independent samples of the bog."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-10",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best repair for Dev's study?",
+   "stimulus": "one-sample-t-s3",
+   "options": [
+    "Take 100 more readings from the same hole",
+    "Use z = 1.96 in place of a value for 11 degrees of freedom",
+    "Take one reading at each of 12 places picked at random in the bog",
+    "Report the result with a one-sided p-value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sample size of a t-test counts independent units. Dev has one hole, not 12.",
+    "options": [
+     "More readings of one place say nothing about the rest of the bog.",
+     "The choice of critical value cannot repair data that are not independent.",
+     "Right: then the 12 values are independent samples of the population he asks about.",
+     "The tail has nothing to do with the problem."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-11",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ben uses a t-test in place of the z-test, with <i>s</i> = 0.03 mL by luck. How does his p-value change?",
+   "stimulus": "one-sample-t-s3",
+   "options": [
+    "It gets smaller, because t has thinner tails than z",
+    "It gets a little larger, because t has thicker tails than z",
+    "It stays the same, because the statistic has the same value",
+    "It doubles, because a t-test has two tails and a z-test has one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The t distribution allows for the extra doubt in <i>s</i>. That makes extreme values less surprising.",
+    "options": [
+     "The tails of <i>t</i> are thicker.",
+     "Right: with 24 degrees of freedom the difference is small.",
+     "The statistic is the same, but it is compared with a wider curve.",
+     "Both tests can have one tail or two."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-12",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixteen patients wait a mean of 34 minutes for a scan, with a standard deviation of 10 minutes. The clinic aims for a mean of 30 minutes. Write the setup for <i>t</i>. Then give its value.",
+   "why": {
+    "correct": "$t = \\frac{34 - 30}{10/\\sqrt{16}} = \\frac{4}{2.5} = 1.6$ with 15 degrees of freedom."
+   },
+   "setup": {
+    "answer": "(34 - 30) / (10 / sqrt(16))",
+    "mistakes": [
+     {
+      "expr": "(34 - 30) / 10",
+      "why": "Divide by the standard error of the mean, 10/√16 = 2.5, not by the standard deviation."
+     },
+     {
+      "expr": "(30 - 34) / (10 / sqrt(16))",
+      "why": "Subtract the hypothesized mean from the sample mean, not the other way around."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "t1",
+      "args": [
+       34,
+       30,
+       10,
+       16
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-one-sample-t-13",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the 16 patients, <i>t</i> = 1.6 with 15 degrees of freedom. The two-sided critical value at 0.05 is 2.131. How many minutes from 30 would the sample mean have to be for the test to reject, with the same standard deviation?",
+   "why": {
+    "correct": "$2.131 \\times 2.5 = 5.3$ minutes. So a mean of at least 35.3 or at most 24.7 minutes would reject."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "tCrit",
+       "args": [
+        0.95,
+        15
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.96,
+        2.5
+       ]
+      },
+      "why": "1.96 belongs to z. With 15 degrees of freedom the critical value is 2.131."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          15
+         ]
+        },
+        10
+       ]
+      },
+      "why": "Multiply by the standard error, 2.5 minutes, not by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-14",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The 16 patients gave <i>t</i> = 1.6 and p = 0.13. Complete the conclusion at α = 0.05.",
+   "why": {
+    "correct": "The 95% interval is $34 \\pm 5.3$, or 28.7 to 39.3 minutes. It holds 30, but also waits far above the aim."
+   },
+   "specific": {
+    "frame": "We ___ the null hypothesis. The data ___ that the mean wait differs from 30 minutes. This ___.",
+    "slots": {
+     "a": {
+      "label": "Decision",
+      "options": [
+       "fail to reject",
+       "reject",
+       "accept"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.13 is above 0.05.",
+       "2": "A test never shows that the null hypothesis is true."
+      }
+     },
+     "b": {
+      "label": "Evidence",
+      "options": [
+       "do not give clear evidence",
+       "prove"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A p-value of 0.13 is weak evidence against 30 minutes."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "does not show that the mean is 30 minutes",
+       "shows that the clinic meets its aim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mean of 35 minutes would also fit these data."
+      }
+     }
+    },
+    "model": "We fail to reject the null hypothesis. The data do not give clear evidence that the mean wait differs from 30 minutes. This does not show that the mean is 30 minutes."
+   }
+  },
+  {
+   "id": "bst-one-sample-t-15",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sample of 11 trees is tested against a stated mean height. Which facts would make you doubt the result of a one-sample t-test? Select all that apply.",
+   "options": [
+    "The population standard deviation is unknown",
+    "One tree is five times as tall as any other in the sample",
+    "The sample mean is not equal to the stated mean",
+    "The trees were picked because they looked impressive"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A small sample needs values without strong skew or outliers. Any sample needs to stand for its population.",
+    "options": [
+     "That is the usual case, and the reason for using <i>t</i>.",
+     "Right: with 11 values one outlier can pull both the mean and <i>s</i>.",
+     "It never will be exactly. The test asks whether the gap is large.",
+     "Right: they do not stand for the population of trees."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-16",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is there an <i>s</i> in the <i>t</i> statistic where the <i>z</i> statistic has σ?",
+   "options": [
+    "Because <i>s</i> is larger than σ in small samples",
+    "Because the t-test is about single values, not means",
+    "Because the null hypothesis gives a value for <i>s</i>",
+    "Because σ is unknown, and <i>s</i> estimates it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real studies rarely know σ. The t-test was made for that.",
+    "options": [
+     "<i>s</i> can land above or below σ.",
+     "Both tests are about a mean, and both divide by a standard error.",
+     "The null hypothesis gives a value for the mean, μ. It says nothing about <i>s</i>.",
+     "Right: that extra guess is why the t distribution is wider than the normal curve."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-sample-t-17",
+   "unit": "comparing-means",
+   "topic": "one-sample-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two labs test the same hypothesized mean, 60. Lab 1 has n = 10, mean 62.5 and <i>s</i> = 3.0. Lab 2 has n = 10, mean 62.5 and <i>s</i> = 6.0. How do their results compare?",
+   "options": [
+    "Both have the same p-value, since the means and sample sizes agree",
+    "Lab 1 has twice the <i>t</i> of Lab 2 and so a smaller p-value",
+    "Lab 2 has the smaller p-value, since its values reach further from 60",
+    "Lab 1 has 4 times the <i>t</i> of Lab 2, since variance is squared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lab 1: $\\frac{2.5}{0.949} = 2.64$. Lab 2: $\\frac{2.5}{1.90} = 1.32$.",
+    "options": [
+     "The spread enters the standard error, so it changes <i>t</i>.",
+     "Right: half the spread gives half the standard error.",
+     "More spread makes the mean less certain, so the evidence is weaker.",
+     "<i>t</i> uses the standard deviation, not the variance."
+    ]
+   }
+  }
+ ]
+}
