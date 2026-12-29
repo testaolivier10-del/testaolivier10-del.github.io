@@ -2,46 +2,31 @@
  "stimuli": {
   "competitive-exclusion-s1": {
    "kind": "quantitative",
-   "title": "Two sponges on mangrove roots",
-   "text": "Two sponges grow on roots that hang into the water. Researchers scraped roots clean and let each sponge grow alone or with the other. The table gives percent cover after two years.",
+   "title": "Two grasshoppers on the mountains",
+   "text": "Some mountains in one range have grasshopper A, some have B and some have both. On ten mountains of each kind, researchers noted the lowest and the highest place where each species lives. The climate is much the same on all of them.",
    "invented": true,
    "table": {
-    "caption": "Sponge cover by depth (invented data for practice)",
+    "caption": "Mean limits in meters above sea level (invented data for practice)",
     "cols": [
-     "Depth below high tide (cm)",
-     "Sponge A alone",
-     "A with B",
-     "Sponge B alone",
-     "B with A"
+     "Mountains with",
+     "Grasshopper A",
+     "Grasshopper B"
     ],
     "rows": [
      [
-      "0 to 20",
-      "60",
-      "58",
-      "0",
-      "0"
+      "A alone",
+      "400 to 1,800",
+      "none"
      ],
      [
-      "20 to 40",
-      "70",
-      "40",
-      "35",
-      "33"
+      "B alone",
+      "none",
+      "1,200 to 2,600"
      ],
      [
-      "40 to 60",
-      "65",
-      "5",
-      "70",
-      "68"
-     ],
-     [
-      "60 to 80",
-      "50",
-      "0",
-      "75",
-      "75"
+      "Both",
+      "400 to 1,500",
+      "1,500 to 2,600"
      ]
     ]
    }
@@ -159,22 +144,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Over which depths does the fundamental niche of sponge A reach, as far as this test shows?",
+   "q": "How far does the fundamental niche of grasshopper B reach in height, as far as this survey shows?",
    "stimulus": "competitive-exclusion-s1",
    "options": [
-    "0 to 20 cm",
-    "0 to 40 cm",
-    "0 to 60 cm",
-    "0 to 80 cm"
+    "From 400 to 1,800 m",
+    "From 1,500 to 2,600 m",
+    "From 1,200 to 1,500 m",
+    "From 1,200 to 2,600 m"
    ],
    "correct": 3,
    "why": {
-    "correct": "Read the column \"alone\". The column \"with B\" shows the realized niche.",
+    "correct": "Read the row in which B lives without its rival. The row \"Both\" shows the realized niche.",
     "options": [
-     "That is where B hardly affects it. Alone it grows deeper too.",
-     "Alone it covers 65% and 50% at the two deeper levels.",
-     "Alone it also grows at 60 to 80 cm.",
-     "Right: without B it grows well at all four levels."
+     "That is the range of A where it lives alone.",
+     "That is what is left to B where A lives too.",
+     "That is only the part that B loses to A.",
+     "Right: this is where B lives when A is missing."
     ]
    }
   },
@@ -186,49 +171,31 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "By what percent does sponge B lower the cover of sponge A at 40 to 60 cm?",
+   "q": "How wide is the band of heights in which either species could live if it were alone, in meters?",
    "stimulus": "competitive-exclusion-s1",
    "why": {
-    "correct": "From 65 to 5 is a drop of $60/65 = 92\\%$."
+    "correct": "B can live from 1,200 m up and A can live up to 1,800 m. The band is $1{,}800 - 1{,}200 = 600$ m wide. With both present it is split at 1,500 m."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      100,
-      {
-       "fn": "div",
-       "args": [
-        60,
-        65
-       ]
-      }
+      1800,
+      1200
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "m",
     "askUnit": false,
-    "tol": 0.6,
+    "tol": 5,
     "mistakes": [
      {
-      "value": 60,
-      "why": "That is the drop in points. Divide by 65."
+      "value": 2200,
+      "why": "That runs from the lowest A to the highest B. Take the heights that suit both."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "div",
-         "args": [
-          5,
-          65
-         ]
-        }
-       ]
-      },
-      "why": "That is the share that is left."
+      "value": 300,
+      "why": "That is what each species loses. Compare the two rows with one species."
      }
     ]
    }
@@ -241,22 +208,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What sets the upper limit of sponge B?",
+   "q": "What sets the upper limit of grasshopper A on mountains with both species?",
    "stimulus": "competitive-exclusion-s1",
    "options": [
-    "Conditions near the surface, such as drying at low tide",
-    "Competition from sponge A, which covers 58% there",
-    "Competition from its own kind, which is dense deeper down",
-    "Lack of time, since two years are too short to spread"
+    "Grasshopper B, since A lives 300 m higher where B is missing",
+    "Cold, since A does not live above 1,500 m on any mountain",
+    "Its own kind, since A is most crowded at its upper limit",
+    "Lack of time, since A is still on its way up the slopes"
    ],
    "correct": 0,
    "why": {
-    "correct": "If a species is missing even when alone, look for a cause other than the rival.",
+    "correct": "Compare the same species with and without the rival. If the limit shifts, the rival is the likely cause.",
     "options": [
-     "Right: it fails at 0 to 20 cm even when alone.",
-     "B does not grow there without A either.",
-     "Crowding below would push it up, not hold it down.",
-     "It covered 75% in the same time at other depths."
+     "Right: 1,800 m without B, 1,500 m with B. A removal test would make the case stronger.",
+     "It lives up to 1,800 m where it is alone. That limit may be set by cold.",
+     "Crowding would push it farther up, not hold it down.",
+     "On mountains without B it has reached 1,800 m."
     ]
    }
   },
@@ -268,22 +235,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "A disease kills sponge B on all roots. What do you expect for sponge A?",
+   "q": "A disease wipes out grasshopper B on a mountain that had both. What do you expect of grasshopper A?",
    "stimulus": "competitive-exclusion-s1",
    "options": [
-    "It stays where it is, since it is adapted to shallow water",
-    "It moves to deep water and gives up the shallow part",
-    "It spreads down to 80 cm",
-    "It declines, since it loses a partner"
+    "It stays below 1,500 m, since that is where it fits best",
+    "It moves up the slope and gives up the lower part",
+    "It spreads up to about 1,800 m",
+    "It spreads to the top of B's range, at 2,600 m"
    ],
    "correct": 2,
    "why": {
-    "correct": "Take the rival away and the realized niche grows toward the fundamental one.",
+    "correct": "Take the rival away and the realized niche grows toward the fundamental one, but not beyond it.",
     "options": [
-     "Alone it covered 50% to 65% at the deeper levels.",
-     "It does well in both when alone.",
-     "Right: this is competitive release.",
-     "B took space from it and did not help."
+     "Where B is missing it lives higher than that.",
+     "It lives down to 400 m with or without B.",
+     "Right: this is competitive release, and it ends where conditions stop A.",
+     "Even with no rival it does not live above 1,800 m."
     ]
    }
   },

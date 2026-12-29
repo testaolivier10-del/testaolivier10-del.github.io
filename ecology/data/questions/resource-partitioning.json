@@ -33,52 +33,57 @@
   },
   "resource-partitioning-s2": {
    "kind": "quantitative",
-   "title": "Medium ground finches in two droughts",
-   "text": "On the island of Daphne Major, Peter and Rosemary Grant measured medium ground finches. In 1977 there was a drought. In 1982 a larger seed-eater, the large ground finch, began to breed there. By the drought of 2003 and 2004 about 150 of them lived there. They eat big hard seeds.",
-   "source": "Grant and Grant 2006, Science 313: 224 to 226",
+   "title": "Pond fish and a rival with strong jaws",
+   "text": "Six ponds are each split by a net. Each half gets 100 young roach with weak jaws, 100 with medium and 100 with strong ones. Strong jaws can crack snails. Weak jaws can take only soft insect larvae. One half of each pond, chosen by lot, also gets a rival fish that eats snails and never eats roach.",
+   "invented": true,
    "table": {
-    "caption": "Selection on beaks",
+    "caption": "Mean number of roach alive after one summer (invented data for practice)",
     "cols": [
-     "Drought",
-     "Large ground finches present?",
-     "Selection on beak size, males (standard deviations)"
+     "Jaws of the roach",
+     "Without the rival",
+     "With the rival"
     ],
     "rows": [
      [
-      "1977",
-      "No",
-      "+0.64"
+      "Weak",
+      "40",
+      "38"
      ],
      [
-      "2004",
-      "Yes, about 150",
-      "−0.77"
+      "Medium",
+      "50",
+      "34"
+     ],
+     [
+      "Strong",
+      "60",
+      "15"
      ]
     ]
    }
   },
   "resource-partitioning-s3": {
    "kind": "quantitative",
-   "title": "Two shrews, apart and together",
-   "text": "Jaw lengths of two shrews were measured in valleys with one species and in valleys with both.",
+   "title": "Shrews from two kinds of valley",
+   "text": "Shrew M lives in some valleys alone and in others together with shrew N, which has short jaws. Shrews with long jaws take larger beetles. Researchers measured wild shrews. They also bred shrews from both kinds of valley in the lab and raised the young on one diet.",
    "invented": true,
    "table": {
-    "caption": "Mean jaw length (invented data for practice)",
+    "caption": "Mean jaw length of shrew M (invented data for practice)",
     "cols": [
-     "Valleys",
-     "Shrew M, jaw (mm)",
-     "Shrew N, jaw (mm)"
+     "Origin",
+     "Wild (mm)",
+     "Raised in the lab (mm)"
     ],
     "rows": [
      [
-      "With one species",
+      "Valleys without N",
       "8.6",
-      "8.2"
+      "8.6"
      ],
      [
-      "With both",
-      "9.5",
-      "7.6"
+      "Valleys with N",
+      "9.6",
+      "9.3"
      ]
     ]
    }
@@ -250,22 +255,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What does the minus sign for 2004 mean?",
+   "q": "Where the rival is present, in which direction does selection push the jaws of the roach?",
    "stimulus": "resource-partitioning-s2",
    "options": [
-    "Beaks shrank in each bird during the drought",
-    "Fewer birds died than in 1977",
-    "The measurements were less exact than those of 1977",
-    "Birds with smaller beaks survived better"
+    "In no direction, since fish of each type died",
+    "Toward strong jaws, since these can eat more kinds of food",
+    "Toward medium jaws, since these lie between the extremes",
+    "Toward weak jaws, since more fish of this type lived"
    ],
    "correct": 3,
    "why": {
-    "correct": "Selection compares those that lived with all that were there before.",
+    "correct": "Selection compares the types with each other. Look down the column \"With the rival\".",
     "options": [
-     "A grown bird's beak does not change much. The survivors differed.",
-     "The sign does not count deaths.",
-     "The sign gives a direction.",
-     "Right: the survivors had smaller beaks, on average, than the birds before the drought."
+     "Some of each type died, but not the same share of each.",
+     "That holds without the rival, where 60 of 100 lived.",
+     "34 medium fish lived, and 38 weak ones.",
+     "Right: 38 against 34 and 15. If jaws are inherited, the next generation will have weaker ones."
     ]
    }
   },
@@ -277,22 +282,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "In 1977 large beaks helped, because small seeds ran out and large beaks can crack big ones. Why did they not help in 2004?",
+   "q": "Why does the rival change which jaws are best?",
    "stimulus": "resource-partitioning-s2",
    "options": [
-    "No big seeds had grown on the island",
-    "The large ground finches ate the big seeds first",
-    "The rains of 2004 brought many small seeds",
-    "Large beaks had become too weak to crack the big seeds"
+    "It hunts the roach that have strong jaws",
+    "It takes the snails that strong jaws could crack",
+    "It takes the insect larvae that weak jaws need",
+    "It makes strong jaws grow weaker over the summer"
    ],
    "correct": 1,
    "why": {
-    "correct": "The same weather, with and without a rival, pushed beaks in opposite directions.",
+    "correct": "The rival does most harm to those roach that are most like it.",
     "options": [
-     "Big seeds were there at first.",
-     "Right: big seeds were taken by a rival that is better at them.",
-     "It was a drought year.",
-     "Birds with large beaks could still crack them, if they found any."
+     "It never eats roach.",
+     "Right: the types that share its food lose the most. This is the first step of character displacement.",
+     "Then the weak-jawed fish would have lost the most. They lost 2 of 40.",
+     "The table counts survivors of each type. It does not follow the jaws of one fish."
     ]
    }
   },
@@ -304,33 +309,37 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "The birds hatched in 2005 had beaks 0.70 standard deviations smaller than the generation before. Suppose one standard deviation of beak depth is 0.80 mm. How much smaller is that in mm?",
+   "q": "By what percent does the rival lower the number of strong-jawed roach that live through the summer?",
    "stimulus": "resource-partitioning-s2",
    "why": {
-    "correct": "$0.70 \\times 0.80 = 0.56$ mm."
+    "correct": "From 60 to 15 is a drop of $\\frac{45}{60} = 75\\%$. For weak jaws the drop is $\\frac{2}{40} = 5\\%$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      0.7,
-      0.8
+      100,
+      {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "mm",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.006,
+    "tol": 0.5,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        0.7,
-        0.8
-       ]
-      },
-      "why": "A standard deviation is the unit here. Multiply by its size in mm."
+      "value": 45,
+      "why": "That is the drop in fish. Divide by 60."
+     },
+     {
+      "value": 25,
+      "why": "That is the part that still lives."
      }
     ]
    }
@@ -343,35 +352,37 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "In valleys with both, how many times as long is the longer jaw as the shorter one?",
+   "q": "What percent of the difference between the two kinds of valley is still there when the young are raised alike?",
    "stimulus": "resource-partitioning-s3",
    "why": {
-    "correct": "$9.5/7.6 = 1.25$. Where they live apart the ratio is $8.6/8.2 = 1.05$."
+    "correct": "In the wild the difference is $9.6 - 8.6 = 1.0$ mm. In the lab it is $9.3 - 8.6 = 0.7$ mm. $\\frac{0.7}{1.0} = 70\\%$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      9.5,
-      7.6
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.7,
+        1
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.01,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
     "mistakes": [
      {
-      "value": 1.9,
-      "why": "That is the difference in mm. Divide."
+      "value": 30,
+      "why": "That is the part that went away, caused by food or other conditions while growing."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        8.6,
-        8.2
-       ]
-      },
-      "why": "That is for valleys with one species."
+      "value": 0.7,
+      "why": "That is the difference in mm. Divide it by the 1.0 mm found in the wild."
      }
     ]
    }
@@ -384,7 +395,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "What is this pattern called, if competition caused it by evolution?",
+   "q": "The part that stays is inherited. If competition with N caused it, what is this pattern called?",
    "stimulus": "resource-partitioning-s3",
    "options": [
     "Competitive release",
@@ -394,7 +405,7 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "The trait has shifted apart where the two live together.",
+    "correct": "Jaws of M have shifted away from those of its rival where the two live together.",
     "options": [
      "That is a spread into more habitats or foods when a rival is missing.",
      "There species grow more alike.",
@@ -411,25 +422,25 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Which findings would strengthen the case that competition caused the difference? Select all that apply.",
+   "q": "Which further findings would strengthen the case that competition caused the inherited difference? Select all that apply.",
    "stimulus": "resource-partitioning-s3",
    "options": [
-    "Shrews with jaws like the rival's catch less food when both are present",
-    "The valleys with both are also wetter and have larger insects",
-    "Shrews in valleys with both are more numerous in total",
-    "Young from both kinds of valley, raised alike, still differ"
+    "Among shrews M that live with N, those with short jaws catch less food",
+    "The valleys with N are also wetter and have larger beetles",
+    "There are more shrews in total in valleys with both",
+    "Beetles are alike in all valleys, and N takes the small ones"
    ],
    "correct": [
     0,
     3
    ],
    "why": {
-    "correct": "Rule out plastic growth, chance and differences between the places.",
+    "correct": "The lab has shown that the difference is inherited. Now link it to the rival and rule out differences between the places.",
     "options": [
      "Right: that is the selection the idea needs.",
      "That is another possible cause, so it weakens the case.",
      "Numbers say nothing about why jaws differ.",
-     "Right: then the difference is inherited, not caused by food while growing."
+     "Right: then the place is not the cause, and the rival takes what short jaws would eat."
     ]
    }
   },
@@ -583,29 +594,29 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "In 1959 G. Evelyn Hutchinson noticed that related species living together often differ in size by a factor of about 1.3. (Later studies found this ratio in chance sets of species too.) Three pigeons that share a forest weigh 200, 260 and 338 g. If the ratio goes on, what would a fourth, larger one weigh, in grams?",
+   "q": "In 1959 G. Evelyn Hutchinson noticed that the bills or skulls of related species living together often differ in length by a factor of about 1.3. (Later studies found this ratio in chance sets of species too.) Three kingfishers that share a river have bills of 30, 39 and 50.7 mm. If the ratio goes on, how long would the bill of a fourth, larger one be, in mm?",
    "why": {
-    "correct": "$338 \\times 1.3 = 439$ g. Treat such ratios as a question to test and not as a law."
+    "correct": "$50.7 \\times 1.3 = 65.9$ mm. Treat such ratios as a question to test and not as a law."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      338,
+      50.7,
       1.3
      ]
     },
     "prob": false,
-    "unit": "g",
+    "unit": "mm",
     "askUnit": false,
-    "tol": 3,
+    "tol": 0.5,
     "mistakes": [
      {
       "from": {
        "fn": "add",
        "args": [
-        338,
-        78
+        50.7,
+        11.7
        ]
       },
       "why": "The steps grow. Multiply by 1.3 each time."
