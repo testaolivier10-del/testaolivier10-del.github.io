@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "lung-compliance-surfactant-s1": {
+   "kind": "quantitative",
+   "title": "Three pairs of lungs",
+   "text": "Three invented adults each breathed in slowly and then held the breath with no air moving, so that only the stretch of the lung was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Holding a breath (invented data for practice)",
+    "cols": [
+     "Person",
+     "Transpulmonary pressure before (cmH<sub>2</sub>O)",
+     "Transpulmonary pressure after (cmH<sub>2</sub>O)",
+     "Volume added (mL)"
+    ],
+    "rows": [
+     [
+      "Rosa",
+      "5.0",
+      "8.0",
+      "600"
+     ],
+     [
+      "Stan",
+      "9.0",
+      "16.0",
+      "560"
+     ],
+     [
+      "Uma",
+      "2.0",
+      "3.5",
+      "630"
+     ]
+    ]
+   }
+  },
+  "lung-compliance-surfactant-s2": {
+   "kind": "quantitative",
+   "title": "Two bubbles joined by a tube",
+   "text": "A model of two wet alveoli that share one airway. For a wet sphere with one surface, pressure = 2 × tension/radius. With tension in mN/m and radius in mm, the pressure comes out in Pa. 98 Pa is 1 cmH<sub>2</sub>O.",
+   "invented": true,
+   "table": {
+    "caption": "Two model alveoli (invented data for practice)",
+    "cols": [
+     "Alveolus",
+     "Radius (mm)",
+     "Tension, plain fluid (mN/m)",
+     "Tension, with surfactant (mN/m)"
+    ],
+    "rows": [
+     [
+      "Small",
+      "0.050",
+      "50",
+      "8"
+     ],
+     [
+      "Large",
+      "0.100",
+      "50",
+      "20"
+     ]
+    ]
+   }
+  },
+  "lung-compliance-surfactant-s3": {
+   "kind": "quantitative",
+   "title": "Filling lungs with air or with salt water",
+   "text": "A lung from an animal was filled twice: once with air, once with salt water. Salt water leaves no surface between air and liquid. Invented values that follow the pattern of real experiments, first done in 1929.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure needed to fill the same lung (invented data for practice)",
+    "cols": [
+     "Volume (% of full)",
+     "Pressure with air (cmH<sub>2</sub>O)",
+     "Pressure with salt water (cmH<sub>2</sub>O)"
+    ],
+    "rows": [
+     [
+      "25",
+      "9.0",
+      "2.5"
+     ],
+     [
+      "50",
+      "12.0",
+      "4.0"
+     ],
+     [
+      "75",
+      "15.0",
+      "6.0"
+     ]
+    ]
+   }
+  },
+  "lung-compliance-surfactant-s4": {
+   "kind": "visual",
+   "title": "Reading three lungs",
+   "text": "Volume of air in the lungs against transpulmonary pressure for three adults, drawn from a simple equation.",
+   "invented": true,
+   "figure": "lung-compliance-surfactant-curves"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-lung-compliance-surfactant-1",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a high lung compliance mean?",
+   "options": [
+    "The lung springs back strongly after a stretch",
+    "A small rise in pressure adds a lot of volume",
+    "The airways let a lot of air through each second",
+    "The breathing muscles can pull with great force"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "High compliance means easy to stretch. It does not mean healthy: a lung can be too easy to stretch.",
+    "options": [
+     "That is high recoil, which goes with low compliance.",
+     "Right: compliance is change in volume over change in pressure.",
+     "That is low airway resistance, a different property.",
+     "Compliance belongs to the lung tissue, not to the muscles."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-2",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Rosa's lung compliance, in mL/cmH<sub>2</sub>O?",
+   "stimulus": "lung-compliance-surfactant-s1",
+   "why": {
+    "correct": "600/(8.0 − 5.0) = 600/3.0 = 200 mL/cmH<sub>2</sub>O, a typical healthy value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "compliance",
+     "args": [
+      600,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mL/cmH2O",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That divides by the final pressure, 8.0. Use the change, 8.0 − 5.0."
+     },
+     {
+      "value": 0.005,
+      "why": "Upside down. Volume goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-3",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Stan's lung compliance. Then give the number, in mL/cmH<sub>2</sub>O.",
+   "stimulus": "lung-compliance-surfactant-s1",
+   "why": {
+    "correct": "560/7.0 = 80 mL/cmH<sub>2</sub>O, less than half of the healthy value."
+   },
+   "setup": {
+    "answer": "560 / (16.0 - 9.0)",
+    "mistakes": [
+     {
+      "expr": "560 / 16.0 * 1",
+      "why": "Use the change in pressure, 16.0 − 9.0."
+     },
+     {
+      "expr": "(16.0 - 9.0) / 560",
+      "why": "Upside down. Compliance is volume over pressure."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "compliance",
+      "args": [
+       560,
+       7
+      ]
+     },
+     "prob": false,
+     "unit": "mL/cmH2O",
+     "tol": 1
+    },
+    "units": [
+     "mL",
+     "cmH2O"
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-4",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Work out Uma's compliance as well. Which reading of the three results fits?",
+   "stimulus": "lung-compliance-surfactant-s1",
+   "options": [
+    "Uma has the healthiest lungs, because hers stretch most easily",
+    "Stan has the healthiest lungs, because his spring back most strongly",
+    "Stan may have scarred lungs, and Uma may have lost elastic tissue",
+    "The three are alike, because they added nearly the same volume"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the pressure needed for the same volume: 7.0 for Stan, 3.0 for Rosa, 1.5 for Uma.",
+    "options": [
+     "420 mL/cmH<sub>2</sub>O is about twice the usual value. Something that should pull back is missing.",
+     "His are stiff: 80 mL/cmH<sub>2</sub>O. He must work hard for each breath.",
+     "Right: 80 is too stiff and 420 is too floppy, against about 200.",
+     "The volumes are alike. The pressures it took were not."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-5",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Stan and Rosa rest at their desks and need the same air per minute. How is Stan likely to breathe?",
+   "stimulus": "lung-compliance-surfactant-s1",
+   "options": [
+    "With small breaths",
+    "With large breaths",
+    "With the same breaths",
+    "With long breaths out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A stiff lung makes volume expensive. Taking small breaths keeps the work of each one down.",
+    "options": [
+     "Right: with a stiff lung, a deep breath costs a lot of effort, so he takes more breaths and smaller ones.",
+     "Each large breath would need a big swing in pressure.",
+     "The same breath costs him more than twice the pressure.",
+     "That helps when airways are narrow. His airways are not the problem."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-6",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With plain fluid, what pressure is needed to hold the small alveolus open, in cmH<sub>2</sub>O?",
+   "stimulus": "lung-compliance-surfactant-s2",
+   "why": {
+    "correct": "2 × 50/0.050 = 2000 Pa, and 2000/98 = 20 cmH<sub>2</sub>O. A quiet breath has 5 to 8 to offer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "laplace",
+       "args": [
+        50,
+        0.05
+       ]
+      },
+      98
+     ]
+    },
+    "prob": false,
+    "unit": "cmH2O",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "That is in Pa. Divide by 98 to get cmH2O."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          50,
+          0.05
+         ]
+        },
+        98
+       ]
+      },
+      "why": "The equation has a 2 in it: pressure = 2 × tension/radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-7",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With plain fluid, where does air move when the tube between the two is open?",
+   "stimulus": "lung-compliance-surfactant-s2",
+   "options": [
+    "From the large one into the small one",
+    "Nowhere, because their tension is equal",
+    "Out of both by equal amounts at the same time",
+    "From the small one into the large one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the same tension, the smaller sphere has the higher pressure. That makes small wet alveoli unstable.",
+    "options": [
+     "The large one has the lower pressure, 1000 Pa against 2000.",
+     "Equal tension with a different radius gives a different pressure.",
+     "The two pressures differ, so air first moves between them.",
+     "Right: 2000 Pa against 1000 Pa. The small one empties and closes."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-8",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With surfactant, what pressure holds the small alveolus open, in Pa?",
+   "stimulus": "lung-compliance-surfactant-s2",
+   "why": {
+    "correct": "2 × 8/0.050 = 320 Pa, or 3.3 cmH<sub>2</sub>O. The large one needs 2 × 20/0.100 = 400 Pa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "laplace",
+     "args": [
+      8,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "laplace",
+       "args": [
+        20,
+        0.05
+       ]
+      },
+      "why": "That is the tension in the large alveolus. In the small one it is 8."
+     },
+     {
+      "value": 160,
+      "why": "The equation has a 2 in it: 2 × 8/0.050."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-9",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the tension lower in the small alveolus when surfactant is present?",
+   "stimulus": "lung-compliance-surfactant-s2",
+   "options": [
+    "A small alveolus makes more surfactant than a large one",
+    "The same molecules are packed closer on a smaller surface",
+    "The water in a small alveolus evaporates more quickly",
+    "The wall of a small alveolus has fewer elastic fibers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shrinking crowds the surfactant and drops the tension. That offsets the smaller radius, so the pressures stay close.",
+    "options": [
+     "In the model both have the same amount. The area is what differs.",
+     "Right: crowded surfactant pushes the water molecules further apart, so the surface pulls less.",
+     "Drying out would not lower the tension of the liquid that is left.",
+     "Fibers are in the tissue. Surface tension belongs to the liquid lining."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-10",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At half of the full volume, what percent of the recoil with air comes from surface tension?",
+   "stimulus": "lung-compliance-surfactant-s3",
+   "why": {
+    "correct": "Salt water removes surface tension, so 4.0 cmH<sub>2</sub>O is due to the tissue. The rest is 12.0 − 4.0 = 8.0, and 8.0/12.0 = 67%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        4
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        12
+       ]
+      },
+      "why": "That is the share of the tissue. Surface tension is what disappears with salt water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-11",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the lung easier to fill with salt water?",
+   "stimulus": "lung-compliance-surfactant-s3",
+   "options": [
+    "There is no border between air and liquid to pull the wall in",
+    "Salt water is heavier and pushes the alveoli open by its weight",
+    "Salt water dissolves the elastic fibers of the alveolar walls",
+    "Salt water flows more easily through the airways than air does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things pull a lung closed: stretched fibers and surface tension. The salt water takes away the second.",
+    "options": [
+     "Right: surface tension exists only at such a border.",
+     "The difference is far too large for that, and it is there in every direction.",
+     "The same lung works again with air, so nothing was dissolved.",
+     "It is thicker than air. These values were taken with no flow."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-12",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lung is rinsed until all of its surfactant is washed out, and then filled with air. What happens to the pressure at half volume?",
+   "stimulus": "lung-compliance-surfactant-s3",
+   "options": [
+    "It falls to about 4, the value with salt water",
+    "It stays at about 12, because the tissue is intact",
+    "It rises well above 12 cmH<sub>2</sub>O",
+    "It drops to zero, because nothing pulls any more"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surfactant was keeping the air curve as low as it was.",
+    "options": [
+     "That needs no air surface at all. Here the surface is still there.",
+     "The tissue is only a third of the recoil.",
+     "Right: the surface now pulls with the full tension of the liquid.",
+     "The fibers and the surface both pull still."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-13",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the compliance of the healthy lungs between 5 and 10 cmH<sub>2</sub>O? Use the two marked points, and answer in mL/cmH<sub>2</sub>O.",
+   "stimulus": "lung-compliance-surfactant-s4",
+   "why": {
+    "correct": "The volume goes from about 2.5 to 3.6 L. 1100 mL/5 cmH<sub>2</sub>O = 220 mL/cmH<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "sub",
+         "args": [
+          3.6,
+          2.5
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mL/cmH2O",
+    "tol": 35,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "That divides the whole volume at 10 by 10. Compliance is the slope: change over change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-14",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the healthy curve say about a very deep breath?",
+   "stimulus": "lung-compliance-surfactant-s4",
+   "options": [
+    "It gets easier the fuller the lung becomes",
+    "It needs the same extra pressure for each liter",
+    "It needs no pressure once the lung is past 5 L",
+    "It gets harder, because a full lung is stiffer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compliance is the slope, and the slope falls as the lung fills. That is why compliance is quoted near the resting volume.",
+    "options": [
+     "The curve flattens, so each step in pressure adds less.",
+     "That would be a straight line.",
+     "The curve is flat there, not vertical. More pressure adds little.",
+     "Right: near full, collagen is pulled tight and the slope is small."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-15",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which curve fits a lung with fewer alveolar walls, and why?",
+   "stimulus": "lung-compliance-surfactant-s4",
+   "options": [
+    "The highest one, because lost fibers leave less recoil",
+    "The lowest one, because lost walls leave less room for air",
+    "The lowest one, because the lung has become much stiffer",
+    "The middle one, because walls play no part in recoil"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Less recoil means a steeper curve and more air at the same pressure.",
+    "options": [
+     "Right: that is emphysema. At any pressure the lung holds more air.",
+     "Losing walls joins small spaces into large ones. It does not remove space.",
+     "Scarring makes a lung stiff. Losing walls makes it floppy.",
+     "The elastic fibers are in those walls, and so is much of the wet surface."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-16",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lungs and chest wall each have a compliance of 180 mL/cmH<sub>2</sub>O. To inflate them together from a machine, both must be stretched, so 1/C = 1/C<sub>lung</sub> + 1/C<sub>wall</sub>. What is the compliance of the two together, in mL/cmH<sub>2</sub>O?",
+   "why": {
+    "correct": "1/C = 1/180 + 1/180 = 2/180, so C = 90 mL/cmH<sub>2</sub>O. Stretching two springs takes twice the pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "parallel",
+     "args": [
+      180,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "mL/cmH2O",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "Compliances add only if each one took its own share of the air. Here the same air stretches both."
+     },
+     {
+      "value": 180,
+      "why": "The machine must stretch the chest wall as well as the lung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-17",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes lower lung compliance? Select all that apply.",
+   "options": [
+    "Scar tissue in the alveolar walls",
+    "Loss of elastic fibers",
+    "Narrowing of the bronchioles",
+    "Too little surfactant"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Stiffer tissue or a stronger surface pull lowers compliance.",
+    "options": [
+     "Right: collagen hardly stretches.",
+     "Not right: the lung gets easier to stretch.",
+     "Not right: that raises the resistance to flow, not the stiffness.",
+     "Right: high surface tension makes the lung hard to stretch."
+    ]
+   }
+  },
+  {
+   "id": "hph-lung-compliance-surfactant-18",
+   "unit": "breathing-mechanics",
+   "topic": "lung-compliance-surfactant",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby is born at 27 weeks with very little surfactant. What do you expect? Select all that apply.",
+   "options": [
+    "Lungs that fill too easily and empty too slowly",
+    "Hard work for each breath, because alveoli close in between",
+    "A normal first breath, because surfactant is needed later in life",
+    "Higher lung compliance than in a baby born at 39 weeks"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Type II cells usually make enough surfactant by about 34 to 36 weeks. Before that the lungs may be stiff.",
+    "options": [
+     "Not right: that is the picture of lost recoil.",
+     "Right: closed alveoli must be opened again with every breath.",
+     "Not right: the first breaths are when it matters most.",
+     "Not right: high surface tension lowers compliance."
+    ]
+   }
+  }
+ ]
+}
