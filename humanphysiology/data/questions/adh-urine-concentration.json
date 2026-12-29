@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "adh-urine-concentration-s1": {
+   "kind": "quantitative",
+   "title": "One nephron, two days",
+   "text": "Fluid is followed along the nephrons of one adult on a day without water and on a day with plenty. GFR is 120 mL/min on both days.",
+   "invented": true,
+   "table": {
+    "caption": "High and low ADH (invented data for practice)",
+    "cols": [
+     "Place",
+     "Dry day: osmolarity (mOsm/L)",
+     "Dry day: water left (%)",
+     "Wet day: osmolarity (mOsm/L)",
+     "Wet day: water left (%)"
+    ],
+    "rows": [
+     [
+      "End of the proximal tubule",
+      "300",
+      "33",
+      "300",
+      "33"
+     ],
+     [
+      "Start of the distal tubule",
+      "110",
+      "20",
+      "110",
+      "20"
+     ],
+     [
+      "End of the cortex part of the collecting duct",
+      "290",
+      "7.0",
+      "95",
+      "18"
+     ],
+     [
+      "Final urine",
+      "1150",
+      "0.60",
+      "65",
+      "12"
+     ]
+    ]
+   }
+  },
+  "adh-urine-concentration-s2": {
+   "kind": "quantitative",
+   "title": "Four urine samples",
+   "text": "Each row is one invented adult, measured over an hour.",
+   "invented": true,
+   "table": {
+    "caption": "Urine and plasma (invented data for practice)",
+    "cols": [
+     "Person",
+     "Urine flow (mL/min)",
+     "Urine osmolality (mOsm/kg)",
+     "Plasma osmolality (mOsm/kg)"
+    ],
+    "rows": [
+     [
+      "Woke up thirsty",
+      "0.80",
+      "870",
+      "290"
+     ],
+     [
+      "Drank a liter of water",
+      "6.0",
+      "80",
+      "284"
+     ],
+     [
+      "Had a drip of isotonic saline",
+      "3.0",
+      "290",
+      "290"
+     ],
+     [
+      "Eats much salt and protein",
+      "2.0",
+      "580",
+      "290"
+     ]
+    ]
+   }
+  },
+  "adh-urine-concentration-s3": {
+   "kind": "quantitative",
+   "title": "Who can concentrate?",
+   "text": "Four invented patients go without water under supervision. Then each gets an injection of a synthetic form of ADH.",
+   "invented": true,
+   "table": {
+    "caption": "Urine osmolality (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Urine at the start (mOsm/kg)",
+     "After hours without water",
+     "After the injection"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "480",
+      "980",
+      "990"
+     ],
+     [
+      "P",
+      "105",
+      "140",
+      "690"
+     ],
+     [
+      "Q",
+      "115",
+      "150",
+      "165"
+     ],
+     [
+      "R",
+      "90",
+      "640",
+      "660"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-adh-urine-concentration-1",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does ADH do to the wall of the collecting duct?",
+   "options": [
+    "It lets water through, by adding water channels",
+    "It pumps water from the duct into the blood",
+    "It seals the wall, so that more water is excreted",
+    "It pumps salt into the medulla to attract water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "ADH opens the way. The gradient moves the water.",
+    "options": [
+     "Right: channels are moved into the membrane on the tubule side. Osmosis does the rest.",
+     "No water pump exists.",
+     "The wall is sealed when ADH is missing.",
+     "The salty medulla is mostly the work of the loop of Henle."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-2",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps in order, from hormone to water.",
+   "options": [
+    "ADH binds to a V2 receptor on the blood side of the cell",
+    "G<sub>s</sub> turns on adenylyl cyclase, and cAMP rises",
+    "Protein kinase A adds phosphate to proteins on vesicles",
+    "Vesicles with aquaporin-2 fuse with the membrane on the tubule side",
+    "Water moves from the duct into the salty tissue"
+   ],
+   "why": {
+    "correct": "It is the cAMP pathway from \"G proteins and second messengers\", and it ends with exocytosis on the other side of the cell."
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-3",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the urine flow on the dry day, in mL/min?",
+   "stimulus": "adh-urine-concentration-s1",
+   "why": {
+    "correct": "0.60% of 120 mL/min is 0.72 mL/min, about 1 L a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      0.006
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        0.6
+       ]
+      },
+      "why": "0.60% is 0.0060 as a fraction."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        0.12
+       ]
+      },
+      "why": "That is the wet day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-4",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milliosmoles leave in the urine each minute on the dry day?",
+   "stimulus": "adh-urine-concentration-s1",
+   "why": {
+    "correct": "0.72 mL/min × 1.150 mOsm/mL = 0.83 mOsm/min. On the wet day it is 14.4 × 0.065 = 0.94, nearly the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120,
+        0.006
+       ]
+      },
+      1.15
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/min",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 828,
+      "why": "1150 mOsm/L is 1.150 mOsm/mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-5",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Up to which place are the two days the same?",
+   "stimulus": "adh-urine-concentration-s1",
+   "options": [
+    "The end of the proximal tubule, since ADH acts on the loop",
+    "The final urine, since the solute is the same",
+    "The start of the distal tubule, since ADH acts beyond it",
+    "The start of the proximal tubule, since the GFR differs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The kidney always makes dilute fluid first. ADH decides whether it stays dilute.",
+    "options": [
+     "The numbers still agree after the loop.",
+     "The volumes differ twentyfold.",
+     "Right: dilute fluid reaches the distal tubule on both days. What happens next depends on ADH.",
+     "The GFR is 120 mL/min on both days."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-6",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On the wet day the fluid falls from 110 to 65 mOsm/L in the collecting duct. How?",
+   "stimulus": "adh-urine-concentration-s1",
+   "options": [
+    "Water enters the duct from the medulla",
+    "Water is pumped into the duct while ADH is low",
+    "Urea is added to the fluid in the duct",
+    "Salt is still taken back, and water cannot follow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The smallest value is about 50 mOsm/L in healthy adults.",
+    "options": [
+     "The tissue is saltier than the fluid, so water would leave and not enter.",
+     "Water is not pumped at all.",
+     "Adding a solute would raise the osmolarity.",
+     "Right: without ADH the wall is nearly watertight, so taking out salt dilutes the fluid further."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-7",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the free water clearance of the person who drank a liter of water, in mL/min?",
+   "stimulus": "adh-urine-concentration-s2",
+   "why": {
+    "correct": "Osmolar clearance is 80 × 6.0/284 = 1.69 mL/min. Free water is 6.0 − 1.69 = +4.3 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "freeWater",
+     "args": [
+      6,
+      80,
+      284
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "clearance",
+       "args": [
+        80,
+        6,
+        284
+       ]
+      },
+      "why": "That is the osmolar clearance. Subtract it from the urine flow."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.69,
+        6
+       ]
+      },
+      "why": "The order is urine flow minus osmolar clearance, so dilute urine gives a positive number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-8",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is it for the person who woke up thirsty? Use a minus sign if it is negative.",
+   "stimulus": "adh-urine-concentration-s2",
+   "why": {
+    "correct": "870 × 0.80/290 = 2.4 mL/min, and 0.80 − 2.4 = −1.6 mL/min. The kidneys give 1.6 mL of pure water back to the body every minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "freeWater",
+     "args": [
+      0.8,
+      870,
+      290
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "The urine is more concentrated than plasma, so the result is negative."
+     },
+     {
+      "value": 2.4,
+      "why": "That is the osmolar clearance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-9",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The free water clearance after the saline drip is zero. What does this say?",
+   "stimulus": "adh-urine-concentration-s2",
+   "options": [
+    "The kidneys excrete no water during this hour",
+    "The urine leaves plasma osmolality as it was",
+    "The kidneys excrete no solute during this hour",
+    "The person makes no ADH and passes dilute urine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zero free water means neither diluting nor concentrating the blood.",
+    "options": [
+     "They pass 3 mL a minute.",
+     "Right: water and solute leave in the same proportion as in plasma.",
+     "290 mOsm/kg is far from zero solute.",
+     "Dilute urine would give a positive number."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-10",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person who eats much salt and protein keeps this up for 24 hours. What is the total free water clearance for the day, in liters, with its sign?",
+   "stimulus": "adh-urine-concentration-s2",
+   "why": {
+    "correct": "580 × 2.0/290 = 4.0, so 2.0 − 4.0 = −2.0 mL/min. Over 1440 minutes that is −2.9 L. Although this person passes 2.9 L of urine, the kidneys are saving water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "freeWater",
+       "args": [
+        2,
+        580,
+        290
+       ]
+      },
+      1.44
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.88,
+      "why": "The urine is more concentrated than plasma, so the sign is negative."
+     },
+     {
+      "value": -2,
+      "why": "That is per minute, in mL. Convert to a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-11",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is wrong in Patient P?",
+   "stimulus": "adh-urine-concentration-s3",
+   "options": [
+    "The kidneys do not respond to ADH",
+    "The loops of Henle make no gradient",
+    "Nothing: P had just been drinking a lot",
+    "Too little ADH reaches the kidneys"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No response to thirst, a good response to the hormone: the hormone was missing.",
+    "options": [
+     "The injection worked, so they do respond.",
+     "Then urine could not reach 690 with the injection.",
+     "Then going without water would have been enough, as in R.",
+     "Right: hours of thirst did not raise it, and an injection of ADH did the job."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-12",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Whose blood most likely has the highest level of ADH after the hours without water?",
+   "stimulus": "adh-urine-concentration-s3",
+   "options": [
+    "Healthy, because the urine is the most concentrated",
+    "Patient P, because the injection worked so well",
+    "Patient Q, because the kidneys do not answer to it",
+    "Patient R, because the urine was so dilute at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When the target does not respond, the signal climbs.",
+    "options": [
+     "ADH is high here, but it falls short of a person who keeps losing water.",
+     "It worked because P had very little ADH.",
+     "Right: the body gets drier and makes more and more ADH, but the urine stays dilute.",
+     "Dilute urine that turns concentrated shows that ADH was low at first and then rose as usual."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-13",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fault would explain Patient Q?",
+   "stimulus": "adh-urine-concentration-s3",
+   "options": [
+    "A V2 receptor that does not bind ADH",
+    "A brain that makes too little ADH",
+    "A habit of drinking many liters a day",
+    "A filter that lets too much protein through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Q has AVP resistance. An aquaporin-2 that does not work would look the same.",
+    "options": [
+     "Right: neither the own hormone nor the injection can act.",
+     "The injection would then have worked.",
+     "Then the urine would have become concentrated without water, as in R.",
+     "That does not keep the urine dilute."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-14",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person must excrete 660 mOsm of solute a day and can concentrate urine to 1100 mOsm/L. What is the smallest urine volume, in L per day?",
+   "why": {
+    "correct": "660/1100 = 0.60 L a day. With less water than that, waste builds up in the blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      660,
+      1100
+     ]
+    },
+    "prob": false,
+    "unit": "L/day",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1100,
+        660
+       ]
+      },
+      "why": "Volume = amount / concentration, so the amount goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-15",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kidney disease limits the same person to 330 mOsm/L. What is the smallest volume now, in L per day?",
+   "why": {
+    "correct": "660/330 = 2.0 L a day. A person who cannot concentrate must drink more, day and night."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      660,
+      330
+     ]
+    },
+    "prob": false,
+    "unit": "L/day",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That holds for 1100 mOsm/L."
+     },
+     {
+      "value": 0.5,
+      "why": "That is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-16",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "ADH rises. Which changes follow in the kidney? Select all that apply.",
+   "options": [
+    "The ascending limb starts to let water through",
+    "Urea in the deepest medulla rises",
+    "Urine volume falls",
+    "The excretion of sodium falls as much as that of water"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "More water back, about the same solute out.",
+    "options": [
+     "Not right: this limb stays watertight at every level of ADH.",
+     "Right: ADH also opens urea carriers at the end of the collecting duct.",
+     "Right: more water goes back to the blood.",
+     "Not right: water is taken back without the solute. That is why the urine gets concentrated."
+    ]
+   }
+  },
+  {
+   "id": "hph-adh-urine-concentration-17",
+   "unit": "kidney-physiology",
+   "topic": "adh-urine-concentration",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a very concentrated urine need? Select all that apply.",
+   "options": [
+    "ADH or a salty medulla, whichever is there",
+    "A high GFR and a fast flow in the loop",
+    "A dilute fluid leaving the collecting duct",
+    "Both ADH and a salty medulla"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Check both halves whenever urine is not concentrated.",
+    "options": [
+     "Not right: channels without a gradient move no water, and a gradient without channels does not either.",
+     "Not right: fast flow washes out the gradient.",
+     "Not right: the fluid that leaves the duct is the urine.",
+     "Right: one opens the wall, and the other draws the water."
+    ]
+   }
+  }
+ ]
+}
