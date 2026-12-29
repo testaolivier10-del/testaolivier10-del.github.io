@@ -3377,6 +3377,75 @@
    "dependsOn": []
   },
   {
+   "id": "osmolarity",
+   "term": "osmolarity",
+   "aliases": [
+    "osmolality"
+   ],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": []
+  },
+  {
+   "id": "hyperosmotic",
+   "term": "hyperosmotic",
+   "aliases": [
+    "hypoosmotic",
+    "isosmotic"
+   ],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": [
+    "osmolarity"
+   ]
+  },
+  {
+   "id": "osmoregulation",
+   "term": "osmoregulation",
+   "aliases": [
+    "osmoregulator",
+    "osmoconformer"
+   ],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": [
+    "regulator",
+    "hyperosmotic"
+   ]
+  },
+  {
+   "id": "water-budget",
+   "term": "water budget (animal)",
+   "aliases": [],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": []
+  },
+  {
+   "id": "metabolic-water",
+   "term": "metabolic water",
+   "aliases": [],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": [
+    "water-budget"
+   ]
+  },
+  {
+   "id": "salt-gland",
+   "term": "salt gland",
+   "aliases": [],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": [
+    "osmoregulation"
+   ]
+  },
+  {
+   "id": "nitrogenous-waste",
+   "term": "nitrogenous waste",
+   "aliases": [
+    "uric acid",
+    "urea"
+   ],
+   "taughtIn": "animal-water-salt",
+   "dependsOn": []
+  },
+  {
    "id": "natural-selection",
    "term": "natural selection",
    "aliases": [],

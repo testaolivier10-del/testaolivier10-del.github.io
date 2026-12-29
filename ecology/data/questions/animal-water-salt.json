@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "animal-water-salt-s1": {
+   "kind": "quantitative",
+   "title": "A rat that does not drink",
+   "text": "Kangaroo rats in a dry lab ate dry barley and got nothing to drink. The table shows the water gained and lost while an animal ate 100 g of barley.",
+   "source": "Schmidt-Nielsen, Desert Animals (1964); 25 °C and 20% relative humidity",
+   "table": {
+    "caption": "Water budget of a kangaroo rat",
+    "cols": [
+     "Path",
+     "Water (g)"
+    ],
+    "rows": [
+     [
+      "Gain: made in metabolism",
+      "54.0"
+     ],
+     [
+      "Gain: moisture in the barley",
+      "6.0"
+     ],
+     [
+      "Loss: urine",
+      "13.5"
+     ],
+     [
+      "Loss: feces",
+      "2.6"
+     ],
+     [
+      "Loss: evaporation from lungs and skin",
+      "43.9"
+     ]
+    ]
+   }
+  },
+  "animal-water-salt-s2": {
+   "kind": "quantitative",
+   "title": "Four animals and their water",
+   "text": "The table gives the total concentration of dissolved particles in the blood or body fluid, and in the water outside.",
+   "invented": true,
+   "table": {
+    "caption": "Particles inside and outside (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Inside (mOsm/L)",
+     "Outside (mOsm/L)"
+    ],
+    "rows": [
+     [
+      "Trout in a river",
+      "300",
+      "5"
+     ],
+     [
+      "Cod in the sea",
+      "350",
+      "1,000"
+     ],
+     [
+      "Shark in the sea",
+      "1,050",
+      "1,000"
+     ],
+     [
+      "Jellyfish in the sea",
+      "1,000",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "animal-water-salt-s3": {
+   "kind": "quantitative",
+   "title": "Can you drink the sea?",
+   "text": "One liter of sea water holds about 35 g of salt. The table gives the most salt that three animals can put into each liter of the fluid they get rid of.",
+   "invented": true,
+   "table": {
+    "caption": "Getting rid of salt (rounded, invented for practice) (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Most salt in the fluid (g per liter)"
+    ],
+    "rows": [
+     [
+      "Human (urine)",
+      "20"
+     ],
+     [
+      "Gull (salt gland)",
+      "50"
+     ],
+     [
+      "Seal (urine)",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-animal-water-salt-1",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is metabolic water?",
+   "options": [
+    "Water that an animal drinks before a long journey",
+    "Water that forms in cells as food is broken down",
+    "Water that leaves the body in the breath",
+    "Water that is part of fresh leaves and fruit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All animals make some. For a few desert animals it is the main supply.",
+    "options": [
+     "Drinking is a gain from outside.",
+     "Right: the hydrogen in food ends up in water, just as in burning.",
+     "That is a loss by evaporation.",
+     "That is water in food. It was there before the meal."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-2",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the water gained was made in metabolism?",
+   "stimulus": "animal-water-salt-s1",
+   "why": {
+    "correct": "Total gain: $54.0 + 6.0 = 60.0$ g. $\\frac{54.0}{60.0} = 90$%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      54,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        60
+       ]
+      },
+      "why": "That is the share from the moisture in the barley."
+     },
+     {
+      "value": 54,
+      "why": "That is in grams. Divide by the total gain of 60.0 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-3",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup that shows whether the animal gained or lost water overall. Then give the balance in grams.",
+   "stimulus": "animal-water-salt-s1",
+   "why": {
+    "correct": "Gains are 60.0 g and losses $13.5 + 2.6 + 43.9 = 60.0$ g. The balance is 0: the animal can go on like this."
+   },
+   "setup": {
+    "answer": "(54.0 + 6.0) - (13.5 + 2.6 + 43.9)",
+    "mistakes": [
+     {
+      "expr": "54.0 - (13.5 + 2.6 + 43.9)",
+      "why": "You left out the moisture in the barley."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         54,
+         6
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         13.5,
+         2.6,
+         43.9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-4",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The air in the lab is made much drier. Which part of the budget changes first, and what follows?",
+   "stimulus": "animal-water-salt-s1",
+   "options": [
+    "Metabolic water falls, because dry air slows digestion",
+    "Urine rises, and the animal gains water overall",
+    "Evaporation rises, and the animal loses water overall",
+    "Feces get wetter, so the animal has to drink"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "By day kangaroo rats sit in closed burrows, where the air is cooler and moister than outside.",
+    "options": [
+     "It depends on how much food is burned.",
+     "More urine would be a greater loss.",
+     "Right: dry air takes up more vapor from the lungs. The seeds also hold less moisture.",
+     "Its feces are very dry, and that would not be caused by dry air."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-5",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an active kangaroo rat not solve its problem by eating much more to make more water?",
+   "stimulus": "animal-water-salt-s1",
+   "options": [
+    "Burning food takes more breath, which loses water",
+    "Barley contains no hydrogen, so no more water can form",
+    "Metabolic water is too salty for the cells of the body",
+    "Food is turned into water while the animal rests in its burrow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What counts is water made minus water lost for it. In dry air the difference can be close to zero.",
+    "options": [
+     "Right: each extra liter of air comes in dry and leaves moist.",
+     "Starch has plenty of hydrogen, and water forms from it.",
+     "It is pure water.",
+     "It happens in all living cells at all hours."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-6",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which animal loses water to its surroundings all the time?",
+   "stimulus": "animal-water-salt-s2",
+   "options": [
+    "The trout",
+    "The shark",
+    "The jellyfish",
+    "The cod"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cod surrounded by water lives as if in a desert.",
+    "options": [
+     "Its inside is more concentrated than the river, so water comes in.",
+     "It is slightly more concentrated than the sea, so a little water comes in.",
+     "Inside equals outside, so there is no net flow.",
+     "Right: the sea has almost three times as many particles as its blood, and water leaves through the gills."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-7",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the cod make up for its loss?",
+   "stimulus": "animal-water-salt-s2",
+   "options": [
+    "It drinks nothing and makes a lot of thin urine",
+    "It drinks sea water and pumps the salt out",
+    "It takes up salt from the sea through its gills",
+    "It fills its blood with urea until it matches the sea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Drinking helps only because the salt can be pumped out again.",
+    "options": [
+     "That is what the trout does.",
+     "Right: the pumps cost energy. It also makes little urine.",
+     "It has too much salt already.",
+     "That is the way of the shark."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-8",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sharks have about as much salt in their blood as cod, roughly half as much as the sea. How can the total be 1,050 mOsm/L?",
+   "stimulus": "animal-water-salt-s2",
+   "options": [
+    "They store sea water in their stomach",
+    "They have more red blood cells than cod",
+    "They keep urea in their blood",
+    "They sweat water out through their skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Salt still seeps in through the gills. A special gland near the end of the gut gets rid of it.",
+    "options": [
+     "What is in the stomach is not in the blood.",
+     "Cells are not dissolved particles.",
+     "Right: urea and a related compound make up most of the rest.",
+     "Fish do not sweat."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-9",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A young salmon swims from a river into the sea. What has to change in its body? Select all that apply.",
+   "stimulus": "animal-water-salt-s2",
+   "options": [
+    "Its gills must pump salt out and not in",
+    "It has to stop drinking water",
+    "It has to make much more urine than before",
+    "It must hold on to water that it used to get rid of"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "This takes days to weeks. Most freshwater fish cannot do it and die in the sea.",
+    "options": [
+     "Right: the cells of the gills are rebuilt for this.",
+     "In the sea it has to start drinking.",
+     "In the sea it saves water and makes little urine.",
+     "Right: in the river water poured in, in the sea it leaks out."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-10",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters of urine would a human need to remove the salt from 1 liter of sea water?",
+   "stimulus": "animal-water-salt-s3",
+   "why": {
+    "correct": "$\\frac{35}{20} = 1.75$ liters. That is 0.75 liters more than the person drank."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      35,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        35
+       ]
+      },
+      "why": "Turn it over: 35 g have to be spread over liters that hold 20 g each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-11",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gull drinks 100 mL of sea water. How many mL of water does it have left after its salt gland has removed the salt?",
+   "stimulus": "animal-water-salt-s3",
+   "why": {
+    "correct": "100 mL hold 3.5 g of salt. At 50 g per liter that takes 70 mL of fluid. So 30 mL are left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          35,
+          50
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the water that leaves with the salt. Subtract it from 100 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-12",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say to a person on a raft at sea?",
+   "stimulus": "animal-water-salt-s3",
+   "options": [
+    "Each liter of sea water leaves you drier than before",
+    "Small sips of sea water are safe, but large ones are not",
+    "Sea water is safe as long as you eat salty fish",
+    "Sea water is harmless, because kidneys remove the salt"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The kidney of a gull has the same problem. Its salt gland is what makes sea water useful.",
+    "options": [
+     "Right: you would lose 1.75 liters to get rid of the salt in 1 liter.",
+     "The ratio is the same for a sip and for a bucket.",
+     "More salt makes it worse.",
+     "They do, at the price of more water than you drank."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-13",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning 1 g of fat makes 1.07 g of water. A migrating bird burns 12 g of fat on a flight over the sea and breathes out 15 g of water. By how many grams does its body water change? Give a loss as a negative number.",
+   "why": {
+    "correct": "It makes $12 \\times 1.07 = 12.8$ g and loses 15 g: $12.8 - 15 = -2.2$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        1.07
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        1.07
+       ]
+      },
+      "why": "That is what it makes. Now take off what it breathes out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-14",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lizard in a dry place gets rid of nitrogen as uric acid. What is the advantage over urea? Select all that apply.",
+   "options": [
+    "Uric acid costs less energy to make",
+    "Uric acid can leave as a paste with little water",
+    "Uric acid can be used as food again",
+    "Uric acid dissolves easily in the blood"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Birds, insects and many reptiles use it. It also lets waste pile up safely inside an egg.",
+    "options": [
+     "It costs more.",
+     "Right: it hardly dissolves, so it needs almost no water to carry it.",
+     "It is waste.",
+     "It dissolves poorly. That is why it can be a paste."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-15",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each animal with its main nitrogen waste.",
+   "why": {
+    "correct": "Plenty of water: ammonia. Some water: urea. Little water, or an egg with a shell: uric acid."
+   },
+   "specific": {
+    "frame": "A trout gives off mostly ___ through its gills. A mouse makes ___, which leaves in urine. A finch gets rid of ___ as a white paste.",
+    "slots": {
+     "a": {
+      "label": "Trout",
+      "options": [
+       "ammonia",
+       "uric acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Making it costs energy, and a trout has all the water it needs to wash ammonia away."
+      }
+     },
+     "b": {
+      "label": "Mouse",
+      "options": [
+       "urea",
+       "ammonia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is too poisonous to be stored in a bladder."
+      }
+     },
+     "c": {
+      "label": "Finch",
+      "options": [
+       "uric acid",
+       "urea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Birds use the form that needs the least water."
+      }
+     }
+    },
+    "model": "A trout gives off mostly ammonia through its gills. A mouse makes urea, which leaves in urine. A finch gets rid of uric acid as a white paste."
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-16",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The most concentrated urine of a human has about 1,200 mOsm/L, that of a kangaroo rat about 5,500. Blood has 300 in both. How many times as concentrated as blood is the urine of the kangaroo rat?",
+   "why": {
+    "correct": "$\\frac{5500}{300} = 18$ times. In a human it is 4 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5500,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5500,
+        1200
+       ]
+      },
+      "why": "That compares the two kinds of urine. The question asks about blood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-17",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crab has blood of 700 mOsm/L in water of 400 mOsm/L. Which statements are right? Select all that apply.",
+   "options": [
+    "The crab is hyperosmotic to the water",
+    "The crab loses water through its gills",
+    "The crab uses energy to keep this difference",
+    "The crab is an osmoconformer at this salinity"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Water of 400 mOsm/L is typical for the middle of an estuary.",
+    "options": [
+     "Right: it has more dissolved particles than the water.",
+     "Water moves toward more particles, and that is into the crab.",
+     "Right: salt leaks out all the time and has to be pumped back in.",
+     "A conformer would be near 400 mOsm/L."
+    ]
+   }
+  },
+  {
+   "id": "eco-animal-water-salt-18",
+   "unit": "coping-environment",
+   "topic": "animal-water-salt",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "You think that the long nose of a desert rodent saves water by cooling the breath it lets out. Which measurement tests this most directly?",
+   "options": [
+    "The weight of the animal before and after a night",
+    "The temperature and moisture of the air going in and out",
+    "The length of the nose in ten species of rodents",
+    "The amount of urine in dry and in moist air"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare what is breathed out with air at body temperature, which would hold far more water.",
+    "options": [
+     "Weight changes for many reasons, such as food and urine.",
+     "Right: cooler, drier air going out means that water stayed in the nose.",
+     "It shows size, not what the nose does.",
+     "That measures another loss."
+    ]
+   }
+  }
+ ]
+}
