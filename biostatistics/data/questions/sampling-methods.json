@@ -3,7 +3,7 @@
   "sampling-methods-s1": {
    "kind": "quantitative",
    "title": "Charts from four wards",
-   "text": "A hospital wants to know how often allergies are missing from its charts. It has 1,200 charts from last year and time to read 100 of them.",
+   "text": "A hospital wants to know how often allergies are missing from its charts. It has 1,200 charts from last year and time to read 60 of them.",
    "invented": true,
    "table": {
     "caption": "Charts by ward (invented data for practice)",
@@ -124,7 +124,7 @@
     "options": [
      "Right: the wards are the strata, and chance picks charts inside each.",
      "That would draw a few whole wards and read every chart in them.",
-     "That would take every 12th chart from one long list.",
+     "That would take every 20th chart from one long list.",
      "Chance still picks the charts here, so it is a random method."
     ]
    }
@@ -137,16 +137,16 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "The 100 charts are shared out in proportion to ward size. How many come from Surgery?",
+   "q": "The 60 charts are shared out in proportion to ward size. How many come from Surgery?",
    "stimulus": "sampling-methods-s1",
    "why": {
-    "correct": "Surgery holds $\\frac{360}{1200} = 0.30$ of the charts, so it gets $0.30 \\times 100 = 30$ of the 100."
+    "correct": "Surgery holds $\\frac{360}{1200} = 0.30$ of the charts, so it gets $0.30 \\times 60 = 18$ of the 60."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      100,
+      60,
       {
        "fn": "div",
        "args": [
@@ -162,7 +162,7 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 25,
+      "value": 15,
       "why": "That gives each ward the same number. In proportion to size, a larger ward gets more."
      },
      {
@@ -173,7 +173,7 @@
         0.1
        ]
       },
-      "why": "You took one chart in ten. 100 of 1,200 is one chart in twelve."
+      "why": "You took one chart in ten. 60 of 1,200 is one chart in twenty."
      }
     ]
    }
@@ -186,17 +186,17 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Another plan puts all 1,200 charts in one list, starts at random and takes every <i>k</i>-th chart until it has 100. What is <i>k</i>?",
+   "q": "Another plan puts all 1,200 charts in one list, starts at random and takes every <i>k</i>-th chart until it has 60. What is <i>k</i>?",
    "stimulus": "sampling-methods-s1",
    "why": {
-    "correct": "$k = \\frac{1200}{100} = 12$. Draw a start from 1 to 12, then add 12 each time."
+    "correct": "$k = \\frac{1200}{60} = 20$. Draw a start from 1 to 20, then add 20 each time."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       1200,
-      100
+      60
      ]
     },
     "prob": false,
@@ -207,7 +207,7 @@
       "from": {
        "fn": "div",
        "args": [
-        100,
+        60,
         1200
        ]
       },
@@ -224,21 +224,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A simple random sample of 100 charts is drawn from the whole list instead. What could go wrong for Pediatrics?",
+   "q": "A simple random sample of 60 charts is drawn from the whole list instead. What could go wrong for Pediatrics?",
    "stimulus": "sampling-methods-s1",
    "options": [
     "Its charts would have a smaller chance than the others",
     "Its charts would be drawn twice as often as planned",
-    "By luck it could get just one or two charts",
+    "By luck it could get one chart or none",
     "It would have to be left out of the list"
    ],
    "correct": 2,
    "why": {
     "correct": "A stratified sample guarantees that small groups are heard. That is its main use.",
     "options": [
-     "Each chart on the list has the same chance, 100 in 1,200.",
+     "Each chart on the list has the same chance, 60 in 1,200.",
      "Nothing in the method favors them.",
-     "Right: about 5 are expected, but chance can give far fewer. A stratified plan fixes the number.",
+     "Right: about 3 are expected, but chance can easily give fewer. A stratified plan fixes the number.",
      "It stays on the list. The question is how many of its charts come up."
     ]
    }
