@@ -1975,6 +1975,91 @@
    ]
   },
   {
+   "id": "sampling-error",
+   "term": "sampling error",
+   "aliases": [],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "parameter",
+    "statistic"
+   ]
+  },
+  {
+   "id": "sampling-bias",
+   "term": "sampling bias",
+   "aliases": [
+    "selection bias",
+    "biased sample"
+   ],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "random-sampling",
+    "parameter"
+   ]
+  },
+  {
+   "id": "precision",
+   "term": "precision",
+   "aliases": [
+    "imprecise"
+   ],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "sampling-error"
+   ]
+  },
+  {
+   "id": "accuracy",
+   "term": "accuracy",
+   "aliases": [],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "sampling-bias"
+   ]
+  },
+  {
+   "id": "undercoverage",
+   "term": "undercoverage",
+   "aliases": [],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "sampling-frame",
+    "sampling-bias"
+   ]
+  },
+  {
+   "id": "nonresponse-bias",
+   "term": "nonresponse bias",
+   "aliases": [
+    "nonresponse"
+   ],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "sampling-bias"
+   ]
+  },
+  {
+   "id": "volunteer-bias",
+   "term": "volunteer bias",
+   "aliases": [],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "convenience-sample",
+    "sampling-bias"
+   ]
+  },
+  {
+   "id": "measurement-bias",
+   "term": "measurement bias",
+   "aliases": [
+    "response bias"
+   ],
+   "taughtIn": "sampling-bias-error",
+   "dependsOn": [
+    "sampling-bias"
+   ]
+  },
+  {
    "id": "hypothesis-test",
    "term": "hypothesis test",
    "aliases": [
@@ -2148,6 +2233,39 @@
    "taughtIn": "significance-critical-values",
    "dependsOn": [
     "critical-value"
+   ]
+  },
+  {
+   "id": "binomial-test",
+   "term": "binomial test",
+   "aliases": [
+    "exact binomial test"
+   ],
+   "taughtIn": "one-proportion-tests",
+   "dependsOn": [
+    "null-distribution"
+   ]
+  },
+  {
+   "id": "z-test-proportion",
+   "term": "z-test for a proportion",
+   "aliases": [
+    "one-proportion z-test",
+    "one-sample z-test for a proportion"
+   ],
+   "taughtIn": "one-proportion-tests",
+   "dependsOn": [
+    "test-statistic"
+   ]
+  },
+  {
+   "id": "null-standard-error",
+   "term": "null standard error",
+   "aliases": [],
+   "taughtIn": "one-proportion-tests",
+   "dependsOn": [
+    "z-test-proportion",
+    "null-value"
    ]
   }
  ],

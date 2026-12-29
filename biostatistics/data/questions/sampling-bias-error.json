@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "sampling-bias-error-s1": {
+   "kind": "quantitative",
+   "title": "Three plans in a mapped forest",
+   "text": "In a research forest, each of the 2,000 trees has been measured, and the true mean trunk width is 34.0 cm. For practice, three sampling plans are each carried out five times.",
+   "invented": true,
+   "table": {
+    "caption": "Fifteen sample means (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Trees per sample",
+     "Means of the five samples (cm)"
+    ],
+    "rows": [
+     [
+      "X: random draw from the map",
+      "100",
+      "33.6, 34.5, 33.9, 34.2, 33.8"
+     ],
+     [
+      "Y: trees next to the trail",
+      "100",
+      "37.1, 36.8, 37.3, 36.9, 36.9"
+     ],
+     [
+      "Z: random draw from the map",
+      "8",
+      "30.2, 38.1, 33.0, 36.4, 32.3"
+     ]
+    ]
+   }
+  },
+  "sampling-bias-error-s2": {
+   "kind": "quantitative",
+   "title": "A survey after back surgery",
+   "text": "A hospital mails a pain survey to all 1,500 people who had back surgery last year. Later it phones a random sample of the people who did not answer.",
+   "invented": true,
+   "table": {
+    "caption": "Who answered (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Report lasting pain"
+    ],
+    "rows": [
+     [
+      "Mailed the survey back",
+      "540",
+      "216"
+     ],
+     [
+      "Did not answer",
+      "960",
+      "not known"
+     ],
+     [
+      "Random sample of those who did not answer, reached by phone",
+      "120",
+      "24"
+     ]
+    ]
+   }
+  },
+  "sampling-bias-error-s3": {
+   "kind": "quantitative",
+   "title": "Four lab balances",
+   "text": "A standard mass of exactly 50.00 g is put on each of four balances four times.",
+   "invented": true,
+   "table": {
+    "caption": "Checking four balances (invented data for practice)",
+    "cols": [
+     "Balance",
+     "Readings (g)"
+    ],
+    "rows": [
+     [
+      "P",
+      "50.31, 50.30, 50.32, 50.31"
+     ],
+     [
+      "Q",
+      "49.61, 50.52, 50.21, 49.66"
+     ],
+     [
+      "R",
+      "50.01, 50.00, 49.99, 50.00"
+     ],
+     [
+      "S",
+      "51.10, 50.20, 50.90, 50.60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sampling-bias-error-1",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is sampling error?",
+   "options": [
+    "A mistake made by the person who draws the sample",
+    "The use of a list that leaves out part of the population",
+    "The difference from the truth that comes from the luck of the draw",
+    "A wrong value typed into the data table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each random sample has some sampling error. We cannot avoid it, but we can make it small and say how large it is likely to be.",
+    "options": [
+     "A perfect draw still has sampling error. The word \"error\" does not mean a blunder here.",
+     "That is undercoverage, a source of bias.",
+     "Right: another random sample would miss by another amount.",
+     "That is a data entry mistake. Checking can remove it."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-2",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan is precise but biased?",
+   "stimulus": "sampling-bias-error-s1",
+   "options": [
+    "Plan X",
+    "Plan Y",
+    "Plan Z",
+    "Plans X and Z equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Precise means that the results agree with each other. Biased means that they lean to one side of the truth.",
+    "options": [
+     "Its means are close together and lie around 34.0. It is precise and shows no sign of bias.",
+     "Right: its means agree within 0.5 cm, but they all lie near 37 and not near 34.",
+     "Its means are far apart, so it is not precise. They lie on both sides of 34.0.",
+     "Both draw at random. Neither one leans to one side."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-3",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does plan Y overestimate the true mean on average, in cm?",
+   "stimulus": "sampling-bias-error-s1",
+   "why": {
+    "correct": "The five means average 37.0 cm, and $37.0 - 34.0 = 3.0$ cm. Trees beside the trail get more light, which may be why they are wider."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         37.1,
+         36.8,
+         37.3,
+         36.9,
+         36.9
+        ]
+       ]
+      },
+      34.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 37,
+      "why": "That is the average of the five means. Compare it with the true value, 34.0."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        37.3,
+        36.8
+       ]
+      },
+      "why": "That is how far apart the five means are. It shows precision, not bias."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-4",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plan Y is repeated with 1,000 trees beside trails. What should you expect?",
+   "stimulus": "sampling-bias-error-s1",
+   "options": [
+    "Means close to 34, since the sample is ten times larger",
+    "Means that lie further apart than before",
+    "Means on both sides of 34, by about 3 cm",
+    "Means that agree even better, and are still near 37"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A larger sample cannot fix a bad way of choosing. It gives the wrong answer with more confidence.",
+    "options": [
+     "More trees of the same kind give the same lean.",
+     "Larger samples agree better with each other, not worse.",
+     "The plan still draws the wider trees, so the means stay above 34.",
+     "Right: the sampling error shrinks, and the bias stays."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-5",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would improve plan Z most?",
+   "stimulus": "sampling-bias-error-s1",
+   "options": [
+    "Drawing more trees each time",
+    "Moving to trees beside the trail",
+    "Measuring each tree to the nearest millimeter",
+    "Leaving out the unusually wide trees"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plan Z is not biased. It is just imprecise, and a larger random sample cures that.",
+    "options": [
+     "Right: plan X is the same method with 100 trees, and its means lie much closer to 34.",
+     "That would add the bias of plan Y.",
+     "The trees were measured well. The trouble is that 8 trees vary a lot from draw to draw.",
+     "Wide trees belong to the forest. Dropping them would create a bias."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-6",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the 1,500 people mailed the survey back?",
+   "stimulus": "sampling-bias-error-s2",
+   "why": {
+    "correct": "$\\frac{540}{1500} = 0.36$. This is the response rate. Almost two thirds are silent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      540,
+      1500
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        540,
+        960
+       ]
+      },
+      "why": "You compared those who answered with those who did not. Divide by everyone who got the survey."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-7",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among those who mailed it back, what proportion report lasting pain?",
+   "stimulus": "sampling-bias-error-s2",
+   "why": {
+    "correct": "$\\frac{216}{540} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      216,
+      540
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        216,
+        1500
+       ]
+      },
+      "why": "You divided by everyone, as if the silent people had said \"no pain\". They said nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-8",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the phone calls to stand for the people who did not answer. Write the setup for the proportion of all 1,500 with lasting pain. Then give the number.",
+   "stimulus": "sampling-bias-error-s2",
+   "why": {
+    "correct": "Among the silent people about $\\frac{24}{120} = 0.20$ have pain, which is $0.20 \\times 960 = 192$ people. Together: $\\frac{216 + 192}{1500} = 0.272$."
+   },
+   "setup": {
+    "answer": "(216 + (24/120) * 960) / 1500",
+    "mistakes": [
+     {
+      "expr": "(216 + 24) / (540 + 120)",
+      "why": "The 120 phoned people stand for all 960 who were silent, so their 0.20 has to count 960 times."
+     },
+     {
+      "expr": "(216/540 + 24/120) / 2",
+      "why": "That gives both groups the same weight. The silent group is larger, 960 against 540."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         216,
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             24,
+             120
+            ]
+           },
+           960
+          ]
+         }
+        ]
+       },
+       1500
+      ]
+     },
+     "prob": true,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-9",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show about the mailed answers alone?",
+   "stimulus": "sampling-bias-error-s2",
+   "options": [
+    "They were too few to give a proportion",
+    "They gave too low a figure for lasting pain",
+    "They gave too high a figure for lasting pain",
+    "They gave the right figure by luck"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is nonresponse bias. It appears when silence is linked to the thing you want to measure.",
+    "options": [
+     "540 answers are plenty for a proportion. The trouble is who they came from.",
+     "They gave 40%, and the corrected figure is about 27%.",
+     "Right: people in pain had more reason to answer, 40% against 20% in the silent group.",
+     "40% and 27% are far apart."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-10",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hospital plans next year's survey. Which step would reduce the bias most?",
+   "stimulus": "sampling-bias-error-s2",
+   "options": [
+    "Mail the same survey to 3,000 people",
+    "Remind and phone the people who have not answered",
+    "Count each person who does not answer as pain free",
+    "Report the result with more decimal places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Effort goes further on a smaller sample that is followed up well than on a huge one that is not.",
+    "options": [
+     "The same kind of people would answer, so the lean would remain.",
+     "Right: the way to cut nonresponse bias is to have fewer silent people.",
+     "That invents data. The phone calls found pain in 20% of them.",
+     "More digits do not make a number more true."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-11",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On average, how far above the true value does balance P read, in g?",
+   "stimulus": "sampling-bias-error-s3",
+   "why": {
+    "correct": "The four readings average 50.31 g, so P reads $50.31 - 50.00 = 0.31$ g too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         50.31,
+         50.3,
+         50.32,
+         50.31
+        ]
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "That is how far apart the readings are, highest minus lowest. Compare their average with 50.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-12",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which balance could you still trust after subtracting one fixed number from each reading?",
+   "stimulus": "sampling-bias-error-s3",
+   "options": [
+    "P, because it is off by the same amount each time",
+    "Q, because its readings average 50.00 g",
+    "S, because it reads too high each time",
+    "Q or S, because both have large errors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A steady error can be measured and removed. That is what calibration does.",
+    "options": [
+     "Right: subtract 0.31 g, and its readings land on 50.00 within 0.01 g.",
+     "The average is right, but single readings miss by up to 0.5 g in both directions.",
+     "It is too high by anything from 0.2 to 1.1 g, so no single number repairs it.",
+     "A fixed number can repair a fixed error. These errors change from reading to reading."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-13",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would you describe balance Q?",
+   "stimulus": "sampling-bias-error-s3",
+   "options": [
+    "Precise and biased",
+    "Precise and unbiased",
+    "Imprecise and biased",
+    "Imprecise and unbiased"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Judge two things apart: do the readings agree with each other, and do they center on the truth?",
+    "options": [
+     "That fits P, whose readings agree but lie too high.",
+     "That fits R, whose readings agree and lie at 50.00.",
+     "That fits S, whose readings are scattered and too high.",
+     "Right: the readings are scattered, but on both sides of 50.00, and they average 50.00."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-14",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which problems get smaller when a study draws more units in the same way? Select all that apply.",
+   "options": [
+    "People without a phone are missing from the list",
+    "The blood pressure cuff reads 6 units too high",
+    "By luck the sample held more tall plants than usual",
+    "Healthy people are more willing to take part"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Sample size helps against chance. It does nothing about a lean in the method.",
+    "options": [
+     "They are missing from a longer list of the same kind too.",
+     "Each new reading will be 6 too high as well.",
+     "Right: that is sampling error, and luck evens out in a larger sample.",
+     "They will still be more willing when more people are asked."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-15",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study of how long house cats live uses the records of a clinic for older cats. What will happen?",
+   "options": [
+    "The average will come out about right",
+    "The average will come out too high",
+    "The average will come out too low",
+    "The average will change at random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called survivorship bias: the ones that did not last are missing. Ask who could not be in the data.",
+    "options": [
+     "Cats that died young had no chance to be in these records.",
+     "Right: just the cats that reached old age are in the records.",
+     "Old cats are sick more often, but each one here has already lived long.",
+     "The records lean one way each time, toward long lives."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-16",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A form for new patients asks, \"You do not smoke, do you?\" What kind of problem is this?",
+   "options": [
+    "Undercoverage",
+    "Sampling error",
+    "Measurement bias",
+    "Nonresponse bias"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bias can enter through the question as well as through the choice of people. \"Do you smoke now: every day, some days, or not at all?\" is neutral.",
+    "options": [
+     "Each new patient gets the form, so no one is left out.",
+     "The problem does not come from the luck of the draw.",
+     "Right: the wording pushes people to say no, so the answers lean one way.",
+     "People do answer. The answers are what is wrong."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-bias-error-17",
+   "unit": "data-samples",
+   "topic": "sampling-bias-error",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A podcast about sleep asks its listeners to fill in an online form. 22,000 answer, and 61% say that they sleep badly. Complete the statement.",
+   "why": {
+    "correct": "Ask who had a reason to answer."
+   },
+   "specific": {
+    "frame": "The main problem is ___. The figure of 61% is probably ___ for adults in general. With 220,000 answers, the problem would ___.",
+    "slots": {
+     "a": {
+      "label": "Problem",
+      "options": [
+       "volunteer bias",
+       "sampling error",
+       "a sample that is too small"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With 22,000 answers the luck of the draw is tiny. The question is who answered.",
+       "2": "22,000 is very large. Size is not what is missing."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "too high",
+       "too low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People who sleep badly have more reason to follow a sleep podcast and to answer."
+      }
+     },
+     "c": {
+      "label": "More answers",
+      "options": [
+       "stay the same",
+       "go away"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same kind of person would answer, so the lean stays."
+      }
+     }
+    },
+    "model": "The main problem is volunteer bias. The figure of 61% is probably too high for adults in general. With 220,000 answers, the problem would stay the same."
+   }
+  }
+ ]
+}
