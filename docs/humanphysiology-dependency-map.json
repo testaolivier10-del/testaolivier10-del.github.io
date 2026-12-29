@@ -5414,6 +5414,102 @@
    "dependsOn": []
   },
   {
+   "id": "rod-cone",
+   "term": "rod cell",
+   "aliases": [
+    "cone cell",
+    "rods and cones"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "sensory-receptor-classes"
+   ]
+  },
+  {
+   "id": "rhodopsin",
+   "term": "rhodopsin",
+   "aliases": [
+    "photopigment",
+    "transducin",
+    "opsin"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "rod-cone"
+   ]
+  },
+  {
+   "id": "phototransduction",
+   "term": "phototransduction",
+   "aliases": [
+    "dark current"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "rhodopsin",
+    "sensory-transduction"
+   ]
+  },
+  {
+   "id": "bipolar-cell",
+   "term": "bipolar cell",
+   "aliases": [
+    "ON bipolar cell",
+    "OFF bipolar cell"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "rod-cone"
+   ]
+  },
+  {
+   "id": "retinal-ganglion-cell",
+   "term": "retinal ganglion cell",
+   "aliases": [
+    "retinal ganglion cells"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "bipolar-cell",
+    "lateral-inhibition"
+   ]
+  },
+  {
+   "id": "fovea",
+   "term": "fovea",
+   "aliases": [
+    "macula"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "rod-cone"
+   ]
+  },
+  {
+   "id": "dark-adaptation",
+   "term": "dark adaptation",
+   "aliases": [
+    "light adaptation"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "rhodopsin"
+   ]
+  },
+  {
+   "id": "optic-chiasm",
+   "term": "optic chiasm",
+   "aliases": [
+    "optic tract",
+    "lateral geniculate",
+    "visual cortex"
+   ],
+   "taughtIn": "phototransduction-visual-pathways",
+   "dependsOn": [
+    "retinal-ganglion-cell"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -6306,6 +6402,90 @@
    ]
   },
   {
+   "id": "venous-return",
+   "term": "venous return",
+   "aliases": [],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "cardiac-output"
+   ]
+  },
+  {
+   "id": "central-venous-pressure",
+   "term": "central venous pressure",
+   "aliases": [
+    "right atrial pressure"
+   ],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "venous-return"
+   ]
+  },
+  {
+   "id": "skeletal-muscle-pump",
+   "term": "skeletal muscle pump",
+   "aliases": [
+    "muscle pump"
+   ],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "venous-return"
+   ]
+  },
+  {
+   "id": "respiratory-pump",
+   "term": "respiratory pump",
+   "aliases": [],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "venous-return"
+   ]
+  },
+  {
+   "id": "venoconstriction",
+   "term": "venoconstriction",
+   "aliases": [],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "vascular-compliance"
+   ]
+  },
+  {
+   "id": "mean-circulatory-filling-pressure",
+   "term": "mean circulatory filling pressure",
+   "aliases": [
+    "mean systemic filling pressure"
+   ],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "vascular-compliance"
+   ]
+  },
+  {
+   "id": "vascular-function-curve",
+   "term": "vascular function curve",
+   "aliases": [
+    "venous return curve"
+   ],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "venous-return",
+    "mean-circulatory-filling-pressure"
+   ]
+  },
+  {
+   "id": "cardiac-function-curve",
+   "term": "cardiac function curve",
+   "aliases": [
+    "cardiac output curve"
+   ],
+   "taughtIn": "venous-return",
+   "dependsOn": [
+    "frank-starling-relationship",
+    "central-venous-pressure"
+   ]
+  },
+  {
    "id": "conducting-zone",
    "term": "conducting zone",
    "aliases": [],
@@ -6379,6 +6559,91 @@
    "dependsOn": [
     "pleural-pressure",
     "transpulmonary-pressure"
+   ]
+  },
+  {
+   "id": "lung-compliance",
+   "term": "lung compliance",
+   "aliases": [
+    "compliance of the lung"
+   ],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "transpulmonary-pressure",
+    "vascular-compliance"
+   ]
+  },
+  {
+   "id": "elastic-recoil",
+   "term": "elastic recoil",
+   "aliases": [],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "lung-compliance"
+   ]
+  },
+  {
+   "id": "surface-tension",
+   "term": "surface tension",
+   "aliases": [],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": []
+  },
+  {
+   "id": "pulmonary-surfactant",
+   "term": "surfactant",
+   "aliases": [
+    "pulmonary surfactant"
+   ],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "surface-tension",
+    "alveolus"
+   ]
+  },
+  {
+   "id": "type-ii-alveolar-cell",
+   "term": "type II alveolar cell",
+   "aliases": [
+    "type II cell",
+    "type II cells",
+    "type II alveolar cells",
+    "type II pneumocyte"
+   ],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "pulmonary-surfactant"
+   ]
+  },
+  {
+   "id": "pulmonary-fibrosis",
+   "term": "pulmonary fibrosis",
+   "aliases": [
+    "fibrosis"
+   ],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "lung-compliance"
+   ]
+  },
+  {
+   "id": "emphysema",
+   "term": "emphysema",
+   "aliases": [],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "elastic-recoil"
+   ]
+  },
+  {
+   "id": "respiratory-distress-syndrome",
+   "term": "neonatal respiratory distress syndrome",
+   "aliases": [
+    "respiratory distress syndrome"
+   ],
+   "taughtIn": "lung-compliance-surfactant",
+   "dependsOn": [
+    "pulmonary-surfactant"
    ]
   },
   {

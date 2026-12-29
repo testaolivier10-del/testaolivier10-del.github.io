@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "phototransduction-visual-pathways-s1": {
+   "kind": "quantitative",
+   "title": "One rod, four flashes",
+   "text": "A rod from a retina is held in a glass tube, and the current through its outer part is measured. Flashes of rising strength are given in the dark.",
+   "invented": true,
+   "table": {
+    "caption": "Peak response to each flash (invented data for practice)",
+    "cols": [
+     "Photons absorbed",
+     "Current that flows in (pA)",
+     "Membrane potential (mV)"
+    ],
+    "rows": [
+     [
+      "0 (dark)",
+      "20",
+      "−38"
+     ],
+     [
+      "1",
+      "19",
+      "−39"
+     ],
+     [
+      "30",
+      "8",
+      "−52"
+     ],
+     [
+      "2000",
+      "0",
+      "−68"
+     ]
+    ]
+   }
+  },
+  "phototransduction-visual-pathways-s2": {
+   "kind": "quantitative",
+   "title": "Three people, three gaps in vision",
+   "text": "For each eye, the parts of the visual field in which the person sees nothing are listed. “Left half” means the left half of what that eye looks at.",
+   "invented": true,
+   "table": {
+    "caption": "Missing parts of the visual field (invented data for practice)",
+    "cols": [
+     "Person",
+     "Left eye",
+     "Right eye"
+    ],
+    "rows": [
+     [
+      "Person 1",
+      "Whole field",
+      "None"
+     ],
+     [
+      "Person 2",
+      "Left half",
+      "Right half"
+     ],
+     [
+      "Person 3",
+      "Left half",
+      "Left half"
+     ]
+    ]
+   }
+  },
+  "phototransduction-visual-pathways-s3": {
+   "kind": "quantitative",
+   "title": "Getting used to the dark",
+   "text": "A volunteer moves from bright light into a dark room. The dimmest light that can be seen is measured again and again. The value after 30 minutes is set to 1. A second volunteer has no working rods.",
+   "invented": true,
+   "table": {
+    "caption": "Dimmest visible light (invented data for practice)",
+    "cols": [
+     "Minutes in the dark",
+     "Volunteer 1",
+     "Volunteer without rods"
+    ],
+    "rows": [
+     [
+      "1",
+      "60,000",
+      "60,000"
+     ],
+     [
+      "5",
+      "3,000",
+      "3,000"
+     ],
+     [
+      "9",
+      "2,000",
+      "2,000"
+     ],
+     [
+      "15",
+      "100",
+      "2,000"
+     ],
+     [
+      "30",
+      "1",
+      "2,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-phototransduction-visual-pathways-1",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does light do to this cell?",
+   "stimulus": "phototransduction-visual-pathways-s1",
+   "options": [
+    "It opens channels and depolarizes the cell",
+    "It starts action potentials",
+    "It has an effect once more than 30 photons are absorbed",
+    "It closes channels and hyperpolarizes the cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Light receptors are the odd ones out: the stimulus turns them off.",
+    "options": [
+     "The current gets smaller, and the voltage gets more negative.",
+     "The voltage changes smoothly with the flash. Rods do not fire.",
+     "A single photon already changes the current.",
+     "Right: the inward current falls from 20 to 0 pA, and the potential goes from −38 to −68 mV."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-2",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the dark current does a flash of 30 photons stop?",
+   "stimulus": "phototransduction-visual-pathways-s1",
+   "why": {
+    "correct": "It falls from 20 to 8 pA. (20 − 8)/20 = 0.60, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is what still flows. The question asks how much was stopped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-3",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does the rod release the most glutamate?",
+   "stimulus": "phototransduction-visual-pathways-s1",
+   "options": [
+    "In the dark",
+    "After 1 photon",
+    "After 30 photons",
+    "After 2000 photons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rod reports light by going quiet.",
+    "options": [
+     "Right: at −38 mV its Ca<sup>2+</sup> channels are open, so vesicles fuse all the time.",
+     "Release has fallen a little below the value in the dark.",
+     "At −52 mV most of its Ca<sup>2+</sup> channels are shut.",
+     "The cell is at its most negative, and release stops."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-4",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rod is given a substance that blocks the enzyme that breaks down cGMP. What will a flash of 30 photons do?",
+   "stimulus": "phototransduction-visual-pathways-s1",
+   "options": [
+    "It stops the whole current",
+    "It changes the current very little",
+    "It makes the cell fire action potentials",
+    "It bleaches no rhodopsin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the blocked step, and everything after it stops.",
+    "options": [
+     "Without the enzyme, cGMP stays high and holds the channels open.",
+     "Right: rhodopsin and transducin still work, but cGMP does not fall, so the channels stay open.",
+     "The rod has no action potentials, with or without the substance.",
+     "Rhodopsin absorbs light before the enzyme comes into play."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-5",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is the damage in person 1?",
+   "stimulus": "phototransduction-visual-pathways-s2",
+   "options": [
+    "In the optic chiasm",
+    "In the left visual cortex",
+    "In the left optic nerve",
+    "In the right optic nerve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One eye affected: look in front of the chiasm.",
+    "options": [
+     "That would affect both eyes.",
+     "That would take the right half of the field of both eyes.",
+     "Right: before the chiasm, a nerve carries the signals of one eye.",
+     "Then the right eye would be blind."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-6",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is the damage in person 2?",
+   "stimulus": "phototransduction-visual-pathways-s2",
+   "options": [
+    "In both optic nerves, across their full width",
+    "In the middle of the chiasm",
+    "In the right visual cortex",
+    "In the lens of both eyes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both outer halves are gone. A growing tumor of the pituitary gland, which lies just below, can do this.",
+    "options": [
+     "Then both eyes would be blind.",
+     "Right: axons that cross come from the nasal half of each retina, which looks at the outer side of the world.",
+     "That gives the same half in both eyes.",
+     "A lens does not cut a field in half."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-7",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which place fits person 3?",
+   "stimulus": "phototransduction-visual-pathways-s2",
+   "options": [
+    "The right side, behind the chiasm",
+    "The left side, behind the chiasm, near the thalamus",
+    "The left optic nerve",
+    "The middle of the chiasm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same half in both eyes: look behind the chiasm, on the opposite side.",
+    "options": [
+     "Right: from the chiasm on, the right side of the brain has the left half of the world from both eyes.",
+     "That side carries the right half of the world.",
+     "Then the left eye would be affected and the right one not.",
+     "That would leave different halves in the two eyes."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-8",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many times does the sensitivity of volunteer 1 rise between minute 5 and minute 30?",
+   "stimulus": "phototransduction-visual-pathways-s3",
+   "why": {
+    "correct": "The light can be 3000 times weaker: 3000/1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60000,
+        1
+       ]
+      },
+      "why": "That starts from minute 1. Use the row for minute 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-9",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells set the value of volunteer 1 at minute 5?",
+   "stimulus": "phototransduction-visual-pathways-s3",
+   "options": [
+    "The rods, because it is dark",
+    "Rods and cones in equal parts, as both see dim light",
+    "Neither, as the eye is still blind",
+    "The cones, because the rods are still bleached"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The curve has two parts, a fast one for cones and a slow, deep one for rods.",
+    "options": [
+     "Volunteer 2 has no rods and gets the same value.",
+     "Without rods the value is the same, so rods add nothing at this moment.",
+     "A light of 3,000 units is seen.",
+     "Right: at first the cones are more sensitive. After about 9 minutes the rods overtake them."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-10",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sailors on night watch use dim red light to read maps. Why does this protect their night vision?",
+   "stimulus": "phototransduction-visual-pathways-s3",
+   "options": [
+    "Red light makes rhodopsin faster",
+    "Red light is too weak for the cones",
+    "Rods hardly absorb red light",
+    "Red light makes the pupils as wide as possible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each pigment has a range of wavelengths that it absorbs. Red lies outside that of rhodopsin.",
+    "options": [
+     "It hardly touches rhodopsin at all.",
+     "Then they could not read the map. Cones for long wavelengths see it.",
+     "Right: rhodopsin is not bleached, so the rods stay adapted while the cones do the reading.",
+     "The pupil adds a factor of about 10 to 16 at most, and dim light of other colors would do the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-11",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about the fovea is right?",
+   "options": [
+    "It holds densely packed cones and few or no rods",
+    "It holds the most rods and is best at night",
+    "It is the place where the optic nerve leaves",
+    "Many of its cones share one ganglion cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sharp vision needs small receptive fields.",
+    "options": [
+     "Right: that is why you look straight at things you want to see in detail.",
+     "Rods are most numerous some way outside it. A faint star is seen best by looking next to it.",
+     "That is the blind spot, and it has no receptors at all.",
+     "Here one cone can have its own line to the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-12",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a rod, one activated rhodopsin turns on 16 G proteins. Each of these turns on one enzyme, and each enzyme breaks down 110 cGMP before the response ends. How many cGMP are broken down for one photon?",
+   "why": {
+    "correct": "16 × 1 × 110 = 1760. A chain with two multiplying steps lets a rod answer to a single photon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        16,
+        110
+       ]
+      },
+      "why": "Each of the 16 enzymes breaks down 110. Multiply the steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-13",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A retina has about 100 million light receptors and 1.0 million ganglion cells. In the fovea, 1 cone may feed 1 ganglion cell. How many receptors feed one ganglion cell on average over the whole retina?",
+   "why": {
+    "correct": "100 million/1.0 million = 100. Outside the fovea it is far more than that: good for catching light, poor for detail."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "Turn the division around: receptors for each ganglion cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-14",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A ganglion cell fires at 40 per second in even light. Light on the center of its receptive field adds 60, and light on its surround takes away 55. How often does it fire when a bright spot covers the center and the surround is dark? In the dark surround nothing is taken away.",
+   "why": {
+    "correct": "40 + 60 = 100 per second. With the surround lit as well it would be 45, close to the value in even light."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "/s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          40,
+          60
+         ]
+        },
+        55
+       ]
+      },
+      "why": "The surround is dark here, so its inhibition is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-15",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has no working M cones (the ones for middle wavelengths). What do you expect? Select all that apply.",
+   "options": [
+    "Vision in black and white",
+    "Some reds and greens that look alike",
+    "Poor sight at dusk",
+    "A gap in the middle of the visual field"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Color is read from a comparison of cones. One kind alone cannot tell color from brightness.",
+    "options": [
+     "Two kinds of cone are left, so there is still color.",
+     "Right: telling them apart depends on comparing L with M cones.",
+     "That is the work of the rods.",
+     "L cones fill the fovea, so there is no gap."
+    ]
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-16",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for an ON bipolar cell when light comes on.",
+   "why": {
+    "correct": "The same transmitter excites OFF bipolar cells. The receptor on the next cell decides."
+   },
+   "specific": {
+    "frame": "The cone ___ and releases ___ glutamate. The ON bipolar cell, which glutamate inhibits, then ___.",
+    "slots": {
+     "a": {
+      "label": "Cone",
+      "options": [
+       "hyperpolarizes",
+       "depolarizes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Light closes its channels, so less positive charge enters."
+      }
+     },
+     "b": {
+      "label": "Glutamate",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Release falls as the cell gets more negative."
+      }
+     },
+     "c": {
+      "label": "ON bipolar cell",
+      "options": [
+       "depolarizes",
+       "hyperpolarizes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A brake is taken away, so the cell becomes more active."
+      }
+     }
+    },
+    "model": "The cone hyperpolarizes and releases less glutamate. The ON bipolar cell, which glutamate inhibits, then depolarizes."
+   }
+  },
+  {
+   "id": "hph-phototransduction-visual-pathways-17",
+   "unit": "sensory-physiology",
+   "topic": "phototransduction-visual-pathways",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A diet has lacked vitamin A for months. What follows in the eye, and why? Select all that apply.",
+   "options": [
+    "The person sees poorly at dusk",
+    "Action potentials of the rods get smaller",
+    "Less rhodopsin can be made",
+    "The lens can no longer accommodate"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Night blindness is an early sign of a lack of vitamin A.",
+    "options": [
+     "Right: with little pigment, the rods catch too few photons.",
+     "Rods do not have action potentials.",
+     "Right: its light catcher, retinal, is made from vitamin A.",
+     "That depends on the elasticity of the lens."
+    ]
+   }
+  }
+ ]
+}
