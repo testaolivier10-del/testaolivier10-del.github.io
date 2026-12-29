@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "th2-th17-cells-s1": {
+   "kind": "quantitative",
+   "title": "A worm that has to go",
+   "text": "Mice are given 200 larvae of a gut worm. On day 20 the lab counts the worms that are left. It also counts cells in the lining of the gut.",
+   "invented": true,
+   "table": {
+    "caption": "Four groups of mice, day 20 (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Worms left",
+     "Mucus-filled cells per 100 lining cells",
+     "Eosinophils per square millimeter"
+    ],
+    "rows": [
+     [
+      "complete",
+      "6",
+      "31",
+      "210"
+     ],
+     [
+      "without IL-5",
+      "11",
+      "30",
+      "12"
+     ],
+     [
+      "without IL-13",
+      "172",
+      "8",
+      "190"
+     ],
+     [
+      "without T cells",
+      "188",
+      "6",
+      "15"
+     ]
+    ]
+   }
+  },
+  "th2-th17-cells-s2": {
+   "kind": "quantitative",
+   "title": "Yeast on the tongue",
+   "text": "Mice receive the yeast <i>Candida</i> on the tongue. The lab measures yeast and neutrophils in the tissue one day and five days later.",
+   "invented": true,
+   "table": {
+    "caption": "Yeast and neutrophils per milligram of tissue (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Yeast, day 1",
+     "Neutrophils, day 1",
+     "Yeast, day 5"
+    ],
+    "rows": [
+     [
+      "complete",
+      "8,000",
+      "900",
+      "below 10"
+     ],
+     [
+      "without the IL-17 receptor",
+      "40,000",
+      "120",
+      "60,000"
+     ],
+     [
+      "without interferon gamma",
+      "9,000",
+      "870",
+      "below 10"
+     ]
+    ]
+   }
+  },
+  "th2-th17-cells-s3": {
+   "kind": "quantitative",
+   "title": "Three antibodies as drugs",
+   "text": "Three antibodies are tested in groups of adults with long-lasting skin or airway disease. After a year each measure is compared with its start, which is 100%.",
+   "invented": true,
+   "table": {
+    "caption": "One year of treatment (invented data for practice)",
+    "cols": [
+     "Drug blocks",
+     "Eosinophils in blood (%)",
+     "IgE in blood (%)",
+     "Yeast infections of the mouth per 100 people"
+    ],
+    "rows": [
+     [
+      "nothing (placebo)",
+      "101",
+      "99",
+      "1"
+     ],
+     [
+      "IL-5",
+      "14",
+      "97",
+      "1"
+     ],
+     [
+      "the receptor for IL-4 and IL-13",
+      "95",
+      "38",
+      "1"
+     ],
+     [
+      "IL-17A",
+      "100",
+      "102",
+      "6"
+     ]
+    ]
+   }
+  },
+  "th2-th17-cells-s4": {
+   "kind": "quantitative",
+   "title": "One amino acid, two enzymes",
+   "text": "Macrophages from mice get interferon gamma or IL-4. After two days the lab measures what they have made from the amino acid arginine.",
+   "invented": true,
+   "table": {
+    "caption": "Products of arginine (invented data for practice)",
+    "cols": [
+     "Signal",
+     "Nitric oxide products (µM)",
+     "Urea (µM)"
+    ],
+    "rows": [
+     [
+      "none",
+      "1",
+      "20"
+     ],
+     [
+      "interferon gamma",
+      "46",
+      "14"
+     ],
+     [
+      "IL-4",
+      "2",
+      "190"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-th2-th17-cells-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cytokine matters most for driving out this worm?",
+   "stimulus": "th2-th17-cells-s1",
+   "options": [
+    "IL-5",
+    "Interferon gamma",
+    "IL-13",
+    "IL-17"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IL-13 raises mucus, makes the gut muscle squeeze harder and speeds up the renewal of the lining.",
+    "options": [
+     "Without it the eosinophils are gone, and yet only 11 worms stay.",
+     "No group in this test lacks interferon gamma, so the data say nothing about it.",
+     "Right: without it 172 worms stay, and the mucus-filled cells are few.",
+     "No group in this test lacks IL-17, so the data say nothing about it."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the larvae given did the complete mice drive out by day 20?",
+   "stimulus": "th2-th17-cells-s1",
+   "why": {
+    "correct": "$200 - 6 = 194$ are gone, and $\\frac{194}{200} = 97\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      194,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the share that is left. Take the share that is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do mice without T cells lack both the mucus-filled cells and the eosinophils?",
+   "stimulus": "th2-th17-cells-s1",
+   "options": [
+    "Without T cells, IL-5 and IL-13 are low",
+    "Eosinophils and lining cells develop from T cells",
+    "T cells carry the mucus to the lining of the gut",
+    "The worms in these mice eat both kinds of cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the last row with the two rows above it: it looks like both at once.",
+    "options": [
+     "Right: Th2 cells are a main source of both, so both effects go.",
+     "Eosinophils come from the myeloid lineage, and lining cells from stem cells of the gut.",
+     "Mucus is made in the lining itself. T cells send the signal.",
+     "Nothing in the data suggests this, and the pattern fits the missing cytokines."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A receptor chain called IL-4Rα is needed for signals from both IL-4 and IL-13. What do you predict for mice without it?",
+   "stimulus": "th2-th17-cells-s1",
+   "options": [
+    "Many worms left and many mucus-filled cells",
+    "Few worms left, since IL-13 is still made",
+    "Many worms left and few mucus-filled cells",
+    "Few worms left and few eosinophils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Losing the receptor has the same effect as losing each cytokine that uses it.",
+    "options": [
+     "The mucus-filled cells rise in answer to IL-13, which cannot act here.",
+     "IL-13 is there, but the cells cannot respond to it.",
+     "Right: IL-13 cannot be heard, so this group looks like the mice without IL-13.",
+     "That is the pattern without IL-5, which has another receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of the groups show?",
+   "stimulus": "th2-th17-cells-s2",
+   "options": [
+    "IL-17 is needed here, and interferon gamma is not",
+    "Interferon gamma is needed here, and IL-17 is not",
+    "Both are needed to clear the yeast",
+    "Neither has an effect on the yeast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The matching defense for this yeast on a lining is the Th17 kind.",
+    "options": [
+     "Right: loss of the IL-17 receptor lets the yeast stay, while loss of interferon gamma changes little.",
+     "The group without interferon gamma clears the yeast as usual.",
+     "One of the two losses has hardly any effect.",
+     "Without the IL-17 receptor 60,000 yeast cells per milligram are left on day 5."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Neutrophils on day 1: by what factor are they lower in mice without the IL-17 receptor than in complete mice?",
+   "stimulus": "th2-th17-cells-s2",
+   "why": {
+    "correct": "$\\frac{900}{120} = 7.5$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 780,
+      "why": "That is the difference. A factor is one number divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Neutrophils have few receptors for IL-17. How then does IL-17 bring them to the tongue?",
+   "stimulus": "th2-th17-cells-s2",
+   "options": [
+    "It opens the skin so that neutrophils fall into it",
+    "Lining cells hear it and release chemokines for neutrophils",
+    "It coats the yeast so that neutrophils can hold on",
+    "It turns helper T cells of the tongue into neutrophils"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IL-17 talks to the tissue, and the tissue calls the neutrophils.",
+    "options": [
+     "IL-17 and IL-22 make linings tighter and stronger.",
+     "Right: IL-17 also raises growth factors that make the marrow release more of them.",
+     "Coating is the work of antibody and complement. IL-17 is a signal.",
+     "A lymphocyte does not become a myeloid cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blocking IL-5 lower eosinophils and leave IgE alone?",
+   "stimulus": "th2-th17-cells-s3",
+   "options": [
+    "IgE is made by the drug, so its level stays",
+    "Eosinophils make IgE, and less of it is needed after a year",
+    "IL-5 leads B cells to make IgE, and IL-4 supports eosinophils",
+    "IL-5 supports eosinophils, and IL-4 leads B cells to make IgE"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IL-4 for IgE, IL-5 for eosinophils, IL-13 for mucus and muscle.",
+    "options": [
+     "The drug is an antibody of another class that binds IL-5.",
+     "B cells and their descendants make IgE.",
+     "This turns the roles around. The third row shows IgE falling when IL-4 is blocked.",
+     "Right: they are two branches of type 2 immunity with different messengers."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes the drug that blocks IL-17A. Which side effect in the table fits what you know about Th17 cells?",
+   "stimulus": "th2-th17-cells-s3",
+   "options": [
+    "Fewer eosinophils in the blood",
+    "Less IgE in the blood",
+    "More yeast in the mouth",
+    "More worms in the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A side effect often shows what a cytokine does in health.",
+    "options": [
+     "The value stays at 100%.",
+     "The value stays about the same, at 102%.",
+     "Right: Th17 cells guard linings against yeast. Such infections are usually mild and can be treated.",
+     "The table does not measure worms, and defense against them is of type 2."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial of the drug against IL-17A, 850 people take it for one year. How many yeast infections of the mouth beyond those expected on placebo does the table predict?",
+   "stimulus": "th2-th17-cells-s3",
+   "why": {
+    "correct": "$850 \\times (0.06 - 0.01) = 42.5$, so about 43 more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      850,
+      {
+       "fn": "sub",
+       "args": [
+        0.06,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the total expected with the drug. Subtract what placebo would give."
+     },
+     {
+      "value": 8.5,
+      "why": "That is the number expected on placebo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does IL-4 raise in these cells?",
+   "stimulus": "th2-th17-cells-s4",
+   "options": [
+    "iNOS, which makes nitric oxide",
+    "Arginase, which makes urea and ornithine",
+    "NADPH oxidase, which makes superoxide",
+    "Caspase-1, which cuts the IL-1β precursor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two enzymes share one starting material. One path leads to a weapon, the other to building material.",
+    "options": [
+     "Its products stay near 2 µM with IL-4. Interferon gamma raises it.",
+     "Right: urea rises from 20 to 190 µM.",
+     "Neither column measures superoxide.",
+     "It does not use arginine, and nothing here measures it."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does IL-4 raise urea compared with no signal?",
+   "stimulus": "th2-th17-cells-s4",
+   "why": {
+    "correct": "$\\frac{190}{20} = 9.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      190,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        190,
+        14
+       ]
+      },
+      "why": "You compared with interferon gamma. Compare with the cells that got no signal."
+     },
+     {
+      "value": 170,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bacteria that live in macrophages are added to all three dishes. Where do you expect the most bacteria after two days?",
+   "stimulus": "th2-th17-cells-s4",
+   "options": [
+    "In the dish with interferon gamma",
+    "In the dish with IL-4",
+    "In the dish with no signal",
+    "In each dish the same number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why a Th2 response to a microbe inside macrophages does harm.",
+    "options": [
+     "These macrophages make the most nitric oxide.",
+     "Right: these macrophages make little nitric oxide and are set for repair.",
+     "They kill poorly too, but IL-4 pushes the cells further away from killing.",
+     "The cells differ in the weapons they make."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of cytokines is typical of Th2 cells?",
+   "options": [
+    "Interferon gamma, TNF, IL-2",
+    "IL-4, IL-5, IL-13",
+    "IL-1β, IL-6, IL-12",
+    "IL-17, IL-22"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remember 4, 5 and 13 as one group.",
+    "options": [
+     "These are typical of Th1 cells.",
+     "Right: together they are called type 2 cytokines.",
+     "These come mostly from macrophages and dendritic cells.",
+     "These belong to Th17 cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects follow when IL-22 acts on a lining? Select all that apply.",
+   "options": [
+    "The cells make more antimicrobial peptides",
+    "The cells show peptides to CD8 T cells on MHC class II",
+    "Damaged spots close faster",
+    "Helper T cells divide faster"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "IL-22 is a message from immune cells to the tissue.",
+    "options": [
+     "IL-22 raises defensins and similar peptides.",
+     "CD8 T cells read class I, and IL-22 serves the barrier.",
+     "IL-22 supports survival and renewal of the lining cells.",
+     "IL-22 receptors sit on lining cells and others of the tissue, not on lymphocytes."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood test shows eosinophilia. Which cytokine made in excess explains it best? Select all that apply.",
+   "options": [
+    "Interferon gamma",
+    "IL-5",
+    "IL-12",
+    "IL-17A"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "IL-5 is the growth and survival signal for eosinophils.",
+    "options": [
+     "It activates macrophages.",
+     "It makes the marrow produce more eosinophils and keeps them alive.",
+     "It steers T cells toward Th1.",
+     "It leads to more neutrophils."
+    ]
+   }
+  },
+  {
+   "id": "imm-th2-th17-cells-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "th2-th17-cells",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Worms live in the gut of a child. Trace the response.",
+   "why": {
+    "correct": "Mucus and muscle, eosinophils, armed mast cells: together they make the gut an unpleasant place for a worm."
+   },
+   "specific": {
+    "frame": "Th2 cells release IL-13, which makes ___ release mucus. Their IL-5 brings ___. Their IL-4 leads B cells to make ___, which arms mast cells.",
+    "slots": {
+     "a": {
+      "label": "Mucus",
+      "options": [
+       "goblet cells",
+       "macrophages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Macrophages do not make mucus."
+      }
+     },
+     "b": {
+      "label": "From the marrow",
+      "options": [
+       "eosinophils",
+       "neutrophils",
+       "monocytes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neutrophils follow from IL-17.",
+       "2": "IL-5 acts on eosinophils above all."
+      }
+     },
+     "c": {
+      "label": "Antibody class",
+      "options": [
+       "IgE",
+       "IgG"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgG protects blood and tissue. Mast cells are armed by another class."
+      }
+     }
+    },
+    "model": "Goblet cells, eosinophils and IgE."
+   }
+  }
+ ]
+}

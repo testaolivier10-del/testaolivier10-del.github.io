@@ -1,0 +1,72 @@
+{
+ "topic": "th2-th17-cells",
+ "hook": "A worm in the gut can be millions of times larger than the cells sent against it. It cannot be eaten. A yeast on the tongue can be eaten easily, if somebody calls the eaters. Two kinds of helper T cell solve these two problems.",
+ "prereq": [
+  {
+   "q": "Which gene switch marks Th2 cells?",
+   "options": [
+    "GATA3",
+    "T-bet",
+    "BCL6"
+   ],
+   "correct": 0,
+   "why": "IL-4 raises GATA3 through STAT6.",
+   "review": "t-helper-differentiation"
+  },
+  {
+   "q": "What does interferon gamma make a macrophage do?",
+   "options": [
+    "Kill what it has swallowed",
+    "Release mucus",
+    "Turn into a T cell"
+   ],
+   "correct": 0,
+   "why": "It is one of the two signals from a Th1 cell.",
+   "review": "th1-macrophage-activation"
+  }
+ ],
+ "figure": {
+  "figure": "th2-th17-cells-lining",
+  "caption": "Left, an enemy too large to eat. Right, an enemy that neutrophils can swallow."
+ },
+ "chain": [
+  {
+   "cause": "Th2 cells release IL-4, IL-5 and IL-13",
+   "effect": "mucus, eosinophils and IgE rise"
+  },
+  {
+   "cause": "The gut squeezes harder and renews its lining faster",
+   "effect": "worms lose their hold and leave"
+  },
+  {
+   "cause": "Th17 cells release IL-17 and IL-22",
+   "effect": "lining cells send chemokines and antimicrobial peptides"
+  },
+  {
+   "cause": "Neutrophils arrive",
+   "effect": "they swallow bacteria and yeast at the lining"
+  }
+ ],
+ "ideas": [
+  "IL-4: IgE. IL-5: eosinophils. IL-13: mucus and muscle.",
+  "IL-17 talks to the tissue, and the tissue calls neutrophils.",
+  "IL-22 strengthens the lining.",
+  "IL-4 turns macrophages toward repair, and interferon gamma toward killing.",
+  "Type 2 in the wrong place gives allergy. Too much type 17 gives inflammation such as psoriasis."
+ ],
+ "misconception": {
+  "wrong": "Th17 cells kill bacteria and yeast by releasing IL-17 onto them.",
+  "right": "IL-17 is a signal. It acts on cells of the tissue, which then call neutrophils and make antimicrobial peptides."
+ },
+ "check": [
+  "imm-th2-th17-cells-1",
+  "imm-th2-th17-cells-3",
+  "imm-th2-th17-cells-5",
+  "imm-th2-th17-cells-7",
+  "imm-th2-th17-cells-8",
+  "imm-th2-th17-cells-11",
+  "imm-th2-th17-cells-14",
+  "imm-th2-th17-cells-16"
+ ],
+ "summary": "Th2 cells direct type 2 immunity. IL-13 raises mucus and muscle contraction, IL-5 brings eosinophils, and IL-4 leads to IgE. Worms are driven out, and the same tools cause allergy. Th17 cells direct type 17 immunity. IL-17 makes the tissue call neutrophils, and IL-22 strengthens linings. People without IL-17 get repeated yeast infections of skin and mouth."
+}
