@@ -1,0 +1,814 @@
+{
+ "stimuli": {
+  "independence-multiplication-rule-s1": {
+   "kind": "quantitative",
+   "title": "Three seeds in a pot",
+   "text": "A grower sows three pepper seeds in each pot. Each seed sprouts with probability 0.85, and the seeds do not affect each other.",
+   "invented": true,
+   "table": {
+    "caption": "One pepper seed (invented data for practice)",
+    "cols": [
+     "For one seed",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "sprouts",
+      "0.85"
+     ],
+     [
+      "does not sprout",
+      "0.15"
+     ]
+    ]
+   }
+  },
+  "independence-multiplication-rule-s2": {
+   "kind": "quantitative",
+   "title": "Waiting for a lynx",
+   "text": "A camera stands at a crossing of trails in a large forest. On any night it catches a lynx with probability 0.12. Treat the nights as independent.",
+   "invented": true,
+   "table": {
+    "caption": "One night at the crossing (invented data for practice)",
+    "cols": [
+     "For one night",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "lynx on camera",
+      "0.12"
+     ],
+     [
+      "no lynx",
+      "0.88"
+     ]
+    ]
+   }
+  },
+  "independence-multiplication-rule-s3": {
+   "kind": "quantitative",
+   "title": "Bark wounds and fungus",
+   "text": "A forester checks 400 beech trees for bark wounds and for a wood fungus.",
+   "invented": true,
+   "table": {
+    "caption": "400 beech trees (invented data for practice)",
+    "cols": [
+     "",
+     "Fungus",
+     "No fungus",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Bark wound",
+      "44",
+      "56",
+      "100"
+     ],
+     [
+      "No wound",
+      "36",
+      "264",
+      "300"
+     ],
+     [
+      "Total",
+      "80",
+      "320",
+      "400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-independence-multiplication-rule-1",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When are two events independent?",
+   "options": [
+    "When knowing about one does not change the chance of the other",
+    "When the two of them do not occur in one and the same trial",
+    "When the two of them have exactly the same probability",
+    "When the two of them happen at different places or times"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask: if someone told me that A happened, would I change my mind about B?",
+    "options": [
+     "Right: the second probability stays the same either way.",
+     "Those are mutually exclusive events, which are as dependent as can be.",
+     "Equal probabilities have nothing to do with it.",
+     "Rain today and rain tomorrow are at different times, and they are linked."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-2",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that all three seeds in a pot sprout?",
+   "stimulus": "independence-multiplication-rule-s1",
+   "why": {
+    "correct": "Three independent events, joined by \"and\": $0.85 \\times 0.85 \\times 0.85 = 0.614$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.85,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.85,
+        3
+       ]
+      },
+      "why": "You added 0.85 three times. That passes 1, so it cannot be a probability."
+     },
+     {
+      "value": 0.85,
+      "why": "That is one seed. All three have to sprout."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-3",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that at least one of the three sprouts?",
+   "stimulus": "independence-multiplication-rule-s1",
+   "why": {
+    "correct": "None sprouts with probability $0.15^3 = 0.0034$. So $1 - 0.0034 = 0.9966$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.15,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.85,
+        3
+       ]
+      },
+      "why": "That is the probability that all three sprout."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.85,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "The complement of \"at least one sprouts\" is \"none sprouts\", so use 0.15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-4",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the probability that exactly two of the three sprout? Write the setup, then give the number.",
+   "stimulus": "independence-multiplication-rule-s1",
+   "why": {
+    "correct": "One given order, such as yes, yes, no, has probability $0.85 \\times 0.85 \\times 0.15 = 0.108$. The seed that fails can be any of three, so $3 \\times 0.108 = 0.325$."
+   },
+   "setup": {
+    "answer": "3 * 0.85^2 * 0.15",
+    "mistakes": [
+     {
+      "expr": "0.85^2 * 0.15",
+      "why": "That is one order. The failing seed can be the first, the second or the third."
+     },
+     {
+      "expr": "0.85^2 * 3",
+      "why": "The third seed has to fail. That brings in a factor of 0.15."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.85,
+           2
+          ]
+         },
+         0.15
+        ]
+       }
+      ]
+     },
+     "prob": true,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-5",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In real pots, seeds from one packet that got damp fail together. How does this change the probability that a pot stays empty?",
+   "stimulus": "independence-multiplication-rule-s1",
+   "options": [
+    "It stays at 0.0034",
+    "It becomes smaller than 0.0034",
+    "It becomes larger than 0.0034",
+    "It becomes 0.15 × 3, or 0.45"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shared causes break independence. Multiplying then gives a figure that is too rosy.",
+    "options": [
+     "That figure rests on seeds that do not affect each other and share nothing.",
+     "Seeds that fail together make an empty pot more likely.",
+     "Right: if one seed of a damp packet fails, the others probably fail too.",
+     "Adding would give the chance of at least one failure, and just roughly."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-6",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability of no lynx in 10 nights?",
+   "stimulus": "independence-multiplication-rule-s2",
+   "why": {
+    "correct": "$0.88^{10} = 0.279$. Even after ten nights, more than one camera in four has seen nothing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.88,
+      10
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.12,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "You added ten chances of 0.12. That passes 1."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.12,
+        10
+       ]
+      },
+      "why": "That is a lynx on each of the ten nights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-7",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability of at least one lynx in 10 nights?",
+   "stimulus": "independence-multiplication-rule-s2",
+   "why": {
+    "correct": "$1 - 0.279 = 0.721$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.88,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.88,
+        10
+       ]
+      },
+      "why": "That is the probability of none. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-8",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many nights are needed for a probability of at least 0.95 of seeing a lynx? Give the smallest whole number.",
+   "stimulus": "independence-multiplication-rule-s2",
+   "why": {
+    "correct": "We need $0.88^n \\le 0.05$. $0.88^{23} = 0.053$ is still too large, and $0.88^{24} = 0.047$ is small enough. So 24 nights. With logs: $n = \\frac{\\ln 0.05}{\\ln 0.88} = 23.4$, rounded up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            0.05
+           ]
+          },
+          {
+           "fn": "ln",
+           "args": [
+            0.88
+           ]
+          }
+         ]
+        },
+        0
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "nights",
+    "units": [
+     "night"
+    ],
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "After 23 nights the chance of seeing none is still 0.053. Round up."
+     },
+     {
+      "value": 8,
+      "why": "You divided 0.95 by 0.12. The chances of several nights do not simply add up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-9",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could make the nights dependent?",
+   "stimulus": "independence-multiplication-rule-s2",
+   "options": [
+    "A chance of 0.12 that is the same each night",
+    "A camera that also records deer and foxes",
+    "A lynx that is seen just once in ten nights",
+    "A lynx that stays near its kill for a few nights"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Things that come in runs, such as weather, visits and outbreaks, are seldom independent from day to day.",
+    "options": [
+     "An equal chance does not make nights dependent.",
+     "Other animals do not matter for the lynx.",
+     "One sighting in ten nights is quite likely if nights are independent.",
+     "Right: a lynx tonight then makes a lynx tomorrow more likely."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-10",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If wounds and fungus were independent, what would be the probability that a random tree has both?",
+   "stimulus": "independence-multiplication-rule-s3",
+   "why": {
+    "correct": "P(wound) = 0.25 and P(fungus) = 0.20, so $0.25 \\times 0.20 = 0.05$, or 20 of 400 trees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        400
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        80,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        44,
+        400
+       ]
+      },
+      "why": "That is what was observed. The question asks what independence predicts."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.25,
+        0.2
+       ]
+      },
+      "why": "\"And\" for independent events means multiplying."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-11",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the trees really has both?",
+   "stimulus": "independence-multiplication-rule-s3",
+   "why": {
+    "correct": "$\\frac{44}{400} = 0.11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      44,
+      400
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        44,
+        100
+       ]
+      },
+      "why": "That is the share of wounded trees that have the fungus. Divide by all 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-12",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these figures say?",
+   "stimulus": "independence-multiplication-rule-s3",
+   "options": [
+    "Wounds and fungus are independent, since both occur",
+    "They are not independent: both occur together too often",
+    "They are not independent: both occur together too rarely",
+    "They are mutually exclusive, since most trees have neither"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Another way to see it: 44% of wounded trees have the fungus and 12% of the others. In a sample, a small gap could be luck. A later chapter has a test for that.",
+    "options": [
+     "Many pairs of linked events both occur. Compare 0.11 with the product.",
+     "Right: 0.11 is more than twice the 0.05 that independence predicts.",
+     "0.11 is above 0.05 and not below it.",
+     "44 trees have both."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-13",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple has four daughters. A neighbor says, \"The next one is bound to be a boy.\" What is right?",
+   "options": [
+    "A boy is now more likely, since boys are due",
+    "A girl is now certain, since the family has girls",
+    "The chance of a boy is one in five",
+    "The chance of a boy is about one half, as before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Four girls in a row are rare looking ahead. Once they are here, the fifth child has the same chances as the first.",
+    "options": [
+     "Nothing keeps count. This is the gambler's fallacy.",
+     "Four girls in a row happen by chance about once in 16 families of four.",
+     "The earlier children do not enter the sum.",
+     "Right: each birth is close to independent of the earlier ones."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-14",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab mixes drops of blood from 10 donors and tests the mix once. Each donor carries a certain virus with probability 0.01, independently of the others. What is the probability that the mix holds no virus?",
+   "why": {
+    "correct": "All ten have to be free of it: $0.99^{10} = 0.904$. So nine mixes in ten are cleared with a single test."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.99,
+      10
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.99,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the probability that at least one donor carries it."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.01,
+        10
+       ]
+      },
+      "why": "That is the probability that all ten carry it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-15",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Events A and B each have a probability above 0. Which statements are right? Select all that apply.",
+   "options": [
+    "If A and B are mutually exclusive, they are independent",
+    "If A and B are independent, they can happen together",
+    "If A and B are independent, P(A or B) = P(A) + P(B)",
+    "If A and B are dependent, one of them causes the other"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"Mutually exclusive\" is about whether both can happen. \"Independent\" is about whether one tells you anything about the other.",
+    "options": [
+     "Not right: if A happens, B cannot. That is as dependent as it gets.",
+     "Right: the probability of both is the product of two numbers above 0.",
+     "Not right: they can happen together, so the overlap has to be subtracted.",
+     "Not right: both may have a common cause, such as age."
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-16",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hair sample from a wild cat is typed at three genes on different chromosomes. Its genotypes occur in 0.20, 0.10 and 0.05 of all cats. If the genes are independent, how many cats in 100,000 would you expect to match at all three?",
+   "why": {
+    "correct": "$0.20 \\times 0.10 \\times 0.05 = 0.001$, and $0.001 \\times 100{,}000 = 100$ cats. More genes would narrow it down further."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000,
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          0.05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cats",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000,
+        0.35
+       ]
+      },
+      "why": "You added the three proportions. A cat has to match at the first gene and the second and the third, so multiply."
+     },
+     {
+      "value": 0.001,
+      "why": "That is the probability for one cat. Multiply it by 100,000 cats."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-independence-multiplication-rule-17",
+   "unit": "probability-rules",
+   "topic": "independence-multiplication-rule",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cooler for vaccines has two alarms. Each fails to ring with probability 0.05. Complete the statement.",
+   "why": {
+    "correct": "0.05 × 0.05 = 0.0025. A backup helps as long as it does not share the weak spot."
+   },
+   "specific": {
+    "frame": "If the alarms are independent, both fail with probability ___. At least one rings with probability ___. If both hang on one power line, the true chance that both fail is ___.",
+    "slots": {
+     "a": {
+      "label": "Both fail",
+      "options": [
+       "0.0025",
+       "0.10",
+       "0.05"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the sum. Both failing is rarer than one failing.",
+       "2": "That is one alarm."
+      }
+     },
+     "b": {
+      "label": "At least one rings",
+      "options": [
+       "0.9975",
+       "0.9025",
+       "0.95"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is both ringing, 0.95 × 0.95.",
+       "2": "That is one alarm on its own."
+      }
+     },
+     "c": {
+      "label": "Shared power line",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One cut would silence both. That makes a double failure more likely."
+      }
+     }
+    },
+    "model": "If the alarms are independent, both fail with probability 0.0025. At least one rings with probability 0.9975. If both hang on one power line, the true chance that both fail is larger."
+   }
+  }
+ ]
+}
