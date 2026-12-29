@@ -1,0 +1,597 @@
+{
+ "stimuli": {
+  "taxonomy-reading-trees-s1": {
+   "kind": "visual",
+   "title": "Two pandas",
+   "text": "The tree shows how six mammals are related. Letters mark the branch points.",
+   "invented": true,
+   "figure": "taxonomy-reading-trees-pandas"
+  },
+  "taxonomy-reading-trees-s2": {
+   "kind": "quantitative",
+   "title": "Five plants from a vegetable stand",
+   "text": "The table gives the classification of five plants.",
+   "source": "Names as in Kew, Plants of the World Online",
+   "table": {
+    "caption": "Names and groups",
+    "cols": [
+     "Plant",
+     "Order",
+     "Family",
+     "Genus and species"
+    ],
+    "rows": [
+     [
+      "Potato",
+      "Solanales",
+      "Solanaceae",
+      "<i>Solanum tuberosum</i>"
+     ],
+     [
+      "Tomato",
+      "Solanales",
+      "Solanaceae",
+      "<i>Solanum lycopersicum</i>"
+     ],
+     [
+      "Chili pepper",
+      "Solanales",
+      "Solanaceae",
+      "<i>Capsicum annuum</i>"
+     ],
+     [
+      "Sweet potato",
+      "Solanales",
+      "Convolvulaceae",
+      "<i>Ipomoea batatas</i>"
+     ],
+     [
+      "Carrot",
+      "Apiales",
+      "Apiaceae",
+      "<i>Daucus carota</i>"
+     ]
+    ]
+   }
+  },
+  "taxonomy-reading-trees-s3": {
+   "kind": "visual",
+   "title": "Groups on a tree",
+   "text": "Six species of beetles, P to U. Numbers mark the branch points.",
+   "invented": true,
+   "figure": "taxonomy-reading-trees-letters"
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-taxonomy-reading-trees-1",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which letter marks the last common ancestor of the seal and the otter?",
+   "stimulus": "taxonomy-reading-trees-s1",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trace both lines toward the root. The first point where they meet is the answer.",
+    "options": [
+     "That is the last common ancestor of all six.",
+     "That is shared with the giant panda too. A later one is shared by seal and otter.",
+     "Right: go back from both tips until the lines meet.",
+     "The seal does not descend from this one. It joins raccoon and otter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-2",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which animal in the tree is most closely related to the red panda?",
+   "stimulus": "taxonomy-reading-trees-s1",
+   "options": [
+    "The giant panda",
+    "The seal, which is next to it",
+    "The otter alone, because it is a small mammal",
+    "Raccoon and otter, both to the same degree"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the points where the lines meet. The most recent one wins.",
+    "options": [
+     "They share a name and a taste for bamboo. Their lines meet at B, further back than D.",
+     "Neighbors on the page are not always closest. Seal and red panda meet at C.",
+     "Size does not count, and the raccoon is just as close.",
+     "Right: the red panda meets both of them at D."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-3",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is the dog more closely related to the giant panda than to the otter?",
+   "stimulus": "taxonomy-reading-trees-s1",
+   "options": [
+    "No, it is equally related to both",
+    "Yes, because dog and giant panda are next to each other",
+    "Yes, because both have a long branch",
+    "No, it is closer to the otter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You could turn the branch at B upside down without changing the tree. Then the otter would be next to the dog.",
+    "options": [
+     "Right: the line of the dog meets both of them at A.",
+     "The order of the tips from top to bottom carries no meaning.",
+     "Branch lengths carry no meaning in this tree.",
+     "Both comparisons lead to the same point, A."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-4",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these sets of animals from the tree is a clade? Select all that apply.",
+   "stimulus": "taxonomy-reading-trees-s1",
+   "options": [
+    "Giant panda and red panda",
+    "Red panda, raccoon and otter",
+    "Dog, giant panda and seal",
+    "Seal, red panda, raccoon and otter"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Cut the tree once below a branch point. What falls off is a clade.",
+    "options": [
+     "Not right: their last common ancestor B also gave rise to seal, raccoon and otter.",
+     "Right: these are all the descendants of D.",
+     "Not right: the ancestor of these three is A, and A has more descendants.",
+     "Right: these are all the descendants of C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-5",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fossil shows a new mammal whose line splits from the others between B and C. Which statement about it follows?",
+   "stimulus": "taxonomy-reading-trees-s1",
+   "options": [
+    "It is an ancestor of seals, raccoons and otters",
+    "It is closer to the seal than to the giant panda",
+    "It is closer to the giant panda than to the otter",
+    "It is the sister of the red panda"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Place the new branch first. Then compare the points where lines meet.",
+    "options": [
+     "A fossil is drawn as a tip on a line of its own. The tree does not make it an ancestor.",
+     "Right: it meets the seal after B, and the giant panda at B.",
+     "Its line meets the panda’s at B and the otter’s at a later point.",
+     "The red panda’s sister group is raccoon and otter, from point D."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-6",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plant is the closest relative of the potato in this table?",
+   "stimulus": "taxonomy-reading-trees-s2",
+   "options": [
+    "Sweet potato",
+    "Tomato",
+    "Chili pepper",
+    "Carrot"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The smaller the group that two species share, the closer they are.",
+    "options": [
+     "It shares the order, but it is in another family. The common name misleads.",
+     "Right: both are in the genus <i>Solanum</i>.",
+     "It is in the same family, but in another genus.",
+     "Both store food underground, but they share no group listed here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-7",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest group that contains potato, chili pepper and sweet potato?",
+   "stimulus": "taxonomy-reading-trees-s2",
+   "options": [
+    "The genus <i>Solanum</i>",
+    "The family Solanaceae",
+    "The order Solanales",
+    "The flowering plants as a whole"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Go up the ranks until everyone is inside.",
+    "options": [
+     "Of the three plants, this genus holds the potato alone.",
+     "The sweet potato is not in it.",
+     "Right: all three are in it, and no smaller group in the table holds all three.",
+     "They hold the three plants, but this is far from the smallest group."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-8",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are correct ways to write the scientific name of the chili pepper? Select all that apply.",
+   "stimulus": "taxonomy-reading-trees-s2",
+   "options": [
+    "<i>Capsicum annuum</i>",
+    "<i>Capsicum Annuum</i>",
+    "<i>C. annuum</i>, after the full name was given once",
+    "<i>annuum</i>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "By hand, underline both words in place of italics.",
+    "options": [
+     "Right: genus with a capital, species without, both in italics.",
+     "Not right: the second word has a small letter.",
+     "Right: the genus may then be shortened.",
+     "Not right: the second word alone names nothing. Other genera use it as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-9",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scientist names a group with S, T and U. What kind of group is it?",
+   "stimulus": "taxonomy-reading-trees-s3",
+   "options": [
+    "Monophyletic",
+    "Paraphyletic",
+    "Polyphyletic",
+    "Not a group, because R is left out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the last common ancestor, then check that every descendant is in.",
+    "options": [
+     "Right: it has ancestor 3 and all descendants of 3.",
+     "Then some descendant of 3 would have to be missing.",
+     "That would need members from separate branches, without their ancestor.",
+     "R does not descend from 3, so it does not belong here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-10",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All species but U have wings. A book puts R, S and T together as “winged field beetles” and leaves U out. What kind of group is this?",
+   "stimulus": "taxonomy-reading-trees-s3",
+   "options": [
+    "Monophyletic",
+    "Paraphyletic",
+    "Polyphyletic",
+    "A pair of sister taxa"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One descendant left out because it looks different: a typical paraphyletic group.",
+    "options": [
+     "U also descends from their last common ancestor, 2, and is missing.",
+     "Right: it has ancestor 2 and most of its descendants, but not U.",
+     "The members do share ancestor 2, which had wings too.",
+     "That term is for two groups. T’s sister is U."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-11",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pairs are sister taxa in this tree? Select all that apply.",
+   "stimulus": "taxonomy-reading-trees-s3",
+   "options": [
+    "P and Q",
+    "R and S",
+    "T and U",
+    "Q and R"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sisters come from one branch point with no other lineage from it.",
+    "options": [
+     "Right: they share ancestor 4 with nobody else.",
+     "Not right: S is closer to T and U.",
+     "Right: they share ancestor 5 with nobody else.",
+     "Not right: they are neighbors on the page, but their lines meet at the root."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-12",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a branch point in a phylogenetic tree stand for?",
+   "options": [
+    "A living species that others came from",
+    "A fossil that was found in rocks of about that age",
+    "The last common ancestor of the lineages that split there",
+    "A cross between two species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read a tree from the root to the tips: lines split, and time passes.",
+    "options": [
+     "Living species are at the tips. None of them is the ancestor of the others.",
+     "Fossils are tips too. The ancestor itself is usually unknown.",
+     "Right: one population became two.",
+     "A cross would join two lines. Here one line splits."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-13",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "“Humans evolved from chimpanzees.” What would a tree-reader say?",
+   "options": [
+    "Right, since chimpanzees are the older species",
+    "Right, since their DNA is so similar",
+    "Wrong, the two are not related",
+    "Wrong, the two share an ancestor that was neither"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tips are cousins. Ancestors are at the branch points.",
+    "options": [
+     "Both are living species with equally long histories.",
+     "Similar DNA means a recent common ancestor, not that one came from the other.",
+     "They are close relatives.",
+     "Right: both lines have changed since they split."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-14",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the ranks in order, from the largest group to the smallest.",
+   "why": {
+    "correct": "Each rank fits inside the one before it."
+   },
+   "specific": {
+    "frame": "Domain, kingdom, phylum, ___, order, ___, genus, ___.",
+    "slots": {
+     "a": {
+      "label": "After phylum",
+      "options": [
+       "class",
+       "family",
+       "species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A family is smaller than an order.",
+       "2": "That is the smallest of these ranks."
+      }
+     },
+     "b": {
+      "label": "After order",
+      "options": [
+       "family",
+       "class",
+       "species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A class holds several orders.",
+       "2": "That comes after the genus."
+      }
+     },
+     "c": {
+      "label": "After genus",
+      "options": [
+       "species",
+       "family",
+       "class"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A family holds several genera.",
+       "2": "That is a much larger group."
+      }
+     }
+    },
+    "model": "Domain, kingdom, phylum, class, order, family, genus, species."
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-15",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Trees usually split in two at each branch point. The number of branch points, root included, is one less than the number of tips. A tree has 24 species. How many branch points does it have?",
+   "why": {
+    "correct": "$24 - 1 = 23$. Check with the beetles: 6 tips and 5 branch points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Pairs of tips are just the outermost branch points. There are more behind them."
+     },
+     {
+      "value": 24,
+      "why": "The first split gives two tips from one point, so there is always one point fewer than tips."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-16",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One book draws a tree with the tips in the order robin, crow, falcon. Robin and crow share a branch point. Another draws falcon, crow, robin, and crow and robin share a branch point. Do the trees disagree?",
+   "options": [
+    "Yes, because the falcon moved from the bottom to the top",
+    "Yes, because the crow is next to the falcon in the second tree",
+    "No, both say that robin and crow are closest",
+    "No, because trees of birds do not differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the splits, not the order of the names.",
+    "options": [
+     "The place on the page has no meaning.",
+     "It is next to it in both drawings, and being next to it means nothing.",
+     "Right: one drawing is the other with its branches turned.",
+     "Trees can disagree. These two do not, because the pattern of splits is the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-17",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions can you draw from a tree without a scale? Select all that apply.",
+   "options": [
+    "Which species changed the most",
+    "How many years ago a split happened",
+    "Which of two splits on one line came first",
+    "Which tip is the most advanced"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The pattern gives an order of splits along each line. Years and amounts need a scale.",
+    "options": [
+     "Not right: that needs branch lengths with a scale.",
+     "Not right: that needs a time axis.",
+     "Right: the one nearer the root is older.",
+     "Not right: no tree shows this. The idea of a ladder has no place in it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-taxonomy-reading-trees-18",
+   "unit": "species-phylogeny",
+   "topic": "taxonomy-reading-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which domain do plants, animals and fungi belong to?",
+   "options": [
+    "Bacteria",
+    "Eukarya",
+    "Archaea",
+    "Each has a domain of its own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The three domains are Bacteria, Archaea and Eukarya.",
+    "options": [
+     "These are prokaryotes with one circular chromosome in most cases.",
+     "Right: their cells have a nucleus.",
+     "These are prokaryotes too, although they are closer to us than bacteria are.",
+     "Plants, animals and fungi are kingdoms inside one domain."
+    ]
+   }
+  }
+ ]
+}
