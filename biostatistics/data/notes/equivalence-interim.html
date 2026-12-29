@@ -1,0 +1,50 @@
+<p>Two questions come up in trials that the usual test cannot answer. "Is the short course <i>as good as</i> the long one?" And: "May we look at the results <i>before</i> the trial is over?" Both have good answers, if you plan them.</p>
+
+<h2>Why a large p-value is no answer</h2>
+<p>The usual null hypothesis says "no difference". You can reject it, or fail to reject it. You can never show that it is true. A tiny trial would nearly always give a large p-value, and then every useless treatment would be "as good as" the best one. So turn the question around: make "clearly worse" the null hypothesis, and try to reject that.</p>
+
+<h2>The margin</h2>
+<p>A <b>noninferiority trial</b> starts by asking how much worse the new treatment may be before people would refuse it. This is the <b>noninferiority margin</b>. It is chosen before the trial by people who know the disease, and it should be smaller than the benefit that the standard treatment has over a placebo. If not, a "noninferior" drug could be no better than nothing.</p>
+<div class="worked">
+<p><b>Worked problem: 5 days or 10?</b> 800 patients with a skin infection get an antibiotic for 5 or for 10 days, by lot. 330 of 400 are cured with 5 days and 336 of 400 with 10 (invented data). The margin is −10 percentage points.</p>
+<p><b>1. Difference, short minus long.</b> $0.825 - 0.840 = -0.015$.</p>
+<p><b>2. Standard error.</b> $\sqrt{\frac{0.825 \times 0.175}{400} + \frac{0.840 \times 0.160}{400}} = 0.0264$.</p>
+<p><b>3. 95% interval.</b> $-0.015 \pm 1.96 \times 0.0264$, or −0.067 to 0.037.</p>
+<p><b>4. Compare with the margin.</b> The worst value that is still plausible, −6.7 points, is above −10. The short course is noninferior.</p>
+<p><b>5. What it does not show.</b> It does not show that the two are equal. With a margin of −5 points, the same data would have left the question open.</p>
+</div>
+<figure id="fig-five" data-fig="equivalence-five-intervals"><figcaption>Five possible results with a margin of −10 points. The second one is the trial above.</figcaption></figure>
+<p>If the outcome is something bad, such as deaths, the signs turn around. Then the <i>upper</i> end must stay below the margin.</p>
+<p>The lower end of a two-sided 95% interval matches a one-sided test with α = 0.025. That is the most common choice. Some fields use 0.05 and a 90% interval, so check which one a paper uses.</p>
+<p><b>Sloppiness helps the claim.</b> If patients in both groups forget their pills, the groups become alike, and alike is what the trial wants to show. So a careful report gives both the intention-to-treat and the per-protocol result, and both should pass.</p>
+
+<h2>Equivalence: a margin on both sides</h2>
+<p>For a copy of a drug, too much is as bad as too little. An <b>equivalence trial</b> has a lower and an upper margin, and the whole interval has to lie between them. This is the same as <b>two one-sided tests</b> (TOST): one rejects "too low", the other rejects "too high". If each is done at 5%, the matching interval is the 90% interval. The FDA usually asks that the 90% interval for the ratio of blood levels, generic to original, lies between 80% and 125%.</p>
+
+<h2>Looking before the end</h2>
+<p>A trial may run for years. If the new drug saves lives, patients in the other group should get it soon. If it harms, the trial should end. So a data monitoring board looks at the results on the way. Each look is an <b>interim analysis</b>.</p>
+<p>From P-hacking and reproducible research you know the danger: each look is another chance for a false alarm. With a cutoff of 0.05 each time and equally spaced looks, the chance of at least one false alarm grows:</p>
+<table class="compare">
+<thead><tr><th>Number of looks</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody>
+<tr><th>Type I error rate</th><td>0.050</td><td>0.083</td><td>0.107</td><td>0.126</td><td>0.142</td></tr>
+</tbody>
+</table>
+<p>A <b>group sequential design</b> repairs this. The number of looks is planned, and each has a stricter cutoff, the <b>stopping boundary</b>. Two classic ones are named after the statisticians who proposed them.</p>
+<figure id="fig-bounds" data-fig="equivalence-stopping-boundaries"><figcaption>Both boundaries keep the total Type I error rate at 0.05 (two-sided) for five equally spaced looks.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: stop or go on?</b> A trial plans two looks, halfway and at the end. The O'Brien-Fleming cutoffs are $z = 2.80$ (p = 0.005) and $z = 1.98$ (p = 0.048). Halfway, the drug leads with $z = 2.31$. At the end, $z = 2.24$.</p>
+<p><b>1. First look.</b> 2.31 is below 2.80. Go on, although p = 0.021 would look "significant" in a study with a single look.</p>
+<p><b>2. Second look.</b> 2.24 is above 1.98. Reject the null hypothesis.</p>
+<p><b>3. The price of the first look.</b> The final cutoff is 1.98 in place of 1.96. That is a small price for the chance to stop early.</p>
+</div>
+<p>Boards also stop for harm, often with a milder cutoff, and for <b>futility</b>, when even a good second half could hardly change the outcome. A trial that stops early for benefit gives a valid test, but its estimate is probably too large, since it was caught at a high point.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling "not significant" noninferior.</b> There has to be a margin.</li>
+<li><b>Choosing the margin after the data.</b> Any result can pass a margin that is wide enough.</li>
+<li><b>Looking at the estimate and not at the interval.</b> The bad end decides.</li>
+<li><b>Reading "noninferior" as "equal" or "better".</b></li>
+<li><b>Stopping at p &lt; 0.05</b> at a look that was not planned.</li>
+</ul>

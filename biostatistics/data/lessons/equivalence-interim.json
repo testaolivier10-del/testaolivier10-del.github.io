@@ -1,0 +1,72 @@
+{
+ "topic": "equivalence-interim",
+ "hook": "A new antibiotic course lasts 5 days in place of 10. Nobody expects it to cure more people. The hope is that it cures nearly as many, with fewer pills. How do you show \"nearly as good\"? Not with a large p-value.",
+ "prereq": [
+  {
+   "q": "A 95% interval for a difference runs from −2 to 9. What do you conclude at α = 0.05?",
+   "options": [
+    "The data are compatible with no difference",
+    "There is no difference",
+    "The difference is 9"
+   ],
+   "correct": 0,
+   "why": "0 lies inside, so you cannot reject it. That does not make it true.",
+   "review": "tests-match-intervals"
+  },
+  {
+   "q": "Why does peeking at p during a study raise the rate of false alarms?",
+   "options": [
+    "Each look is one more chance to cross the cutoff",
+    "The sample gets too large",
+    "The standard error becomes 0"
+   ],
+   "correct": 0,
+   "why": "That is optional stopping.",
+   "review": "p-hacking-reproducibility"
+  }
+ ],
+ "figure": {
+  "figure": "equivalence-five-intervals",
+  "caption": "Compare each interval with the margin first, then with 0."
+ },
+ "chain": [
+  {
+   "cause": "People agree on the largest loss that they would accept",
+   "effect": "the noninferiority margin is fixed before the trial"
+  },
+  {
+   "cause": "The trial gives an interval for the difference",
+   "effect": "you see which losses are still possible"
+  },
+  {
+   "cause": "The whole interval lies on the good side of the margin",
+   "effect": "the new treatment is noninferior"
+  },
+  {
+   "cause": "The interval crosses the margin",
+   "effect": "the question stays open"
+  }
+ ],
+ "ideas": [
+  "Superiority: compare the interval with 0. Noninferiority: compare its bad end with the margin.",
+  "Equivalence needs the whole interval between two margins. Many rules use a 90% interval, which matches two one-sided tests at 5%.",
+  "The margin has to be chosen, with reasons, before the data.",
+  "Looks at a running trial are fine if they are planned and each has a stricter cutoff.",
+  "Pocock: the same cutoff each time. O'Brien-Fleming: very strict at first, close to the usual cutoff at the end."
+ ],
+ "misconception": {
+  "wrong": "The difference was not significant, so the two treatments are equally good.",
+  "right": "\"Not significant\" may just mean that the study was small. To claim \"as good as\", set a margin and show that the interval stays on the right side of it."
+ },
+ "check": [
+  "bst-equivalence-interim-1",
+  "bst-equivalence-interim-2",
+  "bst-equivalence-interim-4",
+  "bst-equivalence-interim-7",
+  "bst-equivalence-interim-10",
+  "bst-equivalence-interim-13",
+  "bst-equivalence-interim-16",
+  "bst-equivalence-interim-17"
+ ],
+ "summary": "To show that a treatment is not much worse, fix a margin in advance and check that the confidence interval stays on the good side of it. For equivalence there is a margin on both sides. To look at a trial before its end without breaking α, plan the looks and use a stopping boundary. Trials stopped early for benefit tend to overstate it."
+}
