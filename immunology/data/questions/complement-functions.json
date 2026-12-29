@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "complement-functions-s1": {
+   "kind": "quantitative",
+   "title": "Which signal pulls neutrophils?",
+   "text": "Neutrophils sit above a filter with fine holes. The fluid below is changed, and after an hour the lab counts the cells that have crawled through.",
+   "invented": true,
+   "table": {
+    "caption": "Neutrophils that crossed the filter (invented data for practice)",
+    "cols": [
+     "Fluid below",
+     "Fluid above",
+     "Cells that crossed"
+    ],
+    "rows": [
+     [
+      "salt solution",
+      "salt solution",
+      "40"
+     ],
+     [
+      "serum",
+      "salt solution",
+      "45"
+     ],
+     [
+      "serum with yeast",
+      "salt solution",
+      "620"
+     ],
+     [
+      "serum without C5, with yeast",
+      "salt solution",
+      "90"
+     ],
+     [
+      "pure C5a",
+      "salt solution",
+      "700"
+     ],
+     [
+      "pure C5a",
+      "pure C5a",
+      "60"
+     ]
+    ]
+   }
+  },
+  "complement-functions-s2": {
+   "kind": "quantitative",
+   "title": "Building a hole, part by part",
+   "text": "C5b is made on tiny membrane bubbles filled with dye. Proteins are then added one after another. The lab measures how much of the complex holds on to the membrane and how much dye leaks out.",
+   "invented": true,
+   "table": {
+    "caption": "Assembly of the membrane attack complex (invented data for practice)",
+    "cols": [
+     "Proteins present",
+     "Holding on to the membrane (%)",
+     "Dye leaked in 10 minutes (%)"
+    ],
+    "rows": [
+     [
+      "C5b, C6",
+      "4",
+      "0"
+     ],
+     [
+      "C5b, C6, C7",
+      "90",
+      "1"
+     ],
+     [
+      "C5b, C6, C7, C8",
+      "92",
+      "9"
+     ],
+     [
+      "C5b, C6, C7, C8, C9",
+      "94",
+      "96"
+     ]
+    ]
+   }
+  },
+  "complement-functions-s3": {
+   "kind": "quantitative",
+   "title": "Red blood cells as a shuttle",
+   "text": "Antibodies and the antigens they hold form clusters in the blood. Complement puts C3b and C4b on them, and red blood cells carry a receptor for these, CR1. The lab follows labeled clusters in three people.",
+   "invented": true,
+   "table": {
+    "caption": "Clearing immune complexes (invented data for practice)",
+    "cols": [
+     "Person",
+     "Clusters on red blood cells at 5 min (%)",
+     "Clusters still loose in plasma at 30 min (%)"
+    ],
+    "rows": [
+     [
+      "healthy",
+      "78",
+      "6"
+     ],
+     [
+      "very low C4",
+      "14",
+      "48"
+     ],
+     [
+      "few CR1 on red blood cells",
+      "20",
+      "41"
+     ]
+    ]
+   }
+  },
+  "complement-functions-s4": {
+   "kind": "quantitative",
+   "title": "Sticking is not eating",
+   "text": "Macrophages from a mouse are mixed with yeast cells that carry C3b, IgG or both. Some macrophages first get C5a. The lab counts yeast cells stuck to each macrophage and yeast cells inside it.",
+   "invented": true,
+   "table": {
+    "caption": "Yeast cells per macrophage (invented data for practice)",
+    "cols": [
+     "Coat on the yeast",
+     "Macrophage",
+     "Stuck to it",
+     "Inside it"
+    ],
+    "rows": [
+     [
+      "none",
+      "resting",
+      "0.5",
+      "0.2"
+     ],
+     [
+      "C3b",
+      "resting",
+      "9.0",
+      "0.7"
+     ],
+     [
+      "C3b",
+      "with C5a",
+      "9.4",
+      "7.9"
+     ],
+     [
+      "C3b and IgG",
+      "resting",
+      "12.0",
+      "10.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-complement-functions-1",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which piece of complement is the main opsonin?",
+   "options": [
+    "C5b",
+    "C3b",
+    "C3a",
+    "C5a"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The large piece of C3 sticks and serves as a handle.",
+    "options": [
+     "It starts the pore. It is not a handle for phagocytes.",
+     "Right: it is fixed to the microbe, and phagocytes have receptors for it.",
+     "It floats away and acts as an alarm.",
+     "It floats away and attracts neutrophils."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-2",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does yeast raise the crossing when it is added to serum?",
+   "stimulus": "complement-functions-s1",
+   "why": {
+    "correct": "$\\frac{620}{45} = 13.8$ times. Yeast starts complement, and complement makes the signal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      620,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        620,
+        40
+       ]
+      },
+      "why": "Compare with serum alone. The first row has no serum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-3",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rows together show that the signal in serum is C5a?",
+   "stimulus": "complement-functions-s1",
+   "options": [
+    "Strong with yeast in serum, and weak with salt solution",
+    "Weak without C5, and strong with pure C5a",
+    "Weak with salt solution, and weak with serum alone",
+    "Weak with serum alone, and weak with C5a on both sides"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove it and the effect goes. Add it alone and the effect returns. Together the two make a strong case.",
+    "options": [
+     "That shows that something made by yeast in serum attracts cells, but not what it is.",
+     "Right: taking C5 away removes most of the effect, and C5a alone brings it back.",
+     "These are controls. They show that serum needs a trigger.",
+     "Neither row shows an effect of C5a that attracts."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-4",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With C5a above and below the filter, few cells cross. What does this show?",
+   "stimulus": "complement-functions-s1",
+   "options": [
+    "The cells need yeast as well as C5a to move",
+    "The cells follow a gradient of C5a",
+    "The cells are killed by a large amount of C5a",
+    "The cells use up the C5a before they can move"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is chemotaxis: movement up a gradient.",
+    "options": [
+     "With pure C5a below, 700 cells crossed and no yeast was there.",
+     "Right: with the same amount on both sides there is no direction to follow.",
+     "Then few would cross with C5a below either.",
+     "C5a is there on both sides in the same amount. The lost thing is the gradient."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-5",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein lets the complex take hold of the membrane?",
+   "stimulus": "complement-functions-s2",
+   "options": [
+    "C7",
+    "C9",
+    "C8",
+    "C6"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read down the first data column and look for the jump.",
+    "options": [
+     "Right: holding on jumps from 4% to 90% when it is added.",
+     "C9 raises the leak, not the hold.",
+     "The complex already holds on before C8 comes.",
+     "With C5b and C6 the complex is still loose."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-6",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the job of C9?",
+   "stimulus": "complement-functions-s2",
+   "options": [
+    "It seals the small leak caused by C8",
+    "It cuts C5 to start the whole chain",
+    "It forms the wall of an open pore",
+    "It brings the complex to the membrane first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About 18 copies of C9 join into a ring around a channel some 11 nm wide.",
+    "options": [
+     "The leak becomes far larger.",
+     "C5b is present in the first row, without C9.",
+     "Right: with it the leak rises from 9% to 96%.",
+     "90% is already there with C7."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-7",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If each pore uses 18 molecules of C9, how many pores can 4.5 × 10<sup>5</sup> molecules of C9 form at most?",
+   "stimulus": "complement-functions-s2",
+   "why": {
+    "correct": "$\\frac{4.5 \\times 10^5}{18} = 25{,}000$ pores."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      450000.0,
+      18
+     ]
+    },
+    "prob": false,
+    "rel": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        450000.0,
+        18
+       ]
+      },
+      "why": "Each pore uses up 18, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-8",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The test is repeated with whole bacteria. <i>E. coli</i> dies, but <i>Staphylococcus aureus</i>, which is gram-positive, does not. C3b covers both. Why?",
+   "stimulus": "complement-functions-s2",
+   "options": [
+    "Its surface is too smooth for pieces of C3 to bind",
+    "Its membrane is made of protein instead of lipid",
+    "Its cells have no membrane that a pore could open",
+    "Its thick wall keeps the pore from its membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Against gram-positive bacteria the coat of C3b and the phagocytes that see it matter most.",
+    "options": [
+     "C3b covers both, so C3 does bind.",
+     "Bacterial membranes are lipid bilayers.",
+     "All cells have a membrane.",
+     "Right: gram-positive bacteria have many layers of peptidoglycan outside the membrane."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-9",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the clusters on red blood cells in the healthy person?",
+   "stimulus": "complement-functions-s3",
+   "options": [
+    "The kidneys filter the red blood cells out of the blood",
+    "The red blood cells take them in and digest them",
+    "The clusters punch holes, and the red blood cells burst",
+    "Macrophages of the liver and spleen take them off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The red blood cell is a carrier, not a killer.",
+    "options": [
+     "Healthy kidneys keep blood cells in the blood.",
+     "Red blood cells do not swallow or digest particles.",
+     "Red blood cells protect themselves well from complement. The next topic shows how.",
+     "Right: the red blood cells deliver them and travel on."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-10",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do low C4 and few CR1 give almost the same result?",
+   "stimulus": "complement-functions-s3",
+   "options": [
+    "One makes the clusters larger and the other smaller",
+    "Both remove the red blood cells from the circulation",
+    "Both remove the antibodies that hold the clusters",
+    "One removes a label, the other its reader"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A tag and its receptor work as a pair. Losing either breaks the same step.",
+    "options": [
+     "Size was not measured, and neither change is described that way.",
+     "The table shows some clusters on red blood cells in each person.",
+     "The clusters formed in all three people.",
+     "Right: C4b and C3b mark the cluster, and CR1 binds the mark."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-11",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the danger if loose clusters stay in the blood for a long time?",
+   "stimulus": "complement-functions-s3",
+   "options": [
+    "They switch off complement for the rest of life",
+    "They settle in small vessels and cause inflammation",
+    "They turn into bacteria and cause an infection",
+    "They block the making of new antibodies in marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why some people who lack C4 or C2 develop lupus, a disease with many immune complexes.",
+    "options": [
+     "Clusters start complement. They do not end it.",
+     "Right: the filters of the kidney are a common place.",
+     "Clusters are proteins and cannot become cells.",
+     "The harm comes from where they settle."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-12",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Count both columns for the row with C3b and C5a. What percentage of these yeast cells is inside?",
+   "stimulus": "complement-functions-s4",
+   "why": {
+    "correct": "There are $9.4 + 7.9 = 17.3$ yeast cells per macrophage, and $\\frac{7.9}{17.3} = 46\\%$ are inside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7.9,
+      {
+       "fn": "add",
+       "args": [
+        9.4,
+        7.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7.9,
+        9.4
+       ]
+      },
+      "why": "Divide by all the yeast cells, stuck and inside, not by those that are stuck."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-13",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows with C3b alone show?",
+   "stimulus": "complement-functions-s4",
+   "options": [
+    "C3b gives a grip, and C5a gives the signal to swallow",
+    "C3b gives the signal, and C5a gives the yeast its coat",
+    "C3b and C5a both raise the number of stuck cells a lot",
+    "C3b has no effect unless the yeast also carries IgG"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two products of the same cascade work together: a handle and an alarm.",
+    "options": [
+     "Right: sticking is alike, 9.0 and 9.4, and uptake rises from 0.7 to 7.9.",
+     "C5a does not coat. Sticking hardly changed when it was added.",
+     "The stuck cells differ by 0.4 only.",
+     "C3b raised sticking from 0.5 to 9.0 without IgG."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-14",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you predict for yeast with C3b and IgG if the macrophages have no receptors for C3b?",
+   "stimulus": "complement-functions-s4",
+   "options": [
+    "Uptake stops, since C3b is the one handle there is",
+    "Uptake continues, but less yeast sticks and is eaten",
+    "Uptake is unchanged, since C3b plays no part in it",
+    "Uptake doubles, since the two coats compete for room"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two coats are better than one. Each has its own receptor.",
+    "options": [
+     "IgG is a handle of its own.",
+     "Right: IgG still offers a handle and a signal, without the help of C3b.",
+     "C3b clearly adds sticking.",
+     "With both coats the uptake was the highest in the table."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-15",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are effects of C5a? Select all that apply.",
+   "options": [
+    "C3 is cut into its two pieces",
+    "A pore opens in the membrane of a bacterium",
+    "Neutrophils crawl toward the place where it is made",
+    "A bacterium gets a coat that phagocytes can hold",
+    "Small vessels become leaky, partly through histamine from mast cells"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Small pieces are messages. Large pieces are building parts.",
+    "options": [
+     "A C3 convertase does that.",
+     "That starts with C5b, the other piece.",
+     "It is one of the strongest attractants known for neutrophils.",
+     "That is the work of C3b. C5a floats away.",
+     "That is why it is called an anaphylatoxin."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-16",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person makes no C3 at all. Which step of complement can still take place on a bacterium with bound IgM? Select all that apply.",
+   "options": [
+    "Building of the pore",
+    "Cutting of C4 by active C1",
+    "Coating with C3b",
+    "Release of C5a"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Losing C3 stops the coat, the alarm and the pore together.",
+    "options": [
+     "Without a C5 convertase there is no C5b to start it.",
+     "C1, C4 and C2 come before C3 in the classical pathway.",
+     "C3b is a piece of C3.",
+     "A C5 convertase needs C3b, so C5 is not cut."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-17",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In mice, 500 µg of a pure protein is needed for a good antibody response. Linked to three copies of C3d, the protein works at a dose 10,000 times smaller. What is that dose in nanograms (ng)?",
+   "why": {
+    "correct": "$\\frac{500}{10{,}000} = 0.050$ µg, and 1 µg is 1,000 ng, so 50 ng. C3d binds CR2 on the B cell and strengthens the signal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        500,
+        10000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ng",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is the dose in µg. Multiply by 1,000 to get ng."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-functions-18",
+   "unit": "antibodies-complement",
+   "topic": "complement-functions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each piece to its main job.",
+   "why": {
+    "correct": "Mark, call, pierce."
+   },
+   "specific": {
+    "frame": "C3b ___. C5a ___. C5b ___.",
+    "slots": {
+     "a": {
+      "label": "C3b",
+      "options": [
+       "marks the target for phagocytes",
+       "attracts neutrophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is C5a. C3b is fixed to the target."
+      }
+     },
+     "b": {
+      "label": "C5a",
+      "options": [
+       "attracts neutrophils",
+       "forms the base of a pore"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is C5b, the large piece."
+      }
+     },
+     "c": {
+      "label": "C5b",
+      "options": [
+       "forms the base of a pore",
+       "activates mast cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "C3a and C5a do that. They are the small pieces."
+      }
+     }
+    },
+    "model": "C3b marks the target for phagocytes. C5a attracts neutrophils. C5b forms the base of a pore."
+   }
+  }
+ ]
+}
