@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "clinical-trials-ethics-s1": {
+   "kind": "quantitative",
+   "title": "Walking after a broken hip",
+   "text": "400 people recovering from a broken hip are assigned by lot. 200 are offered a walking program, and 200 get the usual care. In the program group, 50 people soon stop walking. The table counts those who fell within a year.",
+   "invented": true,
+   "table": {
+    "caption": "Falls in one year (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Fell within a year"
+    ],
+    "rows": [
+     [
+      "Program, kept walking",
+      "150",
+      "24"
+     ],
+     [
+      "Program, stopped walking",
+      "50",
+      "20"
+     ],
+     [
+      "Usual care",
+      "200",
+      "60"
+     ]
+    ]
+   }
+  },
+  "clinical-trials-ethics-s2": {
+   "kind": "quantitative",
+   "title": "Drugs that calmed the heartbeat",
+   "text": "After a heart attack, extra heartbeats are a warning sign. In the 1980s, many patients got drugs that suppressed them. The Cardiac Arrhythmia Suppression Trial let chance decide between two such drugs and a placebo. Its patients were followed for 10 months on average.",
+   "source": "Echt and others, New England Journal of Medicine 324, 1991, pages 781 to 788",
+   "table": {
+    "caption": "Deaths in the trial",
+    "cols": [
+     "Group",
+     "Patients",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "Drug (encainide or flecainide)",
+      "755",
+      "63"
+     ],
+     [
+      "Placebo",
+      "743",
+      "26"
+     ]
+    ]
+   }
+  },
+  "clinical-trials-ethics-s3": {
+   "kind": "quantitative",
+   "title": "From the lab to the pharmacy",
+   "text": "The table gives round figures from the U.S. Food and Drug Administration (FDA) for the steps in testing a new drug on people.",
+   "source": "FDA, The Drug Development Process, Step 3: Clinical Research, read December 2026",
+   "table": {
+    "caption": "Phases of clinical trials",
+    "cols": [
+     "Phase",
+     "People",
+     "Main question",
+     "Share of drugs that move on"
+    ],
+    "rows": [
+     [
+      "1",
+      "20 to 100",
+      "Is it safe? What dose?",
+      "about 70%"
+     ],
+     [
+      "2",
+      "up to several hundred",
+      "Does it seem to work? Side effects?",
+      "about 33%"
+     ],
+     [
+      "3",
+      "300 to 3,000",
+      "Does it work? Is it safe in many people?",
+      "25 to 30%"
+     ],
+     [
+      "4",
+      "several thousand",
+      "What shows up once it is in use?",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-clinical-trials-ethics-1",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"intention-to-treat\" mean?",
+   "options": [
+    "Just the people who took each dose are counted",
+    "Patients choose the treatment that they intend to take",
+    "People are compared in the groups that chance gave them",
+    "Doctors plan to treat each patient once the trial is over"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Once assigned, always counted in that group.",
+    "options": [
+     "That is a per-protocol comparison.",
+     "Chance assigns the treatment.",
+     "Right: also those who stopped the treatment or never began it.",
+     "That may be kind, but it is not what the word means."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-2",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion fell in the program group, by intention-to-treat?",
+   "stimulus": "clinical-trials-ethics-s1",
+   "why": {
+    "correct": "All 200 people assigned to the program count: $\\frac{24 + 20}{200} = 0.22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        24,
+        20
+       ]
+      },
+      200
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        150
+       ]
+      },
+      "why": "That leaves out the 50 people who stopped. They were assigned to the program too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            24,
+            150
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            20,
+            50
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You averaged two proportions of groups of different size. Add the counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-3",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the offer of the program lower the share who fell? Write the setup, then give the number.",
+   "stimulus": "clinical-trials-ethics-s1",
+   "why": {
+    "correct": "$\\frac{60}{200} = 30$ percent and $\\frac{44}{200} = 22$ percent, so 8 points."
+   },
+   "setup": {
+    "answer": "(60/200 - (24 + 20)/200) * 100",
+    "mistakes": [
+     {
+      "expr": "(60/200 - 24/150) * 100",
+      "why": "You dropped the people who stopped walking. That compares a picked group with a whole one."
+     },
+     {
+      "expr": "(60/200 - 44/200) / (60/200) * 100",
+      "why": "That is the drop as a percent of 30. Percentage points are a plain difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           60,
+           200
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           44,
+           200
+          ]
+         }
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-4",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Counting just those who kept walking, 16% fell. Why does this make the program look better than it is?",
+   "stimulus": "clinical-trials-ethics-s1",
+   "options": [
+    "150 people are fewer than 200",
+    "The frail people had left that group",
+    "Walking was counted for a whole year",
+    "Those who walked knew that they walked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random assignment made two groups that were alike. Dropping people afterward, for a reason linked to falling, undoes it.",
+    "options": [
+     "A proportion takes care of the number of people.",
+     "Right: 40% of those who stopped fell. Weak people stop walking, and weak people fall.",
+     "Falls were counted for a year in each group.",
+     "That is true, but it is not what separates 16% from 22%."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-5",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What question does the figure of 22% answer?",
+   "stimulus": "clinical-trials-ethics-s1",
+   "options": [
+    "How often people fall who walk each day",
+    "How often people fall who do not walk",
+    "How well walking works in the lab",
+    "What happens if we offer the program"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is what a hospital needs to know before it pays for a program.",
+    "options": [
+     "That is closer to the 16%, and even that is confounded.",
+     "No row of the table shows that fairly.",
+     "The trial took place in daily life, with people who quit.",
+     "Right: some will take it up and some will not, as in real life."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-6",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients on a drug died?",
+   "stimulus": "clinical-trials-ethics-s2",
+   "why": {
+    "correct": "$\\frac{63}{755} \\times 100 = 8.3$ percent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        63,
+        755
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          26,
+          743
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the figure for placebo."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          63,
+          89
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the share of all deaths. Divide by the 755 patients on a drug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-7",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many more deaths were there per 100 patients on a drug than per 100 on placebo?",
+   "stimulus": "clinical-trials-ethics-s2",
+   "why": {
+    "correct": "$8.34 - 3.50 = 4.8$ deaths per 100 patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          63,
+          755
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          26,
+          743
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        63,
+        26
+       ]
+      },
+      "why": "That is the difference in counts. Work out each figure per 100 patients first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-8",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drugs did reduce the extra heartbeats. What is the lesson?",
+   "stimulus": "clinical-trials-ethics-s2",
+   "options": [
+    "A better surrogate outcome need not mean longer life",
+    "Extra heartbeats after a heart attack are harmless",
+    "The trial had too few patients to be trusted",
+    "Placebos protect patients from heart attacks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what was measured, and whether it is what patients care about.",
+    "options": [
+     "Right: heartbeats were easy to count. What mattered to patients was staying alive.",
+     "They are a warning sign. Suppressing them with these drugs was the problem.",
+     "A gap of 63 against 26 deaths is hard to blame on luck.",
+     "The placebo group did better since it was spared the drugs."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-9",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drugs were already in wide use. Some doctors said that giving a placebo was wrong. What made the trial fair to its patients?",
+   "stimulus": "clinical-trials-ethics-s2",
+   "options": [
+    "Patients on placebo were paid for the risk they took",
+    "Most of the doctors were sure that the drugs worked",
+    "No one had shown that the drugs saved lives",
+    "The drugs were cheap enough to give to all the patients"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Being used widely is not the same as being shown to work. The trial was stopped early for these drugs when the deaths came to light.",
+    "options": [
+     "Payment does not make an unfair trial fair.",
+     "If that had been known, a placebo would have been hard to defend.",
+     "Right: there was real doubt, called equipoise, although many people felt sure.",
+     "The price says nothing about who is harmed."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-10",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 1,000 drugs that enter phase 1, about how many reach phase 3?",
+   "stimulus": "clinical-trials-ethics-s3",
+   "why": {
+    "correct": "70% pass phase 1, which leaves 700. Of those, 33% pass phase 2: $0.33 \\times 700 = 231$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.7
+       ]
+      },
+      0.33
+     ]
+    },
+    "prob": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "Those reach phase 2. A third of them go on to phase 3."
+     },
+     {
+      "value": 330,
+      "why": "You took 33% of the first 1,000. Phase 2 starts with 700."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-11",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug causes a liver problem in 1 of 5,000 users. How many cases would you expect in a phase 3 trial with 3,000 people on the drug?",
+   "stimulus": "clinical-trials-ethics-s3",
+   "why": {
+    "correct": "$\\frac{3000}{5000} = 0.6$ cases. Most likely the trial sees none or one, and no one can tell that the drug did it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "cases",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        3000
+       ]
+      },
+      "why": "You divided the wrong way around. Take one case for each 5,000 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-12",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the reason for phase 4?",
+   "stimulus": "clinical-trials-ethics-s3",
+   "options": [
+    "To find the right dose",
+    "To find rare or late side effects",
+    "To compare the drug with a placebo",
+    "To get permission to sell the drug"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Approval is not the end of testing. Some drugs are withdrawn years later.",
+    "options": [
+     "That is done early, in phases 1 to 2.",
+     "Right: they show up when many thousands of people use a drug for years.",
+     "That is the core of phase 3.",
+     "Permission comes after phase 3. Phase 4 follows it."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-13",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these belong to informed consent? Select all that apply.",
+   "options": [
+    "A promise that the treatment will help",
+    "A clear account of the risks",
+    "The right to leave at any time without a penalty",
+    "A signature from the family in place of an adult patient"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Consent is a talk and not just a form. The person has to understand it and be free to say no.",
+    "options": [
+     "No one can promise that. If it were known, the trial would not be needed.",
+     "Right: people decide for themselves, so they need to know what could go wrong.",
+     "Right: consent can be taken back.",
+     "An adult who is able to decide does so in person."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-14",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 1932 to 1972, the United States Public Health Service watched 399 Black men with syphilis in Tuskegee, Alabama. They were not told their diagnosis, and penicillin was not offered when it became the standard treatment in the 1940s. Which duty was broken?",
+   "options": [
+    "Just the duty to keep careful records",
+    "Just the duty to compare with a control group",
+    "Just the duty to have enough people in the study",
+    "Respect, protection from harm and fairness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The study ended after a public outcry in 1972. A law in 1974 made review boards a requirement, and the Belmont Report of 1979 named three principles: respect for persons, beneficence and justice.",
+    "options": [
+     "Records were kept. That is not what was wrong.",
+     "201 men without syphilis were watched as well. A control group does not make a study right.",
+     "No number of people would have made this right.",
+     "Right: the men were deceived, denied a cure and chosen because they had little power."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-15",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Halfway through a trial, the independent board sees far fewer deaths with the new drug. Why does the board look, and not the doctors who treat the patients?",
+   "options": [
+    "The doctors stay blinded, and the board can still act",
+    "The doctors do not have the time to look at the data",
+    "The board owns the drug and has a right to know",
+    "The board can then add more people to the better group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rules for stopping are written down before the trial begins, so that a lucky streak does not end it.",
+    "options": [
+     "Right: early numbers would change how doctors treat and whom they enroll.",
+     "Time is not the reason. Bias is.",
+     "The board is independent. It has no share in the drug.",
+     "Changing the lots to favor one group is not its job. It can advise stopping the trial."
+    ]
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-16",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial of a new asthma inhaler is about to begin. Complete the plan.",
+   "why": {
+    "correct": "Registering a trial in public also makes it harder to hide a result that disappoints."
+   },
+   "specific": {
+    "frame": "Before the first patient, the trial is ___ and the main outcome is ___. If a good inhaler already exists, the control group should get ___.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "approved by a review board and registered",
+       "tested on the friends of the researchers",
+       "announced as a success"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be neither fair nor allowed.",
+       "2": "No one knows the result yet."
+      }
+     },
+     "b": {
+      "label": "Main outcome",
+      "options": [
+       "written down",
+       "left open"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The team could then pick whichever outcome looks best."
+      }
+     },
+     "c": {
+      "label": "Control group",
+      "options": [
+       "that inhaler",
+       "nothing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People with asthma would go without a treatment that is known to work."
+      }
+     }
+    },
+    "model": "Before the first patient, the trial is approved by a review board and registered, and the main outcome is written down. If a good inhaler already exists, the control group should get that inhaler."
+   }
+  },
+  {
+   "id": "bst-clinical-trials-ethics-17",
+   "unit": "study-design",
+   "topic": "clinical-trials-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The \"three Rs\" guide research on animals. What are they?",
+   "options": [
+    "Record, repeat and report",
+    "Respect, risk and reward",
+    "Replace, reduce and refine",
+    "Randomize, replicate and restrict"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good statistics serve the second R: a study too small to answer its question wastes the animals, and one that is too large uses more than it needs.",
+    "options": [
+     "Those are good habits, but not the three Rs.",
+     "Those are close to ideas about human research.",
+     "Right: use other methods if possible, as few animals as will do, and the least painful way.",
+     "Randomizing and replicating are parts of good design."
+    ]
+   }
+  }
+ ]
+}

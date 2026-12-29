@@ -1,0 +1,71 @@
+{
+ "topic": "clinical-trials-ethics",
+ "hook": "In the 1980s, many heart patients took drugs that calmed an irregular heartbeat. The drugs did what they were meant to do. Then a trial let chance decide, and more people died with them than without.",
+ "prereq": [
+  {
+   "q": "What does a double-blind study keep from patients and assessors?",
+   "options": [
+    "Who got which treatment",
+    "That there is a study",
+    "What the risks are"
+   ],
+   "correct": 0,
+   "why": "Blinding hides the assignment. It never hides the risks.",
+   "review": "controls-blinding"
+  },
+  {
+   "q": "Why let chance decide who gets the new drug?",
+   "options": [
+    "So that no other difference lines up with the drug",
+    "So that the patients represent the population",
+    "So that fewer patients are needed"
+   ],
+   "correct": 0,
+   "why": "That is random assignment. It is the core of a clinical trial.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "trial-flow-hip",
+  "caption": "Follow the people who stopped walking. They stay in the group that chance gave them."
+ },
+ "chain": [
+  {
+   "cause": "Chance forms two groups that are alike",
+   "effect": "a later gap can be blamed on the treatment"
+  },
+  {
+   "cause": "Some people stop the treatment",
+   "effect": "those who stop often differ from those who go on"
+  },
+  {
+   "cause": "The analysis drops them",
+   "effect": "the groups are no longer alike"
+  },
+  {
+   "cause": "The analysis counts all as assigned",
+   "effect": "the comparison stays fair and shows what the offer does"
+  }
+ ],
+ "ideas": [
+  "A <b>randomized controlled trial</b> has random assignment, a control group and, if possible, blinding.",
+  "<b>Phases:</b> 1 safety and dose, 2 first signs of benefit, 3 a large comparison, 4 after approval.",
+  "<b>Intention-to-treat:</b> count people in the group they were assigned to.",
+  "Ethics: <b>informed consent</b>, review before the start, real doubt about which is better, and a fair choice of people."
+ ],
+ "misconception": {
+  "wrong": "People who never took the drug should be left out, since they cannot show what it does.",
+  "right": "Leaving them out breaks the random groups. Those who quit often differ in just the thing you measure."
+ },
+ "check": [
+  "bst-clinical-trials-ethics-1",
+  "bst-clinical-trials-ethics-2",
+  "bst-clinical-trials-ethics-3",
+  "bst-clinical-trials-ethics-4",
+  "bst-clinical-trials-ethics-6",
+  "bst-clinical-trials-ethics-8",
+  "bst-clinical-trials-ethics-13",
+  "bst-clinical-trials-ethics-14"
+ ],
+ "summary": "A randomized controlled trial lets chance assign patients to a treatment or a control group. Drugs pass through phases with more and more people. Intention-to-treat counts everyone in the group they were assigned to, which keeps the comparison fair. Measure what matters to patients, since surrogate outcomes can mislead. Trials need review, informed consent, real doubt about which treatment is better, and people who watch the results as they come in."
+}
