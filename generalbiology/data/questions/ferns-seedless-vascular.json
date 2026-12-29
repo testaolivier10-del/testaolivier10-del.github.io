@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "ferns-seedless-vascular-s1": {
+   "kind": "quantitative",
+   "title": "How many spores?",
+   "text": "A student looks at one leaf of a wood fern. It has 60 leaflets with sori. There are 8 sori on each leaflet and 25 sporangia in each sorus. Every sporangium holds 64 spores. The leaf cells have 82 chromosomes.",
+   "invented": true,
+   "table": {
+    "caption": "One fern leaf (invented data for practice)",
+    "cols": [
+     "Part",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Leaflets with sori",
+      "60"
+     ],
+     [
+      "Sori on each leaflet",
+      "8"
+     ],
+     [
+      "Sporangia in each sorus",
+      "25"
+     ],
+     [
+      "Spores in each sporangium",
+      "64"
+     ]
+    ]
+   }
+  },
+  "ferns-seedless-vascular-s2": {
+   "kind": "quantitative",
+   "title": "Water for the next generation",
+   "text": "A grower sows fern spores on two trays of the same soil. Both trays stay moist from below and form about 300 heart-shaped gametophytes. One tray is also misted from above each evening, so that water stands on the tiny plants. After three months the young sporophytes are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Ferns after three months (invented data for practice)",
+    "cols": [
+     "Tray",
+     "Gametophytes",
+     "Young sporophytes"
+    ],
+    "rows": [
+     [
+      "Moist soil, no mist",
+      "300",
+      "12"
+     ],
+     [
+      "Moist soil and mist",
+      "300",
+      "186"
+     ]
+    ]
+   }
+  },
+  "ferns-seedless-vascular-s3": {
+   "kind": "quantitative",
+   "title": "Five plants without seeds",
+   "text": "A park guide lists five plants found along a stream.",
+   "invented": true,
+   "table": {
+    "caption": "Field notes (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Stem",
+     "Leaves",
+     "Where spores are made"
+    ],
+    "rows": [
+     [
+      "P",
+      "Creeping, 10 cm tall",
+      "Tiny, one vein each",
+      "Small cones at the tips"
+     ],
+     [
+      "Q",
+      "Hollow, ridged, with joints",
+      "Small scales in rings",
+      "A cone at the tip"
+     ],
+     [
+      "R",
+      "Under the ground",
+      "Large, with branched veins",
+      "Brown dots under the leaves"
+     ],
+     [
+      "S",
+      "Leafy, 3 cm, no tubes",
+      "One cell thick",
+      "A capsule on a stalk"
+     ],
+     [
+      "T",
+      "Forked green stems, no roots",
+      "Tiny bumps",
+      "Yellow balls on the stem"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-ferns-seedless-vascular-1",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does xylem carry?",
+   "options": [
+    "Sugar from the leaves to the roots",
+    "Sperm from the antheridium to the egg",
+    "Spores from the sporangium to the air",
+    "Water and minerals from the roots"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two tissues, two loads: xylem for water and minerals, phloem for sugar.",
+    "options": [
+     "That is the work of phloem.",
+     "Sperm swim outside the plant, in a film of water.",
+     "Spores are flung or blown out. They do not travel in tubes.",
+     "Right: its cells are dead when they work, and lignin keeps them open."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-2",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which plant group is NOT a close relative of the ferns, in spite of its common name?",
+   "options": [
+    "Club mosses",
+    "Water ferns",
+    "Whisk ferns and horsetails",
+    "Tree ferns"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Common names mislead. A club moss is not a moss, and it is not a fern.",
+    "options": [
+     "Right: they are lycophytes, on a branch that split off before ferns and seed plants parted.",
+     "They are true ferns that float or root in water.",
+     "DNA puts these simple stems among the monilophytes.",
+     "They are ferns with tall trunks."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-3",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many sporangia are on the whole leaf?",
+   "stimulus": "ferns-seedless-vascular-s1",
+   "why": {
+    "correct": "$60 \\times 8 \\times 25 = 12000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 480,
+      "why": "That is the number of sori. Each holds 25 sporangia."
+     },
+     {
+      "value": 200,
+      "why": "That is for one leaflet. There are 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-4",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many spores can the leaf release?",
+   "stimulus": "ferns-seedless-vascular-s1",
+   "why": {
+    "correct": "$12000 \\times 64 = 768000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12000,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "value": 30720,
+      "why": "You multiplied sori by spores. Use the sporangia, 25 for each sorus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-5",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells went through meiosis in one sporangium?",
+   "stimulus": "ferns-seedless-vascular-s1",
+   "why": {
+    "correct": "Each cell that goes through meiosis gives four spores: $\\frac{64}{4} = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "Meiosis gives four cells, not two."
+     },
+     {
+      "value": 64,
+      "why": "Four spores come from each cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-6",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes are in each cell of the tiny heart-shaped plant that grows from one spore?",
+   "stimulus": "ferns-seedless-vascular-s1",
+   "why": {
+    "correct": "The leaf is sporophyte, 2<i>n</i> = 82. The spore and what grows from it are haploid: $\\frac{82}{2} = 41$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      82,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 82,
+      "why": "That is the leaf. Spores come from meiosis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-7",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the gametophytes on the misted tray carry a young sporophyte? Assume one for each.",
+   "stimulus": "ferns-seedless-vascular-s2",
+   "why": {
+    "correct": "$\\frac{186}{300} = 62\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        186,
+        300
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          186,
+          198
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide by the gametophytes on the tray, 300, not by all the sporophytes."
+     },
+     {
+      "value": 186,
+      "why": "That is the count. Divide it by 300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-8",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the mist make such a difference?",
+   "stimulus": "ferns-seedless-vascular-s2",
+   "options": [
+    "Gametophytes with no mist dried up and died",
+    "Sperm need surface water to swim to an egg",
+    "Spores do not open unless mist falls on them",
+    "Mist carries sugar that feeds the young sporophytes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ferns have roots and tubes, yet this step still ties them to wet places.",
+    "options": [
+     "Both trays had moist soil and formed the same number of gametophytes.",
+     "Right: the gametophytes were there in both trays. Fertilization is the step that failed.",
+     "Both trays formed about 300 gametophytes, so the spores had grown.",
+     "Water holds no sugar. The young sporophyte is fed by its gametophyte at first."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-9",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A few sporophytes also grew on the tray without mist. Which idea could explain them best?",
+   "stimulus": "ferns-seedless-vascular-s2",
+   "options": [
+    "Some spores were diploid and grew into sporophytes by themselves",
+    "Some gametophytes turned into sporophytes as they aged",
+    "Drops from the moist soil bridged some sperm and eggs",
+    "Some gametophytes used wind to move their sperm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Fewer\" is not \"none\". Look for how the usual cause could still act at a low rate.",
+    "options": [
+     "That is not how a spore from meiosis behaves.",
+     "The gametophyte is haploid. A sporophyte grows from a zygote.",
+     "Right: the parts sit on the underside, close to the soil, so a thin film can be enough now and then.",
+     "Fern sperm swim. They do not survive in dry air."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-10",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plant is a lycophyte?",
+   "stimulus": "ferns-seedless-vascular-s3",
+   "options": [
+    "Q",
+    "S",
+    "P",
+    "T"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One vein in each leaf is the sign of a microphyll, the leaf type of lycophytes.",
+    "options": [
+     "A hollow, jointed stem with rings of scales marks a horsetail.",
+     "It has no tubes and has a capsule on a stalk. It is a moss.",
+     "Right: tiny leaves with one vein each, and cones at the tips, fit a club moss.",
+     "A forked green stem with no roots fits a whisk fern, a relative of the ferns."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-11",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plant spends most of its life as a haploid body?",
+   "stimulus": "ferns-seedless-vascular-s3",
+   "options": [
+    "R",
+    "S",
+    "T",
+    "P"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All four of the others are vascular plants. In every vascular plant the sporophyte is the main body.",
+    "options": [
+     "This is a fern. The large leaves are the diploid sporophyte.",
+     "Right: it is a moss, and its leafy body is the gametophyte.",
+     "A whisk fern is a vascular plant, and its green stems are diploid.",
+     "Club mosses are vascular plants with a diploid main body."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-12",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do P, Q, R and T share that S lacks?",
+   "stimulus": "ferns-seedless-vascular-s3",
+   "options": [
+    "Large leaves with branched veins",
+    "Sperm that swim",
+    "Seeds with a food supply",
+    "Xylem and phloem"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The shared trait is what puts them on one branch of the tree. The missing seeds do not.",
+    "options": [
+     "Just R has those.",
+     "S has these too.",
+     "None of the five makes seeds.",
+     "Right: this is what makes them vascular plants."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-13",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of both mosses and ferns? Select all that apply.",
+   "options": [
+    "Their sperm swim to the egg",
+    "Their main body is diploid",
+    "They spread by spores and make no seeds",
+    "They have lignin in their water-carrying tubes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In one step ferns are like mosses. In body size and tissues they are like trees.",
+    "options": [
+     "Right: both need a film of water for this step.",
+     "Not shared. That is true of the fern.",
+     "Right: seeds belong to the plants of the next topics.",
+     "Not shared. Mosses have no lignin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-14",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutant fern makes no lignin. What would you expect? Select all that apply.",
+   "options": [
+    "Its sperm could not swim",
+    "Its water tubes would collapse, and its leaves would wilt",
+    "Its spores would have two sets of chromosomes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Lignin does two jobs at once. It holds tubes open and it holds the plant up.",
+    "options": [
+     "Sperm have flagella and no lignin.",
+     "Right: lignin stiffens the walls against the inward pull on the water.",
+     "Lignin has nothing to do with meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-15",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scale tree of the coal forests stood 35 m tall. A club moss of today stands 14 cm tall. Set up how many times as tall the scale tree was.",
+   "why": {
+    "correct": "$\\frac{35 \\times 100}{14} = 250$ times."
+   },
+   "setup": {
+    "answer": "35*100/14",
+    "mistakes": [
+     {
+      "expr": "35*1/14",
+      "why": "Change meters into centimeters first, so the units match."
+     },
+     {
+      "expr": "14*1/(35*100)",
+      "why": "That gives the small plant as a share of the large one. Turn it over."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         35,
+         100
+        ]
+       },
+       14
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-16",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1,300 species of lycophytes and 10,600 species of monilophytes are known. What percentage of these spore-bearing vascular plants are lycophytes?",
+   "why": {
+    "correct": "$\\frac{1300}{1300 + 10600} = \\frac{1300}{11900} \\approx 10.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1300,
+        {
+         "fn": "add",
+         "args": [
+          1300,
+          10600
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1300,
+          10600
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide by all of them, 11,900, not by the monilophytes."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          10600,
+          11900
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the share of monilophytes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ferns-seedless-vascular-17",
+   "unit": "plant-diversity",
+   "topic": "ferns-seedless-vascular",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best account of where much of the world’s coal came from?",
+   "options": [
+    "Forests of scale trees and other spore plants",
+    "Peat moss that grew in the last ten thousand years",
+    "Forests of oaks and grasses that dried out in deserts",
+    "Sea animals whose shells sank to the bottom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Coal is old plant carbon. Burning it returns that carbon to the air as CO<sub>2</sub>.",
+    "options": [
+     "Right: dead wood piled up in wet ground faster than it decayed, was buried, and changed under heat and pressure.",
+     "That is peat. Most coal is hundreds of millions of years old.",
+     "Flowering plants had not yet appeared in the time of the great coal forests.",
+     "Shells form limestone."
+    ]
+   }
+  }
+ ]
+}
