@@ -1,0 +1,574 @@
+{
+ "stimuli": {
+  "gut-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Cutting the nerves",
+   "text": "In an animal study, pieces of small intestine were kept alive in a bath. Pressing the lining starts a wave that pushes a small ball along. The height of the wave was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Pushing a ball along the gut (invented data for practice)",
+    "cols": [
+     "Preparation",
+     "Wave height (% of the start)"
+    ],
+    "rows": [
+     [
+      "Intact piece",
+      "100"
+     ],
+     [
+      "Nerves to the spinal cord cut",
+      "96"
+     ],
+     [
+      "A drug that blocks all enteric nerve cells",
+      "4"
+     ],
+     [
+      "Vagus nerve cut, animal alive, measured a week later",
+      "88"
+     ]
+    ]
+   }
+  },
+  "gut-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Four signals at a meal",
+   "text": "Blood was taken from an invented volunteer before and after a meal of bread with butter and cheese.",
+   "invented": true,
+   "table": {
+    "caption": "A meal, step by step (invented data for practice)",
+    "cols": [
+     "Minutes after the first bite",
+     "Acid secreted (mmol/h)",
+     "Gastrin (ng/L)",
+     "Secretin (ng/L)",
+     "CCK (ng/L)"
+    ],
+    "rows": [
+     [
+      "−10",
+      "2",
+      "20",
+      "2",
+      "1"
+     ],
+     [
+      "0 (smell and first bite)",
+      "9",
+      "26",
+      "2",
+      "1"
+     ],
+     [
+      "20 (food in the stomach)",
+      "24",
+      "95",
+      "3",
+      "2"
+     ],
+     [
+      "60 (chyme in the duodenum)",
+      "11",
+      "40",
+      "14",
+      "9"
+     ]
+    ]
+   }
+  },
+  "gut-regulation-s3": {
+   "kind": "quantitative",
+   "title": "A hormone, three places",
+   "text": "An invented test gives a slow drip of one gut hormone into a vein and measures four things at once. Each value is a percentage of the resting rate.",
+   "invented": true,
+   "table": {
+    "caption": "Three hormones given in a vein (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "Acid from the stomach",
+     "Enzymes from the pancreas",
+     "Bicarbonate from the pancreas",
+     "Emptying of the stomach"
+    ],
+    "rows": [
+     [
+      "X",
+      "420",
+      "130",
+      "105",
+      "95"
+     ],
+     [
+      "Y",
+      "90",
+      "170",
+      "640",
+      "60"
+     ],
+     [
+      "Z",
+      "85",
+      "690",
+      "180",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gut-regulation-1",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the enteric nervous system do that no other part of the nervous system does?",
+   "options": [
+    "It carries pain from the gut to the brain",
+    "It releases the hormones of the gut into the blood",
+    "It runs reflexes on its own",
+    "It moves nutrients from the gut into the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is sometimes called a second brain. It holds a few hundred million nerve cells.",
+    "options": [
+     "Sensory fibers of the autonomic nerves do that.",
+     "Hormones come from cells of the lining, not from neurons.",
+     "Right: it has sensors, interneurons and motor neurons of its own.",
+     "That is the work of the cells of the lining."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-2",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first and third rows show together?",
+   "stimulus": "gut-regulation-s1",
+   "options": [
+    "The brain is needed for the wave",
+    "The wave is made inside the wall",
+    "The wave is made by hormones in the blood",
+    "The wave needs the vagus nerve"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the classic argument for a nervous system of its own.",
+    "options": [
+     "The piece in the bath has no connection to the brain, and the wave is still there.",
+     "Right: it survives a cut of the outside nerves but not a block of enteric cells.",
+     "There is no blood in the bath.",
+     "A week after it was cut, 88% of the wave is left."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-3",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the wave still reach 88% a week after the vagus was cut?",
+   "stimulus": "gut-regulation-s1",
+   "options": [
+    "The vagus nerve has grown back in a week",
+    "The spinal cord has taken over the job",
+    "Hormones replace the lost nerve signals",
+    "The outside nerves only adjust what the wall does by itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why people can digest food after some operations that cut these nerves.",
+    "options": [
+     "Nerve fibers grow much more slowly than that.",
+     "The row above shows that cutting those nerves changes little.",
+     "Hormones act in minutes, and the wave is a matter of seconds.",
+     "Right: they set the gain. The program sits in the wall."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-4",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A short reflex and a long reflex both end with more secretion in one piece of gut. What tells them apart?",
+   "stimulus": "gut-regulation-s1",
+   "options": [
+    "How fast they act, since hormones are slower",
+    "Whether the signal leaves the gut wall",
+    "Whether a hormone takes part",
+    "Whether the muscle or the glands answer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Draw the path. If it leaves the wall, it is long.",
+    "options": [
+     "Hormones are not nerve reflexes at all.",
+     "Right: a long reflex passes through the brain or the spinal cord and comes back.",
+     "Neither of them needs one.",
+     "Both kinds can act on either."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-5",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which phase of the meal does the row at 0 minutes belong to?",
+   "stimulus": "gut-regulation-s2",
+   "options": [
+    "The cephalic phase",
+    "The gastric phase",
+    "The intestinal phase",
+    "No phase, since the food has not been swallowed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Vagal signals reach the stomach before the food does.",
+    "options": [
+     "Right: smell and the first bite act through the vagus nerve before anything reaches the stomach.",
+     "That begins when food stretches the stomach.",
+     "That begins when chyme enters the small intestine.",
+     "Acid rose fourfold, so something is going on."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-6",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does gastrin rise from before the meal to 20 minutes, when food is in the stomach?",
+   "stimulus": "gut-regulation-s2",
+   "why": {
+    "correct": "95/20 = 4.75 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      95,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        95,
+        20
+       ]
+      },
+      "why": "The question asks for a factor, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        95,
+        26
+       ]
+      },
+      "why": "Compare with the value before the meal, 20 ng/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-7",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Acid secretion falls between 20 and 60 minutes although there is still food in the stomach. What does the table suggest?",
+   "stimulus": "gut-regulation-s2",
+   "options": [
+    "Gastrin has run out in the stomach wall",
+    "Secretin and CCK have stopped the vagus nerve",
+    "The small intestine holds the stomach back",
+    "The acid has been used up by the food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The intestine protects itself: it lets in only as much as it can handle.",
+    "options": [
+     "Gastrin is still twice the resting value.",
+     "They act on the stomach itself as well as on the pancreas.",
+     "Right: secretin and CCK rise as acid and fat arrive. Both slow the stomach.",
+     "More acid is still being made, 11 mmol an hour."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-8",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person is fed through a tube that goes straight into the stomach, so nothing is seen, smelled or tasted. What do you expect?",
+   "stimulus": "gut-regulation-s2",
+   "options": [
+    "Hardly any acid, since the cephalic phase is missing",
+    "Less acid in the first minutes, and a usual gastric phase",
+    "More acid, since the stomach is not warned",
+    "Just as much acid, since the food is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This was shown in people with an opening into the stomach, long before hormones could be measured.",
+    "options": [
+     "Stretch and protein in the stomach still raise gastrin.",
+     "Right: about a quarter to a third of the acid of a meal belongs to the cephalic phase.",
+     "Nothing in the signals works that way.",
+     "The row at 0 minutes shows that acid rises before any food arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-9",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which hormone is secretin?",
+   "stimulus": "gut-regulation-s3",
+   "options": [
+    "X",
+    "Y",
+    "Z",
+    "No hormone here, since secretin raises acid as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acid in the duodenum releases it, and bicarbonate answers the acid.",
+    "options": [
+     "It drives acid, which is what gastrin does.",
+     "Right: bicarbonate rises more than sixfold, and that is what secretin is for.",
+     "It drives enzymes, which is the mark of CCK.",
+     "Secretin does not raise acid. It calls for the base that neutralizes it."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-10",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do Y and Z slow the emptying of the stomach?",
+   "stimulus": "gut-regulation-s3",
+   "options": [
+    "Because they make the stomach wall weaker over days",
+    "Because they close the opening to the esophagus",
+    "Because they lower the blood flow of the stomach",
+    "Because the intestine needs time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Feedback from the intestine to the stomach, through both nerves and hormones.",
+    "options": [
+     "They act within minutes, through nerves and muscle.",
+     "That opening is at the other end.",
+     "That is not how they act.",
+     "Right: neutralizing acid and digesting fat take a while, so the next load is held back."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-11",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person takes a drug that blocks the receptor for Z. Which effect do you expect after a fatty meal?",
+   "stimulus": "gut-regulation-s3",
+   "options": [
+    "Less bile reaches the gut",
+    "More enzymes reach the gut, so fat is digested faster",
+    "The stomach empties more slowly than usual",
+    "More bicarbonate reaches the gut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CCK: enzymes, bile, and a brake on the stomach.",
+    "options": [
+     "Right: CCK makes the gallbladder squeeze, and that is blocked.",
+     "Blocking the receptor lowers the enzyme answer.",
+     "Without CCK the brake is weaker, so it empties faster.",
+     "Z raises bicarbonate a little, so blocking it lowers that too."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-12",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the receptor for gastrin on the acid-making cells. What will the gastrin level in the blood do after a meal?",
+   "options": [
+    "It will fall, since the drug blocks its release",
+    "It will stay as it was, since the receptor is blocked",
+    "It will rise, since less acid means less of a brake",
+    "It will rise, since the stomach makes more gastrin to digest the food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same shape as a kidney that does not answer ADH, or an adrenal gland that fails.",
+    "options": [
+     "The drug acts on the target cells, not on the cells that release it.",
+     "The level depends on what the stomach does, and that changes.",
+     "Right: acid in the stomach normally holds the gastrin cells back.",
+     "Gastrin does not digest anything. It is a signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-13",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person secretes 160 mmol of acid during a meal. The cephalic phase makes 30%, the gastric phase 55% and the intestinal phase the rest. How many mmol belong to the intestinal phase?",
+   "why": {
+    "correct": "30 + 55 = 85%, so 15% is left: 0.15 × 160 = 24 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      160,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          0.3,
+          0.55
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        160,
+        0.55
+       ]
+      },
+      "why": "That is the gastric phase."
+     },
+     {
+      "value": 15,
+      "why": "That is the percentage. Multiply by 160 mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-14",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the two nerve networks of the gut wall are right? Select all that apply.",
+   "options": [
+    "The myenteric plexus lies between the two muscle layers",
+    "The submucosal plexus controls the muscle layers",
+    "Both can act without the brain",
+    "Both release their signals into the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Position tells you the job: near the muscle, or near the lining.",
+    "options": [
+     "Right, and it mostly controls movement.",
+     "Not right: it mostly controls secretion and local blood flow.",
+     "Right: that is what makes short reflexes possible.",
+     "Not right: they are nerve cells. The blood carries the hormones."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-15",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are part of the cephalic phase? Select all that apply.",
+   "options": [
+    "Acid released because protein in the stomach raises gastrin",
+    "A fall in gastric emptying because fat has reached the duodenum",
+    "Saliva and gastric juice when a cooking smell drifts in",
+    "Bicarbonate from the pancreas because acid has reached the duodenum"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Where the signal starts gives the phase its name.",
+    "options": [
+     "Not right: that is the gastric phase.",
+     "Not right: that is the intestinal phase.",
+     "Right: a long reflex through the brain, before any food arrives.",
+     "Not right: that is the intestinal phase."
+    ]
+   }
+  }
+ ]
+}
