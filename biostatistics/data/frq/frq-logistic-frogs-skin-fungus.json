@@ -1,0 +1,260 @@
+{
+ "id": "frq-logistic-frogs-skin-fungus",
+ "type": "problem",
+ "points": 10,
+ "title": "A skin fungus in frogs",
+ "units": [
+  "many-variables"
+ ],
+ "topics": [
+  "logistic-regression-idea",
+  "logistic-odds-ratios",
+  "maximum-likelihood",
+  "adjusting-confounders"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Frogs in shaded and open ponds",
+  "invented": true,
+  "text": "Biologists swab 320 frogs and find a skin fungus on 125 of them. They note the water temperature (from 10.6 to 28.0 °C) and whether the pond lies in the shade. Shaded ponds are cooler, 17.6 °C on average against 21.1 °C. In shaded ponds 81 of 153 frogs carry the fungus, and in open ponds 44 of 167. The table shows a logistic regression with both variables. With temperature alone, the log-likelihood is −189.74. With both variables it is −189.06.",
+  "table": {
+   "caption": "Logistic regression, response 1 = fungus found, n = 320 (invented data for practice)",
+   "cols": [
+    "Term",
+    "Coefficient",
+    "Standard error"
+   ],
+   "rows": [
+    [
+     "Intercept",
+     "4.41",
+     "1.14"
+    ],
+    [
+     "Temperature (°C)",
+     "−0.263",
+     "0.055"
+    ],
+    [
+     "Shade (1 = yes)",
+     "0.343",
+     "0.291"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the predicted probability of the fungus for a frog in an open pond at 18 °C.",
+   "rubric": [
+    {
+     "point": "Log odds: 4.41 − 0.263 × 18 = −0.324.",
+     "accept": [
+      "shows the line with shade = 0"
+     ]
+    },
+    {
+     "point": "Probability: about 0.42.",
+     "accept": [
+      "0.41 to 0.42"
+     ]
+    }
+   ],
+   "sample": "The log odds are 4.41 − 4.734 = −0.324. The odds are e^(−0.324) = 0.723. The probability is 0.723/1.723 = 0.42.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "expit",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         4.41,
+         {
+          "fn": "mul",
+          "args": [
+           0.263,
+           18
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.008,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "exp",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           4.41,
+           {
+            "fn": "mul",
+            "args": [
+             0.263,
+             18
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Those are the odds. Divide them by 1 + odds."
+      },
+      {
+       "from": {
+        "fn": "expit",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             4.41,
+             {
+              "fn": "mul",
+              "args": [
+               0.263,
+               18
+              ]
+             }
+            ]
+           },
+           0.343
+          ]
+         }
+        ]
+       },
+       "why": "The pond is open, so the shade term is 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the adjusted odds ratio for water that is 5 °C warmer, with its 95% confidence interval. Say in words what it means.",
+   "rubric": [
+    {
+     "point": "Odds ratio: e^(5 × −0.263) = 0.27.",
+     "accept": [
+      "0.268"
+     ]
+    },
+    {
+     "point": "Interval: −0.263 ± 1.96 × 0.055 is −0.371 to −0.155. Times 5 and raised, this gives 0.16 to 0.46.",
+     "accept": [
+      "0.157 to 0.460"
+     ]
+    },
+    {
+     "point": "For ponds that are alike in shade, 5 °C more goes with odds of the fungus that are about 73% lower.",
+     "accept": [
+      "odds multiplied by 0.27, other variable held constant"
+     ]
+    }
+   ],
+   "sample": "5 × (−0.263) = −1.315, and e^(−1.315) = 0.27. The interval for one degree is −0.371 to −0.155. For five degrees it is −1.854 to −0.776, which gives odds ratios from 0.16 to 0.46. Among ponds with equal shade, water that is 5 °C warmer goes with odds that are about 73% lower."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the crude odds ratio for shade from the counts. Compare it with the adjusted odds ratio, and explain the difference.",
+   "rubric": [
+    {
+     "point": "Crude: (81 × 123)/(72 × 44) = 3.14. Adjusted: e^0.343 = 1.41.",
+     "accept": [
+      "3.1 and 1.4"
+     ]
+    },
+    {
+     "point": "Shaded ponds are cooler, and the fungus is more common in cool water, so temperature accounts for most of the crude association.",
+     "accept": [
+      "temperature confounds shade; or it lies on the path from shade to fungus"
+     ]
+    }
+   ],
+   "sample": "Crude: 81 × 123 / (72 × 44) = 3.14. Adjusted for temperature: e^0.343 = 1.41. Shaded ponds are cooler, and frogs in cool water carry the fungus more often. Most of the crude association with shade reflects temperature."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Test with a likelihood ratio whether shade adds anything to temperature (critical value 3.841). State the conclusion.",
+   "rubric": [
+    {
+     "point": "Statistic: 2 × (−189.06 + 189.74) = 1.36 with 1 degree of freedom.",
+     "accept": [
+      "1.36 or 1.4"
+     ]
+    },
+    {
+     "point": "1.36 is below 3.841: fail to reject. Once temperature is in the model, there is no clear evidence that shade adds information.",
+     "accept": [
+      "not \"shade has no effect\""
+     ]
+    }
+   ],
+   "sample": "2 × (−189.06 − (−189.74)) = 1.36, below 3.841. We fail to reject the null hypothesis. For equal temperature, the data give no clear evidence of a link with shade. That does not show that there is none.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "sub",
+        "args": [
+         -189.06,
+         -189.74
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         -189.06,
+         -189.74
+        ]
+       },
+       "why": "Double the difference between the log-likelihoods."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Shade cools the water. If the question is \"What is the total effect of shading a pond?\", which odds ratio for shade is closer to an answer, and why?",
+   "rubric": [
+    {
+     "point": "The one without temperature (3.14), because temperature is a mediator: it lies on the path from shade to fungus.",
+     "accept": [
+      "adjusting for temperature removes part of the effect of shade"
+     ]
+    }
+   ],
+   "sample": "The crude one. Shade acts at least in part by cooling the water, so temperature lies on the path. Adjusting for it removes that part of the effect. Other confounders of shade would still have to be considered."
+  }
+ ]
+}
