@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "autonomic-receptors-s1": {
+   "kind": "quantitative",
+   "title": "Three drugs, three pieces of tissue",
+   "text": "Pieces of animal tissue are kept alive in baths, with no nerves working. Three unknown drugs are added one at a time. The numbers are the change in percent.",
+   "invented": true,
+   "table": {
+    "caption": "Effects in three baths (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Drug J",
+     "Drug K",
+     "Drug L"
+    ],
+    "rows": [
+     [
+      "Heart: beats per minute",
+      "+60",
+      "0",
+      "−40"
+     ],
+     [
+      "Ring of airway: tension",
+      "−50",
+      "0",
+      "+60"
+     ],
+     [
+      "Ring of skin artery: tension",
+      "0",
+      "+70",
+      "0"
+     ]
+    ]
+   }
+  },
+  "autonomic-receptors-s2": {
+   "kind": "quantitative",
+   "title": "Two blockers compared",
+   "text": "An agonist speeds up a strip of heart (β1) and relaxes a strip of airway (β2). The table gives its half-maximal dose alone and with one of two competitive blockers. The maximum stays the same each time.",
+   "invented": true,
+   "table": {
+    "caption": "Half-maximal dose of the agonist (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Heart strip, half-maximal dose (nM)",
+     "Airway strip, half-maximal dose (nM)"
+    ],
+    "rows": [
+     [
+      "Agonist alone",
+      "10",
+      "20"
+     ],
+     [
+      "With 5 nM of blocker P",
+      "60",
+      "120"
+     ],
+     [
+      "With 100 nM of blocker S",
+      "60",
+      "22"
+     ]
+    ]
+   }
+  },
+  "autonomic-receptors-s3": {
+   "kind": "quantitative",
+   "title": "A morning in the orchard",
+   "text": "Farm worker Luis was soaked with an insecticide that blocks acetylcholinesterase. The table shows him on arrival at the hospital and 20 minutes after atropine.",
+   "invented": true,
+   "table": {
+    "caption": "Before and after atropine (invented data for practice)",
+    "cols": [
+     "Sign",
+     "On arrival",
+     "After atropine"
+    ],
+    "rows": [
+     [
+      "Heart rate (beats/min)",
+      "46",
+      "104"
+     ],
+     [
+      "Saliva and fluid in the airways",
+      "Very much",
+      "Little"
+     ],
+     [
+      "Sweating",
+      "Heavy",
+      "Little"
+     ],
+     [
+      "Twitching of skeletal muscles",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Strength",
+      "Weak",
+      "Weak"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-autonomic-receptors-1",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which receptors does drug K turn on?",
+   "stimulus": "autonomic-receptors-s1",
+   "options": [
+    "β1 receptors",
+    "α1 receptors",
+    "β2 receptors",
+    "Muscarinic receptors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tight artery and nothing else: α1.",
+    "options": [
+     "Then the heart would beat faster.",
+     "Right: they tighten the smooth muscle of arteries, and the heart and airway do not respond.",
+     "Then the airway ring would relax.",
+     "Then the heart would slow down."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-2",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits drug J?",
+   "stimulus": "autonomic-receptors-s1",
+   "options": [
+    "It turns on β1 receptors and leaves β2 alone",
+    "It turns on α1 and β1 receptors",
+    "It blocks muscarinic receptors",
+    "It turns on β1 and β2 receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two tissues, two receptors, both of the β family.",
+    "options": [
+     "The airway relaxes by 50%, which needs β2.",
+     "The artery would tighten, and it does not change.",
+     "Without nerves there is no acetylcholine to block, so nothing would happen.",
+     "Right: the heart speeds up through β1, and the airway relaxes through β2."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-3",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three effects of drug L would atropine prevent?",
+   "stimulus": "autonomic-receptors-s1",
+   "options": [
+    "Both the slower heart and the tighter airway",
+    "The slower heart, but not the tighter airway",
+    "The tighter airway, but not the slower heart",
+    "Neither, because atropine acts on nerves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Atropine blocks muscarinic receptors. The slower heart (M2) and the tighter airway (M3) are both muscarinic.",
+    "options": [
+     "Right: both come from muscarinic receptors, which atropine blocks.",
+     "The airway tightens through M3 receptors, which are muscarinic too.",
+     "The heart slows through M2 receptors, which are muscarinic too.",
+     "It acts on the receptors of the organ, so it works without nerves."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-4",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug K is given to a whole animal and not to a bath. The arteries tighten, blood pressure rises, and the heart slows down. Why does the heart slow, although K does nothing to it in the bath?",
+   "stimulus": "autonomic-receptors-s1",
+   "options": [
+    "Drug K turns into drug L in the blood",
+    "Tight arteries keep the drug from reaching the heart",
+    "Pressure sensors report the rise, and the vagus fires more",
+    "The heart has α1 receptors that work inside an animal and not in a bath"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a whole animal, reflexes answer. A bath shows the direct effect alone.",
+    "options": [
+     "Nothing suggests this, and a reflex explains it.",
+     "Less drug would mean no direct effect, not a slower heart.",
+     "Right: this is negative feedback that needs nerves, so it is missing in the bath.",
+     "Receptors do not disappear in a bath."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-5",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A competitive blocker at concentration [B] multiplies the half-maximal dose by 1 + [B]/<i>K</i><sub>d</sub>. What is the <i>K</i><sub>d</sub> of blocker S at the heart strip, in nM?",
+   "stimulus": "autonomic-receptors-s2",
+   "why": {
+    "correct": "60/10 = 6 = 1 + 100/<i>K</i><sub>d</sub>, so 100/<i>K</i><sub>d</sub> = 5 and <i>K</i><sub>d</sub> = 20 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          10
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        6
+       ]
+      },
+      "why": "Subtract 1 from the ratio before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-6",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the <i>K</i><sub>d</sub> of blocker S at the airway strip in the same way. How many times more tightly does S bind to the receptors of the heart?",
+   "stimulus": "autonomic-receptors-s2",
+   "why": {
+    "correct": "Airway: 22/20 = 1.1, so 100/<i>K</i><sub>d</sub> = 0.1 and <i>K</i><sub>d</sub> = 1000 nM. Compared with 20 nM in the heart, that is a factor of 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            22,
+            20
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            60,
+            10
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          10
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          22,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of the two shifts. Compare the two values of Kd."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-7",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is blocker P a poor choice for a person with asthma?",
+   "stimulus": "autonomic-receptors-s2",
+   "options": [
+    "It turns on muscarinic receptors in the airways",
+    "It makes the heart beat too fast",
+    "It also blocks the β2 receptors that help to keep the airways open",
+    "It lowers the maximum of the agonist"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "β2 receptors keep the airways wide when epinephrine is around.",
+    "options": [
+     "It is a blocker of β receptors. Nothing here points to muscarinic receptors.",
+     "Blocking β1 slows the heart.",
+     "Right: it shifts the airway curve six times, just as it does in the heart.",
+     "The maximum stays the same with both blockers."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-8",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "S prefers the heart. But what share of the airway receptors does it occupy at a high dose of 1000 nM, in percent? Use <i>K</i><sub>d</sub> = 1000 nM and leave the agonist out.",
+   "stimulus": "autonomic-receptors-s2",
+   "why": {
+    "correct": "1000/(1000 + 1000) = 50%. At a high dose a selective drug acts on the other type as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        1000,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          1000,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That is the share in the heart, where Kd is 20 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-9",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does one chemical slow the heart, fill the airways with fluid and make muscles twitch?",
+   "stimulus": "autonomic-receptors-s3",
+   "options": [
+    "Acetylcholine builds up wherever it is released",
+    "The chemical itself turns on adrenergic receptors",
+    "It makes nerves release norepinephrine without a stop",
+    "It blocks the receptors for acetylcholine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Everything that acetylcholine normally does, it now does too much.",
+    "options": [
+     "Right: without the enzyme it stays in the gap and keeps its receptors busy.",
+     "Then the heart would race.",
+     "Slow heart and saliva are not effects of norepinephrine.",
+     "Then the heart would speed up and the mouth would be dry."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-10",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the twitching and the weakness not get better?",
+   "stimulus": "autonomic-receptors-s3",
+   "options": [
+    "Skeletal muscle has no receptors for acetylcholine",
+    "Atropine needs hours to act on receptors",
+    "Atropine stays in the blood",
+    "Skeletal muscle has nicotinic receptors, which atropine does not block"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The effects sort themselves by receptor, not by organ system.",
+    "options": [
+     "It does, and too much acetylcholine is the cause of the twitching.",
+     "Its effect on the heart and the glands is already there.",
+     "It has reached the heart and the glands, so it does leave the blood.",
+     "Right: a different treatment is needed for the muscles, including those for breathing."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-11",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sweat glands have sympathetic nerves. Why does atropine, a blocker for acetylcholine, stop the sweating?",
+   "stimulus": "autonomic-receptors-s3",
+   "options": [
+    "Atropine blocks α receptors in the skin",
+    "The sympathetic nerves of these glands release acetylcholine onto muscarinic receptors",
+    "Sweat glands also have parasympathetic nerves, which are the ones that count",
+    "The heart now beats faster and dries the skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the well-known exception.",
+    "options": [
+     "It is specific for muscarinic receptors.",
+     "Right: they are cholinergic, unlike most sympathetic nerves.",
+     "Sweat glands have no parasympathetic nerves worth mentioning.",
+     "A faster heart does not stop a gland that is being driven by its nerve."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-12",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A usual resting rate for Luis is 70. After atropine it is 104, higher than before the accident. Why?",
+   "stimulus": "autonomic-receptors-s3",
+   "options": [
+    "Atropine turns on the β1 receptors of the heart",
+    "Atropine takes away the normal brake of the vagus as well",
+    "The insecticide has made the heart stronger",
+    "The enzyme is working again and breaks down norepinephrine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Part of the slow resting rate of every heart is the vagus at work.",
+    "options": [
+     "It has no action on adrenergic receptors.",
+     "Right: acetylcholine from the vagus holds the rate down at rest, and now it finds the M2 receptors blocked.",
+     "On arrival the heart was slow.",
+     "The enzyme splits acetylcholine, and atropine does not repair it."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-13",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which transmitter does the first neuron (preganglionic) release?",
+   "options": [
+    "Norepinephrine in both divisions",
+    "Acetylcholine in the parasympathetic and norepinephrine in the sympathetic division",
+    "Epinephrine in the sympathetic division",
+    "Acetylcholine in both divisions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the ganglion, both divisions use the same transmitter and the same receptor.",
+    "options": [
+     "That is released by most sympathetic second neurons.",
+     "That is right for the second neuron, not for the first.",
+     "That comes from the adrenal medulla.",
+     "Right: it acts on nicotinic receptors of the second neuron."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-14",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small artery in muscle has many β2 receptors, which bind epinephrine tightly, and α1 receptors, which bind it less tightly. How does the artery answer as epinephrine rises?",
+   "options": [
+    "It widens at low levels and narrows at high levels",
+    "It narrows at low levels and widens at high levels",
+    "It narrows more and more, from low levels on",
+    "It does not change, because the two effects cancel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At a low level the receptor with the higher affinity decides. At a high level both are filled, and here the α1 effect is the stronger one.",
+    "options": [
+     "Right: β2 receptors are filled first and relax the muscle. Then α1 receptors join and win.",
+     "That would need α1 receptors with the higher affinity.",
+     "At low levels hardly any α1 receptors are filled.",
+     "They cancel at one level at most, since the two affinities differ."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-15",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the nicotinic receptors in all autonomic ganglia. A resting person has a heart rate of 65. What do you expect? Select all that apply.",
+   "options": [
+    "Heart rate rises",
+    "The small arteries tighten",
+    "The mouth gets dry",
+    "Skeletal muscles are paralyzed",
+    "The knee jerk disappears"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The drug silences both divisions. Each organ loses the side that was stronger at rest.",
+    "options": [
+     "Right: at rest the vagus dominates in the heart, so losing both sides takes off the brake.",
+     "Not so: they are tight because of sympathetic tone, and this is lost, so they widen.",
+     "Right: saliva depends mostly on parasympathetic nerves.",
+     "Not so: their nicotinic receptors are of another type, and a drug for ganglia need not block them.",
+     "Not so: the reflex arc contains no autonomic ganglion."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-16",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug would widen the pupil without making it hard to focus on near things? Select all that apply.",
+   "options": [
+    "An agonist at α1 receptors",
+    "An antagonist at muscarinic receptors",
+    "An agonist at muscarinic receptors",
+    "An antagonist at α1 receptors"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The pupil has two muscles. The lens is focused by the ciliary muscle, which has muscarinic receptors.",
+    "options": [
+     "Right: it contracts the radial muscle and leaves the ciliary muscle alone.",
+     "Not so: it widens the pupil too, but it also stops the ciliary muscle.",
+     "Not so: it narrows the pupil.",
+     "Not so: it relaxes the radial muscle, so the pupil gets narrower."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-receptors-17",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-receptors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain from norepinephrine to a faster heart.",
+   "why": {
+    "correct": "All β receptors use G<sub>s</sub>. What differs is what the cell does with cAMP."
+   },
+   "specific": {
+    "frame": "Norepinephrine binds ___ receptors in the pacemaker of the heart. They work through ___, so the level of ___ rises, and the next beat comes sooner.",
+    "slots": {
+     "a": {
+      "label": "Receptor",
+      "options": [
+       "β1",
+       "α1",
+       "M2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These act on the smooth muscle of vessels.",
+       "2": "These bind acetylcholine and slow the heart."
+      }
+     },
+     "b": {
+      "label": "G protein",
+      "options": [
+       "G<sub>s</sub>",
+       "G<sub>i</sub>",
+       "G<sub>q</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one lowers cAMP. The M2 receptor uses it.",
+       "2": "This one raises Ca²⁺ through IP3. The α1 receptor uses it."
+      }
+     },
+     "c": {
+      "label": "Second messenger",
+      "options": [
+       "cAMP",
+       "IP3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This belongs to the α1 pathway."
+      }
+     }
+    },
+    "model": "Norepinephrine binds β1 receptors in the pacemaker of the heart. They work through G<sub>s</sub>, so the level of cAMP rises, and the next beat comes sooner."
+   }
+  }
+ ]
+}
