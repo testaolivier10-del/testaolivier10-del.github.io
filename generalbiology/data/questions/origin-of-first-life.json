@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "origin-of-first-life-s1": {
+   "kind": "quantitative",
+   "title": "Chains on clay",
+   "text": "A lab tests if a mineral can help RNA form without enzymes. Tubes hold the same amount of activated nucleotides in salt water. Half of the tubes also hold fine clay. Each value is the mean of five tubes.",
+   "invented": true,
+   "table": {
+    "caption": "Chain length (invented data for practice)",
+    "cols": [
+     "Day",
+     "Longest chain without clay (nucleotides)",
+     "Longest chain with clay (nucleotides)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "3",
+      "9"
+     ],
+     [
+      "6",
+      "4",
+      "22"
+     ],
+     [
+      "14",
+      "4",
+      "36"
+     ]
+    ]
+   }
+  },
+  "origin-of-first-life-s2": {
+   "kind": "quantitative",
+   "title": "Drops that grow and split",
+   "text": "Fatty acids in water form tiny hollow drops with a double layer. A lab makes two kinds. Full drops hold RNA inside, and empty ones hold just water. More water moves into full drops by osmosis, so their membranes are stretched. The two kinds are mixed. After an hour the average surface area is measured again.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of drops (invented data for practice)",
+    "cols": [
+     "Drops",
+     "Surface area before (µm²)",
+     "Surface area after, alone",
+     "Surface area after, mixed"
+    ],
+    "rows": [
+     [
+      "Full of RNA",
+      "0.040",
+      "0.040",
+      "0.050"
+     ],
+     [
+      "Empty",
+      "0.040",
+      "0.040",
+      "0.031"
+     ]
+    ]
+   }
+  },
+  "origin-of-first-life-s3": {
+   "kind": "quantitative",
+   "title": "What do all three domains share?",
+   "text": "The table compares features of the three domains of life.",
+   "source": "Membrane lipids as in OpenStax, Biology 2e, section 22.2. The other rows are basic facts about cells.",
+   "table": {
+    "caption": "Features of the three domains",
+    "cols": [
+     "Feature",
+     "Bacteria",
+     "Archaea",
+     "Eukarya"
+    ],
+    "rows": [
+     [
+      "Genetic code, nearly the same",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Ribosomes",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "ATP as energy carrier",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Nucleus",
+      "no",
+      "no",
+      "yes"
+     ],
+     [
+      "Membrane lipids joined by the same kind of bond (ester)",
+      "yes",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-origin-of-first-life-1",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the tubes without clay for?",
+   "stimulus": "origin-of-first-life-s1",
+   "options": [
+    "They show how long an RNA chain can get in a living cell",
+    "They show what happens without the mineral",
+    "They repeat the test in case that a tube breaks",
+    "They show that clay is not needed for chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All else is the same, so a difference can be put down to the clay.",
+    "options": [
+     "No cells are in any tube.",
+     "Right: they are the control group.",
+     "That is the job of the five tubes of each kind.",
+     "They show short chains alone. The comparison says that clay makes a large difference."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-2",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long is the longest chain with clay as without it on day 14?",
+   "stimulus": "origin-of-first-life-s1",
+   "why": {
+    "correct": "$\\frac{36}{4} = 9$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-3",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions does this experiment support? Select all that apply.",
+   "stimulus": "origin-of-first-life-s1",
+   "options": [
+    "Life began on clay",
+    "RNA can copy itself on clay",
+    "A mineral surface can help nucleotides join without enzymes",
+    "Clay is an enzyme"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Say what was shown: possible here, under these conditions.",
+    "options": [
+     "Not right: the test shows that one step is possible, not what happened.",
+     "Not right: chains got longer, but nothing was copied.",
+     "Right: this is what the two columns show.",
+     "Not right: enzymes are large molecules, mostly proteins, made by cells. Clay is a mineral."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-4",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nucleotides used were “activated”: they carried an extra group with a bond that releases energy when it breaks. Why was that needed?",
+   "stimulus": "origin-of-first-life-s1",
+   "options": [
+    "Because clay can react with nothing else",
+    "Because nucleotides have no phosphate of their own",
+    "Because RNA needs a very high temperature to form",
+    "Because linking monomers in water takes energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Any story of the origin of life needs a source of energy as well as building blocks.",
+    "options": [
+     "Clay helps by its surface. The energy has to come from somewhere else.",
+     "Every nucleotide has at least one.",
+     "Heat was no part of this test.",
+     "Right: a dehydration reaction in water does not run forward by itself."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-5",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the surface of the full drops grow in the mixture?",
+   "stimulus": "origin-of-first-life-s2",
+   "why": {
+    "correct": "$\\frac{0.050 - 0.040}{0.040} = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.05,
+        0.04
+       ]
+      },
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.05,
+        0.04
+       ]
+      },
+      "why": "That is the new size as a percent of the old one. Subtract first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.01,
+        0.05
+       ]
+      },
+      "why": "Divide the change by the starting value, not by the final one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-6",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where did the extra membrane of the full drops come from?",
+   "stimulus": "origin-of-first-life-s2",
+   "options": [
+    "From the empty drops, which shrank",
+    "From the RNA, which turned into fatty acids",
+    "From water that was taken up by osmosis",
+    "From new fatty acids made inside the full drops"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alone, neither kind changed. The growth needs the other kind.",
+    "options": [
+     "Right: they lost 0.009 µm², and the full ones gained 0.010. Fatty acids leave one drop and join another.",
+     "RNA does not change into fatty acids.",
+     "Water fills and stretches a drop. It adds no membrane.",
+     "Alone, the full drops did not grow at all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-7",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that drops with more RNA always grow like this and then split into two. Why do researchers find that exciting?",
+   "stimulus": "origin-of-first-life-s2",
+   "options": [
+    "The drops would then count as living cells",
+    "It shows that RNA was made by proteins at first",
+    "Drops whose RNA copies faster would leave more drops",
+    "It proves that the first membranes were phospholipids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection needs things that multiply, that vary and that pass on the variation.",
+    "options": [
+     "They lack metabolism and do not make their own RNA.",
+     "No protein is in the test.",
+     "Right: that would be natural selection before the first true cells.",
+     "These membranes are made of simpler fatty acids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-8",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features did the last universal common ancestor most likely have? Select all that apply.",
+   "stimulus": "origin-of-first-life-s3",
+   "options": [
+    "The genetic code",
+    "Ribosomes",
+    "ATP as energy carrier",
+    "A nucleus"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "What all branches share was most likely in their common ancestor.",
+    "options": [
+     "Right: all three domains have it, with small variations.",
+     "Right: they are in every cell known.",
+     "Right: it is used across all of life.",
+     "Not right: just one domain has it, so it is newer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-9",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does “last universal common ancestor” mean?",
+   "stimulus": "origin-of-first-life-s3",
+   "options": [
+    "The first living cell on Earth",
+    "The latest population that all of life descends from",
+    "The single cell that was alive on Earth at that time",
+    "The oldest fossil that has been found"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It stands at the root of the tree of living things, not at the start of life.",
+    "options": [
+     "Cells may have lived for a long time before it. Their other lines died out.",
+     "Right: “last” means the most recent one that is shared by everyone.",
+     "Others lived then. They have no descendants today.",
+     "It is known from comparing genes, not from a fossil."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-10",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bond in the membrane lipids differs between bacteria and archaea. Which explanation fits the tree and the table?",
+   "stimulus": "origin-of-first-life-s3",
+   "options": [
+    "Bacteria and archaea have no common ancestor",
+    "Archaea took their lipids from eukaryotes",
+    "The ancestor had no membrane, so it was not a cell",
+    "The lipids changed after the split"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A difference between two branches means a change on one of them, or on both.",
+    "options": [
+     "The shared code and ribosomes say that they have one.",
+     "Eukaryotes have the other kind.",
+     "A cell needs a boundary. It is more likely that the lipid type changed later in one line.",
+     "Right: at least one of the lines changed. The ancestor had a membrane, but we cannot read from this table which lipids it had."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-11",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Earth is 4.5 billion years old, and the oldest widely accepted signs of life are 3.5 billion years old. Write the setup for the percent of Earth’s history that has had life. Then give the number.",
+   "why": {
+    "correct": "$\\frac{3.5}{4.5} = 0.78$, or about 78%. If life is older than its oldest signs, the share is larger."
+   },
+   "setup": {
+    "answer": "3.5 / 4.5 * 100",
+    "mistakes": [
+     {
+      "expr": "(4.5 - 3.5) / 4.5 * 100",
+      "why": "That is the share without signs of life."
+     },
+     {
+      "expr": "3.5 * 100",
+      "why": "Divide by the age of Earth first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       3.5,
+       4.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "unit": "%"
+    }
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-12",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An early copying molecule is 60 bases long. Each base is copied right with a chance of 0.98. What is the chance that a whole copy has no mistake?",
+   "why": {
+    "correct": "All 60 have to be right: $0.98^{60} = 0.30$. Fewer than a third of the copies are perfect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.98,
+      60
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.98,
+      "why": "That is the chance for one base. All 60 have to be right, so multiply 60 times."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.02,
+        60
+       ]
+      },
+      "why": "That is the chance that every base is wrong."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-13",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why do many biologists think that RNA came before DNA and proteins?",
+   "options": [
+    "RNA can store information and also speed up reactions",
+    "RNA is more stable than DNA",
+    "RNA is found in the oldest fossils",
+    "RNA is simpler to make than an amino acid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "DNA needs proteins to be copied, and proteins need DNA to be made. RNA could begin alone.",
+    "options": [
+     "Right: some RNA molecules are enzymes, called ribozymes.",
+     "It is the other way around. RNA breaks more easily.",
+     "RNA does not last billions of years.",
+     "A nucleotide is much harder to make than an amino acid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-14",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The amino acids in the asteroid sample were half left-handed and half right-handed (mirror images). Proteins of living things use the left-handed ones. What does this suggest? Select all that apply.",
+   "options": [
+    "The amino acids in the sample were not left by living things",
+    "Life on Earth came from this asteroid",
+    "Right-handed amino acids cannot form in nature",
+    "Something on early Earth or in early life favored one hand"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Mirror-image forms are the enantiomers from Carbon, isomers and functional groups.",
+    "options": [
+     "Right: life on Earth makes and uses one hand. A half and half mix points to plain chemistry.",
+     "Not right: the sample shows that building blocks form in space. It shows no life.",
+     "Not right: half of those in the sample were right-handed.",
+     "Right: how that happened is an open question."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-15",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ribosome links amino acids with a part made of RNA, not of protein. Why does this support the RNA world?",
+   "options": [
+    "It shows that proteins were made before RNA",
+    "It shows that ribosomes are found in all cells",
+    "It shows that RNA could do this job before proteins existed",
+    "It shows that RNA is a better catalyst than protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An old machine often keeps its oldest part.",
+    "options": [
+     "Then a protein would be the natural choice for this job.",
+     "That is true, but it says nothing on which molecule came first.",
+     "Right: making the first proteins needed a catalyst that was no protein.",
+     "For most reactions, protein enzymes are far faster."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-16",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did sparks do in the flask of Miller and Urey?",
+   "options": [
+    "They killed the microbes in the water",
+    "They supplied energy to form new molecules",
+    "They added oxygen gas to the mixture",
+    "They turned amino acids into proteins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gases, water, energy and time gave amino acids.",
+    "options": [
+     "The water was sterile from the start.",
+     "Right: they stood for lightning in the early air.",
+     "No oxygen was added. It would have destroyed the products.",
+     "The run made small molecules, not proteins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-17",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the four steps of the usual hypothesis in order.",
+   "why": {
+    "correct": "The order of the last two steps is debated. They may have happened together."
+   },
+   "specific": {
+    "frame": "First, small ___ form. Then they join into ___. Then they are enclosed in ___. At last, a molecule that can be ___ makes heredity possible.",
+    "slots": {
+     "a": {
+      "label": "Step 1",
+      "options": [
+       "organic molecules",
+       "cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cells come at the end of this path."
+      }
+     },
+     "b": {
+      "label": "Step 2",
+      "options": [
+       "polymers",
+       "atoms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Atoms are smaller, not larger."
+      }
+     },
+     "c": {
+      "label": "Step 3",
+      "options": [
+       "protocells",
+       "nuclei"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A nucleus is found in eukaryotes, which came much later."
+      }
+     },
+     "d": {
+      "label": "Step 4",
+      "options": [
+       "copied",
+       "digested"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Breaking it down would lose the information."
+      }
+     }
+    },
+    "model": "First, small organic molecules form. Then they join into polymers. Then they are enclosed in protocells. At last, a molecule that can be copied makes heredity possible."
+   }
+  },
+  {
+   "id": "gbi-origin-of-first-life-18",
+   "unit": "history-of-life",
+   "topic": "origin-of-first-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do new forms of life not arise from simple chemicals in a pond today, as far as we know?",
+   "options": [
+    "The laws of chemistry have changed since then",
+    "Water no longer contains any minerals",
+    "Oxygen and cells would soon break the molecules down",
+    "Lightning no longer hits ponds or shallow seas"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pasteur showed around 1860 that broth stays sterile if no cells get in. That is about life today, not about four billion years ago.",
+    "options": [
+     "They are the same.",
+     "It does, and in many places plenty.",
+     "Right: early Earth had almost no oxygen gas and no organisms to eat them.",
+     "It still does. Energy is not what is missing."
+    ]
+   }
+  }
+ ]
+}
