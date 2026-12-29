@@ -1,0 +1,72 @@
+{
+ "topic": "resting-potential-ghk",
+ "hook": "Your nerve cells spend a large share of the body's energy on doing nothing visible: holding a voltage of about −70 mV, day and night. Like a drawn bow, it is what makes a fast signal possible.",
+ "prereq": [
+  {
+   "q": "Which way does the Na<sup>+</sup> current run in a cell at −70 mV?",
+   "options": [
+    "Inward",
+    "Outward",
+    "It is zero"
+   ],
+   "correct": 0,
+   "why": "<i>E</i><sub>Na</sub> is far above −70 mV, so Na<sup>+</sup> is drawn in.",
+   "review": "driving-force-conductance"
+  },
+  {
+   "q": "What does the sodium-potassium pump move in one cycle?",
+   "options": [
+    "3 Na<sup>+</sup> out and 2 K<sup>+</sup> in",
+    "2 Na<sup>+</sup> out and 3 K<sup>+</sup> in",
+    "3 Na<sup>+</sup> in and 2 K<sup>+</sup> out"
+   ],
+   "correct": 0,
+   "why": "One more positive charge leaves than enters.",
+   "review": "active-transport"
+  }
+ ],
+ "figure": {
+  "figure": "resting-potential-ghk-leaks",
+  "caption": "Two leaks in a tug-of-war, and a pump that keeps both sides supplied."
+ },
+ "chain": [
+  {
+   "cause": "The pump keeps K<sup>+</sup> high inside and Na<sup>+</sup> high outside",
+   "effect": "there are two gradients"
+  },
+  {
+   "cause": "Most channels open at rest pass K<sup>+</sup>",
+   "effect": "K<sup>+</sup> leaks out, and the inside turns negative"
+  },
+  {
+   "cause": "A few Na<sup>+</sup> channels leak too",
+   "effect": "the cell stops short of <i>E</i><sub>K</sub>, near −70 mV"
+  },
+  {
+   "cause": "The two leaks carry equal charge, apart from the pump's share",
+   "effect": "the voltage holds steady"
+  }
+ ],
+ "ideas": [
+  "The resting potential lies between the equilibrium potentials, closest to the ion with the highest permeability.",
+  "GHK: log of (permeability × outside) summed, over (permeability × inside) summed. For Cl<sup>−</sup>, swap outside and inside.",
+  "Chord conductance: the average of the <i>E</i> values, weighted by conductance.",
+  "<b>Depolarize</b>: less negative than rest. <b>Hyperpolarize</b>: more negative.",
+  "The pump adds only a few millivolts directly. Its main job is the gradients."
+ ],
+ "misconception": {
+  "wrong": "The sodium-potassium pump makes most of the resting potential by moving 3 charges out for 2 in.",
+  "right": "The uneven pump adds only a few millivolts. Most of the voltage comes from K<sup>+</sup> leaking out down the gradient that the pump maintains."
+ },
+ "check": [
+  "hph-resting-potential-ghk-1",
+  "hph-resting-potential-ghk-2",
+  "hph-resting-potential-ghk-4",
+  "hph-resting-potential-ghk-8",
+  "hph-resting-potential-ghk-9",
+  "hph-resting-potential-ghk-11",
+  "hph-resting-potential-ghk-14",
+  "hph-resting-potential-ghk-15"
+ ],
+ "summary": "At rest a cell leaks a lot of K<sup>+</sup> and a little Na<sup>+</sup>, so its voltage sits between their equilibrium potentials and much nearer to that of K<sup>+</sup>. The GHK equation weighs each ion by its permeability, and the chord equation does the same with conductances. The pump adds a few millivolts and, above all, keeps the gradients from running down."
+}

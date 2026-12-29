@@ -1,0 +1,56 @@
+<p>Slip a fine electrode into a resting nerve cell and the meter drops to about −70 mV. <i>E</i><sub>K</sub> is about −96 mV and <i>E</i><sub>Na</sub> is about +66 mV. The cell is at neither. It is held between them, much closer to potassium, and the reason is which channels are open.</p>
+
+<h2>A tug-of-war between leaks</h2>
+<p>From "Driving force": each ion that flows takes the cell toward its own equilibrium potential. In a resting nerve cell most of the open channels are K<sup>+</sup> leak channels. A few let Na<sup>+</sup> through. So potassium pulls hard toward −96 mV, and sodium pulls weakly toward +66 mV.</p>
+<figure id="fig-leaks" data-fig="resting-potential-ghk-leaks"><figcaption>Leaks set the voltage. The pump keeps the gradients that drive the leaks.</figcaption></figure>
+<p>The steady voltage that results is the <b>resting membrane potential</b>. It depends on the cell: about −70 mV in many nerve cells, −90 mV in skeletal muscle, and often −40 to −60 mV in other cells. A cell with fewer Na<sup>+</sup> leaks sits closer to <i>E</i><sub>K</sub>.</p>
+<p>Two words describe every change from rest:</p>
+<ul>
+<li><b>Depolarization:</b> the inside becomes less negative, for example −70 to −50 mV.</li>
+<li><b>Hyperpolarization:</b> the inside becomes more negative, for example −70 to −80 mV.</li>
+</ul>
+
+<h2>The GHK equation</h2>
+<p>The Nernst equation handles one ion. The <b>GHK equation</b> (Goldman, Hodgkin and Katz) handles several, and gives each a weight: its permeability, <i>P</i>. At 37 °C:</p>
+<p>$$V_m = 61.5 \times \log\frac{P_K[K]_{out} + P_{Na}[Na]_{out} + P_{Cl}[Cl]_{in}}{P_K[K]_{in} + P_{Na}[Na]_{in} + P_{Cl}[Cl]_{out}}$$</p>
+<p>Only the ratios of the permeabilities matter, so we set K<sup>+</sup> to 1. Chloride is upside down because its charge is negative. In many cells Cl<sup>−</sup> simply settles to match the voltage, so it is often left out.</p>
+<p>If only one ion can cross, the other terms vanish and you are back at the Nernst equation.</p>
+<div class="worked">
+<p><b>Worked problem: a nerve cell at rest.</b> Outside: 4 mM K<sup>+</sup> and 140 mM Na<sup>+</sup>. Inside: 145 mM K<sup>+</sup> and 12 mM Na<sup>+</sup>. Na<sup>+</sup> is 4% as permeable as K<sup>+</sup>. Find the resting potential.</p>
+<p><b>1. Top (outside).</b> 1 × 4 + 0.04 × 140 = 4 + 5.6 = 9.6.</p>
+<p><b>2. Bottom (inside).</b> 1 × 145 + 0.04 × 12 = 145.5.</p>
+<p><b>3. Log.</b> log(9.6/145.5) = −1.18.</p>
+<p><b>4. Multiply.</b> 61.5 × (−1.18) = −73 mV.</p>
+<p><b>5. Check.</b> It lies between −96 and +66, close to −96. Good. Notice how a permeability of only 4% moved the cell 23 mV away from <i>E</i><sub>K</sub>. That is because there is so much Na<sup>+</sup> outside.</p>
+</div>
+
+<h2>The same idea with conductances</h2>
+<p>If you know conductances instead of permeabilities, use the <b>chord conductance equation</b>. The voltage is an average of the equilibrium potentials, weighted by conductance:</p>
+<p>$$V_m = \frac{g_K E_K + g_{Na} E_{Na} + g_{Cl} E_{Cl}}{g_K + g_{Na} + g_{Cl}}$$</p>
+<p>It comes straight from setting the total current to zero.</p>
+<div class="worked">
+<p><b>Worked problem: open sodium channels.</b> A cell has <i>g</i><sub>K</sub> = 6 nS with <i>E</i><sub>K</sub> = −90 mV, and <i>g</i><sub>Na</sub> = 0.6 nS with <i>E</i><sub>Na</sub> = +60 mV. Then Na<sup>+</sup> channels open and <i>g</i><sub>Na</sub> rises to 54 nS. Find the voltage before and after.</p>
+<p><b>1. Before.</b> (6 × (−90) + 0.6 × 60)/6.6 = −504/6.6 = −76 mV.</p>
+<p><b>2. After.</b> (−540 + 54 × 60)/60 = 2700/60 = +45 mV.</p>
+<p><b>3. Read it.</b> No concentration changed. The cell swung by 121 mV because the balance of open channels changed. This is how nerve signals work.</p>
+</div>
+
+<h2>When potassium outside changes</h2>
+<figure id="fig-bath" data-fig="resting-potential-ghk-bath"><figcaption>Computed for a cell with Na<sup>+</sup> at 2% of the K<sup>+</sup> permeability. Near 4 mM the cell follows <i>E</i><sub>K</sub>, but not all the way.</figcaption></figure>
+<p>Raise K<sup>+</sup> outside and the cell depolarizes. The effect is large around the normal 4 mM, which is why a high blood potassium is dangerous for nerve, muscle and heart. The same change in Na<sup>+</sup> would hardly move the resting potential, because few Na<sup>+</sup> channels are open.</p>
+
+<h2>What the pump does</h2>
+<p>The sodium-potassium pump works in two ways:</p>
+<ul>
+<li><b>Directly.</b> It sends out 3 charges for every 2 it brings in. This adds a few millivolts, negative inside.</li>
+<li><b>Indirectly.</b> It keeps K<sup>+</sup> high inside and Na<sup>+</sup> low. Without it the leaks would flatten both gradients over hours, and the voltage would fade.</li>
+</ul>
+<p>So rest is a steady state, not an equilibrium. K<sup>+</sup> leaks out, Na<sup>+</sup> leaks in, and the pump returns both, at a constant cost in ATP.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping concentration and permeability changes.</b> A quick signal changes permeability. The concentrations stay almost the same.</li>
+<li><b>Forgetting to flip Cl<sup>−</sup> in GHK.</b> Its inside value goes on top.</li>
+<li><b>Going outside the limits.</b> Apart from the pump's few millivolts, the voltage must lie between the lowest and the highest equilibrium potential.</li>
+<li><b>"Depolarized means zero."</b> Any move toward less negative counts.</li>
+</ul>

@@ -1,0 +1,826 @@
+{
+ "stimuli": {
+  "resting-potential-ghk-s1": {
+   "kind": "quantitative",
+   "title": "Changing the permeability",
+   "text": "A nerve cell at 37 °C has 5 mM K<sup>+</sup> and 145 mM Na<sup>+</sup> outside, and 140 mM K<sup>+</sup> and 10 mM Na<sup>+</sup> inside. Drugs change how well Na<sup>+</sup> crosses compared with K<sup>+</sup>. Leave Cl<sup>−</sup> out. <i>E</i><sub>K</sub> is −89 mV and <i>E</i><sub>Na</sub> is +71 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Relative permeability (invented data for practice)",
+    "cols": [
+     "State",
+     "Permeability to K<sup>+</sup>",
+     "Permeability to Na<sup>+</sup>"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "1",
+      "0.05"
+     ],
+     [
+      "Drug 1",
+      "1",
+      "1"
+     ],
+     [
+      "Drug 2",
+      "1",
+      "15"
+     ],
+     [
+      "Drug 3",
+      "1",
+      "0.005"
+     ]
+    ]
+   }
+  },
+  "resting-potential-ghk-s2": {
+   "kind": "visual",
+   "title": "Potassium in the bath",
+   "text": "A model muscle cell is kept in a dish. K<sup>+</sup> outside is changed, and the resting potential is measured. The dashed line is <i>E</i><sub>K</sub>, from the Nernst equation.",
+   "invented": true,
+   "figure": "resting-potential-ghk-bath"
+  },
+  "resting-potential-ghk-s3": {
+   "kind": "quantitative",
+   "title": "Poisoning the pump",
+   "text": "A large nerve cell is treated with a drug that blocks the sodium-potassium pump completely. Its channels are not affected.",
+   "invented": true,
+   "table": {
+    "caption": "A cell without its pump (invented data for practice)",
+    "cols": [
+     "Time after the drug",
+     "Resting potential (mV)",
+     "K<sup>+</sup> inside (mM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "−68",
+      "145"
+     ],
+     [
+      "10 seconds",
+      "−65",
+      "145"
+     ],
+     [
+      "1 hour",
+      "−55",
+      "96"
+     ],
+     [
+      "3 hours",
+      "−34",
+      "38"
+     ]
+    ]
+   }
+  },
+  "resting-potential-ghk-s4": {
+   "kind": "quantitative",
+   "title": "Adding up conductances",
+   "text": "A cell has steady conductances for three ions. The pump's own current is ignored.",
+   "invented": true,
+   "table": {
+    "caption": "Three open paths (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Conductance (nS)",
+     "Equilibrium potential (mV)"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "8.0",
+      "−95"
+     ],
+     [
+      "Na<sup>+</sup>",
+      "1.0",
+      "+65"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "3.0",
+      "−71"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-resting-potential-ghk-1",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the membrane potential at rest. Use 61.5. Then give the number in mV.",
+   "stimulus": "resting-potential-ghk-s1",
+   "why": {
+    "correct": "Top (outside): 5 + 0.05 × 145 = 12.25. Bottom (inside): 140 + 0.05 × 10 = 140.5. 61.5 × log(12.25/140.5) = −65 mV."
+   },
+   "setup": {
+    "answer": "61.5 * log((5 + 0.05*145) / (140 + 0.05*10))",
+    "mistakes": [
+     {
+      "expr": "61.5 * log((5 + 145) / (140 + 10))",
+      "why": "That gives both ions the same permeability. Multiply each sodium value by 0.05."
+     },
+     {
+      "expr": "61.5 * log(5 / 140)",
+      "why": "That is the potassium value alone. Sodium leaks in as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ghk",
+      "args": [
+       [
+        1,
+        0.05,
+        0
+       ],
+       [
+        5,
+        145,
+        0
+       ],
+       [
+        140,
+        10,
+        0
+       ]
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-2",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the membrane potential with drug 1, in mV?",
+   "stimulus": "resting-potential-ghk-s1",
+   "why": {
+    "correct": "(5 + 145)/(140 + 10) = 1, and log 1 = 0. The membrane potential is 0 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ghk",
+     "args": [
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       5,
+       145,
+       0
+      ],
+      [
+       140,
+       10,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": -9,
+      "why": "That is the plain average of −89 and +71. The equation averages inside the log, not after it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-3",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the membrane potential with drug 2, in mV?",
+   "stimulus": "resting-potential-ghk-s1",
+   "why": {
+    "correct": "Top: 5 + 15 × 145 = 2180. Bottom: 140 + 15 × 10 = 290. 61.5 × log(2180/290) = +54 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ghk",
+     "args": [
+      [
+       1,
+       15,
+       0
+      ],
+      [
+       5,
+       145,
+       0
+      ],
+      [
+       140,
+       10,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ghk",
+       "args": [
+        [
+         1,
+         0.06666666666666667,
+         0
+        ],
+        [
+         5,
+         145,
+         0
+        ],
+        [
+         140,
+         10,
+         0
+        ]
+       ]
+      },
+      "why": "The 15 belongs to sodium here. It multiplies both sodium values."
+     },
+     {
+      "value": 71,
+      "why": "That is the equilibrium potential of sodium. Potassium still leaks out and holds the cell below it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-4",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compared with rest, what does drug 3 do?",
+   "stimulus": "resting-potential-ghk-s1",
+   "options": [
+    "It depolarizes the cell to about −40 mV",
+    "It hyperpolarizes it to about −85 mV",
+    "It takes the cell a little past −89 mV",
+    "It has no effect, as K<sup>+</sup> is unchanged"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away the Na<sup>+</sup> leak and what is left is nearly a pure K<sup>+</sup> membrane.",
+    "options": [
+     "Less Na<sup>+</sup> leaking in makes the inside more negative, not less.",
+     "Right: with hardly any Na<sup>+</sup> leak, the cell moves close to the equilibrium potential of K<sup>+</sup>.",
+     "With these two ions the voltage lies between −89 and +71 mV.",
+     "Only the ratio of the permeabilities matters, and it has fallen tenfold."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-5",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At 100 mM K<sup>+</sup> outside, the measured line meets the dashed line. What does that show?",
+   "stimulus": "resting-potential-ghk-s2",
+   "options": [
+    "The cell has no Na<sup>+</sup> channels",
+    "K<sup>+</sup> has stopped crossing the cell membrane",
+    "K<sup>+</sup> sets the voltage almost alone",
+    "The K<sup>+</sup> gradient has become steeper"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The top of the GHK ratio is K<sup>+</sup> plus a small Na<sup>+</sup> term. When K<sup>+</sup> is large, the Na<sup>+</sup> term is lost in it.",
+    "options": [
+     "They are there. Their small leak just no longer matters.",
+     "K<sup>+</sup> still crosses both ways.",
+     "Right: with so much K<sup>+</sup> outside, the small Na<sup>+</sup> leak adds next to nothing.",
+     "It is much flatter: 100 mM faces 145 mM."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-6",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 1 mM K<sup>+</sup> the cell is far less negative than <i>E</i><sub>K</sub>. Why does the gap open up at low K<sup>+</sup>?",
+   "stimulus": "resting-potential-ghk-s2",
+   "options": [
+    "The Na<sup>+</sup> leak stays the same while the K<sup>+</sup> term gets small",
+    "The Na<sup>+</sup> leak grows as the K<sup>+</sup> outside is taken away",
+    "The K<sup>+</sup> channels let K<sup>+</sup> move inward when it is scarce outside",
+    "The cell loses its K<sup>+</sup>, so the inside is at 1 mM as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The weights in the GHK equation are permeability times concentration, so an ion can matter more just because the other one is scarce.",
+    "options": [
+     "Right: at 1 mM K<sup>+</sup>, even a few percent of 145 mM Na<sup>+</sup> is larger than the K<sup>+</sup> term.",
+     "The same permeability fits all the points.",
+     "K<sup>+</sup> goes on leaking out.",
+     "The change outside is quick, and the inside stays near 145 mM."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-7",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Read the graph. By how many mV does the measured resting potential change when K<sup>+</sup> outside rises from 4 to 10 mM?",
+   "stimulus": "resting-potential-ghk-s2",
+   "why": {
+    "correct": "It goes from about −82 mV to about −65 mV, a rise of about 17 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ghk",
+       "args": [
+        [
+         1,
+         0.02,
+         0
+        ],
+        [
+         10,
+         145,
+         0
+        ],
+        [
+         145,
+         12,
+         0
+        ]
+       ]
+      },
+      {
+       "fn": "ghk",
+       "args": [
+        [
+         1,
+         0.02,
+         0
+        ],
+        [
+         4,
+         145,
+         0
+        ],
+        [
+         145,
+         12,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 24.5,
+      "why": "That is the change in the dashed line. The measured line is flatter here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-8",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the change in the first 10 seconds?",
+   "stimulus": "resting-potential-ghk-s3",
+   "options": [
+    "K<sup>+</sup> has leaked out and flattened its gradient",
+    "The K<sup>+</sup> channels closed when the pump stopped",
+    "Na<sup>+</sup> inside has already risen to the level outside",
+    "The pump's own small outward current has stopped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The direct effect of the pump on the voltage is small and is lost at once.",
+    "options": [
+     "K<sup>+</sup> inside has not changed yet.",
+     "The drug does not affect the channels.",
+     "That takes hours, as the K<sup>+</sup> data suggest.",
+     "Right: 3 Na<sup>+</sup> out for 2 K<sup>+</sup> in is electrogenic, and it adds a few millivolts."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-9",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the much larger change over 3 hours?",
+   "stimulus": "resting-potential-ghk-s3",
+   "options": [
+    "The pump's own current goes on fading",
+    "The two ion gradients run down",
+    "The membrane becomes tight to both ions",
+    "The cell makes new channels for Na<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pump's big job is indirect: it keeps the gradients charged.",
+    "options": [
+     "It was lost completely in the first seconds.",
+     "Right: K<sup>+</sup> leaks out, Na<sup>+</sup> leaks in, and nothing puts them back.",
+     "Then the gradients could not run down.",
+     "The gradients alone account for it."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-10",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "K<sup>+</sup> outside stays at 4 mM. What is <i>E</i><sub>K</sub> after 3 hours, in mV?",
+   "stimulus": "resting-potential-ghk-s3",
+   "why": {
+    "correct": "61.5 × log(4/38) = 61.5 × (−0.978) = −60 mV. It was −96 mV at the start."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      4,
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        4,
+        145
+       ]
+      },
+      "why": "That is the value at the start. K<sup>+</sup> inside has fallen to 38 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-11",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resting potential, in mV?",
+   "stimulus": "resting-potential-ghk-s4",
+   "why": {
+    "correct": "$\\frac{8.0(-95) + 1.0(65) + 3.0(-71)}{8.0 + 1.0 + 3.0} = \\frac{-908}{12.0} = -76$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chord",
+     "args": [
+      [
+       8,
+       1,
+       3
+      ],
+      [
+       -95,
+       65,
+       -71
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        -95,
+        65,
+        -71
+       ]
+      },
+      "why": "That is a plain average. Weight each value by its conductance."
+     },
+     {
+      "from": {
+       "fn": "chord",
+       "args": [
+        [
+         8,
+         1
+        ],
+        [
+         -95,
+         65
+        ]
+       ]
+      },
+      "why": "You left out chloride."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-12",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drug raises the Na<sup>+</sup> conductance to 40 nS. What is the membrane potential now, in mV?",
+   "stimulus": "resting-potential-ghk-s4",
+   "why": {
+    "correct": "$\\frac{-760 + 2600 - 213}{51} = \\frac{1627}{51} = +32$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chord",
+     "args": [
+      [
+       8,
+       40,
+       3
+      ],
+      [
+       -95,
+       65,
+       -71
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "Na<sup>+</sup> now pulls hardest, but the other two still hold the cell below +65 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-13",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From rest in the table, the Cl<sup>−</sup> conductance is raised tenfold. What happens to the voltage?",
+   "stimulus": "resting-potential-ghk-s4",
+   "options": [
+    "It moves a few millivolts, toward −71 mV",
+    "It moves far below −95 mV and stays there",
+    "It moves to about 0 mV",
+    "It moves up to +65 mV"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An ion with an equilibrium potential near rest holds the cell where it is. This matters for inhibition, in the next chapter.",
+    "options": [
+     "Right: the cell is at −76 mV, and Cl<sup>−</sup> pulls it toward −71 mV.",
+     "No ion here pulls below −95 mV.",
+     "No ion with a strong pull has a value near 0.",
+     "That would need more Na<sup>+</sup> conductance."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-14",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a resting nerve cell sit close to <i>E</i><sub>K</sub>?",
+   "options": [
+    "It holds more K<sup>+</sup> than any other ion",
+    "The pump brings in more K<sup>+</sup> than it sends out Na<sup>+</sup>",
+    "Most channels open at rest pass K<sup>+</sup>",
+    "K<sup>+</sup> is the smallest of the ions in the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Permeability decides whose equilibrium potential wins.",
+    "options": [
+     "A high level alone makes no voltage without a path.",
+     "It moves 3 Na<sup>+</sup> out for 2 K<sup>+</sup> in.",
+     "Right: the ion with the easiest path has the strongest say.",
+     "Na<sup>+</sup> is smaller. What matters is the open channels."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-15",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell rests at −70 mV. Which changes are depolarizations? Select all that apply.",
+   "options": [
+    "From −70 to −80 mV",
+    "From −70 to −55 mV",
+    "From −70 to +20 mV",
+    "From −70 to −72 mV"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The word means \"less polarized\": the two sides become more alike.",
+    "options": [
+     "That is more negative: a hyperpolarization.",
+     "Right: the inside is less negative.",
+     "Right: it goes through zero and past it, and it still started by becoming less negative.",
+     "That is a small hyperpolarization."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-16",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A resting nerve cell gets extra open channels. Which kind would hyperpolarize it? Select all that apply.",
+   "options": [
+    "Na<sup>+</sup> channels",
+    "Ca<sup>2+</sup> channels",
+    "Channels that pass Na<sup>+</sup> and K<sup>+</sup> equally",
+    "K<sup>+</sup> channels"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask where the equilibrium potential of the ion lies compared with rest.",
+    "options": [
+     "Na<sup>+</sup> enters and depolarizes the cell.",
+     "Ca<sup>2+</sup> enters and depolarizes the cell.",
+     "They pull the cell toward a voltage near 0.",
+     "Right: more K<sup>+</sup> leaves, and the cell moves closer to <i>E</i><sub>K</sub>."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-17",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A nerve cell and a glial cell have the same ion concentrations. The nerve cell rests at −68 mV and the glial cell at −89 mV. What is the simplest explanation?",
+   "options": [
+    "The glial cell has a much stronger pump, and this adds about 20 mV",
+    "The glial cell has fewer open Na<sup>+</sup> channels for each open K<sup>+</sup> channel",
+    "The glial cell has a higher equilibrium potential for Na<sup>+</sup>, so it rests lower",
+    "The glial cell has fewer open channels for K<sup>+</sup> than the nerve cell has"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same gradients, different balance of leaks.",
+    "options": [
+     "The pump adds only a few millivolts directly.",
+     "Right: with less Na<sup>+</sup> leaking in, it sits closer to <i>E</i><sub>K</sub>.",
+     "Equal concentrations give equal equilibrium potentials.",
+     "That would weaken the pull toward <i>E</i><sub>K</sub>."
+    ]
+   }
+  },
+  {
+   "id": "hph-resting-potential-ghk-18",
+   "unit": "electrical-signals",
+   "topic": "resting-potential-ghk",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a cell whose K⁺ leak channels are partly blocked.",
+   "why": {
+    "correct": "Weakening one side of a tug-of-war has the same effect as strengthening the other."
+   },
+   "specific": {
+    "frame": "Less K⁺ ___, so its pull on the voltage weakens. The Na⁺ leak now counts for ___, and the cell ___.",
+    "slots": {
+     "a": {
+      "label": "K⁺ movement",
+      "options": [
+       "leaks out",
+       "leaks in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At rest K⁺ runs down its gradient, out of the cell."
+      }
+     },
+     "b": {
+      "label": "Weight of Na⁺",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The Na⁺ leak is unchanged while the K⁺ leak shrinks, so its share grows."
+      }
+     },
+     "c": {
+      "label": "Voltage",
+      "options": [
+       "depolarizes",
+       "hyperpolarizes",
+       "stays at rest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cell moves toward E for Na⁺, which is less negative.",
+       "2": "The balance of the leaks has changed, so the voltage must change too."
+      }
+     }
+    },
+    "model": "Less K⁺ leaks out, so its pull on the voltage weakens. The Na⁺ leak now counts for more, and the cell depolarizes."
+   }
+  }
+ ]
+}
