@@ -1,0 +1,71 @@
+{
+ "topic": "permutation-tests",
+ "hook": "Write eleven results on eleven cards. Shuffle them, and deal five to one pile and six to the other. If the treatment did nothing, this is all that your experiment ever was. So how often do the cards beat your real result?",
+ "prereq": [
+  {
+   "q": "What is a p-value?",
+   "options": [
+    "The chance of a result at least this extreme if the null hypothesis is true",
+    "The chance that the null hypothesis is true",
+    "The size of the effect"
+   ],
+   "correct": 0,
+   "why": "Today you will count that chance directly.",
+   "review": "p-value-meaning"
+  },
+  {
+   "q": "Why are treatments assigned by chance?",
+   "options": [
+    "So that luck is the one thing that makes the groups differ, apart from the treatment",
+    "So that the groups have the same size",
+    "So that the sample stands for the population"
+   ],
+   "correct": 0,
+   "why": "And luck is something that we can imitate.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "permutation-hens",
+  "caption": "Each bar counts deals. No normal curve is involved."
+ },
+ "chain": [
+  {
+   "cause": "Suppose that the treatment does nothing",
+   "effect": "each unit would have had the same value in either group"
+  },
+  {
+   "cause": "Then the labels are arbitrary",
+   "effect": "you may deal them out again"
+  },
+  {
+   "cause": "Each new deal gives a new difference",
+   "effect": "together they show what luck can do"
+  },
+  {
+   "cause": "The real difference is rare among them",
+   "effect": "luck is a poor explanation"
+  }
+ ],
+ "ideas": [
+  "The p-value is the share of deals at least as extreme as the real one.",
+  "List all deals if there are few. Otherwise let a computer pick thousands at random.",
+  "Any statistic works: a mean, a median, a ratio.",
+  "Shuffle what chance assigned: units for groups, signs for pairs, whole tanks for tanks."
+ ],
+ "misconception": {
+  "wrong": "Shuffling creates new data, so it adds evidence.",
+  "right": "No value is added. Shuffling only shows how surprising the data you have would be if the labels meant nothing."
+ },
+ "check": [
+  "bst-permutation-tests-1",
+  "bst-permutation-tests-2",
+  "bst-permutation-tests-3",
+  "bst-permutation-tests-5",
+  "bst-permutation-tests-7",
+  "bst-permutation-tests-9",
+  "bst-permutation-tests-13",
+  "bst-permutation-tests-14"
+ ],
+ "summary": "A permutation test shuffles the group labels to see what luck alone would do. The p-value is the share of shuffles that give a result at least as extreme as the real one. It needs no normal shape, but it does need a design in which the shuffles are fair."
+}
