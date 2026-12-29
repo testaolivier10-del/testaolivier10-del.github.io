@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "meristems-plant-growth-s1": {
+   "kind": "quantitative",
+   "title": "Ink marks on a root",
+   "text": "A student marks a young pumpkin root with ink lines 1 mm apart, starting at the tip. A day later the spaces between the lines are measured again.",
+   "invented": true,
+   "table": {
+    "caption": "Spaces between the marks (invented data for practice)",
+    "cols": [
+     "Space, from the tip",
+     "At the start (mm)",
+     "After 24 hours (mm)"
+    ],
+    "rows": [
+     [
+      "1st",
+      "1.0",
+      "2.5"
+     ],
+     [
+      "2nd",
+      "1.0",
+      "6.0"
+     ],
+     [
+      "3rd",
+      "1.0",
+      "3.0"
+     ],
+     [
+      "4th",
+      "1.0",
+      "1.1"
+     ],
+     [
+      "5th",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "6th",
+      "1.0",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "meristems-plant-growth-s2": {
+   "kind": "quantitative",
+   "title": "Reading a slice of wood",
+   "text": "A slice from a spruce was cut in late 2024, just under the bark. The outermost five rings are measured and set beside the summer rain at a station close by.",
+   "invented": true,
+   "table": {
+    "caption": "Rings and rain (invented data for practice)",
+    "cols": [
+     "Year",
+     "Ring width (mm)",
+     "Summer rain (mm)"
+    ],
+    "rows": [
+     [
+      "2020",
+      "2.4",
+      "310"
+     ],
+     [
+      "2021",
+      "1.1",
+      "140"
+     ],
+     [
+      "2022",
+      "2.6",
+      "330"
+     ],
+     [
+      "2023",
+      "0.9",
+      "120"
+     ],
+     [
+      "2024",
+      "2.0",
+      "260"
+     ]
+    ]
+   }
+  },
+  "meristems-plant-growth-s3": {
+   "kind": "quantitative",
+   "title": "One season of a cambium",
+   "text": "In one summer a cell of the vascular cambium in a poplar gives 60 xylem cells inward and 8 phloem cells outward. The new xylem cells are 40 µm wide on average, measured toward the center.",
+   "invented": true,
+   "table": {
+    "caption": "One cambium cell, one summer (invented data for practice)",
+    "cols": [
+     "Cells made",
+     "Number",
+     "Mean width (µm)"
+    ],
+    "rows": [
+     [
+      "Xylem",
+      "60",
+      "40"
+     ],
+     [
+      "Phloem",
+      "8",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-meristems-plant-growth-1",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an apical meristem do for a plant?",
+   "options": [
+    "It makes roots and shoots longer",
+    "It makes trunks thicker",
+    "It carries sugar to the roots",
+    "It opens the buds in spring by filling them with air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "“Apical” means at the tip.",
+    "options": [
+     "Right: it sits at the tips and gives primary growth.",
+     "That is the work of the lateral meristems.",
+     "Phloem does that.",
+     "Buds open as their cells divide and take in water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-2",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which direction does the vascular cambium add new wood?",
+   "options": [
+    "Upward, at the top of the trunk",
+    "Outward, just under the bark",
+    "In both directions, in equal amounts",
+    "Inward, on the side of the center"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wood is secondary xylem. The bark side gets the phloem.",
+    "options": [
+     "Height comes from the apical meristems.",
+     "Outward it adds phloem.",
+     "It divides both ways, but the two products differ: xylem and phloem.",
+     "Right: so the youngest wood lies next to the cambium, and the oldest at the center."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-3",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much longer did this stretch of root become in the day, in mm?",
+   "stimulus": "meristems-plant-growth-s1",
+   "why": {
+    "correct": "After: 2.5 + 6.0 + 3.0 + 1.1 + 1.0 + 1.0 = 14.6 mm. Before: 6.0 mm. The gain is 8.6 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14.6,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14.6,
+      "why": "That is the new length. Subtract the 6.0 mm it had at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-4",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the marks show about where a root gets longer?",
+   "stimulus": "meristems-plant-growth-s1",
+   "options": [
+    "Along its whole length, a little in each part",
+    "At the end that joins the stem",
+    "In a short stretch just behind the tip",
+    "At the tip itself, and not behind it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Behind the meristem is a zone where cells take in water and stretch.",
+    "options": [
+     "The 5th and 6th spaces did not change.",
+     "The far spaces stayed at 1.0 mm.",
+     "Right: nearly all of the gain is in the first three spaces.",
+     "The second space grew most, and it is behind the tip."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-5",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mitosis is most frequent in the 1st space, yet the 2nd grew more. Why?",
+   "stimulus": "meristems-plant-growth-s1",
+   "options": [
+    "Cells in the 2nd space divide faster than the count shows",
+    "New cells are small, and length comes when they stretch",
+    "Cells of the 1st space soon die, and the root does not replace them",
+    "The ink stops growth where it touches the root"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Division gives more cells. Stretching gives length. They happen in different places.",
+    "options": [
+     "The question says mitosis is most frequent in the 1st.",
+     "Right: a cell can become ten or more times as long as its vacuole fills.",
+     "Cap cells are worn off, but the meristem keeps replacing them.",
+     "Every space has ink on both sides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-6",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A side root starts at the 6th space. What will happen to its distance from the ink marks around it over the next days?",
+   "stimulus": "meristems-plant-growth-s1",
+   "options": [
+    "It will stay the same, since this part is full length",
+    "It will grow, as the space there stretches again",
+    "It will shrink, as the root pulls back toward the stem",
+    "It will grow at the same rate as the tip does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why side roots begin well behind the tip: a stretching root would tear them off.",
+    "options": [
+     "Right: a root cannot stretch where branches anchor it. Growth happens ahead of them.",
+     "The 5th and 6th spaces have finished stretching.",
+     "The spaces do not get shorter.",
+     "The tip moves on. The old part stays in place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-7",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much did the radius of the trunk grow in these five years because of new wood, in mm?",
+   "stimulus": "meristems-plant-growth-s2",
+   "why": {
+    "correct": "2.4 + 1.1 + 2.6 + 0.9 + 2.0 = 9.0 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.4,
+      {
+       "fn": "add",
+       "args": [
+        1.1,
+        {
+         "fn": "add",
+         "args": [
+          2.6,
+          {
+           "fn": "add",
+           "args": [
+            0.9,
+            2.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the growth in diameter. The radius grows by the width of each ring once."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the mean for a year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-8",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the rings suggest about this tree?",
+   "stimulus": "meristems-plant-growth-s2",
+   "options": [
+    "It makes two rings in a wet year",
+    "It grows less wood when summers are dry",
+    "It grew faster in each year as it got older",
+    "It loses wood when the summer is dry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rings keep a yearly record. Scientists use long series of them to learn about past climate.",
+    "options": [
+     "Each year has one ring. Wet years have wider ones.",
+     "Right: the two narrow rings belong to the two driest summers.",
+     "The widths go up and down.",
+     "A ring is narrower, but it is still added."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-9",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which side of the 2024 ring would you find the ring for 2020?",
+   "stimulus": "meristems-plant-growth-s2",
+   "options": [
+    "Farther out, close to the bark",
+    "On the side of the trunk that faces the sun",
+    "Above it, higher up the trunk",
+    "Farther in, near the center"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cambium leaves its products behind and moves outward as the trunk grows.",
+    "options": [
+     "New wood is added on the outside of the old wood.",
+     "Each ring goes all the way around.",
+     "Height is primary growth. Rings lie one inside the other.",
+     "Right: older wood is always deeper."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-10",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is the new ring of wood, in mm?",
+   "stimulus": "meristems-plant-growth-s3",
+   "why": {
+    "correct": "$60 \\times 40 = 2400$ µm, and $\\frac{2400}{1000} = 2.4$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        40
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2400,
+      "why": "That is in µm. Divide by 1,000 for mm."
+     },
+     {
+      "value": 2.6,
+      "why": "Wood is xylem. Leave out the phloem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-11",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the diameter of the wood grow in that summer, in mm?",
+   "stimulus": "meristems-plant-growth-s3",
+   "why": {
+    "correct": "The ring is added on both sides of the center: $2 \\times 2.4 = 4.8$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the growth of the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-12",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Old trunks have hundreds of rings of wood but just a thin layer of phloem. What explains this best?",
+   "stimulus": "meristems-plant-growth-s3",
+   "options": [
+    "The cambium stops making phloem after the first year",
+    "Phloem turns into xylem as the trunk gets older",
+    "Less phloem is made, and the old layers are shed",
+    "Phloem is used up as food during the winter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wood stays inside and builds up. Bark is on the outside, and its old layers crack and fall.",
+    "options": [
+     "It makes some each year.",
+     "They are made as different cells, on different sides of the cambium.",
+     "Right: 8 cells against 60 here, and the outer tissues split as the trunk swells.",
+     "Phloem carries sugar. The tree does not eat its cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-13",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trunk has a radius of 18 cm inside the bark. It adds a ring 0.25 cm wide each year. Set up its diameter inside the bark after 12 more years, in cm.",
+   "why": {
+    "correct": "The radius becomes $18 + 12 \\times 0.25 = 21$ cm, so the diameter is $2 \\times 21 = 42$ cm."
+   },
+   "setup": {
+    "answer": "2*(18+12*0.25)",
+    "mistakes": [
+     {
+      "expr": "2*18+12*0.25",
+      "why": "Each ring adds its width on both sides, so the diameter grows by twice the ring width."
+     },
+     {
+      "expr": "18+12*0.25",
+      "why": "That is the radius. Double it for the diameter."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "add",
+        "args": [
+         18,
+         {
+          "fn": "mul",
+          "args": [
+           12,
+           0.25
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-14",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutant tree has no working cork cambium. What would you expect as its trunk gets thicker?",
+   "options": [
+    "It would stop making wood in its first year",
+    "It would get taller and no thicker",
+    "It would add its new wood on the outside of the bark",
+    "Its skin would split and leave the living cells bare"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The vascular cambium makes the trunk thicker. The cork cambium makes a new skin to fit it.",
+    "options": [
+     "Wood comes from the vascular cambium, which still works.",
+     "The vascular cambium still adds thickness.",
+     "The place of new wood depends on the vascular cambium.",
+     "Right: the epidermis cannot keep up with the growing trunk, and no cork would replace it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-15",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these come from primary growth? Select all that apply.",
+   "options": [
+    "A shoot tip that grows 30 cm taller",
+    "A new ring of wood",
+    "A lawn that grows back after it is mown",
+    "A thicker layer of cork"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Longer or thicker? That question sorts nearly every case.",
+    "options": [
+     "Right: length comes from an apical meristem.",
+     "That is secondary growth from the vascular cambium.",
+     "Right: grass leaves lengthen from meristems near their base. No thickening is involved.",
+     "That is secondary growth from the cork cambium."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-16",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ring of bark, down to the wood, is cut away all the way around a trunk. What is lost at the cut? Select all that apply.",
+   "options": [
+    "The path for water to the leaves",
+    "The pith",
+    "The path for sugar to the roots"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The tree may look healthy for a season. Then the roots run out of stored food.",
+    "options": [
+     "Water moves in the wood, which is still there.",
+     "It lies in the center, under all the wood.",
+     "Right: the phloem is in the bark. The roots will slowly starve."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meristems-plant-growth-17",
+   "unit": "plant-form-transport",
+   "topic": "meristems-plant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You hammer a nail into a young tree 1.5 m above the ground. Twenty years later the tree is 9 m taller. How high is the nail?",
+   "options": [
+    "10.5 m",
+    "1.5 m",
+    "6 m",
+    "Just under the top"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Primary growth happens at the tips. Below them a stem has reached its full length.",
+    "options": [
+     "The old trunk does not stretch. New height is added at the top.",
+     "Right: that part of the trunk gets thicker, not longer. New wood may cover the nail.",
+     "No part of the old trunk moves up, not even in proportion.",
+     "The top is new growth above the old part."
+    ]
+   }
+  }
+ ]
+}
