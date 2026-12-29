@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "lake-zones-turnover-s1": {
+   "kind": "quantitative",
+   "title": "A lake in late July",
+   "text": "Temperature and dissolved oxygen are measured from a boat at the deepest point of a lake.",
+   "invented": true,
+   "table": {
+    "caption": "Profile of a lake in summer (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Temperature (°C)",
+     "Oxygen (mg/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "24.5",
+      "8.4"
+     ],
+     [
+      "3",
+      "24.3",
+      "8.3"
+     ],
+     [
+      "6",
+      "22.8",
+      "7.6"
+     ],
+     [
+      "8",
+      "14.4",
+      "3.9"
+     ],
+     [
+      "10",
+      "9.2",
+      "1.2"
+     ],
+     [
+      "14",
+      "7.6",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "lake-zones-turnover-s2": {
+   "kind": "quantitative",
+   "title": "One year in Lake Tarn",
+   "text": "Temperatures at the surface and at the bottom of a deep lake in a cold region.",
+   "invented": true,
+   "table": {
+    "caption": "Temperatures through the year (invented data for practice)",
+    "cols": [
+     "Date",
+     "Surface (°C)",
+     "Bottom (°C)"
+    ],
+    "rows": [
+     [
+      "January 20",
+      "0.0 (ice)",
+      "3.8"
+     ],
+     [
+      "April 18",
+      "4.1",
+      "4.0"
+     ],
+     [
+      "July 25",
+      "22.6",
+      "6.1"
+     ],
+     [
+      "November 9",
+      "6.2",
+      "6.2"
+     ]
+    ]
+   }
+  },
+  "lake-zones-turnover-s3": {
+   "kind": "quantitative",
+   "title": "Clear lake, green lake",
+   "text": "Two lakes of the same size and depth lie 40 km apart. The data are from late August.",
+   "invented": true,
+   "table": {
+    "caption": "Two lakes in August (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Lake Alba",
+     "Lake Verde"
+    ],
+    "rows": [
+     [
+      "Phosphorus (µg/L)",
+      "5",
+      "60"
+     ],
+     [
+      "Secchi depth (m)",
+      "9.0",
+      "1.2"
+     ],
+     [
+      "Algae (µg of chlorophyll per L)",
+      "1.1",
+      "34"
+     ],
+     [
+      "Oxygen near the bottom (mg/L)",
+      "8.2",
+      "0.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-lake-zones-turnover-1",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "At about what temperature is fresh water densest?",
+   "options": [
+    "0 °C, the point at which it freezes",
+    "25 °C, a warm surface on a summer day",
+    "4 °C, just above freezing",
+    "100 °C, the point at which it boils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This odd fact explains why ice floats and why lakes do not freeze from the bottom up.",
+    "options": [
+     "Water at 0 °C is lighter than water at 4 °C, and ice is lighter still.",
+     "Warm water is lighter. It floats on colder water.",
+     "Right: water at 4 °C sinks below both warmer and colder water.",
+     "Hot water is far less dense than cold water."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-2",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the temperature fall with depth between 6 and 8 m, in °C per m?",
+   "stimulus": "lake-zones-turnover-s1",
+   "why": {
+    "correct": "$\\frac{22.8 - 14.4}{8 - 6} = \\frac{8.4}{2} = 4.2$ °C per m. This is the thermocline."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22.8,
+        14.4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "°C per m",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22.8,
+        14.4
+       ]
+      },
+      "why": "That is the drop over 2 m. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-3",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which depths belong to the epilimnion?",
+   "stimulus": "lake-zones-turnover-s1",
+   "options": [
+    "0 to about 6 m",
+    "6 to about 10 m",
+    "10 to 14 m",
+    "0 to 14 m, the whole lake"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the nearly flat part of the temperature readings at the top.",
+    "options": [
+     "Right: there the water is nearly the same temperature, because wind mixes it.",
+     "There the temperature drops fast. This is the thermocline.",
+     "This cold, still layer is the hypolimnion.",
+     "A layered lake has a warm top and a cold bottom."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-4",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there so little oxygen at 14 m?",
+   "stimulus": "lake-zones-turnover-s1",
+   "options": [
+    "Cold water is unable to hold much oxygen",
+    "It is used up there and none comes in from above",
+    "Fish of the open water gather there and breathe it",
+    "The weight of the water above pushes the gas out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bottom layer lives on the oxygen that it had when the layers formed in spring.",
+    "options": [
+     "At 7.6 °C water could hold about 12 mg/L.",
+     "Right: bacteria use it on sinking dead matter, light is too weak to make more, and the thermocline blocks mixing.",
+     "Fish leave such water. Bacteria do most of the breathing.",
+     "High pressure keeps gas in solution."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-5",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Trout in this lake need water below 20 °C with at least 5 mg/L of oxygen. Where can they live in late July?",
+   "stimulus": "lake-zones-turnover-s1",
+   "options": [
+    "At the surface, where oxygen is highest",
+    "At the bottom, where the water is coldest",
+    "Anywhere between 8 and 14 m",
+    "In a thin band just below 6 m, if at all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Warm above, short of oxygen below: fish that need cold water are squeezed between the two.",
+    "options": [
+     "It is 24.5 °C there, too warm.",
+     "There is almost no oxygen there.",
+     "Oxygen is below 5 mg/L in this whole range.",
+     "Right: near 7 m both limits are about met. A little warming or a little less oxygen closes the gap."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-6",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On which dates could a strong wind mix the lake from top to bottom? Select all that apply.",
+   "stimulus": "lake-zones-turnover-s2",
+   "options": [
+    "January 20",
+    "April 18",
+    "July 25",
+    "November 9"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A lake that mixes twice a year, in spring and fall, is called dimictic.",
+    "options": [
+     "The lake is under ice, and lighter 0 °C water floats on denser water near 4 °C.",
+     "Right: top and bottom have the same temperature, so the same density.",
+     "Warm, light water floats on top. Wind mixes only the upper layer.",
+     "Right: the surface has cooled until it matches the bottom."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-7",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In January the bottom is warmer than the surface. Why does the bottom water not rise?",
+   "stimulus": "lake-zones-turnover-s2",
+   "options": [
+    "The ice on the surface presses it down",
+    "The bottom of the lake is frozen in place",
+    "Water is densest near 4 °C",
+    "Warm water sinks in lakes and in the sea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Life at the bottom is safe under the ice as long as oxygen lasts.",
+    "options": [
+     "Ice floats. It does not hold down the water at the bottom.",
+     "It is liquid, at 3.8 °C.",
+     "Right: below 4 °C, colder water is lighter, so it stays on top.",
+     "Above 4 °C warm water is lighter and floats."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-8",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Warmer winters keep Lake Tarn free of ice, and its surface stays at 5 °C or above. How will its mixing change?",
+   "stimulus": "lake-zones-turnover-s2",
+   "options": [
+    "It will mix all winter, with no winter layers",
+    "It will stay layered through the winter and mix in July",
+    "It will stop mixing and keep its layers through the year",
+    "It will mix each night and form layers by noon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lakes that mix once a year, through the winter, are called monomictic.",
+    "options": [
+     "Right: without ice, and without water below 4 °C on top, wind can stir the lake from fall to spring.",
+     "Summer layering is caused by warm water on top. That stays.",
+     "In winter top and bottom would have similar temperatures, so mixing is easy.",
+     "That happens in shallow ponds, not in a deep lake."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-9",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which description fits?",
+   "stimulus": "lake-zones-turnover-s3",
+   "options": [
+    "Lake Alba is eutrophic and Lake Verde is oligotrophic",
+    "Lake Alba is oligotrophic and Lake Verde is eutrophic",
+    "Both lakes are eutrophic, since both contain algae",
+    "Both lakes are oligotrophic, since they have equal depth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Oligo\" means few, \"eu\" means good or well, and \"trophic\" is about feeding.",
+    "options": [
+     "Turn it around. Eutrophic means well fed with nutrients.",
+     "Right: Alba has little phosphorus and clear water, Verde has much phosphorus and many algae.",
+     "Nearly all lakes have some algae. The amounts differ by a factor of 30.",
+     "The words describe nutrients and growth, not depth."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-10",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much phosphorus does Lake Verde have as Lake Alba?",
+   "stimulus": "lake-zones-turnover-s3",
+   "why": {
+    "correct": "$\\frac{60}{5} = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        5
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-11",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lake Verde has more algae making oxygen. Why does it have less oxygen at the bottom?",
+   "stimulus": "lake-zones-turnover-s3",
+   "options": [
+    "Its algae take in more oxygen by day than they give off",
+    "Its bottom water is warmer than that of Lake Alba",
+    "Its phosphorus joins with the oxygen in the deep water",
+    "Its algae die, sink and are broken down there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Oxygen is made at the top and used at the bottom, and in summer the layers do not mix.",
+    "options": [
+     "In light they give off more than they use, but near the surface.",
+     "The table does not show this, and it could not explain so large a gap.",
+     "The amounts are far too small, and the main user is something else.",
+     "Right: bacteria use up oxygen while they feed on the rain of dead algae."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-12",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "When the layers form on May 1, the bottom water of a lake holds 11.0 mg/L of oxygen. Bacteria use 0.090 mg/L a day. After how many days is it down to 2.0 mg/L?",
+   "why": {
+    "correct": "$\\frac{11.0 - 2.0}{0.090} = 100$ days, about August 9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        2
+       ]
+      },
+      0.09
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11,
+        0.09
+       ]
+      },
+      "why": "That is the time until none is left. Stop at 2.0 mg/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-13",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In two lakes the bottom uses 0.60 g of oxygen per m² of lake each day. The bottom layer is 4 m thick in Pine Lake and 24 m thick in Long Lake. Write the setup for the daily drop in Pine Lake in mg per liter (1 g per m³ equals 1 mg per liter). Then give the number.",
+   "why": {
+    "correct": "Below each m² lie 4 m³ of bottom water, so $\\frac{0.60}{4} = 0.15$ mg/L a day. In Long Lake it is 0.025 mg/L a day."
+   },
+   "setup": {
+    "answer": "0.60 / 4",
+    "mistakes": [
+     {
+      "expr": "0.60 * 4",
+      "why": "A thicker layer spreads the loss over more water, so divide."
+     },
+     {
+      "expr": "0.60 / 24",
+      "why": "That is the thickness in Long Lake. Use 4 m for Pine Lake."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.6,
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "mg/L",
+     "askUnit": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-14",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does spring or fall turnover bring to a lake? Select all that apply.",
+   "options": [
+    "Oxygen to the deep water",
+    "Salt from the sea to the lake",
+    "Nutrients to the lighted water",
+    "A new layer of cold water at the top"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two exchanges at once: oxygen goes down, nutrients come up.",
+    "options": [
+     "Right: water that has touched the air is carried down.",
+     "Turnover mixes the water that is in the lake.",
+     "Right: what was set free at the bottom comes up, and algae often bloom.",
+     "Mixing evens out the temperature."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-15",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the places in a lake with their zones.",
+   "why": {
+    "correct": "The first question is whether light reaches the bottom, the second whether there is light at all."
+   },
+   "specific": {
+    "frame": "Water lilies root in the ___. Drifting algae in open, sunny water live in the ___. The dark, deep water with bacteria and worms at its bottom is the ___.",
+    "slots": {
+     "a": {
+      "label": "Water lilies",
+      "options": [
+       "littoral zone",
+       "profundal zone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is dark. Lilies need light and shallow water."
+      }
+     },
+     "b": {
+      "label": "Drifting algae",
+      "options": [
+       "limnetic zone",
+       "profundal zone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is too little light there for algae to grow."
+      }
+     },
+     "c": {
+      "label": "Dark water",
+      "options": [
+       "profundal zone",
+       "littoral zone",
+       "limnetic zone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the bright, shallow edge.",
+       "2": "That is the lighted open water."
+      }
+     }
+    },
+    "model": "Water lilies root in the littoral zone. Drifting algae in open, sunny water live in the limnetic zone. The dark, deep water with bacteria and worms at its bottom is the profundal zone."
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-16",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between 4 and 5 °C the density of water changes by 0.008 kg/m³. Between 24 and 25 °C it changes by 0.25 kg/m³. What follows for lakes?",
+   "options": [
+    "Small differences in temperature make strong layers in cold lakes",
+    "Small differences in temperature make strong layers in warm lakes",
+    "Warm lakes mix more easily, because warm water is light",
+    "Temperature has no effect on the layers of a warm lake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some deep tropical lakes stay layered for years. Their bottom water has no oxygen at all.",
+    "options": [
+     "Small differences in density make weak layers.",
+     "Right: one degree counts about 30 times as much at 25 °C as at 5 °C.",
+     "What matters is the difference between top and bottom.",
+     "It has a larger effect there than in a cold lake."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-17",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heavy rain washes fertilizer from fields into an oligotrophic lake every spring for ten years. Which change do you expect? Select all that apply.",
+   "options": [
+    "The Secchi depth becomes greater",
+    "Rooted plants spread to greater depths",
+    "Oxygen near the bottom gets lower by late summer",
+    "The lake stops forming layers in summer"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The change from few nutrients to many runs through a chain: nutrients, algae, dead matter, oxygen.",
+    "options": [
+     "More algae make the water murkier, so the disk vanishes sooner.",
+     "Less light gets down, so the depth limit of plants moves up.",
+     "Right: more algae grow, sink and are broken down in the bottom layer.",
+     "Layers come from differences in temperature."
+    ]
+   }
+  },
+  {
+   "id": "eco-lake-zones-turnover-18",
+   "unit": "biomes-waters",
+   "topic": "lake-zones-turnover",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know when a lake turns over in fall. What should you measure?",
+   "options": [
+    "The temperature at the surface once a week",
+    "The oxygen at the surface on the first day of each month",
+    "The temperature at several depths, every few days",
+    "The number of fish caught near the shore each week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A chain of small loggers on a rope does this job, day and night.",
+    "options": [
+     "You would not know how it compares with the bottom.",
+     "Surface water has oxygen in all seasons.",
+     "Right: the lake can turn over once all depths read the same.",
+     "Fish move for many reasons."
+    ]
+   }
+  }
+ ]
+}
