@@ -213,6 +213,12 @@
       path: '/humanphysiology/', dir: 'humanphysiology', storagePrefix: 'humanphysiology_', rankLabel: 'Human Physiology rank',
       searchLabel: 'Human Physiology', aliases: ['physiology', 'human-phys', 'hph'], paid: false, status: 'hidden', order: 25,
     },
+    {
+      // A college course on the Genetics engine (docs/biostatistics-spec.md). Hidden, and unpaid until its launch.
+      key: 'biostatistics', short: 'Biostats', name: 'Biostatistics', productName: 'Biostatistics',
+      path: '/biostatistics/', dir: 'biostatistics', storagePrefix: 'biostatistics_', rankLabel: 'Biostatistics rank',
+      searchLabel: 'Biostatistics', aliases: ['biostats', 'bst'], paid: false, status: 'hidden', order: 24,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

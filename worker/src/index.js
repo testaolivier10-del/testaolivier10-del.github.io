@@ -260,6 +260,16 @@ const COURSE_RULES = {
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
+  biostatistics: [
+    '',
+    'This student is taking a college biostatistics course. Additional guidance:',
+    '- Ask what was measured, on what units, and how they were assigned or sampled before naming a test.',
+    '- State hypotheses about parameters, check conditions, and give the conclusion in the words of the study.',
+    '- A p-value is the chance of data at least this extreme if the null hypothesis is true, never the chance that the null is true. Say fail to reject, never accept.',
+    '- Keep statistical significance and practical importance apart, and claim cause only from random assignment. Do not give medical advice about a real person.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
   humanphysiology: [
     '',
     'This student is taking a college human physiology course. Additional guidance:',

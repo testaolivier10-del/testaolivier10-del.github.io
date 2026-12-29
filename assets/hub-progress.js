@@ -250,6 +250,16 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/biostatistics-spec.md).
+    biostatistics: [
+      { min: 1, title: 'Data Collector' },
+      { min: 3, title: 'Graph Reader' },
+      { min: 6, title: 'Sample Taker' },
+      { min: 10, title: 'Interval Builder' },
+      { min: 15, title: 'Test Picker' },
+      { min: 20, title: 'Model Fitter' },
+      { min: 30, title: 'Biostatistics Legend' },
+    ],
     // Provisional (docs/humanphysiology-spec.md).
     humanphysiology: [
       { min: 1, title: 'Pulse Taker' },

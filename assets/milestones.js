@@ -114,6 +114,8 @@
     blurb: 'A full college ecology course, each topic taught from scratch before it is used, from climate and single organisms to populations, communities, ecosystems and the whole planet.' };
   COURSES.humanphysiology = { name: 'Human Physiology', home: '/humanphysiology/', dash: '/humanphysiology/dashboard.html', path: '/assets/path/humanphysiology.json',
     blurb: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.' };
+  COURSES.biostatistics = { name: 'Biostatistics', home: '/biostatistics/', dash: '/biostatistics/dashboard.html', path: '/assets/path/biostatistics.json',
+    blurb: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.' };
   var PATHS = {};
 
   function esc(s){

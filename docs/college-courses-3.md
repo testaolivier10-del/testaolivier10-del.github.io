@@ -41,4 +41,5 @@ Touch no other file. Do not commit, push, switch branches or start other agents.
 Author brief: `docs/college-courses-3-author.md`. After writing: a second read of every chapter by someone who did not write it (`docs/college-bio-reviewer.md`).
 Then tools, covers, the lead's trial build of every page, and the owner looks. About ten authors at a time (two cores).
 - Ecology, chapters: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16, 17-18, 19.
+- Biostatistics, chapters: 1-2, 3-4, 5-6, 7, 8, 9-10, 11, 12-13, 14-15, 16-17, 18.
 - Human Physiology, chapters: 1-2, 3-4, 5-6, 7-8, 9-10, 11, 12, 13, 14-15, 16, 17-18, 19-20, 21-22.

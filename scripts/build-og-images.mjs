@@ -271,6 +271,13 @@ const CARDS = [
     title: 'College human physiology, one system at a time',
     sub: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.',
   },
+  {
+    out: 'biostatistics/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College biostatistics, one data set at a time',
+    sub: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

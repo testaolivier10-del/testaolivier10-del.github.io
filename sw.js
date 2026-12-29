@@ -436,6 +436,25 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['biostatistics'] = [
+  // The Biostatistics shell: the recipes, the expression parser and the grader every question page loads.
+  'biostatistics/index.html',
+  'biostatistics/learn.html',
+  'biostatistics/search.html',
+  'biostatistics/tools.html',
+  'biostatistics/dashboard.html',
+  'biostatistics/manifest.json',
+  'biostatistics/assets/bst.css',
+  'biostatistics/assets/bst-curriculum.js',
+  'biostatistics/assets/bst-core.js',
+  'biostatistics/assets/bst-math.js',
+  'biostatistics/assets/bst-calc.js',
+  'biostatistics/assets/bst-expr.js',
+  'biostatistics/assets/bst-grade.js',
+  'biostatistics/assets/bst-questions.js',
+  'biostatistics/assets/bst-nav.js',
+  'biostatistics/assets/glossary.json',
+];
 COURSE_URLS['humanphysiology'] = [
   // The Human Physiology shell: the recipes, the expression parser and the grader every question page loads.
   'humanphysiology/index.html',
