@@ -30,7 +30,7 @@
 
 <h2>Why categories minus 1?</h2>
 <p>Once you know that 41, 33 and 19 of 120 spiders sit in three places, the fourth count has to be 27. Three counts are free, so there are 3 degrees of freedom. Note what is missing: the number of spiders. In a t-test the degrees of freedom grow with the sample. Here they depend on the number of categories.</p>
-<p>If the null hypothesis is true and the counts are large enough, the statistic follows a chi-square distribution (from Tests and intervals for variances) with these degrees of freedom. The curve starts at 0, leans to the right, and has its mean at df. With 3 degrees of freedom, values around 3 are ordinary.</p>
+<p>If the null hypothesis is true and the counts are large enough, the statistic follows a chi-square distribution (from Tests and intervals for variances) with these degrees of freedom. The curve starts at 0, has a long right tail, and has its mean at df. With 3 degrees of freedom, values around 3 are ordinary.</p>
 <figure id="fig-curve" data-fig="chi-square-curve-three-df"><figcaption>Large values are evidence against the null hypothesis. So the p-value is the area to the right, and it is never doubled.</figcaption></figure>
 <table class="compare">
 <thead><tr><th>df</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
@@ -56,7 +56,7 @@
 <h2>Slips to watch for</h2>
 <ul>
 <li><b>Using percents.</b> 40% of 10 units and 40% of 1,000 units are very different evidence. Use counts.</li>
-<li><b>Dividing by the observed count.</b> The expected count goes below the line.</li>
+<li><b>Dividing by the observed count.</b> Each gap is judged against what was expected, so divide by E.</li>
 <li><b>Taking df from the sample size.</b> Count categories.</li>
 <li><b>Saying "the data fit, so the theory is right".</b> Say that the counts are compatible with it.</li>
 <li><b>Stopping at the p-value.</b> Name the categories that stand out, and the direction.</li>

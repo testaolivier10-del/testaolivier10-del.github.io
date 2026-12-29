@@ -695,12 +695,12 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Hospital A has a higher death rate than hospital B. Among patients who arrive on foot, A has the lower rate. Among those who arrive by ambulance, A has the lower rate too. Complete the explanation.",
+   "q": "Two rescue centers take in wild birds. Center A releases 48% of its birds and center B releases 61%. Yet A releases the larger share of the lost chicks, and also of the birds with a broken wing. At both centers, birds with a broken wing are released less often than chicks. Complete the explanation.",
    "why": {
-    "correct": "Patients who arrive by ambulance are sicker. A hospital that takes more of them has more deaths."
+    "correct": "A broken wing is hard to heal. A center that takes in more such birds releases fewer birds overall, even if it does better with each kind."
    },
    "specific": {
-    "frame": "This is ___. Hospital A must treat a larger share of ___ patients. To compare the hospitals, use the rates ___.",
+    "frame": "This is ___. Of the birds at center A, a larger share must be ___. To compare the centers, use the rates ___.",
     "slots": {
      "a": {
       "label": "Name",
@@ -718,27 +718,27 @@
      "b": {
       "label": "Mix",
       "options": [
-       "ambulance",
-       "walking"
+       "birds with a broken wing",
+       "lost chicks"
       ],
       "correct": 0,
       "why": {
-       "1": "They have lower death rates, which would pull the overall rate of A down."
+       "1": "Chicks are released more often, which would pull the overall rate of A up."
       }
      },
      "c": {
       "label": "Fair comparison",
       "options": [
-       "within each kind of arrival",
-       "of all patients together"
+       "within each kind of bird",
+       "of all birds together"
       ],
       "correct": 0,
       "why": {
-       "1": "That mixes the quality of care with the kind of patient."
+       "1": "That mixes the quality of care with the kind of bird."
       }
      }
     },
-    "model": "This is Simpson's paradox. Hospital A must treat a larger share of ambulance patients. To compare the hospitals, use the rates within each kind of arrival."
+    "model": "This is Simpson's paradox. Of the birds at center A, a larger share must be birds with a broken wing. To compare the centers, use the rates within each kind of bird."
    }
   }
  ]
