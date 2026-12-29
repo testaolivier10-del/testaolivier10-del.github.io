@@ -482,7 +482,7 @@ ${bodyOpen()}
     crumbs: [{ name: 'LevlPrep', href: '../index.html' }, { name: COURSE_NAME, href: 'index.html' }, { name: 'Glossary' }],
     courseHtml: COURSE_HTML, beta: false, chapterWord: 'chapter',
     lede: `${terms.length.toLocaleString('en-US')} terms${!map.chapters.every(chapterBuilt) ? ' so far' : ''}, in plain words. Each one links to the page that teaches it.`,
-    chapters: glossaryChapters(), terms, placeholder: 'e.g. testcross, allele, degrees of freedom', searchHref: 'search.html',
+    chapters: glossaryChapters(), terms, placeholder: 'e.g. osmosis, enzyme, allele', searchHref: 'search.html',
   }) : '<header class="page-head"><h1>Glossary</h1><p>Terms appear here as chapters are published.</p></header>'}
   <p class="gbi-report-page gbi-nav-ref">Spot a mistake on this page? ${reportButton('glossary')}</p>
 </main>
@@ -499,7 +499,7 @@ ${glossaryScript('glossary-page.js', { up: '../', data: 'assets/glossary.json', 
   function learnPage() {
     const depth = '';
     const title = courseTitle('Textbook', [LABEL]);
-    const desc = clampDesc(`A full college generalbiology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from genes and meiosis through crosses, mapping, gene regulation and populations.`);
+    const desc = clampDesc(`A full college generalbiology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from atoms and cells through genes, evolution, the diversity of life, plants, animals and ecosystems.`);
     const url = `${SITE}${BASE}learn.html`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': `${url}#learn`, name: 'All chapters', url, description: desc, isPartOf: { '@id': COURSE_ID } },
@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['gbi-toc.js', 'gbi-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College generalbiology from the first cross to mapping and gene regulation: free notes, step by step lessons, and practice problems that check your reasoning.';
+    const desc = 'Both semesters of college biology in one place: free notes, step by step lessons, and practice problems that check your reasoning.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),

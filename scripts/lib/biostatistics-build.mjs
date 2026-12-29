@@ -40,12 +40,12 @@ export const COURSE_ID = `${SITE}${BASE}#course`;
    its comment) and biostatistics/assets/bst.css (body.bst); the ranks in
    assets/hub-progress.js TITLES.biostatistics; the cover in assets/covers/. */
 export const IDENTITY = {
-  headline: 'one cross at a time.',
-  // Slate mauve: a greyed violet, the only low-chroma accent of the sixteen.
-  accent: { ink: '#574A5E', tint: '#F0EBF2', darkInk: '#DDCFE4', darkTint: 'rgba(190,160,210,0.12)', soft: '#DDCFE4' },
-  // A pair of chromosomes: 24-px stroke paths, as every course card.
-  iconPaths: '<path d="M7 3c0 4 4 5 4 9s-4 5-4 9"/><path d="M13 3c0 4-4 5-4 9s4 5 4 9" stroke-opacity=".55"/><path d="M17 4c0 3 3 4.500 3 8s-3 5-3 8" stroke-opacity=".55"/><circle cx="10" cy="12" r="1"/>',
-  firstRank: 'Pea Counter',
+  headline: 'one data set at a time.',
+  // Provisional until Olivier has seen it.
+  accent: { ink: '#4B3F9E', tint: '#ECEAF8', darkInk: '#C9C2F5', darkTint: 'rgba(165,155,240,0.12)', soft: '#C9C2F5' },
+  // 24-px stroke paths, as every course card.
+  iconPaths: '<path d="M3 20h18"/><path d="M4 18c4 0 5-12 8-12s4 12 8 12"/><path d="M12 6v14" stroke-opacity=".55"/>',
+  firstRank: 'Data Collector',
 };
 // THE FREE TIER, in one place (docs/biostatistics-spec.md section 1): the lessons
 // of Chapters 1 and 2; every notes page is free. Change it here and in

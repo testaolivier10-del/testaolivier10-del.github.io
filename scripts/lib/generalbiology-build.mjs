@@ -40,12 +40,12 @@ export const COURSE_ID = `${SITE}${BASE}#course`;
    its comment) and generalbiology/assets/gbi.css (body.gbi); the ranks in
    assets/hub-progress.js TITLES.generalbiology; the cover in assets/covers/. */
 export const IDENTITY = {
-  headline: 'one cross at a time.',
-  // Slate mauve: a greyed violet, the only low-chroma accent of the sixteen.
-  accent: { ink: '#574A5E', tint: '#F0EBF2', darkInk: '#DDCFE4', darkTint: 'rgba(190,160,210,0.12)', soft: '#DDCFE4' },
-  // A pair of chromosomes: 24-px stroke paths, as every course card.
-  iconPaths: '<path d="M7 3c0 4 4 5 4 9s-4 5-4 9"/><path d="M13 3c0 4-4 5-4 9s4 5 4 9" stroke-opacity=".55"/><path d="M17 4c0 3 3 4.500 3 8s-3 5-3 8" stroke-opacity=".55"/><circle cx="10" cy="12" r="1"/>',
-  firstRank: 'Pea Counter',
+  headline: 'one living thing at a time.',
+  // Provisional until Olivier has seen it.
+  accent: { ink: '#2F6B3A', tint: '#E7F3E8', darkInk: '#B5E3B4', darkTint: 'rgba(130,210,140,0.12)', soft: '#B5E3B4' },
+  // 24-px stroke paths, as every course card.
+  iconPaths: '<path d="M12 21V11"/><path d="M12 14c0-4 2.500-7 8-7 0 5-3 7-8 7z"/><path d="M12 11c0-3-2-6-7-6 0 4 2.500 6 7 6z" stroke-opacity=".55"/>',
+  firstRank: 'Seed Planter',
 };
 // THE FREE TIER, in one place (docs/generalbiology-spec.md section 1): the lessons
 // of Chapters 1 and 2; every notes page is free. Change it here and in
