@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "channels-carriers-s1": {
+   "kind": "quantitative",
+   "title": "An amino acid carrier and a rival",
+   "text": "Cells carry an invented protein, Lat-V, that moves the amino acid leucine by facilitated diffusion. Uptake is measured in the first seconds, when there is almost no leucine inside. The last column repeats the test with 1 mM of another amino acid, phenylalanine, in the fluid.",
+   "invented": true,
+   "table": {
+    "caption": "Leucine uptake in nmol per mg of protein each minute (invented data for practice)",
+    "cols": [
+     "Leucine outside (mM)",
+     "Uptake alone",
+     "Uptake with phenylalanine"
+    ],
+    "rows": [
+     [
+      "0.1",
+      "12",
+      "4.6"
+     ],
+     [
+      "0.4",
+      "30",
+      "15"
+     ],
+     [
+      "0.8",
+      "40",
+      "24"
+     ],
+     [
+      "3.6",
+      "54",
+      "45"
+     ],
+     [
+      "40",
+      "59",
+      "58"
+     ]
+    ]
+   }
+  },
+  "channels-carriers-s2": {
+   "kind": "quantitative",
+   "title": "Opening one kind of channel",
+   "text": "A cell has 2000 copies of a ligand-gated channel. An open channel passes 1.5 × 10<sup>7</sup> ions each second, down their gradient. A closed one passes none. The table shows the share that is open at any moment.",
+   "invented": true,
+   "table": {
+    "caption": "Opening one kind of channel (invented data for practice)",
+    "cols": [
+     "Added to the fluid",
+     "Share open"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "0.002"
+     ],
+     [
+      "The ligand",
+      "0.60"
+     ],
+     [
+      "The ligand and drug Tevol",
+      "0.15"
+     ],
+     [
+      "The ligand and drug Osmar",
+      "0.60, but each open channel passes 0.2 × 10<sup>7</sup> ions each second"
+     ]
+    ]
+   }
+  },
+  "channels-carriers-s3": {
+   "kind": "quantitative",
+   "title": "Glucose at the liver cell",
+   "text": "A liver cell in a model has one kind of glucose carrier, which works equally well in both directions. Half of the maximum rate is reached at 17 mM on either side, and the maximum one-way rate is 100 units.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose at the liver cell (invented data for practice)",
+    "cols": [
+     "State",
+     "Glucose in blood (mM)",
+     "Glucose inside the cell (mM)"
+    ],
+    "rows": [
+     [
+      "After a meal",
+      "9",
+      "5"
+     ],
+     [
+      "After a night without food",
+      "4.5",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-channels-carriers-1",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the highest rate that these carriers can reach, to the nearest 10?",
+   "stimulus": "channels-carriers-s1",
+   "options": [
+    "30",
+    "50",
+    "60",
+    "There is no upper limit in this range"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When the curve goes flat, nearly every carrier is at work. This is saturation.",
+    "options": [
+     "That is the rate at 0.4 mM, where only half the carriers are busy.",
+     "The rate at 3.6 mM is already above this.",
+     "Right: the rate levels off just under 60.",
+     "From 3.6 to 40 mM the solute rises 11 times and the rate by a tenth. That is a limit."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-2",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The uptake alone follows the Michaelis-Menten equation with a maximum of 60 and half of the maximum at 0.4 mM. What rate do you expect at 1.2 mM?",
+   "stimulus": "channels-carriers-s1",
+   "why": {
+    "correct": "60 × 1.2 ÷ (0.4 + 1.2) = 60 × 0.75 = 45."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      60,
+      0.4,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That scales the rate at 0.4 mM by three. A carrier curve bends, and 90 is above the maximum."
+     },
+     {
+      "value": 60,
+      "why": "The carriers are three quarters busy at this level, not completely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-3",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does phenylalanine do to leucine uptake?",
+   "stimulus": "channels-carriers-s1",
+   "options": [
+    "It competes for the same site, so high leucine overcomes it",
+    "It breaks the carriers, so the maximum rate falls for good",
+    "It blocks the lipid between the carriers, so less leucine leaks in",
+    "It uses up the ATP that the carriers need, so uptake slows down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Competition shows as a gap at low solute that closes at high solute.",
+    "options": [
+     "Right: the rival cuts uptake by more than half at 0.1 mM and by almost nothing at 40 mM.",
+     "At 40 mM leucine the two columns match, so the carriers are intact.",
+     "Leucine hardly crosses lipid at all.",
+     "Facilitated diffusion uses no ATP."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-4",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cell makes twice as many Lat-V proteins. Which value in the \"alone\" column should double?",
+   "stimulus": "channels-carriers-s1",
+   "options": [
+    "The value at 0.1 mM and no other",
+    "The value at 40 mM and no other",
+    "No value, because the carriers are already full",
+    "Each of them, from 0.1 to 40 mM"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number of carriers sets the maximum. The concentration for half the maximum stays the same.",
+    "options": [
+     "Doubling the carriers acts at each concentration.",
+     "Doubling the carriers acts at each concentration.",
+     "Extra carriers bring extra places to bind.",
+     "Right: twice the carriers means twice the rate at any concentration."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-5",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the ligand alone, how many ions cross in total each second? Write the setup, then the number.",
+   "stimulus": "channels-carriers-s2",
+   "why": {
+    "correct": "Open channels: 2000 × 0.60 = 1200. Each passes 1.5 × 10<sup>7</sup>, so the total is 1.8 × 10<sup>10</sup> ions per second."
+   },
+   "setup": {
+    "answer": "2000 * 0.60 * 1.5*10^7",
+    "mistakes": [
+     {
+      "expr": "2000 * 1.5*10^7",
+      "why": "That has all the channels open. Only 60% are open at any moment."
+     },
+     {
+      "expr": "2000 * 0.60 / 1.5*10^7",
+      "why": "Multiply the number of open channels by the ions that each passes."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2000,
+       0.6,
+       15000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "unit": "ions/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "hph-channels-carriers-6",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does the ligand raise the total flow, compared with adding nothing?",
+   "stimulus": "channels-carriers-s2",
+   "why": {
+    "correct": "The number of channels and the flow through each open one are the same, so compare the open shares: 0.60 ÷ 0.002 = 300 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      0.002
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 0.598,
+      "why": "That is the difference between the shares. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-7",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do Tevol and Osmar differ?",
+   "stimulus": "channels-carriers-s2",
+   "options": [
+    "Tevol narrows the pore, and Osmar keeps channels closed",
+    "Tevol keeps channels closed, and Osmar narrows the pore",
+    "Both remove channels from the membrane, but to different degrees",
+    "Both compete with the ion for its place in the pore"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Total flow = number × share open × flow through each open one. Ask which factor changed.",
+    "options": [
+     "It is the other way round. Look at which number each drug changes.",
+     "Right: Tevol cuts the share open. Osmar leaves it alone and cuts the flow through each open pore.",
+     "Neither column shows a change in the number of channels.",
+     "That could fit a drug that sits in the pore, but Tevol changes the opening."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-8",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way does glucose move, on balance, after a night without food?",
+   "stimulus": "channels-carriers-s3",
+   "options": [
+    "Into the cell, because carriers bring glucose in",
+    "Into the cell, because the blood level is low",
+    "Neither way, because the carriers are not saturated",
+    "Out of the cell, because the level inside is higher"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same carrier fills the liver after a meal and lets it feed the blood during a fast.",
+    "options": [
+     "A carrier has no built-in direction here. The gradient decides.",
+     "Low blood glucose makes the gradient point out of the cell.",
+     "Net movement needs a gradient, not saturation.",
+     "Right: 7 mM inside against 4.5 mM outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-9",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a meal, what is the net rate into the cell, in units? (Net = one-way rate in − one-way rate out.)",
+   "stimulus": "channels-carriers-s3",
+   "why": {
+    "correct": "In: 100 × 9/(17 + 9) = 34.6. Out: 100 × 5/(17 + 5) = 22.7. Net: 34.6 − 22.7 = 11.9 units inward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mm",
+       "args": [
+        100,
+        17,
+        9
+       ]
+      },
+      {
+       "fn": "mm",
+       "args": [
+        100,
+        17,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        100,
+        17,
+        9
+       ]
+      },
+      "why": "That is the one-way rate in. Glucose is also carried back out."
+     },
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        100,
+        17,
+        4
+       ]
+      },
+      "why": "Work out the two one-way rates and subtract. The curve bends, so you cannot use the difference of 4 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-10",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "As glucose enters, the cell quickly turns it into glucose 6-phosphate, which the carrier cannot bind. What does this do for uptake?",
+   "stimulus": "channels-carriers-s3",
+   "options": [
+    "It slows uptake, because the carrier now has less to carry",
+    "It stops uptake, because glucose 6-phosphate plugs the carrier",
+    "It keeps uptake going, because glucose inside stays low",
+    "It turns uptake into active transport, because ATP is spent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trapping a solute in another form keeps its gradient steep.",
+    "options": [
+     "The carrier picks up glucose from the blood, and that has not changed.",
+     "The carrier does not bind it.",
+     "Right: the gradient lasts as long as the glucose inside is used up.",
+     "The carrier itself still moves glucose down its gradient. ATP is spent on a separate step."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-11",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference in how channels and carriers work?",
+   "options": [
+    "A channel is a pore, and a carrier changes shape with each load",
+    "A channel needs ATP to open, and a carrier changes its shape without it",
+    "A channel moves solute uphill, and a carrier moves it downhill",
+    "A channel is made of lipid, and a carrier is made of protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why channels are so much faster.",
+    "options": [
+     "Right: an open channel is open to both sides at once. A carrier never is.",
+     "Most channels open without ATP.",
+     "Channels move solute downhill only.",
+     "Both are proteins."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-12",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An open channel passes 1.2 × 10<sup>7</sup> ions per second. A carrier moves 800 molecules per second. How many carriers would be needed to match one open channel?",
+   "why": {
+    "correct": "1.2 × 10<sup>7</sup> ÷ 800 = 15,000 carriers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12000000.0,
+      800
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        12000000.0
+       ]
+      },
+      "why": "Upside down. Divide the fast rate by the slow one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-13",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A K<sup>+</sup> channel passes K<sup>+</sup> about a thousand times better than Na<sup>+</sup>, though Na<sup>+</sup> is smaller. Why?",
+   "options": [
+    "Na<sup>+</sup> has the opposite charge, so the pore repels it",
+    "The narrow part of the pore fits K<sup>+</sup> and replaces its water shell",
+    "Na<sup>+</sup> is pushed back by the pump as soon as it enters",
+    "The pore is wide enough for K<sup>+</sup> but too tight for the smaller Na<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selectivity comes from how the pore replaces the water that an ion carries.",
+    "options": [
+     "Both have a charge of +1.",
+     "Right: Na<sup>+</sup> is too small to touch the pore walls well, so it does not give up its water.",
+     "The channel shows this choice without any pump.",
+     "A smaller bare ion is not too large. The fit of the pore is what matters."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-14",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of facilitated diffusion and also of simple diffusion through lipid? Select all that apply.",
+   "options": [
+    "Net movement runs down the gradient",
+    "The cell spends no ATP on the crossing",
+    "The rate levels off at high concentration",
+    "Similar molecules compete with one another"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "They share a direction and an energy source. They differ in the shape of the curve.",
+    "options": [
+     "Right: neither can move solute uphill.",
+     "Right: the gradient supplies the energy.",
+     "Only carriers saturate. Diffusion through lipid keeps rising in a straight line.",
+     "There is no binding site to compete for in simple diffusion."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-15",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which signals can open gated channels of one kind or another? Select all that apply.",
+   "options": [
+    "A molecule that binds from outside",
+    "Stretch of the membrane",
+    "A higher number of leak channels",
+    "A change in the voltage across the membrane",
+    "A steeper gradient of the ion that it passes"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Different gates let a cell turn ion flow on in answer to different events.",
+    "options": [
+     "Right: these are ligand-gated channels.",
+     "Right: touch and hearing depend on such channels.",
+     "That adds other channels. It is not a signal to a gate.",
+     "Right: nerve and muscle cells depend on these.",
+     "That raises the flow through an open pore. It does not open the gate."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-16",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kidney cells put more aquaporins into their membranes. Which effect follows directly? Select all that apply.",
+   "options": [
+    "Water is pumped against its gradient",
+    "Na<sup>+</sup> flows in along with the water",
+    "Water crosses more quickly when a gradient is present",
+    "The membrane becomes thinner"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A channel sets how easily something crosses. The gradient sets which way.",
+    "options": [
+     "Aquaporins are passive. Water follows its own gradient.",
+     "Aquaporins shut out ions.",
+     "Right: more channels raise the permeability to water.",
+     "The lipid is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "hph-channels-carriers-17",
+   "unit": "membrane-transport",
+   "topic": "channels-carriers",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A graph shows the rate of entry of two solutes against their concentration outside. Solute 1 gives a straight line. Solute 2 gives a curve that goes flat. Complete the reading.",
+   "why": {
+    "correct": "A straight line means no binding site. A plateau means a limited number of sites."
+   },
+   "specific": {
+    "frame": "Solute 1 most likely crosses ___. Solute 2 most likely crosses ___. To raise the flat part of the curve for solute 2, the cell could ___.",
+    "slots": {
+     "a": {
+      "label": "Solute 1",
+      "options": [
+       "through the lipid",
+       "by a carrier",
+       "by a pump"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A carrier fills up, so its line bends.",
+       "2": "A pump is a protein with binding sites, so it also fills up."
+      }
+     },
+     "b": {
+      "label": "Solute 2",
+      "options": [
+       "by a carrier",
+       "through the lipid",
+       "by no single route"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Diffusion through lipid does not level off.",
+       "2": "A curve that levels off points to a limited number of proteins."
+      }
+     },
+     "c": {
+      "label": "Raise the top",
+      "options": [
+       "add more carriers",
+       "raise the concentration",
+       "thin its lipid layer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The carriers are already full there.",
+       "2": "Solute 2 does not cross through the lipid."
+      }
+     }
+    },
+    "model": "Solute 1 most likely crosses through the lipid. Solute 2 most likely crosses by a carrier. To raise the flat part, the cell could add more carriers."
+   }
+  }
+ ]
+}
