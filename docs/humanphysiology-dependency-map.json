@@ -6141,6 +6141,98 @@
    ]
   },
   {
+   "id": "primary-motor-cortex",
+   "term": "primary motor cortex",
+   "aliases": [
+    "motor cortex",
+    "premotor cortex",
+    "supplementary motor area",
+    "premotor"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "cerebral-cortex"
+   ]
+  },
+  {
+   "id": "corticospinal-tract",
+   "term": "corticospinal tract",
+   "aliases": [
+    "corticospinal",
+    "pyramidal tract",
+    "corticospinal pathway"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "primary-motor-cortex",
+    "brainstem"
+   ]
+  },
+  {
+   "id": "upper-motor-neuron",
+   "term": "upper motor neuron",
+   "aliases": [
+    "lower motor neuron",
+    "spasticity"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "corticospinal-tract",
+    "stretch-reflex"
+   ]
+  },
+  {
+   "id": "substantia-nigra",
+   "term": "substantia nigra",
+   "aliases": [
+    "striatum",
+    "globus pallidus",
+    "direct pathway",
+    "indirect pathway"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "cerebellum",
+    "monoamine",
+    "thalamus"
+   ]
+  },
+  {
+   "id": "ataxia",
+   "term": "ataxia",
+   "aliases": [
+    "intention tremor",
+    "action tremor"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "cerebellum"
+   ]
+  },
+  {
+   "id": "efference-copy",
+   "term": "efference copy",
+   "aliases": [
+    "corollary discharge"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "cerebellum",
+    "proprioception"
+   ]
+  },
+  {
+   "id": "central-pattern-generator",
+   "term": "central pattern generator",
+   "aliases": [
+    "pattern generator"
+   ],
+   "taughtIn": "voluntary-movement",
+   "dependsOn": [
+    "reciprocal-inhibition"
+   ]
+  },
+  {
    "id": "hematocrit",
    "term": "hematocrit",
    "aliases": [
@@ -7995,6 +8087,64 @@
    ],
    "taughtIn": "alveolar-gas-equation",
    "dependsOn": [
+    "partial-pressure"
+   ]
+  },
+  {
+   "id": "respiratory-membrane",
+   "term": "respiratory membrane",
+   "aliases": [
+    "blood-gas barrier",
+    "alveolar-capillary membrane"
+   ],
+   "taughtIn": "gas-diffusion-lung",
+   "dependsOn": [
+    "alveolus"
+   ]
+  },
+  {
+   "id": "capillary-transit-time",
+   "term": "transit time",
+   "aliases": [
+    "capillary transit time"
+   ],
+   "taughtIn": "gas-diffusion-lung",
+   "dependsOn": [
+    "respiratory-membrane"
+   ]
+  },
+  {
+   "id": "perfusion-limited",
+   "term": "perfusion-limited",
+   "aliases": [
+    "perfusion limited"
+   ],
+   "taughtIn": "gas-diffusion-lung",
+   "dependsOn": [
+    "capillary-transit-time"
+   ]
+  },
+  {
+   "id": "diffusion-limited",
+   "term": "diffusion-limited",
+   "aliases": [
+    "diffusion limited"
+   ],
+   "taughtIn": "gas-diffusion-lung",
+   "dependsOn": [
+    "capillary-transit-time"
+   ]
+  },
+  {
+   "id": "lung-diffusing-capacity",
+   "term": "diffusing capacity of the lung",
+   "aliases": [
+    "diffusing capacity",
+    "DLCO"
+   ],
+   "taughtIn": "gas-diffusion-lung",
+   "dependsOn": [
+    "ficks-law",
     "partial-pressure"
    ]
   },

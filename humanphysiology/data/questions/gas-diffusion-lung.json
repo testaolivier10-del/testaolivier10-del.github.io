@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "gas-diffusion-lung-s1": {
+   "kind": "visual",
+   "title": "Three-quarters of a second",
+   "text": "The graph shows how the partial pressure of a gas in the blood rises along a lung capillary, as a percent of the value in the alveoli. A red blood cell takes 0.75 s to pass at rest.",
+   "invented": true,
+   "figure": "gas-diffusion-lung-transit"
+  },
+  "gas-diffusion-lung-s2": {
+   "kind": "quantitative",
+   "title": "What changed in the wall?",
+   "text": "Three invented patients and a healthy adult at rest. Values are relative to the healthy adult. The driving pressure is the mean difference in P<sub>O2</sub> between alveoli and capillary blood.",
+   "invented": true,
+   "table": {
+    "caption": "The parts of Fick's law (invented data for practice)",
+    "cols": [
+     "Person",
+     "Area",
+     "Thickness",
+     "Driving pressure"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "1.00",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "Kei",
+      "0.40",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "Lars",
+      "0.90",
+      "2.50",
+      "1.00"
+     ],
+     [
+      "Moe",
+      "1.00",
+      "1.00",
+      "0.50"
+     ]
+    ]
+   }
+  },
+  "gas-diffusion-lung-s3": {
+   "kind": "quantitative",
+   "title": "A breath with a trace of carbon monoxide",
+   "text": "In a lung test, a person breathes in a harmless trace of carbon monoxide and holds the breath for 10 s. Two invented adults of the same size:",
+   "invented": true,
+   "table": {
+    "caption": "A test of the diffusing capacity (invented data for practice)",
+    "cols": [
+     "Person",
+     "Carbon monoxide taken up (mL/min)",
+     "Its mean alveolar pressure (mmHg)",
+     "Hemoglobin (g/dL)"
+    ],
+    "rows": [
+     [
+      "Rika",
+      "2.40",
+      "0.096",
+      "14"
+     ],
+     [
+      "Sol",
+      "1.05",
+      "0.100",
+      "14"
+     ]
+    ]
+   }
+  },
+  "gas-diffusion-lung-s4": {
+   "kind": "quantitative",
+   "title": "The last step, into the cells",
+   "text": "In invented muscle samples, a thin probe measured P<sub>O2</sub>. Blood in the capillaries had 45 mmHg each time. The lowest value was found halfway between two capillaries.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in muscle (invented data for practice)",
+    "cols": [
+     "State",
+     "Distance between open capillaries (µm)",
+     "Oxygen use (relative)",
+     "Lowest P<sub>O2</sub> (mmHg)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "80",
+      "1",
+      "35"
+     ],
+     [
+      "Contracting, few open capillaries",
+      "80",
+      "4",
+      "5"
+     ],
+     [
+      "Contracting, many open capillaries",
+      "40",
+      "4",
+      "35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gas-diffusion-lung-1",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In what order does oxygen cross the layers from the air to a red blood cell?",
+   "options": [
+    "Capillary cell, matrix, alveolar cell, film of fluid",
+    "Film of fluid, alveolar cell, matrix, capillary cell",
+    "Alveolar cell, film of fluid, capillary cell, matrix",
+    "Film of fluid, matrix, capillary cell, alveolar cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All of it together is only about half a micrometer thick, a fraction of the width of one red cell.",
+    "options": [
+     "That is the way out of the blood, the path of CO<sub>2</sub>.",
+     "Right: then plasma, and into the red cell.",
+     "The film of fluid lines the air side, so it comes first.",
+     "The alveolar cell is on the air side of the matrix."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-2",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After about how many seconds has oxygen come to equilibrium in healthy lungs?",
+   "stimulus": "gas-diffusion-lung-s1",
+   "why": {
+    "correct": "The solid red curve meets the 100% line at about 0.25 s, a third of the way along."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is when the blood leaves the capillary. Oxygen gets there much sooner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-3",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gas is diffusion-limited in healthy lungs, and how can you tell?",
+   "stimulus": "gas-diffusion-lung-s1",
+   "options": [
+    "Nitrous oxide, because its curve is the steepest at the start",
+    "Oxygen, because it starts out at 40% and not at zero",
+    "Nitrous oxide, because it has reached 100% by the end",
+    "Carbon monoxide, because it is far from 100% at the end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the end of the capillary. If the curve has not reached the line, the membrane sets the limit.",
+    "options": [
+     "It levels out within a tenth of a second. After that, more blood is needed to take up more gas.",
+     "The start is the oxygen left in venous blood. What matters is that it reaches 100%.",
+     "Reaching 100% is the sign of a perfusion-limited gas.",
+     "Right: hemoglobin binds it so tightly that its pressure in the blood hardly rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-4",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In hard exercise the transit time falls to 0.30 s. What happens in the person with the thick membrane?",
+   "stimulus": "gas-diffusion-lung-s1",
+   "options": [
+    "The blood leaves with a lower P<sub>O2</sub> than it does at rest",
+    "The blood leaves with the same P<sub>O2</sub> as it does at rest",
+    "The membrane gets thinner to make up for the loss of time",
+    "The alveoli lose oxygen, so the 100% line drops to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At rest there is time to spare, which hides the damage. Exercise uses up the spare time.",
+    "options": [
+     "Right: read the dashed curve at 0.30 s. It is well short of 100%.",
+     "That holds in healthy lungs, where 0.25 s is enough.",
+     "A scarred wall does not change within minutes.",
+     "Exercise brings in more air, which holds alveolar oxygen up."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-5",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the pressure of carbon monoxide in the blood rise so little, although it crosses the wall well?",
+   "stimulus": "gas-diffusion-lung-s1",
+   "options": [
+    "It is broken down by the red cells as soon as it arrives",
+    "It is too large to pass between the cells of the thin wall",
+    "It binds to hemoglobin at once, so little is dissolved",
+    "It is pushed back into the alveoli by the higher oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The blood acts as an empty sink for this gas, so uptake depends on the membrane alone.",
+    "options": [
+     "Red cells hold it. They do not destroy it.",
+     "It is a small gas and dissolves through the cells, as oxygen does.",
+     "Right: only the dissolved part has a pressure, and hemoglobin takes it away.",
+     "Each gas follows its own difference in pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-6",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the rate of oxygen diffusion in Lars, relative to the healthy adult. Then give the number.",
+   "stimulus": "gas-diffusion-lung-s2",
+   "why": {
+    "correct": "Rate goes as area × driving pressure/thickness: 0.90 × 1.00/2.50 = 0.36."
+   },
+   "setup": {
+    "answer": "0.90 * 1.00 / 2.50",
+    "mistakes": [
+     {
+      "expr": "0.90 * 2.50 * 1.00",
+      "why": "Thickness goes below the line. A thick wall slows diffusion."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.9,
+         1
+        ]
+       },
+       2.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-7",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits each patient best?",
+   "stimulus": "gas-diffusion-lung-s2",
+   "options": [
+    "Kei has fluid in the wall, Lars lives up high, Moe has emphysema",
+    "Kei has emphysema, Lars has scarred walls, Moe breathes thin air",
+    "Kei has scarred walls, Lars has emphysema, Moe has lost a lung",
+    "Kei breathes thin air, Lars has lost a lung, Moe has scarred walls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match each disease to the term it changes: area, thickness or pressure.",
+    "options": [
+     "Fluid adds thickness, and Kei has the usual thickness.",
+     "Right: lost walls cut the area, scars add thickness, and altitude cuts the driving pressure.",
+     "Emphysema cuts the area, and the area of Lars is nearly complete.",
+     "Thin air changes the driving pressure, and that of Kei is 1.00."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-8",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Moe starts to breathe extra oxygen, which raises the driving pressure to 1.6 times the healthy value. By what factor does diffusion rise compared with before?",
+   "stimulus": "gas-diffusion-lung-s2",
+   "why": {
+    "correct": "From 0.50 to 1.6: 3.2 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.6,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That compares with the healthy adult. Compare with where Moe started, 0.50."
+     },
+     {
+      "value": 1.1,
+      "why": "That is the difference. Divide to find a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-9",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the diffusing capacity of Rika, in mL/min/mmHg?",
+   "stimulus": "gas-diffusion-lung-s3",
+   "why": {
+    "correct": "Uptake/driving pressure = 2.40/0.096 = 25 mL/min/mmHg. The pressure in the blood is close to zero, so the alveolar pressure is the whole difference."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.4,
+      0.096
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min/mmHg",
+    "units": [
+     "mL/(min mmHg)",
+     "mL/mmHg/min"
+    ],
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.4,
+        0.096
+       ]
+      },
+      "why": "Divide by the pressure. The result is the uptake for each mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-10",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the test use carbon monoxide and not nitrous oxide?",
+   "stimulus": "gas-diffusion-lung-s3",
+   "options": [
+    "Its uptake depends mostly on the membrane",
+    "Its uptake depends mostly on the flow of blood",
+    "It is less dangerous than any other gas that could be used",
+    "It passes the membrane faster than any other gas in the air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To test the wall, choose the gas that the wall holds back.",
+    "options": [
+     "Right: it does not come to equilibrium, so a thick or small membrane shows in the result.",
+     "That describes nitrous oxide, which can be used to measure flow.",
+     "It is a poison. The test is safe because the amount is tiny.",
+     "Speed is not the point. It has to stay far from equilibrium."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-11",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sol loses blood in an operation, and the hemoglobin falls to 12 g/dL. The lungs are unchanged. What does the test show the next day?",
+   "stimulus": "gas-diffusion-lung-s3",
+   "options": [
+    "A higher value, because thin blood flows more easily",
+    "The same value, because the membrane is unchanged",
+    "A lower value, because less hemoglobin binds the gas",
+    "A value of zero, because the binding sites are filled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diffusing capacity counts two steps: crossing the wall and binding to hemoglobin.",
+    "options": [
+     "The flow hardly matters for this gas.",
+     "Uptake also depends on how fast hemoglobin binds the gas.",
+     "Right: labs correct the result for hemoglobin for this reason.",
+     "The trace of gas fills only a tiny share of them."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-12",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With few open capillaries, how many times larger is the drop in P<sub>O2</sub> from blood to the lowest point during contraction than at rest?",
+   "stimulus": "gas-diffusion-lung-s4",
+   "why": {
+    "correct": "(45 − 5)/(45 − 35) = 40/10 = 4 times, in step with the oxygen use."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That compares the lowest values, 35 and 5. Compare the drops from 45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-13",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Opening more capillaries halved the distance. What did that do to the drop, and why?",
+   "stimulus": "gas-diffusion-lung-s4",
+   "options": [
+    "It halved the drop, because the path became half as long",
+    "It left the drop as it was, because oxygen use was the same",
+    "It halved the drop, because twice as much blood flowed by",
+    "It cut the drop to a quarter, with less tissue to feed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The drop goes with the square of the distance. Small changes in spacing matter a great deal.",
+    "options": [
+     "The drop went from 40 to 10, a quarter.",
+     "The use was the same and the drop shrank.",
+     "The blood has 45 mmHg in each case. The distance is what differs.",
+     "Right: half the path, and half as much oxygen has to travel along it."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-14",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mitochondria can work with 1 or 2 mmHg. Why does a capillary P<sub>O2</sub> far above that still matter?",
+   "stimulus": "gas-diffusion-lung-s4",
+   "options": [
+    "The rest of the oxygen is stored in mitochondria for later",
+    "It drives oxygen across the distance to the farthest cells",
+    "It keeps the capillary from being pressed shut by the muscle",
+    "It stops carbon dioxide from going out of the cells too fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell next to a capillary has plenty. The one farthest away sets how high the capillary value must be.",
+    "options": [
+     "Mitochondria hardly store oxygen.",
+     "Right: the pressure is used up along the way.",
+     "Blood pressure does that, not the pressure of dissolved oxygen.",
+     "The two gases move on their own."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-15",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In hard exercise the open lung capillaries hold 190 mL of blood, and the cardiac output is 24 L/min. How long does a red blood cell spend in them, in seconds?",
+   "why": {
+    "correct": "24 L/min is 24,000/60 = 400 mL each second. Transit time = volume/flow = 190/400 = 0.48 s, still longer than the 0.25 s that oxygen needs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190,
+      {
+       "fn": "div",
+       "args": [
+        24000,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        190,
+        24
+       ]
+      },
+      "why": "Change L/min into mL per second first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        190
+       ]
+      },
+      "why": "Upside down. Time is volume over flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-16",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lungs take up 250 mL of oxygen a minute at rest, and the diffusing capacity for oxygen is about 21 mL/min/mmHg. What mean difference in P<sub>O2</sub> across the membrane is enough?",
+   "why": {
+    "correct": "250/21 = 12 mmHg. The difference is 60 mmHg at the start of the capillary and close to 0 at the end, so the mean is modest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      250,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the difference at the start, 100 − 40. It shrinks along the capillary."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-diffusion-lung-17",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-diffusion-lung",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Carbon dioxide crosses the membrane with a driving pressure of only about 5 mmHg, against 60 for oxygen at the start. Which statement explains this? Select all that apply.",
+   "options": [
+    "The wall has channels that let carbon dioxide through but keep oxygen out",
+    "Carbon dioxide has less distance to travel, because it is made in the lungs",
+    "Carbon dioxide is far more soluble, so more of it moves for each mmHg",
+    "The body makes far less carbon dioxide than the oxygen it takes up"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Rate depends on solubility as well as pressure. That is why a thick membrane lowers oxygen long before it raises carbon dioxide.",
+    "options": [
+     "Not right: both gases cross mostly by dissolving through the cells.",
+     "Not right: it arrives with the blood and crosses the same wall.",
+     "Right: it diffuses about 20 times as fast through wet tissue at the same difference.",
+     "Not right: it makes about 0.8 of the amount."
+    ]
+   }
+  }
+ ]
+}
