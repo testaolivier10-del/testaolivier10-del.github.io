@@ -2,13 +2,13 @@
  "stimuli": {
   "poisson-counts-s1": {
    "kind": "quantitative",
-   "title": "Orchids in square plots",
-   "text": "Orchids are scattered at random over a large meadow, with a mean of 2.0 plants per square meter. Let <i>X</i> be the number in a random plot of one square meter.",
+   "title": "Gentians in square plots",
+   "text": "Gentians are scattered at random over a large meadow, with a mean of 2.0 plants per square meter. Let <i>X</i> be the number in a random plot of one square meter.",
    "invented": true,
    "table": {
     "caption": "Poisson distribution with a mean of 2.0 (invented data for practice)",
     "cols": [
-     "Orchids, x",
+     "Gentians, x",
      "Probability"
     ],
     "rows": [
@@ -128,7 +128,7 @@
     "options": [
      "That has a fixed number of trials, so it is binomial.",
      "Right: events that come independently, at some average rate, in a stretch of time.",
-     "That counts trials until a success. It is geometric.",
+     "That counts trials until a success. The next topic deals with it.",
      "That is a measurement, not a count."
     ]
    }
@@ -141,7 +141,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for the probability of exactly 3 orchids. Then give its value.",
+   "q": "Write the setup for the probability of exactly 3 gentians. Then give its value.",
    "stimulus": "poisson-counts-s1",
    "why": {
     "correct": "$\\frac{2^3 e^{-2}}{3!} = \\frac{8 \\times 0.1353}{6} = 0.180$."
@@ -166,7 +166,7 @@
        2
       ]
      },
-     "prob": false,
+     "prob": true,
      "tol": 0.002
     }
    }
@@ -179,7 +179,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What is the probability that a plot has at least one orchid?",
+   "q": "What is the probability that a plot has at least one gentian?",
    "stimulus": "poisson-counts-s1",
    "why": {
     "correct": "$1 - e^{-2} = 1 - 0.135 = 0.865$."
@@ -232,7 +232,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What is the probability that a plot of <i>half</i> a square meter has no orchid?",
+   "q": "What is the probability that a plot of <i>half</i> a square meter has no gentian?",
    "stimulus": "poisson-counts-s1",
    "why": {
     "correct": "Half the area has half the mean: 1.0 plant. So $e^{-1} = 0.368$."
@@ -616,7 +616,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Flies lay eggs at random on 80 slices of fruit, with a mean of 2.5 eggs per slice. How many slices would you expect to stay free of eggs?",
+   "q": "Flies lay eggs at random on 80 slices of fruit, with a mean of 2.5 eggs per slice. How many slices would you expect to stay free of eggs? Give one decimal place.",
    "why": {
     "correct": "$e^{-2.5} = 0.0821$, and $80 \\times 0.0821 = 6.6$ slices. Even with 2.5 eggs per slice on average, some slices escape."
    },
