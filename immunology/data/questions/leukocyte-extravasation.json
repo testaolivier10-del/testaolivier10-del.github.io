@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "leukocyte-extravasation-s1": {
+   "kind": "quantitative",
+   "title": "Slow down to get off",
+   "text": "A camera follows neutrophils in a small vein near an infected cut and in the tissue next to it.",
+   "invented": true,
+   "table": {
+    "caption": "How fast a neutrophil moves (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Speed"
+    ],
+    "rows": [
+     [
+      "carried by the blood",
+      "900 µm per second"
+     ],
+     [
+      "rolling on the wall",
+      "10 µm per second"
+     ],
+     [
+      "crawling in the tissue",
+      "12 µm per minute"
+     ]
+    ]
+   }
+  },
+  "leukocyte-extravasation-s2": {
+   "kind": "quantitative",
+   "title": "Four blocking antibodies",
+   "text": "Researchers watch small veins near an infection. In each test an antibody blocks one molecule. They count the neutrophils that roll, those that stick, and those found outside the vessel.",
+   "invented": true,
+   "table": {
+    "caption": "Neutrophils per field of view (invented data for practice)",
+    "cols": [
+     "Blocked",
+     "Rolling",
+     "Stuck",
+     "Outside"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "60",
+      "25",
+      "20"
+     ],
+     [
+      "E-selectin and P-selectin",
+      "3",
+      "1",
+      "1"
+     ],
+     [
+      "the integrin chain CD18",
+      "62",
+      "2",
+      "1"
+     ],
+     [
+      "the chemokine receptors",
+      "59",
+      "3",
+      "2"
+     ],
+     [
+      "CD31, at the seams between wall cells",
+      "61",
+      "27",
+      "3"
+     ]
+    ]
+   }
+  },
+  "leukocyte-extravasation-s3": {
+   "kind": "quantitative",
+   "title": "Many in the blood, few in the skin",
+   "text": "Three children have had repeated infections. A small skin scrape is covered with a chamber of fluid, and the neutrophils that enter it in four hours are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Neutrophils in blood and skin (invented data for practice)",
+    "cols": [
+     "Child",
+     "Neutrophils in blood (per µL)",
+     "Neutrophils in the chamber",
+     "CD18 on neutrophils",
+     "Sugar that selectins grip"
+    ],
+    "rows": [
+     [
+      "No illness",
+      "4,000",
+      "8,000",
+      "yes",
+      "yes"
+     ],
+     [
+      "Child 1",
+      "36,000",
+      "90",
+      "no",
+      "yes"
+     ],
+     [
+      "Child 2",
+      "28,000",
+      "400",
+      "yes",
+      "no"
+     ],
+     [
+      "Child 3",
+      "150",
+      "40",
+      "yes",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "leukocyte-extravasation-s4": {
+   "kind": "quantitative",
+   "title": "Following a trail, or just restless?",
+   "text": "Neutrophils sit above a filter with small holes. CXCL8 is put above the filter, below it, or in both places. After an hour the cells that have moved through are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Neutrophils that crossed the filter (invented data for practice)",
+    "cols": [
+     "CXCL8 above",
+     "CXCL8 below",
+     "Cells moved through"
+    ],
+    "rows": [
+     [
+      "no",
+      "no",
+      "10"
+     ],
+     [
+      "no",
+      "yes",
+      "95"
+     ],
+     [
+      "yes",
+      "yes",
+      "28"
+     ],
+     [
+      "yes",
+      "no",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-leukocyte-extravasation-1",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "order",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps by which a neutrophil leaves the blood in order.",
+   "options": [
+    "Selectins catch it and it rolls along the wall",
+    "A chemokine on the wall signals to it",
+    "Its integrins open and hold on to ICAM-1",
+    "It squeezes between the wall cells",
+    "It crawls up the chemokine gradient in the tissue"
+   ],
+   "why": {
+    "correct": "Roll, get the signal, stick, cross, crawl."
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-2",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A stretch of vessel wall 300 µm long carries chemokine. How many seconds does a rolling cell spend on it?",
+   "stimulus": "leukocyte-extravasation-s1",
+   "why": {
+    "correct": "$\\frac{300}{10} = 30$ seconds. A cell carried by the blood passes in a third of a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        900
+       ]
+      },
+      "why": "That is the time for a cell carried by the blood. Use the rolling speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-3",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The bacteria are 0.30 mm from the vessel. How many minutes does the cell need to crawl there in a straight line?",
+   "stimulus": "leukocyte-extravasation-s1",
+   "why": {
+    "correct": "0.30 mm is 300 µm. $\\frac{300}{12} = 25$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        1000
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        12
+       ]
+      },
+      "why": "Change millimeters to micrometers first: 0.30 mm is 300 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-4",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is rolling needed before the cell can stick?",
+   "stimulus": "leukocyte-extravasation-s1",
+   "options": [
+    "It pushes chemokine off the wall and into the blood",
+    "It turns the neutrophil into a macrophage before it leaves",
+    "It gives the cell time to sense a chemokine",
+    "It wears away the coat of the cell so that integrins are bare"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fast cell would be past the signal before it could answer.",
+    "options": [
+     "Chemokine held on the wall is what the cell must meet.",
+     "Neutrophils stay neutrophils.",
+     "Right: 30 seconds instead of a third of a second on the same stretch of wall.",
+     "Integrins are on the surface already. They need a signal to open."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-5",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which step are the cells stopped when CD18 is blocked?",
+   "stimulus": "leukocyte-extravasation-s2",
+   "options": [
+    "Between rolling and sticking",
+    "After crossing, in the tissue",
+    "Between sticking and crossing",
+    "Before rolling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the last column that looks normal. The block comes right after it.",
+    "options": [
+     "Right: as many roll as before, and hardly any stick.",
+     "They never reach the tissue.",
+     "Then many would be stuck. There are 2.",
+     "62 cells roll, the same as with nothing blocked."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-6",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Blocking CD18 and blocking the chemokine receptors give almost the same numbers. Why?",
+   "stimulus": "leukocyte-extravasation-s2",
+   "options": [
+    "Both molecules catch the cell when it first touches the wall",
+    "Chemokines hold the cell on the wall in place of integrins",
+    "Both are needed for the change from rolling to sticking",
+    "CD18 is a chemokine receptor with another name"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two proteins in the same step give the same failure. You need another test to tell them apart.",
+    "options": [
+     "That is the job of selectins, and rolling is normal here.",
+     "A chemokine is a signal, not a rope.",
+     "Right: the chemokine gives the signal, and the integrin carries it out.",
+     "It is a chain of integrins such as LFA-1. Chemokine receptors are another family."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-7",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which test would tell the two apart?",
+   "stimulus": "leukocyte-extravasation-s2",
+   "options": [
+    "Count the bacteria in the tissue in both cases",
+    "Block the selectins as well in both cases",
+    "Add more chemokine to the wall in both cases",
+    "Force the integrins open with a drug in both cases"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Skip the signal and see if the machine behind it works.",
+    "options": [
+     "Few neutrophils arrive in either case, so the bacteria would look alike.",
+     "Then nothing rolls in either case, and no difference can show.",
+     "Blocked receptors do not hear it, and blocked CD18 cannot act on it.",
+     "Right: cells with blocked receptors would stick again, and cells with blocked CD18 would not."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-8",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does CD31 do, to judge from the last row?",
+   "stimulus": "leukocyte-extravasation-s2",
+   "options": [
+    "It helps cells to roll along the wall",
+    "It calls cells from the bone marrow",
+    "It helps stuck cells to pass through the wall",
+    "It opens integrins on rolling cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CD31, also called PECAM-1, sits on leukocytes and at the seams between wall cells.",
+    "options": [
+     "Rolling is normal without it.",
+     "The table counts cells at the vessel wall.",
+     "Right: 27 cells are stuck, yet only 3 get out.",
+     "Sticking is normal without it."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-9",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more neutrophils per µL does child 1 have in the blood than the child with no illness?",
+   "stimulus": "leukocyte-extravasation-s3",
+   "why": {
+    "correct": "$\\frac{36{,}000}{4{,}000} = 9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36000,
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36000,
+        4000
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-10",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong in child 1?",
+   "stimulus": "leukocyte-extravasation-s3",
+   "options": [
+    "Neutrophils reach the skin but fail to swallow bacteria",
+    "The bone marrow makes too few neutrophils",
+    "Neutrophils stick but fail to roll",
+    "Neutrophils roll but fail to stick"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cells pile up in the blood because they cannot get out, and the marrow keeps answering the alarm.",
+    "options": [
+     "Very few reach the skin.",
+     "The blood holds nine times the usual number.",
+     "The sugar for selectins is there, so rolling should be normal.",
+     "Right: without CD18 there are no working LFA-1 integrins. This is leukocyte adhesion deficiency type 1."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-11",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does child 3 differ from the other two patients?",
+   "stimulus": "leukocyte-extravasation-s3",
+   "options": [
+    "The cells lack an integrin and are unable to stick",
+    "The cells lack the sugar and are unable to roll",
+    "The cells are too few, not stuck in the blood",
+    "The cells leave the blood too fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A low count and a high count can both mean few cells in the tissue. The blood count tells you which problem it is.",
+    "options": [
+     "CD18 is present in this child.",
+     "The sugar is present in this child.",
+     "Right: 150 per µL is very low, while the sticking molecules are there.",
+     "Then the chamber would be full. It holds 40."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-12",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sign would you expect in child 1 at the site of an infection?",
+   "stimulus": "leukocyte-extravasation-s3",
+   "options": [
+    "Hardly any pus",
+    "Far more pus than usual",
+    "No bacteria",
+    "A swarm of eosinophils in place of neutrophils"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other signs are poor wound healing, and an umbilical cord that falls off weeks late.",
+    "options": [
+     "Right: pus is mostly dead neutrophils, and few arrive.",
+     "The extra cells are in the blood, not in the tissue.",
+     "Bacteria multiply when neutrophils stay away.",
+     "They use the same integrins, so they are held back too."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-13",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more cells moved through with CXCL8 below only than with none at all?",
+   "stimulus": "leukocyte-extravasation-s4",
+   "why": {
+    "correct": "$\\frac{95}{10} = 9.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      95,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        10
+       ]
+      },
+      "why": "That is the row with CXCL8 on both sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-14",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the row with CXCL8 on both sides show?",
+   "stimulus": "leukocyte-extravasation-s4",
+   "options": [
+    "CXCL8 has no effect without a filter",
+    "The cells had used up the CXCL8 below",
+    "CXCL8 makes cells stick to the filter",
+    "Most of the movement needs a difference in level"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "CXCL8 makes cells more restless, so 28 is above 10. To send them one way takes a gradient. That is chemotaxis.",
+    "options": [
+     "A filter was there in each test.",
+     "There is no sign of that, and in the second row they still moved.",
+     "Then the row with CXCL8 below only would be low too.",
+     "Right: with the same amount on both sides the number falls from 95 to 28."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-15",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation leaves CXCL8 dissolved in the blood instead of held on the vessel wall. What follows?",
+   "stimulus": "leukocyte-extravasation-s4",
+   "options": [
+    "More cells stop near the infection",
+    "The cells roll faster than before",
+    "Fewer cells stop near the infection",
+    "The cells lose their CXCL8 receptors for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chemokines are held on sugar chains on the wall, like a sign on a door.",
+    "options": [
+     "Cells would meet CXCL8 everywhere, with nothing to mark the spot.",
+     "Rolling depends on selectins and blood flow.",
+     "Right: the signal is washed away and no longer marks the place.",
+     "They may answer less for a while, but the receptors come back."
+    ]
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-16",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "First slow, then stop."
+   },
+   "specific": {
+    "frame": "The grip of a selectin is ___, so the cell rolls. The grip of an opened integrin is ___, so the cell stops.",
+    "slots": {
+     "a": {
+      "label": "Selectin",
+      "options": [
+       "loose and brief",
+       "strong and lasting",
+       "made by antibodies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the cell would stop at the first touch.",
+       "2": "Selectins are proteins of the vessel wall and blood cells."
+      }
+     },
+     "b": {
+      "label": "Opened integrin",
+      "options": [
+       "strong",
+       "weaker than that of a selectin",
+       "aimed at sugars"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the cell would be swept away.",
+       "2": "Selectins hold sugars. Integrins hold proteins such as ICAM-1."
+      }
+     }
+    },
+    "model": "The grip of a selectin is loose and brief, so the cell rolls. The grip of an opened integrin is strong, so the cell stops."
+   }
+  },
+  {
+   "id": "imm-leukocyte-extravasation-17",
+   "unit": "cytokines-inflammation",
+   "topic": "leukocyte-extravasation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "TNF from macrophages reaches the wall of a small vein. Which changes help leukocytes to leave the blood there? Select all that apply.",
+   "options": [
+    "The blood flows faster along the wall",
+    "The wall cells show E-selectin",
+    "Neutrophils lose their CD18",
+    "The wall cells show more ICAM-1"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The infected tissue changes the wall, and the wall picks the exit.",
+    "options": [
+     "In inflamed small veins blood flows more slowly, which helps cells to touch the wall.",
+     "It appears within an hour or two and catches passing cells.",
+     "They would then be unable to stick.",
+     "Opened integrins hold on to it."
+    ]
+   }
+  }
+ ]
+}

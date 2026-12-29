@@ -1,0 +1,76 @@
+{
+ "topic": "leukocyte-extravasation",
+ "hook": "A neutrophil races through a small vein at nearly a millimeter a second. A few cells deep in the tissue there are bacteria. Somehow it must notice, brake, stop and climb out through the wall, at just this spot.",
+ "prereq": [
+  {
+   "q": "What do macrophages release soon after they detect bacteria?",
+   "options": [
+    "TNF and IL-1β",
+    "Antibodies",
+    "Oxygen"
+   ],
+   "correct": 0,
+   "why": "These cytokines act on nearby cells, the vessel wall included.",
+   "review": "cytokines-receptors"
+  },
+  {
+   "q": "Which cells arrive first in large numbers from the blood?",
+   "options": [
+    "Neutrophils",
+    "Plasma cells",
+    "Mast cells"
+   ],
+   "correct": 0,
+   "why": "Neutrophils come within hours. Mast cells live in the tissue already.",
+   "review": "myeloid-cells"
+  }
+ ],
+ "figure": {
+  "figure": "extravasation-steps",
+  "caption": "Drawn to show the order. In a real vessel the five steps take a few minutes."
+ },
+ "chain": [
+  {
+   "cause": "Macrophages release TNF and IL-1β",
+   "effect": "the wall of a small vein shows selectins and more ICAM-1"
+  },
+  {
+   "cause": "Selectins grip sugars on a passing neutrophil",
+   "effect": "it slows down and rolls"
+  },
+  {
+   "cause": "It meets a chemokine held on the wall",
+   "effect": "its integrins open"
+  },
+  {
+   "cause": "The integrins hold on to ICAM-1",
+   "effect": "the cell stops"
+  },
+  {
+   "cause": "It squeezes between wall cells",
+   "effect": "it crawls up the gradient to the microbes"
+  }
+ ],
+ "ideas": [
+  "Selectins: loose grip on sugars, rolling. Integrins: firm grip on ICAM-1, stopping.",
+  "A chemokine is the signal between the two. It opens the integrins.",
+  "Chemokines work through receptors with a G protein, not through JAKs.",
+  "CXCL8 (also called IL-8) calls neutrophils. CCL2 calls monocytes.",
+  "No CD18: many neutrophils in the blood, few in the tissue, little pus."
+ ],
+ "misconception": {
+  "wrong": "Leukocytes leak out wherever a vessel is damaged.",
+  "right": "They leave through an intact wall, one by one, at places that the infected tissue has marked."
+ },
+ "check": [
+  "imm-leukocyte-extravasation-1",
+  "imm-leukocyte-extravasation-2",
+  "imm-leukocyte-extravasation-4",
+  "imm-leukocyte-extravasation-5",
+  "imm-leukocyte-extravasation-6",
+  "imm-leukocyte-extravasation-10",
+  "imm-leukocyte-extravasation-14",
+  "imm-leukocyte-extravasation-17"
+ ],
+ "summary": "A leukocyte leaves the blood in steps. Selectins on the inflamed wall catch it and it rolls. A chemokine held on the wall signals to it, its integrins open and grip ICAM-1, and it stops. It then squeezes between the wall cells and follows the chemokine gradient. Each step needs its own molecules, so a missing one, as in leukocyte adhesion deficiency, leaves cells trapped in the blood."
+}
