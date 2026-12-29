@@ -1,0 +1,214 @@
+{
+ "id": "frq-three-hamster-strains",
+ "type": "problem",
+ "points": 10,
+ "title": "Three hamster strains and one missing cell each",
+ "units": [
+  "immune-overview"
+ ],
+ "topics": [
+  "lymphocyte-types",
+  "myeloid-cells",
+  "clonal-selection",
+  "lymphoid-organs"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three hamster strains",
+  "invented": true,
+  "text": "A breeder finds two hamster strains that fall ill easily. A laboratory compares them with an ordinary strain. It counts blood cells, then injects a harmless protein, L, on day 0 and again on day 40, and measures antibody to L ten days after each injection.",
+  "table": {
+   "caption": "Blood counts and antibody to protein L (invented data for practice)",
+   "cols": [
+    "",
+    "Ordinary",
+    "Strain R",
+    "Strain S"
+   ],
+   "rows": [
+    [
+     "White blood cells per µL",
+     "8,000",
+     "2,600",
+     "7,800"
+    ],
+    [
+     "Neutrophils",
+     "35%",
+     "6%",
+     "36%"
+    ],
+    [
+     "Lymphocytes with CD3",
+     "42%",
+     "58%",
+     "43%"
+    ],
+    [
+     "Lymphocytes with CD19",
+     "15%",
+     "22%",
+     "0%"
+    ],
+    [
+     "Antibody to L, day 10 (units)",
+     "12",
+     "11",
+     "0"
+    ],
+    [
+     "Antibody to L, day 50 (units)",
+     "540",
+     "510",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "The percentages are shares of all white blood cells. Work out the neutrophil count per µL in the ordinary strain and in strain R, and say how many times lower strain R is.",
+   "rubric": [
+    {
+     "point": "Ordinary: 0.35 × 8,000 = 2,800 per µL. Strain R: 0.06 × 2,600 = 156 per µL.",
+     "accept": [
+      "both counts right"
+     ]
+    },
+    {
+     "point": "2,800/156 = about 18 times lower.",
+     "accept": [
+      "17 to 19 times"
+     ]
+    }
+   ],
+   "sample": "Ordinary: 0.35 × 8,000 = 2,800 per µL. Strain R: 0.06 × 2,600 = 156 per µL. Strain R has about 18 times fewer.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         8000,
+         0.35
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2600,
+         0.06
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         35,
+         6
+        ]
+       },
+       "why": "You compared the percents. The totals differ, so work out each count first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Strain R gets bacterial skin infections within a day of a scratch. Explain why, and explain why its antibody response is nevertheless normal.",
+   "rubric": [
+    {
+     "point": "Neutrophils are the first phagocytes to arrive from the blood, within hours, and strain R has very few.",
+     "accept": [
+      "early innate defense is missing"
+     ]
+    },
+    {
+     "point": "Antibody comes from B cells and their descendants, and strain R has B cells (CD19) and T cells (CD3).",
+     "accept": [
+      "its lymphocytes are present and work"
+     ]
+    }
+   ],
+   "sample": "Neutrophils arrive within hours and swallow bacteria. Strain R has too few, so bacteria multiply on the first day. Antibody is made by plasma cells, which come from B cells. Strain R has B and T cells, so this part works."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which cell does strain S lack? Name two pieces of evidence from the table.",
+   "rubric": [
+    {
+     "point": "B cells.",
+     "accept": [
+      "B lymphocytes"
+     ]
+    },
+    {
+     "point": "No cells with CD19, and no antibody to L after either injection.",
+     "accept": [
+      "both pieces of evidence"
+     ]
+    }
+   ],
+   "sample": "Strain S lacks B cells. It has no cells with CD19, the marker of B cells, and it makes no antibody to L even after two injections."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Compare the two antibody values of the ordinary strain, and explain the difference with clonal selection.",
+   "rubric": [
+    {
+     "point": "The second value is 540/12 = 45 times higher.",
+     "accept": [
+      "about 45 times"
+     ]
+    },
+    {
+     "point": "The first injection selected and multiplied the few B cells that fit L, and memory cells remained, so the second response started from more cells.",
+     "accept": [
+      "memory cells from the first response"
+     ]
+    }
+   ],
+   "sample": "The second response is 45 times stronger. On day 0 only a few B cells fit L. L selected them, they divided, and some descendants stayed as memory cells. On day 40 the response started from these many cells, which also react faster."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Serum from an ordinary hamster on day 50 is given to a strain S hamster. Predict whether it will have antibody to L the next day and one year later, with a reason for each.",
+   "rubric": [
+    {
+     "point": "The next day: yes, because serum carries the antibody.",
+     "accept": [
+      "ready-made antibody was transferred"
+     ]
+    },
+    {
+     "point": "A year later: no, because the antibody breaks down and no cells that could make more were given.",
+     "accept": [
+      "no plasma cells or memory cells in serum"
+     ]
+    }
+   ],
+   "sample": "The next day it has antibody, because serum carries it. A year later the antibody has broken down. Serum has no cells, and strain S has no B cells of its own, so nothing replaces it."
+  }
+ ]
+}
