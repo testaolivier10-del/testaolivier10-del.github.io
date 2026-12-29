@@ -1,0 +1,778 @@
+{
+ "stimuli": {
+  "acids-bases-buffers-s1": {
+   "kind": "quantitative",
+   "title": "Four liquids from a kitchen",
+   "text": "A class measures the pH of four liquids at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "pH of four liquids (invented data for practice)",
+    "cols": [
+     "Liquid",
+     "pH"
+    ],
+    "rows": [
+     [
+      "Lime juice",
+      "2"
+     ],
+     [
+      "Black coffee",
+      "5"
+     ],
+     [
+      "Distilled water, boiled and sealed",
+      "7"
+     ],
+     [
+      "Soapy dishwater",
+      "10"
+     ]
+    ]
+   }
+  },
+  "acids-bases-buffers-s2": {
+   "kind": "quantitative",
+   "title": "Drops of acid into two beakers",
+   "text": "Each beaker holds 100 mL. The same acid is added drop by drop to both.",
+   "invented": true,
+   "table": {
+    "caption": "pH as acid is added (invented data for practice)",
+    "cols": [
+     "Drops of acid",
+     "pH in beaker 1",
+     "pH in beaker 2"
+    ],
+    "rows": [
+     [
+      "0",
+      "7.0",
+      "7.0"
+     ],
+     [
+      "5",
+      "3.3",
+      "6.9"
+     ],
+     [
+      "10",
+      "3.0",
+      "6.8"
+     ],
+     [
+      "20",
+      "2.7",
+      "6.6"
+     ]
+    ]
+   }
+  },
+  "acids-bases-buffers-s3": {
+   "kind": "quantitative",
+   "title": "Bubbles in a mussel tank",
+   "text": "A hatchery raises young mussels in seawater. One tank gets ordinary air bubbles. The other gets air with extra carbon dioxide. Mussels build their shells from calcium and carbonate ions.",
+   "invented": true,
+   "table": {
+    "caption": "Mussels in two tanks (invented data for practice)",
+    "cols": [
+     "Tank",
+     "pH",
+     "Average shell thickness after 60 days (µm)"
+    ],
+    "rows": [
+     [
+      "Ordinary air",
+      "8.1",
+      "50"
+     ],
+     [
+      "Extra carbon dioxide",
+      "7.8",
+      "41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-acids-bases-buffers-1",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an acid do in water?",
+   "options": [
+    "It raises the concentration of H<sup>+</sup>",
+    "It raises the concentration of OH<sup>−</sup>",
+    "It raises the pH of the water above 7",
+    "It keeps the pH of the water the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acids add H<sup>+</sup> and lower the pH. Bases remove H<sup>+</sup> and raise it.",
+    "options": [
+     "Right: most acids do this by giving up H<sup>+</sup>.",
+     "That is what a base does. When H<sup>+</sup> goes up, OH<sup>−</sup> goes down.",
+     "More H<sup>+</sup> means a lower pH.",
+     "That is the job of a buffer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-2",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is the H<sup>+</sup> concentration in lime juice than in black coffee?",
+   "stimulus": "acids-bases-buffers-s1",
+   "why": {
+    "correct": "The difference is 5 − 2 = 3 units, and each unit is a factor of 10: 10 × 10 × 10 = 1,000 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        2
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the difference in pH. Each unit stands for a factor of 10."
+     },
+     {
+      "value": 30,
+      "why": "Multiply the tens, do not add them: 10 × 10 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-3",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the H<sup>+</sup> concentration in the coffee, in M?",
+   "stimulus": "acids-bases-buffers-s1",
+   "why": {
+    "correct": "[H<sup>+</sup>] = 10<sup>−5</sup> M = 0.00001 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hFromPh",
+     "args": [
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the pH. The concentration is 10 to the power of −5."
+     },
+     {
+      "value": 100000,
+      "why": "The exponent is negative, so the number is far smaller than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-4",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which liquid has more OH<sup>−</sup> than H<sup>+</sup>?",
+   "stimulus": "acids-bases-buffers-s1",
+   "options": [
+    "Lime juice",
+    "Black coffee",
+    "Distilled water",
+    "Soapy dishwater"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At 25 °C: below 7 acidic, 7 neutral, above 7 basic.",
+    "options": [
+     "Its pH of 2 means far more H<sup>+</sup> than OH<sup>−</sup>.",
+     "At pH 5 there is more H<sup>+</sup> than OH<sup>−</sup>.",
+     "At pH 7 the two are equal, so it is neutral.",
+     "Right: a pH above 7 means that it is basic."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-5",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the OH<sup>−</sup> concentration in the soapy dishwater, in M? At 25 °C, [H<sup>+</sup>] × [OH<sup>−</sup>] = 10<sup>−14</sup>.",
+   "stimulus": "acids-bases-buffers-s1",
+   "why": {
+    "correct": "[H<sup>+</sup>] = 10<sup>−10</sup> M. Then [OH<sup>−</sup>] = 10<sup>−14</sup> ÷ 10<sup>−10</sup> = 10<sup>−4</sup> M = 0.0001 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1e-14,
+      {
+       "fn": "hFromPh",
+       "args": [
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        10
+       ]
+      },
+      "why": "That is the H+ concentration. Divide 10^−14 by it."
+     },
+     {
+      "from": {
+       "fn": "hFromPh",
+       "args": [
+        14
+       ]
+      },
+      "why": "Divide by the H+ concentration: subtract the exponents, 14 − 10 = 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-6",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which beaker holds a buffer, and how can you tell?",
+   "stimulus": "acids-bases-buffers-s2",
+   "options": [
+    "Beaker 1, because its pH reached the lowest value",
+    "Beaker 2, because its pH changed very little",
+    "Beaker 2, because its pH started at exactly 7.0",
+    "Neither, because the pH went down in both of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A buffer resists. Compare the size of the change.",
+    "options": [
+     "A buffer resists change. This one changed by more than 4 units.",
+     "Right: it fell by 0.4 units, while the other fell by 4.3.",
+     "Both started at 7.0.",
+     "A buffer slows the change. It does not stop it completely."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-7",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the H<sup>+</sup> concentration in beaker 1 rise from 0 to 10 drops?",
+   "stimulus": "acids-bases-buffers-s2",
+   "why": {
+    "correct": "From pH 7.0 to 3.0 is 4 units: 10<sup>4</sup> = 10,000 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        3
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the change in pH. Each unit is a factor of 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-8",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where did most of the added H<sup>+</sup> go in beaker 2?",
+   "stimulus": "acids-bases-buffers-s2",
+   "options": [
+    "It left the beaker as hydrogen gas",
+    "It turned back into the acid that was added",
+    "It was picked up by the base part of the buffer",
+    "It was spread thin by the extra water in the beaker"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A buffer has two parts: a base that takes up H<sup>+</sup> and an acid that can release it.",
+    "options": [
+     "No bubbles are needed to explain this. The H<sup>+</sup> stayed in the liquid, bound to something.",
+     "Strong acids do not take their H<sup>+</sup> back in water.",
+     "Right: bound H<sup>+</sup> is no longer free, and pH counts only free H<sup>+</sup>.",
+     "Both beakers held 100 mL, so dilution is the same in both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-9",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen in beaker 2 if hundreds of drops of acid were added?",
+   "stimulus": "acids-bases-buffers-s2",
+   "options": [
+    "The pH would drop fast once the base part was used up",
+    "The pH would stay close to 6.6 for as long as you add acid",
+    "The pH would climb back to 7.0 when the acid ran out",
+    "The pH would rise, because the buffer would overreact"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The amount of acid or base that a buffer can handle is its capacity.",
+    "options": [
+     "Right: a buffer can take up a limited amount of H<sup>+</sup>.",
+     "The base part runs out, and after that nothing holds the pH.",
+     "A buffer does not pull the pH back to where it began.",
+     "Added acid never raises the pH of a buffer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-10",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does extra carbon dioxide lower the pH of the water?",
+   "stimulus": "acids-bases-buffers-s3",
+   "options": [
+    "Carbon dioxide takes up H<sup>+</sup> from the water",
+    "Carbon dioxide pushes the oxygen out of the water",
+    "Carbon dioxide makes the water in the tank warmer than usual",
+    "Carbon dioxide forms carbonic acid, which releases H<sup>+</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same reaction takes place in the ocean, in blood and in a can of soda.",
+    "options": [
+     "That would raise the pH.",
+     "Losing oxygen gas does not change the H<sup>+</sup> concentration.",
+     "The table shows nothing about warming, and that is not how the pH falls here.",
+     "Right: CO<sub>2</sub> + H<sub>2</sub>O gives H<sub>2</sub>CO<sub>3</sub>, which gives H<sup>+</sup> and HCO<sub>3</sub><sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-11",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By how many times did the H<sup>+</sup> concentration rise when the pH went from 8.1 to 7.8?",
+   "stimulus": "acids-bases-buffers-s3",
+   "why": {
+    "correct": "10<sup>8.1 − 7.8</sup> = 10<sup>0.3</sup> = 2.0 times. A small step on the pH scale is a large change in H<sup>+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.8
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        8.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is the change in pH. Raise 10 to this power."
+     },
+     {
+      "value": 3,
+      "why": "Each unit is a factor of 10, but 0.3 units is 10^0.3, not 0.3 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-12",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent were the shells thinner in the tank with extra carbon dioxide?",
+   "stimulus": "acids-bases-buffers-s3",
+   "why": {
+    "correct": "(50 − 41) ÷ 50 = 9 ÷ 50 = 0.18, or 18%. The added H<sup>+</sup> binds carbonate ions, so fewer are left for building shell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        41
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        41,
+        50
+       ]
+      },
+      "why": "That is how thick the shells are compared with the others. Subtract it from 100%."
+     },
+     {
+      "value": 9,
+      "why": "That is the difference in µm. Divide it by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-13",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The fluid in a dog's stomach has a pH of 1.5 and its blood has a pH of 7.5. Write the setup for how many times higher the H<sup>+</sup> concentration is in the stomach, then the number.",
+   "why": {
+    "correct": "10<sup>−1.5</sup> ÷ 10<sup>−7.5</sup> = 10<sup>6</sup> = 1,000,000 times."
+   },
+   "setup": {
+    "answer": "10^(-1.5) / 10^(-7.5)",
+    "mistakes": [
+     {
+      "expr": "10^(-7.5) / 10^(-1.5)",
+      "why": "That is upside down. The stomach has more H+, so it goes on top."
+     },
+     {
+      "expr": "10 * (7.5 - 1.5)",
+      "why": "Each unit multiplies by 10, so raise 10 to the power of the difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "hFromPh",
+        "args": [
+         1.5
+        ]
+       },
+       {
+        "fn": "hFromPh",
+        "args": [
+         7.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-14",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A solution has an H<sup>+</sup> concentration of 0.001 M. What is its pH?",
+   "why": {
+    "correct": "0.001 = 10<sup>−3</sup>, so the pH is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      0.001
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "The pH is the negative of the exponent, so the sign changes."
+     },
+     {
+      "value": 0.001,
+      "why": "That is the concentration. The pH is the negative of its exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-15",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hydrochloric acid is a strong acid and acetic acid, the acid of vinegar, is a weak one. What does this mean?",
+   "options": [
+    "Hydrochloric acid is sold as a more concentrated solution",
+    "Hydrochloric acid gives up nearly all of its H<sup>+</sup> in water",
+    "Acetic acid has fewer hydrogen atoms in each molecule",
+    "Acetic acid raises the pH and hydrochloric acid lowers it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong: comes apart nearly fully. Weak: comes apart in part, and the reaction runs both ways. Buffers need weak acids.",
+    "options": [
+     "Strength is not concentration. You can have very dilute strong acid.",
+     "Right: in a weak acid most of the molecules keep their H<sup>+</sup>.",
+     "It has four and HCl has one. What counts is how readily an H<sup>+</sup> leaves.",
+     "Both lower it. Hydrochloric acid does so more at equal concentration."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-16",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You hold your breath for 30 seconds. CO<sub>2</sub> builds up in the blood: CO<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>2</sub>CO<sub>3</sub> ⇌ H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>. What happens to the pH of the blood?",
+   "options": [
+    "It rises a little, because more bicarbonate is formed",
+    "It rises a little, because the oxygen is being used up",
+    "It falls a little, because the reaction moves to the right",
+    "It does not change, because blood has a buffer in it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Breathing out CO<sub>2</sub> pulls the reaction back to the left and removes H<sup>+</sup>. Your breathing rate helps to set the pH of your blood.",
+    "options": [
+     "Bicarbonate does rise, but an H<sup>+</sup> comes with each one.",
+     "Oxygen does not appear in this reaction.",
+     "Right: more CO<sub>2</sub> on the left leads to more H<sup>+</sup> on the right.",
+     "A buffer makes the change small. It does not make it zero."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-17",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about pH are right? Select all that apply.",
+   "options": [
+    "A solution at pH 4 has twice as much H<sup>+</sup> as one at pH 8",
+    "A solution at pH 6 has ten times as much H<sup>+</sup> as one at pH 7",
+    "A neutral solution contains no H<sup>+</sup> and no OH<sup>−</sup>",
+    "Adding a base to a solution lowers its H<sup>+</sup> concentration"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Low pH, much H<sup>+</sup>. High pH, little H<sup>+</sup>.",
+    "options": [
+     "Not right: 4 units is a factor of 10,000.",
+     "Right: one unit is a factor of 10, and the lower pH has more.",
+     "Not right: it has equal amounts of both, 10<sup>−7</sup> M at 25 °C.",
+     "Right: the base takes up H<sup>+</sup>, or its OH<sup>−</sup> joins with H<sup>+</sup> to form water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-18",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner sprints, and acid enters the blood from the muscles. Complete the statement.",
+   "why": {
+    "correct": "The carbonic acid turns into water and CO<sub>2</sub>, and the CO<sub>2</sub> is breathed out."
+   },
+   "specific": {
+    "frame": "The extra H<sup>+</sup> joins with ___. This forms ___. As a result the blood pH ___.",
+    "slots": {
+     "a": {
+      "label": "H+ joins with",
+      "options": [
+       "bicarbonate",
+       "carbon dioxide",
+       "sodium ions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CO<sub>2</sub> does not pick up H<sup>+</sup>. The base part of this buffer does.",
+       "2": "Both are positive, so they do not bind."
+      }
+     },
+     "b": {
+      "label": "What forms",
+      "options": [
+       "carbonic acid",
+       "hydroxide ions",
+       "salt crystals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Taking up H<sup>+</sup> does not make OH<sup>−</sup>.",
+       "2": "Everything stays dissolved."
+      }
+     },
+     "c": {
+      "label": "The pH",
+      "options": [
+       "falls very little",
+       "falls to about 2",
+       "rises above 8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be the pH of stomach fluid and would be deadly. The buffer prevents it.",
+       "2": "Adding acid does not raise the pH."
+      }
+     }
+    },
+    "model": "The extra H<sup>+</sup> joins with bicarbonate. This forms carbonic acid. As a result the blood pH falls very little."
+   }
+  },
+  {
+   "id": "gbi-acids-bases-buffers-19",
+   "unit": "atoms-water",
+   "topic": "acids-bases-buffers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair could work together as a buffer near neutral pH? Select all that apply.",
+   "options": [
+    "Hydrochloric acid and table salt",
+    "Sugar and water",
+    "Carbonic acid and bicarbonate",
+    "Sodium hydroxide and water"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look for a weak acid with its partner that has one H<sup>+</sup> less.",
+    "options": [
+     "Not right: HCl is a strong acid, and chloride does not take up H<sup>+</sup> in water.",
+     "Not right: sugar does not give up or take up H<sup>+</sup> in this range.",
+     "Right: a weak acid and the base that is left when it loses H<sup>+</sup>.",
+     "Not right: a strong base gives OH<sup>−</sup> and has no weak acid beside it."
+    ]
+   }
+  }
+ ]
+}

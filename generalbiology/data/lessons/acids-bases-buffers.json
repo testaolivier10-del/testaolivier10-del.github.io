@@ -1,0 +1,72 @@
+{
+ "topic": "acids-bases-buffers",
+ "hook": "Your blood has a pH near 7.4. If it fell to 7.0 for long, or rose to 7.8, you would probably die. Yet you eat lemons, drink soda and make acid each time you run up the stairs. Something in your blood absorbs all of it, minute after minute.",
+ "prereq": [
+  {
+   "q": "A solution is diluted from 0.1 M to 0.01 M. How many times less concentrated is it?",
+   "options": [
+    "10 times",
+    "2 times",
+    "0.09 times"
+   ],
+   "correct": 0,
+   "why": "0.1 ÷ 0.01 = 10.",
+   "review": "solutions-concentration"
+  },
+  {
+   "q": "What is an H<sup>+</sup> ion?",
+   "options": [
+    "A hydrogen atom that lost its electron",
+    "A hydrogen atom that gained an electron",
+    "Two hydrogen atoms that share electrons"
+   ],
+   "correct": 0,
+   "why": "It has one proton and no electron, so its charge is +1.",
+   "review": "ions-ionic-bonds"
+  }
+ ],
+ "figure": {
+  "figure": "acids-bases-buffers-scale",
+  "caption": "Low numbers mean more hydrogen ions."
+ },
+ "chain": [
+  {
+   "cause": "An acid gives up H<sup>+</sup>",
+   "effect": "the H<sup>+</sup> concentration rises and the pH falls"
+  },
+  {
+   "cause": "A base takes up H<sup>+</sup> or adds OH<sup>−</sup>",
+   "effect": "the H<sup>+</sup> concentration falls and the pH rises"
+  },
+  {
+   "cause": "A buffer binds extra H<sup>+</sup> or releases more",
+   "effect": "the pH hardly changes"
+  },
+  {
+   "cause": "CO<sub>2</sub> dissolves in water",
+   "effect": "carbonic acid forms, and the pH falls"
+  }
+ ],
+ "ideas": [
+  "<b>Acid:</b> adds H<sup>+</sup>. <b>Base:</b> removes H<sup>+</sup>.",
+  "pH = −log[H<sup>+</sup>]. One unit is a factor of 10, and lower means more H<sup>+</sup>.",
+  "At 25 °C, pH 7 is neutral and [H<sup>+</sup>] × [OH<sup>−</sup>] = 10<sup>−14</sup>.",
+  "A <b>buffer</b> is a weak acid with its matching base. It resists change until it is used up.",
+  "Blood: CO<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>2</sub>CO<sub>3</sub> ⇌ H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>."
+ ],
+ "misconception": {
+  "wrong": "A buffer keeps the pH at 7.",
+  "right": "A buffer resists change near its own pH, which may be 4.8 or 7.4 or 9. It slows the change down. It does not stop it, and it can run out."
+ },
+ "check": [
+  "gbi-acids-bases-buffers-1",
+  "gbi-acids-bases-buffers-2",
+  "gbi-acids-bases-buffers-3",
+  "gbi-acids-bases-buffers-4",
+  "gbi-acids-bases-buffers-6",
+  "gbi-acids-bases-buffers-7",
+  "gbi-acids-bases-buffers-13",
+  "gbi-acids-bases-buffers-14"
+ ],
+ "summary": "Acids raise and bases lower the concentration of H<sup>+</sup>. The pH scale counts H<sup>+</sup> in powers of ten, with low numbers for more of it. Buffers take up or release H<sup>+</sup> and keep the pH of cells and blood steady. When CO<sub>2</sub> dissolves in blood or in the ocean, it forms an acid."
+}
