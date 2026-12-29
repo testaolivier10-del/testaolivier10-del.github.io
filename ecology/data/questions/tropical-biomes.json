@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "tropical-biomes-s1": {
+   "kind": "quantitative",
+   "title": "Light on the way down",
+   "text": "Sensors hang at five heights on a tower in a rainforest. Each reading is given as a percent of the light above the trees.",
+   "invented": true,
+   "table": {
+    "caption": "Light at five heights (invented data for practice)",
+    "cols": [
+     "Height above ground (m)",
+     "Light (% of full light)"
+    ],
+    "rows": [
+     [
+      "45",
+      "100"
+     ],
+     [
+      "30",
+      "40"
+     ],
+     [
+      "20",
+      "12"
+     ],
+     [
+      "10",
+      "4"
+     ],
+     [
+      "1",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "tropical-biomes-s2": {
+   "kind": "quantitative",
+   "title": "A forest that drops its leaves",
+   "text": "A forest on a hot plain is watched for a year.",
+   "invented": true,
+   "table": {
+    "caption": "Rain and leaves in a tropical forest (invented data for practice)",
+    "cols": [
+     "Month",
+     "Rain (mm)",
+     "Trees with leaves (%)"
+    ],
+    "rows": [
+     [
+      "January",
+      "10",
+      "35"
+     ],
+     [
+      "March",
+      "5",
+      "15"
+     ],
+     [
+      "May",
+      "90",
+      "60"
+     ],
+     [
+      "July",
+      "240",
+      "100"
+     ],
+     [
+      "September",
+      "220",
+      "100"
+     ],
+     [
+      "November",
+      "40",
+      "80"
+     ]
+    ]
+   }
+  },
+  "tropical-biomes-s3": {
+   "kind": "visual",
+   "title": "How many trees can the rain support?",
+   "text": "The line shows the highest tree cover found at a given rainfall in African savannas. Below 650 mm a year it follows $C = 0.14 P - 14.2$, where $C$ is the tree and shrub cover in percent and $P$ is the rain in mm a year. The dots are five invented sites.",
+   "source": "Line from Sankaran and others, Nature 438 (2005), 854 sites in Africa; the five sites are invented",
+   "figure": "tropical-tree-cover-limit"
+  }
+ },
+ "items": [
+  {
+   "id": "eco-tropical-biomes-1",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets a savanna apart from a tropical rainforest?",
+   "options": [
+    "A savanna is found far from the equator, in cold regions",
+    "A savanna has a ground layer of grass and scattered trees",
+    "A savanna has rain that falls evenly over all four seasons of the year",
+    "A savanna has no large animals apart from birds and bats"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a rainforest the crowns meet and shade out grass.",
+    "options": [
+     "Savannas are tropical or nearly so. It is warm there all year.",
+     "Right: the trees stand apart, and light reaches the grass.",
+     "Savannas have a dry season. Rain in every month belongs to rainforest.",
+     "Many savannas are known for their large grazing animals."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-2",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of the light that reaches the sensor at 30 m, what percent reaches the sensor at 20 m?",
+   "stimulus": "tropical-biomes-s1",
+   "why": {
+    "correct": "$\\frac{12}{40} = 0.30$, so 30% gets through this layer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the share of the light above the forest. The question starts from the light at 30 m."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
+        12
+       ]
+      },
+      "why": "You subtracted. A share of the light needs a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-3",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which 10 m of forest take up the most light, as a share of full light?",
+   "stimulus": "tropical-biomes-s1",
+   "options": [
+    "From 30 m down to 20 m",
+    "From 20 m down to 10 m",
+    "From 11 m down to 1 m above the ground",
+    "The same share is taken up in each 10 m"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Crowns at that height are dense. Little light is left for anything below.",
+    "options": [
+     "Right: the reading falls from 40 to 12, which is 28 points in 10 m.",
+     "It falls from 12 to 4. That is 8 points.",
+     "It falls by about 3 points.",
+     "The drops are 28, 8 and about 3 points."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-4",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A big tree falls and leaves a hole in the canopy. What happens on the ground there in the next few years?",
+   "stimulus": "tropical-biomes-s1",
+   "options": [
+    "Grass takes over and the hole becomes savanna",
+    "Nothing grows because the soil dries out",
+    "Small trees that had hardly grown shoot up",
+    "Trees at the edge of the hole drop their leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many saplings wait for years in deep shade until a gap opens.",
+    "options": [
+     "Rain falls all year and seeds of trees are near, so trees close the hole.",
+     "Rainforest soil stays moist, and light is what was missing.",
+     "Right: light jumps from about 1.5% to a much higher value, and saplings race for the opening.",
+     "More light on their sides helps the edge trees. It gives them no reason to drop leaves."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-5",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An orchid grows on a branch 30 m up. It takes no food from the tree. What does it gain by living there, and what does it lack?",
+   "stimulus": "tropical-biomes-s1",
+   "options": [
+    "It gains water and lacks light",
+    "It gains soil and lacks air",
+    "It gains food from the tree and lacks shade",
+    "It gains light and lacks soil water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Epiphytes often have thick leaves or cups that hold rain, much like plants of dry places.",
+    "options": [
+     "At 30 m there is plenty of light. Rain runs off the branch quickly.",
+     "There is almost no soil on a branch.",
+     "It has green leaves and makes its own food.",
+     "Right: it sits in bright light but has no roots in the ground."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-6",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What sort of forest is this?",
+   "stimulus": "tropical-biomes-s2",
+   "options": [
+    "Tropical rainforest",
+    "Boreal forest",
+    "Dry tropical forest",
+    "Temperate forest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is also called tropical seasonal forest.",
+    "options": [
+     "It has months with almost no rain, and most trees lose their leaves.",
+     "The plain is hot. Boreal forest has long, cold winters.",
+     "Right: hot, with a long dry season and trees that drop their leaves in it.",
+     "There leaves fall with the cold of autumn. Here they fall with the drought."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-7",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does dropping leaves help these trees from January to March?",
+   "stimulus": "tropical-biomes-s2",
+   "options": [
+    "It lets the trees save the heat that leaves give off",
+    "It cuts water loss while the soil is dry",
+    "It lets the trees take up more light through the bark",
+    "It moves more rain from the crown to the roots"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cost is a season without photosynthesis and a new set of leaves each year.",
+    "options": [
+     "Heat is not in short supply on a hot plain.",
+     "Right: most water leaves a tree through its leaves.",
+     "Bark takes up very little light for making sugar.",
+     "There is hardly any rain in these months."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-8",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the average monthly rain in the wettest three months of the table, as a multiple of the average of the driest three. Then give the number.",
+   "stimulus": "tropical-biomes-s2",
+   "why": {
+    "correct": "Wet: 240, 220 and 90 add to 550 mm. Dry: 10, 5 and 40 add to 55 mm. The two threes cancel, and $\\frac{550}{55} = 10$."
+   },
+   "setup": {
+    "answer": "(240 + 220 + 90) / (10 + 5 + 40)",
+    "mistakes": [
+     {
+      "expr": "(10 + 5 + 40) / (240 + 220 + 90)",
+      "why": "That is dry over wet. The question asks how many times wetter the wet months are."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         240,
+         220,
+         90
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         10,
+         5,
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-9",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the highest tree cover you would expect at 400 mm a year, in percent?",
+   "stimulus": "tropical-biomes-s3",
+   "why": {
+    "correct": "$0.14 \\times 400 - 14.2 = 56 - 14.2 = 41.8$%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.14,
+        400
+       ]
+      },
+      14.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.14,
+        400
+       ]
+      },
+      "why": "You left out the last step. Subtract 14.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-10",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Below what rainfall does the line give no trees at all? Answer in mm a year.",
+   "stimulus": "tropical-biomes-s3",
+   "why": {
+    "correct": "Set the cover to 0: $0.14 P = 14.2$, so $P = 101$ mm a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14.2,
+      0.14
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 14.2,
+      "why": "That is the number that is subtracted. Divide it by the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-11",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Site Q gets 500 mm a year and has 12% tree cover. What is the best reading?",
+   "stimulus": "tropical-biomes-s3",
+   "options": [
+    "Something other than rain keeps trees down there",
+    "Rain is what keeps trees from covering more ground there",
+    "The site has more trees than its rain can support",
+    "The line is wrong, because the site does not lie on it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An upper limit tells you what rain allows. The gap below it is the work of other factors.",
+    "options": [
+     "Right: rain would allow about 56%. Fire, browsing animals or soil may hold the trees back.",
+     "Then the site would lie close to the line.",
+     "It lies far below the line, not above it.",
+     "The line is an upper limit. Sites may lie anywhere below it."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-12",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Site R gets 900 mm a year and has 30% tree cover. Fire is kept out for forty years, and few animals eat trees there. What do you predict?",
+   "stimulus": "tropical-biomes-s3",
+   "options": [
+    "The trees die out and grass covers the site",
+    "Tree cover stays at 30%, the limit set by rain",
+    "The rain rises as the trees grow back",
+    "Tree cover rises, and the crowns may close"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In wet savannas, grass and trees share the ground only because something keeps knocking trees back.",
+    "options": [
+     "Fire harms young trees more than grass. Without it, trees gain.",
+     "At 900 mm rain can support a closed canopy.",
+     "The site is far too small to change its rainfall noticeably.",
+     "Right: above about 650 mm, rain is enough for closed crowns, so fire and browsing are what keep the site open."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-13",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer clears lowland rainforest and burns the plants. Crops do well for two years and then fail. What helps to explain this? Select all that apply.",
+   "options": [
+    "Much of the nutrient supply was in the plants, not in the soil",
+    "Rainforest soil is frozen for much of the year",
+    "The rain stops as soon as a field is cleared",
+    "Heavy rain washes nutrients out of old, worn soil"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Not all tropical soils are poor. Young volcanic soils and river plains can be rich.",
+    "options": [
+     "Right: the ash gives a short burst, and then the store is gone.",
+     "Lowland rainforest is warm in every month.",
+     "One field does not change the climate.",
+     "Right: many of these soils hold nutrients poorly."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-14",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do frequent grass fires do to small trees and to grass in a savanna? Select all that apply.",
+   "options": [
+    "Both are killed, and the ground stays bare for years",
+    "Grass regrows from its base, while saplings lose their tops",
+    "Saplings are fireproof, and grass is lost",
+    "Fire adds water to the soil, which helps trees more"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A tree escapes once its crown is above the flames. If fires come often, few saplings get that far.",
+    "options": [
+     "Grass sprouts again within weeks.",
+     "Right: grass buds lie at or below the ground. A sapling has its buds up in the flames.",
+     "Young trees have thin bark. They gain protection once they are tall and thick.",
+     "Fire does not add water."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-15",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a tropical rainforest have so little grass?",
+   "options": [
+    "The ground is too wet for grass",
+    "Too little light reaches the ground",
+    "Grass seeds are unable to reach the forest",
+    "The nights are too cold for grass"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cut a wide road through the forest and grass appears along it.",
+    "options": [
+     "Grasses grow well on wet ground, for example in marshes.",
+     "Right: with 1 to 2% of full light, grasses cannot make enough sugar.",
+     "Wind and animals carry them. They find too little light.",
+     "Nights are warm."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-16",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of three tropical biomes.",
+   "why": {
+    "correct": "The length of the dry season comes first. Fire and grazing decide between forest and savanna where rain would allow either."
+   },
+   "specific": {
+    "frame": "With rain in every month you expect ___. With a dry season of several months and closed crowns you expect ___. With a dry season, frequent fire and grazing you expect ___.",
+    "slots": {
+     "a": {
+      "label": "Rain all year",
+      "options": [
+       "tropical rainforest",
+       "savanna",
+       "tropical dry forest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Savanna has a dry season.",
+       "2": "Dry forest has several months with little rain."
+      }
+     },
+     "b": {
+      "label": "Dry season, closed crowns",
+      "options": [
+       "tropical dry forest",
+       "tropical rainforest",
+       "desert"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rainforest has few dry months or none.",
+       "2": "A desert is too dry for a closed forest."
+      }
+     },
+     "c": {
+      "label": "Dry season, fire and grazing",
+      "options": [
+       "savanna",
+       "tropical rainforest",
+       "tundra"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rainforest is usually too damp to burn often.",
+       "2": "Tundra is cold, not tropical."
+      }
+     }
+    },
+    "model": "With rain in every month you expect tropical rainforest. With a dry season of several months and closed crowns you expect tropical dry forest. With a dry season, frequent fire and grazing you expect savanna."
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-17",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know whether elephants or fire keep trees out of a savanna. Which design is best?",
+   "options": [
+    "Compare one burned park that has elephants with one unburned park without them",
+    "Count the trees in one large plot before and after a dry year",
+    "Use many plots, with neither factor, fire, elephants or both",
+    "Fence elephants out of one plot and burn it in the same year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Crossing two factors also shows whether they work together.",
+    "options": [
+     "Fire and elephants differ together, so you cannot tell their effects apart.",
+     "Neither factor is changed on purpose.",
+     "Right: each factor is tested with and without the other, on several replicates.",
+     "Two changes in one plot leave you with one result and two possible causes."
+    ]
+   }
+  },
+  {
+   "id": "eco-tropical-biomes-18",
+   "unit": "biomes-waters",
+   "topic": "tropical-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a rainforest plot of 1.0 hectare there are 620 trees of 280 species. In a dry forest plot of the same size there are 450 trees of 60 species. How many trees are there per species in the rainforest plot, on average?",
+   "why": {
+    "correct": "$\\frac{620}{280} = 2.2$ trees per species. Most species are rare. In the dry forest it is 7.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      620,
+      280
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        450,
+        60
+       ]
+      },
+      "why": "That is the dry forest plot."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        280,
+        620
+       ]
+      },
+      "why": "That is species per tree. Turn the fraction over."
+     }
+    ]
+   }
+  }
+ ]
+}
