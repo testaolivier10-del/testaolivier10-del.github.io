@@ -1,0 +1,72 @@
+{
+ "topic": "intracellular-bacteria-immunity",
+ "hook": "A doctor in Minnesota hears a cough that has lasted six weeks. The chest picture shows a hole in the upper lung. The bacteria in it have been in this person since a trip 23 years ago. For 23 years the immune system held them, and then something gave way.",
+ "prereq": [
+  {
+   "q": "Which two signals from a Th1 cell activate a macrophage?",
+   "options": [
+    "Interferon gamma and CD40 ligand",
+    "IL-4 and IL-13",
+    "C3b and IgG"
+   ],
+   "correct": 0,
+   "why": "One is released and one sits on the T cell surface.",
+   "review": "th1-macrophage-activation"
+  },
+  {
+   "q": "Which peptides are shown on MHC class I?",
+   "options": [
+    "Peptides made or released in the cytosol",
+    "Peptides from swallowed material",
+    "Peptides of the capsule"
+   ],
+   "correct": 0,
+   "why": "The proteasome and TAP feed class I from the cytosol.",
+   "review": "class-i-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "intracellular-bacteria-two-homes",
+  "caption": "The same macrophage shows peptides in two ways, depending on where the bacterium sits."
+ },
+ "chain": [
+  {
+   "cause": "A bacterium is swallowed and blocks the fusion of lysosomes",
+   "effect": "it grows inside a vesicle, out of reach of antibody"
+  },
+  {
+   "cause": "Its peptides appear on MHC class II",
+   "effect": "CD4 T cells arm the macrophage with interferon gamma and CD40 ligand"
+  },
+  {
+   "cause": "Another species breaks out into the cytosol",
+   "effect": "its peptides appear on MHC class I and CD8 T cells kill the infected cell"
+  },
+  {
+   "cause": "Bacteria that survive are walled off in granulomas",
+   "effect": "the infection stays quiet until the cell-mediated defense weakens"
+  }
+ ],
+ "ideas": [
+  "Antibody does little here. Transferred T cells protect; transferred serum does not.",
+  "A bacterium in a vesicle is shown on class II; one in the cytosol is shown on class I.",
+  "CD4 T cells arm the macrophage. CD8 T cells remove cells that cannot be saved.",
+  "Latent tuberculosis means living bacteria, no illness and no spread.",
+  "Tests for it read a memory T cell response: a skin swelling, or interferon gamma released in a tube."
+ ],
+ "misconception": {
+  "wrong": "A positive tuberculin skin test means active tuberculosis.",
+  "right": "It means a memory response to the proteins. Most people with a positive test are well and are not catching."
+ },
+ "check": [
+  "imm-intracellular-bacteria-immunity-1",
+  "imm-intracellular-bacteria-immunity-2",
+  "imm-intracellular-bacteria-immunity-3",
+  "imm-intracellular-bacteria-immunity-5",
+  "imm-intracellular-bacteria-immunity-9",
+  "imm-intracellular-bacteria-immunity-10",
+  "imm-intracellular-bacteria-immunity-11",
+  "imm-intracellular-bacteria-immunity-14"
+ ],
+ "summary": "Intracellular bacteria hide where antibody cannot follow, so T cells carry this defense. Where the bacterium sits decides the rest: in a vesicle it is shown on class II to CD4 cells, which arm the macrophage; in the cytosol it is shown on class I to CD8 cells, which kill the infected cell. What survives is walled into granulomas, and the infection can stay latent for decades. A skin test or an interferon gamma release assay reads the memory T cells that keep it there."
+}

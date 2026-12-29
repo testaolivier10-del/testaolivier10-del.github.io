@@ -1,0 +1,55 @@
+<p>In the 1960s George Mackaness infected mice with a bacterium that grows inside macrophages, waited for them to recover, and then tried to pass the protection on. Serum full of antibody did almost nothing. Cells from the same mice protected strongly. That one pair of results sets up this whole topic: against bacteria that live inside our cells, the defense is carried by T cells, not by antibody.</p>
+
+<h2>Two kinds of hiding place</h2>
+<p>An <b>intracellular bacterium</b> lives inside host cells, most often inside macrophages, which are the cells built to swallow things. A facultative one can also grow outside; an obligate one cannot grow outside at all. Once inside, there are two addresses.</p>
+<ul>
+<li><b>Inside the vesicle.</b> <i>Mycobacterium tuberculosis</i> and <i>Salmonella</i> keep the vesicle from joining lysosomes and divide in it. Their proteins are cut up in that compartment and loaded on MHC class II, so CD4 T cells answer.</li>
+<li><b>In the cytosol.</b> <i>Listeria monocytogenes</i> makes a protein that punches holes in the vesicle membrane and so performs an <b>escape into the cytosol</b>. It then pushes itself along on a tail of host actin and can enter the next cell without ever touching the fluid outside. Its proteins reach the proteasome, so peptides appear on MHC class I and CD8 T cells answer.</li>
+</ul>
+<figure id="fig-homes" data-fig="intracellular-bacteria-two-homes"><figcaption>The proteins are the same. The compartment they are made in decides which molecule carries them to the surface.</figcaption></figure>
+<p>Most real infections raise both arms. CD4 cells arm the macrophage to kill what it holds, as Chapter 10 described. CD8 cells kill infected cells that cannot be cleaned out, which spills the bacteria into tissue where phagocytes and complement can work on them.</p>
+<div class="worked">
+<p><b>Worked problem: read a transfer experiment.</b> Mice given nothing have 2.0 × 10<sup>6</sup> bacteria in the spleen; given immune serum, 1.8 × 10<sup>6</sup>; given immune T cells, 2.0 × 10<sup>4</sup>; given immune T cells and an antibody that blocks interferon gamma, 7.0 × 10<sup>5</sup>. What does each comparison say?</p>
+<p><b>1. Serum against nothing:</b> $\frac{2.0 \times 10^6}{1.8 \times 10^6} = 1.1$. No real protection.</p>
+<p><b>2. T cells against nothing:</b> $\frac{2.0 \times 10^6}{2.0 \times 10^4} = 100$ times fewer. Strong protection.</p>
+<p><b>3. Blocking interferon gamma:</b> the count rises from $2.0 \times 10^4$ to $7.0 \times 10^5$, which is 35 times. Most of the benefit runs through that cytokine.</p>
+<p><b>4. What is left:</b> $\frac{2.0 \times 10^6}{7.0 \times 10^5} \approx 2.9$, so some protection survives the block. Killing by CD8 cells and other cytokines account for it.</p>
+</div>
+
+<h2>Tuberculosis: a truce that can last a lifetime</h2>
+<p>WHO reports that about a quarter of the world's people carry <i>Mycobacterium tuberculosis</i>, and that 5 to 10% of them fall ill at some point (WHO tuberculosis fact sheet, 12 November 2026). In the same fact sheet, 10.6 million people fell ill in a year and 1.13 million died, which makes it one of the leading infectious causes of death.</p>
+<p>The quiet state has a name: <b>latent tuberculosis infection</b>. Living bacteria sit mostly in granulomas, the person feels well, and nobody else is at risk. <b>Reactivation</b> is the return to active disease, with coughing, fever, weight loss and bacteria in the air. It follows anything that weakens the cell-mediated arm.</p>
+<figure id="fig-latency" data-fig="intracellular-bacteria-latency"><figcaption>Most infected people never leave the middle box.</figcaption></figure>
+<p>WHO gives the clearest example: a person living with HIV is about 12 times more likely to fall ill with tuberculosis than a person without it, because HIV removes the CD4 T cells that hold the truce. A drug that blocks TNF works more slowly and from the other side: the granuloma loosens. That is why people are tested for this infection before such a drug is started.</p>
+
+<h2>Reading the memory, not the microbe</h2>
+<p>You cannot easily find a few thousand bacteria sitting in a granuloma. So both common tests ask the T cells instead.</p>
+<table class="compare">
+<thead><tr><th></th><th>Tuberculin skin test</th><th>Interferon gamma release assay</th></tr></thead>
+<tbody>
+<tr><th>What is done</th><td>a protein mixture is injected into the skin</td><td>blood is mixed with the proteins in a tube</td></tr>
+<tr><th>What is read</th><td>the width of the firm swelling after 48 to 72 hours</td><td>the interferon gamma that T cells release</td></tr>
+<tr><th>Visits needed</th><td>two</td><td>one</td></tr>
+<tr><th>Affected by the live vaccine strain</th><td>yes, it can give a positive result</td><td>no, the proteins used are missing from that strain</td></tr>
+</tbody>
+</table>
+<p>Both tests read memory. Neither tells you whether the infection is quiet or active; a person with a positive test and a cough needs a chest picture and a sample from the lung. A person whose T cells are few, as in advanced HIV infection, may test negative while carrying the bacteria, since there are too few cells left to answer.</p>
+<div class="worked">
+<p><b>Worked problem: what does one positive test mean?</b> A blood test finds 92 of every 100 people who carry the bacterium and is negative in 97 of every 100 who do not. In a group of health workers, 4% carry it. A worker tests positive. What is the chance that she really carries it?</p>
+<p><b>1. Take 1,000 workers:</b> 40 carry it, 960 do not.</p>
+<p><b>2. Positives among carriers:</b> $0.92 \times 40 = 36.8$.</p>
+<p><b>3. Positives among the rest:</b> $0.03 \times 960 = 28.8$.</p>
+<p><b>4. Share that is real:</b> $\frac{36.8}{36.8 + 28.8} = 0.56$, so 56%.</p>
+<p>A good test in a group where few people carry the bacterium still gives nearly as many false positives as true ones. This is why these tests are used where the chance is already raised, not on everybody.</p>
+</div>
+
+<h2>When the route itself is broken</h2>
+<p>A small number of people are born with a fault somewhere on the road that runs from IL-12 out of a phagocyte to interferon gamma back from a T cell, which Chapter 18 returns to. They fall ill from mycobacteria that leave almost everyone else well, including the live vaccine strain and the species found in water and soil, and often from <i>Salmonella</i> as well. The rest of their immune defense works, so ordinary wound infections and most viruses give them little trouble. Where the fault is in a messenger rather than a receptor, interferon gamma can be given as a drug.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting antibody to help.</b> It binds these bacteria while they are between cells, which is a small part of their life.</li>
+<li><b>Giving every intracellular bacterium to CD8 cells.</b> Only the ones that reach the cytosol feed class I well.</li>
+<li><b>Reading a positive skin test as illness.</b> It reads memory. Most people with one are well.</li>
+<li><b>Calling latency a cured infection.</b> The bacteria are alive, and the truce depends on cells that can be lost.</li>
+</ul>

@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "intracellular-bacteria-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Which half of the immune system?",
+   "text": "Mice are infected with a bacterium that grows inside macrophages. On day 7, cells or serum from mice that cleared the same bacterium are given to fresh mice, which are then infected. Bacteria in the spleen are counted three days later.",
+   "invented": true,
+   "table": {
+    "caption": "Transfer of serum or of T cells (invented data for practice)",
+    "cols": [
+     "Given before infection",
+     "Bacteria per spleen"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "2,400,000"
+     ],
+     [
+      "serum with a high antibody titer",
+      "2,100,000"
+     ],
+     [
+      "T cells",
+      "19,000"
+     ],
+     [
+      "T cells, plus an antibody that blocks interferon gamma",
+      "880,000"
+     ]
+    ]
+   }
+  },
+  "intracellular-bacteria-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Two homes inside one cell",
+   "text": "Two bacteria are followed inside infected macrophages. Species X stays in the vesicle that swallowed it and keeps lysosomes away. Species Y breaks the vesicle open within 30 minutes and swims in the cytosol. The lab counts T cells that recognize infected cells.",
+   "invented": true,
+   "table": {
+    "caption": "Where the bacterium sits and which T cells answer (invented data for practice)",
+    "cols": [
+     "",
+     "Species X",
+     "Species Y"
+    ],
+    "rows": [
+     [
+      "Peptides found on MHC class I",
+      "few",
+      "many"
+     ],
+     [
+      "Peptides found on MHC class II",
+      "many",
+      "many"
+     ],
+     [
+      "CD4 T cells that recognize infected cells (per million)",
+      "310",
+      "290"
+     ],
+     [
+      "CD8 T cells that recognize infected cells (per million)",
+      "12",
+      "260"
+     ]
+    ]
+   }
+  },
+  "intracellular-bacteria-immunity-s3": {
+   "kind": "quantitative",
+   "title": "A long, quiet infection",
+   "text": "WHO reports that about a quarter of the world carries <i>Mycobacterium tuberculosis</i> and that 5 to 10% of infected people fall ill at some time. The table follows an invented group of 100,000 infected adults for 20 years.",
+   "source": "Group sizes and counts invented for practice; the share infected and the 5 to 10% lifetime risk are from the WHO tuberculosis fact sheet, 12 November 2026",
+   "table": {
+    "caption": "Illness after infection in three groups",
+    "cols": [
+     "Group",
+     "People",
+     "Fall ill in 20 years"
+    ],
+    "rows": [
+     [
+      "no other illness",
+      "90,000",
+      "4,500"
+     ],
+     [
+      "treated with a drug that blocks TNF",
+      "2,000",
+      "260"
+     ],
+     [
+      "untreated HIV infection",
+      "8,000",
+      "2,400"
+     ]
+    ]
+   }
+  },
+  "intracellular-bacteria-immunity-s4": {
+   "kind": "quantitative",
+   "title": "Two tests for a quiet infection",
+   "text": "In an invented study, 1,000 people are tested with a skin test and with a blood test that measures interferon gamma. The true state is known from careful follow-up: 200 of them carry the bacterium.",
+   "invented": true,
+   "table": {
+    "caption": "Results of two tests in the same 1,000 people (invented data for practice)",
+    "cols": [
+     "Test",
+     "Positive among the 200 who carry it",
+     "Positive among the 800 who do not"
+    ],
+    "rows": [
+     [
+      "skin test",
+      "170",
+      "96"
+     ],
+     [
+      "blood test for interferon gamma",
+      "184",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-intracellular-bacteria-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the serum row show?",
+   "stimulus": "intracellular-bacteria-immunity-s1",
+   "options": [
+    "These bacteria have no surface that an antibody could bind",
+    "The antibody in the serum was destroyed before the transfer",
+    "Antibody hardly reaches this bacterium",
+    "Antibody works here, but needs more than three days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antibody is strong where a microbe is in fluid, and weak where it hides in the cytoplasm of our own cells.",
+    "options": [
+     "They have a surface, and antibody binds it while they are outside cells.",
+     "The titer was measured in the serum that was given.",
+     "Right: a high titer changes almost nothing.",
+     "The transferred serum was already full of antibody when the infection began."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor do transferred T cells lower the count compared with no transfer?",
+   "stimulus": "intracellular-bacteria-immunity-s1",
+   "why": {
+    "correct": "$\\frac{2{,}400{,}000}{19{,}000} \\approx 126$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2400000,
+      19000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2381000,
+      "why": "That is the difference. A factor is a ratio of the two counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row add?",
+   "stimulus": "intracellular-bacteria-immunity-s1",
+   "options": [
+    "Interferon gamma helps the bacterium to grow",
+    "The transferred T cells make no interferon gamma",
+    "Interferon gamma accounts for the whole of the protection",
+    "Most of the T cell protection runs through interferon gamma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From Chapter 10: interferon gamma and CD40 ligand arm the macrophage that holds the bacterium.",
+    "options": [
+     "Blocking it raised the count rather than lowering it.",
+     "Blocking it would then change nothing.",
+     "Some protection is left: 880,000 is still well below 2,400,000.",
+     "Right: blocking it loses most of the benefit, though not all of it."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect in mice that have B cells but no T cells at all? Select all that apply.",
+   "stimulus": "intracellular-bacteria-immunity-s1",
+   "options": [
+    "They are protected if given serum from immune mice",
+    "They clear it faster than normal mice",
+    "They make antibody of low help against it",
+    "They control this bacterium poorly"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Match the gap in the animal to the arm of the defense that the data point to.",
+    "options": [
+     "Serum made no difference even in normal mice.",
+     "Losing a working part of the defense does not speed up clearing.",
+     "B cells without T cell help answer mostly with IgM, and antibody does little here anyway.",
+     "The transfer shows that T cells carry this defense."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does species Y raise so many more CD8 T cells?",
+   "stimulus": "intracellular-bacteria-immunity-s2",
+   "options": [
+    "Species Y carries lipids that CD8 T cells recognize instead",
+    "CD8 T cells enter the infected cell and hunt the bacterium",
+    "Its proteins reach the proteasome and class I",
+    "Species Y divides faster than species X inside the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The compartment decides which molecule carries the peptide, and that decides which T cell answers.",
+    "options": [
+     "These T cells read peptides on class I, and the class I row matches that.",
+     "T cells read the surface of a cell rather than going inside it.",
+     "Right: class I is loaded with peptides made in the cytosol.",
+     "The table says nothing about growth, and more bacteria would raise both arms."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant of species Y cannot break the vesicle. Predict its two T cell rows.",
+   "stimulus": "intracellular-bacteria-immunity-s2",
+   "options": [
+    "CD4 near 290, CD8 far lower",
+    "CD4 far lower, CD8 near 260",
+    "Both near 300, since the same proteins are made",
+    "Both near zero, since the bacterium is trapped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change the compartment and you change which T cell can see the cell.",
+    "options": [
+     "Right: it now behaves like species X.",
+     "Swallowed material still feeds class II, so CD4 cells stay high.",
+     "The proteins are the same; the compartment they are in is not.",
+     "A trapped bacterium is cut up and shown on class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more CD8 T cells recognize cells infected with species Y than cells infected with species X?",
+   "stimulus": "intracellular-bacteria-immunity-s2",
+   "why": {
+    "correct": "$\\frac{260}{12} \\approx 21.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      260,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 248,
+      "why": "That is the difference per million cells, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which weapon fits species Y best, once T cells have arrived?",
+   "stimulus": "intracellular-bacteria-immunity-s2",
+   "options": [
+    "Fusing many more lysosomes with the vesicle that holds it",
+    "Coating the bacterium with IgG while it sits in the blood",
+    "Killing the infected cell with perforin and granzymes",
+    "Blocking its toxin with ready-made antitoxin from a donor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many such bacteria are met by both arms: CD4 cells arm the macrophage, CD8 cells remove cells that cannot be saved.",
+    "options": [
+     "Species Y broke out of its vesicle within half an hour.",
+     "It spends its time inside cells, where IgG does not follow it.",
+     "Right: a bacterium in the cytosol is beyond the vesicle route.",
+     "Nothing in the data points to a toxin as the cause of harm."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the infected adults with no other illness fall ill within 20 years? Give a percentage.",
+   "stimulus": "intracellular-bacteria-immunity-s3",
+   "why": {
+    "correct": "$\\frac{4{,}500}{90{,}000} \\times 100 = 5\\%$, the low end of the lifetime range, over 20 years."
+   },
+   "setup": {
+    "answer": "4500 / 90000 * 100",
+    "mistakes": [
+     {
+      "expr": "4500/100000*100",
+      "why": "That uses the whole group as the denominator. This row counts only the 90,000."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       4500,
+       90000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times higher is the 20 year risk with untreated HIV infection than with no other illness?",
+   "stimulus": "intracellular-bacteria-immunity-s3",
+   "why": {
+    "correct": "HIV: $\\frac{2{,}400}{8{,}000} = 30\\%$. No other illness: 5%. $\\frac{30}{5} = 6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        2400,
+        8000
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        4500,
+        90000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.533,
+      "why": "You compared the numbers of people who fell ill. Compare the risks, which are shares of different group sizes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do both raised risks have in common?",
+   "stimulus": "intracellular-bacteria-immunity-s3",
+   "options": [
+    "Each weakens the T cell and macrophage arm",
+    "Each lets the bacterium grow outside cells in the blood",
+    "Each kills neutrophils in the lung",
+    "Each lowers the amount of antibody in the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Latency is held by a working cell-mediated defense. Take part of it away and the truce can break.",
+    "options": [
+     "Right: HIV removes CD4 T cells, and blocking TNF loosens the wall around the bacteria.",
+     "These bacteria stay in cells and in granulomas.",
+     "Neither acts mainly on neutrophils.",
+     "Antibody plays little part in holding this bacterium."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows for a patient about to start a drug that blocks TNF?",
+   "stimulus": "intracellular-bacteria-immunity-s3",
+   "options": [
+    "Start the drug and test if a cough appears later",
+    "Give antibody against the bacterium during treatment",
+    "Test for a hidden infection first and treat it if found",
+    "Avoid the drug in anyone who was vaccinated in childhood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Finding and treating the quiet infection removes most of the added risk.",
+    "options": [
+     "By then the infection may already be active and catching.",
+     "Antibody does little against a bacterium inside macrophages.",
+     "Right: this is standard before such drugs are started.",
+     "A childhood vaccine is not a reason to withhold a needed drug."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sensitivity of the blood test, as a percentage?",
+   "stimulus": "intracellular-bacteria-immunity-s4",
+   "why": {
+    "correct": "Sensitivity $= \\frac{184}{184 + 16} = 0.92$, so 92%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sensitivity",
+       "args": [
+        184,
+        16
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is 184 of 800, which mixes the two columns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the specificity of the skin test, as a percentage?",
+   "stimulus": "intracellular-bacteria-immunity-s4",
+   "why": {
+    "correct": "Of the 800 without the bacterium, $800 - 96 = 704$ test negative, so $\\frac{704}{800} = 88\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "specificity",
+       "args": [
+        704,
+        96
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the share of false positives. Specificity counts the true negatives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The skin test uses a mixture of mycobacterial proteins, and the blood test uses proteins that the vaccine strain lacks. Which column does that explain?",
+   "stimulus": "intracellular-bacteria-immunity-s4",
+   "options": [
+    "The positives among people without the bacterium",
+    "The two or three days needed before the skin test is read",
+    "The positives among the people who do carry the bacterium",
+    "The size of the group that turned out to carry the bacterium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A test is only as useful as the difference between what it sees and what else looks like it.",
+    "options": [
+     "Right: a vaccinated person reacts to the shared proteins in the skin test.",
+     "That wait comes from how long T cells take to gather, not from the proteins.",
+     "Both tests do well in that column, 170 against 184 of 200.",
+     "Follow-up fixed that number, and the tests had no say in it."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a positive skin test have to be read after two or three days?",
+   "stimulus": "intracellular-bacteria-immunity-s4",
+   "options": [
+    "T cells and macrophages need that long to gather in the skin",
+    "Antibody against the protein takes two days to form",
+    "Complement takes two days to build the membrane attack complex",
+    "The injected protein needs that long to reach the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A swelling in minutes would be a different kind of reaction, driven by antibody.",
+    "options": [
+     "Right: this is a memory T cell response in the tissue.",
+     "A person tested already has memory, and antibody is not what is measured.",
+     "Complement acts in minutes and is not involved here.",
+     "The reaction is at the injection site, not in the blood."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a facultative intracellular bacterium?",
+   "options": [
+    "One that lives in the gut of healthy people",
+    "One that can grow inside cells and outside them",
+    "One that resists treatment with antibiotics",
+    "One that grows in cells and dies at once outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where a bacterium can live decides which antibiotics and which immune weapons reach it.",
+    "options": [
+     "That is a member of the microbiota, which may be any kind.",
+     "Right: it has the choice, and many important species do.",
+     "Being inside a cell changes which drugs reach it, not whether drugs work.",
+     "That describes an obligate intracellular species."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about a bacterium growing inside a macrophage is right? Select all that apply.",
+   "options": [
+    "The cell that should kill it is the cell it lives in",
+    "Complement proteins are made inside macrophages and attack it",
+    "The bacterium stops the cell from showing any peptides",
+    "Neutrophils follow it into the cytosol and eat it there"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The hiding place is the problem, and a T cell that arms the host cell is the answer to it.",
+    "options": [
+     "That cell has to be armed by a T cell before it kills.",
+     "Most complement comes from the liver and acts in fluid, not in a vesicle.",
+     "Peptides do appear, which is how T cells find the infected cell.",
+     "A neutrophil swallows what is outside it; it does not swim through another cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-intracellular-bacteria-immunity-19",
+   "unit": "infection-evolution",
+   "topic": "intracellular-bacteria-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe what happens when a quiet infection breaks out again.",
+   "why": {
+    "correct": "A truce held by cells ends when those cells are lost."
+   },
+   "specific": {
+    "frame": "During latency the bacteria sit mostly in ___, held in check by T cells and macrophages. Reactivation becomes likely when ___. The person then becomes ___.",
+    "slots": {
+     "a": {
+      "label": "Where the bacteria sit",
+      "options": [
+       "granulomas",
+       "the blood plasma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Free bacteria in plasma would be an active, spreading infection."
+      }
+     },
+     "b": {
+      "label": "What raises the risk",
+      "options": [
+       "the cell-mediated defense weakens",
+       "antibody levels fall",
+       "the person meets the bacterium again"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibody plays little part in holding this bacterium.",
+       "2": "A new exposure is not what usually ends latency."
+      }
+     },
+     "c": {
+      "label": "What changes for others",
+      "options": [
+       "able to infect other people",
+       "unable to be treated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Treatment works in active disease, with several drugs over months."
+      }
+     }
+    },
+    "model": "Granulomas; the cell-mediated defense weakens; able to infect other people."
+   }
+  }
+ ]
+}
