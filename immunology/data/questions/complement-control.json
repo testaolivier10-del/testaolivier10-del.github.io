@@ -563,34 +563,41 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Hereditary angioedema is dominant. A man with one faulty copy of the gene and a woman with two working copies plan to have three children. What is the chance that at least one child inherits the faulty copy? Give a decimal.",
+   "q": "One working copy of the gene for C1 inhibitor should give half of the normal blood level, which is 0.24 g/L. A patient with hereditary angioedema has 0.03 g/L. What percentage of that expected half is missing?",
    "why": {
-    "correct": "Each child has a chance of 1/2. The chance that no child gets it is $\\left(\\frac{1}{2}\\right)^3 = 0.125$, so the chance for at least one is $1 - 0.125 = 0.875$."
+    "correct": "One copy should give 0.12 g/L, and $\\frac{0.12 - 0.03}{0.12} = 75\\%$ of that is missing. Each molecule of C1 inhibitor is used up when it stops an enzyme, so the short supply runs down even further."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "pct",
      "args": [
-      1,
       {
-       "fn": "pow",
+       "fn": "sub",
        "args": [
-        0.5,
-        3
+        0.12,
+        0.03
        ]
-      }
+      },
+      0.12
      ]
     },
     "prob": false,
-    "tol": 0.004,
+    "unit": "%",
+    "tol": 0.6,
     "mistakes": [
      {
-      "value": 0.125,
-      "why": "That is the chance that none of the three inherits it. Subtract it from 1."
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.21,
+        0.24
+       ]
+      },
+      "why": "That compares with the normal level. One copy should give half of it, 0.12 g/L."
      },
      {
-      "value": 0.5,
-      "why": "That is the chance for one child."
+      "value": 25,
+      "why": "That is the share that is there. The question asks for the missing share."
      }
     ]
    }

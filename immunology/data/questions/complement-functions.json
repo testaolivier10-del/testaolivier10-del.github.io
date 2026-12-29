@@ -3,45 +3,45 @@
   "complement-functions-s1": {
    "kind": "quantitative",
    "title": "Which signal pulls neutrophils?",
-   "text": "Neutrophils sit above a filter with fine holes. The fluid below is changed, and after an hour the lab counts the cells that have crawled through.",
+   "text": "Neutrophils sit above a filter with fine holes. After an hour the lab counts the cells that have crawled through to the fluid below. For the last row, the C5a receptor on the cells was blocked first, and the extra blocker was washed away.",
    "invented": true,
    "table": {
     "caption": "Neutrophils that crossed the filter (invented data for practice)",
     "cols": [
      "Fluid below",
-     "Fluid above",
+     "Neutrophils",
      "Cells that crossed"
     ],
     "rows": [
      [
       "salt solution",
-      "salt solution",
+      "untreated",
       "40"
      ],
      [
       "serum",
-      "salt solution",
+      "untreated",
       "45"
      ],
      [
       "serum with yeast",
-      "salt solution",
+      "untreated",
       "620"
      ],
      [
       "serum without C5, with yeast",
-      "salt solution",
+      "untreated",
       "90"
      ],
      [
       "pure C5a",
-      "salt solution",
+      "untreated",
       "700"
      ],
      [
-      "pure C5a",
-      "pure C5a",
-      "60"
+      "serum with yeast",
+      "C5a receptor blocked",
+      "85"
      ]
     ]
    }
@@ -233,7 +233,7 @@
     "Strong with yeast in serum, and weak with salt solution",
     "Weak without C5, and strong with pure C5a",
     "Weak with salt solution, and weak with serum alone",
-    "Weak with serum alone, and weak with C5a on both sides"
+    "Weak with serum alone, and weak without C5"
    ],
    "correct": 1,
    "why": {
@@ -242,7 +242,7 @@
      "That shows that something made by yeast in serum attracts cells, but not what it is.",
      "Right: taking C5 away removes most of the effect, and C5a alone brings it back.",
      "These are controls. They show that serum needs a trigger.",
-     "Neither row shows an effect of C5a that attracts."
+     "Neither row shows cells being attracted, so they cannot name the signal."
     ]
    }
   },
@@ -254,22 +254,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "With C5a above and below the filter, few cells cross. What does this show?",
+   "q": "What does the last row add to the others?",
    "stimulus": "complement-functions-s1",
    "options": [
     "The cells need yeast as well as C5a to move",
-    "The cells follow a gradient of C5a",
-    "The cells are killed by a large amount of C5a",
-    "The cells use up the C5a before they can move"
+    "The cells sense C5a through this receptor",
+    "The blocker keeps serum from making C5a",
+    "The cells follow C3a when C5a is not sensed"
    ],
    "correct": 1,
    "why": {
-    "correct": "This is chemotaxis: movement up a gradient.",
+    "correct": "A signal can be tested at both ends: take away the signal, or block its receptor on the cell.",
     "options": [
      "With pure C5a below, 700 cells crossed and no yeast was there.",
-     "Right: with the same amount on both sides there is no direction to follow.",
-     "Then few would cross with C5a below either.",
-     "C5a is there on both sides in the same amount. The lost thing is the gradient."
+     "Right: serum with yeast makes C5a as before, but the crossing falls from 620 to 85.",
+     "The blocker was put on the cells and washed away. The serum was not treated.",
+     "C3a is made in this serum too, and still few cells crossed."
     ]
    }
   },
