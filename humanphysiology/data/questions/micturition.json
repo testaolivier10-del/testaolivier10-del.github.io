@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "micturition-s1": {
+   "kind": "quantitative",
+   "title": "Filling a bladder in the lab",
+   "text": "Through a thin tube, a bladder is slowly filled with warm saline while the pressure inside is recorded. The person holds on until 450 mL and then lets go.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure in the bladder (invented data for practice)",
+    "cols": [
+     "Volume (mL)",
+     "Pressure (cm H<sub>2</sub>O)"
+    ],
+    "rows": [
+     [
+      "50",
+      "4"
+     ],
+     [
+      "100",
+      "5"
+     ],
+     [
+      "300",
+      "8"
+     ],
+     [
+      "400",
+      "11"
+     ],
+     [
+      "450, holding",
+      "22"
+     ],
+     [
+      "450, emptying starts",
+      "48"
+     ]
+    ]
+   }
+  },
+  "micturition-s2": {
+   "kind": "quantitative",
+   "title": "Four drugs and one outlet",
+   "text": "Each drug is tested in volunteers with the same kind of filling test. Usual values: the strong urge comes at 350 mL, the detrusor reaches 45 cm H<sub>2</sub>O while emptying, and 20 mL are left behind.",
+   "invented": true,
+   "table": {
+    "caption": "Effects of four drugs (invented data for practice)",
+    "cols": [
+     "Drug",
+     "What changes"
+    ],
+    "rows": [
+     [
+      "K",
+      "The detrusor reaches 12 cm H<sub>2</sub>O, and 270 mL are left behind"
+     ],
+     [
+      "L",
+      "The strong urge comes at 460 mL. Emptying is as usual."
+     ],
+     [
+      "M",
+      "The outlet of the bladder is less tight, and urine flows faster"
+     ],
+     [
+      "N",
+      "A cough makes urine leak, although the detrusor is quiet"
+     ]
+    ]
+   }
+  },
+  "micturition-s3": {
+   "kind": "quantitative",
+   "title": "Four people who leak",
+   "text": "Findings in four invented patients.",
+   "invented": true,
+   "table": {
+    "caption": "Leaks of four kinds (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What happens",
+     "Filling test"
+    ],
+    "rows": [
+     [
+      "W",
+      "Leaks a little when she laughs or jumps",
+      "Bladder quiet, usual capacity"
+     ],
+     [
+      "X",
+      "Sudden strong urges and leaks on the way to the toilet",
+      "Detrusor contracts on its own at 160 mL"
+     ],
+     [
+      "Y",
+      "Dribbles all day, never feels full",
+      "Detrusor hardly contracts, 900 mL inside"
+     ],
+     [
+      "Z",
+      "Neck injury two years ago. Empties without warning",
+      "Reflex emptying at 250 mL, sphincter tightens at the same time"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-micturition-1",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the bladder outlet can you tighten on purpose?",
+   "options": [
+    "The internal sphincter, which is smooth muscle",
+    "The external sphincter, a skeletal muscle",
+    "The detrusor, which is the muscle of the wall",
+    "The ureters, which end in the bladder wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Skeletal muscle means voluntary control.",
+    "options": [
+     "Smooth muscle here is run by autonomic nerves, without your will.",
+     "Right: a somatic nerve, the pudendal nerve, controls it.",
+     "It is smooth muscle, and tightening it would empty the bladder.",
+     "They push urine along in waves that you do not control."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-2",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the compliance of the bladder between 100 and 300 mL, in mL per cm H<sub>2</sub>O?",
+   "stimulus": "micturition-s1",
+   "why": {
+    "correct": "Compliance is the change in volume over the change in pressure: 200/3 = 67 mL per cm H<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "compliance",
+     "args": [
+      200,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mL/cm H2O",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        200
+       ]
+      },
+      "why": "That is upside down. Volume goes on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        8
+       ]
+      },
+      "why": "Use the changes between the two points, not the values at one point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-3",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And between 400 and 450 mL?",
+   "stimulus": "micturition-s1",
+   "why": {
+    "correct": "50/11 = 4.5 mL per cm H<sub>2</sub>O. The wall is now stretched tight, and the pressure climbs steeply."
+   },
+   "numeric": {
+    "from": {
+     "fn": "compliance",
+     "args": [
+      50,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "mL/cm H2O",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        450,
+        22
+       ]
+      },
+      "why": "Use the changes: 50 mL for 11 cm H<sub>2</sub>O."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-4",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the pressure rise so little up to 300 mL?",
+   "stimulus": "micturition-s1",
+   "options": [
+    "Water leaks from the bladder back to the blood",
+    "The kidneys make less urine as the bladder fills",
+    "The outlet opens a little to let out the pressure",
+    "The folds open and the wall muscle relaxes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good store takes in volume without building up pressure.",
+    "options": [
+     "The bladder wall is one of the tightest epithelia in the body.",
+     "The filling came through a tube.",
+     "The outlet stays shut while the bladder fills.",
+     "Right: the wall gives way as it is stretched, and nerves keep the muscle relaxed."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-5",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Treat the bladder as a sphere. By the law of Laplace, tension in the wall goes with pressure × radius. How many times larger is the tension at 300 mL than at 100 mL?",
+   "stimulus": "micturition-s1",
+   "why": {
+    "correct": "Pressure is 8/5 = 1.6 times higher. Three times the volume means a radius larger by the cube root of 3, 1.44. Tension: 1.6 × 1.44 = 2.3 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8,
+        5
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        3,
+        "1/3"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "The radius grew as well."
+     },
+     {
+      "value": 4.8,
+      "why": "The radius goes with the cube root of the volume, so it grows 1.44 times and not 3 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-6",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Drug K most likely do?",
+   "stimulus": "micturition-s2",
+   "options": [
+    "It blocks the muscarinic receptors of the detrusor",
+    "It blocks the nicotinic receptors of the external sphincter",
+    "It turns on the muscarinic receptors of the detrusor",
+    "It blocks adrenergic receptors at the bladder outlet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weak contraction and a lot of urine left: the emptying signal is not getting through.",
+    "options": [
+     "Right: acetylcholine from parasympathetic nerves can no longer make the muscle contract well.",
+     "That would weaken the sphincter, not the bladder.",
+     "That would make the pressure higher.",
+     "That makes emptying easier."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-7",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What fits the action of Drug L?",
+   "stimulus": "micturition-s2",
+   "options": [
+    "It blocks the pudendal nerve during filling",
+    "It makes the detrusor contract at a lower volume",
+    "It turns on beta-3 receptors of the detrusor",
+    "It blocks the signals from the bladder to the pons for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Storing and emptying use different nerves and receptors, so a drug can change one alone.",
+    "options": [
+     "That would make holding harder and not easier.",
+     "Then the urge would come sooner.",
+     "Right: a more relaxed wall holds more before the pressure rises. Emptying uses another receptor.",
+     "Then emptying would not be as usual."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-8",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which receptor does Drug N most likely block?",
+   "stimulus": "micturition-s2",
+   "options": [
+    "Beta-3 receptors on the detrusor",
+    "Nicotinic receptors of the outer ring",
+    "Muscarinic receptors on the detrusor",
+    "Stretch sensors in the bladder wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coughing raises the pressure in the belly. The external sphincter has to resist it.",
+    "options": [
+     "That would let the detrusor tighten and does not weaken the outlet.",
+     "Right: the skeletal muscle ring goes weak. A cough then pushes urine past it.",
+     "That weakens emptying and does not cause a leak on coughing.",
+     "Then the person would not feel the bladder filling."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-9",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With Drug K, a volunteer starts to empty the bladder at 350 mL. What percent of the urine comes out?",
+   "stimulus": "micturition-s2",
+   "why": {
+    "correct": "350 − 270 = 80 mL come out, and 80/350 = 23%. Usually it is 330 of 350, or 94%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        350,
+        270
+       ]
+      },
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        270,
+        350
+       ]
+      },
+      "why": "That is the share left behind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-10",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the main problem in Patient W?",
+   "stimulus": "micturition-s3",
+   "options": [
+    "A detrusor that contracts too early",
+    "A bladder that is overfull day and night",
+    "An outlet that is too weak",
+    "Kidneys that make too much urine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Leak with a cough or a jump, quiet bladder: think of the outlet.",
+    "options": [
+     "The filling test shows a quiet bladder.",
+     "Its capacity is as usual, and she empties it.",
+     "Right: this is stress incontinence. The word means pressure on the bladder, not worry.",
+     "Nothing points to a large volume of urine."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-11",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug action would help Patient X?",
+   "stimulus": "micturition-s3",
+   "options": [
+    "More acetylcholine at the detrusor",
+    "Blocking the nerve to the external sphincter",
+    "Blocking beta-3 receptors on the detrusor",
+    "Blocking muscarinic receptors on the detrusor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is urge incontinence, from an overactive detrusor.",
+    "options": [
+     "That would make the unwanted contractions stronger.",
+     "That would make the leaks worse.",
+     "These relax the muscle, so blocking them would not calm it.",
+     "Right: it calms the contractions that come too early. Turning on beta-3 receptors helps in another way."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-12",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where is the nerve damage most likely in Patient Y?",
+   "stimulus": "micturition-s3",
+   "options": [
+    "In the sacral cord or its nerves to the bladder",
+    "In the neck part of the spinal cord",
+    "In the front of the brain, which decides when to go",
+    "In the nerve to the external sphincter alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No feeling and no contraction: both arms of the reflex are gone.",
+    "options": [
+     "Right: the reflex path itself is broken. The bladder fills until it spills over, which is overflow incontinence.",
+     "There the sacral reflex below the injury would still work, as in Z.",
+     "Then the bladder would still contract and feel full. It would be hard to hold back.",
+     "The detrusor would then still contract."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-13",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In Patient Z the sphincter tightens just when the detrusor contracts. Which connection has been lost?",
+   "stimulus": "micturition-s3",
+   "options": [
+    "The one from the kidney to the bladder",
+    "The one from the pons to the sacral cord",
+    "The one from the bladder to the sacral cord",
+    "The one from the sacral cord to the detrusor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "High pressure against a closed outlet can harm the kidneys, so this is watched with care.",
+    "options": [
+     "Urine arrives as before.",
+     "Right: the pons normally relaxes the sphincter while the detrusor contracts. Without it, the two are no longer in step.",
+     "Then no reflex emptying would happen at all.",
+     "The detrusor does contract."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-14",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of emptying in order, starting from a full bladder in a person who has found a toilet.",
+   "options": [
+    "Stretch sensors in the wall fire faster",
+    "The front of the brain allows the pons to switch",
+    "The pons turns on the parasympathetic nerves and turns off the nerves that hold the outlet shut",
+    "The outlet opens and the detrusor contracts",
+    "Urine in the urethra keeps the reflex going until the bladder is empty"
+   ],
+   "why": {
+    "correct": "Sensing, decision, switch, action. The flow itself then supports the reflex."
+   }
+  },
+  {
+   "id": "hph-micturition-15",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The kidneys make 1.1 mL of urine a minute. The bladder holds 20 mL after the last visit. After how many hours does it reach 350 mL?",
+   "why": {
+    "correct": "350 − 20 = 330 mL. 330/1.1 = 300 min = 5.0 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        330,
+        1.1
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is in minutes. Divide by 60."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          350,
+          1.1
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Subtract the 20 mL that are already there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-16",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about storing urine.",
+   "why": {
+    "correct": "Sympathetic stores. Parasympathetic lets it pass."
+   },
+   "specific": {
+    "frame": "While the bladder fills, ___ nerves relax the detrusor and tighten the smooth muscle at the outlet. The ___ nerve keeps the external sphincter tight. The ___ nerves to the detrusor are quiet.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "sympathetic",
+       "parasympathetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These make the detrusor contract, which is for emptying."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "pudendal",
+       "pelvic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one carries the parasympathetic fibers to the detrusor."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "parasympathetic",
+       "sympathetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are active while the bladder fills."
+      }
+     }
+    },
+    "model": "While the bladder fills, sympathetic nerves relax the detrusor and tighten the smooth muscle at the outlet. The pudendal nerve keeps the external sphincter tight. The parasympathetic nerves to the detrusor are quiet."
+   }
+  },
+  {
+   "id": "hph-micturition-17",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What must happen for the bladder to empty well? Select all that apply.",
+   "options": [
+    "The external sphincter relaxes",
+    "The sympathetic nerves to the bladder fire faster",
+    "The parasympathetic nerves to the bladder fire faster",
+    "The ureters open wide so that urine can flow back"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Push from the wall and an open outlet, at the same time.",
+    "options": [
+     "Right: the nerve that held it shut falls silent.",
+     "Not right: they fall silent, or the detrusor would stay relaxed.",
+     "Right: acetylcholine makes the detrusor contract.",
+     "Not right: the bladder wall squeezes the ends of the ureters shut."
+    ]
+   }
+  },
+  {
+   "id": "hph-micturition-18",
+   "unit": "kidney-physiology",
+   "topic": "micturition",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about babies and bladder control is right? Select all that apply.",
+   "options": [
+    "Babies have no external sphincter yet",
+    "The kidneys of babies make urine without stopping, and adult kidneys do not",
+    "A baby bladder empties by gravity, without any muscle",
+    "The reflex works at birth, and the brain learns to hold it back"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Learning to hold on is learning to say \"not now\" to a reflex.",
+    "options": [
+     "Not right: it is there, but they have not learned to control it.",
+     "Not right: kidneys make urine all the time at every age.",
+     "Not right: the detrusor contracts by reflex.",
+     "Right: with time the front of the brain gains control over the switch."
+    ]
+   }
+  }
+ ]
+}
