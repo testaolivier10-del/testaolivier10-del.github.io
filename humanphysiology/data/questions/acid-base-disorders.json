@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "acid-base-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Four people, four simple disorders",
+   "text": "Arterial blood. Healthy values: pH 7.35 to 7.45, P<sub>CO2</sub> 35 to 45 mmHg, HCO<sub>3</sub><sup>−</sup> 22 to 26 mmol/L.",
+   "invented": true,
+   "table": {
+    "caption": "Arterial blood gases (invented data for practice)",
+    "cols": [
+     "Person",
+     "pH",
+     "P<sub>CO2</sub> (mmHg)",
+     "HCO<sub>3</sub><sup>−</sup> (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Eli",
+      "7.29",
+      "26",
+      "12"
+     ],
+     [
+      "Fay",
+      "7.34",
+      "64",
+      "33"
+     ],
+     [
+      "Gus",
+      "7.50",
+      "48",
+      "36"
+     ],
+     [
+      "Ida",
+      "7.57",
+      "24",
+      "21"
+     ]
+    ]
+   }
+  },
+  "acid-base-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Where did the base go?",
+   "text": "Three people had blood taken. Values are in mmol/L.",
+   "invented": true,
+   "table": {
+    "caption": "Plasma ions (invented data for practice)",
+    "cols": [
+     "Person",
+     "Na<sup>+</sup>",
+     "Cl<sup>−</sup>",
+     "HCO<sub>3</sub><sup>−</sup>"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "140",
+      "104",
+      "25"
+     ],
+     [
+      "Jo",
+      "138",
+      "114",
+      "13"
+     ],
+     [
+      "Kai",
+      "141",
+      "104",
+      "12"
+     ]
+    ]
+   }
+  },
+  "acid-base-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Does the second value fit?",
+   "text": "Three people have a metabolic acidosis. Compare the measured P<sub>CO2</sub> with the one that the Winters formula predicts.",
+   "invented": true,
+   "table": {
+    "caption": "Three samples (invented data for practice)",
+    "cols": [
+     "Person",
+     "pH",
+     "P<sub>CO2</sub> (mmHg)",
+     "HCO<sub>3</sub><sup>−</sup> (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Lin",
+      "7.33",
+      "35",
+      "18"
+     ],
+     [
+      "Max",
+      "7.17",
+      "40",
+      "14"
+     ],
+     [
+      "Nia",
+      "7.45",
+      "15",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-acid-base-disorders-1",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "recall",
+   "diff": 1,
+   "q": "A person has a low pH and a high P<sub>CO2</sub>. What is the primary problem?",
+   "options": [
+    "Metabolic acidosis",
+    "Respiratory acidosis",
+    "Metabolic alkalosis",
+    "Respiratory alkalosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask which of the two values pushes the pH in the direction found.",
+    "options": [
+     "There the bicarbonate is low, and P<sub>CO2</sub> falls as an answer.",
+     "Right: too much CO<sub>2</sub> is held back, and CO<sub>2</sub> makes acid.",
+     "The pH would be high.",
+     "The pH would be high and the P<sub>CO2</sub> low."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-2",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who has a metabolic acidosis with an answer from the lungs?",
+   "stimulus": "acid-base-disorders-s1",
+   "options": [
+    "Eli",
+    "Fay",
+    "Gus",
+    "Ida"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "pH low, bicarbonate low: metabolic acidosis.",
+    "options": [
+     "Right: a low HCO<sub>3</sub><sup>−</sup> explains the low pH, and P<sub>CO2</sub> has been lowered to help.",
+     "Her HCO<sub>3</sub><sup>−</sup> is high. The high P<sub>CO2</sub> explains the low pH.",
+     "His pH is high.",
+     "Her pH is high."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-3",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fay has had a lung disease for years. Gus has vomited for three days. Which pair of names fits?",
+   "stimulus": "acid-base-disorders-s1",
+   "options": [
+    "Fay: metabolic alkalosis. Gus: respiratory acidosis.",
+    "Fay: metabolic acidosis. Gus: respiratory alkalosis.",
+    "Fay: respiratory acidosis. Gus: metabolic alkalosis.",
+    "Fay: respiratory alkalosis. Gus: metabolic acidosis."
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both have a high P<sub>CO2</sub> and a high HCO<sub>3</sub><sup>−</sup>. The pH shows which came first.",
+    "options": [
+     "Fay has a low pH, so the high HCO<sub>3</sub><sup>−</sup> cannot be the cause.",
+     "Fay has a high HCO<sub>3</sub><sup>−</sup>. Gus has a high P<sub>CO2</sub>.",
+     "Right: CO<sub>2</sub> is held back in one, and stomach acid is lost in the other.",
+     "Both names have the wrong direction."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-4",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ida had a panic attack 20 minutes ago. Why is her bicarbonate only a little low?",
+   "stimulus": "acid-base-disorders-s1",
+   "options": [
+    "Her kidneys have already lost most of what they can",
+    "Her lungs breathe out bicarbonate very slowly",
+    "Her body makes extra bicarbonate from lactic acid",
+    "Buffers act at once, but kidneys need days"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So the bicarbonate tells you whether a breathing problem is new or old.",
+    "options": [
+     "Then it would be much lower, near 16.",
+     "Bicarbonate is not a gas and is not breathed out.",
+     "Lactic acid uses bicarbonate up.",
+     "Right: the small drop comes from buffers. If she stayed at a high altitude, it would fall further."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-5",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What P<sub>CO2</sub> does the Winters formula predict for Eli, in mmHg?",
+   "stimulus": "acid-base-disorders-s1",
+   "why": {
+    "correct": "1.5 × 12 + 8 = 26 mmHg. It matches, so this is one simple disorder."
+   },
+   "numeric": {
+    "from": {
+     "fn": "winters",
+     "args": [
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is 1.5 × 12. The formula also adds 8."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        20
+       ]
+      },
+      "why": "Multiply first, then add 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-6",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the anion gap in Kai, in mmol/L?",
+   "stimulus": "acid-base-disorders-s2",
+   "why": {
+    "correct": "141 − 104 − 12 = 25 mmol/L. The usual value is about 8 to 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anionGap",
+     "args": [
+      141,
+      104,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        141,
+        104
+       ]
+      },
+      "why": "Subtract the bicarbonate as well."
+     },
+     {
+      "from": {
+       "fn": "anionGap",
+       "args": [
+        138,
+        114,
+        13
+       ]
+      },
+      "why": "That is Jo. Use the row of Kai: 141, 104 and 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-7",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the two has lost bicarbonate through days of diarrhea?",
+   "stimulus": "acid-base-disorders-s2",
+   "options": [
+    "Kai, since the anion gap is high",
+    "Jo, since chloride is high and the gap is normal",
+    "Jo, since the anion gap is high",
+    "Kai, since chloride is normal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Positive and negative charges must balance. If bicarbonate falls, another anion rises.",
+    "options": [
+     "A high gap means that a new acid has brought its own anion.",
+     "Right: bicarbonate left the body, and chloride took its place.",
+     "138 − 114 − 13 = 11, which is normal.",
+     "Lost bicarbonate would be replaced by chloride, so it would be high."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-8",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose Kai has an acid that gives one anion for each HCO<sub>3</sub><sup>−</sup> used. From a normal gap of 11 and a normal HCO<sub>3</sub><sup>−</sup> of 25, how much acid was added per liter of plasma? Use the anion gap, in mmol/L.",
+   "stimulus": "acid-base-disorders-s2",
+   "why": {
+    "correct": "25 − 11 = 14 mmol/L of new anions. Bicarbonate has fallen by 25 − 12 = 13, about the same. It fits one single process."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "anionGap",
+       "args": [
+        141,
+        104,
+        12
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the whole gap. Subtract the 11 that are always there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-9",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cause fits Kai?",
+   "stimulus": "acid-base-disorders-s2",
+   "options": [
+    "Lactic acid from tissues short of blood",
+    "Loss of stomach acid by vomiting",
+    "Intercalated cells that fail to pump out H<sup>+</sup>",
+    "A long time of fast breathing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other high-gap causes: untreated diabetes, kidney failure, methanol, antifreeze, a large dose of aspirin.",
+    "options": [
+     "Right: lactate is an anion that is not in the formula, so the gap grows.",
+     "That raises bicarbonate.",
+     "Then chloride would be high and the gap normal.",
+     "That lowers P<sub>CO2</sub> first, and chloride rises as bicarbonate falls."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-10",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mmHg is the P<sub>CO2</sub> of Max above the predicted value?",
+   "stimulus": "acid-base-disorders-s3",
+   "why": {
+    "correct": "Expected: 1.5 × 14 + 8 = 29 mmHg. Measured: 40. The difference is 11 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      {
+       "fn": "winters",
+       "args": [
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "40 mmHg is normal for a healthy person. In metabolic acidosis it should be lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-11",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this mean for Max, who has pneumonia and tired breathing muscles?",
+   "stimulus": "acid-base-disorders-s3",
+   "options": [
+    "His lungs do their part, since P<sub>CO2</sub> is normal",
+    "His kidneys have overcorrected the disorder",
+    "He has a respiratory acidosis as well",
+    "He has a respiratory alkalosis on top of the metabolic one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A normal value can be abnormal. It depends on what it should be.",
+    "options": [
+     "With a pH of 7.17 they should breathe out far more CO<sub>2</sub>.",
+     "The bicarbonate is low, not high.",
+     "Right: a normal P<sub>CO2</sub> is too high here. This is a dangerous sign.",
+     "That would show as a P<sub>CO2</sub> below 27."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-12",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nia took far too much aspirin. Her pH is at the upper edge of normal. What is going on?",
+   "stimulus": "acid-base-disorders-s3",
+   "options": [
+    "Nothing, since the pH is normal",
+    "Metabolic acidosis with full compensation",
+    "Metabolic acidosis with a respiratory acidosis",
+    "Metabolic acidosis with a respiratory alkalosis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two disorders that push pH in opposite directions can hide each other.",
+    "options": [
+     "A bicarbonate of 10 is far from normal.",
+     "Lungs do not bring pH all the way back, and the P<sub>CO2</sub> should be 23.",
+     "Her P<sub>CO2</sub> is too low and not too high.",
+     "Right: aspirin adds acids, and it also drives the breathing center directly."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-13",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a long-lasting respiratory acidosis, HCO<sub>3</sub><sup>−</sup> rises by about 4 mmol/L for each 10 mmHg of P<sub>CO2</sub>. A person with a lung disease has a P<sub>CO2</sub> of 65 mmHg. What HCO<sub>3</sub><sup>−</sup> do you expect, in mmol/L? Start from 24 and 40.",
+   "why": {
+    "correct": "65 − 40 = 25 mmHg, which is 2.5 steps. 24 + 2.5 × 4 = 34 mmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      24,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "div",
+         "args": [
+          25,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24,
+        2.5
+       ]
+      },
+      "why": "That is the rule for the first hours, 1 for each 10 mmHg."
+     },
+     {
+      "value": 10,
+      "why": "That is the rise. Add it to 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-14",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has vomited stomach acid for days and has not eaten. Why does the high bicarbonate not simply leave with the urine? Select all that apply.",
+   "options": [
+    "Volume is low, so angiotensin II and aldosterone are high",
+    "Chloride is low, so bicarbonate cannot be swapped for it",
+    "The kidneys filter no bicarbonate while pH is high",
+    "Breathing slows and turns bicarbonate into CO<sub>2</sub>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Salt water in a vein cures this kind of alkalosis: the kidneys then do the rest.",
+    "options": [
+     "Right: the tubules save sodium, and bicarbonate comes along. H<sup>+</sup> is secreted too.",
+     "Right: the cells that let bicarbonate out need chloride in exchange.",
+     "Not right: more is filtered than usual.",
+     "Not right: slower breathing keeps CO<sub>2</sub> in and does not use up bicarbonate."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-15",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about compensation are right? Select all that apply.",
+   "options": [
+    "The lungs need several days to answer a metabolic acidosis",
+    "It moves P<sub>CO2</sub> and HCO<sub>3</sub><sup>−</sup> in the same direction",
+    "It usually brings the pH back to exactly 7.40",
+    "The kidneys answer a breathing problem within minutes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "If the two values have moved in opposite directions, there must be two disorders.",
+    "options": [
+     "Not right: they answer within minutes and are done in about a day.",
+     "Right: this keeps the ratio, and so the pH, closer to normal.",
+     "Not right: a small error is left, except in long, mild respiratory alkalosis.",
+     "Not right: only the buffers are that fast. The kidneys take 3 to 5 days."
+    ]
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-16",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "order",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of reading a blood gas in a useful order.",
+   "options": [
+    "Is the pH low or high?",
+    "Which of the two values explains that direction?",
+    "Has the other value answered as much as expected?",
+    "In metabolic acidosis: is the anion gap high?"
+   ],
+   "why": {
+    "correct": "The order keeps you from naming the compensation as the disorder."
+   }
+  },
+  {
+   "id": "hph-acid-base-disorders-17",
+   "unit": "fluid-acid-base",
+   "topic": "acid-base-disorders",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has Na<sup>+</sup> 139, Cl<sup>−</sup> 101 and HCO<sub>3</sub><sup>−</sup> 10 mmol/L. Write the setup for the anion gap divided by a normal gap of 10. Then give the number.",
+   "why": {
+    "correct": "139 − 101 − 10 = 28, and 28/10 = 2.8. The gap is almost three times the usual size, so a new acid is there."
+   },
+   "setup": {
+    "answer": "(139 - 101 - 10)/10",
+    "mistakes": [
+     {
+      "expr": "(139 - 101)/10",
+      "why": "Bicarbonate is an anion that was measured. Subtract it too."
+     },
+     {
+      "expr": "(139 + 101 - 10)/10",
+      "why": "Chloride is an anion, so subtract it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "anionGap",
+        "args": [
+         139,
+         101,
+         10
+        ]
+       },
+       10
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  }
+ ]
+}
