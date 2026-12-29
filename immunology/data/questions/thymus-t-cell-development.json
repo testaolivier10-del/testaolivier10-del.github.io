@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "thymus-t-cell-development-s1": {
+   "kind": "quantitative",
+   "title": "Counting a thymus",
+   "text": "The thymus of a young mouse holds 160 million thymocytes. They are stained for CD4 and CD8.",
+   "invented": true,
+   "table": {
+    "caption": "Thymocytes by CD4 and CD8 (invented data for practice)",
+    "cols": [
+     "CD4",
+     "CD8",
+     "Share of thymocytes (%)"
+    ],
+    "rows": [
+     [
+      "no",
+      "no",
+      "5"
+     ],
+     [
+      "yes",
+      "yes",
+      "80"
+     ],
+     [
+      "yes",
+      "no",
+      "10"
+     ],
+     [
+      "no",
+      "yes",
+      "5"
+     ]
+    ]
+   }
+  },
+  "thymus-t-cell-development-s2": {
+   "kind": "quantitative",
+   "title": "Three broken thymuses",
+   "text": "Four mouse strains are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Thymocytes in four strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "All thymocytes (millions)",
+     "Double-negative (%)",
+     "Double-positive (%)",
+     "Single-positive (%)"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "160",
+      "5",
+      "80",
+      "15"
+     ],
+     [
+      "RAG missing",
+      "2",
+      "100",
+      "0",
+      "0"
+     ],
+     [
+      "Pre-T alpha missing",
+      "8",
+      "75",
+      "20",
+      "5"
+     ],
+     [
+      "T cell receptor alpha missing",
+      "150",
+      "6",
+      "94",
+      "0"
+     ]
+    ]
+   }
+  },
+  "thymus-t-cell-development-s3": {
+   "kind": "quantitative",
+   "title": "Four chances for beta",
+   "text": "The beta locus has two D segments, each followed by its own J segments and constant region. If a joint to the first group fails, the cell can try again with the second group on the same chromosome. Suppose that every try has a 1/3 chance of being in frame, and that a cell can make two tries on each of its two chromosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Tries for two chains, in a simple model",
+    "cols": [
+     "Chain",
+     "Tries per chromosome",
+     "Tries per cell"
+    ],
+    "rows": [
+     [
+      "Heavy chain (B cell)",
+      "1",
+      "2"
+     ],
+     [
+      "Beta chain (T cell)",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  },
+  "thymus-t-cell-development-s4": {
+   "kind": "quantitative",
+   "title": "Following a mark",
+   "text": "Progenitor cells that enter the thymus of mice on one day carry a lasting mark. The lab looks for marked cells at later times.",
+   "invented": true,
+   "table": {
+    "caption": "One day's arrivals, followed for three weeks (invented data for practice)",
+    "cols": [
+     "Day",
+     "Marked cells in the thymus (thousands)",
+     "Main stage",
+     "Main place"
+    ],
+    "rows": [
+     [
+      "3",
+      "2",
+      "double-negative",
+      "near the border of cortex and medulla"
+     ],
+     [
+      "12",
+      "90",
+      "double-negative",
+      "under the capsule"
+     ],
+     [
+      "16",
+      "6,000",
+      "double-positive",
+      "cortex"
+     ],
+     [
+      "22",
+      "400",
+      "single-positive",
+      "medulla"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-thymus-t-cell-development-1",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a double-positive thymocyte?",
+   "options": [
+    "One that carries both CD4 and CD8",
+    "One that has two different beta chains",
+    "One that carries CD3 and also CD19",
+    "One that has passed both tests of selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neither, both, one: that is the order.",
+    "options": [
+     "Right: it is the middle stage, between neither and one of the two.",
+     "Allelic exclusion makes that rare. The name refers to CD4 and CD8.",
+     "CD19 belongs to B cells.",
+     "These cells have kept one of CD4 and CD8 and are called single-positive."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-2",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many million double-positive cells are there?",
+   "stimulus": "thymus-t-cell-development-s1",
+   "why": {
+    "correct": "$160 \\times 0.80 = 128$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      160,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        160,
+        0.05
+       ]
+      },
+      "why": "That is the count of cells with neither marker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-3",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "This thymus sends 2 million T cells a day to the blood. What percentage of its single-positive cells is that?",
+   "stimulus": "thymus-t-cell-development-s1",
+   "why": {
+    "correct": "Single-positive cells: $160 \\times (0.10 + 0.05) = 24$ million. $\\frac{2}{24} = 8.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        160,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        160
+       ]
+      },
+      "why": "You divided by all thymocytes. Take those with CD4 alone or CD8 alone."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        16
+       ]
+      },
+      "why": "You counted the CD4 cells alone. Add those with CD8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-4",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab wants cells that are joining alpha chain genes. Which row should it sort?",
+   "stimulus": "thymus-t-cell-development-s1",
+   "options": [
+    "Cells with CD8 and without CD4",
+    "Cells with CD4 and without CD8",
+    "Cells with CD4 and with CD8",
+    "Cells with neither CD4 nor CD8"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Beta comes first, while the cell has neither marker. Alpha follows.",
+    "options": [
+     "Their receptor is finished and has been tested.",
+     "Their receptor is finished and has been tested.",
+     "Right: alpha genes are joined at the double-positive stage.",
+     "These are joining beta, gamma and delta genes."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-5",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many million double-negative cells does the strain without pre-T alpha have?",
+   "stimulus": "thymus-t-cell-development-s2",
+   "why": {
+    "correct": "$8 \\times 0.75 = 6$ million. That is close to the 8 million of the complete mouse ($160 \\times 0.05$)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the percentage. Take 75% of 8 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-6",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the strain without pre-T alpha the share of double-negative cells is 15 times normal, but their number is not. What has changed?",
+   "stimulus": "thymus-t-cell-development-s2",
+   "options": [
+    "The later stages are nearly empty",
+    "The thymus takes in more progenitors",
+    "The early cells divide 15 times more",
+    "The early cells have stopped dying"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always turn a percentage into a count before you explain it.",
+    "options": [
+     "Right: the same number of early cells makes up a larger share of a small total.",
+     "More arrivals would raise the number of early cells.",
+     "Then their number would be far above normal. It is 6 million against 8.",
+     "Their number has not risen."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-7",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the cells of the strain without alpha manage to do?",
+   "stimulus": "thymus-t-cell-development-s2",
+   "options": [
+    "Skip the test of the beta chain",
+    "Pass the beta test and divide",
+    "Leave the thymus as CD4 T cells",
+    "Build a whole receptor for peptide-MHC"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The great division of thymocytes comes before the alpha chain exists.",
+    "options": [
+     "The test needs beta and pre-T alpha, and both are there.",
+     "Right: the count is nearly normal and 94% are double-positive. They fail at the next step.",
+     "No single-positive cells are found.",
+     "That needs alpha. No cell gets to the single-positive stage."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-8",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A finished beta chain gene is added to the strain without RAG. What do you expect?",
+   "stimulus": "thymus-t-cell-development-s2",
+   "options": [
+    "Normal numbers of T cells in the lymph nodes",
+    "No change, since RAG is needed to test the beta chain",
+    "Many double-positive cells and no single-positive ones",
+    "Few double-positive cells and many single-positive ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare this with the B cell experiment: a heavy chain gives pre-B cells, a beta chain gives double-positive cells.",
+    "options": [
+     "Mature T cells need alpha as well.",
+     "RAG cuts genes. The test uses pre-T alpha and CD3.",
+     "Right: beta passes its test and the cells divide. Without RAG no alpha can be joined.",
+     "A single-positive cell needs a whole receptor, and so an alpha chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-9",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the chance that a cell gets a beta chain in frame, as a fraction of 1. Then give the number.",
+   "stimulus": "thymus-t-cell-development-s3",
+   "why": {
+    "correct": "All four tries fail with a chance of $(2/3)^4 = 0.198$. So $1 - 0.198 = 0.80$."
+   },
+   "setup": {
+    "answer": "1 - (2/3)^4",
+    "mistakes": [
+     {
+      "expr": "4 * (1/3)",
+      "why": "Chances of separate tries do not add up past 1. Multiply the chances of failure."
+     },
+     {
+      "expr": "1 - (2/3)^2",
+      "why": "That is for two tries, as in the heavy chain."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "pow",
+        "args": [
+         "2/3",
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-10",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A group of 10,000 early thymocytes goes through this step. How many more cells succeed than if the locus allowed one try per chromosome? Round to the nearest hundred.",
+   "stimulus": "thymus-t-cell-development-s3",
+   "why": {
+    "correct": "With four tries: 8,025. With two tries: $10{,}000 \\times \\frac{5}{9} = 5{,}556$. The difference is about 2,470, so 2,500 to the nearest hundred."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10000,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          "2/3",
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          "2/3",
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "value": 8025,
+      "why": "That is the number that succeed with four tries. Subtract those that succeed with two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-11",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of the beta locus makes the second try possible?",
+   "stimulus": "thymus-t-cell-development-s3",
+   "options": [
+    "A signal of 23 bases on both sides of each D",
+    "A second group of D and J segments farther along",
+    "An enzyme that repairs a joint that is out of frame",
+    "A stand-in for the beta chain that does not vary"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More unused segments mean more chances.",
+    "options": [
+     "Each D has a 12 signal on one side and a 23 signal on the other in this locus.",
+     "Right: a V can still join D2 and its J segments after a failed joint at D1.",
+     "A joint stays as it is. The locus moves on to unused segments.",
+     "The stand-in replaces alpha, and beta is what is tested."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-12",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which path does a thymocyte take?",
+   "stimulus": "thymus-t-cell-development-s4",
+   "options": [
+    "Inner cortex from the start to the end, with no change",
+    "Medulla, cortex, capsule, and out through the capsule",
+    "Capsule, medulla, cortex, and back to the marrow",
+    "Border, outer cortex, inner cortex, medulla"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Place and stage go together, because each place offers different signals.",
+    "options": [
+     "The table shows a different place at each stage.",
+     "It ends in the medulla and leaves from there through blood vessels.",
+     "A T cell does not return to the marrow to finish.",
+     "Right: it moves out to the capsule first, and then all the way in."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-13",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From day 12 to day 16 the marked cells rise from 90,000 to 6 million. At least how many rounds of division is that? Give one decimal place.",
+   "stimulus": "thymus-t-cell-development-s4",
+   "why": {
+    "correct": "$\\frac{6000}{90} = 66.7$ and $\\log_2 66.7 = 6.1$. Deaths on the way would make the true number higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      90,
+      6000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        6000,
+        90
+       ]
+      },
+      "why": "That is the fold increase. Ask how many doublings give it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-14",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the most likely reason for the fall from day 16 to day 22?",
+   "stimulus": "thymus-t-cell-development-s4",
+   "options": [
+    "Most cells go back to being double-negative",
+    "Most double-positive cells leave as T cells",
+    "Most double-positive cells die in place",
+    "Most cells lose their mark when they divide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next two topics explain the tests.",
+    "options": [
+     "Development does not run backward here.",
+     "Then the blood would gain millions a day from one day's arrivals. Few get out.",
+     "Right: a few leave as T cells, and the rest fail their tests and are eaten by macrophages.",
+     "The mark is described as lasting, and it stayed through the big division."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-15",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps are alike in developing B cells and alpha beta T cells? Select all that apply.",
+   "options": [
+    "The whole development takes place in the bone marrow",
+    "The first chain to be joined has no D segment",
+    "Cells divide after the first chain has passed",
+    "One chain is tested with a stand-in before the other is made"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Same logic, different place and names.",
+    "options": [
+     "T cells move to the thymus for theirs.",
+     "Heavy and beta chains, which come first, both have D segments.",
+     "Both lines multiply between the two gene joining phases.",
+     "Surrogate light chain for B cells, pre-T alpha for T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-16",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mice are bred whose blood progenitors lack Notch1. What do you expect to find? Select all that apply.",
+   "options": [
+    "A thymus with the usual number of double-positive cells",
+    "A lack of B cells in the bone marrow",
+    "A lack of red blood cells in the blood",
+    "B cells developing inside the thymus"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Where a progenitor lands matters because of the signals it finds there.",
+    "options": [
+     "The T cell path is closed, so that stage is nearly empty.",
+     "B cells do not need the signal. It turns cells away from their path.",
+     "Red cells arise from other progenitors.",
+     "Without the Notch signal the progenitors follow the B cell path, even there."
+    ]
+   }
+  },
+  {
+   "id": "imm-thymus-t-cell-development-17",
+   "unit": "lymphocyte-development",
+   "topic": "thymus-t-cell-development",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the delta genes when a cell joins V to J in its alpha locus?",
+   "options": [
+    "They move to chromosome 7 and wait there",
+    "They are cut out, as they lie inside the locus",
+    "They join the alpha chain and lengthen it",
+    "They stay in place and are used later on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first joining phase offers a choice: beta, or gamma with delta. Cells that finish gamma and delta early mostly leave this path.",
+    "options": [
+     "Segments do not move to another chromosome in this process.",
+     "Right: the cell can then no longer make a gamma delta receptor.",
+     "The delta segments leave the chromosome on a circle.",
+     "The deleted piece is lost for good."
+    ]
+   }
+  }
+ ]
+}
