@@ -1,0 +1,70 @@
+<p>Some desert ants steer by the sky. Fifteen of them are carried away from the nest and released, 5 under an open sky, 5 under filtered light and 5 under a cover (invented data). The minutes they need to find the nest are:</p>
+<ul>
+<li>Open sky: 1, 2, 4, 6, 9</li>
+<li>Filtered light: 3, 5, 8, 12, 140</li>
+<li>Covered sky: 16, 22, 27, 31, 45</li>
+</ul>
+<p>Every ant under the cover was slower than all the others but one. Yet a one-way ANOVA gives F = 0.98 and p = 0.40. What went wrong?</p>
+
+<h2>One value can blind an ANOVA</h2>
+<p>The ant with 140 minutes got lost. It pulls the mean of its group up to 34, above the covered group, and it makes the scatter inside that group enormous. The mean square within explodes, and F drops below 1. You may not delete the ant: it is a real result. But you can ask a question that a single extreme value cannot take over.</p>
+<p>The <b>Kruskal-Wallis test</b> does what the Mann-Whitney test does for two groups. It replaces every value by its rank in one common list, and then compares the groups by their ranks.</p>
+<figure id="fig-ranks" data-fig="kruskal-wallis-ranks"><figcaption>Top: in minutes, the means are misleading. Bottom: as ranks, the three groups separate.</figcaption></figure>
+
+<h2>The H statistic</h2>
+<ol>
+<li>Rank all <i>N</i> values together, 1 for the smallest. Ties get the average of the places they take up.</li>
+<li>Add up the ranks in each group. Call the sum $R_i$ and the group size $n_i$.</li>
+<li>Work out</li>
+</ol>
+<p>$$H = \frac{12}{N(N + 1)} \sum \frac{R_i^2}{n_i} - 3(N + 1)$$</p>
+<p>If the groups are alike, high and low ranks are mixed, all groups have a mean rank near $\frac{N + 1}{2}$, and H is small. The more the mean ranks move apart, the larger H gets. For groups of about 5 or more, H follows a chi-square distribution with (number of groups − 1) degrees of freedom, and the p-value is the area to the right. For smaller groups, programs can give an exact p-value.</p>
+
+<div class="worked">
+<p><b>Worked problem: the ants.</b> Test at α = 0.05 whether search time depends on the sky.</p>
+<p><b>1. Hypotheses.</b> $H_0$: search times have the same distribution under all three skies. $H_A$: under at least one sky, times tend to be longer or shorter.</p>
+<p><b>2. Ranks.</b> Open: 1, 2, 4, 6, 8. Filtered: 3, 5, 7, 9, 15. Covered: 10, 11, 12, 13, 14.</p>
+<p><b>3. Rank sums.</b> 21, 39 and 60. Check: they add up to $\frac{15 \times 16}{2} = 120$. Good.</p>
+<p><b>4. Statistic.</b> $H = \frac{12}{15 \times 16} \left(\frac{21^2 + 39^2 + 60^2}{5}\right) - 3 \times 16 = 0.05 \times 1112.4 - 48 = 7.62$.</p>
+<p><b>5. Decide.</b> With 2 df the critical value is 5.99, and p = 0.022. Reject.</p>
+<p><b>6. Conclude.</b> Search times tend to be longer under some skies than others. The ants were assigned at random, so the sky is a fair explanation. Which skies differ needs a comparison of pairs.</p>
+</div>
+
+<h2>Ratings and ties</h2>
+<p>The test is also natural for ordinal data, where the order means something but the distance between steps does not.</p>
+<div class="worked">
+<p><b>Worked problem: three pillows.</b> Fifteen patients rate the comfort of one of three pillows from 1 (bad) to 5 (very good). A: 1, 2, 2, 3, 4. B: 3, 4, 4, 5, 5. C: 1, 1, 2, 2, 3. Do ratings differ?</p>
+<p><b>1. Ties.</b> The three ratings of 1 take places 1 to 3, so each gets rank 2. The four 2s take places 4 to 7: rank 5.5. The three 3s: rank 9. The three 4s: rank 12. The two 5s: rank 14.5.</p>
+<p><b>2. Rank sums.</b> A: $2 + 5.5 + 5.5 + 9 + 12 = 34$. B: $9 + 12 + 12 + 14.5 + 14.5 = 62$. C: $2 + 2 + 5.5 + 5.5 + 9 = 24$. Total 120, as it should be.</p>
+<p><b>3. Statistic.</b> $H = 0.05 \times \frac{34^2 + 62^2 + 24^2}{5} - 48 = 7.76$.</p>
+<p><b>4. Correct for ties.</b> Programs divide by a number slightly below 1 when there are ties. Here they print H = 8.09 and p = 0.017.</p>
+<p><b>5. Conclude.</b> Ratings tend to be higher for some pillows than others. Say "ratings", not "comfort is 2 points higher".</p>
+</div>
+
+<h2>What a significant result means</h2>
+<p>Many books call this a test of medians. That is right when the groups have the same shape and spread, and differ just by a shift. If the shapes differ, the test can be significant even with equal medians. The safe wording is that values <i>tend to be higher</i> in some groups than in others.</p>
+<p>To find the pairs, use <b>Dunn's test</b>, which compares mean ranks two at a time. Correct for the number of pairs, for example with the Holm method.</p>
+
+<h2>Rank test or ANOVA?</h2>
+<table class="compare">
+<thead><tr><th></th><th>One-way ANOVA</th><th>Kruskal-Wallis</th></tr></thead>
+<tbody>
+<tr><th>Compares</th><td>means</td><td>mean ranks</td></tr>
+<tr><th>Response</th><td>numerical</td><td>numerical or ordinal</td></tr>
+<tr><th>Shape</th><td>roughly normal inside groups</td><td>any</td></tr>
+<tr><th>Extreme values</th><td>can take over</td><td>count as "largest"</td></tr>
+<tr><th>Units</th><td colspan="2">independent</td></tr>
+<tr><th>Two groups</th><td>t-test</td><td>Mann-Whitney</td></tr>
+<tr><th>Pairs afterward</th><td>Tukey</td><td>Dunn, with a correction</td></tr>
+</tbody>
+</table>
+<p>With normal data the rank test loses a little power. With strong skew or outliers it can have far more. Decide from what you know about the response, not by running both and keeping the smaller p-value.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Ranking each group by itself.</b> Make one list of all the values.</li>
+<li><b>Giving tied values different ranks.</b> They share the average.</li>
+<li><b>Skipping the check.</b> The rank sums add up to $\frac{N(N + 1)}{2}$.</li>
+<li><b>Using it for repeated measurements.</b> The groups must be independent.</li>
+<li><b>Reporting means.</b> After a rank test, show medians and quartiles, or a dot plot.</li>
+</ul>

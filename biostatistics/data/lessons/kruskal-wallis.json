@@ -1,0 +1,71 @@
+{
+ "topic": "kruskal-wallis",
+ "hook": "Fifteen ants look for their nest. One gets hopelessly lost and wanders for 140 minutes. That single ant makes an ANOVA see nothing at all, while the pattern in the other fourteen is plain to the eye.",
+ "prereq": [
+  {
+   "q": "How does the Mann-Whitney test compare two groups?",
+   "options": [
+    "It ranks all values together and compares the ranks",
+    "It compares the two means",
+    "It takes differences within pairs"
+   ],
+   "correct": 0,
+   "why": "The Kruskal-Wallis test does the same with three or more groups.",
+   "review": "mann-whitney"
+  },
+  {
+   "q": "What does a one-way ANOVA assume about the values inside each group?",
+   "options": [
+    "They are roughly normal",
+    "They are all equal",
+    "They are paired"
+   ],
+   "correct": 0,
+   "why": "Strong skew or outliers in small groups break this.",
+   "review": "anova-assumptions"
+  }
+ ],
+ "figure": {
+  "figure": "kruskal-wallis-ranks",
+  "caption": "As a rank, the lost ant is just \"last\". It no longer hides the pattern."
+ },
+ "chain": [
+  {
+   "cause": "A few extreme values stretch the scale",
+   "effect": "means and variances are distorted, and F can miss a clear pattern"
+  },
+  {
+   "cause": "You replace each value by its rank in one common list",
+   "effect": "an extreme value counts as \"largest\" and nothing more"
+  },
+  {
+   "cause": "Some groups tend to have higher values",
+   "effect": "their mean ranks move away from the middle rank"
+  },
+  {
+   "cause": "The mean ranks lie far apart",
+   "effect": "H is large and the p-value is small"
+  }
+ ],
+ "ideas": [
+  "Rank all <i>N</i> values together. Ties share the average rank.",
+  "$H = \\frac{12}{N(N + 1)} \\sum \\frac{R_i^2}{n_i} - 3(N + 1)$, compared with chi-square, df = groups − 1.",
+  "A significant result says that values tend to be higher in some groups. It is a test of medians only if the shapes are alike.",
+  "For two groups use Mann-Whitney. For pairs after a significant H use Dunn's test with a correction."
+ ],
+ "misconception": {
+  "wrong": "Rank tests have no assumptions, so they are always safe.",
+  "right": "They still need <b>independent units</b>. Ranks do nothing for shared pots, repeated measurements or a biased sample."
+ },
+ "check": [
+  "bst-kruskal-wallis-1",
+  "bst-kruskal-wallis-2",
+  "bst-kruskal-wallis-3",
+  "bst-kruskal-wallis-4",
+  "bst-kruskal-wallis-8",
+  "bst-kruskal-wallis-9",
+  "bst-kruskal-wallis-12",
+  "bst-kruskal-wallis-14"
+ ],
+ "summary": "The Kruskal-Wallis test is the rank version of one-way ANOVA. Rank all the values together and compare the mean ranks of the groups. Use it for ordinal data and for small samples with strong skew or outliers. It needs independent units, and it tells you that values tend to be higher somewhere, not where or by how much."
+}

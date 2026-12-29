@@ -1,0 +1,784 @@
+{
+ "stimuli": {
+  "kruskal-wallis-s1": {
+   "kind": "quantitative",
+   "title": "Parasites on fish from three lakes",
+   "text": "Biologists catch four perch at random in each of three lakes and count the parasites on each fish. Counts of parasites are usually strongly skewed.",
+   "invented": true,
+   "table": {
+    "caption": "Parasite counts (invented data for practice)",
+    "cols": [
+     "Lake",
+     "Parasites on each fish"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "12, 13, 17, 21"
+     ],
+     [
+      "Birch",
+      "15, 19, 26, 33"
+     ],
+     [
+      "Cedar",
+      "24, 30, 41, 58"
+     ]
+    ]
+   }
+  },
+  "kruskal-wallis-s2": {
+   "kind": "quantitative",
+   "title": "Waiting in four emergency departments",
+   "text": "A health service samples 20 visits at random from each of four emergency departments and records the wait to see a doctor. A few waits are extremely long, so it uses a Kruskal-Wallis test.",
+   "invented": true,
+   "table": {
+    "caption": "Waiting times: H = 8.48, p = 0.037 (invented data for practice)",
+    "cols": [
+     "Department",
+     "Visits",
+     "Median wait (min)",
+     "Mean rank"
+    ],
+    "rows": [
+     [
+      "North",
+      "20",
+      "34",
+      "31"
+     ],
+     [
+      "East",
+      "20",
+      "41",
+      "38"
+     ],
+     [
+      "South",
+      "20",
+      "66",
+      "52"
+     ],
+     [
+      "West",
+      "20",
+      "45",
+      "41"
+     ]
+    ]
+   }
+  },
+  "kruskal-wallis-s3": {
+   "kind": "quantitative",
+   "title": "Five studies in search of a test",
+   "text": "Each study wants to know whether its groups differ.",
+   "invented": true,
+   "table": {
+    "caption": "Designs and responses (invented data for practice)",
+    "cols": [
+     "Study",
+     "Groups",
+     "Response"
+    ],
+    "rows": [
+     [
+      "P",
+      "three separate groups of 14 people",
+      "body temperature, roughly normal, similar spreads"
+     ],
+     [
+      "Q",
+      "three separate groups of 6 people",
+      "days in hospital, strongly skewed"
+     ],
+     [
+      "R",
+      "four separate groups of 15 people",
+      "symptoms: none, mild, moderate, severe"
+     ],
+     [
+      "S",
+      "the same 10 people under three conditions",
+      "hours of sleep"
+     ],
+     [
+      "T",
+      "two separate groups of 9 people",
+      "a strongly skewed hormone level"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-kruskal-wallis-1",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Rank all 12 fish together, from 1 for the lowest count. What is the sum of the ranks for Cedar lake?",
+   "stimulus": "kruskal-wallis-s1",
+   "why": {
+    "correct": "In order: 12, 13, 15, 17, 19, 21, 24, 26, 30, 33, 41, 58. Cedar has 24, 30, 41 and 58, which are ranks 7, 9, 11 and 12. The sum is 39."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        7,
+        9
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        11,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          2,
+          {
+           "fn": "add",
+           "args": [
+            3,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Rank all the fish in one list, not each lake by itself."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39,
+        4
+       ]
+      },
+      "why": "That is the mean rank. The question asks for the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-2",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The rank sums are 13, 26 and 39. Write the setup for the <i>H</i> statistic, then give its value.",
+   "stimulus": "kruskal-wallis-s1",
+   "why": {
+    "correct": "$H = \\frac{12}{N(N + 1)} \\sum \\frac{R_i^2}{n_i} - 3(N + 1) = \\frac{12}{156}(42.25 + 169 + 380.25) - 39 = 45.5 - 39 = 6.5$."
+   },
+   "setup": {
+    "answer": "12 / (12 * 13) * (13^2 / 4 + 26^2 / 4 + 39^2 / 4) - 3 * 13",
+    "mistakes": [
+     {
+      "expr": "12 / (12 * 13) * (13^2 / 4 + 26^2 / 4 + 39^2 / 4)",
+      "why": "Subtract 3(N + 1) = 39 at the end."
+     },
+     {
+      "expr": "12 / (12 * 13) * (13 / 4 + 26 / 4 + 39 / 4) - 3 * 13",
+      "why": "Square each rank sum before you divide by the group size."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "kruskal",
+      "args": [
+       [
+        [
+         12,
+         13,
+         17,
+         21
+        ],
+        [
+         15,
+         19,
+         26,
+         33
+        ],
+        [
+         24,
+         30,
+         41,
+         58
+        ]
+       ]
+      ],
+      "pick": "H"
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-3",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The chi-square critical value for 2 degrees of freedom is 5.99 at α = 0.05. What is the conclusion?",
+   "stimulus": "kruskal-wallis-s1",
+   "options": [
+    "Alder, Birch and Cedar each differ from the other two lakes",
+    "The three lakes have the same distribution of parasites",
+    "Counts tend to be higher in some lakes than in others",
+    "The mean count in Cedar is three times the mean in Alder"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ranks tell you about \"tends to be higher\", not about how many parasites more.",
+    "options": [
+     "The test does not say which lakes differ.",
+     "H is beyond the critical value, so this does not fit the data well.",
+     "Right: 6.5 is above 5.99, so reject (p = 0.039).",
+     "A test on ranks does not measure the size of a difference in counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-4",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The highest fish had 580 parasites in place of 58. What would <i>H</i> be then?",
+   "stimulus": "kruskal-wallis-s1",
+   "why": {
+    "correct": "Still 6.5. That fish has rank 12 either way, and nothing else enters the formula."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kruskal",
+     "args": [
+      [
+       [
+        12,
+        13,
+        17,
+        21
+       ],
+       [
+        15,
+        19,
+        26,
+        33
+       ],
+       [
+        24,
+        30,
+        41,
+        580
+       ]
+      ]
+     ],
+     "pick": "H"
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "The value is ten times as large, but its rank is the same."
+     },
+     {
+      "value": 0,
+      "why": "The test still sees the same order of the 12 fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-5",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many degrees of freedom does the chi-square distribution have here?",
+   "stimulus": "kruskal-wallis-s2",
+   "why": {
+    "correct": "Groups minus one: $4 - 1 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 76,
+      "why": "That is the ANOVA value within groups, 80 − 4. H uses only the number of groups."
+     },
+     {
+      "value": 79,
+      "why": "That is the number of visits minus 1. H uses only the number of groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-6",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If all four departments had the same distribution of waits, what mean rank would you expect for each?",
+   "stimulus": "kruskal-wallis-s2",
+   "why": {
+    "correct": "The ranks run from 1 to 80, and their mean is $\\frac{1 + 80}{2} = 40.5$. South is far above it, North below."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        80
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        80,
+        4
+       ]
+      },
+      "why": "That is the number of visits in each department. The average rank is halfway between 1 and 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-7",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which report is best at α = 0.05?",
+   "stimulus": "kruskal-wallis-s2",
+   "options": [
+    "Mean waits differ among the four departments, and South has the longest mean wait",
+    "Waits tend to be longer in some departments. Pairs were not yet tested",
+    "South is significantly slower than each of the other three departments",
+    "There is a 3.7% chance that the four departments have the same waits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give H, its degrees of freedom, p, and the medians with quartiles.",
+    "options": [
+     "The test ranks the waits. It does not compare means.",
+     "Right: that is what the test shows, and what it leaves open.",
+     "That needs a comparison of pairs with a correction.",
+     "The p-value is worked out as if they had."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-8",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the health service do next to find out which departments differ?",
+   "stimulus": "kruskal-wallis-s2",
+   "options": [
+    "Run Dunn's test on the pairs, with a correction such as Holm",
+    "Run the Tukey method on the four mean waits in minutes",
+    "Run six Mann-Whitney tests and report those below 0.05",
+    "Run the Kruskal-Wallis test again without department South"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As after an ANOVA, pairs come second and need a correction.",
+    "options": [
+     "Right: it compares mean ranks two at a time.",
+     "Tukey needs means and a pooled variance, which the long waits distort.",
+     "Six tests with no correction bring back the false alarms.",
+     "Dropping a group does not compare pairs, and it hides data."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-9",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With $\\bar{R}_i$ for the mean rank of a group, $H = \\frac{12}{N(N + 1)} \\sum n_i \\bar{R}_i^2 - 3(N + 1)$. Write the setup that gives H from the table, then its value.",
+   "stimulus": "kruskal-wallis-s2",
+   "why": {
+    "correct": "The squares add up to $961 + 1444 + 2704 + 1681 = 6790$. Then $\\frac{12}{80 \\times 81} \\times 20 \\times 6790 - 243 = 251.5 - 243 = 8.48$."
+   },
+   "setup": {
+    "answer": "12 / (80 * 81) * 20 * (31^2 + 38^2 + 52^2 + 41^2) - 3 * 81",
+    "mistakes": [
+     {
+      "expr": "12 / (80 * 81) * (31^2 + 38^2 + 52^2 + 41^2) - 3 * 81",
+      "why": "Each squared mean rank counts once for each visit, so multiply by 20."
+     },
+     {
+      "expr": "12 / (20 * 21) * 20 * (31^2 + 38^2 + 52^2 + 41^2) - 3 * 21",
+      "why": "N is the number of visits in all four departments, 80."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           12,
+           {
+            "fn": "mul",
+            "args": [
+             80,
+             81
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           20,
+           6790
+          ]
+         }
+        ]
+       },
+       243
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-10",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which studies is the Kruskal-Wallis test a natural choice? Select all that apply.",
+   "stimulus": "kruskal-wallis-s3",
+   "options": [
+    "Study P",
+    "Study Q",
+    "Study R",
+    "Study S",
+    "Study T"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Three or more independent groups, and values that are ordinal or far from normal.",
+    "options": [
+     "One-way ANOVA fits here and uses more of the information.",
+     "Right: small groups with strong skew.",
+     "Right: ordered categories can be ranked, but their mean has no clear meaning.",
+     "The groups are not independent: the same people come back.",
+     "With two groups, use the Mann-Whitney test."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-11",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the Kruskal-Wallis test wrong for study S?",
+   "stimulus": "kruskal-wallis-s3",
+   "options": [
+    "Ten people are too few for rank tests",
+    "Hours of sleep are hard to put in order",
+    "Three conditions are too few for this test",
+    "The three sets of hours are linked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ranks help with shape and outliers. They do not repair dependent data. A test for this design comes in the next chapter.",
+    "options": [
+     "Rank tests work with small groups.",
+     "Hours are easy to rank.",
+     "Three groups are enough for it.",
+     "Right: each person gives three values, so the groups are not independent."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-12",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Study P uses the Kruskal-Wallis test anyway. What is the likely cost?",
+   "stimulus": "kruskal-wallis-s3",
+   "options": [
+    "A false alarm rate far above 5%",
+    "Slightly less power than the ANOVA has",
+    "A conclusion about the wrong people",
+    "No result, since the data are not skewed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For normal data the loss is small, about 5% of the sample size in large samples. For skewed data the rank test can be far better.",
+    "options": [
+     "Under the null hypothesis the test keeps its rate.",
+     "Right: ranks throw away a little information when the data are normal.",
+     "The sample is the same with either test.",
+     "The test works for any shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-13",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fifteen values are ranked from 1 to 15, with average ranks for ties. What must the rank sums of all groups add up to?",
+   "why": {
+    "correct": "$\\frac{N(N + 1)}{2} = \\frac{15 \\times 16}{2} = 120$. Use this to check your ranks before you go on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        16
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the number of values. Add the ranks 1 + 2 + ... + 15."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        16
+       ]
+      },
+      "why": "That is twice the sum. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-14",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The ordered values of a study begin 4, 7, 7, 7, 9. What rank does each 7 get?",
+   "why": {
+    "correct": "The three sevens take places 2, 3 and 4. Each gets the average: $\\frac{2 + 3 + 4}{3} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "All three share the average of the places 2, 3 and 4."
+     },
+     {
+      "value": 4,
+      "why": "That is the last of their three places. Use the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-15",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the Kruskal-Wallis test compare?",
+   "options": [
+    "The mean ranks of the groups",
+    "The variances of the groups",
+    "The sums of the raw values",
+    "The largest value in each group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the groups are alike, high and low ranks are mixed evenly among them.",
+    "options": [
+     "Right: the values are replaced by their ranks in one common list.",
+     "It does not look at spreads.",
+     "The raw values are used only to put the units in order.",
+     "All the values count, through their ranks."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-16",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Three groups have the same median, but in one of them the values are spread much more widely and lean to the high side. The Kruskal-Wallis test is significant. What does this teach?",
+   "options": [
+    "The test made a slip, since the medians are equal",
+    "The medians of the populations have to differ in some way",
+    "It is a test of medians only when the shapes are alike",
+    "It is a test of spreads, like a test for equal variances"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "State the conclusion as \"tends to be higher\" unless the shapes of the groups are similar.",
+    "options": [
+     "The test reacts to the ranks, and these can differ with equal medians.",
+     "That follows only if the groups have the same shape.",
+     "Right: otherwise it shows that values in some groups tend to be higher.",
+     "It reacts to values that tend to be higher, not to spread as such."
+    ]
+   }
+  },
+  {
+   "id": "bst-kruskal-wallis-17",
+   "unit": "anova-one-way",
+   "topic": "kruskal-wallis",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three groups of 8 plants get different lights. The number of flowers is strongly skewed. A Kruskal-Wallis test gives H = 1.9 and p = 0.39. Complete the conclusion.",
+   "why": {
+    "correct": "Fail to reject, and say what the study could have missed."
+   },
+   "specific": {
+    "frame": "The data {a}. This {b}.",
+    "slots": {
+     "a": {
+      "label": "The decision",
+      "options": [
+       "do not show a difference among the lights",
+       "show that the lights are equal",
+       "show a difference among the lights"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large p-value is not evidence of equality.",
+       "2": "p = 0.39 is far above 0.05."
+      }
+     },
+     "b": {
+      "label": "What it leaves open",
+      "options": [
+       "could be due to the small number of plants",
+       "proves that light does not affect flowers",
+       "means that ANOVA should be tried until p is small"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The study may just be too small to see an effect.",
+       "2": "Trying tests until one is significant creates false alarms."
+      }
+     }
+    },
+    "model": "The data do not show a difference among the lights. This could be due to the small number of plants."
+   }
+  }
+ ]
+}
