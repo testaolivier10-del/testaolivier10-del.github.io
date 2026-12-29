@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "blood-clotting-s1": {
+   "kind": "quantitative",
+   "title": "Sheep on a high pasture",
+   "text": "A flock is moved from sea level to a pasture at 3,600 m. Blood is taken from the same sheep for ten weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Ten sheep, mean values (invented data for practice)",
+    "cols": [
+     "Week",
+     "EPO (units per liter)",
+     "Red blood cells (% of blood volume)"
+    ],
+    "rows": [
+     [
+      "0 (sea level)",
+      "12",
+      "32"
+     ],
+     [
+      "1",
+      "54",
+      "33"
+     ],
+     [
+      "3",
+      "30",
+      "37"
+     ],
+     [
+      "6",
+      "17",
+      "42"
+     ],
+     [
+      "10",
+      "14",
+      "43"
+     ]
+    ]
+   }
+  },
+  "blood-clotting-s2": {
+   "kind": "quantitative",
+   "title": "Two dogs that bleed",
+   "text": "Two dogs from different families bleed for a long time after small cuts. Their platelets are normal. A lab mixes plasma and measures how long it takes to clot.",
+   "invented": true,
+   "table": {
+    "caption": "Clotting tests (invented data for practice)",
+    "cols": [
+     "Plasma in the tube",
+     "Time to clot (seconds)"
+    ],
+    "rows": [
+     [
+      "Healthy dog",
+      "30"
+     ],
+     [
+      "Dog P",
+      "96"
+     ],
+     [
+      "Dog Q",
+      "88"
+     ],
+     [
+      "Half P, half healthy",
+      "33"
+     ],
+     [
+      "Half Q, half healthy",
+      "32"
+     ],
+     [
+      "Half P, half Q",
+      "34"
+     ]
+    ]
+   }
+  },
+  "blood-clotting-s3": {
+   "kind": "quantitative",
+   "title": "New red cells every second",
+   "text": "Red blood cells of mammals cannot divide. The bone marrow replaces the ones that wear out. In a healthy animal the total stays constant.",
+   "invented": true,
+   "table": {
+    "caption": "Red blood cells in three animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Red blood cells in the body",
+     "Life span of a cell (days)"
+    ],
+    "rows": [
+     [
+      "Goat",
+      "9.0 × 10¹²",
+      "100"
+     ],
+     [
+      "Dog",
+      "8.8 × 10¹²",
+      "110"
+     ],
+     [
+      "Mouse",
+      "1.6 × 10¹⁰",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-blood-clotting-1",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain of events explains weeks 0 to 6?",
+   "stimulus": "blood-clotting-s1",
+   "options": [
+    "Thin air makes the marrow release EPO, which tells the kidneys to make red cells",
+    "More red cells form first, and they make the kidneys release EPO",
+    "Kidneys sense too little oxygen, release EPO, and marrow makes more red cells",
+    "Thin air dries the blood, so the cells take up a larger share, and EPO is lost with the water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the order in time: the cause comes before the effect.",
+    "options": [
+     "The organs are swapped: kidneys release EPO, and marrow makes cells.",
+     "EPO peaks in week 1, when red cells have hardly changed.",
+     "Right: the hormone rises first, and the cells follow.",
+     "Loss of water would act within days. The rise goes on for six weeks."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-2",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does EPO fall again from week 1 to week 10, although the sheep stay up there?",
+   "stimulus": "blood-clotting-s1",
+   "options": [
+    "More red cells bring more oxygen to the kidneys",
+    "The kidneys are used up",
+    "EPO is turned into red blood cells",
+    "The air at 3,600 m gets richer in oxygen with time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Negative feedback: the product, oxygen supply, turns down the signal.",
+    "options": [
+     "Right: the response removes its own signal. This is negative feedback.",
+     "They still release a normal amount.",
+     "EPO is a signal. It does not become part of the cells.",
+     "The air stays as thin as before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-3",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sheep holds 4.0 L of blood in week 0 and in week 6. How much did the volume of its red blood cells grow, in liters?",
+   "stimulus": "blood-clotting-s1",
+   "why": {
+    "correct": "Week 0: $0.32 \\times 4.0 = 1.28$ L. Week 6: $0.42 \\times 4.0 = 1.68$ L. The gain is 0.40 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          42,
+          32
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        0.42
+       ]
+      },
+      "why": "That is the volume in week 6. Take away the volume in week 0."
+     },
+     {
+      "value": 10,
+      "why": "That is the change in percentage points. Take 10% of 4.0 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-4",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A few animals reach 60% red cells. Why can this be harmful?",
+   "stimulus": "blood-clotting-s1",
+   "options": [
+    "So many cells use up most of the oxygen themselves",
+    "The blood then has no room for white cells",
+    "So much hemoglobin turns the blood acidic",
+    "The blood gets thick and is hard to pump"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is a best range. This is one danger when athletes misuse EPO.",
+    "options": [
+     "Mature red cells of mammals have no mitochondria and use no oxygen.",
+     "White cells take up under 1% of the volume.",
+     "Hemoglobin acts as a buffer. It does not make blood acidic.",
+     "Right: more cells mean more oxygen per liter but also more resistance."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-5",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the mix of P and healthy plasma show?",
+   "stimulus": "blood-clotting-s2",
+   "options": [
+    "P’s plasma contains something that blocks clotting",
+    "P’s plasma lacks something it needs",
+    "Healthy plasma is damaged by P’s plasma",
+    "P has too few platelets, and healthy plasma brings them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add the healthy part. If that repairs it, something was missing.",
+    "options": [
+     "Then the mix would clot slowly too.",
+     "Right: healthy plasma supplies what is missing.",
+     "The mix clots almost as fast as healthy plasma.",
+     "Platelets were normal, and the test uses plasma."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-6",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the mix of P and Q show?",
+   "stimulus": "blood-clotting-s2",
+   "options": [
+    "P and Q lack the same clotting factor",
+    "Mixing plasma speeds up clotting in general",
+    "P and Q lack different factors",
+    "One of the dogs is in fact healthy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same logic is used in genetics: two mutants that repair each other have different defects.",
+    "options": [
+     "Then neither could supply it, and the mix would stay slow.",
+     "Healthy plasma alone is just as fast.",
+     "Right: together they have a full set.",
+     "Each plasma alone is about three times as slow as normal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-7",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dog P’s missing factor is encoded on the X chromosome. Its mother is healthy. What do you predict for her?",
+   "stimulus": "blood-clotting-s2",
+   "options": [
+    "She has no copy of the working allele",
+    "She is homozygous for the working allele",
+    "She passed on a Y chromosome with the broken allele",
+    "She is a carrier with one working allele"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hemophilia A in people is inherited in the same X-linked recessive way.",
+    "options": [
+     "Then she would bleed too.",
+     "Then she could not have passed on the broken one.",
+     "Mothers have no Y chromosome, and the gene is on the X.",
+     "Right: a son gets his only X from his mother."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-8",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many billions of red blood cells does the goat’s marrow make per day? (1 billion is $10^9$.)",
+   "stimulus": "blood-clotting-s3",
+   "why": {
+    "correct": "In 100 days all $9.0 \\times 10^{12}$ cells are replaced. Per day: $\\frac{9.0 \\times 10^{12}}{100} = 9.0 \\times 10^{10}$, or 90 billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            12
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 9000,
+      "why": "That is the total number in billions. Divide by the 100 days."
+     },
+     {
+      "value": 900,
+      "why": "You divided by 10. The life span is 100 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-9",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its red blood cells does the mouse replace per day?",
+   "stimulus": "blood-clotting-s3",
+   "why": {
+    "correct": "All the cells in 40 days means $\\frac{100}{40} = 2.5$% per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the life span in days. Divide 100% by it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        110
+       ]
+      },
+      "why": "You used the life span of the dog’s cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-10",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a mammal’s red blood cell not repair itself for years, as a nerve cell does?",
+   "stimulus": "blood-clotting-s3",
+   "options": [
+    "It has lost its nucleus and cannot make new proteins",
+    "It spends its ATP on carrying oxygen",
+    "It is too small to hold any enzymes",
+    "It is attacked by platelets"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing the nucleus makes room for about 250 million hemoglobin molecules, at the price of a short life.",
+    "options": [
+     "Right: no DNA, no new mRNA, no new enzymes.",
+     "Oxygen binds to hemoglobin without ATP.",
+     "It holds enzymes, for glycolysis for example. It cannot replace them.",
+     "Platelets do not attack red cells. Old ones are taken apart in the spleen and liver."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-11",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A knife nicks a small artery. Put the events in order.",
+   "options": [
+    "Collagen in the vessel wall is exposed",
+    "Platelets stick to it and release signals",
+    "Clotting factors activate one another in a chain",
+    "Thrombin turns fibrinogen into fibrin",
+    "A net of threads traps cells and hardens the plug"
+   ],
+   "why": {
+    "correct": "Damage comes first, then the quick platelet plug, then the chain of enzymes that ends with thrombin and fibrin."
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-12",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fibrinogen circulates in the plasma at all times. Why is this safe?",
+   "options": [
+    "It is locked inside the platelets until they burst",
+    "It stays dissolved until thrombin cuts it",
+    "It is too large to form threads",
+    "Red blood cells break it down as quickly as it forms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Keep the material ready, but switch it on only where it is needed.",
+    "options": [
+     "It is dissolved in the plasma.",
+     "Right: the active enzyme appears at a wound, not in healthy vessels.",
+     "Once it is cut, it forms threads easily.",
+     "Red cells do not do this job."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-13",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood sample for a cell count goes into a tube with a substance that binds all the calcium ions. What does this do?",
+   "options": [
+    "It bursts the red blood cells",
+    "It makes platelets stick together faster",
+    "It keeps the blood liquid",
+    "It feeds the cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several steps of the chain need calcium ions as a cofactor.",
+    "options": [
+     "Then there would be nothing left to count.",
+     "It prevents clumping rather than causing it.",
+     "Right: without Ca²⁺ the chain stops.",
+     "Calcium binders are not food."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-14",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances travel dissolved in the plasma? Select all that apply.",
+   "options": [
+    "Glucose",
+    "Sodium ions",
+    "Hemoglobin of healthy red cells",
+    "Platelets"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Plasma also carries urea, hormones, proteins and most of the carbon dioxide.",
+    "options": [
+     "Right: it is polar and dissolves easily.",
+     "Right: they are the most common positive ions of plasma.",
+     "Not right: it stays inside the cells.",
+     "Not right: they are cell pieces that float in the plasma, not dissolved molecules."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-15",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has swollen gums and a high count of white blood cells. What does the count suggest? Select all that apply.",
+   "options": [
+    "Too little oxygen in the blood",
+    "A lack of clotting factors",
+    "Too much salt in the blood",
+    "The body may be fighting an infection"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A count is a clue, not a diagnosis. Other causes are possible.",
+    "options": [
+     "Not right: that would raise the red cell count over weeks.",
+     "Not right: these are proteins of the plasma, and a cell count does not show them.",
+     "Not right: salt does not raise the number of white cells.",
+     "Right: white blood cells multiply during many infections."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-16",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three people faint at work. One has 3.1 million red cells per microliter, normal white cells and normal platelets. Which treatment idea fits this count?",
+   "options": [
+    "A drug that slows clotting",
+    "Finding out why there are few red cells",
+    "A drug against bacteria",
+    "Extra platelets"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Anemia is a finding. The cause can be lost blood, too little iron or poor production.",
+    "options": [
+     "That fits a clot in a vessel. Platelets and bleeding are not the problem here.",
+     "Right: about 5 million is typical, so this person has anemia, and it has a cause.",
+     "A normal white cell count gives no sign of an infection.",
+     "The platelets are normal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-blood-clotting-17",
+   "unit": "circulation-gas-exchange",
+   "topic": "blood-clotting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A drop of 0.05 mL holds 5.0 million red blood cells per microliter (1 mL is 1,000 microliters). How many million red blood cells are in the drop?",
+   "why": {
+    "correct": "$0.05 \\times 1{,}000 = 50$ microliters, and $50 \\times 5.0 = 250$ million cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "You multiplied 0.05 mL by 5. First change mL to microliters."
+     }
+    ]
+   }
+  }
+ ]
+}

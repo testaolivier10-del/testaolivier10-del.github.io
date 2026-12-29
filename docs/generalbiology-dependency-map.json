@@ -11960,6 +11960,94 @@
    "dependsOn": [
     "artery-vessel"
    ]
+  },
+  {
+   "id": "blood-plasma",
+   "term": "plasma (of blood)",
+   "aliases": [],
+   "taughtIn": "blood-clotting",
+   "dependsOn": []
+  },
+  {
+   "id": "red-blood-cell-count",
+   "term": "red blood cell (in blood)",
+   "aliases": [
+    "erythrocyte",
+    "hematocrit"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "white-blood-cell-group",
+   "term": "white blood cell (in blood)",
+   "aliases": [
+    "leukocyte"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "platelet",
+   "term": "platelet",
+   "aliases": [
+    "platelets"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "erythropoietin",
+   "term": "erythropoietin",
+   "aliases": [
+    "EPO"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "red-blood-cell-count"
+   ]
+  },
+  {
+   "id": "blood-clot",
+   "term": "blood clotting",
+   "aliases": [
+    "coagulation",
+    "clotting factor"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "platelet"
+   ]
+  },
+  {
+   "id": "fibrin",
+   "term": "fibrin",
+   "aliases": [
+    "fibrinogen",
+    "thrombin"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "blood-clot"
+   ]
+  },
+  {
+   "id": "thrombus",
+   "term": "thrombus",
+   "aliases": [
+    "thrombi",
+    "anticoagulant"
+   ],
+   "taughtIn": "blood-clotting",
+   "dependsOn": [
+    "blood-clot"
+   ]
   }
  ],
  "circularDependencies": []
