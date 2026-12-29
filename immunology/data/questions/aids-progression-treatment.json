@@ -89,7 +89,7 @@
   "aids-progression-treatment-s3": {
    "kind": "quantitative",
    "title": "What treatment leaves behind",
-   "text": "A woman starts treatment with three drugs. The table gives her viral load. Later the lab estimates that 1,000,000 resting T cells in her body carry a silent provirus that could wake up.",
+   "text": "A woman starts treatment with three drugs. The table gives her viral load. Later the lab estimates that 300,000 resting T cells in her body carry a silent provirus that could wake up.",
    "invented": true,
    "table": {
     "caption": "Viral load during treatment (invented data for practice)",
@@ -478,10 +478,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Suppose the resting cells with a silent provirus decline with a half-life of 44 months. After how many years of treatment would 1,000,000 of them have fallen to 1?",
+   "q": "Studies found that such resting cells decline with a half-life of about 44 months on treatment. At that rate, after how many years would 300,000 of them have fallen to 1?",
    "stimulus": "aids-progression-treatment-s3",
    "why": {
-    "correct": "$\\log_2 10^6 = 19.9$ half-lives. $19.9 \\times 44 = 877$ months, which is 73 years."
+    "correct": "$\\log_2 300{,}000 = 18.2$ half-lives. $18.2 \\times 44 = 801$ months, which is 67 years."
    },
    "numeric": {
     "from": {
@@ -490,7 +490,7 @@
       {
        "fn": "timeToLevel",
        "args": [
-        1000000,
+        300000,
         1,
         44
        ]
@@ -507,7 +507,7 @@
       "from": {
        "fn": "timeToLevel",
        "args": [
-        1000000,
+        300000,
         1,
         44
        ]
