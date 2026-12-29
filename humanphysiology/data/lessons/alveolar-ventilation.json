@@ -1,0 +1,72 @@
+{
+ "topic": "alveolar-ventilation",
+ "hook": "Breathe through a garden hose at the bottom of a pool and you would soon be in trouble, even with plenty of air going in and out of your mouth. None of it would be new.",
+ "prereq": [
+  {
+   "q": "At a steady state, how does the outflow of a substance compare with the inflow?",
+   "options": [
+    "The two are equal",
+    "The outflow is larger",
+    "The inflow is larger"
+   ],
+   "correct": 0,
+   "why": "If they were not equal, the amount in the body would change.",
+   "review": "mass-balance"
+  },
+  {
+   "q": "Which airways belong to the conducting zone?",
+   "options": [
+    "Those that carry air but have no alveoli",
+    "Those with alveoli in their walls",
+    "Those wrapped in the most capillaries"
+   ],
+   "correct": 0,
+   "why": "The trachea, bronchi and most bronchioles only move air.",
+   "review": "ventilation-pressures"
+  }
+ ],
+ "figure": {
+  "figure": "alveolar-ventilation-breath",
+  "caption": "Follow the colors: the last air in is the first air out."
+ },
+ "chain": [
+  {
+   "cause": "A breath fills the airways as well as the alveoli",
+   "effect": "about 150 mL of it exchanges nothing"
+  },
+  {
+   "cause": "Tidal volume minus dead space, times rate",
+   "effect": "gives the fresh air for the alveoli each minute"
+  },
+  {
+   "cause": "The body adds CO<sub>2</sub> at a set rate",
+   "effect": "fresh air carries it out"
+  },
+  {
+   "cause": "Less fresh air for the same CO<sub>2</sub>",
+   "effect": "the level climbs until output matches again"
+  }
+ ],
+ "ideas": [
+  "Minute ventilation = TV × rate. Alveolar ventilation = (TV − dead space) × rate.",
+  "<b>Bohr:</b> dead space/TV = (alveolar − mixed expired CO<sub>2</sub>)/alveolar CO<sub>2</sub>.",
+  "Deeper breaths beat faster ones, because the dead space is paid once per breath.",
+  "Alveolar CO<sub>2</sub> = CO<sub>2</sub> made/alveolar ventilation. Halve the ventilation and it doubles.",
+  "Hyperventilation and hypoventilation are defined by the CO<sub>2</sub> level, not by the rate of breathing."
+ ],
+ "misconception": {
+  "wrong": "Fast breathing means hyperventilation.",
+  "right": "Fast, shallow breaths may hardly clear the airways. If CO<sub>2</sub> goes up, the person is hypoventilating at 40 breaths a minute."
+ },
+ "check": [
+  "hph-alveolar-ventilation-1",
+  "hph-alveolar-ventilation-2",
+  "hph-alveolar-ventilation-4",
+  "hph-alveolar-ventilation-6",
+  "hph-alveolar-ventilation-8",
+  "hph-alveolar-ventilation-10",
+  "hph-alveolar-ventilation-13",
+  "hph-alveolar-ventilation-16"
+ ],
+ "summary": "Part of each breath stops in the airways, so only tidal volume minus dead space reaches the alveoli. Times the rate, that is alveolar ventilation. It sets the CO<sub>2</sub> level: the same production with half the fresh air gives twice the level. The Bohr equation finds the wasted part from how much the breath out is thinned."
+}

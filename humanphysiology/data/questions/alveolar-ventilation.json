@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "alveolar-ventilation-s1": {
+   "kind": "quantitative",
+   "title": "Three ways to breathe",
+   "text": "Three invented adults sit still for a minute. Each has a dead space of 140 mL.",
+   "invented": true,
+   "table": {
+    "caption": "Breathing at rest (invented data for practice)",
+    "cols": [
+     "Person",
+     "Tidal volume (mL)",
+     "Breaths per minute"
+    ],
+    "rows": [
+     [
+      "Nia",
+      "600",
+      "12"
+     ],
+     [
+      "Omar",
+      "360",
+      "20"
+     ],
+     [
+      "Pia",
+      "240",
+      "30"
+     ]
+    ]
+   }
+  },
+  "alveolar-ventilation-s2": {
+   "kind": "quantitative",
+   "title": "How much of each breath is wasted?",
+   "text": "Two invented patients at rest. The CO<sub>2</sub> in the alveoli was found from an arterial blood sample. All of the breath out was collected in a bag and mixed. Both have airways that hold about 150 mL.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon dioxide in the alveoli and in the bag (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Tidal volume (mL)",
+     "CO<sub>2</sub> in the alveoli (%)",
+     "CO<sub>2</sub> in the mixed breath out (%)"
+    ],
+    "rows": [
+     [
+      "Lee",
+      "540",
+      "5.4",
+      "3.9"
+     ],
+     [
+      "Mo",
+      "540",
+      "5.4",
+      "2.4"
+     ]
+    ]
+   }
+  },
+  "alveolar-ventilation-s3": {
+   "kind": "visual",
+   "title": "Fresh air against carbon dioxide",
+   "text": "The graph shows the CO<sub>2</sub> in the alveoli at steady state for two rates of CO<sub>2</sub> production, drawn from the mass balance.",
+   "invented": true,
+   "figure": "alveolar-ventilation-curve"
+  },
+  "alveolar-ventilation-s4": {
+   "kind": "quantitative",
+   "title": "A mask on the job",
+   "text": "An invented painter wears a mask that adds 110 mL of space in front of the mouth. The painter's own dead space is 150 mL. Work goes on at the same pace.",
+   "invented": true,
+   "table": {
+    "caption": "Breathing through a mask (invented data for practice)",
+    "cols": [
+     "",
+     "Tidal volume (mL)",
+     "Breaths per minute"
+    ],
+    "rows": [
+     [
+      "Without the mask",
+      "500",
+      "14"
+     ],
+     [
+      "With the mask",
+      "?",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-alveolar-ventilation-1",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the anatomical dead space?",
+   "options": [
+    "The air left in the lungs after a full breath out",
+    "The alveoli that have lost their blood supply",
+    "The space between the lung and the chest wall",
+    "The conducting airways, where gas just passes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Dead\" means no gas exchange. It says nothing about living or dead tissue.",
+    "options": [
+     "That is the residual volume. It is in the alveoli and does exchange gas.",
+     "That is alveolar dead space.",
+     "That is the pleural space. It holds a film of fluid and no air.",
+     "Right: the last air of each breath in stops there and comes back unused."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-2",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the alveolar ventilation of Nia, in L/min?",
+   "stimulus": "alveolar-ventilation-s1",
+   "why": {
+    "correct": "(600 − 140) × 12 = 460 × 12 = 5520 mL/min = 5.5 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "alveolarVent",
+       "args": [
+        600,
+        140,
+        12
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 7.2,
+      "why": "That is the minute ventilation. Take off the dead space from each breath first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            600,
+            12
+           ]
+          },
+          140
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The dead space is lost in every breath, 12 times, not once a minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-3",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the alveolar ventilation of Pia. Then give the number, in mL/min.",
+   "stimulus": "alveolar-ventilation-s1",
+   "why": {
+    "correct": "(240 − 140) × 30 = 3000 mL/min."
+   },
+   "setup": {
+    "answer": "(240 - 140) * 30",
+    "mistakes": [
+     {
+      "expr": "240 * 30",
+      "why": "That is the minute ventilation. Subtract the dead space from the tidal volume."
+     },
+     {
+      "expr": "240 - 140 * 30",
+      "why": "Brackets are needed: subtract first, then multiply by the rate."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "alveolarVent",
+      "args": [
+       240,
+       140,
+       30
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "tol": 20
+    },
+    "units": [
+     "mL",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-4",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three move the same 7.2 L of air a minute. Why do their alveoli get such different amounts?",
+   "stimulus": "alveolar-ventilation-s1",
+   "options": [
+    "Fast breathers have larger airways, which hold more air",
+    "The same 140 mL is wasted in each breath, however many there are",
+    "Slow breathers use deep alveoli that fast breathers leave closed",
+    "Fast breathing pushes the air back out before it can mix"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dead space is a fixed cost per breath. Many small breaths pay it many times.",
+    "options": [
+     "The dead space is 140 mL in all three.",
+     "Right: 12 times a minute for Nia, 30 times for Pia.",
+     "The difference comes from the airways, which fill first in every breath.",
+     "Pia loses air because 140 of her 240 mL stops in the airways."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-5",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pia needs more fresh air in her alveoli. Which change helps most?",
+   "stimulus": "alveolar-ventilation-s1",
+   "options": [
+    "Adding 100 mL to each breath",
+    "Adding 10 breaths per minute",
+    "Taking off 10 breaths a minute",
+    "Breathing in and out faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Once the airways are filled, every extra milliliter goes to the alveoli. Deeper beats faster.",
+    "options": [
+     "Right: (340 − 140) × 30 = 6000 mL/min, twice as much.",
+     "(240 − 140) × 40 = 4000 mL/min, a third more.",
+     "(240 − 140) × 20 = 2000 mL/min, a third less.",
+     "At the same rate and depth, the volumes do not change."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-6",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the physiological dead space of Lee, in mL?",
+   "stimulus": "alveolar-ventilation-s2",
+   "why": {
+    "correct": "540 × (5.4 − 3.9)/5.4 = 540 × 0.278 = 150 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bohrDeadSpace",
+     "args": [
+      540,
+      5.4,
+      3.9
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          540,
+          3.9
+         ]
+        },
+        5.4
+       ]
+      },
+      "why": "That is the part that did exchange gas, 390 mL. The dead space is the rest."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          540,
+          {
+           "fn": "sub",
+           "args": [
+            5.4,
+            3.9
+           ]
+          }
+         ]
+        },
+        3.9
+       ]
+      },
+      "why": "Divide by the alveolar value, 5.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-7",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the alveolar dead space of Mo, in mL?",
+   "stimulus": "alveolar-ventilation-s2",
+   "why": {
+    "correct": "The whole dead space is 540 × (5.4 − 2.4)/5.4 = 300 mL. The airways account for 150, so 150 mL is alveolar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "bohrDeadSpace",
+       "args": [
+        540,
+        5.4,
+        2.4
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the physiological dead space. Subtract the 150 mL of the airways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-8",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mo has a clot in a branch of the pulmonary artery. How does it create dead space?",
+   "stimulus": "alveolar-ventilation-s2",
+   "options": [
+    "The clot blocks an airway, so no air reaches those alveoli",
+    "The clot releases carbon dioxide into the alveoli around it",
+    "Alveoli past the clot get air but no longer get blood",
+    "The airways beyond the clot get wider and hold more air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dead space is ventilation without blood flow, wherever it is found.",
+    "options": [
+     "The clot sits in a blood vessel. Air still gets through.",
+     "Then the breath out would hold more CO<sub>2</sub>, not less.",
+     "Right: their air comes back out almost as it went in and thins the breath.",
+     "The extra space is in alveoli, not in the airways."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-9",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mo and Lee make the same amount of CO<sub>2</sub> and have the same CO<sub>2</sub> level in the alveoli. What differs?",
+   "stimulus": "alveolar-ventilation-s2",
+   "options": [
+    "Mo breathes more air per minute",
+    "Mo breathes less air per minute",
+    "Mo has a higher flow of blood",
+    "Mo has much larger airways"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the same level of CO<sub>2</sub>, the alveolar ventilation is equal. More waste means more total air: Mo breathes 540/240 = 2.3 L for each useful liter, Lee 540/390 = 1.4 L.",
+    "options": [
+     "Right: only 240 of each 540 mL counts for Mo, against 390 for Lee, so Mo needs more breaths.",
+     "Less air would let the CO<sub>2</sub> climb.",
+     "The blood carries the same CO<sub>2</sub> to the lungs. The air is what is wasted.",
+     "Both have about 150 mL."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-10",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At rest, what is the CO<sub>2</sub> level at an alveolar ventilation of 4 L/min, in percent?",
+   "stimulus": "alveolar-ventilation-s3",
+   "why": {
+    "correct": "Read the lower curve at 4 L/min: 5%. The balance gives the same: 200/4000 = 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      200,
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        600,
+        4000
+       ]
+      },
+      "why": "That is the exercise curve. Use the one for 200 mL/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-11",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In light exercise, what alveolar ventilation brings the level back to 5%, in L/min?",
+   "stimulus": "alveolar-ventilation-s3",
+   "why": {
+    "correct": "600/0.05 = 12,000 mL/min = 12 L/min. CO<sub>2</sub> production rose three times, so ventilation must do the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the value at rest. It would let the level climb to 15%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-12",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person at rest drops from 4 to 2 L/min of alveolar ventilation. Another climbs from 4 to 6. Whose CO<sub>2</sub> level changes more?",
+   "stimulus": "alveolar-ventilation-s3",
+   "options": [
+    "The second, because the curve is steeper at high ventilation",
+    "Neither, because both changed by 2 L/min",
+    "The second, because 6 is further from zero than 2",
+    "The first, because the curve is steep at low ventilation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The level is proportional to 1/ventilation. Halving the ventilation doubles it.",
+    "options": [
+     "It is flatter there.",
+     "Equal steps in air are not equal steps in CO<sub>2</sub> on a curve like this.",
+     "The level goes from 5% to 3.3%, a small step.",
+     "Right: from 5% to 10%, against 5% to 3.3%."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-13",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What tidal volume keeps the alveolar ventilation unchanged with the mask, in mL?",
+   "stimulus": "alveolar-ventilation-s4",
+   "why": {
+    "correct": "Each breath still needs 500 − 150 = 350 mL for the alveoli. The dead space is now 260 mL, so 350 + 260 = 610 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      500,
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "Then only 500 − 260 = 240 mL would reach the alveoli in each breath."
+     },
+     {
+      "value": 760,
+      "why": "That adds the whole new dead space to the old breath. The 500 already includes 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-14",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the painter kept 500 mL and 14 breaths, by what percent would alveolar ventilation fall?",
+   "stimulus": "alveolar-ventilation-s4",
+   "why": {
+    "correct": "From 350 to 240 mL per breath at the same rate: 110/350 = 31%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      110,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "110/500 compares with the whole breath. Compare with the part that reached the alveoli, 350 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-15",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The painter keeps the old breathing for ten minutes. What happens to the CO<sub>2</sub> in the alveoli?",
+   "stimulus": "alveolar-ventilation-s4",
+   "options": [
+    "It climbs without end, because more is made than removed",
+    "It climbs and settles at a new, higher steady level",
+    "It stays the same, because the body makes no more of it",
+    "It falls, because the mask holds back some of the gas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is mass balance: the level changes until output equals input again. In real life, the person soon breathes more.",
+    "options": [
+     "It climbs only until the higher level carries out as much as is made.",
+     "Right: with 31% less fresh air, the level settles about 1.5 times higher.",
+     "The same amount leaves in less air, so each liter must hold more.",
+     "The mask sends the last breath out back into the lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-16",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner breathes 60 L of air a minute, and the CO<sub>2</sub> level in the alveoli is the same as at rest. Is this hyperventilation?",
+   "options": [
+    "Yes, because 60 L is ten times the resting value",
+    "Yes, because the breaths are both deep and fast",
+    "No, because ventilation matches the CO<sub>2</sub> being made",
+    "No, because the runner does not feel short of breath"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hyperventilation is judged by CO<sub>2</sub>, not by how much air is moved.",
+    "options": [
+     "The amount of air alone does not decide it.",
+     "Depth and rate alone do not decide it.",
+     "Right: an unchanged level shows that the match is good.",
+     "How it feels is not part of the definition."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-ventilation-17",
+   "unit": "breathing-mechanics",
+   "topic": "alveolar-ventilation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the dead space? Select all that apply.",
+   "options": [
+    "Taking slower breaths of the same size",
+    "Breathing through a long wide tube",
+    "Loss of blood flow to a group of alveoli",
+    "Mucus that fills some of the airways"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Add up all the places that get air but no exchange.",
+    "options": [
+     "Not right: the airways hold the same amount.",
+     "Right: the tube fills with used air that comes back first.",
+     "Right: they get air but exchange nothing.",
+     "Not right: this blocks air. If anything, less space holds air."
+    ]
+   }
+  }
+ ]
+}
