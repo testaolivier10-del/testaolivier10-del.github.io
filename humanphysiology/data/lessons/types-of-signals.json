@@ -1,0 +1,72 @@
+{
+ "topic": "types-of-signals",
+ "hook": "Touch a hot pan and your hand is back before you feel pain. Grow ten centimeters in a year and you hardly notice. Both need cells to send messages. The difference lies in the route: a private line to one muscle, or a broadcast to the whole body.",
+ "prereq": [
+  {
+   "q": "How does the time for diffusion change if the distance is ten times longer?",
+   "options": [
+    "It is 100 times longer",
+    "It is 10 times longer",
+    "It does not change"
+   ],
+   "correct": 0,
+   "why": "Time goes with the square of the distance, so diffusion serves only near neighbors.",
+   "review": "diffusion-ficks-law"
+  },
+  {
+   "q": "A binding site has a high affinity. What does that mean?",
+   "options": [
+    "It is filled even at a low concentration",
+    "It needs a high concentration to be filled",
+    "It binds many different molecules"
+   ],
+   "correct": 0,
+   "why": "High affinity means tight binding, with a low K<sub>d</sub>.",
+   "review": "protein-binding-enzymes"
+  }
+ ],
+ "figure": {
+  "figure": "types-of-signals-routes",
+  "caption": "The route gives the signal its name."
+ },
+ "chain": [
+  {
+   "cause": "A cell releases a signal",
+   "effect": "it travels by a gap, by diffusion or by blood"
+  },
+  {
+   "cause": "The signal binds a receptor",
+   "effect": "only cells with that receptor respond"
+  },
+  {
+   "cause": "The receptor passes the message inside",
+   "effect": "each cell type answers in its own way"
+  },
+  {
+   "cause": "The signal is removed",
+   "effect": "the response can end"
+  }
+ ],
+ "ideas": [
+  "<b>Gap junction:</b> ions pass directly between touching cells.",
+  "<b>Paracrine and autocrine:</b> diffusion to neighbors, or back to the same cell.",
+  "<b>Neurotransmitter:</b> fast, private and short-lived, across a gap of about 20 to 40 nm.",
+  "<b>Hormone:</b> slow, wide and dilute, carried by blood. <b>Neurohormone:</b> the same, but released by a neuron.",
+  "The receptor decides who responds. The cell's own machinery decides how."
+ ],
+ "misconception": {
+  "wrong": "A hormone travels to its target organ and leaves the other organs alone.",
+  "right": "Blood takes it nearly everywhere. Only cells with its receptor respond."
+ },
+ "check": [
+  "hph-types-of-signals-1",
+  "hph-types-of-signals-2",
+  "hph-types-of-signals-3",
+  "hph-types-of-signals-5",
+  "hph-types-of-signals-6",
+  "hph-types-of-signals-8",
+  "hph-types-of-signals-11",
+  "hph-types-of-signals-14"
+ ],
+ "summary": "Cells signal through gap junctions, by local diffusion, through neurons and through the blood. The route sets the speed, the reach and the concentration. A signal acts only on cells that have its receptor, and the same signal can cause different responses in different cells."
+}

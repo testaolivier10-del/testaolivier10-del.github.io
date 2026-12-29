@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "types-of-signals-s1": {
+   "kind": "quantitative",
+   "title": "Four signals by the numbers",
+   "text": "Four invented signals in the human body were followed from release to response.",
+   "invented": true,
+   "table": {
+    "caption": "Four signals by the numbers (invented data for practice)",
+    "cols": [
+     "Signal",
+     "Distance to target",
+     "Time to first effect",
+     "Peak level at the target (M)",
+     "Time to clear by half"
+    ],
+    "rows": [
+     [
+      "K",
+      "0.03 μm",
+      "0.5 ms",
+      "10<sup>−3</sup>",
+      "1 ms"
+     ],
+     [
+      "L",
+      "40 μm",
+      "3 s",
+      "10<sup>−7</sup>",
+      "5 s"
+     ],
+     [
+      "M",
+      "up to 2 m by blood",
+      "2 min",
+      "10<sup>−9</sup>",
+      "6 min"
+     ],
+     [
+      "N",
+      "up to 2 m by blood",
+      "90 min",
+      "10<sup>−8</sup>",
+      "7 days"
+     ]
+    ]
+   }
+  },
+  "types-of-signals-s2": {
+   "kind": "quantitative",
+   "title": "Which cells answer?",
+   "text": "A dish holds four cell types. Each is given two signals, and the response is scored from 0 to 10. Signal G is a hormone. Signal H is released by immune cells.",
+   "invented": true,
+   "table": {
+    "caption": "Which cells answer? (invented data for practice)",
+    "cols": [
+     "Cell type",
+     "Receptors for G",
+     "Receptors for H",
+     "Response to G",
+     "Response to H"
+    ],
+    "rows": [
+     [
+      "Fat",
+      "yes",
+      "no",
+      "8: releases fat",
+      "0"
+     ],
+     [
+      "Heart muscle",
+      "yes",
+      "no",
+      "9: beats harder",
+      "0"
+     ],
+     [
+      "Skin",
+      "no",
+      "yes",
+      "0",
+      "7: divides"
+     ],
+     [
+      "Fat, receptor gene for G removed",
+      "no",
+      "no",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "types-of-signals-s3": {
+   "kind": "quantitative",
+   "title": "Relaxing a small artery",
+   "text": "A strip of artery is held in a bath, and the tension in its muscle is measured. The inner lining is one layer of cells. Acetyl-X is an invented drug that acts on the lining.",
+   "invented": true,
+   "table": {
+    "caption": "Relaxing a small artery (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Tension (% of start)"
+    ],
+    "rows": [
+     [
+      "Acetyl-X, lining present",
+      "35"
+     ],
+     [
+      "Acetyl-X, lining rubbed off",
+      "98"
+     ],
+     [
+      "Acetyl-X, lining present, enzyme that makes nitric oxide blocked",
+      "93"
+     ],
+     [
+      "Nitric oxide added, lining rubbed off",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-types-of-signals-1",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which signal behaves like a neurotransmitter?",
+   "stimulus": "types-of-signals-s1",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Short distance, high concentration, fast removal: that is a neuron talking to one target.",
+    "options": [
+     "Right: a tiny gap, a high level for a moment and a response in under a millisecond.",
+     "It travels tens of micrometers, which fits a local signal.",
+     "It travels in the blood.",
+     "It travels in the blood and lasts for days."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-2",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does L most likely reach its targets?",
+   "stimulus": "types-of-signals-s1",
+   "options": [
+    "In the blood, from a gland in another part of the body",
+    "Through pores that join the cells' insides",
+    "By diffusion through the interstitial fluid",
+    "Along a nerve fiber, as an electrical signal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is paracrine signaling.",
+    "options": [
+     "A distance of 40 μm is a few cells away.",
+     "It would then not be measured in the fluid at the target, and the spread would be faster.",
+     "Right: seconds and tens of micrometers fit diffusion to neighbors.",
+     "No such step is needed to cover 40 μm in 3 s."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-3",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "M acts at a million times lower concentration than K. What does this tell you about its receptor?",
+   "stimulus": "types-of-signals-s1",
+   "options": [
+    "It is found on a far larger number of cells",
+    "It binds its signal far more tightly",
+    "It sits very much closer to the blood",
+    "It breaks its signal down far faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A hormone is diluted in liters of blood, so its receptors need high affinity.",
+    "options": [
+     "The number of cells with a receptor does not decide how low a level it can detect.",
+     "Right: to be filled at 10<sup>−9</sup> M a receptor needs a very high affinity.",
+     "Position does not make up for a millionfold difference.",
+     "Faster breakdown would make the signal weaker."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-4",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A single dose of N reaches 8.0 nM in the blood. What is its level after 21 days, in nM?",
+   "stimulus": "types-of-signals-s1",
+   "why": {
+    "correct": "21 days is three half-lives: 8.0 → 4.0 → 2.0 → 1.0 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      8,
+      21,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        3
+       ]
+      },
+      "why": "Each half-life halves what is left. Three of them divide by 8, not by 3."
+     },
+     {
+      "value": 0,
+      "why": "Half of what is left goes each week, so some remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-5",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does skin not respond to G?",
+   "stimulus": "types-of-signals-s2",
+   "options": [
+    "G fails to reach the skin cells in the dish",
+    "Skin cells break G down before it can act",
+    "Skin cells are already busy answering signal H",
+    "Skin cells have no receptor for G"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A hormone reaches nearly every cell. Only cells with its receptor are targets.",
+    "options": [
+     "They share the same fluid as the others.",
+     "Nothing in the table points to this.",
+     "The signals were tested one at a time in the table.",
+     "Right: with no receptor there is no response."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-6",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "G makes fat cells release fat and heart cells beat harder. What explains two effects of one signal?",
+   "stimulus": "types-of-signals-s2",
+   "options": [
+    "The two cell types have different machinery behind the receptor",
+    "The hormone changes its shape in each tissue before it binds",
+    "The heart cells receive a much higher dose than the fat cells",
+    "The fat cells lack the receptor that the heart cells have"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The signal is a trigger. The cell decides what is done.",
+    "options": [
+     "Right: the receptor passes the message on to whatever proteins that cell has.",
+     "The same molecule is in the shared fluid.",
+     "Both sit in the same fluid.",
+     "The table shows that both have one."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-7",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the evidence?",
+   "stimulus": "types-of-signals-s2",
+   "options": [
+    "It shows that fat cells need G to stay alive",
+    "It shows that H uses the same receptor as G",
+    "It shows that the receptor is needed for the response",
+    "It shows that G acts by entering the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Remove one part and see what is lost: the same logic as a control experiment.",
+    "options": [
+     "The cells are alive in the test. They do not respond.",
+     "H had no effect on fat cells to begin with.",
+     "Right: the only change was the receptor gene, and the response went away.",
+     "Where G acts is not tested here."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-8",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain fits the four results?",
+   "stimulus": "types-of-signals-s3",
+   "options": [
+    "The drug acts on the muscle, which then makes nitric oxide",
+    "The drug acts on the lining, whose nitric oxide relaxes the muscle",
+    "Nitric oxide acts on the lining, which then releases the drug",
+    "The lining squeezes the muscle, and the drug makes the lining let go"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Needed: lining and enzyme. Enough by itself: nitric oxide. So it carries the message.",
+    "options": [
+     "Without the lining the drug does almost nothing.",
+     "Right: both the lining and the enzyme are needed, and nitric oxide alone is enough.",
+     "The drug was added from outside.",
+     "Rubbing off the lining would then relax the strip, and it did not."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-9",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of signal is nitric oxide here?",
+   "stimulus": "types-of-signals-s3",
+   "options": [
+    "Endocrine",
+    "Autocrine",
+    "Neural",
+    "Paracrine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Made by one cell type and acting on its neighbors.",
+    "options": [
+     "It does not travel through the body in the blood. It lasts only seconds.",
+     "It acts on a different cell type from the one that made it.",
+     "No neuron takes part in this strip.",
+     "Right: it diffuses from the lining to the muscle next to it."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-10",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nitric oxide has a diffusion coefficient near 3300 μm<sup>2</sup>/s. Using <i>t</i> = <i>x</i><sup>2</sup>/(2<i>D</i>), how long does it take to spread 100 μm into the muscle, in seconds?",
+   "stimulus": "types-of-signals-s3",
+   "why": {
+    "correct": "10,000 ÷ 6600 = 1.5 s. It lasts only a few seconds in tissue, so its reach is short."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        100,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        6600
+       ]
+      },
+      "why": "Square the distance first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10000,
+        3300
+       ]
+      },
+      "why": "The bottom is 2D, which is 6600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-11",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a signal a hormone?",
+   "options": [
+    "It is made of protein",
+    "It is made by a neuron",
+    "It travels in the blood to its targets",
+    "It acts within milliseconds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The names in this topic describe the route, not the chemistry. One molecule can fit two of them.",
+    "options": [
+     "Some hormones are proteins, but others are steroids or small molecules.",
+     "Most hormones come from gland cells.",
+     "Right: the route defines it.",
+     "Hormones take seconds to hours."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-12",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A neuron sends a signal at 60 m/s to a foot 0.90 m away. A hormone takes 24 s to reach the foot in the blood. How many times faster is the neuron?",
+   "why": {
+    "correct": "The neuron takes 0.90 ÷ 60 = 0.015 s. 24 ÷ 0.015 = 1600 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        0.9,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 0.015,
+      "why": "That is the time for the neuron. Divide the hormone's time by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-13",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gland releases 5.0 nmol of a hormone. It spreads through 14 L of extracellular fluid. What concentration does it reach, in nM, if none is lost?",
+   "why": {
+    "correct": "5.0 nmol ÷ 14 L = 0.36 nmol/L, or 0.36 nM. Hormones act at such low levels because their receptors bind tightly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "Divide the amount by the volume. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-14",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Epinephrine is released by neurons in the brain, and by the adrenal gland into the blood. What should we call it?",
+   "options": [
+    "A hormone in both places, because its structure is the same",
+    "A neurotransmitter in the brain and a hormone in the blood",
+    "A neurotransmitter in both places, because neurons can make it",
+    "Two different molecules that happen to share one name"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The body uses the same molecules again and again. Route and receptor give the meaning.",
+    "options": [
+     "The name depends on how it travels.",
+     "Right: one molecule, two routes.",
+     "In the blood it reaches distant cells, as a hormone does.",
+     "It is the same molecule."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-15",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signals pass through the interstitial fluid on the way to the receptor? Select all that apply.",
+   "options": [
+    "A hormone that has left a capillary",
+    "A paracrine signal",
+    "An ion that moves through a gap junction",
+    "A neurotransmitter",
+    "An ion that moves along inside a neuron"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Gap junctions are the exception among the routes: the message stays inside cells.",
+    "options": [
+     "Right: it crosses the interstitial fluid to reach the cell.",
+     "Right: it diffuses from one cell to its neighbors.",
+     "It goes straight from the inside of one cell to the next.",
+     "Right: the gap that it crosses is filled with this fluid.",
+     "It has not left the cell."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-16",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heart muscle cells are joined by gap junctions. A drug closes them. Which effect follows directly? Select all that apply.",
+   "options": [
+    "Hormones in the blood stop reaching the heart cells",
+    "The heart cells lose their receptors for hormones",
+    "Electrical signals spread less well from cell to cell",
+    "Each heart cell swells with the ions that are now trapped"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Gap junctions let neighboring cells act as one.",
+    "options": [
+     "They arrive by blood and interstitial fluid.",
+     "Receptors are separate proteins.",
+     "Right: ions carry the signal through the gap junctions.",
+     "Pumps and channels in the cell membrane still set its ion levels."
+    ]
+   }
+  },
+  {
+   "id": "hph-types-of-signals-17",
+   "unit": "cell-signaling",
+   "topic": "types-of-signals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the nervous system and the endocrine system.",
+   "why": {
+    "correct": "Neurons use wiring as the address. Hormones use receptors."
+   },
+   "specific": {
+    "frame": "To pull a hand from a hot pan, the body relies on ___. To control growth over years, it relies on ___. A hormone finds the right cells because ___.",
+    "slots": {
+     "a": {
+      "label": "Fast and local",
+      "options": [
+       "neurons",
+       "hormones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood takes many seconds to go round. A reflex takes a fraction of a second."
+      }
+     },
+     "b": {
+      "label": "Slow and wide",
+      "options": [
+       "hormones",
+       "neurotransmitters",
+       "gap junctions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They last for milliseconds and reach one target at a time.",
+       "2": "They link neighbors and do not reach the whole body."
+      }
+     },
+     "c": {
+      "label": "Address",
+      "options": [
+       "they have its receptor",
+       "the blood carries it to them alone",
+       "they are closest to the gland"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood carries it to nearly all tissues.",
+       "2": "Distance hardly matters once a signal is in the blood."
+      }
+     }
+    },
+    "model": "To pull a hand from a hot pan, the body relies on neurons. To control growth, it relies on hormones. A hormone finds the right cells because they have its receptor."
+   }
+  }
+ ]
+}
