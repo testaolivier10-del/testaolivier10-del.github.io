@@ -5438,6 +5438,51 @@
    ]
   },
   {
+   "id": "competitive-exclusion",
+   "term": "competitive exclusion principle",
+   "aliases": [
+    "competitive exclusion",
+    "Gause's principle"
+   ],
+   "taughtIn": "competitive-exclusion",
+   "dependsOn": [
+    "limiting-resource",
+    "lv-competition-model"
+   ]
+  },
+  {
+   "id": "realized-niche",
+   "term": "realized niche",
+   "aliases": [
+    "realized niches"
+   ],
+   "taughtIn": "competitive-exclusion",
+   "dependsOn": [
+    "fundamental-niche",
+    "interspecific-competition"
+   ]
+  },
+  {
+   "id": "competitive-release",
+   "term": "competitive release",
+   "aliases": [
+    "ecological release"
+   ],
+   "taughtIn": "competitive-exclusion",
+   "dependsOn": [
+    "realized-niche"
+   ]
+  },
+  {
+   "id": "fugitive-species",
+   "term": "fugitive species",
+   "aliases": [],
+   "taughtIn": "competitive-exclusion",
+   "dependsOn": [
+    "competitive-exclusion"
+   ]
+  },
+  {
    "id": "predation",
    "term": "predation",
    "aliases": [],
@@ -5803,6 +5848,84 @@
    ]
   },
   {
+   "id": "parasitism",
+   "term": "parasitism",
+   "aliases": [],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "predation"
+   ]
+  },
+  {
+   "id": "host-of-parasite",
+   "term": "host (of a parasite)",
+   "aliases": [],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "parasitism"
+   ]
+  },
+  {
+   "id": "macroparasite",
+   "term": "macroparasite",
+   "aliases": [
+    "microparasite"
+   ],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "parasitism"
+   ]
+  },
+  {
+   "id": "parasitoid",
+   "term": "parasitoid",
+   "aliases": [],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "parasitism"
+   ]
+  },
+  {
+   "id": "definitive-host",
+   "term": "definitive host",
+   "aliases": [
+    "final host"
+   ],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "host-of-parasite"
+   ]
+  },
+  {
+   "id": "intermediate-host",
+   "term": "intermediate host",
+   "aliases": [],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "host-of-parasite"
+   ]
+  },
+  {
+   "id": "disease-vector",
+   "term": "vector",
+   "aliases": [],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "parasitism"
+   ]
+  },
+  {
+   "id": "parasite-aggregation",
+   "term": "aggregation of parasites",
+   "aliases": [
+    "aggregated parasites"
+   ],
+   "taughtIn": "parasites-parasitoids",
+   "dependsOn": [
+    "parasitism"
+   ]
+  },
+  {
    "id": "species-composition",
    "term": "species composition",
    "aliases": [],
@@ -5952,6 +6075,67 @@
    "taughtIn": "species-richness-rarefaction",
    "dependsOn": [
     "species-richness"
+   ]
+  },
+  {
+   "id": "relative-abundance",
+   "term": "relative abundance",
+   "aliases": [
+    "relative abundances"
+   ],
+   "taughtIn": "diversity-indices",
+   "dependsOn": [
+    "species-composition"
+   ]
+  },
+  {
+   "id": "species-evenness",
+   "term": "evenness",
+   "aliases": [
+    "species evenness",
+    "Pielou's evenness"
+   ],
+   "taughtIn": "diversity-indices",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "shannon-index",
+   "term": "Shannon index",
+   "aliases": [
+    "Shannon diversity",
+    "Shannon-Wiener index"
+   ],
+   "taughtIn": "diversity-indices",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "simpson-index",
+   "term": "Simpson index",
+   "aliases": [
+    "Simpson's index",
+    "Gini-Simpson index",
+    "inverse Simpson"
+   ],
+   "taughtIn": "diversity-indices",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "effective-number-species",
+   "term": "effective number of species",
+   "aliases": [
+    "Hill numbers",
+    "Hill number"
+   ],
+   "taughtIn": "diversity-indices",
+   "dependsOn": [
+    "shannon-index",
+    "simpson-index"
    ]
   }
  ],

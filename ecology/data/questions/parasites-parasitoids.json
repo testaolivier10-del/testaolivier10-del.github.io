@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "parasites-parasitoids-s1": {
+   "kind": "quantitative",
+   "title": "Fish that wave to birds",
+   "text": "A flatworm lives in the brain of the California killifish. It can breed only in the gut of a bird that eats the fish. Kevin Lafferty and Kimo Morris put fish with and without the worm into open pens and let herons and egrets feed.",
+   "source": "K. D. Lafferty and A. K. Morris (1996), Ecology 77, 1390-1397",
+   "table": {
+    "caption": "Killifish in open pens",
+    "cols": [
+     "Fish",
+     "Number accounted for",
+     "Eaten by birds"
+    ],
+    "rows": [
+     [
+      "With the worm",
+      "91",
+      "47"
+     ],
+     [
+      "Without the worm",
+      "50",
+      "1"
+     ]
+    ]
+   }
+  },
+  "parasites-parasitoids-s2": {
+   "kind": "quantitative",
+   "title": "Worms in ten foxes",
+   "text": "A veterinarian counts intestinal worms in ten foxes that were killed on roads.",
+   "invented": true,
+   "table": {
+    "caption": "Worms per fox (invented data for practice)",
+    "cols": [
+     "Fox",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "rows": [
+     [
+      "Worms",
+      "0",
+      "0",
+      "1",
+      "0",
+      "2",
+      "0",
+      "24",
+      "1",
+      "0",
+      "12"
+     ]
+    ]
+   }
+  },
+  "parasites-parasitoids-s3": {
+   "kind": "quantitative",
+   "title": "Aphids and tiny wasps",
+   "text": "Small wasps search for aphids at random and lay one egg in each aphid they find. With <i>P</i> wasps per m², the share of aphids that escapes is $e^{-aP}$, with <i>a</i> = 0.20 m² per wasp. A bean field has 1,000 aphids per m².",
+   "invented": true,
+   "table": {
+    "caption": "Aphids that escape (invented data for practice)",
+    "cols": [
+     "Wasps per m²",
+     "Share of aphids that escapes"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.00"
+     ],
+     [
+      "2",
+      "0.67"
+     ],
+     [
+      "5",
+      "?"
+     ],
+     [
+      "10",
+      "0.14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-parasites-parasitoids-1",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A wasp lays an egg in a caterpillar. The larva eats the caterpillar from inside and kills it just before it leaves. What is the wasp?",
+   "options": [
+    "A predator",
+    "A parasitoid",
+    "A vector",
+    "A definitive host"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Parasitoids stand between parasites and predators: they live in a host like the first and kill it like the second.",
+    "options": [
+     "A predator kills many prey in its life. This larva needs a single host.",
+     "Right: one host feeds one young or one brood, and it dies.",
+     "A vector carries a germ from host to host.",
+     "The wasp lives on a host. It is not one here."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-2",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the fish with the worm were eaten?",
+   "stimulus": "parasites-parasitoids-s1",
+   "why": {
+    "correct": "$\\frac{47}{91} = 0.52$, or 52%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      47,
+      91
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 47,
+      "why": "That is the number of fish. Divide by 91."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-3",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely to be eaten were fish with the worm, compared with fish without it?",
+   "stimulus": "parasites-parasitoids-s1",
+   "why": {
+    "correct": "$\\frac{47/91}{1/50} = \\frac{0.516}{0.020} = 26$ times. The authors allowed for fish that died in other ways and got about 30 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        47,
+        91
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 47,
+      "why": "You divided 47 by 1. The two groups differ in size, so compare the shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-4",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fish with the worm jerk, turn on their sides and come to the surface more often. How could this behavior have evolved?",
+   "stimulus": "parasites-parasitoids-s1",
+   "options": [
+    "The fish does it to get rid of the worm",
+    "The worm knows that it needs a bird",
+    "Birds teach the fish to behave this way",
+    "Worms that caused it left more offspring"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gene is in the worm, and its effect shows in the fish. Selection acts on the worm.",
+    "options": [
+     "It gets the fish eaten, so selection on the fish would work against it.",
+     "Worms make no plans.",
+     "Birds gain, but they do not cause the behavior.",
+     "Right: they reached birds more often, and only there can they breed."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-5",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The worm's eggs leave the bird in droppings, and the larvae first enter a snail, then a fish. Which is the definitive host?",
+   "stimulus": "parasites-parasitoids-s1",
+   "options": [
+    "The bird, since the worm reproduces sexually there",
+    "The fish, since it carries the worm on its way to the bird",
+    "The snail, since it is the first host in the cycle",
+    "Each of the three, since the worm needs them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the sexual stage. Wherever it is, that is the definitive host.",
+    "options": [
+     "Right: adults mate and lay eggs in the bird.",
+     "The fish is an intermediate host. No eggs are made in it.",
+     "Larvae multiply in the snail without mating. It is an intermediate host.",
+     "It needs all three, but mates in just one."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-6",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean number of worms per fox?",
+   "stimulus": "parasites-parasitoids-s2",
+   "why": {
+    "correct": "There are 40 worms in 10 foxes: $\\frac{40}{10} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0,
+       0,
+       1,
+       0,
+       2,
+       0,
+       24,
+       1,
+       0,
+       12
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "worms",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You divided by the five foxes with worms. Foxes with none count too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-7",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the worms are in the two most infected foxes?",
+   "stimulus": "parasites-parasitoids-s2",
+   "why": {
+    "correct": "$\\frac{24 + 12}{40} = 0.90$, or 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of the foxes, 2 of 10. Now count worms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-8",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The variance of these counts is 63. What does this say, together with the mean of 4?",
+   "stimulus": "parasites-parasitoids-s2",
+   "options": [
+    "Worms are spread evenly over the foxes",
+    "Worms are spread by chance alone",
+    "Worms are heaped up in a few foxes",
+    "The count is too small to say anything"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the rule for macroparasites. Hosts differ in contact, in health and in their genes.",
+    "options": [
+     "Then the variance would be far below the mean.",
+     "Then the variance would be about as large as the mean.",
+     "Right: a variance far above the mean is the sign of clumping.",
+     "Ten foxes are few, but 63 against 4 is a very large gap."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-9",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "There is money to treat two foxes. What follows from the pattern?",
+   "stimulus": "parasites-parasitoids-s2",
+   "options": [
+    "It makes no difference which two are treated",
+    "Treating the two most infected removes most of the worms",
+    "Treating two is of no use, since the other eight go untreated",
+    "The treatment should go to the healthiest foxes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The hard part is to know who they are. In practice, that takes a test.",
+    "options": [
+     "Two foxes without worms would gain nothing.",
+     "Right: 36 of 40 worms, and most of the eggs that infect others.",
+     "The other eight hold just 4 worms in all.",
+     "They carry few worms, so little would change."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-10",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of aphids that escape when there are 5 wasps per m². Then give the number.",
+   "stimulus": "parasites-parasitoids-s3",
+   "why": {
+    "correct": "$1000 \\times e^{-0.20 \\times 5} = 1000 \\times e^{-1} = 1000 \\times 0.368 = 368$ aphids."
+   },
+   "setup": {
+    "answer": "1000 * e^(-0.20 * 5)",
+    "mistakes": [
+     {
+      "expr": "1000 * (1 - 0.20 * 5)",
+      "why": "That would leave none. Wasps find some aphids twice, so a straight line overstates the losses."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "exp",
+        "args": [
+         -1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-11",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One new wasp comes out of each aphid that was found. How many new wasps per m² are there after a generation with 5 wasps?",
+   "stimulus": "parasites-parasitoids-s3",
+   "why": {
+    "correct": "$1000 - 368 = 632$ new wasps per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "wasps",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 368,
+      "why": "Those are the aphids that escaped."
+     },
+     {
+      "value": 1000,
+      "why": "Not every aphid was found."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-12",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the model predict for the next generation of aphids and wasps?",
+   "stimulus": "parasites-parasitoids-s3",
+   "options": [
+    "Aphids recover at once, since the wasps are sated",
+    "Both stay steady, since each has had its turn",
+    "Wasps increase again, since they did so well",
+    "Aphids crash, and after them the wasps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This pair overshoots even more wildly than the Lotka-Volterra pair. In the field, patches where wasps do not look keep it going.",
+    "options": [
+     "A wasp larva needs one host, and the adults search on.",
+     "632 wasps would now search among few aphids.",
+     "They depend on aphids, and few are left.",
+     "Right: with 632 wasps nearly every aphid is found, and the next wasps have no hosts."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-13",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A mosquito takes up malaria parasites from one person and passes them to another. The parasite reproduces sexually in the mosquito. Complete the statement.",
+   "why": {
+    "correct": "The names follow the life of the parasite, not our point of view."
+   },
+   "specific": {
+    "frame": "The mosquito is the ___ that spreads the disease. Since the sexual stage is in the mosquito, it is also the ___ host. The person is the ___ host.",
+    "slots": {
+     "a": {
+      "label": "Role",
+      "options": [
+       "vector",
+       "parasitoid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A parasitoid kills its host as it grows up."
+      }
+     },
+     "b": {
+      "label": "Mosquito",
+      "options": [
+       "definitive",
+       "intermediate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for hosts without the sexual stage."
+      }
+     },
+     "c": {
+      "label": "Person",
+      "options": [
+       "intermediate",
+       "definitive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The parasite does not reproduce sexually in people."
+      }
+     }
+    },
+    "model": "The mosquito is the vector that spreads the disease. Since the sexual stage is in the mosquito, it is also the definitive host. The person is the intermediate host."
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-14",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cowbirds lay eggs in the nests of smaller songbirds, which then raise the young cowbird. In one wood, nests with a cowbird chick raise 1.1 young of their own, and nests without one raise 2.9. Why is this called parasitism?",
+   "options": [
+    "The cowbird chick eats the parents of the nest",
+    "Two species share the same nest site",
+    "One species gains care at the cost of the other",
+    "The songbirds learn to live with less food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is called brood parasitism. What is taken is parental care.",
+    "options": [
+     "It is fed by them. It does not eat them.",
+     "Sharing a place alone harms no one.",
+     "Right: the hosts lose 1.8 young per nest, and the cowbirds save the work.",
+     "Learning is not what makes it parasitism."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-15",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are ectoparasites, parasites that live on the outside of the host? Select all that apply.",
+   "options": [
+    "A tick on a deer",
+    "A tapeworm in a dog",
+    "A wasp larva inside an aphid",
+    "A louse in the feathers of a pigeon"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ecto means outside, endo means inside.",
+    "options": [
+     "Right: it holds on to the skin and sucks blood.",
+     "It lives inside, so it is an endoparasite.",
+     "It lives inside and kills, so it is a parasitoid.",
+     "Right: it lives on the outside."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-16",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On moors in northern England, red grouse numbers crash every few years. Peter Hudson and colleagues gave many grouse a drug against a gut worm on some moors before a crash was due. Crashes were much smaller there than on untreated moors. What does this show?",
+   "options": [
+    "The worm plays a large part in the crashes",
+    "Food and territories have no effect on grouse",
+    "The drug makes grouse breed without limit",
+    "Worms are found just on the moors that crash"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The study (1998) is one of the few that tested on a large scale whether a parasite can cause cycles. Others stress territorial behavior, and both may act.",
+    "options": [
+     "Right: remove the worm and most of the crash is gone.",
+     "The test changed worms. It says nothing on other factors.",
+     "Numbers stayed steadier. They did not explode.",
+     "Untreated and treated moors both had worms at the start."
+    ]
+   }
+  },
+  {
+   "id": "eco-parasites-parasitoids-17",
+   "unit": "parasites-mutualists",
+   "topic": "parasites-parasitoids",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lamb without worms gains 250 g a day. Each 1,000 worms lower the gain by 8% of that value. How many grams a day does a lamb with 4,000 worms gain?",
+   "why": {
+    "correct": "Four times 8% is 32%. $250 \\times (1 - 0.32) = 170$ g a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.08
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 230,
+      "why": "You counted 1,000 worms. There are 4,000."
+     },
+     {
+      "value": 80,
+      "why": "That is the loss. Subtract it from 250."
+     }
+    ]
+   }
+  }
+ ]
+}
