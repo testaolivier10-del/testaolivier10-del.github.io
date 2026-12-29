@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "mutualism-parasitism-s1": {
+   "kind": "quantitative",
+   "title": "Calling a honey bird",
+   "text": "In Mozambique, honey hunters give a loud trill and a grunt when they look for bees. Wild birds, the greater honeyguides, then often fly ahead and lead them to a nest. Researchers walked with hunters and played either this call or other sounds.",
+   "source": "Spottiswoode, Begg and Begg 2016, Science",
+   "table": {
+    "caption": "What happened on the walks",
+    "cols": [
+     "Sound played",
+     "Walks on which a bird guided (%)",
+     "Walks on which a bees’ nest was shown (%)"
+    ],
+    "rows": [
+     [
+      "other sounds",
+      "33",
+      "16"
+     ],
+     [
+      "the honey call",
+      "66",
+      "54"
+     ]
+    ]
+   }
+  },
+  "mutualism-parasitism-s2": {
+   "kind": "quantitative",
+   "title": "Anemones with and without fish",
+   "text": "On a reef, divers take the clownfish away from 15 sea anemones and leave them with 15 others. After three months they measure again. They also place young clownfish on the reef with or without an anemone.",
+   "invented": true,
+   "table": {
+    "caption": "Two partners, tested apart (invented data for practice)",
+    "cols": [
+     "Measured",
+     "With partner",
+     "Without partner"
+    ],
+    "rows": [
+     [
+      "Anemone: change in width (%)",
+      "+12",
+      "−30"
+     ],
+     [
+      "Anemone: bites by other fish in an hour",
+      "0.4",
+      "5.2"
+     ],
+     [
+      "Young clownfish alive after one day (%)",
+      "88",
+      "6"
+     ]
+    ]
+   }
+  },
+  "mutualism-parasitism-s3": {
+   "kind": "quantitative",
+   "title": "Birds on a buffalo",
+   "text": "Oxpeckers are birds that ride on large African animals and pick off ticks. They also peck at wounds and drink blood. On a farm, birds are kept off half of 20 oxen for four weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Oxen after four weeks (invented data for practice)",
+    "cols": [
+     "",
+     "Birds present",
+     "Birds kept off"
+    ],
+    "rows": [
+     [
+      "Ticks per ox at the end",
+      "46",
+      "50"
+     ],
+     [
+      "Wounds per ox at the end",
+      "9",
+      "2"
+     ],
+     [
+      "Earwax removed by birds",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-mutualism-parasitism-1",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as likely is a hunter to be shown a nest with the honey call?",
+   "stimulus": "mutualism-parasitism-s1",
+   "why": {
+    "correct": "$\\frac{54}{16} = 3.4$ times as likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "That is the difference in percentage points. “How many times” asks for a ratio."
+     },
+     {
+      "value": 2,
+      "why": "That is the ratio for being guided at all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-2",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The hunters open the nest with smoke and an axe and take the honey. The bird eats the wax that is left. Which interaction is this?",
+   "stimulus": "mutualism-parasitism-s1",
+   "options": [
+    "Mutualism, +/+",
+    "Commensalism, +/0",
+    "Parasitism, +/−",
+    "Predation, +/−"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Between these two species it is +/+. The bees pay the price.",
+    "options": [
+     "Right: people get honey, and the bird gets wax it could not reach by itself.",
+     "Neither side is left without a gain.",
+     "No one is fed on. The bees lose, but they are a third party.",
+     "Neither the bird nor the hunter eats the other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-3",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers also play other sounds?",
+   "stimulus": "mutualism-parasitism-s1",
+   "options": [
+    "To teach the birds a second call",
+    "To keep bees away from the hunters",
+    "To rule out that birds come to any human sound",
+    "To find out how far away the birds can hear"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control shows what happens without the thing you test, here the meaning of the call.",
+    "options": [
+     "The birds were not trained.",
+     "Bees do not react to these sounds.",
+     "Right: birds came to other sounds too, but only half as often and with less success.",
+     "Distance was not what they compared."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-4",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a town where people now buy sugar, nobody follows the birds. What is most likely to happen to the partnership there?",
+   "stimulus": "mutualism-parasitism-s1",
+   "options": [
+    "Birds guide more, since there is more wax in the nests",
+    "Birds learn to open the nests by themselves after some years",
+    "Nothing, since guiding is a law of nature for the birds",
+    "Birds stop guiding, since it brings no food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mutualism lasts while both sides gain more than they pay.",
+    "options": [
+     "Without people the nests stay closed.",
+     "They have neither the strength nor the smoke for it.",
+     "Behavior lasts while it pays.",
+     "Right: guiding costs time. Without a reward it is given up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-5",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row shows that the fish gain?",
+   "stimulus": "mutualism-parasitism-s2",
+   "options": [
+    "The change in the width of the anemones",
+    "The bites by other fish",
+    "The young clownfish still alive",
+    "The three rows taken together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To call something a mutualism you need evidence from both sides.",
+    "options": [
+     "That row is about the anemone.",
+     "That row is about the anemone as well.",
+     "Right: 88% live with an anemone and 6% without.",
+     "Two of the rows are about the anemone alone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-6",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bites a day does an anemone get without its fish, if other fish feed for 12 hours?",
+   "stimulus": "mutualism-parasitism-s2",
+   "why": {
+    "correct": "$5.2 \\times 12 = 62.4$ bites. With clownfish there are $0.4 \\times 12 = 4.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5.2,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "bites",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.2,
+        24
+       ]
+      },
+      "why": "The other fish feed for 12 hours, not 24."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        12
+       ]
+      },
+      "why": "That is with clownfish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-7",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason why the anemones shrank?",
+   "stimulus": "mutualism-parasitism-s2",
+   "options": [
+    "They missed the food that clownfish drop from their mouths",
+    "Other fish bit off their arms",
+    "They were stung by the clownfish",
+    "They had to feed more young clownfish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The clownfish chase butterflyfish and others that eat anemone arms.",
+    "options": [
+     "This may play a part, but the table does not measure it. The bites are in the table.",
+     "Right: bites rose from 0.4 to 5.2 an hour when the guards were gone.",
+     "Clownfish do not sting.",
+     "The fish had been taken away."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-8",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the birds lower the number of ticks?",
+   "stimulus": "mutualism-parasitism-s3",
+   "why": {
+    "correct": "$\\frac{50 - 46}{50} = 0.08$, or 8%. That is little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        46
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the difference in ticks. Divide it by 50."
+     },
+     {
+      "value": 92,
+      "why": "That is the part that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-9",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On this farm, which description fits the birds best?",
+   "stimulus": "mutualism-parasitism-s3",
+   "options": [
+    "A mutualist, since they are seen eating ticks",
+    "A commensal, since the oxen are not affected in any way",
+    "A competitor, since both use the same grass",
+    "A parasite, since they feed on open wounds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What an interaction is called depends on what is measured, not on how friendly it looks.",
+    "options": [
+     "They eat some, but the oxen hardly have fewer.",
+     "Nine wounds instead of two is an effect.",
+     "The birds do not eat grass.",
+     "Right: here the oxen lose more than they gain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-10",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a wet year each ox carries 400 ticks, and the birds find so many that they leave the wounds alone. What does this suggest?",
+   "stimulus": "mutualism-parasitism-s3",
+   "options": [
+    "The first result was a mistake",
+    "The same pair can be +/− in one year and +/+ in another",
+    "The birds have evolved into another species within a year",
+    "Ticks and birds are partners, since both feed on oxen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The signs are a summary of costs and gains, and these can shift.",
+    "options": [
+     "Both can be true, each under its own conditions.",
+     "Right: costs and gains depend on the conditions.",
+     "One wet year changes their food, not the species.",
+     "The birds eat the ticks."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-11",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the word symbiosis say about two species?",
+   "options": [
+    "That they live in close contact for a long time",
+    "That both of them gain from each other",
+    "That they are closely related",
+    "That neither can live without the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some books use symbiosis for mutualism alone. The wider meaning is the more common one in biology.",
+    "options": [
+     "Right: parasites and their hosts are included.",
+     "Many people use it so, but that is mutualism.",
+     "Partners often belong to different kingdoms.",
+     "Some partners can live alone, though less well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-12",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Small barnacles settle on the skin of a gray whale and ride through water rich in food. What would you have to show to call this commensalism?",
+   "options": [
+    "That the barnacles would find less food by themselves",
+    "That the whale can live without the barnacles",
+    "That the whale is no worse off with them",
+    "That the barnacles leave the whale after a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The “0” is hard to prove. Heavy loads of barnacles may slow a whale, and then it is +/−.",
+    "options": [
+     "That is about the barnacles, which gain in any case.",
+     "It surely can. This does not tell whether they cost it anything.",
+     "Right: for example that it swims as fast and stays as healthy.",
+     "The length of the stay does not matter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-13",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A wasp lays an egg on a spider. The larva drinks from the living spider for two weeks and then kills it. How does this animal differ from a tick?",
+   "options": [
+    "It feeds on another animal",
+    "It kills its one host in the end",
+    "It lives on the outside of its host",
+    "It makes its host weaker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A parasitoid stands between a parasite and a predator: it lives on one host and kills it.",
+    "options": [
+     "A tick does so as well.",
+     "Right: this makes it a parasitoid. A tick takes a meal and drops off.",
+     "A tick does so as well.",
+     "Many ticks on one animal do that too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-14",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are mutualisms? Select all that apply.",
+   "options": [
+    "An orchid sits high on a branch and takes nothing from the tree",
+    "Bacteria in the gut of a cow break down cellulose and get a warm, wet place full of food",
+    "A cat flea drinks the blood of a cat",
+    "A hawk eats a finch, so there are more seeds for the mice"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask what each of the two gains or loses.",
+    "options": [
+     "Not right: the orchid gains light, and the tree is not affected. This is commensalism.",
+     "Right: the cow gains food, and the bacteria gain food and a home.",
+     "Not right: this is parasitism.",
+     "Not right: this is predation, with a gain for a third species."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-15",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 1862 Darwin was sent an orchid from Madagascar that keeps its nectar at the end of a tube almost 30 cm long. He predicted a moth with a tongue of that length. It was described in 1903. How could such a pair arise?",
+   "options": [
+    "The moth stretched its tongue to reach the nectar, and its young were born with long tongues",
+    "The orchid grew a long tube so that this one moth would be served",
+    "Longer tubes got more pollen onto moths, and longer tongues got more nectar, again and again",
+    "The two appeared by one mutation that happened in both at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is coevolution. In a short tube the moth can drink without touching the pollen.",
+    "options": [
+     "Stretching a body part does not change the genes.",
+     "A plant cannot plan. Tubes that sent more pollen on were passed on.",
+     "Right: each change in one favored a change in the other.",
+     "Mutations in a plant and a moth are separate events."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-16",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A biologist opens 80 snails from a pond and finds flukes in 12 of them. The pond holds about 2,400 snails. How many would you expect to carry flukes?",
+   "why": {
+    "correct": "$\\frac{12}{80} = 0.15$, and $0.15 \\times 2{,}400 = 360$ snails."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2400,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "snails",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the percent with flukes. Take 15% of 2,400."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        12
+       ]
+      },
+      "why": "You divided by the snails with flukes. Multiply by the fraction 12/80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mutualism-parasitism-17",
+   "unit": "community-ecology",
+   "topic": "mutualism-parasitism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "On hot, dry slopes, spruce seedlings survive mostly in the shade of old pines. The pines are not affected. Complete the statement.",
+   "why": {
+    "correct": "Facilitation can be +/0 or +/+. As the spruce grows up, it may begin to compete with the pine."
+   },
+   "specific": {
+    "frame": "The seedling gains, and the pine ___. The pine makes the place ___ for the seedling. When one species makes a place better for another in this way, ecologists speak of ___.",
+    "slots": {
+     "a": {
+      "label": "Effect on the pine",
+      "options": [
+       "is not affected",
+       "gains",
+       "is harmed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The text says that the pines are not affected.",
+       "2": "The text says that the pines are not affected."
+      }
+     },
+     "b": {
+      "label": "Effect of the pine",
+      "options": [
+       "cooler and wetter",
+       "hotter and drier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shade lowers the heat and the loss of water."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "facilitation",
+       "parasitism",
+       "character displacement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The seedling does not feed on the pine.",
+       "2": "That is a change in traits where competitors meet."
+      }
+     }
+    },
+    "model": "The seedling gains, and the pine is not affected. The pine makes the place cooler and wetter for the seedling. This is facilitation."
+   }
+  }
+ ]
+}
