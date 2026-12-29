@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "sunlight-seasons-s1": {
+   "kind": "quantitative",
+   "title": "Three towns at noon",
+   "text": "On 21 June the noon sun is overhead at 23.4° N. On 21 December it is overhead at 23.4° S. At the equinoxes it is overhead at the equator. The noon sun angle is 90° minus the distance in latitude from that point. The table gives the share of a full overhead beam that falls on flat ground.",
+   "source": "Calculated: the share is the sine of the sun angle",
+   "table": {
+    "caption": "Sun angle and energy on flat ground",
+    "cols": [
+     "Sun angle",
+     "90°",
+     "75°",
+     "60°",
+     "45°",
+     "30°",
+     "15°"
+    ],
+    "rows": [
+     [
+      "Share of a full beam",
+      "1.00",
+      "0.97",
+      "0.87",
+      "0.71",
+      "0.50",
+      "0.26"
+     ]
+    ]
+   }
+  },
+  "sunlight-seasons-s2": {
+   "kind": "quantitative",
+   "title": "Sunlight in one day",
+   "text": "The table gives the average energy that arrives in a day above the atmosphere, together with the hours of daylight.",
+   "source": "Calculated from Earth's orbit with a solar constant of 1,361 W/m²",
+   "table": {
+    "caption": "Daily sunlight at three latitudes",
+    "cols": [
+     "Latitude",
+     "21 June (W/m²)",
+     "21 June (hours of light)",
+     "21 December (W/m²)",
+     "21 December (hours of light)"
+    ],
+    "rows": [
+     [
+      "0°",
+      "385",
+      "12.0",
+      "410",
+      "12.0"
+     ],
+     [
+      "30° N",
+      "475",
+      "13.9",
+      "227",
+      "10.1"
+     ],
+     [
+      "60° N",
+      "476",
+      "18.5",
+      "24",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  "sunlight-seasons-s3": {
+   "kind": "quantitative",
+   "title": "Hares that turn white",
+   "text": "Snowshoe hares near Seeley Lake, Montana, change from brown to white in autumn and back in spring. Researchers followed 148 hares with radio collars from 2010 to 2012. The start of each change came on nearly the same dates each year, although the snow season differed a lot in length.",
+   "source": "Mills and others, Proceedings of the National Academy of Sciences, 2013",
+   "table": {
+    "caption": "Coat color and snow",
+    "cols": [
+     "What was measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Start of the change in autumn and in spring",
+      "Same dates each year"
+     ],
+     [
+      "Snow season",
+      "Much longer in 2011 than in 2010"
+     ],
+     [
+      "End of the spring change to brown",
+      "16 days later in 2011 than in 2010"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-sunlight-seasons-1",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What causes the seasons on Earth?",
+   "options": [
+    "Earth is closer to the sun in summer",
+    "The sun gives off more energy in summer",
+    "Earth's axis is tilted",
+    "Clouds block more of the light in winter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If distance were the cause, both halves of Earth would have summer at the same time.",
+    "options": [
+     "Earth is closest in early January, in the northern winter.",
+     "The sun's output is nearly steady through the year.",
+     "Right: each half leans toward the sun for part of the year and away for the other part.",
+     "Clouds matter from day to day. They do not set the seasons."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-2",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the noon sun angle at 45° N at an equinox, in degrees?",
+   "stimulus": "sunlight-seasons-s1",
+   "why": {
+    "correct": "The sun is overhead at 0°, which is 45° of latitude away: $90 - 45 = 45°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "sub",
+         "args": [
+          45,
+          23.4
+         ]
+        }
+       ]
+      },
+      "why": "That is for 21 June. At an equinox the sun is overhead at the equator."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-3",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the noon sun angle at 35° N on 21 December. Then give the angle in degrees.",
+   "stimulus": "sunlight-seasons-s1",
+   "why": {
+    "correct": "The sun is overhead at 23.4° S, which is $35 + 23.4 = 58.4°$ of latitude away. $90 - 58.4 = 31.6°$."
+   },
+   "setup": {
+    "answer": "90 - (35 + 23.4)",
+    "mistakes": [
+     {
+      "expr": "90 - (35 - 23.4)",
+      "why": "That is the June angle. In December the overhead point is south of the equator, so the distances add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       90,
+       {
+        "fn": "add",
+        "args": [
+         35,
+         23.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-4",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A beam of 1,000 W/m² falls on flat ground when the sun angle is 30°. How many watts reach each square meter of ground?",
+   "stimulus": "sunlight-seasons-s1",
+   "why": {
+    "correct": "The share at 30° is 0.50, so $1{,}000 \\times 0.50 = 500$ W/m². The same light is spread over twice the area."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          30,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "The share does not follow the angle in a straight line. Read it from the table: 0.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-5",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At a low sun angle there is a second reason why less energy reaches the ground. What is it?",
+   "stimulus": "sunlight-seasons-s1",
+   "options": [
+    "The sun sends out weaker light toward the poles",
+    "The light crosses more air",
+    "The ground near the poles faces away from space",
+    "The light travels more slowly in cold air"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Spreading and a longer path work together, so high latitudes get much less.",
+    "options": [
+     "Its light is the same in all directions.",
+     "Right: more of it is scattered and absorbed on the way.",
+     "Flat ground faces the sky at any latitude.",
+     "Speed has nothing to do with how much energy arrives."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-6",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much energy arrives at 60° N on 21 June as on 21 December? Round to a whole number.",
+   "stimulus": "sunlight-seasons-s2",
+   "why": {
+    "correct": "$\\frac{476}{24} = 19.8$, about 20 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      476,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        476,
+        24
+       ]
+      },
+      "why": "That is the difference in W/m². \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-7",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In June the sun stands lower at 60° N than at 30° N. Why do both places get about the same energy in a day?",
+   "stimulus": "sunlight-seasons-s2",
+   "options": [
+    "The sun shines more strongly in the far north",
+    "Earth is closer to the sun at 60° N",
+    "The air is thinner at 60° N, so more light gets in",
+    "The day at 60° N is longer by more than 4 hours"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A day's energy depends on both sun angle and hours of light.",
+    "options": [
+     "The beam is the same. It is spread more thinly at 60° N.",
+     "The distance to the sun is practically the same for both.",
+     "These numbers are for the top of the atmosphere, so air plays no part.",
+     "Right: weaker light for 18.5 hours adds up to as much as stronger light for 13.9 hours."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-8",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rows show about seasons?",
+   "stimulus": "sunlight-seasons-s2",
+   "options": [
+    "The yearly change grows away from the equator",
+    "The equator has its strongest season in June",
+    "Seasons are equally strong at the three latitudes",
+    "Places at 30° N have stronger seasons than places at 60° N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Near the equator, seasons are mostly wet and dry. Far from it, they are warm and cold.",
+    "options": [
+     "Right: the change is 25 W/m² at 0°, 248 at 30° N and 452 at 60° N.",
+     "At the equator December is slightly higher, and the change is small.",
+     "Compare June with December in each row.",
+     "The change at 60° N is the larger one."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-9",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cue most likely starts the change of color?",
+   "stimulus": "sunlight-seasons-s3",
+   "options": [
+    "The first snow on the ground",
+    "The length of the day",
+    "The temperature of the air",
+    "The amount of food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cue that never varies between years fits a start that never varies.",
+    "options": [
+     "Snow came and went at different dates, and the start did not move.",
+     "Right: it is the same on a given date each year, like the start of the change.",
+     "Temperature differs from year to year.",
+     "Food also varies with the weather of the year."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-10",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the end of the spring change add?",
+   "stimulus": "sunlight-seasons-s3",
+   "options": [
+    "It shows that the hares ignore the weather completely",
+    "It shows that days were longer in 2011",
+    "It shows that hares can slow the change in a snowy spring",
+    "It shows that the hares stayed white in summer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The start follows the calendar. The speed in spring has some flexibility.",
+    "options": [
+     "The end moved by 16 days, so something in the weather mattered.",
+     "Day length on a date does not change from year to year.",
+     "Right: the start was fixed, but its pace in spring could be adjusted somewhat.",
+     "They finished the change later. They did finish it."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-11",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Winters with fewer weeks of snow are projected for this area. What follows if the dates stay the same?",
+   "stimulus": "sunlight-seasons-s3",
+   "options": [
+    "More days on which white hares stand on brown ground",
+    "Hares turn white later, in step with the snow",
+    "Days get shorter in winter, so hares turn white sooner",
+    "Hares stop changing color, since snow is no longer there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Day length is a reliable clock, but it cannot tell an animal that the climate has shifted.",
+    "options": [
+     "Right: the coat follows the calendar while the snow does not. White hares are then easy to see.",
+     "That would need a cue tied to snow.",
+     "Climate does not alter day length.",
+     "There would still be weeks of snow, and the cue would still come."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-12",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sunlight of 400 W/m² falls on fresh snow with an albedo of 0.85. How many watts per square meter does the snow absorb?",
+   "why": {
+    "correct": "The snow reflects 85% and absorbs 15%: $400 \\times 0.15 = 60$ W/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.85
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.85
+       ]
+      },
+      "why": "That is the reflected part. The question asks for what is absorbed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-13",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On an equinox a ship's navigator north of the equator measures a noon sun angle of 62°. At what latitude is the ship, in degrees north?",
+   "why": {
+    "correct": "At an equinox the sun is overhead at 0°. The distance in latitude is $90 - 62 = 28°$, so the ship is at 28° N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the sun angle. The latitude is what is missing to 90°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-14",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that Earth's axis had no tilt. What would be different? Select all that apply.",
+   "options": [
+    "Day and night would be nearly equal everywhere through the year",
+    "The poles would be as warm as the equator",
+    "Earth would stop having a day and a night",
+    "A given place would have almost no change of season"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Tilt makes the seasons. The round shape of Earth makes the difference between equator and poles, and that would remain.",
+    "options": [
+     "Right: this happens now only at the equinoxes.",
+     "Not right: the sun would still stand low at the poles.",
+     "Not right: those come from Earth turning on its axis.",
+     "Right: its noon sun angle would stay the same all year."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-15",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about 21 December.",
+   "why": {
+    "correct": "Seasons are opposite in the two halves of Earth."
+   },
+   "specific": {
+    "frame": "The noon sun is overhead at ___. At 50° S it is ___, and at the North Pole the sun ___.",
+    "slots": {
+     "a": {
+      "label": "Overhead at",
+      "options": [
+       "23.4° S",
+       "23.4° N",
+       "the equator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the June solstice.",
+       "2": "That is at the equinoxes."
+      }
+     },
+     "b": {
+      "label": "Season at 50° S",
+      "options": [
+       "summer",
+       "winter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The southern half leans toward the sun in December."
+      }
+     },
+     "c": {
+      "label": "North Pole",
+      "options": [
+       "does not rise",
+       "does not set"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is in June, when the North Pole leans toward the sun."
+      }
+     }
+    },
+    "model": "The noon sun is overhead at 23.4° S. At 50° S it is summer, and at the North Pole the sun does not rise."
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-16",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over a year the tropics take in more energy than they send back to space, and the polar regions send out more than they take in. Yet neither keeps warming or cooling for this reason. Why?",
+   "options": [
+    "The two regions trade places twice a year",
+    "The surplus of the tropics is stored in the ground for good",
+    "Snow at the poles makes energy of its own",
+    "Air and ocean carry the extra heat toward the poles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That traffic of heat is what drives winds, storms and ocean currents.",
+    "options": [
+     "Seasons shift the sunlight, but the tropics have the surplus over the whole year.",
+     "Then the tropics would keep getting warmer.",
+     "Snow reflects light. It does not make energy.",
+     "Right: winds and currents move heat from where there is too much to where there is too little."
+    ]
+   }
+  },
+  {
+   "id": "eco-sunlight-seasons-17",
+   "unit": "climate-soils",
+   "topic": "sunlight-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gardener at 40° N wants a wall that warms early seedlings with the sun in March. Which wall is best?",
+   "options": [
+    "One that faces north",
+    "One that faces south",
+    "One that faces west",
+    "One that is painted white and faces east"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A steep surface facing the sun can receive more than flat ground does. Slopes work the same way.",
+    "options": [
+     "The noon sun is in the south, so a north wall is in shade.",
+     "Right: at noon the sun stands to the south, and a wall meets low sunlight nearly head on.",
+     "It gets sun in the afternoon only.",
+     "It gets sun in the morning, and white reflects much of it."
+    ]
+   }
+  }
+ ]
+}
