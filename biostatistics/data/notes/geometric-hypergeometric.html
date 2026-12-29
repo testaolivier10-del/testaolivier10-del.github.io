@@ -1,0 +1,54 @@
+<p>You look for salamanders under logs in a wet forest. One log in five hides one. The binomial distribution can tell you how many you will find under 10 logs. But that is not your question. You need <i>one</i> salamander, and you want to know how many logs it will take.</p>
+
+<h2>Waiting for the first success: geometric</h2>
+<p>Turn logs until the first success. The trials are the same as in the binomial case: two outcomes, the same <i>p</i>, independent. The difference is what is fixed. The number of successes is fixed at one, and the number of trials <i>X</i> varies. Then <i>X</i> has a <b>geometric distribution</b>.</p>
+<p>For the first salamander to be under log 3, you need a failure, a failure and a success: 0.8 × 0.8 × 0.2 = 0.128. In general,</p>
+<p>$$P(X = k) = (1 - p)^{k - 1} \times p$$</p>
+<p>There is no "number of ways" here, because just one order fits.</p>
+<figure id="fig-geo" data-fig="geometric-first-salamander"><figcaption>Each bar is 0.8 times the bar before it.</figcaption></figure>
+<p>The mean is short and easy to remember: if 1 in 5 works, it takes 5 on average.</p>
+<p>$$\mu = \frac{1}{p} \qquad \sigma = \frac{\sqrt{1 - p}}{p}$$</p>
+<div class="worked">
+<p><b>Worked problem: a long morning.</b> What is the chance that you need more than 8 logs? How many logs must you plan for to be 90% sure of a salamander?</p>
+<p><b>1. More than 8</b> means that the first 8 all fail: 0.8<sup>8</sup> = 0.168. About one morning in six.</p>
+<p><b>2. For 90%,</b> the chance that all <i>n</i> fail must be at most 0.10. Try values: 0.8<sup>10</sup> = 0.107 and 0.8<sup>11</sup> = 0.086.</p>
+<p><b>3. Answer:</b> 11 logs, more than twice the average of 5.</p>
+</div>
+<p>A geometric wait has <b>no memory</b>. After 8 empty logs, the chance for the next one is still 0.2, and the average wait from here is again 5. The logs do not know what you have been through.</p>
+<p>Some books and programs count the <i>failures</i> before the first success. Then log 3 is written as 2, and the mean is 1/<i>p</i> − 1 = 4. Neither is wrong. Check before you use a program.</p>
+<p>If you wait for the second, third or later success, the distribution is called <b>negative binomial</b>. Its mean is simply the number of successes you want, divided by <i>p</i>.</p>
+
+<h2>Drawing from a small group: hypergeometric</h2>
+<p>A researcher has 16 nest boxes, and 5 of them have mites. Four are opened at random. How many of them will have mites? Each opened box is out of the game, so the chances change: 5/16 for the first, then 4/15 or 5/15 for the second. The trials are not independent, and 4 of 16 is far more than 10%. The binomial distribution does not fit.</p>
+<p>Count ways instead. All sets of 4 boxes are equally likely.</p>
+<figure id="fig-hyper" data-fig="hypergeometric-nest-boxes"><figcaption>One of the 550 ways to open 2 boxes with mites and 2 clean ones.</figcaption></figure>
+<p>With <i>N</i> things in the group, <i>K</i> of them "successes", and <i>n</i> drawn, the <b>hypergeometric distribution</b> gives</p>
+<p>$$P(X = k) = \frac{C(K, k) \times C(N - K, n - k)}{C(N, n)}$$</p>
+<div class="worked">
+<p><b>Worked problem: at least one box with mites.</b> What is the chance that the researcher finds mites in at least one of the 4 boxes?</p>
+<p><b>1. Turn it round:</b> find the chance that all 4 are clean.</p>
+<p><b>2. Clean sets:</b> C(11, 4) = 330.</p>
+<p><b>3. All sets:</b> C(16, 4) = 1,820.</p>
+<p><b>4. None:</b> 330/1,820 = 0.181. At least one: 1 − 0.181 = 0.819.</p>
+<p><b>5. Compare.</b> A binomial calculation gives 1 − (11/16)<sup>4</sup> = 0.777. The difference shows that putting back matters here.</p>
+</div>
+<p>The mean is <i>n</i> × <i>K</i>/<i>N</i> = 4 × 5/16 = 1.25 boxes, just as in the binomial case. The spread is a little smaller, since you cannot keep hitting the same box. This distribution will come back in Chapter 11, inside Fisher's exact test for small tables.</p>
+
+<h2>Which distribution?</h2>
+<table class="compare">
+<thead><tr><th>Distribution</th><th>What is fixed</th><th>What is counted</th></tr></thead>
+<tbody>
+<tr><th>Binomial</th><td>number of independent trials</td><td>successes</td></tr>
+<tr><th>Geometric</th><td>one success</td><td>trials needed</td></tr>
+<tr><th>Poisson</th><td>a stretch of time or space</td><td>events</td></tr>
+<tr><th>Hypergeometric</th><td>a draw from a small group, nothing put back</td><td>successes</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>One failure too many.</b> For success on trial <i>k</i> there are <i>k</i> − 1 failures.</li>
+<li><b>Mixing up "on trial 4" and "by trial 4".</b> The first is one bar. The second is 1 − (1 − <i>p</i>)<sup>4</sup>.</li>
+<li><b>Planning for the average.</b> The wait is longer than the mean surprisingly often.</li>
+<li><b>Using the binomial for a small box.</b> Check whether you draw more than 10% of it.</li>
+</ul>

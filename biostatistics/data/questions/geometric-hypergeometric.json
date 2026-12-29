@@ -1,0 +1,866 @@
+{
+ "stimuli": {
+  "geometric-hypergeometric-s1": {
+   "kind": "quantitative",
+   "title": "Waiting for pollination",
+   "text": "Each time a bee visits a certain orchid, it leaves pollen in the right place with probability 0.25, independently of other visits. Let <i>X</i> be the number of the visit that first pollinates the flower.",
+   "invented": true,
+   "table": {
+    "caption": "Geometric distribution with p = 0.25 (invented data for practice)",
+    "cols": [
+     "Visit, x",
+     "P(X = x)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.2500"
+     ],
+     [
+      "2",
+      "0.1875"
+     ],
+     [
+      "3",
+      "0.1406"
+     ],
+     [
+      "4",
+      "?"
+     ],
+     [
+      "5 or more",
+      "0.3164"
+     ]
+    ]
+   }
+  },
+  "geometric-hypergeometric-s2": {
+   "kind": "quantitative",
+   "title": "Three turtles out of ten",
+   "text": "A tank holds 10 turtles, and 4 of them carry a parasite. A vet takes out 3 at random, all at once. Let <i>X</i> be the number of carriers among the 3.",
+   "invented": true,
+   "table": {
+    "caption": "The tank (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Turtles in the tank",
+      "10"
+     ],
+     [
+      "Carriers in the tank",
+      "4"
+     ],
+     [
+      "Turtles taken out",
+      "3"
+     ]
+    ]
+   }
+  },
+  "geometric-hypergeometric-s3": {
+   "kind": "quantitative",
+   "title": "Four questions about tagged fish",
+   "text": "A lake holds many thousands of fish, and 8% of them wear a tag. A small pond holds 25 fish, 2 of them with a tag.",
+   "invented": true,
+   "table": {
+    "caption": "Four counts (invented data for practice)",
+    "cols": [
+     "Question",
+     "Where"
+    ],
+    "rows": [
+     [
+      "How many of 50 fish in a net wear a tag?",
+      "lake"
+     ],
+     [
+      "How many fish must be caught to get the first one with a tag?",
+      "lake"
+     ],
+     [
+      "How many of 5 fish taken out together wear a tag?",
+      "pond"
+     ],
+     [
+      "How many fish jump in the next minute?",
+      "lake"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-geometric-hypergeometric-1",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a geometric random variable count?",
+   "options": [
+    "Successes in a fixed number of trials",
+    "Successes in a sample drawn without putting back",
+    "Trials up to and including the first success",
+    "Events in one hour or one plot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some books and programs count the failures <i>before</i> the first success. That number is smaller by 1. Check which one your class uses.",
+    "options": [
+     "That is binomial.",
+     "That is hypergeometric.",
+     "Right: the number of trials is the thing that varies.",
+     "That is Poisson."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-2",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the probability that visit 4 is the first to pollinate the flower. Then give its value.",
+   "stimulus": "geometric-hypergeometric-s1",
+   "why": {
+    "correct": "Three failures, then a success: $0.75^3 \\times 0.25 = 0.105$."
+   },
+   "setup": {
+    "answer": "0.75^3 * 0.25",
+    "mistakes": [
+     {
+      "expr": "0.75^4 * 0.25",
+      "why": "That has four failures before the success. Visit 4 itself is the success."
+     },
+     {
+      "expr": "4 * 0.75^3 * 0.25",
+      "why": "There is just one order: fail, fail, fail, succeed. Do not multiply by 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1,
+           0.25
+          ]
+         },
+         3
+        ]
+       },
+       0.25
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-3",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that the flower is pollinated within the first 3 visits?",
+   "stimulus": "geometric-hypergeometric-s1",
+   "why": {
+    "correct": "Take 1 minus the chance that all 3 fail: $1 - 0.75^3 = 1 - 0.422 = 0.578$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.75,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.75,
+        3
+       ]
+      },
+      "why": "That is the chance that it is still not pollinated after 3 visits."
+     },
+     {
+      "value": 0.75,
+      "why": "Three times 0.25 counts some cases twice. Use the chance that all 3 fail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-4",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many visits does it take on average?",
+   "stimulus": "geometric-hypergeometric-s1",
+   "why": {
+    "correct": "$\\frac{1}{p} = \\frac{1}{0.25} = 4$ visits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the mean number of failures before the first success. The visit that works counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-5",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A flower has had 6 visits without success. What is the chance that the next visit works?",
+   "stimulus": "geometric-hypergeometric-s1",
+   "options": [
+    "0.25, as before",
+    "More than 0.25, because a success is due",
+    "Less than 0.25, because the bees seem to be poor",
+    "1 − 0.75<sup>7</sup>, or about 0.87"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The geometric distribution is called memoryless. The wait that remains is again 4 visits on average.",
+    "options": [
+     "Right: independent trials have no memory.",
+     "Earlier failures do not push the next visit toward success.",
+     "That would be a reason to doubt the value of 0.25. If it is right, nothing has changed.",
+     "That is the chance of at least one success in 7 visits, seen from the start."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-6",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that none of the 3 is a carrier?",
+   "stimulus": "geometric-hypergeometric-s2",
+   "why": {
+    "correct": "All 3 come from the 6 healthy turtles: $\\frac{C(6, 3)}{C(10, 3)} = \\frac{20}{120} = 0.167$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "choose",
+         "args": [
+          4,
+          0
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          6,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "choose",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.6,
+        3
+       ]
+      },
+      "why": "That is the binomial answer. It would need each turtle to go back into the tank."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-7",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that exactly 2 of the 3 are carriers?",
+   "stimulus": "geometric-hypergeometric-s2",
+   "why": {
+    "correct": "$\\frac{C(4, 2) \\times C(6, 1)}{C(10, 3)} = \\frac{6 \\times 6}{120} = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "choose",
+         "args": [
+          4,
+          2
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          6,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "choose",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        120
+       ]
+      },
+      "why": "You left out the healthy turtle. It can be any of 6."
+     },
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        3,
+        2,
+        0.4
+       ]
+      },
+      "why": "That is the binomial answer, with each turtle put back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-8",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean number of carriers among the 3?",
+   "stimulus": "geometric-hypergeometric-s2",
+   "why": {
+    "correct": "$n \\times \\frac{K}{N} = 3 \\times \\frac{4}{10} = 1.2$. The mean is the same as for a binomial variable."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        10
+       ]
+      },
+      "why": "That is the proportion of carriers. Multiply by the 3 turtles taken."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-9",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same share of carriers is found in a lake with 10,000 turtles. A vet takes 3. Which statement is right?",
+   "stimulus": "geometric-hypergeometric-s2",
+   "options": [
+    "The binomial and hypergeometric answers differ more than in the tank",
+    "The binomial distribution fails, since turtles are not put back",
+    "The mean number of carriers rises with the size of the lake",
+    "The binomial distribution now gives nearly the same answers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the tank, 3 of 10 is 30%, so the exact hypergeometric distribution is needed.",
+    "options": [
+     "Taking 3 out of 10,000 hardly changes what is left, so they come closer.",
+     "The sample is far below 10% of the lake, so it works very well.",
+     "It depends on the share, 0.4, and is still 1.2.",
+     "Right: this is what the 10% condition is about."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-10",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the lake, what is the probability that the 10th fish caught is the first with a tag?",
+   "stimulus": "geometric-hypergeometric-s3",
+   "why": {
+    "correct": "Nine without a tag, then one with: $0.92^9 \\times 0.08 = 0.0378$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.08
+         ]
+        },
+        9
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              1,
+              0.08
+             ]
+            },
+            9
+           ]
+          },
+          0.08
+         ]
+        }
+       ]
+      },
+      "why": "There is just one order that fits: nine failures, then a success."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.92,
+        9
+       ]
+      },
+      "why": "That is the chance of nine fish without a tag. The 10th has to wear one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-11",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the pond, what is the probability that none of the 5 fish wears a tag?",
+   "stimulus": "geometric-hypergeometric-s3",
+   "why": {
+    "correct": "$\\frac{C(23, 5)}{C(25, 5)} = \\frac{33649}{53130} = 0.633$. Step by step: $\\frac{23}{25} \\times \\frac{22}{24} \\times \\frac{21}{23} \\times \\frac{20}{22} \\times \\frac{19}{21}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "choose",
+         "args": [
+          2,
+          0
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          23,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "choose",
+       "args": [
+        25,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.92,
+        5
+       ]
+      },
+      "why": "That treats each fish as if it went back. The pond has just 25 fish, and 5 is 20% of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-12",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which distribution fits the number of fish that jump in the next minute, if they jump independently?",
+   "stimulus": "geometric-hypergeometric-s3",
+   "options": [
+    "Binomial",
+    "Poisson",
+    "Geometric",
+    "Hypergeometric"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what is fixed. Trials fixed: binomial. Successes fixed at one: geometric. Time or space fixed: Poisson. Small group, no putting back: hypergeometric.",
+    "options": [
+     "There is no fixed number of trials to speak of.",
+     "Right: events in a stretch of time at some average rate.",
+     "Nobody is waiting for a first success here.",
+     "Nothing is drawn from a small group."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-13",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial drug works in 30% of patients. What is the probability that the first success comes after more than 4 patients?",
+   "why": {
+    "correct": "The first 4 patients all have to fail: $0.7^4 = 0.240$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.7,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            0.3
+           ]
+          },
+          4
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "That is the chance that the first success is patient 5 exactly."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.7,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of a success within the first 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-14",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a geometric distribution with <i>p</i> = 0.1, which number of trials is the most likely one?",
+   "options": [
+    "1",
+    "5",
+    "10",
+    "It has no most likely number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The most likely wait is 1, and the average wait is 10. Skewed distributions do that.",
+    "options": [
+     "Right: each later value needs one more failure first, so the bars shrink by a factor of 0.9.",
+     "Its chance is 0.9<sup>4</sup> × 0.1 = 0.066, below the 0.1 for the first trial.",
+     "That is the mean. The long right tail pulls it far from the tallest bar.",
+     "The bars go down from the first one, so there is a tallest bar."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-15",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which counts is the hypergeometric distribution the right choice? Select all that apply.",
+   "options": [
+    "Women among 40 people drawn at random from a country",
+    "Beetles that visit a trap in one night",
+    "Spoiled eggs among 6 taken from a carton of 18",
+    "Eggs opened until the first spoiled one turns up in a large shipment"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The signs are a small group of known size, two kinds of things and no putting back.",
+    "options": [
+     "The country is huge, so the binomial distribution is fine.",
+     "That is a count in a stretch of time.",
+     "Right: 6 is a third of the carton, and no egg goes back.",
+     "That is a wait for a first success, so it is geometric."
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-16",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist needs 3 female beetles. Each beetle caught is female with probability 0.4. How many beetles must be caught on average?",
+   "why": {
+    "correct": "One female takes $\\frac{1}{0.4} = 2.5$ beetles on average. Three waits in a row take $3 \\times 2.5 = 7.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.4
+       ]
+      },
+      "why": "That is the mean number of females among 3 beetles."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      },
+      "why": "That is the wait for the first female. There are three waits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-geometric-hypergeometric-17",
+   "unit": "distributions",
+   "topic": "geometric-hypergeometric",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "One in five mussels in a bay holds a pea crab. You open mussels one after another. Complete the statement.",
+   "why": {
+    "correct": "0.8 × 0.2, then 1/0.2, then 0.8 to the third power."
+   },
+   "specific": {
+    "frame": "The chance that the second mussel is the first with a crab is ___. On average you open ___ mussels to find the first crab. The chance of no crab in the first 3 is ___.",
+    "slots": {
+     "a": {
+      "label": "Second is first",
+      "options": [
+       "0.16",
+       "0.04",
+       "0.32"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the chance that both have a crab. The first has to be empty.",
+       "2": "That is exactly one crab in two mussels, in either order."
+      }
+     },
+     "b": {
+      "label": "Average",
+      "options": [
+       "5",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That leaves out the mussel with the crab."
+      }
+     },
+     "c": {
+      "label": "None in 3",
+      "options": [
+       "0.512",
+       "0.488"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the chance of at least one crab."
+      }
+     }
+    },
+    "model": "The chance that the second mussel is the first with a crab is 0.16. On average you open 5 mussels to find the first crab. The chance of no crab in the first 3 is 0.512."
+   }
+  }
+ ]
+}
