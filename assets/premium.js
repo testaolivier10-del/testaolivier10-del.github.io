@@ -848,9 +848,6 @@
     },
     generalchemistry: {
       name: 'General Chemistry',
-      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/generalchemistry-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -888,9 +885,6 @@
     },
     collegephysics: {
       name: 'College Physics',
-      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/collegephysics-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -928,9 +922,6 @@
     },
     evolution: {
       name: 'Evolution',
-      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/evolution-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).

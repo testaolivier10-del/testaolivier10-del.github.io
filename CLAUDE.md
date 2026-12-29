@@ -153,7 +153,7 @@ steps); read it first. All 264 topics and nine tools (`docs/college-bio-tools.md
 
 ## General Chemistry, College Physics, Evolution (college, started 2026-12-27)
 
-`docs/college-science-courses.md` is the status file for all three (owner brief, status, what launch needs); read it first. Live since
+`docs/college-science-courses.md` is the status file for all three (owner brief, status, what launch needs); read it first. Live and on sale since
 2026-12-28 (launch record there); out of the sitemap. Tools: `docs/college-science-tools.md`; writing rules:
 `docs/college-science-author.md`; open points: `docs/college-science-needs-author.md`; reviews: `docs/college-science-reviews/`.
 

@@ -19,7 +19,7 @@ for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology'
   test(`${key}: on sale, the free chapters match, and later lessons are vaulted`, async () => {
     const { FREE_CHAPTERS } = await import(`../lib/${key}-build.mjs`);
     const P = premiumData().COURSES[key];
-    assert.equal(P.onSale, ['generalchemistry', 'collegephysics', 'evolution'].includes(key) ? false : undefined, 'on sale since 2026-12-27; the science courses wait for their Polar products');
+    assert.equal(P.onSale, undefined, 'on sale: biology since 2026-12-27, science since 2026-12-28');
     assert.deepEqual([...P.freeChapters], FREE_CHAPTERS);
     assert.deepEqual([...P.passes].map((p) => p.id), [`${key}-semester`, `${key}-year`]);
     const page = '<script type="application/json" id="x-page-data">{"topic":"t","free":false}</script>';

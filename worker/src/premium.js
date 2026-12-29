@@ -173,6 +173,12 @@ const LIVE_PRODUCTS = {
   'microbiology-year': 'b42556ac-f589-4e4c-9451-b924daf2eaf0',
   'cellbiology-semester': 'a11f1aed-f288-4a8c-9827-c1f7ea95fa4b',
   'cellbiology-year': '12ab1115-a10b-4084-970e-b86dda7c3716',
+  'generalchemistry-semester': '16c9cbb7-2ca9-4518-83fd-998ecfdbf638',
+  'generalchemistry-year': '124a3846-c5a6-4d1a-8749-c19812a2319a',
+  'collegephysics-semester': 'ad29ed86-f8fa-49b0-ab41-3be47a482f77',
+  'collegephysics-year': '3c28109d-a719-4b83-9705-d9991aa3e361',
+  'evolution-semester': '5a2a0990-7288-4559-9de5-c4e0b99f62c2',
+  'evolution-year': '5f80a23c-df0d-40cb-9357-eedfdaa0c54c',
 };
 
 /* POLAR_PRODUCTS is JSON, passId -> Polar product id. Kept in a variable
