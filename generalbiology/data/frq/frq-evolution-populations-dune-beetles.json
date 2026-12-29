@@ -1,0 +1,199 @@
+{
+ "id": "frq-evolution-populations-dune-beetles",
+ "type": "problem",
+ "points": 8,
+ "title": "Pale and dark beetles on a dune",
+ "units": [
+  "evolution-populations"
+ ],
+ "topics": [
+  "hardy-weinberg-gene-pools",
+  "drift-gene-flow",
+  "modes-of-selection"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One gene, two colors, two sites",
+  "text": "A beetle lives on pale sand dunes and on a nearby strip of dark volcanic grit. One gene sets body color: <i>C</i> gives dark and <i>c</i> gives pale, and <i>C</i> is dominant. Biologists genotyped every beetle they caught at each site in one week. Birds hunt the beetles by sight at both sites. (Invented data for practice.)",
+  "table": {
+   "caption": "Genotypes counted (invented data for practice)",
+   "cols": [
+    "Site",
+    "<i>CC</i>",
+    "<i>Cc</i>",
+    "<i>cc</i>"
+   ],
+   "rows": [
+    [
+     "Dune (pale sand)",
+     "4",
+     "32",
+     "164"
+    ],
+    [
+     "Grit (dark)",
+     "49",
+     "42",
+     "9"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the frequency of the <i>C</i> allele at each site. Show how you counted the copies.",
+   "rubric": [
+    {
+     "point": "Dune: (2 × 4 + 32) / 400 = 0.10.",
+     "accept": [
+      "0.10 with the counting shown"
+     ]
+    },
+    {
+     "point": "Grit: (2 × 49 + 42) / 200 = 0.70.",
+     "accept": [
+      "0.70 with the counting shown"
+     ]
+    }
+   ],
+   "sample": "At the dune there are 200 beetles and 400 gene copies. <i>C</i> copies: $2 \\times 4 + 32 = 40$, so $p = 40/400 = 0.10$. At the grit there are 100 beetles and 200 copies. <i>C</i> copies: $2 \\times 49 + 42 = 140$, so $p = 140/200 = 0.70$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "alleleFreq",
+      "args": [
+       4,
+       32,
+       164
+      ]
+     },
+     "prob": false,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         36,
+         200
+        ]
+       },
+       "why": "That is the share of dark-looking beetles, not of alleles."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         4,
+         200
+        ]
+       },
+       "why": "That is the share of <i>CC</i> beetles."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Work out how many heterozygotes the dune site would hold if it were in Hardy-Weinberg equilibrium, and compare with the count.",
+   "rubric": [
+    {
+     "point": "Expected: 2pq × 200 = 2 × 0.10 × 0.90 × 200 = 36 beetles.",
+     "accept": [
+      "36 expected heterozygotes"
+     ]
+    },
+    {
+     "point": "32 were counted, which is close to 36, so the counts are consistent with equilibrium at this gene.",
+     "accept": [
+      "observed close to expected, no strong deviation"
+     ]
+    }
+   ],
+   "sample": "With $p = 0.10$ and $q = 0.90$, $2pq = 0.18$, so $0.18 \\times 200 = 36$ heterozygotes are expected. The count was 32. A gap of 4 in 200 beetles is small, so these data are consistent with Hardy-Weinberg proportions, which does not prove that nothing is acting on the gene.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       200,
+       {
+        "fn": "hw",
+        "args": [
+         0.1
+        ],
+        "pick": "Aa"
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         200,
+         0.1
+        ]
+       },
+       "why": "That is 200 × <i>p</i>. Heterozygotes are $2pq$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name the mode of selection acting on color at the dune site and explain the evidence, including why the <i>C</i> allele has not disappeared.",
+   "rubric": [
+    {
+     "point": "Directional selection against dark beetles, since birds hunt by sight on pale sand and dark beetles are easy to see.",
+     "accept": [
+      "directional selection, with the reason"
+     ]
+    },
+    {
+     "point": "<i>C</i> survives because heterozygotes are dark but carry <i>c</i>; also beetles arrive from the grit site.",
+     "accept": [
+      "hidden in heterozygotes, or gene flow from the other site"
+     ]
+    }
+   ],
+   "sample": "Pale sand makes dark beetles easy for birds to see, so the dark end of the range leaves fewer offspring. That is directional selection against <i>C</i>. The allele has not gone because every <i>Cc</i> beetle carries one copy, and selection acts on the dark phenotype, not on the allele directly. Beetles flying in from the grit site also bring <i>C</i> back each generation."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A storm buries most of the grit strip. Only 10 beetles survive there, and the population grows back to 100 within two years. Predict what has happened to the gene pool at that site, and name the process.",
+   "rubric": [
+    {
+     "point": "A bottleneck: the 10 survivors carry a chance sample of the alleles, so the frequency of <i>C</i> may be far from 0.70 and some rare alleles at other genes are lost.",
+     "accept": [
+      "bottleneck, with chance change in frequencies"
+     ]
+    },
+    {
+     "point": "Numbers recover but variation does not, because only mutation and beetles arriving from the dune can add alleles back.",
+     "accept": [
+      "recovery of numbers without recovery of variation"
+     ]
+    }
+   ],
+   "sample": "This is a bottleneck, an extreme case of genetic drift. Ten beetles carry only 20 copies of the gene, so the frequency of <i>C</i> after the storm can differ a long way from 0.70 by chance alone, and rare alleles at other genes are likely to be missing altogether. Growing back to 100 copies the alleles that are left; it does not restore the ones that were lost. Only mutation, which is slow, and beetles arriving from the dune can bring variation back."
+  }
+ ]
+}
