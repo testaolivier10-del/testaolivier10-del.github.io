@@ -5857,6 +5857,18 @@
    ]
   },
   {
+   "id": "muscle-twitch",
+   "term": "twitch",
+   "aliases": [
+    "muscle twitch",
+    "latent period"
+   ],
+   "taughtIn": "excitation-contraction-coupling",
+   "dependsOn": [
+    "excitation-contraction-coupling"
+   ]
+  },
+  {
    "id": "serca",
    "term": "SERCA",
    "aliases": [
@@ -5869,6 +5881,86 @@
    ]
   },
   {
+   "id": "twitch-summation",
+   "term": "twitch summation",
+   "aliases": [
+    "summation of twitches",
+    "wave summation"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "muscle-twitch"
+   ]
+  },
+  {
+   "id": "tetanus-contraction",
+   "term": "tetanus (contraction)",
+   "aliases": [
+    "fused tetanus",
+    "unfused tetanus",
+    "tetanic"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "twitch-summation"
+   ]
+  },
+  {
+   "id": "motor-unit",
+   "term": "motor unit",
+   "aliases": [
+    "innervation ratio"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "neuromuscular-junction"
+   ]
+  },
+  {
+   "id": "recruitment",
+   "term": "recruitment",
+   "aliases": [
+    "motor unit recruitment"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "motor-unit"
+   ]
+  },
+  {
+   "id": "size-principle",
+   "term": "size principle",
+   "aliases": [],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "recruitment"
+   ]
+  },
+  {
+   "id": "isometric-contraction",
+   "term": "isometric contraction",
+   "aliases": [
+    "isometric",
+    "isotonic contraction"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "muscle-twitch"
+   ]
+  },
+  {
+   "id": "electromyogram",
+   "term": "electromyogram",
+   "aliases": [
+    "EMG",
+    "electromyography"
+   ],
+   "taughtIn": "twitch-tetanus-motor-units",
+   "dependsOn": [
+    "motor-unit"
+   ]
+  },
+  {
    "id": "hematocrit",
    "term": "hematocrit",
    "aliases": [
@@ -5876,7 +5968,7 @@
    ],
    "taughtIn": "blood-red-cells",
    "dependsOn": [
-    "plasma-blood"
+    "blood-plasma"
    ]
   },
   {
