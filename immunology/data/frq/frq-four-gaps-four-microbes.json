@@ -1,0 +1,154 @@
+{
+ "id": "frq-four-gaps-four-microbes",
+ "type": "problem",
+ "points": 8,
+ "title": "Four gaps, four microbes",
+ "units": [
+  "infection-evolution"
+ ],
+ "topics": [
+  "extracellular-bacteria-immunity",
+  "intracellular-bacteria-immunity",
+  "fungal-immunity",
+  "parasite-immunity"
+ ],
+ "practices": [
+  "1",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A year on one ward",
+  "invented": true,
+  "text": "Four adults are followed for a year. Each is short of one part of the immune defense, and nothing else about them is unusual. The table lists what each one is short of and the infections that each had during the year.",
+  "table": {
+   "caption": "Four patients, one year (invented data for practice)",
+   "cols": [
+    "Patient",
+    "What is missing",
+    "Infections during the year"
+   ],
+   "rows": [
+    [
+     "W",
+     "almost no IgG of any class",
+     "4 lung infections and 2 ear infections with encapsulated bacteria; no fungal or worm disease"
+    ],
+    [
+     "X",
+     "very few neutrophils for six weeks after chemotherapy",
+     "1 mold infection growing into lung tissue; 1 bloodstream infection with a Gram-negative bacterium"
+    ],
+    [
+     "Y",
+     "CD4 T cells under 50 per microliter",
+     "thrush of the mouth 5 times; 1 yeast infection of the covering of the brain; a mycobacterial infection in the lung"
+    ],
+    [
+     "Z",
+     "a drug that blocks TNF, taken all year",
+     "reactivation of a quiet mycobacterial infection in the lung"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why patient W has repeated infections with encapsulated bacteria and no trouble with fungi or worms.",
+   "rubric": [
+    {
+     "point": "A capsule keeps phagocytes from gripping, so these bacteria have to be opsonized; without IgG one main opsonin and the classical pathway starter is missing.",
+     "accept": [
+      "no opsonizing antibody for capsules"
+     ]
+    },
+    {
+     "point": "Defense against fungi rests on neutrophils, IL-17 and interferon gamma, and worms are met by type 2 immunity, none of which needs IgG.",
+     "accept": [
+      "those defenses do not depend on antibody"
+     ]
+    }
+   ],
+   "sample": "A capsule covers the surface so that phagocytes find no grip, and antibody against the capsule is the handle they need; it also starts the classical pathway. Without IgG, patient W cannot coat these bacteria, so they grow in lung, sinus and ear. Fungi are held by neutrophils, by IL-17 at linings and by interferon gamma inside macrophages, and worms are met by IL-4, IL-5, IL-13, IgE and eosinophils. None of those arms depends on IgG, so those infections do not appear."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Patients X and Y both had a fungal infection, but of different kinds and in different places. Explain the difference in terms of what each one is missing.",
+   "rubric": [
+    {
+     "point": "Patient X lacks neutrophils, which are the defense against fungal threads growing in tissue, so the mold grew into the lung.",
+     "accept": [
+      "few neutrophils, invasive mold disease"
+     ]
+    },
+    {
+     "point": "Patient Y lacks CD4 T cells, which guard linings through IL-17 and arm macrophages with interferon gamma, so surface thrush and a yeast that macrophages cannot kill.",
+     "accept": [
+      "no CD4 help, surface disease and yeast"
+     ]
+    }
+   ],
+   "sample": "Patient X has almost no neutrophils. Neutrophils are what meets a fungus growing as threads in tissue, gathering along the hypha and attacking it from outside, so without them a mold grows into the lung. Patient Y has almost no CD4 T cells. Those cells supply IL-17, which keeps fungi on linings, and interferon gamma, which a macrophage needs before it can kill the yeast it has swallowed. So patient Y gets thrush again and again and a yeast infection that reaches the covering of the brain."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Patient Y has a mycobacterial infection and patient Z has a reactivation of one. Name the part of the defense that each loss weakens.",
+   "rubric": [
+    {
+     "point": "Patient Y lost the CD4 T cells that arm macrophages; patient Z lost the TNF that holds granulomas together.",
+     "accept": [
+      "CD4 T cells for Y, TNF and the granuloma for Z"
+     ]
+    }
+   ],
+   "sample": "Patient Y has lost the CD4 T cells that give macrophages interferon gamma and CD40 ligand, so the macrophages cannot kill what they hold. Patient Z still has those cells, but the drug blocks TNF, which keeps the granuloma together, and the bacteria walled up in it break out."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Before patient Z started the drug, the clinic did one test. Say what it tested for and why it was done.",
+   "rubric": [
+    {
+     "point": "A test for a latent mycobacterial infection, by a skin test or an interferon gamma release assay, so that a quiet infection could be treated before the drug was started.",
+     "accept": [
+      "testing for latent tuberculosis infection"
+     ]
+    }
+   ],
+   "sample": "The clinic tested for a latent infection, either with a tuberculin skin test or with a blood test that measures the interferon gamma released by the patient’s T cells when they meet proteins of the bacterium. A positive result means living bacteria held in check, which should be treated before a drug that loosens granulomas is started."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "None of the four has had a worm infection with many worms. Name the arm of the immune system that holds worms in check and one effect it has on the gut.",
+   "rubric": [
+    {
+     "point": "Type 2 immunity, with IL-4, IL-5 and IL-13; in the gut it raises mucus and speeds the muscle waves, which pushes worms out.",
+     "accept": [
+      "type 2 immunity, weep and sweep"
+     ]
+    }
+   ],
+   "sample": "Type 2 immunity holds worms in check, driven by IL-4, IL-5 and IL-13 from Th2 cells and group 2 innate lymphoid cells. In the gut it makes goblet cells lay down more mucus and speeds the muscle waves, so that the worm loses its grip and is swept out."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Patient W is offered vaccination against the encapsulated bacteria. Explain in one or two sentences why this may help less than it would in a person with normal IgG.",
+   "rubric": [
+    {
+     "point": "A vaccine works by raising antibody, and this patient makes almost none, so the protection it could give is limited; replacement antibody from donors is what she needs.",
+     "accept": [
+      "she cannot make the antibody the vaccine asks for"
+     ]
+    }
+   ],
+   "sample": "A vaccine protects by getting the person to make antibody against the capsule, and patient W makes almost no IgG of any kind. What helps her is regular antibody from donors, which supplies the opsonin she cannot make."
+  }
+ ]
+}
