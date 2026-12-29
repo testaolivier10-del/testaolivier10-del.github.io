@@ -1,0 +1,812 @@
+{
+ "stimuli": {
+  "water-balance-thirst-s1": {
+   "kind": "quantitative",
+   "title": "A quiet day",
+   "text": "An adult spends a day at a desk. Body weight is the same in the evening as in the morning, so the day is a steady state.",
+   "invented": true,
+   "table": {
+    "caption": "Water in and out in 24 hours (invented data for practice)",
+    "cols": [
+     "Path",
+     "Volume (mL)"
+    ],
+    "rows": [
+     [
+      "Drinks",
+      "1350"
+     ],
+     [
+      "Water in food",
+      "800"
+     ],
+     [
+      "Metabolic water",
+      "300"
+     ],
+     [
+      "Skin and breath (insensible)",
+      "850"
+     ],
+     [
+      "Feces",
+      "120"
+     ],
+     [
+      "Sweat",
+      "80"
+     ],
+     [
+      "Urine",
+      "?"
+     ]
+    ]
+   }
+  },
+  "water-balance-thirst-s2": {
+   "kind": "quantitative",
+   "title": "Turning up the salt",
+   "text": "A volunteer gets a slow drip of concentrated salt water. Blood is taken every 20 minutes, and the volunteer rates thirst from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Answers to a salt drip (invented data for practice)",
+    "cols": [
+     "Plasma osmolality (mOsm/kg)",
+     "ADH (pg/mL)",
+     "Thirst"
+    ],
+    "rows": [
+     [
+      "279",
+      "0.5",
+      "0.5"
+     ],
+     [
+      "283",
+      "0.5",
+      "0.5"
+     ],
+     [
+      "287",
+      "2.1",
+      "0.7"
+     ],
+     [
+      "291",
+      "3.7",
+      "2.4"
+     ],
+     [
+      "295",
+      "5.3",
+      "4.6"
+     ],
+     [
+      "299",
+      "6.9",
+      "6.8"
+     ]
+    ]
+   }
+  },
+  "water-balance-thirst-s3": {
+   "kind": "quantitative",
+   "title": "Four adults with a blood test",
+   "text": "Healthy plasma sodium is 135 to 145 mmol/L. All four are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and urine (invented data for practice)",
+    "cols": [
+     "Person",
+     "Plasma Na<sup>+</sup> (mmol/L)",
+     "Plasma osmolality (mOsm/kg)",
+     "Urine osmolality (mOsm/kg)",
+     "Blood volume"
+    ],
+    "rows": [
+     [
+      "Hana",
+      "156",
+      "322",
+      "1010",
+      "Low"
+     ],
+     [
+      "Ivo",
+      "124",
+      "258",
+      "60",
+      "Normal"
+     ],
+     [
+      "Jun",
+      "122",
+      "254",
+      "540",
+      "Normal"
+     ],
+     [
+      "Kim",
+      "126",
+      "262",
+      "610",
+      "Low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-water-balance-thirst-1",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do osmoreceptors in the hypothalamus respond to?",
+   "options": [
+    "A fall in the pressure of arterial blood",
+    "A change in their own volume",
+    "A rise in the ADH level of plasma",
+    "A rise in the amount of sodium in the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They report how concentrated plasma is, through the size of the cells.",
+    "options": [
+     "Baroreceptors watch pressure. They reach the hypothalamus by nerves.",
+     "Right: water leaves them when plasma gets concentrated, they shrink, and they fire faster.",
+     "ADH is what the signal leads to.",
+     "They sense a concentration. A body can hold extra sodium and have a normal osmolality."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-2",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person sweats for an hour and drinks nothing. Put the steps in order.",
+   "options": [
+    "Water leaves the body and plasma osmolality rises",
+    "Osmoreceptors shrink and fire faster",
+    "ADH is released and the person feels thirsty",
+    "Water channels enter the walls of the collecting ducts",
+    "Urine gets small in volume and concentrated"
+   ],
+   "why": {
+    "correct": "The kidney saves water within minutes. Only drinking replaces what is gone."
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-3",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much urine did this person make, in mL?",
+   "stimulus": "water-balance-thirst-s1",
+   "why": {
+    "correct": "In: 1350 + 800 + 300 = 2450 mL. The other losses add up to 1050 mL. The rest, 1400 mL, is urine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1350,
+        800,
+        300
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        850,
+        120,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1350,
+          800
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          850,
+          120,
+          80
+         ]
+        }
+       ]
+      },
+      "why": "Water made by burning fuel counts as well: add 300 mL."
+     },
+     {
+      "value": 2450,
+      "why": "That is all the water that came in. Take off the losses through skin, breath, feces and sweat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-4",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The next day everything is the same, but the person sweats 1600 mL and drinks nothing extra. How much body water is lost if urine falls to 600 mL?",
+   "stimulus": "water-balance-thirst-s1",
+   "why": {
+    "correct": "Out: 850 + 120 + 1600 + 600 = 3170 mL. In: 2450 mL. The body is short of 720 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        850,
+        120,
+        1600,
+        600
+       ]
+      },
+      2450
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          850,
+          120,
+          1600
+         ]
+        },
+        2450
+       ]
+      },
+      "why": "Urine never stops. Add the 600 mL."
+     },
+     {
+      "value": 800,
+      "why": "That is how much less urine there is. Compare all that goes out with all that comes in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-5",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which path in the table does the body adjust to keep water in balance when intake stays the same?",
+   "stimulus": "water-balance-thirst-s1",
+   "options": [
+    "The vapor lost through skin and breath",
+    "The water made by burning fuel",
+    "The volume of urine",
+    "The water that leaves with feces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Intake is adjusted by thirst and output by ADH.",
+    "options": [
+     "It depends on temperature, humidity and breathing. No water sensor controls it.",
+     "It follows the energy that is used.",
+     "Right: ADH can set it between about half a liter and more than ten liters a day.",
+     "It is small and is not controlled for this purpose."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-6",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Above the threshold, how much does ADH rise for each mOsm/kg? Give pg/mL per mOsm/kg.",
+   "stimulus": "water-balance-thirst-s2",
+   "why": {
+    "correct": "From 287 to 299 mOsm/kg, ADH rises by 4.8 pg/mL over 12 mOsm/kg: 0.40 for each step of one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.9,
+        2.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        299,
+        287
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pg/mL per mOsm/kg",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.9,
+        299
+       ]
+      },
+      "why": "Use the change in ADH over the change in osmolality, between two rows above the threshold."
+     },
+     {
+      "value": 2.5,
+      "why": "That is upside down. ADH goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-7",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Run the straight line back to the resting level of 0.5 pg/mL. At what osmolality does ADH start to rise?",
+   "stimulus": "water-balance-thirst-s2",
+   "why": {
+    "correct": "ADH is 1.6 above rest at 287. At 0.40 per step that is 4 steps back: 283 mOsm/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      287,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.1,
+          0.5
+         ]
+        },
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/kg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 287,
+      "why": "ADH is already well above its resting level at 287. Follow the line back down."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        287,
+        {
+         "fn": "div",
+         "args": [
+          2.1,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "That runs back to zero. Stop at the resting level of 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-8",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data say about thirst and ADH?",
+   "stimulus": "water-balance-thirst-s2",
+   "options": [
+    "ADH rises first, and thirst follows higher up",
+    "Thirst rises first, and ADH follows when no water comes",
+    "Both start to rise at the same osmolality",
+    "Thirst rises because ADH acts on the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small losses are handled by the kidney alone, so you do not have to drink all day. The exact gap between the two differs between studies.",
+    "options": [
+     "Right: at 287 ADH is up fourfold, while thirst has hardly moved.",
+     "At 287 the thirst rating is still 0.7, but ADH is 2.1.",
+     "Compare the row at 287.",
+     "The table shows two answers to one stimulus. It does not show that one causes the other."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-9",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The volunteer now drinks two glasses of water. Within 3 minutes thirst drops, but plasma osmolality is still 299. What explains this?",
+   "stimulus": "water-balance-thirst-s2",
+   "options": [
+    "The water has already diluted the plasma around the hypothalamus",
+    "The osmoreceptors have become used to the high level",
+    "ADH has already brought enough water back from the kidneys",
+    "Signals from the mouth, throat and gut turn thirst down early"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body predicts what the water will do, and corrects later.",
+    "options": [
+     "The measured osmolality has not changed yet.",
+     "They would then have done so before the drink as well.",
+     "ADH can save water. It cannot replace two glasses in 3 minutes.",
+     "Right: this is feedforward. It prevents drinking too much before the water is absorbed."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-10",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose kidneys respond in the way that brings osmolality back to normal, although plasma is too dilute?",
+   "stimulus": "water-balance-thirst-s3",
+   "options": [
+    "Hana",
+    "Ivo",
+    "Jun",
+    "Kim"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ivo drank more than the kidneys could pass. The kidneys are doing their job.",
+    "options": [
+     "Her plasma is too concentrated, and saving water is the right answer to that.",
+     "Right: the urine is as dilute as it can get, so extra water is on its way out.",
+     "Dilute plasma calls for dilute urine. Here it is 540.",
+     "The urine is concentrated although plasma is dilute."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-11",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Jun and Kim both have dilute plasma and concentrated urine. What sets Kim apart?",
+   "stimulus": "water-balance-thirst-s3",
+   "options": [
+    "Kim has no ADH, and Jun has a lot of it",
+    "Kim has lost more water than salt",
+    "Kim releases ADH because blood volume is low",
+    "Kim has osmoreceptors that do not work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In Jun the ADH has no good reason. That is inappropriate ADH secretion, SIADH.",
+    "options": [
+     "Concentrated urine needs ADH, so both have it.",
+     "Then plasma sodium would be high and not low.",
+     "Right: a large fall in volume keeps ADH high even when plasma is dilute. The body saves volume at the cost of concentration.",
+     "There is no need for that. The low volume explains it."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-12",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hana has 33 L of body water now. What volume of pure water would bring plasma sodium back to 140 mmol/L? Give L.",
+   "stimulus": "water-balance-thirst-s3",
+   "why": {
+    "correct": "33 × (156/140 − 1) = 33 × 0.114 = 3.8 L. In care it is replaced slowly, with sodium checked on the way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      33,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          156,
+          140
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        33,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            140,
+            156
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The solute is the same before and after, so the new volume is 33 × 156/140. Subtract 33 from that."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          33,
+          156
+         ]
+        },
+        140
+       ]
+      },
+      "why": "That is the whole body water after the correction. Subtract the 33 L that are there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-13",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kim is given a liter of pure water to drink. What happens?",
+   "stimulus": "water-balance-thirst-s3",
+   "options": [
+    "Plasma sodium rises, since water carries sodium in",
+    "Blood volume returns to normal, since the water stays in the vessels",
+    "The kidneys pass it at once as dilute urine",
+    "Plasma sodium falls further, since the water is kept"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Replacing salt and water restores volume. Then ADH falls and the kidneys can clear the extra water.",
+    "options": [
+     "Pure water brings no sodium.",
+     "Water spreads over all compartments. About a twelfth stays in the plasma.",
+     "ADH is high, so most of the water is kept.",
+     "Right: ADH is high for the sake of volume. Kim lacks salt together with water."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-14",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner has 40.0 L of body water and a plasma osmolality of 285 mOsm/kg. The runner drinks and keeps 2.5 L of water more than was lost. What is the new osmolality, in mOsm/kg?",
+   "why": {
+    "correct": "The solute stays the same: 285 × 40.0 = 11,400 mOsm. Spread over 42.5 L it gives 268 mOsm/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        285,
+        40
+       ]
+      },
+      42.5
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/kg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        285,
+        2.5
+       ]
+      },
+      "why": "Osmolality is an amount per volume. Divide the total solute by the new volume."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          285,
+          14
+         ]
+        },
+        16.5
+       ]
+      },
+      "why": "Water spreads over cells and extracellular fluid alike. Use all of the body water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-15",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can a very fast fall in plasma osmolality cause confusion and seizures?",
+   "options": [
+    "Brain cells swell, and the skull gives them no room",
+    "Sodium leaves the nerve cells and they can no longer fire",
+    "Water leaves the brain cells and tears small vessels",
+    "The brain runs out of glucose as plasma is diluted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the change is slow, the cells adapt, and symptoms are milder.",
+    "options": [
+     "Right: pressure in the skull rises. Brain cells can shed solute, but that takes a day or more.",
+     "There is little sodium in the cells to begin with.",
+     "That can happen when osmolality rises fast.",
+     "The dilution is a few percent, far too little for that."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-16",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the release of ADH? Select all that apply.",
+   "options": [
+    "Losing a fifth of the blood volume",
+    "Drinking a liter of water quickly",
+    "Drinking alcohol",
+    "Strong nausea"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Osmolality is the everyday control. Volume, nausea, pain and some drugs can override it.",
+    "options": [
+     "Right: low-pressure receptors and baroreceptors fire less, and that lets ADH rise steeply.",
+     "Not right: plasma gets more dilute, and ADH falls.",
+     "Not right: alcohol holds ADH back, so more urine is made than was drunk.",
+     "Right: it is among the strongest known triggers, although water balance has not changed."
+    ]
+   }
+  },
+  {
+   "id": "hph-water-balance-thirst-17",
+   "unit": "fluid-acid-base",
+   "topic": "water-balance-thirst",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plasma sodium of 128 mmol/L is found. What can you conclude from this number alone? Select all that apply.",
+   "options": [
+    "The person has too little sodium in the body",
+    "The person has a small blood volume",
+    "There is too much water for the amount of solute",
+    "The person has eaten too little salt"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Sodium concentration tells you about water. The amount of sodium shows in the volume, the subject of the next topic.",
+    "options": [
+     "Not right: the amount can be low, normal or high. In heart failure it is often high.",
+     "Not right: a concentration says nothing about the volume.",
+     "Right: that is what a low concentration means.",
+     "Not right: extra water is a far more common reason."
+    ]
+   }
+  }
+ ]
+}

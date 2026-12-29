@@ -1,0 +1,72 @@
+{
+ "topic": "water-balance-thirst",
+ "hook": "You lose water with every breath, all night long, and you do not notice. By morning your blood is a percent or so more concentrated. A few cells at the base of your brain have shrunk a little. That is enough to send you to the kitchen for a glass of water.",
+ "prereq": [
+  {
+   "q": "What does ADH do in the kidney?",
+   "options": [
+    "Lets water leave the collecting duct",
+    "Pumps salt out of the loop of Henle",
+    "Raises the filtration rate"
+   ],
+   "correct": 0,
+   "why": "With water channels open, water returns to the blood and urine is concentrated.",
+   "review": "adh-urine-concentration"
+  },
+  {
+   "q": "A cell sits in fluid that becomes more concentrated with NaCl. What happens?",
+   "options": [
+    "It shrinks",
+    "It swells",
+    "It keeps its volume"
+   ],
+   "correct": 0,
+   "why": "Water leaves toward the side with more trapped solute.",
+   "review": "tonicity-fluid-shifts"
+  }
+ ],
+ "figure": {
+  "figure": "water-balance-thirst-adh",
+  "caption": "Find the black line. Where does it start to climb? What does a loss of blood do to it?"
+ },
+ "chain": [
+  {
+   "cause": "Water is lost and plasma osmolality rises by 1 to 2%",
+   "effect": "osmoreceptors in the hypothalamus shrink and fire faster"
+  },
+  {
+   "cause": "They excite the cells that make ADH",
+   "effect": "the kidneys keep water, so the loss slows down"
+  },
+  {
+   "cause": "They also cause thirst",
+   "effect": "drinking replaces what was lost"
+  },
+  {
+   "cause": "Osmolality returns to its set point",
+   "effect": "ADH and thirst fall, and extra water can leave again"
+  }
+ ],
+ "ideas": [
+  "Water in (drinks, food, water made in cells) equals water out (urine, skin and breath, sweat, feces) in a steady state.",
+  "<b>Osmoreceptors</b> answer to a change of 1 to 2%. ADH starts near 280 to 285 mOsm/kg and thirst a little higher.",
+  "A large fall in blood volume (about 10% or more) raises ADH too, even if plasma is dilute.",
+  "<b>Hyponatremia</b> (Na<sup>+</sup> below 135 mmol/L): too much water for the solute. <b>Hypernatremia</b> (above 145): too little.",
+  "Kidneys can save water. Only drinking can replace it."
+ ],
+ "misconception": {
+  "wrong": "A low sodium level in the blood means that the body has too little salt.",
+  "right": "The level is a concentration. It is usually low because there is too much water. The body can even hold extra sodium at the same time."
+ },
+ "check": [
+  "hph-water-balance-thirst-1",
+  "hph-water-balance-thirst-3",
+  "hph-water-balance-thirst-4",
+  "hph-water-balance-thirst-6",
+  "hph-water-balance-thirst-7",
+  "hph-water-balance-thirst-10",
+  "hph-water-balance-thirst-11",
+  "hph-water-balance-thirst-16"
+ ],
+ "summary": "Osmoreceptors in the hypothalamus hold plasma osmolality within a few percent. If it rises, ADH saves water and thirst brings more in. If it falls, both stop and dilute urine flows. A large loss of volume overrides this. Plasma sodium tells you about water balance, not about how much sodium the body holds."
+}
