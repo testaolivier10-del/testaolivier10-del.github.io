@@ -1,0 +1,59 @@
+<p>Philip Darlington (1957) counted the amphibians and reptiles of the West Indies. Islands of about 4 square miles had 5 species. At 40 square miles there were about 9, at 4,000 about 40, and at 40,000 about 80. He put it in a rule of thumb: ten times the area, twice the species.</p>
+
+<h2>The curve and its equation</h2>
+<p>The <b>species-area relationship</b> is one of the most reliable patterns in ecology. It holds for plants on a lawn, birds on islands and fish in lakes. The number of species rises steeply at first and then more slowly. The equation used most is an old one, from Olof Arrhenius (1921):</p>
+<p>$$S = cA^z$$</p>
+<table class="compare">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><th><i>S</i></th><td>Number of species</td><td>species</td></tr>
+<tr><th><i>A</i></th><td>Area</td><td>km², ha or m²</td></tr>
+<tr><th><i>c</i></th><td>Species in one unit of area</td><td>depends on the unit of <i>A</i></td></tr>
+<tr><th><i>z</i></th><td>Steepness</td><td>none</td></tr>
+</tbody>
+</table>
+<p>Take the log of both sides, and the curve becomes a line:</p>
+<p>$$\log S = \log c + z \log A$$</p>
+<figure id="fig-axes" data-fig="species-area-two-axes"><figcaption>Invented counts on four islands.</figcaption></figure>
+<p>The slope is the <b><i>z</i> value</b>. Among islands it is often 0.25 to 0.35. For sample areas within a continent it is lower, about 0.12 to 0.2. Some books use another equation, with <i>S</i> against log <i>A</i>. Both fit many data sets about equally well.</p>
+<div class="worked">
+<p><b>Worked problem: from two islands to a third.</b> An island of 5 km² has 12 butterfly species, and one of 320 km² has 36. Find <i>z</i> and <i>c</i>, and predict the number for 60 km².</p>
+<p><b>1. Slope:</b> $z = \frac{\log 36 - \log 12}{\log 320 - \log 5} = \frac{\log 3}{\log 64} = \frac{0.477}{1.806} = 0.264$.</p>
+<p><b>2. Constant:</b> $c = \frac{S}{A^z} = \frac{12}{5^{0.264}} = \frac{12}{1.53} = 7.8$ species.</p>
+<p><b>3. Predict:</b> $S = 7.8 \times 60^{0.264} = 7.8 \times 2.95 = 23$ species.</p>
+<p><b>4. Check:</b> 23 lies between 12 and 36, as it should. Two points always give a perfect line, so use more islands when you can.</p>
+</div>
+
+<h2>Why do larger areas have more?</h2>
+<p>Three causes are known, and they do not exclude each other.</p>
+<ul>
+<li><b>More individuals.</b> By the <b>passive sampling effect</b>, a bigger area contains more individuals, and so more rare species. No ecology is needed for that. Rarefaction can remove this part.</li>
+<li><b>More habitats.</b> A large island has streams, cliffs and mountains. This is <b>habitat heterogeneity</b>.</li>
+<li><b>Larger populations.</b> On a large area each species has more members and dies out less often. This is the <b>area per se effect</b>.</li>
+</ul>
+<p>Daniel Simberloff (1976) tested the third cause in the Florida Keys. He had parts of small mangrove islands cut away. The habitat stayed the same, a thicket of one kind of tree. The number of insect and spider species went down with the area. So area counts even when habitat does not change.</p>
+<p>Islands have a steeper line than parts of a continent. Within a continent, small areas are kept up by neighbors, which send visitors and settlers. A small island is on its own.</p>
+
+<h2>When habitat shrinks</h2>
+<p>The equation is used to estimate losses. If you know the old number of species, <i>c</i> cancels:</p>
+<p>$$\frac{S_{new}}{S_{old}} = \left(\frac{A_{new}}{A_{old}}\right)^z$$</p>
+<figure id="fig-loss" data-fig="species-area-habitat-loss"><figcaption>Computed from the equation. The curves are shallow at first and steep near the end.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: marshes drained.</b> A coast had 1,200 km² of salt marsh and 40 insect species that live in no other habitat. 300 km² are left. Estimate how many species will be lost, with <i>z</i> from 0.15 to 0.35.</p>
+<p><b>1. Share of area left:</b> $\frac{300}{1200} = 0.25$.</p>
+<p><b>2. With <i>z</i> = 0.15:</b> $0.25^{0.15} = 0.81$, so 32 species stay and 8 are lost.</p>
+<p><b>3. With <i>z</i> = 0.35:</b> $0.25^{0.35} = 0.62$, so 25 stay and 15 are lost.</p>
+<p><b>4. Report the range:</b> about 8 to 15 species, in the long run. A single number would hide how unsure this is.</p>
+</div>
+<p>Use such estimates with care. They cover species that depend on the lost habitat. They say nothing about which species go or how soon. Fangliang He and Stephen Hubbell (2011) argued that the usual method gives losses that are too high, since the area needed to lose the last member of a species is larger than the area needed to find the first. Others replied that delays and isolation make it too low. Most agree on the direction.</p>
+
+<h2>From a lawn to the world</h2>
+<p>The slope is not the same at all scales. On tiny plots the curve is steep, since each new plant can be a new species. Over regions it is flatter. Between continents it is very steep again, because each continent has species of its own.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying by <i>z</i>.</b> It is an exponent.</li>
+<li><b>Forgetting the unit of area.</b> <i>c</i> for hectares is not <i>c</i> for km².</li>
+<li><b>Mixing up the species-area curve with a species accumulation curve.</b> The second one follows the number of samples or individuals. It is close kin, but it does not have to cover a growing area.</li>
+<li><b>Reading the prediction as a date.</b> Losses can take decades or centuries.</li>
+</ul>

@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "species-area-curves-s1": {
+   "kind": "quantitative",
+   "title": "Beetles on islands",
+   "text": "Ground beetles are listed on four islands with similar climate and at a similar distance from the coast.",
+   "invented": true,
+   "table": {
+    "caption": "Area and beetle species (invented data for practice)",
+    "cols": [
+     "Island area (km²)",
+     "Beetle species"
+    ],
+    "rows": [
+     [
+      "1",
+      "6"
+     ],
+     [
+      "10",
+      "11"
+     ],
+     [
+      "100",
+      "21"
+     ],
+     [
+      "1,000",
+      "40"
+     ]
+    ]
+   }
+  },
+  "species-area-curves-s2": {
+   "kind": "quantitative",
+   "title": "A forest gets smaller",
+   "text": "A region had 20,000 km² of forest with 150 bird species that live in this forest and nowhere else. Now 4,000 km² are left. Assume <i>z</i> = 0.25.",
+   "invented": true,
+   "table": {
+    "caption": "Forest and forest birds (invented data for practice)",
+    "cols": [
+     "",
+     "Then",
+     "Now"
+    ],
+    "rows": [
+     [
+      "Forest (km²)",
+      "20,000",
+      "4,000"
+     ],
+     [
+      "Forest bird species",
+      "150",
+      "?"
+     ]
+    ]
+   }
+  },
+  "species-area-curves-s3": {
+   "kind": "quantitative",
+   "title": "Why do large meadows have more?",
+   "text": "Botanists count plant species in a dry meadow of 8 ha, in a 1 ha sample inside it, and in separate dry meadows of 1 ha surrounded by wheat. Soil and slope are the same.",
+   "invented": true,
+   "table": {
+    "caption": "Plants of dry meadows (invented data for practice)",
+    "cols": [
+     "Place",
+     "Plant species"
+    ],
+    "rows": [
+     [
+      "Whole meadow, 8 ha",
+      "46"
+     ],
+     [
+      "1 ha sample inside it",
+      "31"
+     ],
+     [
+      "Separate meadow, 1 ha",
+      "22"
+     ]
+    ]
+   }
+  },
+  "species-area-curves-s4": {
+   "kind": "quantitative",
+   "title": "Islands and pieces of mainland",
+   "text": "For the same group of lizards, <i>z</i> is 0.30 among islands and 0.15 among sample areas within a continent.",
+   "invented": true,
+   "table": {
+    "caption": "Two values of <i>z</i> (invented data for practice)",
+    "cols": [
+     "",
+     "<i>z</i>"
+    ],
+    "rows": [
+     [
+      "Islands",
+      "0.30"
+     ],
+     [
+      "Areas within the continent",
+      "0.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-species-area-curves-1",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the equation <i>S</i> = <i>cA<sup>z</sup></i>, what does <i>z</i> describe?",
+   "options": [
+    "How steeply the number of species rises with area",
+    "How many species live in one unit of area",
+    "How large the area is",
+    "How many species die out in a year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two groups can have the same <i>c</i> and a different <i>z</i>, or the other way round.",
+    "options": [
+     "Right: it is the slope of the line on a log-log plot.",
+     "That is <i>c</i>, since 1<i><sup>z</sup></i> = 1.",
+     "That is <i>A</i>.",
+     "The equation has no time in it."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-2",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find <i>z</i> from the smallest and the largest island. Write the setup with log (base 10), then give the number.",
+   "stimulus": "species-area-curves-s1",
+   "why": {
+    "correct": "$z = \\frac{\\log 40 - \\log 6}{\\log 1000 - \\log 1} = \\frac{1.602 - 0.778}{3} = 0.27$."
+   },
+   "setup": {
+    "answer": "(log(40) - log(6)) / (log(1000) - log(1))",
+    "mistakes": [
+     {
+      "expr": "(40 - 6) / (1000 - 1)",
+      "why": "That is the slope on a plain plot. Take the logs first."
+     },
+     {
+      "expr": "log(40 - 6) / log(1000 - 1)",
+      "why": "Take the log of each number, then subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "log10",
+          "args": [
+           40
+          ]
+         },
+         {
+          "fn": "log10",
+          "args": [
+           6
+          ]
+         }
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.008
+    }
+   }
+  },
+  {
+   "id": "eco-species-area-curves-3",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use $S = 6 A^{0.27}$ to predict the number of species on an island of 400 km².",
+   "stimulus": "species-area-curves-s1",
+   "why": {
+    "correct": "$6 \\times 400^{0.27} = 6 \\times 5.04 = 30$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "species",
+     "args": [
+      6,
+      400,
+      0.27
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 648,
+      "why": "<i>z</i> is an exponent, not a factor. Raise 400 to the power 0.27."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-4",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Going from 1 to 10 km² adds 5 species, and from 100 to 1,000 km² adds 19. Does the curve get steeper with area?",
+   "stimulus": "species-area-curves-s1",
+   "options": [
+    "Yes, since 19 is more than 5",
+    "Yes, since each step has the same length",
+    "No, since the gain per km² falls",
+    "No, since the number of species stops rising"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On a plain plot the curve bends over. On a log-log plot the same points lie near a straight line.",
+    "options": [
+     "The second step covers 900 km², the first just 9.",
+     "The steps have the same length on a log scale, not in km².",
+     "Right: 5 in 9 km² is 0.56 per km². 19 in 900 km² is 0.02.",
+     "It goes on rising, more and more slowly."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-5",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 150 species does the equation predict for the smaller forest in the long run?",
+   "stimulus": "species-area-curves-s2",
+   "why": {
+    "correct": "The constant <i>c</i> cancels: $\\frac{S_{now}}{S_{then}} = \\left(\\frac{4000}{20000}\\right)^{0.25} = 0.2^{0.25} = 0.67$. $0.67 \\times 150 = 100$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "pow",
+       "args": [
+        0.2,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Losing 80% of the area does not mean losing 80% of the species. Raise 0.2 to the power <i>z</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-6",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the original forest would have to stay to keep 90% of the species?",
+   "stimulus": "species-area-curves-s2",
+   "why": {
+    "correct": "$x^{0.25} = 0.90$, so $x = 0.90^{1/0.25} = 0.90^4 = 0.66$, or 66%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.9,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "The link is not one to one. Solve <i>x</i><sup>0.25</sup> = 0.90."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.9,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "Undo the power with 1/<i>z</i> = 4, not with <i>z</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-7",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ten years after the clearing, 140 of the species are still seen. What is the best explanation?",
+   "stimulus": "species-area-curves-s2",
+   "options": [
+    "The equation has been shown to be wrong",
+    "Small populations can last for some time",
+    "The forest has grown back to its old size",
+    "New species have evolved and filled the gaps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The prediction is for the balance in the long run. Birds that can live outside forest would also make the loss smaller.",
+    "options": [
+     "It makes no statement about how fast the losses come.",
+     "Right: they may die out over decades or longer.",
+     "The table gives 4,000 km².",
+     "Ten years are far too short for this."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-8",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone uses the same equation for 60 bird species that live in the forest but also on farms and in towns. What is the problem?",
+   "stimulus": "species-area-curves-s2",
+   "options": [
+    "The equation holds for plants and not for birds",
+    "A number as low as 60 is too small for a power",
+    "Farms and towns have no bird species",
+    "These birds did not lose 80% of their habitat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The method is meant for species that depend on the habitat that is lost.",
+    "options": [
+     "It has been used for many groups.",
+     "The size of the number is no obstacle.",
+     "They have quite a few.",
+     "Right: they can live in the land that replaced the forest."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-9",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which comparison shows that a small meadow is poor for more reasons than the small number of plants counted?",
+   "stimulus": "species-area-curves-s3",
+   "options": [
+    "46 against 31",
+    "46 against 22",
+    "31 against 22",
+    "A sum of the three"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If only sampling mattered, a separate hectare would hold as many species as a hectare inside the large meadow.",
+    "options": [
+     "Here the smaller area holds fewer plants, so counting alone could explain it.",
+     "Both the area counted and the size of the meadow differ.",
+     "Right: the area counted is the same, 1 ha, and the size of the meadow differs.",
+     "Adding species lists says nothing about the cause."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-10",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the separate meadow poorer than the 1 ha sample?",
+   "stimulus": "species-area-curves-s3",
+   "why": {
+    "correct": "$\\frac{31 - 22}{31} = 0.29$, or 29%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        22
+       ]
+      },
+      "why": "Divide by the sample inside the large meadow, 31."
+     },
+     {
+      "value": 9,
+      "why": "That is the difference in species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-11",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could cause the lower number in the separate meadows?",
+   "stimulus": "species-area-curves-s3",
+   "options": [
+    "Small populations die out more often",
+    "Fewer kinds of soil on 1 ha than on 1 ha",
+    "Fewer plants were counted there",
+    "Wheat is one of the plant species counted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the area per se effect. Edges next to a sprayed field may add to it.",
+    "options": [
+     "Right: and few seeds arrive across the wheat to replace them.",
+     "The area is equal, and so are soil and slope.",
+     "The same area was searched.",
+     "That would add a species."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-12",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Area is cut to one tenth. What percent of the species does the equation keep with <i>z</i> = 0.30?",
+   "stimulus": "species-area-curves-s4",
+   "why": {
+    "correct": "$0.1^{0.30} = 0.50$, or 50%. With 0.15 it is 71%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.1,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share of the area. Raise it to the power <i>z</i>."
+     },
+     {
+      "value": 3,
+      "why": "<i>z</i> is an exponent, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-13",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the curve flatter within a continent?",
+   "stimulus": "species-area-curves-s4",
+   "options": [
+    "Small areas on a continent have larger populations of their own",
+    "Small areas there get visitors and settlers from next door",
+    "Large areas on a continent have fewer kinds of habitat",
+    "Lizards on continents have shorter lives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "On a small island, a lost species may not come back for a long time. So small islands are especially poor, and the line is steeper.",
+    "options": [
+     "Their populations are no larger. They are linked to others.",
+     "Right: a species that fades out is soon replaced, so small areas stay richer.",
+     "They usually have more.",
+     "Life span does not set the number of species in this way."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-14",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A piece of forest becomes surrounded by houses. Which <i>z</i> should be used to predict losses in the long run?",
+   "stimulus": "species-area-curves-s4",
+   "options": [
+    "0.15, since it lies on a continent",
+    "0.15, since houses are habitat for most forest lizards",
+    "0, since a forest is not an island",
+    "About 0.30, since it is now cut off like an island"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The choice matters: it can double the predicted loss.",
+    "options": [
+     "That value holds for areas with open borders.",
+     "For forest species they are a barrier.",
+     "With <i>z</i> = 0 area would have no effect.",
+     "Right: once isolated, it no longer gets settlers from next door."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-area-curves-15",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A botanist doubles the search area again and again in one kind of forest. Complete the statement.",
+   "why": {
+    "correct": "So <i>z</i> itself depends on the scale."
+   },
+   "specific": {
+    "frame": "At first many species are new because more ___ are counted. Later new ones appear mainly when the area takes in other ___. Across several continents the curve gets steep again, because each continent has its own ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "individuals",
+       "continents"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes at the very largest scale."
+      }
+     },
+     "b": {
+      "label": "Later",
+      "options": [
+       "habitats",
+       "seasons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The area grows here, not the time."
+      }
+     },
+     "c": {
+      "label": "Last",
+      "options": [
+       "evolutionary history",
+       "sampling method"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The botanist stays the same."
+      }
+     }
+    },
+    "model": "At first many species are new because more individuals are counted. Later new ones appear mainly when the area takes in other habitats. Across several continents the curve gets steep again, because each continent has its own evolutionary history."
+   }
+  },
+  {
+   "id": "eco-species-area-curves-16",
+   "unit": "biogeography-landscapes",
+   "topic": "species-area-curves",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Data for <i>S</i> = <i>cA<sup>z</sup></i> are drawn as log <i>S</i> against log <i>A</i>. Which statements are right? Select all that apply.",
+   "options": [
+    "The points should lie near a straight line",
+    "The line should pass through zero",
+    "A change from km² to hectares changes the slope",
+    "The slope of the line is <i>z</i>"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Always give the unit of area with <i>c</i>.",
+    "options": [
+     "Right: log <i>S</i> = log <i>c</i> + <i>z</i> log <i>A</i>.",
+     "It meets the axis at log <i>c</i>.",
+     "It shifts the line sideways, so <i>c</i> changes and <i>z</i> stays.",
+     "Right: read it as rise over run in log units."
+    ]
+   }
+  }
+ ]
+}

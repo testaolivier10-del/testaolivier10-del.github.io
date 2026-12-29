@@ -1,0 +1,71 @@
+{
+ "topic": "species-area-curves",
+ "hook": "On the smallest islands of the Caribbean, a few square kilometers in size, you find about 5 species of frogs, lizards and snakes. On islands of ten times that size there are about 10. On Cuba and Hispaniola, some ten thousand times as large, there are about 80. Can one short equation catch all that?",
+ "prereq": [
+  {
+   "q": "Why does a longer search find more species even in the same meadow?",
+   "options": [
+    "More individuals are seen, and some belong to rare species",
+    "The meadow gains new species while you search",
+    "Common species disappear"
+   ],
+   "correct": 0,
+   "why": "Each new individual is a chance for a new species.",
+   "review": "species-richness-rarefaction"
+  },
+  {
+   "q": "Why does a small population die out more easily than a large one?",
+   "options": [
+    "Chance events can remove its few members",
+    "Its members live shorter lives",
+    "It uses up its food faster"
+   ],
+   "correct": 0,
+   "why": "Bad luck averages out in large numbers.",
+   "review": "allee-effects-chance"
+  }
+ ],
+ "figure": {
+  "figure": "species-area-two-axes",
+  "caption": "Taking logs turns the curve into a line, and the slope can be read off."
+ },
+ "chain": [
+  {
+   "cause": "A larger area is searched",
+   "effect": "more individuals are counted, and rare species turn up"
+  },
+  {
+   "cause": "The area takes in more kinds of habitat",
+   "effect": "species that need them are added"
+  },
+  {
+   "cause": "Populations on it are larger",
+   "effect": "fewer of them die out by chance"
+  },
+  {
+   "cause": "The three effects add up",
+   "effect": "the number of species rises, but more and more slowly"
+  }
+ ],
+ "ideas": [
+  "<i>S</i> = <i>cA<sup>z</sup></i>. On log axes: log <i>S</i> = log <i>c</i> + <i>z</i> log <i>A</i>.",
+  "Rule of thumb for islands: ten times the area, twice the species (<i>z</i> = 0.30).",
+  "For habitat loss use the ratio: <i>S</i><sub>new</sub>/<i>S</i><sub>old</sub> = (<i>A</i><sub>new</sub>/<i>A</i><sub>old</sub>)<i><sup>z</sup></i>.",
+  "It predicts the long run, not next year."
+ ],
+ "misconception": {
+  "wrong": "If half of a forest is cut, half of its species are lost.",
+  "right": "The loss is smaller at first: about 16% with <i>z</i> = 0.25. But the curve gets steep near the end, so the last pieces matter most."
+ },
+ "check": [
+  "eco-species-area-curves-1",
+  "eco-species-area-curves-2",
+  "eco-species-area-curves-3",
+  "eco-species-area-curves-5",
+  "eco-species-area-curves-6",
+  "eco-species-area-curves-9",
+  "eco-species-area-curves-12",
+  "eco-species-area-curves-16"
+ ],
+ "summary": "Larger areas hold more species, and the rise gets flatter with area. The equation <i>S</i> = <i>cA<sup>z</sup></i> describes it, and <i>z</i> is the slope on log axes, about 0.3 for islands and lower within a continent. Behind the pattern are more individuals, more habitats and larger populations that die out less often. The same equation gives a first estimate of how many species will be lost when a habitat shrinks, with a delay and with much uncertainty."
+}
