@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "blood-groups-s1": {
+   "kind": "visual",
+   "title": "A typing card",
+   "text": "Drops of blood from four people are mixed with antibodies against A, B and D. The people are invented.",
+   "invented": true,
+   "figure": "blood-groups-card"
+  },
+  "blood-groups-s2": {
+   "kind": "quantitative",
+   "title": "Blood types in the United States",
+   "text": "The table gives the share of people with each type.",
+   "source": "Stanford Blood Center, \"Blood Types\", read December 2026",
+   "table": {
+    "caption": "Blood types in the US population",
+    "cols": [
+     "",
+     "O",
+     "A",
+     "B",
+     "AB"
+    ],
+    "rows": [
+     [
+      "Rh positive",
+      "37.4%",
+      "35.7%",
+      "8.5%",
+      "3.4%"
+     ],
+     [
+      "Rh negative",
+      "6.6%",
+      "6.3%",
+      "1.5%",
+      "0.6%"
+     ]
+    ]
+   }
+  },
+  "blood-groups-s3": {
+   "kind": "quantitative",
+   "title": "Two pregnancies",
+   "text": "A woman is Rh negative. Her partner is Rh positive. Both babies are Rh positive. In this invented case she got no preventive treatment. A titer of 1:16 means that serum still works when diluted 16 times.",
+   "invented": true,
+   "table": {
+    "caption": "Antibodies in the mother (invented data for practice)",
+    "cols": [
+     "Time",
+     "Titer of IgG against D",
+     "Baby"
+    ],
+    "rows": [
+     [
+      "First pregnancy, week 36",
+      "None",
+      "Healthy"
+     ],
+     [
+      "6 months after the first birth",
+      "1:16",
+      ""
+     ],
+     [
+      "Second pregnancy, week 20",
+      "1:64",
+      ""
+     ],
+     [
+      "Second pregnancy, week 34",
+      "1:256",
+      "Anemia, high bilirubin, many reticulocytes"
+     ]
+    ]
+   }
+  },
+  "blood-groups-s4": {
+   "kind": "quantitative",
+   "title": "Skin grafts in mice",
+   "text": "Small pieces of skin are moved between mice. Strain names stand for different MHC types.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of skin grafts (invented data for practice)",
+    "cols": [
+     "Graft",
+     "Days until lost"
+    ],
+    "rows": [
+     [
+      "Strain K to strain K",
+      "Not lost"
+     ],
+     [
+      "Strain L to strain K, first time",
+      "12"
+     ],
+     [
+      "Strain L to the same K mouse, second time",
+      "6"
+     ],
+     [
+      "Strain M to that K mouse",
+      "12"
+     ],
+     [
+      "Strain L to a K mouse without a thymus",
+      "Not lost"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-blood-groups-1",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about the plasma of a person with blood group O?",
+   "options": [
+    "It carries A and B antigens",
+    "It holds antibodies against D",
+    "It holds antibodies against O cells",
+    "It holds antibodies against A and B"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These antibodies appear in the first months of life without any transfusion. Bacteria in the gut carry similar sugars.",
+    "options": [
+     "These antigens sit on cells. Group O cells have neither.",
+     "That antibody forms after contact with D cells, whatever the ABO group is.",
+     "That would destroy the own red cells.",
+     "Right: people have antibodies against the antigens that they lack."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-2",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the blood type of Lea?",
+   "stimulus": "blood-groups-s1",
+   "options": [
+    "A negative",
+    "A positive",
+    "B positive",
+    "O positive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A clump means that the antigen is on the cells. The test names the antigen, not the antibody in her plasma.",
+    "options": [
+     "Her cells also clump with anti-D.",
+     "Right: they clump with anti-A and with anti-D, but not with anti-B.",
+     "They stay smooth with anti-B.",
+     "Then they would clump with anti-D alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-3",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Otto needs red cells. Who of the other three can give them?",
+   "stimulus": "blood-groups-s1",
+   "options": [
+    "Milo",
+    "Lea",
+    "Nia",
+    "Milo and Nia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the antigens of the donor against the antibodies of the recipient.",
+    "options": [
+     "Right: his cells have none of the three antigens, so nothing in the plasma of Otto can bind them.",
+     "Her cells carry A, and Otto (B negative) has antibodies against A.",
+     "Her cells carry all three antigens.",
+     "Milo fits. Nia does not, because her cells carry the A antigen and the D antigen."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-4",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now plasma is needed, not red cells. Whose plasma can Lea, Milo and Otto all receive?",
+   "stimulus": "blood-groups-s1",
+   "options": [
+    "That of Milo",
+    "That of Lea",
+    "That of Nia",
+    "That of Otto"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For plasma the rule turns around: now the antibodies come from the donor. AB plasma fits everyone for ABO.",
+    "options": [
+     "He has both antibodies, which would hit the cells of Lea and Otto.",
+     "She has antibodies against B, which would hit the cells of Otto.",
+     "Right: she has group AB, so her plasma holds neither anti-A nor anti-B.",
+     "He has antibodies against A, which would hit the cells of Lea."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-5",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "By mistake Milo gets red cells from Nia. What happens in the first minutes?",
+   "stimulus": "blood-groups-s1",
+   "options": [
+    "Nothing, since this is his first contact with A or B",
+    "T cells find the foreign cells and kill them one by one",
+    "Antibodies of Nia attack his own red cells",
+    "His IgM binds the cells, and complement breaks them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IgM is very good at starting complement. This is why a mix-up of ABO is so dangerous.",
+    "options": [
+     "His anti-A and anti-B have been there since he was a baby.",
+     "That would take days. Antibodies are already in the plasma.",
+     "Packed red cells bring little plasma, and she has no anti-A or anti-B.",
+     "Right: hemoglobin spills into the plasma, blood pressure falls, and the kidneys can fail."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-6",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of people have red cells that fit a recipient with type B positive?",
+   "stimulus": "blood-groups-s2",
+   "why": {
+    "correct": "O and B fit, with or without D: 37.4 + 6.6 + 8.5 + 1.5 = 54.0%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      37.4,
+      6.6,
+      8.5,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        8.5,
+        1.5
+       ]
+      },
+      "why": "Group O cells fit too, because they carry neither A nor B."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        37.4,
+        8.5
+       ]
+      },
+      "why": "A recipient with D can also get cells without D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-7",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "And for a recipient with type A negative?",
+   "stimulus": "blood-groups-s2",
+   "why": {
+    "correct": "O negative and A negative: 6.6 + 6.3 = 12.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6.6,
+      6.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6.6,
+        6.3,
+        37.4,
+        35.7
+       ]
+      },
+      "why": "A recipient without D should not get cells with D."
+     },
+     {
+      "value": 6.3,
+      "why": "O negative cells fit too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-8",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Twelve unrelated people come to give blood. What is the chance, in percent, that at least one of them is O negative?",
+   "stimulus": "blood-groups-s2",
+   "why": {
+    "correct": "The chance that all twelve are something else is 0.934<sup>12</sup> = 0.441. So at least one: 1 − 0.441 = 0.559, or 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            0.066
+           ]
+          },
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        6.6
+       ]
+      },
+      "why": "Adding the chances counts groups with two or more such donors twice. Use 1 minus the chance of none."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            0.066
+           ]
+          },
+          12
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of none. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-9",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the first baby healthy?",
+   "stimulus": "blood-groups-s3",
+   "options": [
+    "Its red cells did not carry the D antigen",
+    "She met enough D cells only around the birth",
+    "IgG does not cross in a first pregnancy",
+    "Her immune system is switched off in pregnancy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first baby brings the antigen. The next one meets the memory.",
+    "options": [
+     "The text says that both babies are Rh positive.",
+     "Right: most fetal cells enter her blood then, and a first response takes weeks.",
+     "IgG crosses in every pregnancy. She had none against D yet.",
+     "It is changed, not switched off. She responded soon after."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-10",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many twofold steps did the titer rise from week 20 to week 34 of the second pregnancy?",
+   "stimulus": "blood-groups-s3",
+   "why": {
+    "correct": "From 1:64 to 1:128 to 1:256 is two doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      64,
+      256
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the fold rise. Count the doublings."
+     },
+     {
+      "value": 192,
+      "why": "That is the difference. Titers are compared by factors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-11",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the many reticulocytes of the second baby show?",
+   "stimulus": "blood-groups-s3",
+   "options": [
+    "Its marrow is replacing red cells that are destroyed",
+    "Its marrow is short of iron and sends out empty cells",
+    "Its kidneys have stopped making erythropoietin",
+    "Red cells of the mother have crossed the placenta"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After birth the bilirubin is the greater danger. The young liver clears it slowly, and very high levels harm the brain.",
+    "options": [
+     "Right: with the high bilirubin this is the picture of early breakdown.",
+     "Then reticulocytes would be few.",
+     "Then reticulocytes would be few.",
+     "Adult cells are not reticulocytes, and few of them cross."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-12",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An injection of ready-made antibody against D, given to an Rh negative woman in time, prevents this disease. How can an antibody prevent the making of antibodies?",
+   "stimulus": "blood-groups-s3",
+   "options": [
+    "It blocks the placenta, so that no IgG can cross",
+    "It destroys the B cells of the woman for some months",
+    "Fetal cells are cleared before her B cells respond",
+    "It changes the D antigen on the red cells of the baby"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is passive immunity used to stop active immunity. It does not help a woman who already makes the antibody.",
+    "options": [
+     "IgG crosses by a carrier that takes any IgG.",
+     "Her other antibody responses stay normal.",
+     "Right: the coated cells vanish quickly, and the coat dampens B cells that bind them.",
+     "The small dose does not alter the cells of the baby."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-13",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the loss after 6 days show, together with the 12 days for strain M?",
+   "stimulus": "blood-groups-s4",
+   "options": [
+    "Skin of strain L dies sooner than skin of strain M",
+    "The K mouse has become weaker after two operations",
+    "Innate immunity gets faster with each new graft",
+    "The mouse has a memory for the MHC type of L"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fast and specific the second time: that is adaptive immunity.",
+    "options": [
+     "The first graft from L lasted 12 days, like the one from M.",
+     "Then the graft from M would also be lost sooner or later than usual.",
+     "Then strain M would be lost faster too.",
+     "Right: the second loss is faster, and just for the type it has met."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-14",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cells are needed for this rejection, according to the last row?",
+   "stimulus": "blood-groups-s4",
+   "options": [
+    "T cells",
+    "Neutrophils",
+    "Red cells",
+    "Mast cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "T cells recognize the foreign MHC proteins on the graft directly, or read peptides of them on their own MHC.",
+    "options": [
+     "Right: without a thymus there are none, and the foreign skin stays.",
+     "They mature in the marrow, so this mouse has them.",
+     "They play no part, and the mouse has them.",
+     "They do not need a thymus either."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-15",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best comparison to a person who gets a kidney from an identical twin?",
+   "stimulus": "blood-groups-s4",
+   "options": [
+    "Strain L to strain K, first time",
+    "Strain K to strain K",
+    "Strain M to that K mouse",
+    "Strain L to a K mouse without a thymus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mice of one inbred strain are as alike as twins.",
+    "options": [
+     "That stands for an unrelated donor.",
+     "Right: the MHC proteins are the same, so there is nothing foreign to see.",
+     "That is a different unrelated donor.",
+     "Here the types differ, and the attack fails for lack of T cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-16",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult with 4.8 L of blood has a hemoglobin of 70 g/L. Two units of red cells with 55 g of hemoglobin each are given. When the volume is back to 4.8 L, what is the hemoglobin in g/L?",
+   "why": {
+    "correct": "Before: 4.8 × 70 = 336 g. Plus 110 g is 446 g. 446/4.8 = 93 g/L, a rise of about 11 for each unit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.8,
+          70
+         ]
+        },
+        110
+       ]
+      },
+      4.8
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "Grams cannot be added to grams per liter. Turn the 70 g/L into grams first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          336,
+          55
+         ]
+        },
+        4.8
+       ]
+      },
+      "why": "Two units bring 110 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-17",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these help a transplanted kidney to survive? Select all that apply.",
+   "options": [
+    "A donor with similar MHC proteins",
+    "A transfusion of T cells from another person",
+    "A drug that blocks the interleukin-2 signal",
+    "A vaccine against the MHC proteins of the donor"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The ABO type also has to fit, because these antigens sit on the vessel lining of the kidney as well.",
+    "options": [
+     "Right: the fewer differences, the weaker the attack.",
+     "Not right: they add another group of foreign cells.",
+     "Right: T cells then multiply less.",
+     "Not right: that would train the attack."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-groups-18",
+   "unit": "blood-immunity",
+   "topic": "blood-groups",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement is right? Select all that apply.",
+   "options": [
+    "A person with group AB has antibodies against A and B in the plasma",
+    "A person who is Rh negative has antibodies against D only after contact with it",
+    "A person with group O cells is safe with red cells from anyone",
+    "Two parents with group A have children with group A in each case"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Know the antigen, then ask where the antibody comes from.",
+    "options": [
+     "Not right: such antibodies would destroy the own cells.",
+     "Right: unlike anti-A and anti-B, anti-D does not appear by itself.",
+     "Not right: group O fits as donor. As recipient this person has anti-A and anti-B.",
+     "Not right: both can carry a hidden O allele, and then a child can be O."
+    ]
+   }
+  }
+ ]
+}

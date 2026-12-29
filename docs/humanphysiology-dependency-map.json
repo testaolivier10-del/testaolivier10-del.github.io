@@ -2179,7 +2179,8 @@
    "steroid hormone",
    "glucagon",
    "prolactin",
-   "thyroxine"
+   "thyroxine",
+   "adrenal cortex"
   ]
  },
  "concepts": [
@@ -6939,6 +6940,112 @@
    "dependsOn": [
     "trophic-hormone",
     "thyroid-follicle"
+   ]
+  },
+  {
+   "id": "adrenal-cortex",
+   "term": "adrenal cortex",
+   "aliases": [
+    "zona glomerulosa",
+    "zona fasciculata",
+    "zona reticularis"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "steroid-hormone",
+    "adrenal-medulla"
+   ]
+  },
+  {
+   "id": "glucocorticoid",
+   "term": "glucocorticoid",
+   "aliases": [
+    "cortisol (hormone)",
+    "glucocorticoid receptor"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "adrenal-cortex",
+    "nuclear-receptor"
+   ]
+  },
+  {
+   "id": "mineralocorticoid",
+   "term": "mineralocorticoid",
+   "aliases": [
+    "aldosterone",
+    "mineralocorticoid receptor"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "adrenal-cortex"
+   ]
+  },
+  {
+   "id": "adrenal-androgen",
+   "term": "adrenal androgen",
+   "aliases": [
+    "DHEA",
+    "DHEAS"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "adrenal-cortex"
+   ]
+  },
+  {
+   "id": "hpa-axis",
+   "term": "HPA axis",
+   "aliases": [
+    "hypothalamic-pituitary-adrenal axis",
+    "hypothalamus-pituitary-adrenal axis"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "releasing-hormone",
+    "trophic-hormone",
+    "glucocorticoid"
+   ]
+  },
+  {
+   "id": "cushing-syndrome",
+   "term": "Cushing syndrome",
+   "aliases": [
+    "Cushing disease",
+    "Cushing’s syndrome"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "glucocorticoid",
+    "primary-secondary-disorder"
+   ]
+  },
+  {
+   "id": "adrenal-insufficiency",
+   "term": "adrenal insufficiency",
+   "aliases": [
+    "Addison disease",
+    "Addison’s disease",
+    "adrenal crisis"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "glucocorticoid",
+    "mineralocorticoid",
+    "primary-secondary-disorder"
+   ]
+  },
+  {
+   "id": "congenital-adrenal-hyperplasia",
+   "term": "congenital adrenal hyperplasia",
+   "aliases": [
+    "21-hydroxylase",
+    "21-hydroxylase deficiency"
+   ],
+   "taughtIn": "adrenal-cortisol-stress",
+   "dependsOn": [
+    "hpa-axis",
+    "adrenal-androgen"
    ]
   },
   {

@@ -1,0 +1,72 @@
+{
+ "topic": "blood-groups",
+ "hook": "Before 1900, a blood transfusion was a gamble. Some people recovered at once, and others died within hours. Then Karl Landsteiner mixed blood samples from people in his lab and saw a pattern in the clumps.",
+ "prereq": [
+  {
+   "q": "Which antibody class crosses the placenta?",
+   "options": [
+    "IgG",
+    "IgM",
+    "IgA"
+   ],
+   "correct": 0,
+   "why": "IgM is too large and has no carrier there.",
+   "review": "antibodies-vaccines"
+  },
+  {
+   "q": "What do MHC proteins do?",
+   "options": [
+    "They hold up peptides for T cells",
+    "They carry oxygen",
+    "They cut fibrinogen"
+   ],
+   "correct": 0,
+   "why": "They also differ a lot between people.",
+   "review": "t-cells-antigens"
+  }
+ ],
+ "figure": {
+  "figure": "blood-groups-abo",
+  "caption": "You have antibodies against what your cells do not carry."
+ },
+ "chain": [
+  {
+   "cause": "Red cells with a foreign A or B antigen enter the blood",
+   "effect": "antibodies that are already there bind them"
+  },
+  {
+   "cause": "Complement is activated on the cells",
+   "effect": "they burst, and hemoglobin spills into the plasma"
+  },
+  {
+   "cause": "The debris sets off inflammation and clotting",
+   "effect": "blood pressure falls and the kidneys can fail"
+  },
+  {
+   "cause": "So antigens and antibodies are tested first",
+   "effect": "the blood that is given stays intact"
+  }
+ ],
+ "ideas": [
+  "Red cells: antigens of the donor meet antibodies of the recipient. Plasma: the other way around.",
+  "O negative red cells fit nearly everyone. AB plasma fits everyone for ABO.",
+  "Anti-A and anti-B are there from the first year. <b>Anti-D</b> forms only after contact.",
+  "Rh disease: Rh negative mother, Rh positive baby, IgG that crosses the placenta.",
+  "Organs are rejected mostly because of <b>MHC</b> (HLA) differences, by T cells."
+ ],
+ "misconception": {
+  "wrong": "A person with group O can receive any blood, because the O cells have no antigens.",
+  "right": "Group O red cells can be <i>given</i> to nearly anyone. The plasma of a person with group O has antibodies against A and B, so this person can receive just O."
+ },
+ "check": [
+  "hph-blood-groups-2",
+  "hph-blood-groups-3",
+  "hph-blood-groups-4",
+  "hph-blood-groups-5",
+  "hph-blood-groups-6",
+  "hph-blood-groups-9",
+  "hph-blood-groups-11",
+  "hph-blood-groups-13"
+ ],
+ "summary": "Red cells carry A, B and D antigens, and people have antibodies against the ABO antigens they lack. Mismatched red cells are destroyed within minutes. Anti-D forms after contact, and as IgG it can harm a later Rh positive baby. T cells reject organs with foreign MHC proteins, so transplants need matching and drugs that hold immunity back."
+}
