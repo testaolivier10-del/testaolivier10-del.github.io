@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "disturbance-fire-s1": {
+   "kind": "quantitative",
+   "title": "Scars on an old pine",
+   "text": "A low fire that burns past a pine can leave a scar in the wood. A core from one pine shows fire scars in 1812, 1820, 1833, 1841, 1854, 1862, 1872 and 1884. There are no scars from 1884 to 2020, when the core was taken.",
+   "invented": true,
+   "table": {
+    "caption": "Fire scars on one pine (invented data for practice)",
+    "cols": [
+     "Scar",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "rows": [
+     [
+      "Year",
+      "1812",
+      "1820",
+      "1833",
+      "1841",
+      "1854",
+      "1862",
+      "1872",
+      "1884"
+     ]
+    ]
+   }
+  },
+  "disturbance-fire-s2": {
+   "kind": "quantitative",
+   "title": "Thirty years of maps",
+   "text": "A region of 60,000 hectares (ha) of spruce forest has fire maps for 30 years. Four fires are on them.",
+   "invented": true,
+   "table": {
+    "caption": "Fires in 30 years (invented data for practice)",
+    "cols": [
+     "Fire",
+     "Area burned (ha)"
+    ],
+    "rows": [
+     [
+      "1",
+      "900"
+     ],
+     [
+      "2",
+      "4,200"
+     ],
+     [
+      "3",
+      "300"
+     ],
+     [
+      "4",
+      "2,100"
+     ]
+    ]
+   }
+  },
+  "disturbance-fire-s3": {
+   "kind": "quantitative",
+   "title": "Feet on a meadow",
+   "text": "Volunteers walk across test strips a set number of times a week for five summers. One group of strips lies on rich soil and one on poor, dry soil.",
+   "invented": true,
+   "table": {
+    "caption": "Plant species per strip (invented data for practice)",
+    "cols": [
+     "Passes per week",
+     "Species, rich soil",
+     "Species, poor soil"
+    ],
+    "rows": [
+     [
+      "0",
+      "9",
+      "16"
+     ],
+     [
+      "10",
+      "14",
+      "15"
+     ],
+     [
+      "50",
+      "19",
+      "12"
+     ],
+     [
+      "200",
+      "12",
+      "8"
+     ],
+     [
+      "800",
+      "4",
+      "4"
+     ]
+    ]
+   }
+  },
+  "disturbance-fire-s4": {
+   "kind": "quantitative",
+   "title": "Two fires, two forests",
+   "text": "Intensity is the heat that a fire front gives off, in kilowatts (kW) per meter of front. Severity is the harm to the living things.",
+   "invented": true,
+   "table": {
+    "caption": "Two fires (invented data for practice)",
+    "cols": [
+     "",
+     "Fire in a young fir stand",
+     "Fire in an old pine stand"
+    ],
+    "rows": [
+     [
+      "Intensity (kW per m)",
+      "400",
+      "1,500"
+     ],
+     [
+      "Trees per hectare before",
+      "2,000",
+      "150"
+     ],
+     [
+      "Trees per hectare one year later",
+      "240",
+      "138"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-disturbance-fire-1",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event is an ecological disturbance?",
+   "options": [
+    "A slow rise in summer temperature over a century",
+    "A windstorm that knocks down a third of a wood",
+    "The daily change from light to dark at sea",
+    "Two bird species eating the same kind of seed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A disturbance is an event with a start and an end. It removes living mass and frees resources for others.",
+    "options": [
+     "That is a gradual change of conditions, not an event that removes organisms.",
+     "Right: it kills organisms and opens space and light.",
+     "Organisms are not removed by nightfall.",
+     "That is competition."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-2",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the average interval between fires from 1812 to 1884, in years?",
+   "stimulus": "disturbance-fire-s1",
+   "why": {
+    "correct": "Eight scars enclose seven intervals. $\\frac{1884 - 1812}{7} = 10.3$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1884,
+        1812
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        72,
+        8
+       ]
+      },
+      "why": "Eight scars have seven gaps between them. Divide by 7."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        208,
+        8
+       ]
+      },
+      "why": "The question is about the years up to 1884. Leave out the time without fire."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-3",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fires had kept that pace. About how many more fires would have passed this tree from 1884 to 2020?",
+   "stimulus": "disturbance-fire-s1",
+   "why": {
+    "correct": "$\\frac{2020 - 1884}{10.3} = 13$ fires."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      136,
+      {
+       "fn": "div",
+       "args": [
+        72,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        136,
+        8
+       ]
+      },
+      "why": "Divide by the average interval, 10.3 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-4",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the long gap since 1884 make more likely in this pine forest?",
+   "stimulus": "disturbance-fire-s1",
+   "options": [
+    "Surface fires that stay low, since the trees are taller",
+    "Fewer fires in the end, since the trees have become used to them",
+    "More grass and flowers, since fires no longer burn them",
+    "A crown fire, since litter and young trees have built up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In forests that used to burn often, a long pause builds a ladder of fuel. This does not hold for all forests. Some burned rarely and fiercely long before people fought fires.",
+    "options": [
+     "Taller trees help, but the fuel below has also grown.",
+     "Trees do not turn fireproof with time.",
+     "Young trees and shade usually push the grass out.",
+     "Right: young trees carry flames from the ground into the crowns."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-5",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do researchers core many trees instead of one?",
+   "stimulus": "disturbance-fire-s1",
+   "options": [
+    "A fire can pass a tree without scarring it",
+    "A tree makes two or three rings in a normal year",
+    "A scar shows how large the area of the fire was",
+    "Old wood is too hard to read the scars in"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Combining trees gives a fuller list of fires and a rough map of each one.",
+    "options": [
+     "Right: one tree misses fires, so its interval looks too long.",
+     "Pines with a cold or dry season usually make one ring a year.",
+     "One scar shows that fire was at this tree. Many trees show how far it went.",
+     "Scars in old wood can be read and dated."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-6",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the fire rotation, in years. Write the setup, then give the number.",
+   "stimulus": "disturbance-fire-s2",
+   "why": {
+    "correct": "The four fires burned 7,500 ha, which is $\\frac{7500}{60000} = 0.125$ of the region, in 30 years. $\\frac{30}{0.125} = 240$ years."
+   },
+   "setup": {
+    "answer": "30 / ((900 + 4200 + 300 + 2100) / 60000)",
+    "mistakes": [
+     {
+      "expr": "30 * 60000 / 4",
+      "why": "That is the time between fires anywhere in the region. Use the area that burned."
+     },
+     {
+      "expr": "30 * 60000 / 4200",
+      "why": "That counts the largest fire and leaves out the other three."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30,
+       {
+        "fn": "div",
+        "args": [
+         7500,
+         60000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 2,
+     "unit": "years",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-7",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the burned area came from the largest fire?",
+   "stimulus": "disturbance-fire-s2",
+   "why": {
+    "correct": "$\\frac{4200}{7500} = 0.56$, or 56%. In many regions a few large fires do most of the burning."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4200,
+      7500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4200,
+        60000
+       ]
+      },
+      "why": "That is the share of the whole region. Divide by the burned area."
+     },
+     {
+      "value": 25,
+      "why": "One fire in four, but the fires differ in size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-8",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose each spot has the same chance of 1 in 240 to burn in any year. What is the chance that a stand goes 100 years without a fire?",
+   "stimulus": "disturbance-fire-s2",
+   "why": {
+    "correct": "The chance to escape one year is $1 - \\frac{1}{240} = 0.9958$. For 100 years in a row: $0.9958^{100} = 0.66$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          240
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        240
+       ]
+      },
+      "why": "Chances of fire do not just add up. Multiply the chances of escape."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          240
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the yearly chance of escape 100 times instead of subtracting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-9",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After one full rotation of 240 years, what has happened to the 60,000 ha?",
+   "stimulus": "disturbance-fire-s2",
+   "options": [
+    "Each hectare has burned one time",
+    "Half of the hectares have burned",
+    "Burned areas sum to 60,000 ha",
+    "Old stands have vanished from the region"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why a landscape with fires holds stands of many ages at the same time.",
+    "options": [
+     "Fires do not take turns. Some spots burn again before others burn at all.",
+     "The burned areas add up to the whole region, not to half of it.",
+     "Right: with some spots counted twice or more and some not at all.",
+     "Some stands escape by chance and grow older than 240 years."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-10",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which result fits the intermediate disturbance hypothesis?",
+   "stimulus": "disturbance-fire-s3",
+   "options": [
+    "The strips on rich soil",
+    "The strips on poor, dry soil",
+    "Both groups of strips",
+    "Neither group of strips"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The hypothesis predicts a peak in the middle.",
+    "options": [
+     "Right: the number rises from 9 to 19 and then falls to 4.",
+     "There the number falls from the start.",
+     "The highest number on poor soil is at zero passes.",
+     "On rich soil the peak is at 50 passes, in the middle."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-11",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the rich strips hold few species when no one walks on them?",
+   "stimulus": "disturbance-fire-s3",
+   "options": [
+    "Few seeds reach strips that no one walks on",
+    "The soil lacks the nutrients that most species use",
+    "Plants there live too short a time for a person to count them",
+    "A few tall species take the light from the rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Now and then a disturbance can stop the best competitors before they have pushed the others out.",
+    "options": [
+     "Seeds arrive there by wind and birds as well, and the poor strips with no walkers hold 16 species.",
+     "This is the rich soil.",
+     "Without trampling they live longer, not shorter.",
+     "Right: this is competitive exclusion. Trampling holds the tall ones back."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-12",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best reason why the peak is missing on poor soil?",
+   "stimulus": "disturbance-fire-s3",
+   "options": [
+    "Plants of poor soil recover from damage faster than others do",
+    "Exclusion is slow there, so walkers bring loss, not gain",
+    "Fewer species exist that can live on poor soil",
+    "Walkers step harder on dry ground"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Whether disturbance adds species depends on how fast strong competitors would take over.",
+    "options": [
+     "They grow slowly, so they recover more slowly.",
+     "Right: no fast, tall species is there to be held back.",
+     "With no walkers the poor strips hold the most species of that column.",
+     "Nothing in the data shows this."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-13",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report says: \"Trampling 50 times a week is good for meadows.\" What is the main problem with this?",
+   "stimulus": "disturbance-fire-s3",
+   "options": [
+    "The number of species was counted, not guessed",
+    "Five summers is too short for a plant to respond",
+    "It rests on one soil and one goal, the number of species",
+    "A meadow has no natural disturbance to compare walking with"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The data show what happened. What counts as good is a choice people make.",
+    "options": [
+     "Counting is a strength of the study.",
+     "The plants did respond.",
+     "Right: on poor soil 50 passes cost four species. Rare species or soil may matter too.",
+     "Grazing, frost and digging animals disturb meadows too."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-14",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the firs died?",
+   "stimulus": "disturbance-fire-s4",
+   "why": {
+    "correct": "$\\frac{2000 - 240}{2000} = 0.88$, or 88%. Of the pines, 8% died."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2000,
+        240
+       ]
+      },
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the share that lived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-15",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns show about intensity and severity?",
+   "stimulus": "disturbance-fire-s4",
+   "options": [
+    "The hotter fire was also the more severe one",
+    "The cooler fire was the more severe one here",
+    "Intensity and severity are two words for one thing",
+    "Severity depends on the fire and not on the trees"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Old pines have thick bark and crowns high above the flames.",
+    "options": [
+     "The pine fire was hotter and killed 8%.",
+     "Right: young firs have thin bark and low branches, so little heat kills them.",
+     "Intensity describes the fire. Severity describes its effect.",
+     "The traits of the trees made the difference here."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-16",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Managers want fewer fir seedlings under the old pines but do not want to lose the pines. Which plan fits the data best?",
+   "stimulus": "disturbance-fire-s4",
+   "options": [
+    "Put out each fire as early as they can",
+    "Wait for a dry, windy summer day and let it burn",
+    "Light low fires on cool, moist days",
+    "Cut the old pines and leave the firs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a prescribed fire. Smoke, cost and the risk of escape are weighed against the gain.",
+    "options": [
+     "The firs would grow up and carry fire into the pine crowns.",
+     "That invites a crown fire.",
+     "Right: a mild fire kills most of the thin-barked firs and few of the pines.",
+     "That is the reverse of the goal."
+    ]
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-17",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lodgepole pine forest burns. Complete the statement.",
+   "why": {
+    "correct": "This is serotiny. It does not make the tree fireproof. The parent usually dies."
+   },
+   "specific": {
+    "frame": "Many cones of this pine are sealed with ___. Heat opens them, so seeds fall ___. The pine that shed its seeds holds them for ___.",
+    "slots": {
+     "a": {
+      "label": "Seal",
+      "options": [
+       "resin",
+       "wax from bees"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tree seals its own cones."
+      }
+     },
+     "b": {
+      "label": "When",
+      "options": [
+       "after the fire, on open ground",
+       "before the fire, on shaded ground"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Closed cones keep the seeds until heat comes."
+      }
+     },
+     "c": {
+      "label": "How long",
+      "options": [
+       "years, until a fire comes",
+       "one season, as most pines do"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make them ordinary cones."
+      }
+     }
+    },
+    "model": "Many cones of this pine are sealed with resin. Heat opens them, so seeds fall after the fire, on open ground. The pine that shed its seeds holds them for years, until a fire comes."
+   }
+  },
+  {
+   "id": "eco-disturbance-fire-18",
+   "unit": "disturbance-succession",
+   "topic": "disturbance-fire",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which traits help a tree itself to live through a surface fire? Select all that apply.",
+   "options": [
+    "Thick bark",
+    "Resin-sealed cones",
+    "Dry needles kept on low branches",
+    "Lowest branches high above the ground"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Separate traits that save the plant from traits that save its offspring.",
+    "options": [
+     "Right: it keeps the living layer below the bark cool.",
+     "They save the seeds. The tree gains nothing for itself.",
+     "They carry the flames upward.",
+     "Right: the flames do not reach the crown."
+    ]
+   }
+  }
+ ]
+}
