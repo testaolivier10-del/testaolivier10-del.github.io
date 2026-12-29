@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "alloreactivity-graft-types-s1": {
+   "kind": "quantitative",
+   "title": "Skin on four mice",
+   "text": "Mice of strain K have MHC type k on both chromosomes. Mice of strain D have type d. Their offspring, called F<sub>1</sub>, have one chromosome of each and make both types. Small pieces of skin are moved, and the day of rejection is noted.",
+   "invented": true,
+   "table": {
+    "caption": "Skin grafts between mouse strains (invented data for practice)",
+    "cols": [
+     "Graft",
+     "Donor",
+     "Recipient",
+     "Rejected on day"
+    ],
+    "rows": [
+     [
+      "1",
+      "K",
+      "K",
+      "not rejected"
+     ],
+     [
+      "2",
+      "K",
+      "D",
+      "11"
+     ],
+     [
+      "3",
+      "K",
+      "F<sub>1</sub>",
+      "not rejected"
+     ],
+     [
+      "4",
+      "F<sub>1</sub>",
+      "K",
+      "12"
+     ]
+    ]
+   }
+  },
+  "alloreactivity-graft-types-s2": {
+   "kind": "quantitative",
+   "title": "Memory in a skin graft",
+   "text": "Mice of strain K get skin from strain D. Some have had an earlier graft, or have received cells or serum from a mouse of strain K that had rejected D skin before.",
+   "invented": true,
+   "table": {
+    "caption": "First and second grafts (invented data for practice)",
+    "cols": [
+     "Recipient of strain K",
+     "New graft",
+     "Rejected on day"
+    ],
+    "rows": [
+     [
+      "had no graft before",
+      "D",
+      "11"
+     ],
+     [
+      "rejected D skin a month ago",
+      "D",
+      "6"
+     ],
+     [
+      "rejected D skin a month ago",
+      "B (a third strain)",
+      "11"
+     ],
+     [
+      "received T cells from a mouse that had rejected D skin",
+      "D",
+      "6"
+     ],
+     [
+      "received serum from that mouse",
+      "D",
+      "11"
+     ],
+     [
+      "born without a thymus",
+      "D",
+      "not rejected"
+     ]
+    ]
+   }
+  },
+  "alloreactivity-graft-types-s3": {
+   "kind": "quantitative",
+   "title": "How many T cells answer?",
+   "text": "T cells of a woman are stained with a dye and mixed with three kinds of cell. After six days the lab works out what share of the T cells had answered by dividing.",
+   "invented": true,
+   "table": {
+    "caption": "T cells that divide after six days (invented data for practice)",
+    "cols": [
+     "Mixed with",
+     "T cells that answered (%)"
+    ],
+    "rows": [
+     [
+      "her own dendritic cells",
+      "0.02"
+     ],
+     [
+      "her own dendritic cells with a peptide from a virus she has not met",
+      "0.003"
+     ],
+     [
+      "dendritic cells of a stranger",
+      "4.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-alloreactivity-graft-types-1",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A person gives a kidney to an unrelated friend. What kind of graft is it?",
+   "options": [
+    "An isograft",
+    "A xenograft",
+    "An allograft",
+    "An autograft"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Allo means other. Auto means self, iso means equal, xeno means foreign.",
+    "options": [
+     "That needs two genetically identical individuals.",
+     "That crosses from one species to another.",
+     "Right: same species, different genes.",
+     "That is tissue moved within one body."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-2",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Graft 1 is accepted. What kind of graft is it?",
+   "stimulus": "alloreactivity-graft-types-s1",
+   "options": [
+    "An isograft",
+    "An allograft",
+    "A xenograft",
+    "An autograft"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Identical genes mean no foreign protein.",
+    "options": [
+     "Right: mice of one inbred strain are genetically alike.",
+     "The two mice would have to differ in their genes.",
+     "Both are mice.",
+     "The skin comes from another mouse, not from the same one."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-3",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the F<sub>1</sub> mouse accept skin from strain K?",
+   "stimulus": "alloreactivity-graft-types-s1",
+   "options": [
+    "Its T cells were made tolerant to type k in the thymus",
+    "Its T cells lost their receptors when two strains were crossed",
+    "Its skin has no MHC molecules, so nothing can be compared",
+    "Type k on the graft turns into type d within a few days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask one question: does the graft carry anything that the recipient lacks?",
+    "options": [
+     "Right: k is one of its own types, so nothing on the graft is foreign.",
+     "F<sub>1</sub> mice have a normal set of T cells.",
+     "Skin cells have MHC class I. The question is whose T cells look at the graft.",
+     "MHC types are set by the genes of the donor cell and do not change."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-4",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does strain K reject skin from the F<sub>1</sub> mouse?",
+   "stimulus": "alloreactivity-graft-types-s1",
+   "options": [
+    "The skin carries no type k, so it lacks a signal of self",
+    "The two mice belong to different species",
+    "Strain K had an earlier graft from the same donor",
+    "The skin carries type d, which strain K lacks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acceptance has a direction. F<sub>1</sub> accepts K, but K does not accept F<sub>1</sub>.",
+    "options": [
+     "It carries both k and d.",
+     "They are both mice.",
+     "These were first grafts.",
+     "Right: half of the MHC molecules are foreign, and this is enough."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-5",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two F<sub>1</sub> mice are crossed with each other. A piece of skin from each pup is put on a mouse of strain K. If only this one MHC region mattered, what share of the grafts would be accepted?",
+   "stimulus": "alloreactivity-graft-types-s1",
+   "options": [
+    "One half",
+    "Three quarters",
+    "Each of the grafts",
+    "One quarter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In real crosses more genes differ, so fewer grafts are accepted. Counting them is how the number of such genes was first estimated.",
+    "options": [
+     "Half are k/d, and these carry d as well.",
+     "Three quarters carry at least one d and are rejected.",
+     "Pups with type d are foreign to strain K.",
+     "Right: a quarter of the pups are k/k. All others carry at least one d."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-6",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that two unlinked regions of this kind mattered. What fraction of the pups from the cross F<sub>1</sub> × F<sub>1</sub> would give skin that strain K accepts?",
+   "stimulus": "alloreactivity-graft-types-s1",
+   "why": {
+    "correct": "A pup must be k/k at the first region and have two K copies at the second: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.25,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "You added the two quarters. Both conditions must be met, so multiply."
+     },
+     {
+      "value": 0.25,
+      "why": "That is for one region."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-7",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What shows that the faster rejection is specific?",
+   "stimulus": "alloreactivity-graft-types-s2",
+   "options": [
+    "A mouse without a thymus does not reject the skin",
+    "Skin from strain B is still rejected on day 11",
+    "Serum does not change the day of rejection",
+    "Skin from strain D is rejected on day 6 the second time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Speed shows memory. A third strain shows specificity.",
+    "options": [
+     "This shows that T cells are needed.",
+     "Right: memory is for D. A general state of alarm would have sped up B as well.",
+     "This tells you that T cells carry the memory for skin grafts.",
+     "This shows memory. It does not show that other grafts are treated differently."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-8",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What carries the memory for rejecting skin in this experiment?",
+   "stimulus": "alloreactivity-graft-types-s2",
+   "options": [
+    "The skin of the recipient",
+    "T cells",
+    "Red blood cells",
+    "Antibodies in the serum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antibody matters too, more for organs with large blood vessels. The next topic shows this.",
+    "options": [
+     "The skin did not change. Cells were transferred.",
+     "Right: T cells from an experienced mouse bring the day down to 6, and serum does not.",
+     "They were not tested, and they do not carry memory.",
+     "Mice that received serum rejected on day 11, as if nothing had been given."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-9",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child has rejected a kidney. A second donor with other HLA types is found. What do these data suggest?",
+   "stimulus": "alloreactivity-graft-types-s2",
+   "options": [
+    "The second kidney will be accepted without drugs",
+    "Avoid HLA types that the first kidney had",
+    "Give the child serum of the first donor",
+    "Any second kidney will fail faster than the first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Second-set rejection is aimed at what was seen before.",
+    "options": [
+     "A first meeting with foreign HLA still leads to rejection.",
+     "Right: against these types memory exists. Other types are met as new.",
+     "Serum of the donor holds no protection for the graft.",
+     "Skin of strain B was rejected no faster than a first graft."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-10",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more T cells answer to the stranger than to the viral peptide?",
+   "stimulus": "alloreactivity-graft-types-s3",
+   "why": {
+    "correct": "$\\frac{4.5}{0.003} = 1500$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4.5,
+      0.003
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.5,
+        0.003
+       ]
+      },
+      "why": "That is a difference. Divide the two shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-11",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lymph node near a new kidney holds 40 million T cells. How many would answer to the stranger's cells?",
+   "stimulus": "alloreactivity-graft-types-s3",
+   "why": {
+    "correct": "$4.0 \\times 10^7 \\times 0.045 = 1.8 \\times 10^6$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      40000000.0,
+      [
+       4.5
+      ]
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 180000000.0,
+      "why": "You multiplied by 4.5. The share is 4.5%, which is 0.045."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-12",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits best with such a large share?",
+   "stimulus": "alloreactivity-graft-types-s3",
+   "options": [
+    "Foreign dendritic cells release a toxin that makes T cells divide",
+    "Each T cell carries one receptor for each stranger",
+    "Her T cells have met this stranger before and formed memory",
+    "Foreign MHC with its many peptides was not tested in the thymus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Negative selection removes T cells that bind self MHC too strongly. It cannot test for MHC types that are not there.",
+    "options": [
+     "The answer depends on the T cell receptor and on MHC.",
+     "A T cell has one kind of receptor, and it can cross-react.",
+     "The same is seen in people who have not met foreign cells.",
+     "Right: one foreign type with thousands of peptides gives thousands of new surfaces, and many T cells fit one of them."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-13",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two routes lead to a T cell response against a transplanted heart.",
+   "why": {
+    "correct": "The direct route fades as donor dendritic cells die. The indirect route can go on as long as the graft lives."
+   },
+   "specific": {
+    "frame": "In the direct route, T cells of the recipient recognize MHC on cells of ___. In the indirect route, cells of ___ take up donor proteins and show ___ on their own MHC.",
+    "slots": {
+     "a": {
+      "label": "Whose cells",
+      "options": [
+       "the donor",
+       "the recipient",
+       "a bacterium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are used in the indirect route.",
+       "2": "Bacteria have no MHC."
+      }
+     },
+     "b": {
+      "label": "Whose cells",
+      "options": [
+       "the recipient",
+       "the donor",
+       "the blood bank"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Donor cells show their own MHC directly.",
+       "2": "No transfused cells are needed here."
+      }
+     },
+     "c": {
+      "label": "What is shown",
+      "options": [
+       "peptides of donor proteins",
+       "whole donor kidneys",
+       "peptides of a virus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "MHC holds short peptides.",
+       "2": "No virus is part of this route."
+      }
+     }
+    },
+    "model": "The donor, the recipient, peptides of donor proteins."
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-14",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman gets a kidney from her brother, and all their HLA types match. She still needs drugs against rejection. Why?",
+   "options": [
+    "Her T cells treat each organ that is moved as an infection",
+    "Other proteins that differ give foreign peptides",
+    "HLA types change after a kidney has been moved",
+    "Kidneys carry no HLA, so the match has no effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Identical twins are the exception: they share the minor antigens as well.",
+    "options": [
+     "Moving causes damage, but an isograft is accepted without lasting drugs.",
+     "Right: these are minor histocompatibility antigens. Some proteins of her brother come from his Y chromosome.",
+     "They are set by genes and stay the same.",
+     "Kidney cells carry class I, and vessels can show class II. The match helps a great deal."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-15",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of the direct route after a kidney transplant in order.",
+   "options": [
+    "Dendritic cells of the donor leave the kidney",
+    "They reach a lymph node of the recipient",
+    "T cells of the recipient bind the foreign MHC on them",
+    "These T cells divide and leave the lymph node",
+    "Effector T cells enter the kidney and attack it"
+   ],
+   "why": {
+    "correct": "It is the usual path of a T cell response. The one difference is that the dendritic cell comes from the donor."
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-16",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would usually be accepted without drugs that hold back immunity? Select all that apply.",
+   "options": [
+    "Skin moved from the thigh to the burned hand of the same man",
+    "A kidney from an identical twin",
+    "A heart valve made of living pig cells",
+    "A kidney from a sister who matches at half of the HLA genes"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Same genes, no attack.",
+    "options": [
+     "This is an autograft.",
+     "This is an isograft.",
+     "Living pig cells would be attacked. The valves used in practice are treated so that no living cells remain.",
+     "This is an allograft with foreign HLA."
+    ]
+   }
+  },
+  {
+   "id": "imm-alloreactivity-graft-types-17",
+   "unit": "transplant-immunology",
+   "topic": "alloreactivity-graft-types",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "People have antibodies against a sugar called alpha-gal before any contact with a pig organ. Why does this matter? Select all that apply.",
+   "options": [
+    "Alpha-gal is on the vessels of pig organs, so antibody binds at once",
+    "The antibodies protect the pig organ against rejection",
+    "The antibodies come from an earlier pig transplant",
+    "Human cells carry alpha-gal, so the antibodies attack the patient"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This is one of the reasons why xenografts from ordinary pigs fail within minutes or hours.",
+    "options": [
+     "Pigs for such research have the gene for the enzyme removed.",
+     "They start complement on its vessels.",
+     "They arise from contact with gut bacteria that carry similar sugars.",
+     "Humans lack the enzyme that makes it."
+    ]
+   }
+  }
+ ]
+}
