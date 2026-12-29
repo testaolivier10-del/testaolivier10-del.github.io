@@ -1,0 +1,58 @@
+<p>A student floats a few duckweed plants on a bowl of water and counts the leaflets every two days: 12, 19, 31, 47, 78 (invented data). A straight line has <i>R</i>² = 0.93. But its residuals are +6.6, −2.4, −6.4, −6.4 and +8.6. That is a bend. Plants that grow make more plants, so growth speeds up. What do you do when the pattern is real, but not a line?</p>
+
+<h2>First, name the shape</h2>
+<figure id="fig-shapes" data-fig="curved-four-shapes"><figcaption>Match the shape to a method before you touch the software.</figcaption></figure>
+<p>If you do not know the shape, let a <b>smoother</b> (many programs call it loess) draw a flexible curve through the cloud. It gives no formula, but it shows you where to look. Then think about the biology. Does <i>y</i> have a ceiling? Must it stay above 0? Does it turn around?</p>
+
+<h2>Constant factor: take the log of <i>y</i></h2>
+<p>In an <b>exponential model</b>, <i>y</i> changes by the same factor for each step of <i>x</i>. From Transforming data you know that logs turn equal factors into equal steps. So fit a line to ln(<i>y</i>):</p>
+<p>$$\ln \hat{y} = a + bx \qquad \hat{y} = e^{a} \times e^{bx}$$</p>
+<figure id="fig-duckweed" data-fig="curved-duckweed"><figcaption>On the log scale the bend is gone.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: duckweed.</b> The fit is ln(leaflets) = 2.48 + 0.232 × day. How fast does the plant grow, and what is expected on day 5?</p>
+<p><b>1. Factor for one day.</b> $e^{0.232} = 1.26$. The number grows by about 26% a day.</p>
+<p><b>2. Doubling time.</b> $\frac{\ln 2}{0.232} = \frac{0.693}{0.232} = 3.0$ days.</p>
+<p><b>3. Day 5 on the log scale.</b> $2.48 + 0.232 \times 5 = 3.64$.</p>
+<p><b>4. Go back.</b> $e^{3.64} = 38$ leaflets.</p>
+<p><b>5. Limits.</b> Do not use it for day 60. The bowl will be full long before.</p>
+</div>
+<p>If your class uses log base 10, go back with a power of 10. The predictions are the same. For the spread, the log often helps too: a funnel may turn into an even band. Note that going back from a mean of logs gives a typical value (the geometric mean), not the plain mean.</p>
+
+<h2>Power law: take the log of both</h2>
+<p>Body parts and body functions often follow a <b>power law</b>, $y = cx^b$. For body size this is called allometry. Take logs of both variables, and it becomes a line with slope <i>b</i>.</p>
+<div class="worked">
+<p><b>Worked problem: crab claws.</b> For 35 crabs, log<sub>10</sub>(claw mass) = −2.0 + 1.5 × log<sub>10</sub>(body mass), both in grams (invented data). Predict the claw of a crab of 100 g. What happens if a crab is twice as heavy?</p>
+<p><b>1. Log of the body.</b> $\log_{10} 100 = 2$.</p>
+<p><b>2. Line.</b> $-2.0 + 1.5 \times 2 = 1.0$.</p>
+<p><b>3. Go back.</b> $10^{1.0} = 10$ g.</p>
+<p><b>4. Twice the body.</b> The claw grows by $2^{1.5} = 2.8$ times. Slopes above 1 mean that the part grows faster than the whole.</p>
+</div>
+
+<h2>One hump: add a squared term</h2>
+<p>A <b>quadratic regression</b> fits $\hat{y} = a + bx + cx^2$. If <i>c</i> is negative the curve has a top, at $x = \frac{-b}{2c}$. The p-value beside the squared term tests whether there is a bend at all. It is handy for a best temperature or a best dose. Outside the data it is dangerous, because it always turns around and runs off.</p>
+
+<h2>A curve with a meaning: nonlinear regression</h2>
+<p>Some patterns cannot be made straight in a sensible way. Enzyme speed, light and photosynthesis, food offered and food eaten: each climbs and then levels off. A <b>saturation curve</b> describes this:</p>
+<p>$$\hat{y} = \frac{M x}{K + x}$$</p>
+<p><i>M</i> is the maximum that the curve approaches. <i>K</i> is the <i>x</i> at which <i>y</i> is half of <i>M</i>. In enzyme work it is the Michaelis-Menten equation.</p>
+<p><b>Nonlinear regression</b> fits such a curve directly. It still makes the sum of squared residuals as small as possible, but there is no formula for the answer. The program starts from your guess and improves it in small steps. So read starting values from the plot: where does the curve level off, and where is it at half height? If the program does not settle, try other guesses.</p>
+
+<h2>How to choose</h2>
+<table class="compare">
+<thead><tr><th>Check</th><th>Good sign</th></tr></thead>
+<tbody>
+<tr><td>Residual plot of the new fit</td><td>a flat band</td></tr>
+<tr><td>Biology</td><td>no negative counts, a limit where there is one</td></tr>
+<tr><td>Size of the model</td><td>few parameters for the number of points</td></tr>
+<tr><td>Sum of squared residuals</td><td>clearly smaller, measured on the same scale</td></tr>
+</tbody>
+</table>
+<p>A curve with as many parameters as points passes through all of them and has <i>R</i>² = 1. It is useless: it has learned the noise. And do not compare <i>R</i>² for <i>y</i> with <i>R</i>² for log <i>y</i>. They measure different variation.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping on the log scale.</b> Report leaflets, not logs of leaflets.</li>
+<li><b>Reading 0.232 as 23% a day.</b> For small slopes it is close. The exact factor is $e^{0.232} = 1.26$.</li>
+<li><b>Taking the log of 0.</b> It does not exist. Ask why there are zeros before you add a constant.</li>
+<li><b>Calling a bend "no relationship"</b> because <i>r</i> is small.</li>
+</ul>
