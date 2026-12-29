@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "hematopoiesis-s1": {
+   "kind": "quantitative",
+   "title": "A day’s work",
+   "text": "Typical numbers of new cells that an adult’s bone marrow makes each day, rounded.",
+   "source": "Typical adult values from physiology and hematology references, rounded; estimates of neutrophil life in blood vary",
+   "table": {
+    "caption": "Daily production",
+    "cols": [
+     "Cell",
+     "New cells per day",
+     "Time each lasts in the blood"
+    ],
+    "rows": [
+     [
+      "Red blood cell",
+      "2 × 10<sup>11</sup>",
+      "about 120 days"
+     ],
+     [
+      "Platelet",
+      "1 × 10<sup>11</sup>",
+      "about 10 days"
+     ],
+     [
+      "Neutrophil",
+      "1 × 10<sup>11</sup>",
+      "about 1 day or less"
+     ]
+    ]
+   }
+  },
+  "hematopoiesis-s2": {
+   "kind": "quantitative",
+   "title": "Who can rebuild the blood?",
+   "text": "Invented data. Mice receive radiation that destroys their bone marrow. Each group then gets different cells from donor mice whose cells carry a harmless genetic tag.",
+   "invented": true,
+   "table": {
+    "caption": "Survival and donor cells (invented data for practice)",
+    "cols": [
+     "Cells given",
+     "Alive at 30 days",
+     "Tagged share of neutrophils at 6 months",
+     "Tagged share of lymphocytes at 6 months"
+    ],
+    "rows": [
+     [
+      "None",
+      "0 of 10",
+      "no survivors",
+      "no survivors"
+     ],
+     [
+      "200,000 mixed marrow cells",
+      "10 of 10",
+      "94%",
+      "90%"
+     ],
+     [
+      "100 purified cells, type S",
+      "10 of 10",
+      "92%",
+      "88%"
+     ],
+     [
+      "5,000 purified cells, type P",
+      "8 of 10",
+      "0%",
+      "3%"
+     ],
+     [
+      "200,000 mature neutrophils",
+      "0 of 10",
+      "no survivors",
+      "no survivors"
+     ]
+    ]
+   }
+  },
+  "hematopoiesis-s3": {
+   "kind": "quantitative",
+   "title": "Signals in a dish",
+   "text": "Invented data. Equal numbers of progenitors grow in dishes with a basic medium plus one signal protein. After 10 days the colonies are sorted by the cells they contain.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies per dish (invented data for practice)",
+    "cols": [
+     "Signal added",
+     "Neutrophil colonies",
+     "Monocyte colonies",
+     "Red cell colonies"
+    ],
+    "rows": [
+     [
+      "None",
+      "2",
+      "1",
+      "0"
+     ],
+     [
+      "G-CSF",
+      "58",
+      "4",
+      "1"
+     ],
+     [
+      "M-CSF",
+      "5",
+      "49",
+      "0"
+     ],
+     [
+      "EPO",
+      "2",
+      "2",
+      "61"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-hematopoiesis-1",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where are most blood cells made in a healthy adult?",
+   "options": [
+    "In the bone marrow",
+    "In the liver",
+    "In the thymus",
+    "In the blood itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blood formation moves during development: yolk sac, then liver, then bone marrow.",
+    "options": [
+     "Right: mainly in the flat bones, such as the hip bones, breastbone and vertebrae.",
+     "The liver does this job before birth.",
+     "One kind of lymphocyte matures there, but its precursors come from the marrow.",
+     "Most cells in the blood are finished and no longer divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-2",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two abilities define a hematopoietic stem cell?",
+   "options": [
+    "Swallowing microbes and making antitoxin",
+    "Dividing fast and living a short life",
+    "Self-renewal and making all blood cells",
+    "Carrying oxygen and forming clots"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both abilities are needed. One without the other would not supply blood for a lifetime.",
+    "options": [
+     "Those are jobs of finished cells.",
+     "That describes progenitors better. Stem cells mostly rest.",
+     "Right: it replaces itself and can start any branch.",
+     "Red blood cells and platelets do those."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-3",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many red blood cells are made each second? You may type it as 2.3e6.",
+   "stimulus": "hematopoiesis-s1",
+   "why": {
+    "correct": "A day has 86,400 seconds, and 2 × 10<sup>11</sup> / 86,400 = 2.3 × 10<sup>6</sup>. That is over two million each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200000000000.0,
+      86400
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200000000000.0,
+        24
+       ]
+      },
+      "why": "That is the number per hour. Divide by 3,600 more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-4",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With a steady supply, the number in the blood is the daily production times the days each cell lasts. About how many red blood cells does the table predict?",
+   "stimulus": "hematopoiesis-s1",
+   "why": {
+    "correct": "2 × 10<sup>11</sup> per day × 120 days = 2.4 × 10<sup>13</sup> cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200000000000.0,
+      120
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200000000000.0,
+        120
+       ]
+      },
+      "why": "You divided. Each day’s cells pile up for 120 days, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-5",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug stops all blood formation for one week. Which count falls furthest, as a share of its normal value?",
+   "stimulus": "hematopoiesis-s1",
+   "options": [
+    "Red blood cells",
+    "Neutrophils",
+    "Platelets",
+    "The three fall by the same share"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Short-lived cells show a marrow problem first. That is why infection is an early danger.",
+    "options": [
+     "Only about 7 of 120 days’ worth would be missing, about 6%.",
+     "Right: they last a day or less in blood, so a week without new ones leaves almost none after the marrow’s reserve is gone.",
+     "About 7 of 10 days’ worth would be missing. That is a large fall, but smaller.",
+     "The share lost depends on how long each cell lasts."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-6",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose 1 × 10<sup>5</sup> cells enter this path each day and end as 1 × 10<sup>11</sup> neutrophils. How many rounds of doubling is that, if none die?",
+   "stimulus": "hematopoiesis-s1",
+   "why": {
+    "correct": "The fold increase is 10<sup>6</sup>. log(10<sup>6</sup>)/log 2 = 6/0.301 = 19.9, so about 20 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      100000.0,
+      100000000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1000000.0,
+      "why": "That is the fold increase. Ask how many doublings give a million."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of powers of ten. Divide by log 2, which is 0.301."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-7",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells behave as hematopoietic stem cells?",
+   "stimulus": "hematopoiesis-s2",
+   "options": [
+    "Mature neutrophils",
+    "Type S",
+    "Type P",
+    "Each kind of cell in mixed marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test is long-term rebuilding of all branches. Short-term rescue is not enough.",
+    "options": [
+     "None of those mice survived.",
+     "Right: only 100 cells rebuilt both branches, and the tag was still there after 6 months.",
+     "Their descendants kept mice alive for a month and then ran out.",
+     "Mixed marrow works because it contains some type S cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-8",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What are type P cells most likely to be?",
+   "stimulus": "hematopoiesis-s2",
+   "options": [
+    "Mature neutrophils from another donor",
+    "Lymphocytes that remember the donor",
+    "Stem cells damaged by the radiation",
+    "Progenitors, which divide fast but run out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mice that lived had a few stem cells of their own left, and these took over.",
+    "options": [
+     "Mature neutrophils rescued nobody.",
+     "They made neutrophils for the first weeks, or the mice would have died.",
+     "The donors were not given radiation.",
+     "Right: they fill the blood for weeks and do not renew themselves."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-9",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genetic tag for?",
+   "stimulus": "hematopoiesis-s2",
+   "options": [
+    "It makes the donor cells grow faster",
+    "It protects the mice from the radiation",
+    "It shows which cells come from the donor",
+    "It lets the cells find the bone marrow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Survival alone does not say whose cells did the work.",
+    "options": [
+     "The tag is harmless and changes nothing else.",
+     "The radiation came before the cells were given.",
+     "Right: without it, blood made by the mouse’s own surviving cells would look the same.",
+     "Cells home to the marrow with or without a tag."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-10",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the 200,000 mixed cells worked because of cells like type S, and 1 in 10,000 marrow cells is one, how many did each mouse get?",
+   "stimulus": "hematopoiesis-s2",
+   "why": {
+    "correct": "200,000 / 10,000 = 20 stem cells. That few can be enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200000,
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200000,
+        10000
+       ]
+      },
+      "why": "You multiplied. One in 10,000 means dividing by 10,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-11",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which signal mainly raises monocytes?",
+   "stimulus": "hematopoiesis-s3",
+   "options": [
+    "EPO",
+    "G-CSF",
+    "M-CSF",
+    "The basic medium alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CSF stands for colony-stimulating factor. The first letter names the cells: M for the monocyte group and G for the group that includes neutrophils.",
+    "options": [
+     "EPO raises red cell colonies.",
+     "G-CSF raises neutrophil colonies.",
+     "Right: 49 colonies, compared with 1 without a signal.",
+     "It gave 1 monocyte colony."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-12",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the colonies in the G-CSF dish are neutrophil colonies?",
+   "stimulus": "hematopoiesis-s3",
+   "why": {
+    "correct": "The dish has 58 + 4 + 1 = 63 colonies, and 58/63 = 92%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      58,
+      63
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the number of colonies. Divide by the total in that dish, 63."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-13",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient’s neutrophils stay very low after cancer treatment. Which signal could speed their return, and what does it still need?",
+   "stimulus": "hematopoiesis-s3",
+   "options": [
+    "G-CSF, and living progenitors to act on",
+    "EPO, and living red blood cells to act on",
+    "M-CSF, and mature neutrophils to act on",
+    "G-CSF, and mature neutrophils to act on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "G-CSF is used in this way in medicine. It is also used to move stem cells into the blood of donors.",
+    "options": [
+     "Right: the signal pushes progenitors to divide and mature. It cannot make cells from nothing.",
+     "EPO acts on red cell progenitors, and red blood cells do not divide.",
+     "M-CSF favors monocytes, and mature neutrophils do not divide.",
+     "Mature neutrophils do not divide, so there must be progenitors."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-14",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the stages on the way to a neutrophil in order.",
+   "options": [
+    "Hematopoietic stem cell",
+    "Progenitor that can still make several myeloid cells",
+    "Neutrophil precursor dividing in the marrow",
+    "Mature neutrophil stored in the marrow",
+    "Neutrophil in the blood"
+   ],
+   "why": {
+    "correct": "With each step the cell has fewer possible fates. The last stages no longer divide."
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-15",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells come from the lymphoid branch? Select all that apply.",
+   "options": [
+    "Neutrophils",
+    "Lymphocytes",
+    "Monocytes",
+    "Platelets"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Everything else in the blood is on the myeloid side of the classic tree.",
+    "options": [
+     "They are myeloid.",
+     "Right: the branch is named for them.",
+     "They are myeloid.",
+     "They are pieces of a large myeloid cell in the marrow."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-16",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person is born with stem cells that cannot start the lymphoid branch. What do you predict? Select all that apply.",
+   "options": [
+    "Adaptive immunity is very weak",
+    "The blood soon runs out of red cells",
+    "A transplant of healthy stem cells could help",
+    "Neutrophils are missing from the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Find the branch point that fails. Everything past it is lost, and the other branch is spared.",
+    "options": [
+     "Right: lymphocytes are its cells.",
+     "Red cells come from the myeloid branch, which works.",
+     "Right: healthy stem cells can start both branches.",
+     "Neutrophils are myeloid."
+    ]
+   }
+  },
+  {
+   "id": "imm-hematopoiesis-17",
+   "unit": "immune-overview",
+   "topic": "hematopoiesis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a stem cell transplant last for years, while a transfusion of white blood cells helps for a day or so?",
+   "options": [
+    "Transfused cells are attacked within minutes",
+    "A transplant contains far more white blood cells",
+    "Transfused cells travel to the thymus and stop",
+    "Stem cells renew themselves"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Give a finished cell and you give its remaining life. Give a stem cell and you give a source.",
+    "options": [
+     "Even well matched cells help for a short time.",
+     "Number is not the point. Few cells can be enough.",
+     "Most white blood cells do not go there.",
+     "Right: they keep making new cells, while finished ones die."
+    ]
+   }
+  }
+ ]
+}
