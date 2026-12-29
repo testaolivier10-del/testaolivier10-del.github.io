@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "fishes-vertebrate-traits-s1": {
+   "kind": "quantitative",
+   "title": "Four catches",
+   "text": "A survey ship brings up four animals. A student notes what they look like.",
+   "invented": true,
+   "table": {
+    "caption": "Notes on four animals (invented data for practice)",
+    "cols": [
+     "Catch",
+     "Jaws",
+     "Skeleton",
+     "Gills open through",
+     "Base of the front fins"
+    ],
+    "rows": [
+     [
+      "P",
+      "no",
+      "cartilage",
+      "seven round holes",
+      "no paired fins"
+     ],
+     [
+      "Q",
+      "yes",
+      "bone",
+      "one slit under a cover",
+      "thin rays only"
+     ],
+     [
+      "R",
+      "yes",
+      "cartilage",
+      "five slits",
+      "broad and stiff"
+     ],
+     [
+      "S",
+      "yes",
+      "bone",
+      "one slit under a cover",
+      "fleshy, with bones inside"
+     ]
+    ]
+   }
+  },
+  "fishes-vertebrate-traits-s2": {
+   "kind": "quantitative",
+   "title": "Fish that hover",
+   "text": "A biologist weighs four dead fish of one species from a lake and measures the volume of the body without the gas in the swim bladder. Then she measures the gas. Fresh water has a density of 1.00 g/mL. One mL of gas weighs almost nothing.",
+   "invented": true,
+   "table": {
+    "caption": "Four fish from a lake (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Mass (g)",
+     "Body without gas (mL)",
+     "Gas in the swim bladder (mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "535",
+      "500",
+      "35"
+     ],
+     [
+      "2",
+      "321",
+      "300",
+      "12"
+     ],
+     [
+      "3",
+      "214",
+      "200",
+      "20"
+     ],
+     [
+      "4",
+      "428",
+      "400",
+      "?"
+     ]
+    ]
+   }
+  },
+  "fishes-vertebrate-traits-s3": {
+   "kind": "quantitative",
+   "title": "Many or few",
+   "text": "Two fishes of the same sea are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to breed (invented data for practice)",
+    "cols": [
+     "",
+     "Codlike bony fish",
+     "Small shark"
+    ],
+    "rows": [
+     [
+      "Young per female per year",
+      "2,500,000 eggs",
+      "8 pups, born alive"
+     ],
+     [
+      "Length of the young",
+      "4 mm",
+      "25 cm"
+     ],
+     [
+      "Share alive after one year",
+      "0.0002%",
+      "75%"
+     ],
+     [
+      "Age at first breeding (years)",
+      "4",
+      "15"
+     ]
+    ]
+   }
+  },
+  "fishes-vertebrate-traits-s4": {
+   "kind": "quantitative",
+   "title": "Reading an unknown fossil",
+   "text": "A flat stone from an old lake bed holds a fish 40 cm long. The table gives what can be seen.",
+   "invented": true,
+   "table": {
+    "caption": "The fossil (invented data for practice)",
+    "cols": [
+     "Part",
+     "What the fossil shows"
+    ],
+    "rows": [
+     [
+      "Mouth",
+      "upper and lower jaw with small teeth"
+     ],
+     [
+      "Skeleton",
+      "bone"
+     ],
+     [
+      "Front fin",
+      "one large bone at the base, then two, then many small ones, with a fringe of rays"
+     ],
+     [
+      "Inside the body",
+      "the print of a sac above the gut"
+     ],
+     [
+      "Hind part",
+      "a tail fin, no legs"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fishes-vertebrate-traits-1",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is a lamprey?",
+   "stimulus": "fishes-vertebrate-traits-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask about jaws first. It is the oldest split among living vertebrates.",
+    "options": [
+     "Right: no jaws and no paired fins. The seven round gill holes fit a lamprey as well.",
+     "It has jaws and a skeleton of bone.",
+     "It has jaws and five gill slits, so it is a shark or a ray.",
+     "It has jaws, bone and fleshy fins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-2",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both P and R have a skeleton of cartilage. A student puts them together in one group. What is wrong with that?",
+   "stimulus": "fishes-vertebrate-traits-s1",
+   "options": [
+    "The openings of their gills differ in number and shape",
+    "P has a backbone, and R has none",
+    "Jaws join R with the fishes that have bone",
+    "The ancestors of R probably had some bone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trait that was already there in the common ancestor does not define a smaller group. You met this rule in Building phylogenetic trees.",
+    "options": [
+     "They do, but this alone does not say who is closer to whom.",
+     "Both have cartilages along the back. In a lamprey they are small.",
+     "Right: R shares jaws and paired fins with Q and S. Cartilage was there before these groups split, so it says little about kinship.",
+     "Even if so, the grouping would have to rest on shared new traits, such as jaws."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-3",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which catch is most closely related to a cow?",
+   "stimulus": "fishes-vertebrate-traits-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "S is a coelacanth or a lungfish. Land vertebrates sit inside its branch.",
+    "options": [
+     "Its line split off before there were jaws.",
+     "It shares bone with a cow, but its fins are thin webs on rays.",
+     "Its line split off before the bony skeleton of the others.",
+     "Right: a fleshy fin with bones inside is the kind of limb from which legs evolved."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-4",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the density of fish 1 with its gas, in g/mL?",
+   "stimulus": "fishes-vertebrate-traits-s2",
+   "why": {
+    "correct": "Total volume: $500 + 35 = 535$ mL. Density: $\\frac{535}{535} = 1.00$ g/mL, the same as the water. It hovers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      535,
+      {
+       "fn": "add",
+       "args": [
+        500,
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mL",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        535,
+        500
+       ]
+      },
+      "why": "That is the density without the gas. Add the 35 mL to the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-5",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much gas does fish 4 need in order to hover, in mL?",
+   "stimulus": "fishes-vertebrate-traits-s2",
+   "why": {
+    "correct": "To match water at 1.00 g/mL, 428 g must fill 428 mL. The body fills 400 mL, so 28 mL of gas is needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        428,
+        1
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 428,
+      "why": "That is the whole volume the fish needs. The body already fills 400 mL of it."
+     },
+     {
+      "value": 35,
+      "why": "That is the value for fish 1. Fish 4 is smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-6",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fish 2 and fish 3 stop swimming in still water. What happens?",
+   "stimulus": "fishes-vertebrate-traits-s2",
+   "options": [
+    "Both rise",
+    "Fish 2 sinks and fish 3 rises",
+    "Fish 2 rises and fish 3 sinks",
+    "Both hover"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the density of each fish with 1.00.",
+    "options": [
+     "Fish 2 is denser than water: 321 g in 312 mL.",
+     "Right: 321/312 is 1.03, and 214/220 is 0.97.",
+     "It is the other way around. Divide the mass by the total volume.",
+     "Only a density of 1.00 makes a fish hover here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-7",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fish 1 dives to a depth where the pressure is twice as high. It adds no gas. What happens to it?",
+   "stimulus": "fishes-vertebrate-traits-s2",
+   "options": [
+    "It hovers, because its mass is the same",
+    "It rises, because the gas presses harder",
+    "It rises, because deep water is much denser",
+    "It sinks, because the gas shrinks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a fish that dives has to add gas, and one that comes up has to get rid of some.",
+    "options": [
+     "The mass is the same, but the gas is squeezed into less space.",
+     "The gas shrinks until its pressure matches the water. A smaller fish of the same mass is denser.",
+     "Water hardly gets denser with depth. The change is in the gas.",
+     "Right: twice the pressure halves the gas to about 18 mL. The fish is now denser than water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-8",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many young of one bony fish are alive after one year?",
+   "stimulus": "fishes-vertebrate-traits-s3",
+   "why": {
+    "correct": "$0.0002\\% = 0.000002$, and $2{,}500{,}000 \\times 0.000002 = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2500000,
+      {
+       "fn": "div",
+       "args": [
+        0.0002,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "You used 0.0002 as if it were a fraction. It is a percent, so divide it by 100 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-9",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many young of one shark are alive after one year?",
+   "stimulus": "fishes-vertebrate-traits-s3",
+   "why": {
+    "correct": "$8 \\times 0.75 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number that die."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-10",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fishing takes many adults of both species. Why does the shark recover more slowly?",
+   "stimulus": "fishes-vertebrate-traits-s3",
+   "options": [
+    "It has fewer young alive after a year",
+    "Its young breed only after 15 years",
+    "Its pups are too large to find food",
+    "It has no bone, so it heals poorly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many sharks breed late and have few young. That is one reason why heavy fishing hits them so hard.",
+    "options": [
+     "The numbers are 6 and 5, so this is not the difference.",
+     "Right: each lost adult is replaced only after a long time.",
+     "Large young survive better, as the table shows.",
+     "Healing has nothing to do with these numbers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-11",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which group does it belong?",
+   "stimulus": "fishes-vertebrate-traits-s4",
+   "options": [
+    "Lobe-finned fish",
+    "Ray-finned fishes",
+    "Cartilaginous fishes",
+    "Jawless fishes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bone and jaws leave two groups. The fin picks one of them.",
+    "options": [
+     "Right: the bones inside the fin decide it.",
+     "Their fins are webs on rays, with no large bone reaching out into the fin.",
+     "Its skeleton is bone.",
+     "It has an upper and a lower jaw."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-12",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of your body has the same plan as its front fin?",
+   "stimulus": "fishes-vertebrate-traits-s4",
+   "options": [
+    "The ribs",
+    "The backbone",
+    "The arm",
+    "The lower jaw"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plan of our limbs is older than walking.",
+    "options": [
+     "They are curved bones around the chest, not a limb.",
+     "It is a row of repeated parts. The fin begins with a single bone.",
+     "Right: one bone in the upper arm, two in the forearm, then many in the wrist and hand.",
+     "It comes from the front of the gill region."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-13",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements follow from the fossil? Select all that apply.",
+   "stimulus": "fishes-vertebrate-traits-s4",
+   "options": [
+    "Fins with bones in the base existed in animals that lived in water",
+    "This animal is the ancestor of the land vertebrates",
+    "It used its front fins to walk on dry land",
+    "Its sac proves that it could not live from gills alone"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Keep apart what a fossil shows and what we would like it to show.",
+    "options": [
+     "Right: the animal has a tail fin and no legs, and lay in a lake bed.",
+     "Not right: one fossil shows a set of traits. It may be a side branch.",
+     "Not right: nothing here shows that. The fins could have pushed it along a lake floor.",
+     "Not right: a print shows that there was a sac, not how much the animal used it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-14",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the neural crest do in a vertebrate embryo?",
+   "options": [
+    "It turns into the backbone and the ribs of the adult",
+    "It supplies cells for the skull, nerves and pigment",
+    "It becomes the brain and the nerve cord",
+    "It makes the first blood of the embryo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A large head with good senses made active hunting possible.",
+    "options": [
+     "The backbone forms around the notochord from other cells.",
+     "Right: this gives vertebrates much of their head.",
+     "Those form from the folded sheet itself. The crest cells leave from its edge.",
+     "Blood comes from other cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-15",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trout in a dark tank turns away from a glass rod that is moved slowly beside it. With its lateral line blocked, it no longer reacts. What does the trout normally sense?",
+   "options": [
+    "The smell of the glass",
+    "The heat of the rod",
+    "The light from the rod",
+    "The movement of the water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a sense of touch at a distance. Fish in a school use it to keep their places.",
+    "options": [
+     "Smell is sensed in the nose, which was not blocked.",
+     "The lateral line does not sense heat.",
+     "The tank is dark.",
+     "Right: tiny hairs in the lateral line bend when water flows past."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-16",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is “fish” a clade? Which statements are right? Select all that apply.",
+   "options": [
+    "Yes, since fishes share fins, gills and scales",
+    "No, because land vertebrates descend from fishes and are left out",
+    "A lungfish is a closer relative of yours than of a trout",
+    "Sharks are older than trout, so they are their ancestors"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "“Fish” is a useful everyday word for a way of life. As a branch of the tree it would have to include us.",
+    "options": [
+     "Not right: shared looks do not make a clade. All descendants have to be included.",
+     "Right: the group is paraphyletic.",
+     "Right: the two of you share a more recent common ancestor.",
+     "Not right: both live today. They share an ancestor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fishes-vertebrate-traits-17",
+   "unit": "vertebrates",
+   "topic": "fishes-vertebrate-traits",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare how two fishes keep from sinking.",
+   "why": {
+    "correct": "Oil helps, but less than gas does. Most sharks still sink slowly when they stop."
+   },
+   "specific": {
+    "frame": "A perch has a gas-filled ___ and can hover. A shark has none. Its large liver holds ___, and its stiff front fins give lift while it ___.",
+    "slots": {
+     "a": {
+      "label": "Organ",
+      "options": [
+       "swim bladder",
+       "gill cover",
+       "lateral line"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It protects the gills and helps to pump water.",
+       "2": "It senses moving water."
+      }
+     },
+     "b": {
+      "label": "Stored in the liver",
+      "options": [
+       "oil",
+       "gas",
+       "bone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gas would be in a swim bladder. The liver stores something lighter than water.",
+       "2": "Bone is heavier than water, and sharks have next to none."
+      }
+     },
+     "c": {
+      "label": "What it has to do",
+      "options": [
+       "swims forward",
+       "breathes out",
+       "rests"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Air is not involved. A shark takes oxygen from water.",
+       "2": "Without movement, water does not flow over the fins and there is no lift."
+      }
+     }
+    },
+    "model": "The bony fish hovers with its swim bladder. The shark has a liver full of oil, and its fins give lift while it swims forward."
+   }
+  }
+ ]
+}
