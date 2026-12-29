@@ -1,0 +1,194 @@
+{
+ "id": "frq-gazelle-stores-heat",
+ "type": "problem",
+ "title": "A gazelle that lets itself get hot",
+ "units": [
+  "coping-environment"
+ ],
+ "topics": [
+  "thermoregulation",
+  "animal-water-salt",
+  "tolerance-acclimatization"
+ ],
+ "practices": [
+  "2",
+  "1",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways through a hot day",
+  "invented": true,
+  "text": "A gazelle of 20 kg stands in a desert without shade or drinking water. The air reaches 41 °C in the afternoon. If the animal has water, it holds its body at 38 °C by panting. If it is short of water, it lets its body warm to 42 °C during the day and cools again at night. It takes 3,500 J to warm 1 kg of body by 1 °C. Evaporating 1 g of water removes 2,400 J.",
+  "table": {
+   "caption": "Body temperature of one gazelle (invented data for practice)",
+   "cols": [
+    "Time",
+    "With water (°C)",
+    "Short of water (°C)"
+   ],
+   "rows": [
+    [
+     "6 a.m.",
+     "38.0",
+     "37.0"
+    ],
+    [
+     "noon",
+     "38.1",
+     "40.0"
+    ],
+    [
+     "4 p.m.",
+     "38.2",
+     "42.0"
+    ],
+    [
+     "midnight",
+     "38.0",
+     "38.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much heat does the thirsty gazelle store in its body between 6 a.m. and 4 p.m.? Answer in joules.",
+   "rubric": [
+    {
+     "point": "The change in temperature is 42.0 − 37.0 = 5.0 °C.",
+     "accept": [
+      "5 °C"
+     ]
+    },
+    {
+     "point": "20 × 3500 × 5.0 = 350,000 J.",
+     "accept": [
+      "3.5 × 10<sup>5</sup> J, or 350 kJ"
+     ]
+    }
+   ],
+   "sample": "The body warms by 42.0 − 37.0 = 5.0 °C. The heat stored is $20 \\times 3500 \\times 5.0 = 350{,}000$ J.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       3500,
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "askUnit": false,
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         3500,
+         5
+        ]
+       },
+       "why": "That is for 1 kg of body. The gazelle has 20 kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many grams of water would it have to evaporate to get rid of the same heat? What does storing the heat save?",
+   "rubric": [
+    {
+     "point": "350,000/2,400 = 146 g.",
+     "accept": [
+      "about 150 g"
+     ]
+    },
+    {
+     "point": "It saves this water, because the stored heat leaves at night without evaporation, to the cool air and sky.",
+     "accept": [
+      "heat is lost at night by infrared and to cooler air"
+     ]
+    }
+   ],
+   "sample": "It would take 350,000/2,400 = 146 g of water. By storing the heat, the gazelle saves about that much. At night the air and the sky are cooler than its body, so the heat flows out without any loss of water.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       350000,
+       2400
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2400,
+         350000
+        ]
+       },
+       "why": "Turn it over. Each gram removes 2,400 J, so divide the heat by 2,400."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "At 4 p.m. the air is at 41 °C. Compare the direction of heat flow between body and air in the two animals, and explain the second advantage of being warm.",
+   "rubric": [
+    {
+     "point": "Heat flows from the air into the animal at 38.2 °C, but from the animal at 42.0 °C to the air.",
+     "accept": [
+      "the cooler animal gains heat, the warmer one loses a little"
+     ]
+    },
+    {
+     "point": "The hot animal therefore has no extra heat from the air to get rid of, which saves still more water.",
+     "accept": [
+      "a smaller heat load, less panting"
+     ]
+    }
+   ],
+   "sample": "Heat flows from warm to cool. The animal at 38.2 °C takes up heat from air at 41 °C and has to pant to remove it. The animal at 42.0 °C is warmer than the air and loses a little heat to it. So it needs even less water for cooling."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Why does the gazelle not simply let its body warm to 47 °C and save more water? Use a tolerance curve in your answer.",
+   "rubric": [
+    {
+     "point": "Performance falls steeply just above the best temperature.",
+     "accept": [
+      "the curve drops sharply on the hot side"
+     ]
+    },
+    {
+     "point": "47 °C is beyond the critical thermal maximum: proteins and membranes fail, and the brain is damaged first.",
+     "accept": [
+      "the animal would lose control of its movements or die"
+     ]
+    }
+   ],
+   "sample": "A tolerance curve falls off steeply above its peak. At 42 °C the gazelle is already near its limit. At 47 °C it would be beyond its critical thermal maximum. Proteins and membranes would fail, and it would die."
+  }
+ ],
+ "points": 8
+}
