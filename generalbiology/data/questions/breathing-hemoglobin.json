@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "breathing-hemoglobin-s1": {
+   "kind": "quantitative",
+   "title": "Reading two curves",
+   "text": "The table is read from the picture. When all its binding sites are filled, the blood of this person carries 200 mL of oxygen per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Hemoglobin and oxygen (invented data for practice)",
+    "cols": [
+     "Partial pressure of oxygen (mmHg)",
+     "Sites filled at pH 7.4 (%)",
+     "Sites filled at pH 7.2 (%)"
+    ],
+    "rows": [
+     [
+      "100 (lungs)",
+      "97",
+      "95"
+     ],
+     [
+      "40 (resting tissue)",
+      "74",
+      "61"
+     ],
+     [
+      "20 (hard-working muscle)",
+      "31",
+      "19"
+     ]
+    ]
+   },
+   "figure": "breathing-hemoglobin-curve"
+  },
+  "breathing-hemoglobin-s2": {
+   "kind": "quantitative",
+   "title": "The lungs of a trumpet player",
+   "text": "A device measures the air that a player moves. After the deepest possible breath out, some air stays in the lungs. It is measured by another method.",
+   "invented": true,
+   "table": {
+    "caption": "Air volumes of one player (invented data for practice)",
+    "cols": [
+     "Volume",
+     "Liters"
+    ],
+    "rows": [
+     [
+      "A normal breath at rest",
+      "0.5"
+     ],
+     [
+      "Extra air after a normal breath in, at most",
+      "3.1"
+     ],
+     [
+      "Extra air after a normal breath out, at most",
+      "1.4"
+     ],
+     [
+      "Air that stays after the deepest breath out",
+      "1.2"
+     ]
+    ]
+   }
+  },
+  "breathing-hemoglobin-s3": {
+   "kind": "quantitative",
+   "title": "Fish without hemoglobin",
+   "text": "Icefish of the Antarctic have no hemoglobin in their blood, which carries less than a tenth of the oxygen that the blood of related red-blooded fish carries. Both live in water near 0 °C.",
+   "source": "Values from Table 2 in Sidell and O’Brien, Journal of Experimental Biology 209:1791 (2006)",
+   "table": {
+    "caption": "Cardiac output of four Antarctic fishes",
+    "cols": [
+     "Fish",
+     "Blood pumped by the heart (mL per kg per minute)"
+    ],
+    "rows": [
+     [
+      "Emerald rockcod (red blood)",
+      "17.6"
+     ],
+     [
+      "Bald notothen (red blood)",
+      "29.6"
+     ],
+     [
+      "Blackfin icefish (no hemoglobin)",
+      "77.0"
+     ],
+     [
+      "South Georgia icefish (no hemoglobin)",
+      "80.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-breathing-hemoglobin-1",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood at pH 7.4 flows from the lungs to resting tissue at 40 mmHg. How many mL of oxygen does each liter leave there?",
+   "stimulus": "breathing-hemoglobin-s1",
+   "why": {
+    "correct": "The filled sites drop from 97% to 74%, so 23% of the sites let go: $0.23 \\times 200 = 46$ mL per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          97,
+          74
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.74
+       ]
+      },
+      "why": "That is what the blood still carries afterward. Take the difference between lungs and tissue."
+     },
+     {
+      "value": 23,
+      "why": "That is the percent of sites. Take 23% of 200 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-2",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sprint, the leg muscle has 20 mmHg of oxygen and a pH of 7.2. How many mL does each liter of blood leave there? In the lungs the pH is 7.4.",
+   "stimulus": "breathing-hemoglobin-s1",
+   "why": {
+    "correct": "From 97% down to 19% is 78%: $0.78 \\times 200 = 156$ mL per liter, more than three times as much as at rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          97,
+          19
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.66
+       ]
+      },
+      "why": "You read 31% at pH 7.4. The muscle is at pH 7.2, so use 19%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.76
+       ]
+      },
+      "why": "You started from 95%. The lungs are at pH 7.4, so start from 97%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-3",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change in the table shows the Bohr shift?",
+   "stimulus": "breathing-hemoglobin-s1",
+   "options": [
+    "From 97% to 74% as oxygen falls from 100 to 40",
+    "From 74% to 61% at 40 mmHg as pH falls",
+    "From 200 mL to 46 mL per liter",
+    "From 40 to 20 mmHg as a muscle starts to work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To see the shift, hold the oxygen pressure and change the pH.",
+    "options": [
+     "That is the curve itself, at one pH.",
+     "Right: the same oxygen pressure, but more acid, and hemoglobin lets go of more.",
+     "These are the full load and the amount left at rest.",
+     "That is a change in the tissue, not in how hemoglobin binds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-4",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 5,000 m, the partial pressure of oxygen in a visitor’s lungs is about 50 mmHg. Why is the loss of oxygen in the blood smaller than you might expect?",
+   "stimulus": "breathing-hemoglobin-s1",
+   "options": [
+    "Hemoglobin makes extra oxygen when it runs low",
+    "The blood gets more acid, which fills more sites",
+    "The lungs pump oxygen into the blood",
+    "The upper part of the curve is flat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flat at the top for safe loading, steep in the middle for easy release.",
+    "options": [
+     "It binds oxygen. It does not make it.",
+     "Acid empties sites. And fast breathing makes blood less acid.",
+     "Oxygen enters by diffusion.",
+     "Right: half the pressure still fills more than 80% of the sites."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-5",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the player’s vital capacity, in liters?",
+   "stimulus": "breathing-hemoglobin-s2",
+   "why": {
+    "correct": "All the air that can be moved: $0.5 + 3.1 + 1.4 = 5.0$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.5,
+      3.1,
+      1.4
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6.2,
+      "why": "You added the air that stays behind. Vital capacity is what can be moved."
+     },
+     {
+      "value": 3.6,
+      "why": "That is the deepest breath in from the resting level. Add the extra air that can be breathed out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-6",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A note uses 0.25 L of air per second. The player starts after the deepest breath in. For how many seconds can the note last, at most?",
+   "stimulus": "breathing-hemoglobin-s2",
+   "why": {
+    "correct": "All 5.0 L can be used: $\\frac{5.0}{0.25} = 20$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.2,
+        0.25
+       ]
+      },
+      "why": "The last 1.2 L cannot be breathed out."
+     },
+     {
+      "value": 2,
+      "why": "That uses a normal breath of 0.5 L. The player started after the deepest one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-7",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would happen if the 1.2 L could be breathed out too?",
+   "stimulus": "breathing-hemoglobin-s2",
+   "options": [
+    "The alveoli would fall shut and be hard to open again",
+    "The player would have more hemoglobin",
+    "The next breath would bring in no carbon dioxide",
+    "The blood would run backward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Residual volume is useful, not wasted.",
+    "options": [
+     "Right: the air that stays keeps the sacs open and gas exchange going between breaths.",
+     "Air in the lungs does not change the amount of hemoglobin.",
+     "Air holds hardly any carbon dioxide anyway. The body’s own supplies the signal to breathe.",
+     "The heart and its valves set the direction of the blood."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-8",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much blood do the two icefish pump, on average, as the two red-blooded fish?",
+   "stimulus": "breathing-hemoglobin-s3",
+   "why": {
+    "correct": "Icefish: $\\frac{77.0 + 80.5}{2} = 78.75$. Red-blooded: $\\frac{17.6 + 29.6}{2} = 23.6$. $\\frac{78.75}{23.6} = 3.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         77.0,
+         80.5
+        ]
+       ]
+      },
+      {
+       "fn": "mean",
+       "args": [
+        [
+         17.6,
+         29.6
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        80.5,
+        17.6
+       ]
+      },
+      "why": "You compared the highest with the lowest. Take the mean of each pair."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        78.75,
+        23.6
+       ]
+      },
+      "why": "That is a difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-9",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose icefish blood carries one tenth of the oxygen. Does the larger output make up for it?",
+   "stimulus": "breathing-hemoglobin-s3",
+   "options": [
+    "Yes, the two effects cancel exactly",
+    "Yes, and icefish deliver more oxygen than the others",
+    "No, it brings about a third of the oxygen",
+    "No, it brings about 3% of the oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Oxygen delivered = blood per minute × oxygen per liter of blood.",
+    "options": [
+     "They would cancel at 10 times the output. It is about 3.3 times.",
+     "$3.3 \\times 0.1 = 0.33$, so they deliver less.",
+     "Right: $3.3 \\times 0.1 = 0.33$. The rest must come from low demand and oxygen through the skin.",
+     "You divided 0.1 by 3.3. The output works in the fish’s favor, so multiply."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-10",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why could such fish survive near 0 °C, and hardly in a warm sea?",
+   "stimulus": "breathing-hemoglobin-s3",
+   "options": [
+    "Cold water has no salt, so blood can be thin",
+    "Cold water holds more oxygen, and a cold body needs less",
+    "Hemoglobin turns solid in fish at 0 °C",
+    "Warm water would give them too much oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A loss that would be deadly elsewhere was survivable there.",
+    "options": [
+     "Seawater near 0 °C is as salty as elsewhere.",
+     "Right: supply is high and demand is low.",
+     "Their relatives in the same water have working hemoglobin.",
+     "Warm water holds less oxygen than cold water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-11",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of one quiet breath in order, beginning with the signal.",
+   "options": [
+    "Nerves tell the diaphragm to contract",
+    "The chest cavity gets larger",
+    "The pressure in the alveoli falls below that outside",
+    "Air flows into the lungs"
+   ],
+   "why": {
+    "correct": "The change in volume comes first, then the change in pressure, then the flow. Air does not push the chest open."
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-12",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Before a dive, a swimmer breathes fast and deep for a minute. This adds little oxygen to the blood and removes much carbon dioxide. Why is it dangerous?",
+   "options": [
+    "Extra oxygen poisons the brain within a minute",
+    "With little carbon dioxide, blood gets acid and burns the lungs",
+    "The urge to breathe comes too late, after oxygen has run low",
+    "The lungs stay so full that the swimmer floats up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Swimmers have fainted under water this way. The alarm depends mostly on carbon dioxide, not on oxygen.",
+    "options": [
+     "Hemoglobin was nearly full before. Hardly any oxygen is added.",
+     "Less carbon dioxide makes blood less acid.",
+     "Right: carbon dioxide gives the main signal, and it starts far too low.",
+     "The lungs are no larger than before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-13",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does most carbon dioxide travel from the muscles to the lungs?",
+   "options": [
+    "As bicarbonate in the plasma",
+    "As gas bubbles",
+    "Bound to the iron of hemoglobin",
+    "Dissolved as CO₂ in the red blood cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bicarbonate also buffers the blood, as in Acids, bases, pH and buffers.",
+    "options": [
+     "Right: about 70%, after the enzyme in red cells has done its work.",
+     "Bubbles in blood would block vessels.",
+     "Iron binds oxygen. Some carbon dioxide binds to other parts of the protein, about 23%.",
+     "About 7% stays dissolved as CO₂."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-14",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mouse breathes air with extra carbon dioxide. What do you expect in the first minutes? Select all that apply.",
+   "options": [
+    "The pH of its blood rises",
+    "It breathes faster and deeper",
+    "It stops breathing until the carbon dioxide has gone",
+    "Its hemoglobin lets go of oxygen more easily"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "More CO₂, more H⁺, lower pH, faster breathing: a negative feedback loop.",
+    "options": [
+     "Not right: more carbon dioxide means more carbonic acid, so pH falls.",
+     "Right: the brain responds to the fall in pH.",
+     "Not right: that would make things worse.",
+     "Right: this is the Bohr shift."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-15",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Carbon monoxide binds to the iron of hemoglobin about 200 times as tightly as oxygen does. Which statement follows? Select all that apply.",
+   "options": [
+    "Breathing it in small amounts is harmless",
+    "It makes breathing impossible, since it closes the windpipe",
+    "It keeps oxygen from sites it would have used",
+    "It is removed as soon as one breathes in"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It has no smell and no color, which is why homes have alarms for it.",
+    "options": [
+     "Not right: even a small share in the air fills many sites.",
+     "Not right: the chest still moves air.",
+     "Right: it acts like a competitor for the same place.",
+     "Not right: it holds on for hours."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-16",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 30 mmHg, an unborn calf’s hemoglobin is 80% full and its mother’s is 55% full. Their capillaries lie side by side. What follows?",
+   "options": [
+    "Oxygen moves from the calf to the mother",
+    "The calf needs less oxygen than its mother",
+    "Both bloods end up with the same share of filled sites",
+    "Oxygen that the mother’s blood lets go is bound by the calf’s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A curve that lies further to the left takes oxygen from one that lies to the right.",
+    "options": [
+     "The calf’s hemoglobin holds oxygen more tightly, so it gains, not loses.",
+     "The numbers show binding, not need.",
+     "At the same pressure, the calf’s sites are fuller.",
+     "Right: at the same pressure, the calf’s hemoglobin fills while hers empties."
+    ]
+   }
+  },
+  {
+   "id": "gbi-breathing-hemoglobin-17",
+   "unit": "circulation-gas-exchange",
+   "topic": "breathing-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person at rest takes 14 breaths of 0.5 L per minute. How many liters of air is that per hour?",
+   "why": {
+    "correct": "$14 \\times 0.5 = 7$ L per minute, and $7 \\times 60 = 420$ L per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        14,
+        0.5
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "L/h",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is per minute. Multiply by 60."
+     }
+    ]
+   }
+  }
+ ]
+}
