@@ -1,0 +1,787 @@
+{
+ "stimuli": {
+  "nephron-processes-s1": {
+   "kind": "quantitative",
+   "title": "Four solutes in one minute",
+   "text": "A lab follows four solutes, called P, Q, R and T, through the kidneys of one person for one minute. Two cells are still empty.",
+   "invented": true,
+   "table": {
+    "caption": "What happens to four solutes (invented data for practice)",
+    "cols": [
+     "Solute",
+     "Filtered (mg)",
+     "Reabsorbed (mg)",
+     "Secreted (mg)",
+     "In the urine (mg)"
+    ],
+    "rows": [
+     [
+      "P",
+      "60",
+      "60",
+      "0",
+      "0"
+     ],
+     [
+      "Q",
+      "40",
+      "0",
+      "0",
+      "40"
+     ],
+     [
+      "R",
+      "25",
+      "5",
+      "70",
+      "?"
+     ],
+     [
+      "T",
+      "80",
+      "?",
+      "0",
+      "28"
+     ]
+    ]
+   }
+  },
+  "nephron-processes-s2": {
+   "kind": "quantitative",
+   "title": "One person's day",
+   "text": "Amounts for a healthy adult over 24 hours. The numbers are typical in size.",
+   "invented": true,
+   "table": {
+    "caption": "A day of filtering (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Filtered",
+     "In the urine"
+    ],
+    "rows": [
+     [
+      "Water",
+      "162 L",
+      "1.9 L"
+     ],
+     [
+      "Sodium",
+      "22,700 mmol",
+      "170 mmol"
+     ],
+     [
+      "Potassium",
+      "680 mmol",
+      "85 mmol"
+     ],
+     [
+      "Urea",
+      "810 mmol",
+      "430 mmol"
+     ]
+    ]
+   }
+  },
+  "nephron-processes-s3": {
+   "kind": "quantitative",
+   "title": "Sampling along one nephron",
+   "text": "A very fine glass pipette takes fluid from four places along a nephron. The amounts flowing past are given as a percent of the amount filtered.",
+   "invented": true,
+   "table": {
+    "caption": "Amount passing each place, percent of filtered (invented data for practice)",
+    "cols": [
+     "Place",
+     "Water",
+     "Solute K",
+     "Solute L",
+     "Solute N"
+    ],
+    "rows": [
+     [
+      "Bowman's space",
+      "100",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "End of the proximal tubule",
+      "33",
+      "100",
+      "0",
+      "160"
+     ],
+     [
+      "Start of the distal tubule",
+      "20",
+      "100",
+      "0",
+      "160"
+     ],
+     [
+      "End of the collecting duct",
+      "1",
+      "100",
+      "0",
+      "160"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-nephron-processes-1",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates secretion from filtration, when both bring a solute from blood into the tubule?",
+   "options": [
+    "Secretion brings in plasma, and filtration brings in one solute",
+    "Secretion happens along the tubule, across its cells",
+    "Secretion happens before the blood reaches the glomerulus",
+    "Secretion takes solutes out of the tubule and into urine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Filtration is bulk flow at the glomerulus. Secretion is transport, solute by solute, later on.",
+    "options": [
+     "It is the other way around. Filtration is a flow of nearly protein-free plasma.",
+     "Right: chosen solutes cross from the capillaries around the tubule. Filtration happens once, at the start, and is driven by pressure.",
+     "The capillaries around the tubules come after the glomerulus.",
+     "What is in the tubule at the end is urine. No step carries it there."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-2",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "order",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put these in the order in which a filtered water molecule that ends up in urine meets them.",
+   "options": [
+    "Bowman's space",
+    "Proximal tubule",
+    "Descending limb of the loop of Henle",
+    "Ascending limb of the loop of Henle",
+    "Distal tubule",
+    "Collecting duct"
+   ],
+   "why": {
+    "correct": "The fluid starts in Bowman's space, runs through the coiled proximal tubule, dips into the medulla and back in the loop of Henle, and passes the distal tubule to the collecting duct."
+   }
+  },
+  {
+   "id": "hph-nephron-processes-3",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many mg of R appear in the urine?",
+   "stimulus": "nephron-processes-s1",
+   "why": {
+    "correct": "Excreted = filtered − reabsorbed + secreted = 25 − 5 + 70 = 90 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        25,
+        5
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That leaves out secretion, which adds 70 mg."
+     },
+     {
+      "value": 100,
+      "why": "Reabsorption takes solute out of the tubule, so subtract the 5 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-4",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered T was reabsorbed?",
+   "stimulus": "nephron-processes-s1",
+   "why": {
+    "correct": "80 − 28 = 52 mg went back, and 52/80 = 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        28
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "That is the amount in mg. Divide it by the 80 mg filtered."
+     },
+     {
+      "value": 35,
+      "why": "That is the share that was excreted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-5",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug stops the secretion of R and changes nothing else. What happens to R in the urine?",
+   "stimulus": "nephron-processes-s1",
+   "options": [
+    "It falls to zero, because R gets in by secretion",
+    "It stays at 90 mg, because filtration makes up for what is lost",
+    "It falls to 20 mg, because just filtration is left",
+    "It falls to 70 mg, the amount that was secreted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block one term of the sum and work out the rest.",
+    "options": [
+     "25 mg still arrive by filtration.",
+     "Filtration does not know about the block. It stays at 25 mg.",
+     "Right: 25 − 5 + 0 = 20 mg.",
+     "The secreted 70 mg are what is lost."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-6",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "P and Q have both been filtered. Which reading of their urine amounts is right?",
+   "stimulus": "nephron-processes-s1",
+   "options": [
+    "P was not filtered, because it is not in the urine",
+    "P is broken down by the kidney and Q is not",
+    "Q was taken back and then secreted again",
+    "P was all taken back, and Q was left alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Zero in the urine can hide a lot of traffic.",
+    "options": [
+     "The table shows that 60 mg were filtered.",
+     "Nothing in the table shows breakdown. All 60 mg went back to the blood.",
+     "Both columns are zero for Q.",
+     "Right: all of P returns to the blood, and all of Q goes out."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-7",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the filtered water was reabsorbed? Give one decimal.",
+   "stimulus": "nephron-processes-s2",
+   "why": {
+    "correct": "162 − 1.9 = 160.1 L went back, and 160.1/162 = 98.8%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        162,
+        1.9
+       ]
+      },
+      162
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.9,
+        162
+       ]
+      },
+      "why": "That is the share that left as urine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-8",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered urea leaves in the urine? Write the setup, then the number.",
+   "stimulus": "nephron-processes-s2",
+   "why": {
+    "correct": "430/810 = 0.53, so 53% of the filtered urea is excreted. The rest slips back into the blood."
+   },
+   "setup": {
+    "answer": "430/810 * 100",
+    "mistakes": [
+     {
+      "expr": "810/430 * 100",
+      "why": "That is upside down. The part goes over the whole."
+     },
+     {
+      "expr": "(810 - 430)/810 * 100",
+      "why": "That is the share that went back into the blood."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       430,
+       810
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "hph-nephron-processes-9",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The tubule reabsorbs 99.25% of the filtered sodium. If that fell to 98.25% with the same filtration, how many mmol of sodium would be in the urine each day?",
+   "stimulus": "nephron-processes-s2",
+   "why": {
+    "correct": "1.75% of 22,700 is 397 mmol, more than twice the 170 mmol of before. A one-point change in reabsorption is a huge change in urine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      22700,
+      0.0175
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        170,
+        0.99
+       ]
+      },
+      "why": "The 1% is taken from the filtered amount, not from the urine."
+     },
+     {
+      "value": 227,
+      "why": "That is the extra sodium. Add the 170 mmol that was there already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-10",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The kidney filters 162 L and takes nearly all of it back. What does this buy the body?",
+   "stimulus": "nephron-processes-s2",
+   "options": [
+    "Any small waste is cleared without its own carrier",
+    "It saves energy, because taking fluid back costs nothing",
+    "It cleans proteins out of the plasma each day",
+    "It gives the body fresh water that it did not drink"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Filter everything, keep what you need: a strange or new waste needs no special machinery.",
+    "options": [
+     "Right: whatever is small enough is swept into the tubule. The body then takes back what it wants, and the rest leaves.",
+     "Taking back that much sodium costs a lot of ATP. The kidneys use much more oxygen than their size suggests.",
+     "Proteins are mostly held back at the filter.",
+     "The water that is taken back was in the body before."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-11",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the numbers show about solute N?",
+   "stimulus": "nephron-processes-s3",
+   "options": [
+    "It is reabsorbed along the proximal tubule",
+    "It is secreted into the proximal tubule",
+    "It is secreted into the collecting duct",
+    "It is more concentrated because water has left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An amount above 100% of the filtered amount can only come from secretion.",
+    "options": [
+     "Reabsorption would bring the number below 100.",
+     "Right: more passes the end of the proximal tubule than was filtered, so 60% was added there.",
+     "The number stays at 160 after the proximal tubule.",
+     "These are amounts, not concentrations. Water leaving does not change an amount."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-12",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what factor is K more concentrated at the end of the proximal tubule than in Bowman's space?",
+   "stimulus": "nephron-processes-s3",
+   "why": {
+    "correct": "All of K is still there in 33% of the water: 100/33 = 3.0 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      33
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The amount is the same, but it is now in a third of the water."
+     },
+     {
+      "value": 0.33,
+      "why": "With less water the concentration rises. Divide the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-13",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered water is reabsorbed between the end of the proximal tubule and the start of the distal tubule?",
+   "stimulus": "nephron-processes-s3",
+   "why": {
+    "correct": "33 − 20 = 13% of the filtered water leaves in the loop of Henle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      33,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        33
+       ]
+      },
+      "why": "That is the share of what reached the loop. The question asks for a share of what was filtered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-14",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which everyday substance behaves most like solute L in a healthy person?",
+   "stimulus": "nephron-processes-s3",
+   "options": [
+    "Urea, a waste made by the liver",
+    "Sodium, the main ion of plasma",
+    "Glucose, the sugar in plasma",
+    "Albumin, the main plasma protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Useful small molecules are taken back in the first tubule segment.",
+    "options": [
+     "About half of the filtered urea ends up in the urine.",
+     "Some sodium is left in the urine each day.",
+     "Right: it is filtered and then taken back early, so almost none is left.",
+     "Hardly any albumin gets through the filter in the first place."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-15",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of blood through a kidney.",
+   "why": {
+    "correct": "Two capillary beds in a row, with an arteriole between them."
+   },
+   "specific": {
+    "frame": "Blood enters the ___ first, at a pressure that is ___ than in most capillaries. It leaves by an arteriole and then flows through the ___ around the tubules.",
+    "slots": {
+     "a": {
+      "label": "First bed",
+      "options": [
+       "glomerulus",
+       "peritubular capillaries",
+       "collecting duct"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These come second, after the glomerulus.",
+       "2": "That carries tubule fluid, not blood."
+      }
+     },
+     "b": {
+      "label": "Pressure",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high pressure is what drives filtration here."
+      }
+     },
+     "c": {
+      "label": "Second bed",
+      "options": [
+       "peritubular capillaries",
+       "glomerulus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first bed."
+      }
+     }
+    },
+    "model": "Blood enters the glomerulus first, at a pressure that is higher than in most capillaries. It leaves by an arteriole and then flows through the peritubular capillaries around the tubules."
+   }
+  },
+  {
+   "id": "hph-nephron-processes-16",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has 3.1 L of plasma, and the kidneys filter 124 mL each minute. How many times a day is a volume equal to all the plasma filtered?",
+   "why": {
+    "correct": "0.124 L/min × 1440 min = 178.6 L a day. Divided by 3.1 L that is 57.6 times, or about once every 25 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.124,
+        1440
+       ]
+      },
+      3.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.124,
+        1440
+       ]
+      },
+      "why": "That is the number of liters a day. Divide by the plasma volume."
+     },
+     {
+      "value": 25,
+      "why": "That is the number of minutes for one round. Count how many rounds fit into 1440 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-17",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A test finds a plasma protein in the urine in a clear amount. Which explanation fits best?",
+   "options": [
+    "The filter lets through proteins that it usually holds back",
+    "The tubule has stopped secreting proteins",
+    "The person drank too little water that day",
+    "The capillaries around the tubules take up too much fluid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protein in urine points to the filter first.",
+    "options": [
+     "Right: the wall of the glomerulus keeps nearly all plasma proteins in the blood.",
+     "Healthy tubules hardly secrete plasma proteins.",
+     "That makes the urine concentrated. It does not open the filter.",
+     "Fluid moving into the blood does not put protein into the tubule."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-18",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the four processes are right? Select all that apply.",
+   "options": [
+    "A solute can be filtered, reabsorbed and secreted in the same nephron",
+    "Everything that is filtered is excreted",
+    "Reabsorbed solutes go straight back into the glomerulus",
+    "Excretion is what is left after the other three"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Filter, take back, add. What remains is excreted.",
+    "options": [
+     "Right: potassium and uric acid are examples.",
+     "Not right: most of the water, salt and glucose goes back.",
+     "Not right: they enter the capillaries around the tubules.",
+     "Right: it is the result of the sum and not a transport step."
+    ]
+   }
+  },
+  {
+   "id": "hph-nephron-processes-19",
+   "unit": "kidney-physiology",
+   "topic": "nephron-processes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The amount of a solute in the urine is smaller than the amount filtered. What must be true? Select all that apply.",
+   "options": [
+    "The tubule does not secrete the solute",
+    "The solute is too large to be filtered freely",
+    "More of it was reabsorbed than was secreted",
+    "The solute is one that the body needs"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The difference between filtered and excreted gives net transport only.",
+    "options": [
+     "Not certain: some may be secreted, as long as more is reabsorbed.",
+     "Not right: a filtered amount was measured, and it is larger than the excreted one.",
+     "Right: the net traffic is out of the tubule.",
+     "Not certain: urea is a waste, and about half goes back."
+    ]
+   }
+  }
+ ]
+}
