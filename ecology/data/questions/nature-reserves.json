@@ -1,0 +1,772 @@
+{
+ "stimuli": {
+  "nature-reserves-s1": {
+   "kind": "quantitative",
+   "title": "Choosing two sites",
+   "text": "A land trust has mapped eight rare species at four sites. A dot marks a species that is present.",
+   "invented": true,
+   "table": {
+    "caption": "Rare species at four sites (invented data for practice)",
+    "cols": [
+     "Species",
+     "Oak Hill",
+     "Long Fen",
+     "Sand Spit",
+     "North Dune"
+    ],
+    "rows": [
+     [
+      "Mole skink",
+      "•",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Marsh orchid",
+      "•",
+      "•",
+      "",
+      ""
+     ],
+     [
+      "Reed frog",
+      "•",
+      "•",
+      "",
+      ""
+     ],
+     [
+      "Heath moth",
+      "•",
+      "•",
+      "",
+      ""
+     ],
+     [
+      "Stone crayfish",
+      "•",
+      "•",
+      "",
+      ""
+     ],
+     [
+      "Sand bee",
+      "",
+      "",
+      "•",
+      "•"
+     ],
+     [
+      "Salt aster",
+      "",
+      "",
+      "•",
+      ""
+     ],
+     [
+      "Dune lizard",
+      "",
+      "",
+      "•",
+      "•"
+     ],
+     [
+      "<b>Price (million dollars)</b>",
+      "4",
+      "2",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  },
+  "nature-reserves-s2": {
+   "kind": "quantitative",
+   "title": "One large wood or five small ones",
+   "text": "Birds were counted in one wood of 1,000 ha and in five woods of 200 ha. All lie in the same farmland.",
+   "invented": true,
+   "table": {
+    "caption": "Birds in two sets of woods (invented data for practice)",
+    "cols": [
+     "",
+     "One wood of 1,000 ha",
+     "Five woods of 200 ha together"
+    ],
+    "rows": [
+     [
+      "Bird species in total",
+      "62",
+      "71"
+     ],
+     [
+      "Average per wood",
+      "62",
+      "38"
+     ],
+     [
+      "Species that avoid edges",
+      "14",
+      "2"
+     ],
+     [
+      "Species common in farms and gardens",
+      "12",
+      "35"
+     ]
+    ]
+   }
+  },
+  "nature-reserves-s3": {
+   "kind": "quantitative",
+   "title": "How many fit in the park?",
+   "text": "A park covers 5,000 km². The table gives usual densities of adults in good habitat.",
+   "invented": true,
+   "table": {
+    "caption": "Densities in the region (invented data for practice)",
+    "cols": [
+     "Species",
+     "Adults per 100 km²"
+    ],
+    "rows": [
+     [
+      "Antelope",
+      "400"
+     ],
+     [
+      "Leopard",
+      "5"
+     ],
+     [
+      "Wild dog",
+      "2"
+     ]
+    ]
+   }
+  },
+  "nature-reserves-s4": {
+   "kind": "quantitative",
+   "title": "Thirty percent by 2030",
+   "text": "In 2022 nearly all countries agreed to aim for 30% of land and 30% of sea in protected or similar areas by 2030. On 1 April 2026 the count for the ocean passed 10%.",
+   "source": "IUCN and UNEP-WCMC press release, 1 April 2026",
+   "table": {
+    "caption": "Protection of the ocean",
+    "cols": [
+     "Ocean",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Protected in 2024",
+      "8.6%"
+     ],
+     [
+      "Protected in April 2026",
+      "10.01%"
+     ],
+     [
+      "In protected areas whose management has been assessed and reported",
+      "1.3%"
+     ],
+     [
+      "Goal for 2030",
+      "30%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-nature-reserves-1",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the SLOSS debate ask?",
+   "options": [
+    "Whether slow loss of habitat is worse than sudden loss",
+    "Whether one large or several small reserves of equal total area are better",
+    "Whether species are lost sooner in the sea or on land and in lakes",
+    "Whether reserves should be strict or allow some careful use by people nearby"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total area is the same in both plans. That is what makes the question interesting.",
+    "options": [
+     "The letters stand for sizes and numbers of reserves.",
+     "Right: Single Large Or Several Small.",
+     "Reserves can be on land or in the sea. The debate is about their layout.",
+     "That is a question about zones and rules, not about size."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-2",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "The trust first thinks of buying the two sites with the most species. How many of the eight species would these two sites hold together?",
+   "stimulus": "nature-reserves-s1",
+   "why": {
+    "correct": "Oak Hill has 5 and Long Fen has 4. All 4 of the fen are on Oak Hill as well, so the pair holds 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "You added 5 and 4. Four species are at both sites, so count them once."
+     },
+     {
+      "value": 8,
+      "why": "No species of the sand sites is at Oak Hill or Long Fen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-3",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Money is no limit. Which pair protects the most species?",
+   "stimulus": "nature-reserves-s1",
+   "options": [
+    "Oak Hill with Long Fen",
+    "Oak Hill with North Dune",
+    "Oak Hill with Sand Spit",
+    "Long Fen with Sand Spit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick a site for what it adds to the others. That is complementarity.",
+    "options": [
+     "They share four species, so the pair holds 5.",
+     "This pair holds 7. The salt aster is missing.",
+     "Right: 5 + 3 with no overlap makes all 8.",
+     "This pair holds 7. The mole skink is missing."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-4",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The trust has 5 million dollars. Which purchase protects the most species?",
+   "stimulus": "nature-reserves-s1",
+   "options": [
+    "Oak Hill alone",
+    "Sand Spit with North Dune",
+    "Long Fen with North Dune",
+    "Long Fen with Sand Spit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With a budget, the richest site need not be in the best set.",
+    "options": [
+     "It costs 4 million and holds 5 species. A pair of cheaper sites does better.",
+     "It costs 5 million and holds 3 species.",
+     "It costs 4 million and holds 6 species.",
+     "Right: 5 million for 7 species. Just the mole skink is left out."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-5",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which species is there no second choice, so that its one site must be bought if it is to be protected? Select all that apply.",
+   "stimulus": "nature-reserves-s1",
+   "options": [
+    "Mole skink",
+    "Marsh orchid",
+    "Dune lizard",
+    "Salt aster"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Planners call such sites irreplaceable.",
+    "options": [
+     "Right: it lives on Oak Hill alone.",
+     "It is at two sites.",
+     "It is at two sites.",
+     "Right: it lives on Sand Spit alone."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-6",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many species in the five small woods are neither edge avoiders nor farm and garden birds?",
+   "stimulus": "nature-reserves-s2",
+   "why": {
+    "correct": "71 − 2 − 35 = 34 species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      71,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        62,
+        26
+       ]
+      },
+      "why": "That is the large wood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-7",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A report says: \"The small woods hold more species, so they protect birds better.\" What is the best reply?",
+   "stimulus": "nature-reserves-s2",
+   "options": [
+    "The extra species are mostly birds that need no reserve",
+    "The small woods hold more because their area is larger in total",
+    "The count is probably wrong, since large areas hold more species",
+    "The large wood is better, since it has a higher average per wood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask which species a reserve holds, not just how many.",
+    "options": [
+     "Right: 35 of the 71 are common in gardens. Of the edge avoiders the small woods hold 2, against 14.",
+     "The total area is the same, 1,000 ha.",
+     "One large wood does beat one small wood. Several small ones can still add up to more.",
+     "An average over one wood says nothing about protection."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-8",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The region has just had a disease that kills oaks and jumps slowly from wood to wood. Which advantage do the five small woods have?",
+   "stimulus": "nature-reserves-s2",
+   "options": [
+    "They have less edge for the disease to enter",
+    "Some of them may escape the disease",
+    "They hold larger populations of each bird",
+    "They have more species that avoid edges"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both plans have strengths. Large areas hold large populations, and several areas spread the risk.",
+    "options": [
+     "Five small woods have more edge in total.",
+     "Right: separate sites spread the risk. The one large wood could be hit as a whole.",
+     "Each small wood holds a smaller population.",
+     "They have 2 of them, the large wood has 14."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-9",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many adult wild dogs can the park hold?",
+   "stimulus": "nature-reserves-s3",
+   "why": {
+    "correct": "5,000 km² is 50 blocks of 100 km², so $50 \\times 2 = 100$ wild dogs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        5000,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dogs",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        5000
+       ]
+      },
+      "why": "The density is per 100 km². Divide the area by 100 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-10",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large would the park have to be for 500 wild dogs, in km²?",
+   "stimulus": "nature-reserves-s3",
+   "why": {
+    "correct": "$\\frac{500}{2} \\times 100 = 25{,}000$ km², five times the park."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        500,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km^2",
+    "askUnit": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        2
+       ]
+      },
+      "why": "That is the number of blocks of 100 km²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-11",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "No land is left to make the park larger. Which plan is most likely to help the wild dogs?",
+   "stimulus": "nature-reserves-s3",
+   "options": [
+    "Feed the antelope so that their number doubles",
+    "Fence the park so that no dog can leave it",
+    "Link it to other parks so that dogs can move between them",
+    "Raise the entry fee and use it for more visitor roads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For wide-ranging animals the network matters more than any one park.",
+    "options": [
+     "The dogs are thinly spread by nature. Prey is not shown to be short.",
+     "That keeps them safe from roads, and also cuts off 100 dogs from all others.",
+     "Right: several parks can hold one large population together.",
+     "Roads cost the dogs lives."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-12",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take 10% in 2026 and four years to go. By how many percentage points per year must the share grow to reach the goal?",
+   "stimulus": "nature-reserves-s4",
+   "why": {
+    "correct": "$\\frac{30 - 10}{4} = 5$ points per year. From 2024 to 2026 it grew by about 0.7 points per year, so the pace would have to be about seven times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        10
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "Subtract the 10% that is there already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-13",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the table give the 1.3% as well?",
+   "stimulus": "nature-reserves-s4",
+   "options": [
+    "It shows how much of the ocean has fish in it",
+    "It shows how much was added in the last year",
+    "It shows how much of the goal is already met",
+    "A line on a map does not show that a place is cared for"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count area, and then ask what happens inside it.",
+    "options": [
+     "Nothing in the table is about where fish live.",
+     "The growth from 2024 to 2026 was about 1.4 points.",
+     "Of the goal of 30%, a third is met on paper.",
+     "Right: a reserve with no staff, rules or checks is called a paper park."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-14",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country reaches 30% by protecting ice, high rock and desert that nobody wants. What has gone wrong?",
+   "stimulus": "nature-reserves-s4",
+   "options": [
+    "The share of land is still too small to count",
+    "The habitats in danger are left out",
+    "Cold and dry places have no species of their own",
+    "Such places are too remote to be protected by law"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gap analysis would show it: which habitats have hardly any protection?",
+    "options": [
+     "It has met the number.",
+     "Right: farms and towns take the fertile lowlands, and their species need protection most.",
+     "They do, but few of them are threatened by farming or building.",
+     "They can, and quite easily. That is why they were chosen."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-15",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A no-take marine reserve is set up on a reef where snapper were heavily fished. Which changes are likely inside it in 20 years? Select all that apply.",
+   "options": [
+    "Snapper are larger on average",
+    "More eggs are laid per hectare of reef",
+    "The water is as cool as before the climate warmed",
+    "Prey of the snapper are more common than before"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Reserves deal with some threats and not with others.",
+    "options": [
+     "Right: they live longer when nobody catches them.",
+     "Right: there are more snapper, and large females lay far more eggs.",
+     "A reserve stops fishing. It does not stop warm water.",
+     "More and larger snapper eat more of them."
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-16",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reef of 100 km² gives a catch of 2.0 tonnes per km² each year. Then 20 km² are closed to fishing. By what percent must the catch per km² rise on the open part to give the old total again?",
+   "why": {
+    "correct": "The old total was 200 tonnes. The open 80 km² must give $\\frac{200}{80} = 2.5$ tonnes per km², and $2.5/2.0 = 1.25$, a rise of 25%. Fish and larvae that leave the reserve can bring this about, but not at once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            80,
+            2
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Twenty percent of the reef is closed, but the rest starts from a smaller area. Compare 2.5 with 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nature-reserves-17",
+   "unit": "conservation-ecology",
+   "topic": "nature-reserves",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the plan for a mountain reserve in a warming climate.",
+   "why": {
+    "correct": "A reserve is fixed. Climates move."
+   },
+   "specific": {
+    "frame": "Species are expected to move ___. A reserve that reaches from the valley to the ridge is ___ than one of equal size on the valley floor. Corridors should lead toward ___ places.",
+    "slots": {
+     "a": {
+      "label": "They move",
+      "options": [
+       "uphill",
+       "downhill"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lower slopes are warmer."
+      }
+     },
+     "b": {
+      "label": "The tall reserve is",
+      "options": [
+       "better",
+       "worse"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It lets species shift and still be protected."
+      }
+     },
+     "c": {
+      "label": "Toward",
+      "options": [
+       "cooler",
+       "warmer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Species follow the conditions they are suited to."
+      }
+     }
+    },
+    "model": "Species are expected to move uphill. A reserve that reaches from the valley to the ridge is better than one of equal size on the valley floor. Corridors should lead toward cooler places."
+   }
+  }
+ ]
+}
