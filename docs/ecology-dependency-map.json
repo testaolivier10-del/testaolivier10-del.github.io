@@ -1789,6 +1789,8 @@
    "photosynthesis",
    "respiration",
    "evolution",
+   "adaptation",
+   "natural selection",
    "atom",
    "molecule",
    "ion",
@@ -2277,6 +2279,154 @@
    ]
   },
   {
+   "id": "adiabatic-cooling",
+   "term": "adiabatic cooling",
+   "aliases": [
+    "adiabatic"
+   ],
+   "taughtIn": "global-winds",
+   "dependsOn": []
+  },
+  {
+   "id": "relative-humidity",
+   "term": "relative humidity",
+   "aliases": [],
+   "taughtIn": "global-winds",
+   "dependsOn": []
+  },
+  {
+   "id": "hadley-cell",
+   "term": "Hadley cell",
+   "aliases": [],
+   "taughtIn": "global-winds",
+   "dependsOn": [
+    "adiabatic-cooling"
+   ]
+  },
+  {
+   "id": "itcz",
+   "term": "intertropical convergence zone",
+   "aliases": [
+    "ITCZ"
+   ],
+   "taughtIn": "global-winds",
+   "dependsOn": [
+    "hadley-cell"
+   ]
+  },
+  {
+   "id": "coriolis-effect",
+   "term": "Coriolis effect",
+   "aliases": [],
+   "taughtIn": "global-winds",
+   "dependsOn": []
+  },
+  {
+   "id": "trade-winds",
+   "term": "trade wind",
+   "aliases": [
+    "trade winds"
+   ],
+   "taughtIn": "global-winds",
+   "dependsOn": [
+    "hadley-cell",
+    "coriolis-effect"
+   ]
+  },
+  {
+   "id": "westerlies",
+   "term": "westerlies",
+   "aliases": [],
+   "taughtIn": "global-winds",
+   "dependsOn": [
+    "coriolis-effect"
+   ]
+  },
+  {
+   "id": "monsoon",
+   "term": "monsoon",
+   "aliases": [],
+   "taughtIn": "global-winds",
+   "dependsOn": [
+    "itcz"
+   ]
+  },
+  {
+   "id": "natural-selection",
+   "term": "natural selection",
+   "aliases": [],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "fitness-eco",
+   "term": "fitness",
+   "aliases": [],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "adaptation",
+   "term": "adaptation",
+   "aliases": [],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "phenotypic-plasticity",
+   "term": "phenotypic plasticity",
+   "aliases": [],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "common-garden",
+   "term": "common garden experiment",
+   "aliases": [
+    "common garden"
+   ],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "phenotypic-plasticity"
+   ]
+  },
+  {
+   "id": "ecotype",
+   "term": "ecotype",
+   "aliases": [],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "common-garden"
+   ]
+  },
+  {
+   "id": "reciprocal-transplant",
+   "term": "reciprocal transplant experiment",
+   "aliases": [
+    "reciprocal transplant"
+   ],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "fitness-eco"
+   ]
+  },
+  {
+   "id": "local-adaptation",
+   "term": "local adaptation",
+   "aliases": [
+    "locally adapted"
+   ],
+   "taughtIn": "natural-selection-ecology",
+   "dependsOn": [
+    "adaptation",
+    "reciprocal-transplant"
+   ]
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [
@@ -2572,6 +2722,90 @@
    "taughtIn": "life-table-basics",
    "dependsOn": [
     "life-table"
+   ]
+  },
+  {
+   "id": "survivorship-curve",
+   "term": "survivorship curve",
+   "aliases": [],
+   "taughtIn": "survivorship-types",
+   "dependsOn": [
+    "survivorship"
+   ]
+  },
+  {
+   "id": "type-i-survivorship",
+   "term": "Type I survivorship",
+   "aliases": [
+    "Type I curve"
+   ],
+   "taughtIn": "survivorship-types",
+   "dependsOn": [
+    "survivorship-curve"
+   ]
+  },
+  {
+   "id": "type-ii-survivorship",
+   "term": "Type II survivorship",
+   "aliases": [
+    "Type II curve"
+   ],
+   "taughtIn": "survivorship-types",
+   "dependsOn": [
+    "survivorship-curve"
+   ]
+  },
+  {
+   "id": "type-iii-survivorship",
+   "term": "Type III survivorship",
+   "aliases": [
+    "Type III curve"
+   ],
+   "taughtIn": "survivorship-types",
+   "dependsOn": [
+    "survivorship-curve"
+   ]
+  },
+  {
+   "id": "age-specific-fecundity",
+   "term": "age-specific fecundity",
+   "aliases": [
+    "age specific fecundity"
+   ],
+   "taughtIn": "net-reproductive-rate",
+   "dependsOn": [
+    "life-table"
+   ]
+  },
+  {
+   "id": "net-reproductive-rate",
+   "term": "net reproductive rate",
+   "aliases": [],
+   "taughtIn": "net-reproductive-rate",
+   "dependsOn": [
+    "age-specific-fecundity",
+    "survivorship"
+   ]
+  },
+  {
+   "id": "cohort-generation-time",
+   "term": "generation time",
+   "aliases": [],
+   "taughtIn": "net-reproductive-rate",
+   "dependsOn": [
+    "net-reproductive-rate"
+   ]
+  },
+  {
+   "id": "euler-lotka-equation",
+   "term": "Euler-Lotka equation",
+   "aliases": [
+    "Euler equation"
+   ],
+   "taughtIn": "net-reproductive-rate",
+   "dependsOn": [
+    "net-reproductive-rate",
+    "per-capita-growth-rate"
    ]
   }
  ],

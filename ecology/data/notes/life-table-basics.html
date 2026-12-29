@@ -1,0 +1,55 @@
+<p>Adolph Murie walked the mountains of what is now Denali National Park in Alaska and collected the skulls of wild Dall sheep. A sheep's horns have growth rings, so each skull told him an age at death. A few years later Edward Deevey (1947) turned Murie's list into a table that became famous. It showed that many lambs died, that sheep in their prime rarely did, and that risk climbed again in old age.</p>
+
+<h2>Follow a group from birth</h2>
+<p>So far we have treated all members of a population as alike. They are not. A hatchling and an adult do not run the same risks. A <b>life table</b> puts age into the picture.</p>
+<p>The clearest way is to take a <b>cohort</b>, a group born at about the same time, and count how many are left at each age.</p>
+<figure id="fig-rows" data-fig="life-table-basics-cohort-rows"><figcaption>Twenty lizards hatch together (invented). The columns on the right come from the counts.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Column</th><th>What it says</th><th>How to get it</th></tr></thead>
+<tbody>
+<tr><th><i>x</i></th><td>Age at the start of the class</td><td>You choose the steps: days, years</td></tr>
+<tr><th><i>n<sub>x</sub></i></th><td>Number alive at age <i>x</i></td><td>Count</td></tr>
+<tr><th><i>l<sub>x</sub></i></th><td>Survivorship: share of newborns alive at age <i>x</i></td><td><i>n<sub>x</sub></i>/<i>n</i><sub>0</sub></td></tr>
+<tr><th><i>d<sub>x</sub></i></th><td>Number that die in the class</td><td><i>n<sub>x</sub></i> − <i>n</i><sub><i>x</i>+1</sub></td></tr>
+<tr><th><i>q<sub>x</sub></i></th><td>Age-specific mortality rate: the risk of dying in the class</td><td><i>d<sub>x</sub></i>/<i>n<sub>x</sub></i></td></tr>
+<tr><th><i>p<sub>x</sub></i></th><td>Chance of living to the next class</td><td>1 − <i>q<sub>x</sub></i></td></tr>
+<tr><th><i>e<sub>x</sub></i></th><td>Life expectancy at age <i>x</i></td><td>See below</td></tr>
+</tbody>
+</table>
+<p>The two you will use most are <b>survivorship</b>, which looks back to birth, and the <b>age-specific mortality rate</b>, which looks one step ahead. Some books scale <i>l<sub>x</sub></i> to 1,000 newborns, and some write <i>d<sub>x</sub></i> as a share of newborns. Check which one your table uses.</p>
+<div class="worked">
+<p><b>Worked problem: fill in a table.</b> A biologist marks 500 newly hatched turtles. After 1, 2 and 3 years, 50, 40 and 34 are alive. Find <i>l</i>, <i>d</i> and <i>q</i> for ages 0 to 2.</p>
+<p><b>1. Survivorship:</b> 500/500 = 1.00, 50/500 = 0.10, 40/500 = 0.080. At age 3 it is 0.068.</p>
+<p><b>2. Deaths:</b> 500 − 50 = 450, 50 − 40 = 10, 40 − 34 = 6.</p>
+<p><b>3. Risk:</b> 450/500 = 0.90, 10/50 = 0.20, 6/40 = 0.15.</p>
+<p><b>4. Read it:</b> the first year is the deadly one. A turtle that gets through it has an 80% chance of living through the next.</p>
+</div>
+
+<h2>How long does one live?</h2>
+<p><b>Life expectancy</b> is the mean time still ahead. Animals die at any moment within a class, so take the mean number alive during it: <i>L<sub>x</sub></i> = (<i>n<sub>x</sub></i> + <i>n</i><sub><i>x</i>+1</sub>)/2. Add all <i>L</i> from age <i>x</i> on and divide by <i>n<sub>x</sub></i>. Many tables call that sum <i>T<sub>x</sub></i>.</p>
+<div class="worked">
+<p><b>Worked problem: the twenty lizards.</b> The counts are 20, 8, 6, 3 and 0. Find the life expectancy at birth and at age 1.</p>
+<p><b>1. <i>L</i> values:</b> 14, 7, 4.5 and 1.5.</p>
+<p><b>2. At birth:</b> (14 + 7 + 4.5 + 1.5)/20 = 27/20 = 1.35 years.</p>
+<p><b>3. At age 1:</b> (7 + 4.5 + 1.5)/8 = 13/8 = 1.6 more years.</p>
+<p><b>4. Read it:</b> a lizard of age 1 has more time ahead than a hatchling, because it has already passed the most dangerous year.</p>
+</div>
+
+<h2>Three ways to get the data</h2>
+<ul>
+<li><b>Follow a cohort.</b> This gives a <b>cohort life table</b>. It works well for annual plants, insects and animals that stay in place. For an elephant or an oak it takes longer than a career.</li>
+<li><b>Count the living at one time.</b> Record how many are of each age now. This gives a <b>static life table</b>.</li>
+<li><b>Collect ages at death.</b> Skulls, shells and gravestones can tell them. This is a static table too.</li>
+</ul>
+<p>The last two need an assumption: births and survival at each age have been steady for a long time. If more were born in recent years, there are many young now, and the drop from young to old looks like death when it is partly growth in numbers. The sample must also be fair. Bones of the young rot fast and are eaten, so they are often missing. Later workers raised both points about the Dall sheep.</p>
+
+<h2>Why age matters</h2>
+<p>A life table shows <i>when</i> a population loses its members. If nine of ten turtles die as hatchlings, you may think that saving nests is the best help. That turns out to depend on what happens to the older ones. The next topics add births to the table and answer such questions.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong number.</b> <i>l</i> uses the number at birth. <i>q</i> uses the number alive at that age.</li>
+<li><b>Reading many deaths as high risk.</b> Many may die because many were there.</li>
+<li><b>Taking life expectancy as the usual age at death.</b> It is a mean, and often few die near it.</li>
+<li><b>Using a static table for a population that is growing or shrinking fast.</b></li>
+</ul>

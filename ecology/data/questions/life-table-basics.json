@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "life-table-basics-s1": {
+   "kind": "quantitative",
+   "title": "A summer of grasshoppers",
+   "text": "In June, 800 grasshopper nymphs hatch in a fenced meadow. The survivors are counted every two weeks until none is left.",
+   "invented": true,
+   "table": {
+    "caption": "Grasshoppers followed from hatching (invented data for practice)",
+    "cols": [
+     "Age class, <i>x</i> (each 2 weeks)",
+     "Alive at the start, <i>n<sub>x</sub></i>"
+    ],
+    "rows": [
+     [
+      "0",
+      "800"
+     ],
+     [
+      "1",
+      "320"
+     ],
+     [
+      "2",
+      "240"
+     ],
+     [
+      "3",
+      "120"
+     ],
+     [
+      "4",
+      "30"
+     ],
+     [
+      "5",
+      "0"
+     ]
+    ]
+   }
+  },
+  "life-table-basics-s2": {
+   "kind": "quantitative",
+   "title": "Skulls on a mountain",
+   "text": "Hikers collect the skulls of 250 wild goats that died of natural causes over many years. Age at death is read from rings on the horns. The team assumes that the herd kept the same size and the same ages all that time.",
+   "invented": true,
+   "table": {
+    "caption": "Goat skulls by age at death (invented data for practice)",
+    "cols": [
+     "Age at death (years)",
+     "Skulls"
+    ],
+    "rows": [
+     [
+      "0 to 2",
+      "90"
+     ],
+     [
+      "2 to 4",
+      "10"
+     ],
+     [
+      "4 to 6",
+      "15"
+     ],
+     [
+      "6 to 8",
+      "35"
+     ],
+     [
+      "8 to 10",
+      "60"
+     ],
+     [
+      "10 to 12",
+      "40"
+     ]
+    ]
+   }
+  },
+  "life-table-basics-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to study a tree",
+   "text": "Team A plants 5,000 marked seeds of a tree that can live 300 years. Team B counts the living trees of each size in one forest, estimating age from growth rings.",
+   "invented": true,
+   "table": {
+    "caption": "Two studies (invented data for practice)",
+    "cols": [
+     "Team",
+     "Work"
+    ],
+    "rows": [
+     [
+      "A",
+      "Return each year and count the marked plants"
+     ],
+     [
+      "B",
+      "One field season"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-life-table-basics-1",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a life table, what does <i>l</i><sub>3</sub> = 0.20 mean?",
+   "options": [
+    "20% of the individuals die at age 3",
+    "An individual of age 3 has a 20% chance to reach age 4",
+    "20% of the newborns are still alive at age 3",
+    "An individual of age 3 will live for 0.20 more years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>l</i> looks back to birth. <i>q</i> looks one step ahead.",
+    "options": [
+     "Deaths at an age are in the <i>d</i> and <i>q</i> columns.",
+     "That is survival over one age class. <i>l</i> always counts from birth.",
+     "Right: survivorship is the share of the first group left.",
+     "That would be a life expectancy."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-2",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>l</i><sub>2</sub>?",
+   "stimulus": "life-table-basics-s1",
+   "why": {
+    "correct": "$l_2 = \\frac{n_2}{n_0} = \\frac{240}{800} = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      800
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        320
+       ]
+      },
+      "why": "That is survival from age 1 to age 2. Survivorship divides by the number at birth, 800."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-3",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>q</i><sub>0</sub>, the chance that a new nymph dies before age class 1? Give a decimal.",
+   "stimulus": "life-table-basics-s1",
+   "why": {
+    "correct": "$d_0 = 800 - 320 = 480$ die, and $q_0 = \\frac{480}{800} = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      480,
+      800
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the share that lives, <i>p</i><sub>0</sub>. The rest die."
+     },
+     {
+      "value": 480,
+      "why": "That is the number that die. Divide by the number alive at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-4",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for <i>q</i><sub>3</sub>. Then give the number.",
+   "stimulus": "life-table-basics-s1",
+   "why": {
+    "correct": "Of the 120 alive at the start of class 3, 90 die in it: $q_3 = 90/120 = 0.75$."
+   },
+   "setup": {
+    "answer": "(120-30)/120",
+    "mistakes": [
+     {
+      "expr": "(120-30)/800",
+      "why": "You divided by all newborns. <i>q</i> uses the number alive at the start of that class."
+     },
+     {
+      "expr": "(120-90)/120",
+      "why": "That is the share that lives through class 3. Take the share that dies."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       90,
+       120
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-life-table-basics-5",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which age class has the most deaths, and which of classes 0 to 3 has the highest risk of death?",
+   "stimulus": "life-table-basics-s1",
+   "options": [
+    "Class 0 for both",
+    "Class 0 for deaths, class 3 for risk",
+    "Class 3 for deaths, class 0 for risk",
+    "Class 1 for deaths, class 3 for risk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many deaths can come from a large number at risk. <i>q</i> removes that effect.",
+    "options": [
+     "Class 0 has the most deaths, 480. Its risk is 0.60, below that of class 3.",
+     "Right: 480 deaths in class 0, and <i>q</i> = 0.75 in class 3.",
+     "Only 90 die in class 3.",
+     "80 die in class 1, which is the lowest risk of all."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-6",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many age classes does a newly hatched nymph live on average? Use $e_0 = \\frac{\\sum L_x}{n_0}$, with <i>L<sub>x</sub></i> the mean of <i>n<sub>x</sub></i> and <i>n</i><sub><i>x</i>+1</sub>.",
+   "stimulus": "life-table-basics-s1",
+   "why": {
+    "correct": "The <i>L</i> values are 560, 280, 180, 75 and 15. They add to 1,110, and $1110/800 = 1.39$ classes, or nearly 3 weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lifeExp",
+     "args": [
+      [
+       800,
+       320,
+       240,
+       120,
+       30,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1510,
+        800
+       ]
+      },
+      "why": "You added the <i>n</i> values. Some animals die partway, so use the mean of each pair."
+     },
+     {
+      "value": 2.5,
+      "why": "That is half of the longest life. Most nymphs die far earlier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-7",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 250 goats lived to at least age 4?",
+   "stimulus": "life-table-basics-s2",
+   "why": {
+    "correct": "Take away those that died before age 4: $250 - 90 - 10 = 150$. So <i>l</i> at age 4 is 0.60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      250,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "goats",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the number that died from 4 to 6. All goats that died later were alive at 4 too."
+     },
+     {
+      "value": 160,
+      "why": "You took away the first class only. Those dying from 2 to 4 are gone as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-8",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance that a goat alive at age 8 dies before age 10? Give a decimal.",
+   "stimulus": "life-table-basics-s2",
+   "why": {
+    "correct": "Alive at 8 are $60 + 40 = 100$ goats. Of these, 60 die before 10: 0.60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        250
+       ]
+      },
+      "why": "You divided by all goats. Only 100 reached age 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-9",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Small skulls of kids rot faster than skulls of adults, so fewer are found. How does this change the table?",
+   "stimulus": "life-table-basics-s2",
+   "options": [
+    "It makes death in the first years look less common than it was",
+    "It makes death in the first years look more common than it was",
+    "It has no effect, because the ages are divided by the same total",
+    "It makes the oldest goats look younger at death"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A static table is as good as the sample. Ask who is missing from it.",
+    "options": [
+     "Right: missing young skulls lower the count in the first class.",
+     "Then there would have to be extra young skulls.",
+     "The total is too small as well, but the missing skulls all belong to one class.",
+     "The rings on the horns still show their true age."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-10",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The herd was in fact growing the whole time, with more kids born each year. Goats that died young come from all years. What goes wrong?",
+   "stimulus": "life-table-basics-s2",
+   "options": [
+    "Nothing, since each skull shows a true age",
+    "The table shows too many old goats, since they had longer to die",
+    "The table can no longer be read, since the rings are wrong",
+    "Deaths of the young are overcounted, since recent years had more kids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A static table treats today's ages as if they were one group growing old. That holds if births and deaths have been steady.",
+    "options": [
+     "The ages are right. The numbers at risk are not the same for each age.",
+     "Old goats at death come from the small herds of long ago.",
+     "The rings are fine.",
+     "Right: a growing herd holds many young, so many of its deaths are young."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-11",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of table does each team make?",
+   "stimulus": "life-table-basics-s3",
+   "options": [
+    "Both make a cohort table",
+    "A makes a cohort table, B a static one",
+    "A makes a static table, B a cohort one",
+    "Both make a static table"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cohort: one group, many times. Static: many ages, one time.",
+    "options": [
+     "Team B follows no group through time.",
+     "Right: A follows one group from birth, B takes one look at all ages.",
+     "Static means at one moment. That is team B.",
+     "Team A returns for years to the same plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-12",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main reason to choose the work of team B here?",
+   "stimulus": "life-table-basics-s3",
+   "options": [
+    "It gives exact survival for seeds that sprouted this year",
+    "It does not need any assumption about the past",
+    "Following a group would take longer than a career",
+    "Rings give the age of a tree without any error"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For long-lived species the static table is often the only choice. Its price is an assumption.",
+    "options": [
+     "It says nothing direct about this year's seeds.",
+     "It assumes that births and deaths were steady for centuries.",
+     "Right: the last trees of team A will outlive the team.",
+     "Rings can be missed or doubled, though the error is small."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-13",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Team B finds many trees older than 100 years, none from 20 to 100, and some younger than 20. A static table would then suggest what false conclusion?",
+   "stimulus": "life-table-basics-s3",
+   "options": [
+    "That trees between 20 and 100 all die and older ones appear from nowhere",
+    "That the forest is about 20 years old",
+    "That seedlings have a higher chance of living than old trees",
+    "That the old trees make no seeds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a static table has fewer young than old, the steady past it assumes did not happen.",
+    "options": [
+     "Right: the gap more likely means that few seedlings lived in those decades, for example under heavy grazing.",
+     "It has trees older than 100.",
+     "The counts do not show this.",
+     "There are trees younger than 20, so some seeds sprouted."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-14",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 400 toad tadpoles, 100 reach the next age class. Complete the statement.",
+   "why": {
+    "correct": "<i>d</i> counts deaths, <i>q</i> is the risk of death, and <i>l</i> is the share left from birth."
+   },
+   "specific": {
+    "frame": "<i>d</i><sub>0</sub> is ___, <i>q</i><sub>0</sub> is ___ and <i>l</i><sub>1</sub> is ___.",
+    "slots": {
+     "a": {
+      "label": "d<sub>0</sub>",
+      "options": [
+       "300",
+       "100",
+       "0.75"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number that live.",
+       "2": "<i>d</i> here is a number of deaths, not a share."
+      }
+     },
+     "b": {
+      "label": "q<sub>0</sub>",
+      "options": [
+       "0.75",
+       "0.25",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the share that lives.",
+       "2": "Divide the deaths by the number at the start, 400."
+      }
+     },
+     "c": {
+      "label": "l<sub>1</sub>",
+      "options": [
+       "0.25",
+       "0.75",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the share that died.",
+       "2": "That is <i>l</i><sub>0</sub>."
+      }
+     }
+    },
+    "model": "d<sub>0</sub> is 300, q<sub>0</sub> is 0.75 and l<sub>1</sub> is 0.25."
+   }
+  },
+  {
+   "id": "eco-life-table-basics-15",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lizard has a chance of 0.30 to live from birth to age 1, 0.60 from age 1 to 2, and 0.50 from age 2 to 3. What share of newborns reaches age 3?",
+   "why": {
+    "correct": "Multiply the steps: $l_3 = 0.30 \\times 0.60 \\times 0.50 = 0.09$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.6
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the last step alone. A newborn must live through all three."
+     },
+     {
+      "value": 1.4,
+      "why": "Chances for steps in a row multiply. They do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-16",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about life expectancy are right? Select all that apply.",
+   "options": [
+    "It is the age at which the last individual dies",
+    "It can be higher at age 1 than at birth",
+    "It is a fixed trait of a species, wherever it lives",
+    "It is a mean, so many individuals live much shorter or longer"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "<i>e</i><sub><i>x</i></sub> is the mean time still to come for those who have reached age <i>x</i>.",
+    "options": [
+     "No: that is the longest life, not the mean.",
+     "Right: if many newborns die, one that gets past the first year has more time ahead than a newborn.",
+     "No: it depends on the place, the time and often on sex.",
+     "Right: in many species most die young and a few live long."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-17",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A herpetologist marks 60 young salamanders. A year later 15 marked ones are found alive, but a check shows that only half of the living marked animals are found in a search. What is the best estimate of <i>p</i><sub>0</sub>, the chance of living through the year?",
+   "why": {
+    "correct": "Finding 15 means about $15/0.5 = 30$ were alive. $p_0 = 30/60 = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That counts each animal that was not found as dead. Half of the living ones were missed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-table-basics-18",
+   "unit": "life-tables-histories",
+   "topic": "life-table-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one species <i>q</i> is 0.90 in the first year and 0.10 in each later year. In another, <i>q</i> is 0.50 each year. In which species do more newborns reach age 3?",
+   "options": [
+    "The first, because most of its years are safe",
+    "The second, with 12.5% against 8.1%",
+    "The two are equal, since the mean risk is about the same",
+    "The second, with 50% against 10%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Turn each <i>q</i> into <i>p</i> = 1 − <i>q</i> and multiply along the ages.",
+    "options": [
+     "Its first year leaves just 10% of the newborns.",
+     "Right: 0.5 × 0.5 × 0.5 = 0.125, and 0.1 × 0.9 × 0.9 = 0.081.",
+     "Means of <i>q</i> do not give survival. Multiply the <i>p</i> values.",
+     "Those are the shares left after one year, not three."
+    ]
+   }
+  }
+ ]
+}

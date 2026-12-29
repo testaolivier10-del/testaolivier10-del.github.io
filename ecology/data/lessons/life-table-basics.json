@@ -1,0 +1,71 @@
+{
+ "topic": "life-table-basics",
+ "hook": "In the 1930s and early 1940s, the biologist Adolph Murie picked up skulls of wild Dall sheep in what is now Denali National Park in Alaska. Rings on the horns told him how old each sheep was when it died. From a pile of bones came one of the first tables of life and death for a wild animal.",
+ "prereq": [
+  {
+   "q": "A population has <i>b</i> = 0.4 and <i>d</i> = 0.3 per head per year. What is <i>r</i>?",
+   "options": [
+    "0.1 per year",
+    "0.7 per year",
+    "1.3 per year"
+   ],
+   "correct": 0,
+   "why": "<i>r</i> = <i>b</i> − <i>d</i> = 0.1.",
+   "review": "exponential-growth"
+  },
+  {
+   "q": "The logistic model treats all individuals as alike. Why is that often wrong?",
+   "options": [
+    "The chance to die or to breed changes with age",
+    "Individuals of one species never compete",
+    "Some individuals have no density"
+   ],
+   "correct": 0,
+   "why": "A newborn and an adult do not face the same risks.",
+   "review": "logistic-growth"
+  }
+ ],
+ "figure": {
+  "figure": "life-table-basics-cohort-rows",
+  "caption": "One group of lizards from hatching to the last death (invented)."
+ },
+ "chain": [
+  {
+   "cause": "A group is born at the same time",
+   "effect": "you can count how many are left at each age: <i>n<sub>x</sub></i>"
+  },
+  {
+   "cause": "Divide each count by the first",
+   "effect": "you get survivorship, <i>l<sub>x</sub></i>, the share left since birth"
+  },
+  {
+   "cause": "Take the drop from one age to the next",
+   "effect": "you get deaths, <i>d<sub>x</sub></i>"
+  },
+  {
+   "cause": "Divide the deaths by the number alive at that age",
+   "effect": "you get the risk at that age, <i>q<sub>x</sub></i>"
+  }
+ ],
+ "ideas": [
+  "<i>l<sub>x</sub></i> = <i>n<sub>x</sub></i>/<i>n</i><sub>0</sub>. It starts at 1 and can only fall.",
+  "<i>q<sub>x</sub></i> = <i>d<sub>x</sub></i>/<i>n<sub>x</sub></i>. It can go up and down with age.",
+  "A cohort table follows one group for life. A static table looks once at all ages, or at ages at death, and assumes steady births and deaths.",
+  "Life expectancy <i>e</i><sub>0</sub> is the mean length of life. It is not the longest life."
+ ],
+ "misconception": {
+  "wrong": "If life expectancy at birth is 2 years, most animals die at about age 2.",
+  "right": "It is a mean. Often most die in the first months and a few live for many years."
+ },
+ "check": [
+  "eco-life-table-basics-2",
+  "eco-life-table-basics-3",
+  "eco-life-table-basics-4",
+  "eco-life-table-basics-5",
+  "eco-life-table-basics-11",
+  "eco-life-table-basics-12",
+  "eco-life-table-basics-13",
+  "eco-life-table-basics-15"
+ ],
+ "summary": "A life table follows survival by age. From the number alive at each age you get survivorship, deaths and the risk of dying at that age. Following one cohort from birth gives the clearest table, but it takes a lifetime. A static table, from living individuals or from ages at death, is quick and rests on the assumption that births and deaths have been steady."
+}
