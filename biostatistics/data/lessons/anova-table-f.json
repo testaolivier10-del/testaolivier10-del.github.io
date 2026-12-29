@@ -1,0 +1,71 @@
+{
+ "topic": "anova-table-f",
+ "hook": "A paper reports \"F = 5.2, p = 0.03\" and shows a small table with columns called SS, df and MS. Every ANOVA in every program prints that table. It has just a few numbers, and each one can be worked out from the others.",
+ "prereq": [
+  {
+   "q": "What is on top of the F ratio?",
+   "options": [
+    "The variance estimated from the group means",
+    "The variance estimated inside the groups",
+    "The variance of all the values together"
+   ],
+   "correct": 0,
+   "why": "A large top means that the group means are more spread out than chance predicts.",
+   "review": "anova-idea"
+  },
+  {
+   "q": "A sample has 12 values. How many degrees of freedom does its variance have?",
+   "options": [
+    "11",
+    "12",
+    "24"
+   ],
+   "correct": 0,
+   "why": "One is lost because the distances are measured from the sample mean.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "anova-table-one-value",
+  "caption": "Each value's distance from the grand mean has a part between groups and a part within its group."
+ },
+ "chain": [
+  {
+   "cause": "Every value lies some distance from the grand mean",
+   "effect": "that distance splits into a between part and a within part"
+  },
+  {
+   "cause": "You square the parts and add them over all values",
+   "effect": "the total sum of squares splits into SS between and SS within"
+  },
+  {
+   "cause": "You divide each sum of squares by its degrees of freedom",
+   "effect": "you get two mean squares, two estimates of variance"
+  },
+  {
+   "cause": "You divide mean square between by mean square within",
+   "effect": "you get F, and the area to its right is the p-value"
+  }
+ ],
+ "ideas": [
+  "$SS_{between} = \\sum n_i(\\bar{x}_i - \\bar{x})^2$, with $k - 1$ degrees of freedom for <i>k</i> groups.",
+  "$SS_{within} = \\sum (n_i - 1)s_i^2$, with $N - k$ degrees of freedom for <i>N</i> values.",
+  "$MS = \\frac{SS}{df}$ and $F = \\frac{MS_{between}}{MS_{within}}$.",
+  "Sums of squares add up and degrees of freedom add up. Mean squares do not."
+ ],
+ "misconception": {
+  "wrong": "To get F, divide one sum of squares by the other.",
+  "right": "Divide each sum of squares by its degrees of freedom first. F is a ratio of <b>mean squares</b>."
+ },
+ "check": [
+  "bst-anova-table-f-2",
+  "bst-anova-table-f-3",
+  "bst-anova-table-f-4",
+  "bst-anova-table-f-5",
+  "bst-anova-table-f-7",
+  "bst-anova-table-f-9",
+  "bst-anova-table-f-14",
+  "bst-anova-table-f-17"
+ ],
+ "summary": "The ANOVA table splits the total variation into a part between groups and a part within groups. Each sum of squares, divided by its degrees of freedom, gives a mean square. Their ratio is F. A large F lies far out in the right tail of the F distribution, and the area beyond it is the p-value."
+}

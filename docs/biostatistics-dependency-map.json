@@ -4447,6 +4447,49 @@
    ]
   },
   {
+   "id": "required-sample-size",
+   "term": "required sample size",
+   "aliases": [
+    "sample size for a margin of error"
+   ],
+   "taughtIn": "sample-size-precision",
+   "dependsOn": [
+    "margin-of-error"
+   ]
+  },
+  {
+   "id": "planning-value",
+   "term": "planning value",
+   "aliases": [
+    "planning values"
+   ],
+   "taughtIn": "sample-size-precision",
+   "dependsOn": [
+    "required-sample-size"
+   ]
+  },
+  {
+   "id": "pilot-study",
+   "term": "pilot study",
+   "aliases": [
+    "pilot studies"
+   ],
+   "taughtIn": "sample-size-precision",
+   "dependsOn": [
+    "planning-value"
+   ]
+  },
+  {
+   "id": "design-effect",
+   "term": "design effect",
+   "aliases": [],
+   "taughtIn": "sample-size-precision",
+   "dependsOn": [
+    "cluster-sample",
+    "required-sample-size"
+   ]
+  },
+  {
    "id": "hypothesis-test",
    "term": "hypothesis test",
    "aliases": [
@@ -5240,6 +5283,81 @@
     "variation-within-groups",
     "variation-between-groups",
     "test-statistic"
+   ]
+  },
+  {
+   "id": "anova-table",
+   "term": "ANOVA table",
+   "aliases": [
+    "analysis of variance table"
+   ],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "analysis-of-variance",
+    "sum-of-squares"
+   ]
+  },
+  {
+   "id": "sum-of-squares-between",
+   "term": "sum of squares between groups",
+   "aliases": [
+    "between-group sum of squares",
+    "sum of squares for treatments",
+    "treatment sum of squares"
+   ],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "sum-of-squares",
+    "grand-mean",
+    "variation-between-groups"
+   ]
+  },
+  {
+   "id": "sum-of-squares-within",
+   "term": "sum of squares within groups",
+   "aliases": [
+    "within-group sum of squares",
+    "error sum of squares"
+   ],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "sum-of-squares",
+    "variation-within-groups"
+   ]
+  },
+  {
+   "id": "total-sum-of-squares",
+   "term": "total sum of squares",
+   "aliases": [],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "sum-of-squares",
+    "grand-mean"
+   ]
+  },
+  {
+   "id": "mean-square",
+   "term": "mean square",
+   "aliases": [
+    "mean squares"
+   ],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "sum-of-squares",
+    "degrees-of-freedom"
+   ]
+  },
+  {
+   "id": "anova-f-test",
+   "term": "F-test in ANOVA",
+   "aliases": [
+    "ANOVA F-test"
+   ],
+   "taughtIn": "anova-table-f",
+   "dependsOn": [
+    "f-ratio",
+    "mean-square",
+    "p-value"
    ]
   }
  ],

@@ -1,0 +1,64 @@
+<p>Does a warm-up change how long people can balance on one leg? Forty volunteers are assigned at random to four warm-ups, 10 to each. The means are 48, 54, 45 and 57 seconds (invented data). You know the idea of ANOVA from the last topic: compare the spread of the means with the scatter inside the groups. Now you need the bookkeeping, and a p-value.</p>
+
+<h2>Every value has two parts</h2>
+<figure id="fig-split" data-fig="anova-table-one-value"><figcaption>The slugs from the last topic. The circled slug took 15 minutes, 6 more than the grand mean. Of those 6, 4 belong to its group and 2 to the slug itself.</figcaption></figure>
+<p>Take any value and measure how far it is from the grand mean. That distance is made of two steps: from the grand mean to the group mean, and from the group mean to the value. If you square the steps and add them over all the values, something neat happens. The totals still add up:</p>
+<p>$$SS_{total} = SS_{between} + SS_{within}$$</p>
+<ul>
+<li>The <b>total sum of squares</b> uses distances from the grand mean, group ignored.</li>
+<li>The <b>sum of squares between groups</b> uses the distances of the group means from the grand mean, counted once for each unit: $\sum n_i(\bar{x}_i - \bar{x})^2$.</li>
+<li>The <b>sum of squares within groups</b> uses the distance of each value from its own group mean. If you have the standard deviations, it is $\sum (n_i - 1)s_i^2$.</li>
+</ul>
+
+<h2>The ANOVA table</h2>
+<p>Let <i>k</i> be the number of groups and <i>N</i> the number of values in all.</p>
+<table class="compare">
+<thead><tr><th>Source</th><th>Sum of squares</th><th>df</th><th>Mean square</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Between groups</th><td>SS between</td><td>$k - 1$</td><td>SS between ÷ df</td><td>MS between ÷ MS within</td></tr>
+<tr><th>Within groups</th><td>SS within</td><td>$N - k$</td><td>SS within ÷ df</td><td></td></tr>
+<tr><th>Total</th><td>SS total</td><td>$N - 1$</td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>A <b>mean square</b> is a sum of squares divided by its degrees of freedom. So it is a variance estimate, just like $s^2$. The two mean squares are the two estimates from the last topic. Names vary: "between" may be printed as "treatment", "factor", "model" or the name of your factor, and "within" as "error".</p>
+<p>In some books SST means the total, and in others the treatments. Read the row label.</p>
+
+<h2>From F to a p-value</h2>
+<p>If all the population means are equal, F follows the F distribution. You met it in the topic on tests and intervals for variances. It has two numbers of degrees of freedom: first that of the top, then that of the bottom.</p>
+<figure id="fig-f" data-fig="anova-table-f-curve"><figcaption>F values near 1 are common when the four means are equal. Values beyond 2.87 turn up 5% of the time.</figcaption></figure>
+<p>The p-value is the area to the <i>right</i> of your F. Gaps between means are squared, so a mean that is too high and a mean that is too low both push F to the right. That is why the <b>F-test in ANOVA</b> has one tail, although $H_A$ names no direction.</p>
+
+<div class="worked">
+<p><b>Worked problem: raw data.</b> Snail eggs are kept in water with low, medium or high oxygen, 4 egg masses each, by lot. Days to hatch: low 15, 17, 19, 21; medium 11, 13, 15, 17; high 10, 12, 14, 16. Test at α = 0.05.</p>
+<p><b>1. Means.</b> 18, 14 and 13. The grand mean is 15.</p>
+<p><b>2. Between.</b> $SS = 4(18 - 15)^2 + 4(14 - 15)^2 + 4(13 - 15)^2 = 36 + 4 + 16 = 56$, with $3 - 1 = 2$ df. $MS = 28$.</p>
+<p><b>3. Within.</b> In each group the distances are −3, −1, 1 and 3, so each sum of squares is 20. $SS = 60$, with $12 - 3 = 9$ df. $MS = 6.67$.</p>
+<p><b>4. F.</b> $\frac{28}{6.67} = 4.20$. The critical value for 2 and 9 df is 4.26, and p = 0.051.</p>
+<p><b>5. Decide.</b> Fail to reject. The data hint that low oxygen slows hatching, but with 12 egg masses this could still be chance. The study does not show that oxygen has no effect.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: means and standard deviations only.</b> The balance study, 10 people in each group:</p>
+<p>No warm-up: mean 48, <i>s</i> = 9. Stretching: 54, <i>s</i> = 8. Jogging: 45, <i>s</i> = 10. Balance drills: 57, <i>s</i> = 9 (seconds).</p>
+<p><b>1. Grand mean.</b> The groups are equal in size, so $\frac{48 + 54 + 45 + 57}{4} = 51$.</p>
+<p><b>2. Between.</b> $SS = 10(9 + 9 + 36 + 36) = 900$, 3 df, $MS = 300$.</p>
+<p><b>3. Within.</b> $SS = 9(81 + 64 + 100 + 81) = 2934$, $40 - 4 = 36$ df, $MS = 81.5$.</p>
+<p><b>4. F.</b> $\frac{300}{81.5} = 3.68$, with 3 and 36 df. p = 0.021.</p>
+<p><b>5. Conclude.</b> Reject. Mean balance time is not the same after all four warm-ups. The people were assigned at random, so the warm-ups are a fair explanation. The test does not say which warm-ups differ.</p>
+</div>
+
+<h2>Two groups: the same answer as a t-test</h2>
+<p>With two groups, ANOVA and the pooled two-sided t-test always agree: $F = t^2$, and the p-values are equal. The silkworms in the two-sample topic gave <i>t</i> = 2.21 with 22 df. An ANOVA gives F = 4.88 with 1 and 22 df, and p = 0.038 both times. For two groups most people use the t-test, since it also shows the direction.</p>
+
+<h2>How to report it</h2>
+<p>Give F with both degrees of freedom and the p-value, and name the response and the groups: "Balance time differed among the four warm-ups (one-way ANOVA, F(3, 36) = 3.68, p = 0.021)." Add the group means with a measure of spread. A reader cannot see from F alone how large the differences are.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing sums of squares.</b> Turn them into mean squares first.</li>
+<li><b>Averaging group means when the groups differ in size.</b> The grand mean is the mean of all the values.</li>
+<li><b>Leaving out the group size</b> in the sum of squares between.</li>
+<li><b>Swapping the degrees of freedom.</b> Between comes first: F(3, 36), not F(36, 3).</li>
+<li><b>Doubling the p-value.</b> The right tail already covers all kinds of differences.</li>
+<li><b>Getting a negative sum of squares.</b> Squares cannot be negative. If total minus between is below 0, look for a slip.</li>
+</ul>

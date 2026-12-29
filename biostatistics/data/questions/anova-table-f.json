@@ -1,0 +1,978 @@
+{
+ "stimuli": {
+  "anova-table-f-s1": {
+   "kind": "quantitative",
+   "title": "Jellyfish pulses in three tanks",
+   "text": "A moon jellyfish swims by pulsing its bell. Twelve jellyfish are assigned at random to water at three temperatures, in groups of 3, 4 and 5. The response is pulses per minute.",
+   "invented": true,
+   "table": {
+    "caption": "Jellyfish pulses in three tanks (invented data for practice)",
+    "cols": [
+     "Water",
+     "Pulses per minute",
+     "Number",
+     "Mean"
+    ],
+    "rows": [
+     [
+      "Cool",
+      "21, 25, 23",
+      "3",
+      "23"
+     ],
+     [
+      "Medium",
+      "28, 30, 32, 26",
+      "4",
+      "29"
+     ],
+     [
+      "Warm",
+      "24, 27, 30, 29, 25",
+      "5",
+      "27"
+     ]
+    ]
+   }
+  },
+  "anova-table-f-s2": {
+   "kind": "quantitative",
+   "title": "A table with holes",
+   "text": "A paper compares groups of equal size with a one-way ANOVA. The printed table has lost some of its numbers.",
+   "invented": true,
+   "table": {
+    "caption": "One-way ANOVA table (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom",
+     "Mean square",
+     "F"
+    ],
+    "rows": [
+     [
+      "Between groups",
+      "84",
+      "3",
+      "?",
+      "?"
+     ],
+     [
+      "Within groups",
+      "?",
+      "28",
+      "7.0",
+      ""
+     ],
+     [
+      "Total",
+      "?",
+      "?",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  "anova-table-f-s3": {
+   "kind": "quantitative",
+   "title": "Steps on three hospital shifts",
+   "text": "A hospital asks how far its nurses walk. It records one shift for each of 63 nurses, 21 on each kind of shift. Nurses had chosen their own shifts.",
+   "invented": true,
+   "table": {
+    "caption": "Steps per shift (invented data for practice)",
+    "cols": [
+     "Shift",
+     "Nurses",
+     "Mean steps (thousands)",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Night",
+      "21",
+      "6.2",
+      "1.5"
+     ],
+     [
+      "Evening",
+      "21",
+      "7.1",
+      "1.4"
+     ],
+     [
+      "Day",
+      "21",
+      "7.9",
+      "1.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-anova-table-f-1",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the grand mean?",
+   "stimulus": "anova-table-f-s1",
+   "why": {
+    "correct": "Add all 12 values and divide by 12: $\\frac{320}{12} = 26.67$ pulses per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       21,
+       25,
+       23,
+       28,
+       30,
+       32,
+       26,
+       24,
+       27,
+       30,
+       29,
+       25
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         23,
+         29,
+         27
+        ]
+       ]
+      },
+      "why": "That is the plain mean of the three group means. The groups have different sizes, so average all 12 values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-2",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the sum of squares <i>between</i> groups, with 26.67 as the grand mean. Then give its value.",
+   "stimulus": "anova-table-f-s1",
+   "why": {
+    "correct": "Each group counts as often as it has members: $3(-3.67)^2 + 4(2.33)^2 + 5(0.33)^2 = 40.4 + 21.7 + 0.5 = 62.7$."
+   },
+   "setup": {
+    "answer": "3 * (23 - 26.67)^2 + 4 * (29 - 26.67)^2 + 5 * (27 - 26.67)^2",
+    "mistakes": [
+     {
+      "expr": "(23 - 26.67)^2 + (29 - 26.67)^2 + (27 - 26.67)^2",
+      "why": "Weight each squared distance by the number of jellyfish in the group."
+     },
+     {
+      "expr": "3 * (23 - 26.67) + 4 * (29 - 26.67) + 5 * (27 - 26.67)",
+      "why": "The distances add up to zero. Square them first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "anova",
+      "args": [
+       [
+        [
+         21,
+         25,
+         23
+        ],
+        [
+         28,
+         30,
+         32,
+         26
+        ],
+        [
+         24,
+         27,
+         30,
+         29,
+         25
+        ]
+       ]
+      ],
+      "pick": "ssb"
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "bst-anova-table-f-3",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the sum of squares <i>within</i> groups.",
+   "stimulus": "anova-table-f-s1",
+   "why": {
+    "correct": "Measure each value from its own group mean. Cool: $4 + 4 + 0 = 8$. Medium: $1 + 1 + 9 + 9 = 20$. Warm: $9 + 0 + 9 + 4 + 4 = 26$. Total: 54."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova",
+     "args": [
+      [
+       [
+        21,
+        25,
+        23
+       ],
+       [
+        28,
+        30,
+        32,
+        26
+       ],
+       [
+        24,
+        27,
+        30,
+        29,
+        25
+       ]
+      ]
+     ],
+     "pick": "ssw"
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "anova",
+       "args": [
+        [
+         [
+          21,
+          25,
+          23
+         ],
+         [
+          28,
+          30,
+          32,
+          26
+         ],
+         [
+          24,
+          27,
+          30,
+          29,
+          25
+         ]
+        ]
+       ],
+       "pick": "sst"
+      },
+      "why": "That is the total sum of squares, measured from the grand mean. Use each group's own mean."
+     },
+     {
+      "from": {
+       "fn": "anova",
+       "args": [
+        [
+         [
+          21,
+          25,
+          23
+         ],
+         [
+          28,
+          30,
+          32,
+          26
+         ],
+         [
+          24,
+          27,
+          30,
+          29,
+          25
+         ]
+        ]
+       ],
+       "pick": "msw"
+      },
+      "why": "That is the mean square. Do not divide by the degrees of freedom yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-4",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the F statistic for this study.",
+   "stimulus": "anova-table-f-s1",
+   "why": {
+    "correct": "Mean squares: $\\frac{62.7}{3 - 1} = 31.3$ and $\\frac{54}{12 - 3} = 6.0$. Then $F = \\frac{31.3}{6.0} = 5.22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova",
+     "args": [
+      [
+       [
+        21,
+        25,
+        23
+       ],
+       [
+        28,
+        30,
+        32,
+        26
+       ],
+       [
+        24,
+        27,
+        30,
+        29,
+        25
+       ]
+      ]
+     ],
+     "pick": "f"
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "anova",
+         "args": [
+          [
+           [
+            21,
+            25,
+            23
+           ],
+           [
+            28,
+            30,
+            32,
+            26
+           ],
+           [
+            24,
+            27,
+            30,
+            29,
+            25
+           ]
+          ]
+         ],
+         "pick": "ssb"
+        },
+        {
+         "fn": "anova",
+         "args": [
+          [
+           [
+            21,
+            25,
+            23
+           ],
+           [
+            28,
+            30,
+            32,
+            26
+           ],
+           [
+            24,
+            27,
+            30,
+            29,
+            25
+           ]
+          ]
+         ],
+         "pick": "ssw"
+        }
+       ]
+      },
+      "why": "That divides the sums of squares. Divide each by its degrees of freedom first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "anova",
+           "args": [
+            [
+             [
+              21,
+              25,
+              23
+             ],
+             [
+              28,
+              30,
+              32,
+              26
+             ],
+             [
+              24,
+              27,
+              30,
+              29,
+              25
+             ]
+            ]
+           ],
+           "pick": "ssb"
+          },
+          3
+         ]
+        },
+        6
+       ]
+      },
+      "why": "The degrees of freedom between are 3 groups − 1 = 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-5",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 2 and 9 degrees of freedom, p = 0.031. What is the conclusion at α = 0.05?",
+   "stimulus": "anova-table-f-s1",
+   "options": [
+    "The mean pulse rates at cool, medium and warm are each different",
+    "Warmer water speeds up the pulses, step by step, in this range",
+    "Mean pulse rate is not the same at all three temperatures",
+    "There is a 3.1% chance that temperature has no effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reject the null hypothesis that the three population means are equal. Which means differ is the next question.",
+    "options": [
+     "One group that stands apart can produce this result.",
+     "The warm group is slower than the medium one, and the test gives no order.",
+     "Right: reject equal means, and stop there.",
+     "The p-value is worked out as if temperature had no effect."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-6",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many groups did the study compare?",
+   "stimulus": "anova-table-f-s2",
+   "why": {
+    "correct": "The degrees of freedom between are the number of groups minus 1, so there were $3 + 1 = 4$ groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the degrees of freedom. The number of groups is one more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-7",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the F statistic?",
+   "stimulus": "anova-table-f-s2",
+   "why": {
+    "correct": "The mean square between is $\\frac{84}{3} = 28$. So $F = \\frac{28}{7.0} = 4.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        84,
+        3
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        7
+       ]
+      },
+      "why": "Turn the sum of squares into a mean square first: 84 ÷ 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        28
+       ]
+      },
+      "why": "That is upside down. The mean square between goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-8",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the <i>total</i> sum of squares?",
+   "stimulus": "anova-table-f-s2",
+   "why": {
+    "correct": "Within groups: $28 \\times 7.0 = 196$. Total: $84 + 196 = 280$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      84,
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28,
+        7
+       ]
+      },
+      "why": "That is the sum of squares within groups. Add the 84 between groups."
+     },
+     {
+      "value": 91,
+      "why": "Do not add a mean square to a sum of squares. First multiply 7.0 by its degrees of freedom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-9",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many units were measured in each group?",
+   "stimulus": "anova-table-f-s2",
+   "why": {
+    "correct": "Total degrees of freedom: $3 + 28 = 31$, so there were 32 units. In 4 equal groups that is 8 each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        31,
+        1
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the total number of units. Divide by the number of groups."
+     },
+     {
+      "value": 7,
+      "why": "Each group has 7 degrees of freedom, one fewer than its size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-10",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the mean square within groups.",
+   "stimulus": "anova-table-f-s3",
+   "why": {
+    "correct": "The groups have equal sizes, so average the variances: $\\frac{1.5^2 + 1.4^2 + 1.6^2}{3} = \\frac{6.77}{3} = 2.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anovaSummary",
+     "args": [
+      [
+       6.2,
+       7.1,
+       7.9
+      ],
+      [
+       1.5,
+       1.4,
+       1.6
+      ],
+      [
+       21,
+       21,
+       21
+      ]
+     ],
+     "pick": "msw"
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the average of the standard deviations. Average the variances."
+     },
+     {
+      "value": 6.77,
+      "why": "That is the sum of the three variances. Divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-11",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The grand mean is 7.07. Write the setup for the mean square <i>between</i> groups. Then give its value.",
+   "stimulus": "anova-table-f-s3",
+   "why": {
+    "correct": "The sum of squares is $21 (0.757 + 0.001 + 0.689) = 30.4$. Divide by $3 - 1 = 2$ degrees of freedom: 15.2."
+   },
+   "setup": {
+    "answer": "21 * ((6.2 - 7.07)^2 + (7.1 - 7.07)^2 + (7.9 - 7.07)^2) / 2",
+    "mistakes": [
+     {
+      "expr": "21 * ((6.2 - 7.07)^2 + (7.1 - 7.07)^2 + (7.9 - 7.07)^2)",
+      "why": "That is the sum of squares. Divide by the 2 degrees of freedom."
+     },
+     {
+      "expr": "((6.2 - 7.07)^2 + (7.1 - 7.07)^2 + (7.9 - 7.07)^2) / 2",
+      "why": "That is the variance of the three means. Multiply by the 21 nurses in each group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "anovaSummary",
+      "args": [
+       [
+        6.2,
+        7.1,
+        7.9
+       ],
+       [
+        1.5,
+        1.4,
+        1.6
+       ],
+       [
+        21,
+        21,
+        21
+       ]
+      ],
+      "pick": "msb"
+     },
+     "prob": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "bst-anova-table-f-12",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "F is 6.73. The critical value for 2 and 60 degrees of freedom is 3.15 at α = 0.05. What follows?",
+   "stimulus": "anova-table-f-s3",
+   "options": [
+    "Reject: at least two shifts differ in mean steps",
+    "Reject: day nurses walk more because of the day shift",
+    "Fail to reject: the three means are close to 7",
+    "Fail to reject: F would have to fall below 3.15"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare F with the critical value on its right side.",
+    "options": [
+     "Right: 6.73 is beyond 3.15, so p is below 0.05.",
+     "Nobody assigned the shifts, so other differences between the nurses remain possible.",
+     "Gaps are judged against scatter, and F is well beyond the critical value.",
+     "Large values of F, not small ones, speak against equal means."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-13",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that each group had 11 nurses in place of 21, with the same means and standard deviations. What would happen to F?",
+   "stimulus": "anova-table-f-s3",
+   "options": [
+    "It would stay at 6.73, since the three means are the same",
+    "It would fall to about half, since the top shrinks",
+    "It would double, since fewer nurses give more scatter",
+    "It would fall to 0, since 11 nurses are too few"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$F = \\frac{11}{21} \\times 6.73 = 3.5$. Fewer units make the same gaps easier to explain by chance.",
+    "options": [
+     "The top of F also depends on the group size.",
+     "Right: the mean square between is n times the variance of the means, and 11 is about half of 21.",
+     "The standard deviation of single nurses is taken to be the same.",
+     "The means still differ, so F stays above 0."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-14",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Five groups have 8 plants each. How many degrees of freedom are there <i>within</i> groups?",
+   "why": {
+    "correct": "Each group gives $8 - 1 = 7$, so $5 \\times 7 = 35$. Or take 40 plants minus 5 groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That is the total: 40 − 1. Subtract one for each group mean."
+     },
+     {
+      "value": 4,
+      "why": "That is the degrees of freedom between groups: 5 − 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-15",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the F-test in ANOVA use the right tail alone, when the alternative hypothesis has no direction?",
+   "options": [
+    "Because researchers predict which mean will be the largest",
+    "Because F values below 1 are too rare to be of any use in a test",
+    "Because the F distribution has the shape of a normal curve",
+    "Because gaps between means, in any order, make F larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Squaring removes the direction. All kinds of differences between means show up as a large F.",
+    "options": [
+     "ANOVA makes no such prediction.",
+     "Values between 0 and 1 are common.",
+     "It is skewed to the right and starts at 0.",
+     "Right: the gaps are squared, so high and low means both push F to the right."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-16",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pooled two-sample t-test on two groups gives <i>t</i> = −2.5. What F would a one-way ANOVA of the same data give?",
+   "why": {
+    "correct": "With two groups, $F = t^2 = (-2.5)^2 = 6.25$, and the p-value is the same as that of the two-sided t-test."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      -2.5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "Square <i>t</i>. Dropping the sign is not enough."
+     },
+     {
+      "value": -6.25,
+      "why": "A square cannot be negative, and neither can F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-17",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You fill in an ANOVA table by hand. Which checks must hold if there is no slip? Select all that apply.",
+   "options": [
+    "The sums of squares between and within add up to the total",
+    "The degrees of freedom between and within add up to the total",
+    "The two mean squares add up to the total variance",
+    "The mean square between is larger than the one within"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Sums of squares add. Degrees of freedom add. Mean squares do not.",
+    "options": [
+     "Right: the total splits exactly into these two parts.",
+     "Right: (k − 1) + (N − k) = N − 1.",
+     "Mean squares have different divisors, so they do not add up to anything useful.",
+     "F can be below 1, and often is when the population means are equal."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-table-f-18",
+   "unit": "anova-one-way",
+   "topic": "anova-table-f",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two studies of four groups both report F = 3.1. Study 1 has 20 degrees of freedom within groups and study 2 has 200. How do the p-values compare?",
+   "options": [
+    "Study 1 has the smaller p-value, since it has less data",
+    "Study 2 has the smaller p-value, since its scatter is better known",
+    "The p-values are the same, since F is the same in both",
+    "Neither can be found without the group means and the group sizes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With more degrees of freedom within groups, the F distribution has a thinner right tail.",
+    "options": [
+     "With little data the scatter is poorly known, so large F values are more common by chance.",
+     "Right: p is about 0.050 in study 1 and 0.028 in study 2.",
+     "The p-value depends on F and on both degrees of freedom.",
+     "F and the two degrees of freedom are enough."
+    ]
+   }
+  }
+ ]
+}
