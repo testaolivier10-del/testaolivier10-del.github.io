@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "checking-assumptions-s1": {
+   "kind": "visual",
+   "title": "Three samples, three pictures",
+   "text": "The figure shows normal quantile plots of three samples of 24 values each. The dashed line shows where normal data would fall.",
+   "invented": true,
+   "figure": "checking-three-samples"
+  },
+  "checking-assumptions-s2": {
+   "kind": "quantitative",
+   "title": "Three samples and a normality test",
+   "text": "A student runs the Shapiro-Wilk test on three samples and looks at a normal quantile plot of each. She wants to compute a t interval for each mean.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the checks (invented data for practice)",
+    "cols": [
+     "Sample",
+     "n",
+     "Shapiro-Wilk p",
+     "Quantile plot"
+    ],
+    "rows": [
+     [
+      "Moth wings",
+      "2,000",
+      "0.001",
+      "Very slightly bent at the ends"
+     ],
+     [
+      "Hospital stays",
+      "9",
+      "0.09",
+      "Strong bend, right skew"
+     ],
+     [
+      "Leaf widths",
+      "40",
+      "0.45",
+      "Close to the line"
+     ]
+    ]
+   }
+  },
+  "checking-assumptions-s3": {
+   "kind": "quantitative",
+   "title": "Fish in tanks",
+   "text": "A lab has 6 tanks with 10 fish each. Three tanks, picked at random, get a new food. The lab wants to compare mean growth. Tanks differ a little for other reasons, such as light. A computer simulated 20,000 such studies in which the food had no effect.",
+   "source": "LevlPrep simulation, December 2026: normal data, 30% of the variance between tanks",
+   "table": {
+    "caption": "False alarms when the food does nothing",
+    "cols": [
+     "Analysis",
+     "n per food",
+     "Share of studies with p below 0.05"
+    ],
+    "rows": [
+     [
+      "Each fish as one unit",
+      "30",
+      "33%"
+     ],
+     [
+      "Each tank mean as one unit",
+      "3",
+      "5%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-checking-assumptions-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample looks close to normal?",
+   "stimulus": "checking-assumptions-s1",
+   "options": [
+    "Sample P",
+    "Sample Q",
+    "Sample R",
+    "Samples P and R alike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small wiggles around the line are normal. Look for bends and for single points far off.",
+    "options": [
+     "Its points bend away from the line at both ends.",
+     "Right: its points stay near the line from end to end.",
+     "One of its points lies far above the line.",
+     "Each of these two departs clearly from the line."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a histogram of sample P most likely look like?",
+   "stimulus": "checking-assumptions-s1",
+   "options": [
+    "Two separate humps",
+    "A symmetric bell",
+    "A long tail on the left",
+    "A long tail on the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Points above the line at both ends mean right skew.",
+    "options": [
+     "Two humps give an S with a jump in the middle.",
+     "Then the points would follow the line.",
+     "That gives a bend the other way, below the line at both ends.",
+     "Right: the largest values are larger, and the smallest less small, than normal data would be."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the owner of sample R do first?",
+   "stimulus": "checking-assumptions-s1",
+   "options": [
+    "Delete the highest value, so that the t-test may be used",
+    "Go on as planned, since one point out of 24 is too few to matter",
+    "Check the records for a typing error or a different unit",
+    "Take the logarithm of that one value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If it is an error, correct it. If it is real, report the analysis with and without it.",
+    "options": [
+     "A value is not wrong because it is inconvenient.",
+     "One outlier can move both the mean and the standard deviation a lot.",
+     "Right: first find out whether the value is real.",
+     "A transformation is applied to all of the values, or to none."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the null hypothesis of a Shapiro-Wilk test?",
+   "stimulus": "checking-assumptions-s2",
+   "options": [
+    "The data come from a normal distribution",
+    "The data do not come from a normal distribution",
+    "The sample mean equals the population mean",
+    "The sample is large enough for a t-test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With this test, a small p-value is the bad news.",
+    "options": [
+     "Right: so a small p-value speaks against normal data.",
+     "It is the other way around.",
+     "The test is about shape, not about a mean.",
+     "No test can say that."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which sample is the t interval most doubtful?",
+   "stimulus": "checking-assumptions-s2",
+   "options": [
+    "Moth wings, because the p-value is so small",
+    "Leaf widths, because the p-value is so large",
+    "Hospital stays, in spite of p = 0.09",
+    "The three samples are about equally doubtful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A normality test asks whether the shape is exactly normal. You need to know whether it is normal <i>enough for this n</i>.",
+    "options": [
+     "With 2,000 wings even a harmless bend is significant, and the mean of so many values behaves well.",
+     "A straight plot and a large p-value are both good signs.",
+     "Right: 9 strongly skewed values are few. The test had too little power to flag them.",
+     "They differ in size and in shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about normality tests are right? Select all that apply.",
+   "stimulus": "checking-assumptions-s2",
+   "options": [
+    "A p-value above 0.05 shows that the data are normal",
+    "In small samples they miss even strong skew",
+    "In very large samples they flag departures that do no harm",
+    "They should be run on both groups of a two-sample test put together"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look at the plot first. Use the test as a side note, if your class asks for it.",
+    "options": [
+     "It shows that no clear departure was found, which is common in small samples.",
+     "Right: they have low power there.",
+     "Right: any real data set is a little off.",
+     "Two groups with different means would look like two humps. Check each group on its own."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which assumption of the t-test does the first analysis break?",
+   "stimulus": "checking-assumptions-s3",
+   "options": [
+    "Normal data",
+    "Equal variances",
+    "A known standard deviation",
+    "Independence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The food was given to tanks, so the tanks are the units.",
+    "options": [
+     "The simulated data were normal.",
+     "Both foods had the same spread.",
+     "A t-test does not need that.",
+     "Right: fish in one tank share light, water and neighbors."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The lab tests at α = 0.05. How many times as many false alarms as promised does the analysis by fish give?",
+   "stimulus": "checking-assumptions-s3",
+   "why": {
+    "correct": "$\\frac{33}{5} = 6.6$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "28 is the difference in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would give the lab more power without breaking the rule?",
+   "stimulus": "checking-assumptions-s3",
+   "options": [
+    "More fish in each of the six tanks",
+    "More tanks, even with fewer fish in each",
+    "Weighing each fish three times",
+    "Using a larger α for the analysis by fish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For clustered data, the number of clusters matters most.",
+    "options": [
+     "That helps a little, but the differences between tanks stay.",
+     "Right: the number of independent units grows.",
+     "Repeated readings of a fish are not new units.",
+     "That adds false alarms."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a normal quantile plot, the smallest of 10 values is placed at the point of the standard normal curve with an area of $\\frac{1 - 0.5}{10} = 0.05$ below it. What is that <i>z</i>?",
+   "why": {
+    "correct": "An area of 0.05 lies below $z = -1.645$. Some programs use a slightly different area, which moves the point a little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "invNorm",
+     "args": [
+      0.05,
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.95,
+        0,
+        1
+       ]
+      },
+      "why": "The smallest value belongs on the left, so its <i>z</i> is negative."
+     },
+     {
+      "value": 0.05,
+      "why": "0.05 is the area. Find the <i>z</i> that has this area below it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days. By how many days does the mean fall if the value 45 is left out?",
+   "why": {
+    "correct": "With it: $\\frac{152}{8} = 19.0$. Without it: $\\frac{107}{7} = 15.3$. The mean falls by 3.7 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         14,
+         15,
+         15,
+         16,
+         17,
+         18,
+         45
+        ]
+       ]
+      },
+      {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         14,
+         15,
+         15,
+         16,
+         17,
+         18
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day"
+    ],
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19,
+        {
+         "fn": "div",
+         "args": [
+          107,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "Seven values are left, so divide 107 by 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A two-sample t-test compares two groups of 35 patients. Which finding should worry you most about its p-value? Select all that apply.",
+   "options": [
+    "Both groups are a little skewed to the right",
+    "A Shapiro-Wilk test gives p = 0.04 in one group",
+    "Ten of the patients in each group are members of the same three families",
+    "The two standard deviations are 5.1 and 5.8"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Independence comes first. No large sample repairs it.",
+    "options": [
+     "With 35 per group and the same shape in both, this does little harm.",
+     "A slight departure in a group of 35 is no cause for alarm. Look at the plot.",
+     "Right: relatives are alike, so these are not 35 independent people.",
+     "These are close. The Welch test would not need them to be."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher has 12 values with one real outlier and wants to test a mean. Complete the plan.",
+   "why": {
+    "correct": "This is a sensitivity analysis. Later topics in this chapter give the methods."
+   },
+   "specific": {
+    "frame": "Run the t-test ___. If the conclusions agree, ___. If they differ, ___.",
+    "slots": {
+     "a": {
+      "label": "Analysis",
+      "options": [
+       "with and without the outlier",
+       "without the outlier only"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A real value belongs in the report."
+      }
+     },
+     "b": {
+      "label": "They agree",
+      "options": [
+       "the outlier does not drive the result",
+       "the outlier was an error"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Agreement says nothing about where the value came from."
+      }
+     },
+     "c": {
+      "label": "They differ",
+      "options": [
+       "say so, and use a method that outliers affect less",
+       "report the one with the smaller p-value",
+       "collect no more data"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Choosing by the p-value breaks the promise of α.",
+       "2": "More data are the best help in this case."
+      }
+     }
+    },
+    "model": "Run the t-test with and without the outlier. If the conclusions agree, the outlier does not drive the result. If they differ, say so, and use a method that outliers affect less."
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "For a paired t-test, which values go into the normal quantile plot?",
+   "options": [
+    "The values from both measurements together",
+    "The first measurement of each pair",
+    "The differences within the pairs",
+    "The ranks of the values"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check what the test uses: differences for pairs, each group on its own for two samples.",
+    "options": [
+     "The two sets have different means, and the test does not use them.",
+     "That column can have any shape.",
+     "Right: they are the data of the test.",
+     "Ranks belong to other tests."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Samples come from a strongly right-skewed population. How does the one-sample t-test behave as n grows from 10 to 100?",
+   "options": [
+    "Its false alarm rate comes closer to α",
+    "Its rate of false alarms moves away from α",
+    "The population becomes less skewed",
+    "It stops needing independent values"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "How large n has to be depends on how strong the skew is. That is why 30 is a rough guide and not a law.",
+    "options": [
+     "Right: the central limit theorem makes the sample mean behave. In our simulation it fell from 10% to 6%.",
+     "More data help here.",
+     "The population stays as it is. The distribution of sample means changes.",
+     "Independence is needed at any size."
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab gives food A to 5 tanks and food B to 5 other tanks, with 12 fish in each tank. It runs a pooled two-sample t-test on the tank means. How many degrees of freedom does the test have?",
+   "why": {
+    "correct": "The units are tanks: $5 + 5 - 2 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        5,
+        5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 118,
+      "why": "That counts 120 fish. Fish in one tank are not independent."
+     },
+     {
+      "value": 10,
+      "why": "Subtract one degree of freedom for the mean of each group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-checking-assumptions-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "checking-assumptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two groups of equal size have standard deviations of 9.6 and 4.0. A rule in some classes allows pooling if the larger is less than twice the smaller. What is the ratio here?",
+   "why": {
+    "correct": "$\\frac{9.6}{4.0} = 2.4$, which is above 2. By that rule, do not pool. The Welch test needs no such rule."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.6,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          9.6,
+          2
+         ]
+        },
+        16
+       ]
+      },
+      "why": "That is the ratio of the variances. This rule uses the standard deviations."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        9.6
+       ]
+      },
+      "why": "Put the larger standard deviation on top."
+     }
+    ]
+   }
+  }
+ ]
+}
