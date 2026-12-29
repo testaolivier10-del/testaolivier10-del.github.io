@@ -225,6 +225,12 @@
       path: '/immunology/', dir: 'immunology', storagePrefix: 'immunology_', rankLabel: 'Immunology rank',
       searchLabel: 'Immunology', aliases: ['immuno', 'immunobiology', 'imm'], paid: false, status: 'hidden', order: 27,
     },
+    {
+      // A college course on the Genetics engine (docs/generalbiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'generalbiology', short: 'Gen Bio', name: 'General Biology', productName: 'General Biology',
+      path: '/generalbiology/', dir: 'generalbiology', storagePrefix: 'generalbiology_', rankLabel: 'General Biology rank',
+      searchLabel: 'General Biology', aliases: ['genbio', 'gen-bio', 'gbi'], paid: false, status: 'hidden', order: 23,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

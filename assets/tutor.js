@@ -144,6 +144,7 @@
     if(k === 'apmicro') return coursePages('microeconomics');
     if(k === 'aphug') return coursePages('human-geography');
     if(k === 'genetics') return coursePages('genetics');
+    if(k === 'generalbiology') return coursePages('generalbiology');
     if(k === 'immunology') return coursePages('immunology');
     if(k === 'biostatistics') return coursePages('biostatistics');
     if(k === 'humanphysiology') return coursePages('humanphysiology');
@@ -175,6 +176,7 @@
     if(k === 'apmicro') return '<a href="/microeconomics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'aphug') return '<a href="/human-geography/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'genetics') return '<a href="/genetics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'generalbiology') return '<a href="/generalbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'immunology') return '<a href="/immunology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'biostatistics') return '<a href="/biostatistics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'humanphysiology') return '<a href="/humanphysiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
@@ -1154,6 +1156,12 @@
       'What does a test cross tell me?',
       'How do I read a chi-square result against the critical value?'
     ],
+    generalbiology: [
+      'What is the difference between mitosis and meiosis?',
+      'How does water potential move water?',
+      'How do I solve a dihybrid cross?',
+      'What happens in the light reactions?'
+    ],
     immunology: [
       'What is the difference between MHC class I and class II?',
       'How does V(D)J recombination work?',
@@ -1232,6 +1240,7 @@
     apmicro: 'Ask me anything from this course: every published Microeconomics notes page and the glossary are indexed. I can define a term, walk a graph through its shift or its areas, or point you at the page it came from.',
     aphug: 'Ask me anything from this course: every published Human Geography notes page and the glossary are indexed. I can define a term, apply a model to a real place, or point you at the page it came from.',
     genetics: 'Ask me anything from this course: every published Genetics notes page and the glossary are indexed. I can define a term, work a cross or a probability step by step, or point you at the page it came from.',
+    generalbiology: 'Ask me anything from this course: every published General Biology notes page and the glossary are indexed. I can define a term, explain an idea or read a graph step by step, or point you at the page it came from.',
     immunology: 'Ask me anything from this course: every published Immunology notes page and the glossary are indexed. I can define a term, trace an immune response or read an experiment step by step, or point you at the page it came from.',
     biostatistics: 'Ask me anything from this course: every published Biostatistics notes page and the glossary are indexed. I can define a term, pick a test or work a calculation step by step, or point you at the page it came from.',
     humanphysiology: 'Ask me anything from this course: every published Human Physiology notes page and the glossary are indexed. I can define a term, trace a mechanism or work a calculation step by step, or point you at the page it came from.',

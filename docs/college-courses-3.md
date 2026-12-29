@@ -41,6 +41,10 @@ Touch no other file. Do not commit, push, switch branches or start other agents.
 Author brief: `docs/college-courses-3-author.md`. After writing: a second read of every chapter by someone who did not write it (`docs/college-bio-reviewer.md`).
 Then tools, covers, the lead's trial build of every page, and the owner looks. About ten authors at a time (two cores).
 - Ecology, chapters: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16, 17-18, 19.
+- General Biology, chapters: 1-2, 3-4, 5-6, 7-8, 9 and 12, 10-11, 13-14, 15-16, 17-18, 19-20, 21-22, 23-24, 25-26, 27-28, 29-30, 31-32, 33-34, 35-36.
 - Biostatistics, chapters: 1-2, 3-4, 5-6, 7, 8, 9-10, 11, 12-13, 14-15, 16-17, 18.
 - Immunology, chapters: 1-2, 3 and 5, 4, 6-7, 8-9, 10, 11 and 13, 12 and 15, 14, 16-17, 18-19, 20.
 - Human Physiology, chapters: 1-2, 3-4, 5-6, 7-8, 9-10, 11, 12, 13, 14-15, 16, 17-18, 19-20, 21-22.
+
+Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Biology 36 chapters and 182 topics, Biostatistics 18 and 110, Human Physiology 22 and
+140, Ecology 19 and 115, Immunology 20 and 117. 664 topics. Sources and close calls: `docs/college-courses-3-reviews/<key>-outline.md`.

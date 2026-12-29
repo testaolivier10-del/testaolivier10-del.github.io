@@ -250,6 +250,16 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/generalbiology-spec.md).
+    generalbiology: [
+      { min: 1, title: 'Seed Planter' },
+      { min: 3, title: 'Slide Looker' },
+      { min: 6, title: 'Cell Explorer' },
+      { min: 10, title: 'Gene Reader' },
+      { min: 15, title: 'Species Sorter' },
+      { min: 20, title: 'Ecosystem Mapper' },
+      { min: 30, title: 'General Biology Legend' },
+    ],
     // Provisional (docs/immunology-spec.md).
     immunology: [
       { min: 1, title: 'Barrier Guard' },

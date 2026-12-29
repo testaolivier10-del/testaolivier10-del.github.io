@@ -118,6 +118,8 @@
     blurb: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.' };
   COURSES.immunology = { name: 'Immunology', home: '/immunology/', dash: '/immunology/dashboard.html', path: '/assets/path/immunology.json',
     blurb: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.' };
+  COURSES.generalbiology = { name: 'General Biology', home: '/generalbiology/', dash: '/generalbiology/dashboard.html', path: '/assets/path/generalbiology.json',
+    blurb: 'Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.' };
   var PATHS = {};
 
   function esc(s){

@@ -28,6 +28,7 @@ export const COURSES = {
   apmicro: { label: 'AP&reg; Microeconomics', name: 'AP&reg; Microeconomics' },
   aphug: { label: 'AP&reg; Human Geography', name: 'AP&reg; Human Geography' },
   genetics: { label: 'Genetics', name: 'Genetics' },
+  generalbiology: { label: 'General Biology', name: 'General Biology' },
   immunology: { label: 'Immunology', name: 'Immunology' },
   biostatistics: { label: 'Biostatistics', name: 'Biostatistics' },
   humanphysiology: { label: 'Human Physiology', name: 'Human Physiology' },
