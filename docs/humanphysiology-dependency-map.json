@@ -7323,9 +7323,7 @@
   {
    "id": "barometric-pressure",
    "term": "barometric pressure",
-   "aliases": [
-    "atmospheric pressure"
-   ],
+   "aliases": [],
    "taughtIn": "gas-laws-partial-pressure",
    "dependsOn": []
   },
@@ -7692,6 +7690,94 @@
    "taughtIn": "measuring-gfr-rpf",
    "dependsOn": [
     "fick-principle"
+   ]
+  },
+  {
+   "id": "isosmotic-reabsorption",
+   "term": "isosmotic reabsorption",
+   "aliases": [
+    "iso-osmotic reabsorption"
+   ],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "tubule-segments",
+    "osmolarity"
+   ]
+  },
+  {
+   "id": "sglt",
+   "term": "SGLT2",
+   "aliases": [
+    "SGLT1"
+   ],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "symporter",
+    "tubule-segments"
+   ]
+  },
+  {
+   "id": "transport-maximum",
+   "term": "transport maximum",
+   "aliases": [
+    "tubular maximum",
+    "transport maxima"
+   ],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "carrier-saturation",
+    "filtered-load"
+   ]
+  },
+  {
+   "id": "renal-threshold",
+   "term": "renal threshold",
+   "aliases": [
+    "plasma threshold"
+   ],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "transport-maximum"
+   ]
+  },
+  {
+   "id": "titration-splay",
+   "term": "splay",
+   "aliases": [],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "renal-threshold"
+   ]
+  },
+  {
+   "id": "glucosuria",
+   "term": "glucosuria",
+   "aliases": [
+    "glycosuria"
+   ],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "renal-threshold"
+   ]
+  },
+  {
+   "id": "osmotic-diuresis",
+   "term": "osmotic diuresis",
+   "aliases": [],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "glucosuria",
+    "osmosis"
+   ]
+  },
+  {
+   "id": "glomerulotubular-balance",
+   "term": "glomerulotubular balance",
+   "aliases": [],
+   "taughtIn": "proximal-tubule-transport-maximum",
+   "dependsOn": [
+    "glomerular-filtration-rate",
+    "isosmotic-reabsorption"
    ]
   }
  ],

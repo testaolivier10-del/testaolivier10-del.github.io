@@ -1,0 +1,72 @@
+{
+ "topic": "proximal-tubule-transport-maximum",
+ "hook": "For centuries doctors tasted urine to find one disease. Sweet urine meant too much sugar in the blood. Your blood always carries sugar, and your kidneys always filter it. So why is yours not sweet?",
+ "prereq": [
+  {
+   "q": "What happens to a carrier-driven flow when the solute gets very high?",
+   "options": [
+    "It levels off at a maximum",
+    "It keeps rising in a straight line",
+    "It stops"
+   ],
+   "correct": 0,
+   "why": "All carriers are busy.",
+   "review": "channels-carriers"
+  },
+  {
+   "q": "How do you get the filtered load?",
+   "options": [
+    "GFR × plasma concentration",
+    "GFR / plasma concentration",
+    "Urine flow × plasma concentration"
+   ],
+   "correct": 0,
+   "why": "It is the amount that enters the tubules each minute.",
+   "review": "gfr-autoregulation"
+  }
+ ],
+ "figure": {
+  "figure": "proximal-tubule-transport-maximum-curve",
+  "caption": "Pick 400 mg/dL and read all three lines. Does the sum work?"
+ },
+ "chain": [
+  {
+   "cause": "The pump on the blood side keeps Na<sup>+</sup> low in the cell",
+   "effect": "Na<sup>+</sup> enters from the tubule and brings glucose along"
+  },
+  {
+   "cause": "Solutes leave the tubule",
+   "effect": "water follows, so two thirds of the filtrate is taken back at an unchanged osmolarity"
+  },
+  {
+   "cause": "Plasma glucose rises and more is filtered",
+   "effect": "more carriers are busy until the maximum is reached"
+  },
+  {
+   "cause": "The load goes above the maximum",
+   "effect": "the excess stays in the tubule, holds water and leaves as urine"
+  }
+ ],
+ "ideas": [
+  "The proximal tubule takes back about 67% of the water and sodium, and nearly all glucose and amino acids.",
+  "<b>Transport maximum (T<sub>m</sub>)</b> is an amount per minute. For glucose it is about 300 to 375 mg/min.",
+  "<b>Threshold</b> is a plasma level. Ideal threshold = T<sub>m</sub> / GFR. The real one is lower because of <b>splay</b>.",
+  "Above T<sub>m</sub>: excreted = GFR × P − T<sub>m</sub>.",
+  "<b>Glomerulotubular balance:</b> filter more, take back more. The fraction stays about the same."
+ ],
+ "misconception": {
+  "wrong": "Sugar in the urine means that the glucose carriers are broken.",
+  "right": "Usually they are working flat out. The blood brings more than they can carry."
+ },
+ "check": [
+  "hph-proximal-tubule-transport-maximum-1",
+  "hph-proximal-tubule-transport-maximum-2",
+  "hph-proximal-tubule-transport-maximum-3",
+  "hph-proximal-tubule-transport-maximum-4",
+  "hph-proximal-tubule-transport-maximum-6",
+  "hph-proximal-tubule-transport-maximum-7",
+  "hph-proximal-tubule-transport-maximum-8",
+  "hph-proximal-tubule-transport-maximum-15"
+ ],
+ "summary": "The proximal tubule takes back two thirds of the filtrate without changing its osmolarity. The sodium-potassium pump drives it, and glucose and amino acids ride along with sodium. Glucose carriers have a transport maximum. When the filtered load exceeds it, glucose stays in the tubule, holds water and appears in the urine."
+}
