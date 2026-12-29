@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "organ-specific-autoimmunity-s1": {
+   "kind": "quantitative",
+   "title": "Antibodies years before anything else",
+   "text": "A study follows children who have a close relative with the insulin-dependent form of diabetes. Their blood is tested each year for autoantibodies against molecules of the insulin-making cells. The table gives how many of them had developed the disease ten years later.",
+   "invented": true,
+   "table": {
+    "caption": "Children followed for ten years (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Autoantibodies found at age 3",
+     "Children",
+     "Disease within 10 years"
+    ],
+    "rows": [
+     [
+      "none",
+      "1,250",
+      "8"
+     ],
+     [
+      "one kind",
+      "150",
+      "17"
+     ],
+     [
+      "two kinds",
+      "90",
+      "49"
+     ],
+     [
+      "three or more kinds",
+      "60",
+      "43"
+     ]
+    ]
+   }
+  },
+  "organ-specific-autoimmunity-s2": {
+   "kind": "quantitative",
+   "title": "Three thyroid patients",
+   "text": "Three patients have their thyroid tested. TSH is the pituitary hormone that tells the thyroid to work; free T4 is the thyroid hormone in blood. A high TSH means the pituitary is pushing hard.",
+   "invented": true,
+   "table": {
+    "caption": "Three patterns of thyroid disease (invented data for practice)",
+    "cols": [
+     "Patient",
+     "TSH",
+     "Free T4",
+     "Antibody found",
+     "Thyroid"
+    ],
+    "rows": [
+     [
+      "K",
+      "very low",
+      "high",
+      "binds the TSH receptor and switches it on",
+      "enlarged, smooth"
+     ],
+     [
+      "L",
+      "high",
+      "low",
+      "binds thyroid peroxidase, an enzyme inside the gland",
+      "firm, lumpy, shrinking"
+     ],
+     [
+      "M",
+      "high",
+      "low",
+      "binds the TSH receptor and stops TSH from acting",
+      "normal size"
+     ]
+    ]
+   }
+  },
+  "organ-specific-autoimmunity-s3": {
+   "kind": "quantitative",
+   "title": "A day in a weak muscle",
+   "text": "A patient’s eyelid droops in the evening but not in the morning. A nerve is stimulated ten times in a row and the muscle response is recorded. A drug that slows the breakdown of acetylcholine is then given and the test is repeated.",
+   "invented": true,
+   "table": {
+    "caption": "Muscle responses to repeated stimulation (invented data for practice)",
+    "cols": [
+     "Condition",
+     "First response (mV)",
+     "Tenth response (mV)"
+    ],
+    "rows": [
+     [
+      "patient, morning",
+      "7.6",
+      "5.3"
+     ],
+     [
+      "patient, evening",
+      "5.1",
+      "2.6"
+     ],
+     [
+      "patient after the drug",
+      "7.4",
+      "6.9"
+     ],
+     [
+      "healthy volunteer",
+      "9.8",
+      "9.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-organ-specific-autoimmunity-1",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the children with two kinds of autoantibody had the disease within ten years?",
+   "stimulus": "organ-specific-autoimmunity-s1",
+   "why": {
+    "correct": "$\\frac{49}{90} = 54\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      49,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 49,
+      "why": "That is the count, not a percentage."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        49,
+        150
+       ]
+      },
+      "why": "That divides by the wrong group. Use the 90 children who had two kinds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-2",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the jump between one kind and two kinds suggest?",
+   "stimulus": "organ-specific-autoimmunity-s1",
+   "options": [
+    "The test for one kind is unreliable",
+    "Two antibodies bind each other and form complexes",
+    "The process is well under way by then",
+    "Each autoantibody destroys a fixed share of the cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Epitope spreading, from the last topic, is the usual explanation for the jump.",
+    "options": [
+     "The one-antibody group still had more disease than the group with none.",
+     "Nothing here measures complexes, and the targets are inside the islet.",
+     "Right: a single autoantibody is often a passing finding, and the response has usually spread once two appear.",
+     "These antibodies mark the process; they are not the main killers."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-3",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biopsy from a child at this stage shows T cells and macrophages crowding into the islets. What is being destroyed, and by what?",
+   "stimulus": "organ-specific-autoimmunity-s1",
+   "options": [
+    "The whole pancreas, by antibody and complement",
+    "The blood vessels of the pancreas, by immune complexes",
+    "The insulin receptor on muscle, by blocking antibody",
+    "The insulin-making cells, by cytotoxic T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The damage is aimed at one cell type in one organ, which is what organ-specific means.",
+    "options": [
+     "The cells that make digestive enzymes are spared, and so is their function.",
+     "Nothing suggests vessel damage, and the islets themselves are infiltrated.",
+     "That would leave insulin production intact.",
+     "Right: this crowding is insulitis, and CD8 T cells do most of the killing."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-4",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The autoantibodies here are used to predict the disease, not blamed for it. Which observation supports that?",
+   "stimulus": "organ-specific-autoimmunity-s1",
+   "options": [
+    "T cells do the killing, and the targets sit inside cells",
+    "The antibodies disappear once the disease begins",
+    "The antibodies appear at a low level",
+    "Children lacking them stay free of the disease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Marker or weapon: ask whether the antibody can reach its target in a living cell.",
+    "options": [
+     "Right: an antibody in blood has no way to a protein kept inside a living cell.",
+     "They are still detectable in most patients at diagnosis.",
+     "Their level is not what settles the question.",
+     "Eight of the children without any did develop it."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-5",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is patient K’s TSH very low?",
+   "stimulus": "organ-specific-autoimmunity-s2",
+   "options": [
+    "The antibody binds and destroys the pituitary",
+    "The antibody drives the gland, so the pituitary eases off",
+    "The gland has stopped answering TSH altogether",
+    "TSH is used up by the enlarged gland"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stimulating autoantibody takes the place of the hormone and ignores the brake.",
+    "options": [
+     "The antibody binds the receptor on the thyroid, not the pituitary itself.",
+     "Right: the feedback loop reads the high hormone level and turns its own signal down.",
+     "The gland is working hard, which is why the hormone level is high.",
+     "A hormone is not consumed in the amounts that would explain this."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-6",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patients L and M both have a high TSH and a low thyroid hormone. How do their mechanisms differ?",
+   "stimulus": "organ-specific-autoimmunity-s2",
+   "options": [
+    "L’s pituitary has failed and M’s has not",
+    "L has no antibody and M has two",
+    "L’s gland is destroyed, M’s is blocked but intact",
+    "L has a stimulating antibody and M a destructive one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same laboratory numbers, two different stories. The gland itself and the antibody target separate them.",
+    "options": [
+     "A failed pituitary would give a low TSH, not a high one.",
+     "An antibody was found in each.",
+     "Right: destruction leaves a shrinking, firm gland, and blockade leaves a normal one.",
+     "L’s antibody binds an enzyme inside the gland, and M’s blocks the receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-7",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient K becomes pregnant. Which risk follows from what you know about IgG?",
+   "stimulus": "organ-specific-autoimmunity-s2",
+   "options": [
+    "The newborn will be born without a thyroid",
+    "The mother’s antibody will be removed by the placenta",
+    "The newborn may have a short-lived overactive thyroid",
+    "The newborn will have the destructive form instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From <i>Neutralization, opsonization, ADCC and Fc receptors</i>: FcRn carries IgG to the fetus, whatever it binds.",
+    "options": [
+     "The antibody drives the gland; it does not prevent it from forming.",
+     "The placenta carries IgG across rather than removing it.",
+     "Right: IgG crosses the placenta, so a stimulating antibody acts on the baby’s gland until it is cleared.",
+     "The antibody that crosses is the stimulating one."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-8",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newborn’s level of the stimulating antibody is 48 units at birth. IgG has a half-life of about 21 days. After how many days is it down to 6 units?",
+   "stimulus": "organ-specific-autoimmunity-s2",
+   "why": {
+    "correct": "From 48 to 6 is three halvings: $3 \\times 21 = 63$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      48,
+      6,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "d",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is one halving, which gives 24 units."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        6
+       ]
+      },
+      "why": "That is the factor, 8, not the time in days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-9",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the fall from the first to the tenth response in the patient show?",
+   "stimulus": "organ-specific-autoimmunity-s3",
+   "options": [
+    "The muscle fibers are being destroyed during the test",
+    "Too few receptors are left to cover the usual drop",
+    "The nerve runs out of electrical signals",
+    "The recording electrode slips during the ten stimuli"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the complaint is weakness that gets worse with use.",
+    "options": [
+     "The patient recovers with rest, and the muscle is intact.",
+     "Right: the transmitter released falls a little with each signal, which a healthy junction can afford and this one cannot.",
+     "The nerve fires the same number of times in the healthy volunteer.",
+     "The healthy volunteer is recorded in the same way with no fall."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-10",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the response fall from the first to the tenth stimulus in the evening?",
+   "stimulus": "organ-specific-autoimmunity-s3",
+   "why": {
+    "correct": "$5.1 - 2.6 = 2.5$ mV, and $\\frac{2.5}{5.1} = 49\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.5,
+      5.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the fall in millivolts, not a percentage."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.6,
+        5.1
+       ]
+      },
+      "why": "That is the share remaining."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-11",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the drug that slows the breakdown of acetylcholine help?",
+   "stimulus": "organ-specific-autoimmunity-s3",
+   "options": [
+    "It removes the antibody from the receptors",
+    "More transmitter stays in the gap",
+    "It makes the muscle produce new receptors within minutes",
+    "It blocks the antibody from being made by plasma cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treating the consequence can work well while the cause is dealt with separately.",
+    "options": [
+     "A drug that slows an enzyme does not strip antibody off.",
+     "Right: it restores no receptors, and it makes the most of those that are left.",
+     "New receptors take far longer than the few minutes of this test.",
+     "Antibody production is unchanged during the test."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-12",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Antibodies from this patient are injected into mice for several days. The mice become weak and their muscle receptor numbers fall. What does this show?",
+   "stimulus": "organ-specific-autoimmunity-s3",
+   "options": [
+    "The antibody itself causes the weakness",
+    "The mice were sensitized to the human antibody",
+    "Mice naturally lose muscle receptors with handling",
+    "The patient also has a muscle disease of another kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare with the last chapter: serum transfers an antibody disease, and only cells transfer a T cell one.",
+    "options": [
+     "Right: transferring antibody transfers the disease, which is the test that settles it.",
+     "The weakness follows the antibody and matches the human disease.",
+     "The control mice given other antibody stay strong.",
+     "The transfer experiment points at the antibody, not at the muscle."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-13",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An antibody binds a receptor. Which effects are possible? Select all that apply.",
+   "options": [
+    "It raises the number of receptors the cell makes",
+    "It cross-links receptors so the cell takes them inside",
+    "It blocks the normal partner from binding",
+    "It switches the receptor on, as its hormone would",
+    "It changes the gene for the receptor"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "On, off, or gone: three results from binding the same molecule.",
+    "options": [
+     "Binding a receptor does not drive the cell to make more of it.",
+     "Losing receptors from the surface is one way myasthenia gravis works.",
+     "This is a blocking autoantibody, and the cell behaves as if the signal were missing.",
+     "This is a stimulating autoantibody, and it ignores the feedback that controls the hormone.",
+     "An antibody binds a protein on the outside of a cell and does not reach the gene."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-14",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the damage in these diseases stay in one organ?",
+   "options": [
+    "Lymphocytes stay inside the organ they are born in",
+    "Each organ has its own kind of antibody",
+    "The target molecule is made there alone",
+    "Antibody is made inside the organ it attacks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where the target is decides where the disease is.",
+    "options": [
+     "Lymphocytes recirculate through the whole body.",
+     "All of them use the same antibody classes.",
+     "Right: the thyroid receptor, the islet proteins and the muscle receptor each sit in one place.",
+     "Plasma cells sit mostly in marrow and lymphoid tissue."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-15",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pregnant patient has a disease of this kind. Which features make a short-lived disease in the newborn likely? Select all that apply.",
+   "options": [
+    "The target is reachable from the blood",
+    "The damage is done by IgG against a molecule on the cell surface",
+    "The damage is done by T cells",
+    "The mother has a high titer of IgM against the target"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Three questions: which class, which side of the membrane, and can it be reached.",
+    "options": [
+     "An antibody cannot act on a protein kept inside a living cell.",
+     "IgG crosses the placenta and can reach the same molecule in the fetus.",
+     "T cells do not cross the placenta in a way that transfers disease.",
+     "IgM does not cross the placenta."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-16",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single finding best shows that an autoantibody causes a disease rather than marking it? Select all that apply.",
+   "options": [
+    "The antibody level falls during treatment",
+    "Transferring the antibody reproduces the disease in an animal",
+    "The antibody binds its target tightly",
+    "The antibody is found in most patients"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask what the antibody can do on its own, away from the patient.",
+    "options": [
+     "Many markers fall when disease activity falls.",
+     "Only a cause can be transferred this way.",
+     "Binding tightly says nothing about doing harm.",
+     "Markers are found in most patients too."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-17",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug removes B cells that carry CD20. In which of these patients would you expect the clearest benefit?",
+   "options": [
+    "The child whose islets are being destroyed by T cells",
+    "A patient whose disease is driven by activated macrophages",
+    "A patient with no autoantibody of any kind",
+    "The patient whose muscle receptors are blocked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long-lived plasma cells carry no CD20, which is one reason such treatment works slowly and not completely.",
+    "options": [
+     "The killing there is done by T cells, and much of the damage is already done.",
+     "That route does not depend on new antibody.",
+     "There would be no antibody for the treatment to lower.",
+     "Right: fewer B cells means less new antibody over weeks, and what is there is cleared."
+    ]
+   }
+  },
+  {
+   "id": "imm-organ-specific-autoimmunity-18",
+   "unit": "autoimmune-disease",
+   "topic": "organ-specific-autoimmunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort the three thyroid patterns.",
+   "why": {
+    "correct": "Read the pair of numbers first, then ask what the antibody binds."
+   },
+   "specific": {
+    "frame": "An antibody that switches the TSH receptor on gives ___ thyroid hormone and ___ TSH. An antibody against an enzyme inside the gland goes with ___.",
+    "slots": {
+     "a": {
+      "label": "Hormone",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gland being driven makes more hormone, not less."
+      }
+     },
+     "b": {
+      "label": "TSH",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pituitary turns its signal down when hormone is high."
+      }
+     },
+     "c": {
+      "label": "The gland",
+      "options": [
+       "destruction and a falling hormone level",
+       "an overactive gland"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An enzyme inside the gland is not a receptor that can be switched on."
+      }
+     }
+    },
+    "model": "High hormone, low TSH, and destruction with a falling hormone level."
+   }
+  }
+ ]
+}
