@@ -2177,7 +2177,8 @@
    "antibodies",
    "growth hormone",
    "steroid hormone",
-   "glucagon"
+   "glucagon",
+   "prolactin"
   ]
  },
  "concepts": [
@@ -6715,6 +6716,124 @@
    "taughtIn": "hormone-classes-levels",
    "dependsOn": [
     "affinity"
+   ]
+  },
+  {
+   "id": "posterior-pituitary",
+   "term": "posterior pituitary",
+   "aliases": [
+    "neurohypophysis",
+    "posterior lobe"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "neurohormone",
+    "axonal-transport"
+   ]
+  },
+  {
+   "id": "vasopressin-oxytocin",
+   "term": "vasopressin",
+   "aliases": [
+    "antidiuretic hormone",
+    "ADH",
+    "AVP",
+    "oxytocin"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "posterior-pituitary"
+   ]
+  },
+  {
+   "id": "hypophyseal-portal-vessels",
+   "term": "hypophyseal portal vessels",
+   "aliases": [
+    "hypothalamic-pituitary portal vessels",
+    "hypophyseal portal system",
+    "pituitary portal vessels"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "neurohormone"
+   ]
+  },
+  {
+   "id": "releasing-hormone",
+   "term": "releasing hormone",
+   "aliases": [
+    "TRH",
+    "CRH",
+    "GnRH",
+    "GHRH",
+    "somatostatin",
+    "inhibiting hormone",
+    "thyrotropin-releasing hormone",
+    "corticotropin-releasing hormone",
+    "gonadotropin-releasing hormone"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "hypophyseal-portal-vessels",
+    "pulsatile-secretion"
+   ]
+  },
+  {
+   "id": "anterior-pituitary",
+   "term": "anterior pituitary",
+   "aliases": [
+    "adenohypophysis",
+    "anterior lobe"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "releasing-hormone"
+   ]
+  },
+  {
+   "id": "trophic-hormone",
+   "term": "trophic hormone",
+   "aliases": [
+    "tropic hormone",
+    "TSH",
+    "ACTH",
+    "thyroid-stimulating hormone",
+    "adrenocorticotropic hormone"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "anterior-pituitary"
+   ]
+  },
+  {
+   "id": "gonadotropin",
+   "term": "gonadotropin",
+   "aliases": [
+    "LH",
+    "FSH",
+    "luteinizing hormone",
+    "follicle-stimulating hormone"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "anterior-pituitary"
+   ]
+  },
+  {
+   "id": "primary-secondary-disorder",
+   "term": "primary endocrine disorder",
+   "aliases": [
+    "secondary endocrine disorder",
+    "primary disorder",
+    "secondary disorder",
+    "endocrine axis",
+    "endocrine axes",
+    "long-loop feedback"
+   ],
+   "taughtIn": "hypothalamus-pituitary-axes",
+   "dependsOn": [
+    "trophic-hormone",
+    "negative-feedback"
    ]
   },
   {

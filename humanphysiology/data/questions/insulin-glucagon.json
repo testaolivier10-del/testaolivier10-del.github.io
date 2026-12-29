@@ -1,0 +1,763 @@
+{
+ "stimuli": {
+  "insulin-glucagon-s1": {
+   "kind": "quantitative",
+   "title": "Islets in a dish",
+   "text": "Invented islets were kept in fluid with different additions. Drug O holds K<sub>ATP</sub> channels open. Drug S closes them. Insulin in the fluid was measured after 30 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Insulin from islets (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Glucose (mM)",
+     "Added",
+     "Insulin released (% of dish 2)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "nothing",
+      "6"
+     ],
+     [
+      "2",
+      "15",
+      "nothing",
+      "100"
+     ],
+     [
+      "3",
+      "15",
+      "drug O",
+      "8"
+     ],
+     [
+      "4",
+      "3",
+      "drug S",
+      "71"
+     ],
+     [
+      "5",
+      "15",
+      "drug O and high K<sup>+</sup>",
+      "83"
+     ],
+     [
+      "6",
+      "15",
+      "Ca<sup>2+</sup> taken out of the fluid",
+      "5"
+     ]
+    ]
+   }
+  },
+  "insulin-glucagon-s2": {
+   "kind": "quantitative",
+   "title": "Two hormones, two lifetimes",
+   "text": "The body releases insulin and C-peptide in equal numbers. In this simple model, the half-life in plasma is 5 minutes for insulin and 30 minutes for C-peptide. Secretion stops suddenly at time zero, when insulin is 240 pmol/L and C-peptide is 1200 pmol/L.",
+   "invented": true,
+   "table": {
+    "caption": "Levels when secretion stops (invented data for practice)",
+    "cols": [
+     "At time zero",
+     "Level (pmol/L)",
+     "Half-life (min)"
+    ],
+    "rows": [
+     [
+      "Insulin",
+      "240",
+      "5"
+     ],
+     [
+      "C-peptide",
+      "1200",
+      "30"
+     ]
+    ]
+   }
+  },
+  "insulin-glucagon-s3": {
+   "kind": "quantitative",
+   "title": "Bread or eggs",
+   "text": "Two invented meals with the same energy were eaten by the same volunteers on different days. Values are 45 minutes after the meal.",
+   "invented": true,
+   "table": {
+    "caption": "Two meals (invented data for practice)",
+    "cols": [
+     "",
+     "Before eating",
+     "After white bread",
+     "After egg whites"
+    ],
+    "rows": [
+     [
+      "Glucose (mg/dL)",
+      "88",
+      "142",
+      "90"
+     ],
+     [
+      "Insulin (pmol/L)",
+      "40",
+      "380",
+      "150"
+     ],
+     [
+      "Glucagon (pmol/L)",
+      "10",
+      "5",
+      "20"
+     ]
+    ]
+   }
+  },
+  "insulin-glucagon-s4": {
+   "kind": "quantitative",
+   "title": "By mouth or by vein",
+   "text": "A volunteer drinks a glucose solution. On another day, glucose is dripped into a vein so that plasma glucose follows exactly the same curve. The total insulin released over three hours is measured with C-peptide.",
+   "invented": true,
+   "table": {
+    "caption": "The same plasma glucose, two routes (invented data for practice)",
+    "cols": [
+     "Glucose given",
+     "Total insulin released (nmol)"
+    ],
+    "rows": [
+     [
+      "By mouth",
+      "54"
+     ],
+     [
+      "By vein",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-insulin-glucagon-1",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells release insulin, and when?",
+   "options": [
+    "Alpha cells of the islets, when plasma glucose falls",
+    "Beta cells of the islets, when plasma glucose rises",
+    "Liver cells, when they are filled up with glycogen",
+    "Cells of the pancreas that make digestive enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The islets are small groups of hormone cells scattered among the enzyme cells of the pancreas.",
+    "options": [
+     "Alpha cells answer a fall in glucose with glucagon.",
+     "Right: glucose itself is the main signal for them.",
+     "The liver responds to insulin. It does not make it.",
+     "Those cells send enzymes into a duct. Insulin goes into the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-2",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more insulin do the islets release at 15 mM glucose than at 3 mM?",
+   "stimulus": "insulin-glucagon-s1",
+   "why": {
+    "correct": "100/6 = 17 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      6
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 94,
+      "why": "That is the difference in percent points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-3",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dish 4 has little glucose but releases much insulin. What does this show?",
+   "stimulus": "insulin-glucagon-s1",
+   "options": [
+    "Drug S is broken down in the cell and gives it ATP",
+    "Drug S brings more glucose into the beta cells",
+    "Beta cells can do without Ca<sup>2+</sup> when they are given a drug",
+    "Closing the channel is enough, even with little fuel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glucose acts by way of ATP, and ATP acts by closing the channel. A drug can join the chain at that point.",
+    "options": [
+     "The drug acts on a channel in the membrane. It is no fuel.",
+     "There is hardly any glucose in the fluid to bring in.",
+     "Dish 6 shows how much depends on Ca<sup>2+</sup>, and nothing here shows an exception.",
+     "Right: the drug does the step that ATP does after a meal."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-4",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does high K<sup>+</sup> bring secretion back in dish 5, although drug O holds the channels open?",
+   "stimulus": "insulin-glucagon-s1",
+   "options": [
+    "It depolarizes the cell directly, so Ca<sup>2+</sup> channels open",
+    "It pushes drug O off the channel, so the channel closes",
+    "It is taken up and burned, so that ATP goes up again",
+    "It carries more glucose into the cell on a symporter in the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The channel matters only because it sets the voltage. Change the voltage another way and the later steps run.",
+    "options": [
+     "Right: raising K<sup>+</sup> outside moves its equilibrium potential toward zero, and the cell follows.",
+     "Open K<sup>+</sup> channels are exactly what lets high K<sup>+</sup> depolarize the cell.",
+     "An ion is no fuel.",
+     "Glucose enters beta cells by facilitated diffusion."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-5",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step does dish 6 block?",
+   "stimulus": "insulin-glucagon-s1",
+   "options": [
+    "Glucose entering the cell",
+    "Glucose being used to make ATP",
+    "Vesicles fusing with the membrane",
+    "The K<sub>ATP</sub> channel closing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the chain and ask where Ca<sup>2+</sup> first appears: after the depolarization, just before release.",
+    "options": [
+     "Glucose carriers do not need Ca<sup>2+</sup>.",
+     "ATP rises as usual when Ca<sup>2+</sup> is missing outside.",
+     "Right: Ca<sup>2+</sup> that flows in is the trigger for exocytosis, as at a synapse.",
+     "ATP still closes it. The cell depolarizes, but no Ca<sup>2+</sup> can enter."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-6",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the insulin level after 20 minutes, in pmol/L?",
+   "stimulus": "insulin-glucagon-s2",
+   "why": {
+    "correct": "20 minutes is four half-lives: 240 → 120 → 60 → 30 → 15 pmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      240,
+      20,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "pmol/L",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is two half-lives. In 20 minutes four of them pass."
+     },
+     {
+      "from": {
+       "fn": "halfLife",
+       "args": [
+        240,
+        20,
+        30
+       ]
+      },
+      "why": "That uses the half-life of C-peptide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-7",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the C-peptide level after the same 20 minutes, in pmol/L?",
+   "stimulus": "insulin-glucagon-s2",
+   "why": {
+    "correct": "20/30 = 0.67 of a half-life. 1200 × 0.5<sup>0.67</sup> = 756 pmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      1200,
+      20,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "pmol/L",
+    "tol": 12,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "The fall is not a straight line. Use 0.5 to the power of 20/30."
+     },
+     {
+      "value": 400,
+      "why": "That takes away two thirds. After a whole half-life, half is still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-8",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two are released in equal numbers. Why is there five times more C-peptide in the plasma at time zero?",
+   "stimulus": "insulin-glucagon-s2",
+   "options": [
+    "Beta cells release it earlier than insulin",
+    "It is cleared more slowly, so it builds up",
+    "Each proinsulin is cut into five C-peptides",
+    "Muscle and fat cells release C-peptide too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is mass balance: at steady state the level is set by inflow and by how fast the substance leaves.",
+    "options": [
+     "They sit in the same vesicle and leave together.",
+     "Right: with the same inflow, the substance that leaves more slowly settles at a higher level.",
+     "Each proinsulin gives one insulin and one C-peptide.",
+     "It comes from beta cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-9",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person who injects insulin has a high insulin level and hardly any C-peptide. How do you read this?",
+   "stimulus": "insulin-glucagon-s2",
+   "options": [
+    "The kidneys have cleared the C-peptide unusually fast",
+    "The beta cells are making far too much insulin",
+    "The insulin was cut wrongly inside the beta cells",
+    "The insulin came from outside, and the beta cells rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "C-peptide reports what the person's own beta cells are doing.",
+    "options": [
+     "That is possible in principle, but the injection explains both numbers at once.",
+     "Then C-peptide would be high as well.",
+     "Then proinsulin would be released, not plain insulin alone.",
+     "Right: injected insulin contains no C-peptide."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-10",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the ratio of insulin to glucagon rise after the bread?",
+   "stimulus": "insulin-glucagon-s3",
+   "why": {
+    "correct": "Before: 40/10 = 4. After: 380/5 = 76. 76/4 = 19 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        380,
+        5
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        40,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 9.5,
+      "why": "That is the change in insulin alone. Glucagon fell by half, which doubles the ratio again."
+     },
+     {
+      "value": 76,
+      "why": "That is the ratio after the meal. Compare it with the ratio before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-11",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio of insulin to glucagon after the egg whites, divided by the ratio before eating?",
+   "stimulus": "insulin-glucagon-s3",
+   "why": {
+    "correct": "150/20 = 7.5, and 7.5/4 = 1.9. The balance shifts only a little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        150,
+        20
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        40,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.75,
+      "why": "That is insulin alone. Glucagon doubled, which takes half of the rise away."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the ratio itself. Divide it by 4, the ratio before eating."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-12",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Egg whites hold protein and almost no carbohydrate. Why is it useful that they raise glucagon as well as insulin?",
+   "stimulus": "insulin-glucagon-s3",
+   "options": [
+    "Glucagon helps the gut to split protein into amino acids",
+    "Glucagon carries amino acids from plasma into muscle cells",
+    "Glucagon has the liver replace the glucose insulin puts away",
+    "Glucagon blocks insulin receptors, so that insulin has no effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Amino acids stimulate both kinds of cell. Insulin lets the amino acids be stored as protein, and glucagon keeps glucose from falling.",
+    "options": [
+     "It has no part in digestion.",
+     "Insulin favors this uptake. Glucagon acts on the liver.",
+     "Right: insulin alone would pull glucose down, as the meal brings none.",
+     "The hormones act on their own receptors. Their effects oppose each other in the liver."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-13",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The incretin effect is the share of the oral response that the vein cannot explain. What is it, in percent?",
+   "stimulus": "insulin-glucagon-s4",
+   "why": {
+    "correct": "(54 − 21)/54 = 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        54,
+        21
+       ]
+      },
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          54,
+          21
+         ]
+        },
+        21
+       ]
+      },
+      "why": "Divide by the oral response, 54. It is the whole that you are splitting."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        54
+       ]
+      },
+      "why": "That is the share that glucose in the blood explains. The rest is the incretin effect."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-14",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Plasma glucose was the same on both days. What makes the difference?",
+   "stimulus": "insulin-glucagon-s4",
+   "options": [
+    "Hormones that the gut releases as sugar arrives",
+    "Glucose that goes from the gut to the pancreas directly",
+    "Insulin that is taken up from the gut with the sugar",
+    "Beta cells that taste sugar through nerves in the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gut tells the pancreas that sugar is coming. This is feedforward.",
+    "options": [
+     "Right: GLP-1 and GIP reach the beta cells through the blood and strengthen their response.",
+     "The blood of the gut flows to the liver. The islets see arterial blood.",
+     "No insulin was swallowed, and the gut would digest it.",
+     "Nerves do help when you see and taste food, but not in this way."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-15",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "GLP-1 raises cAMP in beta cells. Its effect is strong at high glucose and very weak at low glucose. What follows?",
+   "stimulus": "insulin-glucagon-s4",
+   "options": [
+    "It would lower glucose further in a person who has not eaten",
+    "It makes the response larger but does not start it",
+    "It works by a chain that is quite separate from glucose",
+    "It closes insulin channels when there is glucose around"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An amplifier needs an input. This keeps the gut signal from causing low blood sugar.",
+    "options": [
+     "At low glucose it hardly stimulates the beta cells.",
+     "Right: Ca<sup>2+</sup> must enter first, and that needs glucose. cAMP then increases release.",
+     "Then it would act at any level of glucose.",
+     "Insulin leaves in vesicles, not through channels."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-16",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Plasma glucose rises after lunch. Complete the chain in a beta cell.",
+   "why": {
+    "correct": "A closed K<sup>+</sup> channel is what depolarizes the cell."
+   },
+   "specific": {
+    "frame": "More glucose is burned, so ATP goes ___. The K<sub>ATP</sub> channels ___, the cell ___, and Ca<sup>2+</sup> flows in.",
+    "slots": {
+     "a": {
+      "label": "ATP",
+      "options": [
+       "up",
+       "down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More fuel gives more ATP."
+      }
+     },
+     "b": {
+      "label": "Channels",
+      "options": [
+       "close",
+       "open"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These channels are open when ATP is low. That keeps the cell quiet."
+      }
+     },
+     "c": {
+      "label": "Membrane",
+      "options": [
+       "depolarizes",
+       "hyperpolarizes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less K<sup>+</sup> leaves, so the inside becomes less negative."
+      }
+     }
+    },
+    "model": "More glucose is burned, so ATP goes up. The K<sub>ATP</sub> channels close, the cell depolarizes, and Ca<sup>2+</sup> flows in."
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-17",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these does insulin do? Select all that apply.",
+   "options": [
+    "It has more GLUT4 put into the surface of muscle cells",
+    "It has the liver turn amino acids into new glucose",
+    "It puts GLUT4 into the surface of neurons in the brain",
+    "It slows the release of fatty acids from fat cells"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Insulin stores fuel: glucose, fat and amino acids all go into cells.",
+    "options": [
+     "Right: this is how resting muscle and fat take up glucose after a meal.",
+     "Not right: insulin slows gluconeogenesis.",
+     "Not right: most of the brain takes up glucose on other carriers, with or without insulin.",
+     "Right: the enzyme that frees them is switched off."
+    ]
+   }
+  },
+  {
+   "id": "hph-insulin-glucagon-18",
+   "unit": "metabolism-temperature",
+   "topic": "insulin-glucagon",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person is frightened. Sympathetic nerves act on the islets. Which response helps the body get ready? Select all that apply.",
+   "options": [
+    "More insulin and less glucagon",
+    "More insulin and more glucagon",
+    "Less insulin and more glucagon",
+    "Less insulin and less glucagon"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Insulin falls through α<sub>2</sub> receptors on the beta cells, and glucagon rises.",
+    "options": [
+     "Not right: this would store glucose just when it is needed.",
+     "Not right: this is the pattern after a meal of protein.",
+     "Right: the liver releases glucose, and resting tissues take less of it.",
+     "Not right: without glucagon, the liver would release less."
+    ]
+   }
+  }
+ ]
+}
