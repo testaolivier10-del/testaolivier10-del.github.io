@@ -9214,6 +9214,96 @@
    "dependsOn": [
     "v2-receptor"
    ]
+  },
+  {
+   "id": "detrusor",
+   "term": "detrusor muscle",
+   "aliases": [
+    "detrusor"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": []
+  },
+  {
+   "id": "ureter",
+   "term": "ureter",
+   "aliases": [
+    "ureters"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "tubule-segments"
+   ]
+  },
+  {
+   "id": "internal-urethral-sphincter",
+   "term": "internal urethral sphincter",
+   "aliases": [
+    "internal sphincter"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "detrusor"
+   ]
+  },
+  {
+   "id": "external-urethral-sphincter",
+   "term": "external urethral sphincter",
+   "aliases": [
+    "external sphincter"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "detrusor"
+   ]
+  },
+  {
+   "id": "bladder-compliance",
+   "term": "bladder compliance",
+   "aliases": [
+    "cystometry",
+    "cystometrogram"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "detrusor"
+   ]
+  },
+  {
+   "id": "micturition-reflex",
+   "term": "micturition reflex",
+   "aliases": [
+    "micturition"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "detrusor",
+    "internal-urethral-sphincter",
+    "external-urethral-sphincter"
+   ]
+  },
+  {
+   "id": "pontine-micturition-center",
+   "term": "pontine micturition center",
+   "aliases": [],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "micturition-reflex"
+   ]
+  },
+  {
+   "id": "urinary-incontinence",
+   "term": "urinary incontinence",
+   "aliases": [
+    "stress incontinence",
+    "urge incontinence",
+    "overflow incontinence",
+    "incontinence"
+   ],
+   "taughtIn": "micturition",
+   "dependsOn": [
+    "micturition-reflex"
+   ]
   }
  ],
  "circularDependencies": []

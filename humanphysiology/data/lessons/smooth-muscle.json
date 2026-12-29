@@ -1,0 +1,71 @@
+{
+ "topic": "smooth-muscle",
+ "hook": "While you read this, a thin layer of muscle in thousands of small arteries is holding your blood pressure up. It has not rested since before you were born. If it were skeletal muscle, it would have tired within minutes.",
+ "prereq": [
+  {
+   "q": "What does Ca²⁺ bind to in a skeletal muscle fiber?",
+   "options": [
+    "Troponin",
+    "Calmodulin",
+    "Myosin"
+   ],
+   "correct": 0,
+   "why": "Troponin then moves tropomyosin off actin.",
+   "review": "excitation-contraction-coupling"
+  },
+  {
+   "q": "What does a protein kinase do?",
+   "options": [
+    "It adds a phosphate to a protein",
+    "It takes a phosphate off a protein",
+    "It cuts a protein in two"
+   ],
+   "correct": 0,
+   "why": "A phosphatase does the reverse.",
+   "review": "g-proteins-second-messengers"
+  }
+ ],
+ "figure": {
+  "figure": "smooth-muscle-switch",
+  "caption": "Two enzymes pull in opposite directions. Their balance sets the force."
+ },
+ "chain": [
+  {
+   "cause": "Ca<sup>2+</sup> enters or leaves the store",
+   "effect": "it binds calmodulin"
+  },
+  {
+   "cause": "Ca<sup>2+</sup>-calmodulin turns on MLCK",
+   "effect": "the light chains of myosin get a phosphate"
+  },
+  {
+   "cause": "Myosin heads can now cycle",
+   "effect": "the cell shortens slowly and holds on"
+  },
+  {
+   "cause": "Ca<sup>2+</sup> falls, and the phosphatase wins",
+   "effect": "the phosphate is taken off, and the cell relaxes"
+  }
+ ],
+ "ideas": [
+  "The switch is on <i>myosin</i>, not on actin. There is no troponin.",
+  "Ca<sup>2+</sup> comes from outside and from the store.",
+  "Force = balance of kinase and phosphatase. Nerves, hormones, stretch and local signals can shift it.",
+  "Slow heads and the latch state: force for hours at very little cost."
+ ],
+ "misconception": {
+  "wrong": "Smooth muscle is a weak version of skeletal muscle.",
+  "right": "For its area it can pull as hard. It is slower, uses far less ATP and answers to many kinds of signal."
+ },
+ "check": [
+  "hph-smooth-muscle-1",
+  "hph-smooth-muscle-2",
+  "hph-smooth-muscle-4",
+  "hph-smooth-muscle-5",
+  "hph-smooth-muscle-6",
+  "hph-smooth-muscle-8",
+  "hph-smooth-muscle-11",
+  "hph-smooth-muscle-13"
+ ],
+ "summary": "Smooth muscle has actin and myosin but no sarcomeres and no troponin. Calcium with calmodulin turns on MLCK, which puts a phosphate on myosin, and a phosphatase takes it off. Calcium comes from outside and from the store, after a change in voltage or a signal at a receptor. The latch state holds force cheaply, and sheets of cells joined by gap junctions act as one."
+}
