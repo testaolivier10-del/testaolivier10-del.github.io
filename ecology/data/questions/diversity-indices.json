@@ -95,8 +95,8 @@
   },
   "diversity-indices-s4": {
    "kind": "quantitative",
-   "title": "Two fish out of ten",
-   "text": "A pond net holds 10 fish: 6 roach, 3 perch and 1 pike. For small samples, many classes use $D = \\sum \\frac{n(n-1)}{N(N-1)}$, since the second fish is picked from those that are left.",
+   "title": "Ten fish in a net",
+   "text": "A net in a canal holds 10 fish: 5 roach, 4 perch and 1 pike. For small samples, many classes use $D = \\sum \\frac{n(n-1)}{N(N-1)}$, since the second fish is picked from those that are left.",
    "invented": true,
    "table": {
     "caption": "A small catch (invented data for practice)",
@@ -107,11 +107,11 @@
     "rows": [
      [
       "Roach",
-      "6"
+      "5"
      ],
      [
       "Perch",
-      "3"
+      "4"
      ],
      [
       "Pike",
@@ -389,7 +389,7 @@
     "prob": false,
     "unit": "species",
     "askUnit": false,
-    "tol": 0.1,
+    "tol": 0.2,
     "mistakes": [
      {
       "value": 16,
@@ -525,7 +525,7 @@
    "q": "What is <i>D</i> with this small sample formula?",
    "stimulus": "diversity-indices-s4",
    "why": {
-    "correct": "$\\frac{6 \\times 5 + 3 \\times 2 + 1 \\times 0}{10 \\times 9} = \\frac{36}{90} = 0.40$."
+    "correct": "$\\frac{5 \\times 4 + 4 \\times 3 + 1 \\times 0}{10 \\times 9} = \\frac{32}{90} = 0.36$."
    },
    "numeric": {
     "from": {
@@ -534,8 +534,8 @@
       {
        "fn": "add",
        "args": [
-        30,
-        6,
+        20,
+        12,
         0
        ]
       },
@@ -543,15 +543,15 @@
      ]
     },
     "prob": false,
-    "tol": 0.004,
+    "tol": 0.005,
     "mistakes": [
      {
       "from": {
        "fn": "simpsonD",
        "args": [
         [
-         6,
-         3,
+         5,
+         4,
          1
         ]
        ]
@@ -569,7 +569,7 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "The sum of <i>p</i>² for the same catch is 0.46. Why is it larger than 0.40?",
+   "q": "The sum of <i>p</i>² for the same catch is 0.42. Why is it larger than 0.36?",
    "stimulus": "diversity-indices-s4",
    "options": [
     "It leaves out the pike, since there is just one",
@@ -663,7 +663,7 @@
     "correct": "Richness gives a rare species full weight. Simpson gives weight to the common ones. Shannon lies between.",
     "options": [
      "Right: it goes up by one whole species, however rare it is.",
-     "Not right: a share of 0.001 adds almost nothing to the sum of squares.",
+     "Not right: its share is about 0.001, and 0.001² is one part in a million.",
      "Not right: it changes by about one part in a thousand.",
      "Not right: it depends mostly on the common species."
     ]

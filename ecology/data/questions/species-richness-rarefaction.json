@@ -32,7 +32,7 @@
   "species-richness-rarefaction-s2": {
    "kind": "quantitative",
    "title": "Stream insects by hand",
-   "text": "A net from a stream holds 10 insects: 6 mayflies, 3 caddisflies and 1 stonefly, each of one species. You want to know how many species 3 insects, drawn at random, would show. There are $\\binom{10}{3} = 120$ ways to draw 3 of 10.",
+   "text": "A net from a stream holds 10 insects: 7 mayflies, 2 caddisflies and 1 stonefly, each of one species. You want to know how many species 3 insects, drawn at random, would show. There are $\\binom{10}{3} = 120$ ways to draw 3 of 10.",
    "invented": true,
    "table": {
     "caption": "Ten insects from a stream (invented data for practice)",
@@ -44,13 +44,13 @@
     "rows": [
      [
       "Mayfly",
-      "6",
-      "4"
+      "7",
+      "1"
      ],
      [
       "Caddisfly",
-      "3",
-      "35"
+      "2",
+      "56"
      ],
      [
       "Stonefly",
@@ -329,7 +329,7 @@
    "q": "How many species do you expect in a draw of 3 insects?",
    "stimulus": "species-richness-rarefaction-s2",
    "why": {
-    "correct": "Each species counts with the chance that it is included. $3 - \\frac{4 + 35 + 84}{120} = 3 - 1.025 = 1.975$, about 2 species."
+    "correct": "Each species counts with the chance that it is included. $3 - \\frac{1 + 56 + 84}{120} = 3 - 1.175 = 1.825$, about 1.8 species."
    },
    "numeric": {
     "from": {
@@ -342,8 +342,8 @@
         {
          "fn": "add",
          "args": [
-          4,
-          35,
+          1,
+          56,
           84
          ]
         },
@@ -364,8 +364,8 @@
         {
          "fn": "add",
          "args": [
-          4,
-          35,
+          1,
+          56,
           84
          ]
         },

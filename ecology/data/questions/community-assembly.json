@@ -33,31 +33,31 @@
   },
   "community-assembly-s2": {
    "kind": "quantitative",
-   "title": "Two fungi, two orders",
-   "text": "Sterile blocks of beech wood get two fungi, crust and bracket. In some blocks one is given a head start of two weeks. After six months, the share of the wood held by each is measured.",
+   "title": "Two settlers, two orders",
+   "text": "Bare tiles hang under a harbor pier. Larvae of a sponge and of a sea squirt are let onto them, and nothing else gets in. On some tiles one of the two has a head start of ten days. After four months, the share of the tile that each covers is measured.",
    "invented": true,
    "table": {
-    "caption": "Fungi in beech blocks (invented data for practice)",
+    "caption": "Animals on harbor tiles (invented data for practice)",
     "cols": [
      "Order",
-     "Crust (% of wood)",
-     "Bracket (% of wood)"
+     "Sponge (% of tile)",
+     "Sea squirt (% of tile)"
     ],
     "rows": [
      [
-      "Crust first",
-      "84",
-      "6"
+      "Sponge first",
+      "78",
+      "9"
      ],
      [
-      "Bracket first",
-      "10",
-      "75"
+      "Sea squirt first",
+      "12",
+      "81"
      ],
      [
       "Both together",
-      "48",
-      "42"
+      "46",
+      "41"
      ]
     ]
    }
@@ -254,17 +254,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "How many times as much wood does the crust hold when it comes first, compared with when it comes second?",
+   "q": "How many times as much of the tile does the sponge cover when it comes first, compared with when it comes second?",
    "stimulus": "community-assembly-s2",
    "why": {
-    "correct": "$\\frac{84}{10} = 8.4$ times."
+    "correct": "$\\frac{78}{12} = 6.5$ times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      84,
-      10
+      78,
+      12
      ]
     },
     "prob": false,
@@ -276,11 +276,11 @@
       "from": {
        "fn": "div",
        "args": [
-        84,
-        6
+        78,
+        9
        ]
       },
-      "why": "You compared the two fungi in one row. Compare the crust in the first and second rows."
+      "why": "You compared the two animals in one row. Compare the sponge in the first and second rows."
      }
     ]
    }
@@ -296,19 +296,19 @@
    "q": "What does the experiment show?",
    "stimulus": "community-assembly-s2",
    "options": [
-    "The crust is the better competitor in beech wood",
-    "Whoever comes first holds most of the wood",
-    "The two fungi do not affect each other",
-    "Two weeks are too short for a head start to count"
+    "The sponge is the better competitor on tiles",
+    "Whoever comes first holds most of the tile",
+    "The two animals do not affect each other",
+    "Ten days are too short for a head start to count"
    ],
    "correct": 1,
    "why": {
-    "correct": "The same two species and the same wood give two different communities.",
+    "correct": "The same two species and the same tiles give two different communities.",
     "options": [
      "Then it would win in each row. It loses when it comes second.",
-     "Right: this is a priority effect. The first one has used the food or changed the wood.",
+     "Right: this is a priority effect. The first one has taken the space.",
      "Then the order would not matter.",
-     "The shares are nearly reversed after a head start of two weeks."
+     "The shares are nearly reversed after a head start of ten days."
     ]
    }
   },
@@ -320,13 +320,13 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "In a forest, spores of the two fungi land on fallen logs in random order. What do you expect when you compare many logs of the same wood?",
+   "q": "Along a coast, larvae of the two animals reach bare boulders in random order. What do you expect when you compare many boulders of the same rock at the same depth?",
    "stimulus": "community-assembly-s2",
    "options": [
-    "Low beta diversity, since the logs are of one kind of wood",
-    "Logs with equal shares of both fungi",
-    "High beta diversity, though the logs are alike",
-    "One fungus on nearly each log, since it is stronger"
+    "Low beta diversity, since the boulders are of one kind of rock",
+    "Boulders with equal shares of both animals",
+    "High beta diversity, though the boulders are alike",
+    "Sponge on nearly each boulder, since it is stronger"
    ],
    "correct": 2,
    "why": {
@@ -334,7 +334,7 @@
     "options": [
      "Equal conditions do not guarantee equal communities here.",
      "That needs both to arrive at the same time.",
-     "Right: some logs will be crust logs and others bracket logs, depending on who came first.",
+     "Right: some will be sponge boulders and others sea squirt boulders, depending on who came first.",
      "Neither wins on its own merit in the table."
     ]
    }
@@ -388,7 +388,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 3,
-   "q": "A tree dies. What is the chance that an oak is replaced by a tree of another species?",
+   "q": "A tree dies. What is the chance that it is an oak <i>and</i> that a tree of another species takes its place?",
    "stimulus": "community-assembly-s3",
    "why": {
     "correct": "The dead tree is an oak with chance $\\frac{200}{400}$. Of the 399 survivors, 200 are beeches or limes. So $0.5 \\times \\frac{200}{399} = 0.251$."
@@ -418,7 +418,7 @@
     "mistakes": [
      {
       "value": 0.5,
-      "why": "That is the chance that an oak dies. The new tree must also be of another species."
+      "why": "That is just one of the two steps: an oak dies (0.50), or another species follows a dead oak (0.501). Both must happen, so multiply."
      }
     ]
    }
