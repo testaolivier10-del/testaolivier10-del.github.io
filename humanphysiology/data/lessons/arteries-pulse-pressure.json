@@ -1,0 +1,72 @@
+{
+ "topic": "arteries-pulse-pressure",
+ "hook": "The heart ejects in spurts, and yet blood runs through your fingertips without a pause. The trick is in the walls of your large arteries.",
+ "prereq": [
+  {
+   "q": "Which vessels hold the largest share of the resistance?",
+   "options": [
+    "The arterioles",
+    "The aorta",
+    "The capillaries"
+   ],
+   "correct": 0,
+   "why": "The largest pressure drop at the same flow marks the largest resistance.",
+   "review": "blood-flow-resistance"
+  },
+  {
+   "q": "What happens to the ventricles in diastole?",
+   "options": [
+    "They relax and fill",
+    "They contract and eject",
+    "They hold a constant volume"
+   ],
+   "correct": 0,
+   "why": "The aortic valve is shut at that time.",
+   "review": "cardiac-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "arteries-pulse-pressure-reservoir",
+  "caption": "Top: the wall stretches while the ventricle ejects. Bottom: the wall recoils while the ventricle fills."
+ },
+ "chain": [
+  {
+   "cause": "The ventricle ejects faster than blood can leave through the arterioles",
+   "effect": "the large arteries stretch and pressure rises to systolic"
+  },
+  {
+   "cause": "The valve shuts and the wall recoils",
+   "effect": "blood keeps flowing and pressure sinks slowly to diastolic"
+  },
+  {
+   "cause": "The arteries are stiffer",
+   "effect": "the peak is higher, the low point lower and the pulse pressure wider"
+  },
+  {
+   "cause": "Output or resistance rises",
+   "effect": "the mean arterial pressure rises"
+  }
+ ],
+ "ideas": [
+  "<b>Compliance</b> = change in volume / change in pressure.",
+  "<b>Pulse pressure</b> = systolic − diastolic. More stroke volume or stiffer arteries widen it.",
+  "<b>Mean arterial pressure</b> is about diastolic + 1/3 of the pulse pressure at rest. It equals output × resistance (plus the small venous pressure).",
+  "<b>Velocity</b> = flow / total area: fastest in the aorta, slowest in the capillaries.",
+  "<b>Law of Laplace:</b> wall tension = pressure × radius."
+ ],
+ "misconception": {
+  "wrong": "Mean arterial pressure is the average of the systolic and diastolic values.",
+  "right": "At rest the heart spends about two thirds of the beat in diastole, so the mean lies closer to the diastolic value."
+ },
+ "check": [
+  "hph-arteries-pulse-pressure-1",
+  "hph-arteries-pulse-pressure-2",
+  "hph-arteries-pulse-pressure-4",
+  "hph-arteries-pulse-pressure-6",
+  "hph-arteries-pulse-pressure-9",
+  "hph-arteries-pulse-pressure-10",
+  "hph-arteries-pulse-pressure-13",
+  "hph-arteries-pulse-pressure-17"
+ ],
+ "summary": "Elastic arteries store part of each beat and push it on in diastole. Stroke volume and compliance set the pulse pressure. Cardiac output and total peripheral resistance set the mean arterial pressure. Blood slows down where the total area is largest, in the capillaries."
+}

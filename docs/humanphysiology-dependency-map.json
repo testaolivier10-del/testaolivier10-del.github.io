@@ -4702,6 +4702,84 @@
    ]
   },
   {
+   "id": "taste-bud",
+   "term": "taste bud",
+   "aliases": [
+    "taste receptor cell",
+    "taste cell"
+   ],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "sensory-receptor-classes"
+   ]
+  },
+  {
+   "id": "umami",
+   "term": "umami",
+   "aliases": [],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "taste-bud"
+   ]
+  },
+  {
+   "id": "gustatory-cortex",
+   "term": "gustatory cortex",
+   "aliases": [
+    "taste cortex"
+   ],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "taste-bud"
+   ]
+  },
+  {
+   "id": "olfactory-sensory-neuron",
+   "term": "olfactory sensory neuron",
+   "aliases": [
+    "olfactory receptor neuron",
+    "olfactory neuron"
+   ],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "sensory-receptor-classes"
+   ]
+  },
+  {
+   "id": "odorant-receptor",
+   "term": "odorant receptor",
+   "aliases": [
+    "odorant receptors",
+    "odorant"
+   ],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "olfactory-sensory-neuron"
+   ]
+  },
+  {
+   "id": "olfactory-bulb",
+   "term": "olfactory bulb",
+   "aliases": [
+    "olfactory glomerulus",
+    "olfactory glomeruli"
+   ],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "olfactory-sensory-neuron"
+   ]
+  },
+  {
+   "id": "combinatorial-code",
+   "term": "combinatorial code",
+   "aliases": [],
+   "taughtIn": "taste-smell",
+   "dependsOn": [
+    "odorant-receptor",
+    "labeled-line"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -5362,6 +5440,68 @@
    ],
    "taughtIn": "arteries-pulse-pressure",
    "dependsOn": []
+  },
+  {
+   "id": "vascular-tone",
+   "term": "vascular tone",
+   "aliases": [],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "arteriole"
+   ]
+  },
+  {
+   "id": "active-hyperemia",
+   "term": "active hyperemia",
+   "aliases": [
+    "functional hyperemia"
+   ],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "vascular-tone"
+   ]
+  },
+  {
+   "id": "reactive-hyperemia",
+   "term": "reactive hyperemia",
+   "aliases": [],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "active-hyperemia"
+   ]
+  },
+  {
+   "id": "myogenic-response",
+   "term": "myogenic response",
+   "aliases": [],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "vascular-tone"
+   ]
+  },
+  {
+   "id": "flow-autoregulation",
+   "term": "autoregulation",
+   "aliases": [
+    "autoregulate",
+    "autoregulates"
+   ],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "myogenic-response",
+    "perfusion-pressure"
+   ]
+  },
+  {
+   "id": "flow-mediated-dilation",
+   "term": "flow-mediated dilation",
+   "aliases": [
+    "shear stress"
+   ],
+   "taughtIn": "arterioles-blood-flow-control",
+   "dependsOn": [
+    "nitric-oxide"
+   ]
   }
  ],
  "circularDependencies": []

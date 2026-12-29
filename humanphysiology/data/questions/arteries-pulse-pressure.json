@@ -1,0 +1,786 @@
+{
+ "stimuli": {
+  "arteries-pulse-pressure-s1": {
+   "kind": "quantitative",
+   "title": "Three readings at a clinic",
+   "text": "Cuff readings from three invented adults at rest, all with a heart rate near 70. For these people, take the stroke volume to be about the compliance of the arteries times the pulse pressure.",
+   "invented": true,
+   "table": {
+    "caption": "Blood pressure and compliance (invented data for practice)",
+    "cols": [
+     "Person",
+     "Systolic (mmHg)",
+     "Diastolic (mmHg)",
+     "Compliance of the arteries (mL/mmHg)"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "118",
+      "76",
+      "1.6"
+     ],
+     [
+      "Ben",
+      "164",
+      "74",
+      "0.8"
+     ],
+     [
+      "Cy",
+      "102",
+      "84",
+      "1.6"
+     ]
+    ]
+   }
+  },
+  "arteries-pulse-pressure-s2": {
+   "kind": "quantitative",
+   "title": "One aorta at 25, another at 75",
+   "text": "In the lab, rings from two donated human aortas were made into closed sacs. Fluid was injected starting at 80 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure as an aorta is filled (invented data for practice)",
+    "cols": [
+     "Volume added (mL)",
+     "Pressure, donor aged 25 (mmHg)",
+     "Pressure, donor aged 75 (mmHg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "80",
+      "80"
+     ],
+     [
+      "10",
+      "87",
+      "98"
+     ],
+     [
+      "20",
+      "95",
+      "120"
+     ],
+     [
+      "30",
+      "104",
+      "147"
+     ],
+     [
+      "40",
+      "114",
+      "180"
+     ]
+    ]
+   }
+  },
+  "arteries-pulse-pressure-s3": {
+   "kind": "quantitative",
+   "title": "How fast does blood move?",
+   "text": "A flow of 5.0 L/min is 83 cm³ per second, and it passes through each kind of vessel in turn.",
+   "invented": true,
+   "table": {
+    "caption": "Total area at four levels (rounded) (invented data for practice)",
+    "cols": [
+     "Vessels",
+     "Total cross-sectional area (cm²)"
+    ],
+    "rows": [
+     [
+      "Aorta",
+      "4.0"
+     ],
+     [
+      "Arterioles, all together",
+      "400"
+     ],
+     [
+      "Capillaries, all together",
+      "3000"
+     ],
+     [
+      "Venae cavae",
+      "8.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-arteries-pulse-pressure-1",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The left ventricle ejects blood for only about a third of each beat. What keeps blood moving through the arterioles the rest of the time?",
+   "options": [
+    "Suction from the ventricle as it is refilling",
+    "Rhythmic contractions of the arteriole walls",
+    "Suction from the veins just before the heart",
+    "Recoil of the stretched large arteries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The elastic arteries take in more than leaves during ejection. They give it back in diastole.",
+    "options": [
+     "The aortic valve is shut, so the ventricle cannot pull on the arteries.",
+     "Arterioles set the resistance. They do not pump.",
+     "Veins have a low pressure, and they do not pull blood through the arterioles.",
+     "Right: they were stretched during ejection, and they squeeze that blood onward."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-2",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean arterial pressure of Ada, in mmHg?",
+   "stimulus": "arteries-pulse-pressure-s1",
+   "why": {
+    "correct": "The pulse pressure is 118 − 76 = 42. A third of that is 14, and 76 + 14 = 90 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "map",
+     "args": [
+      118,
+      76
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 97,
+      "why": "That is halfway between the two. At rest the pressure stays near the diastolic value for longer, so add only a third."
+     },
+     {
+      "value": 104,
+      "why": "That adds two thirds of the pulse pressure. Add one third to the diastolic value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-3",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the stroke volume of Ben, in mL?",
+   "stimulus": "arteries-pulse-pressure-s1",
+   "why": {
+    "correct": "The pulse pressure is 164 − 74 = 90 mmHg. 0.8 × 90 = 72 mL, an ordinary stroke volume."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.8,
+      {
+       "fn": "sub",
+       "args": [
+        164,
+        74
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        164
+       ]
+      },
+      "why": "Use the pulse pressure, 90 mmHg, not the systolic pressure."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        0.8
+       ]
+      },
+      "why": "Compliance is mL per mmHg, so multiply to get mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-4",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the high systolic pressure of Ben best?",
+   "stimulus": "arteries-pulse-pressure-s1",
+   "options": [
+    "A heart that ejects far more in each beat than that of Ada",
+    "Stiff arteries that yield little when the blood comes in",
+    "Arterioles that are open far wider than those of Ada",
+    "A heart that beats much faster, with less time in between"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A wide pulse pressure with an ordinary stroke volume points to stiff arteries.",
+    "options": [
+     "0.8 × 90 = 72 mL against 1.6 × 42 = 67 mL. The two are close.",
+     "Right: half the compliance doubles the pressure rise for the same volume.",
+     "Wide arterioles let blood run off, which would lower the pressure.",
+     "All three have a rate near 70."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-5",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cy has just lost blood in an accident. What do the numbers say?",
+   "stimulus": "arteries-pulse-pressure-s1",
+   "options": [
+    "His mean pressure has collapsed, so his brain gets no blood",
+    "His arteries have become stiff, so his pulse pressure is small",
+    "His stroke volume is small, though his mean pressure is held up",
+    "His stroke volume is large, though his heart rate is quite slow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After a loss of blood the pulse pressure narrows before the mean falls. A normal mean pressure can hide a small stroke volume.",
+    "options": [
+     "His mean is 84 + 6 = 90 mmHg, the same as that of Ada.",
+     "Stiff arteries make the pulse pressure larger, and his compliance is 1.6.",
+     "Right: 1.6 × 18 = 29 mL per beat, with a mean of 90 mmHg.",
+     "A pulse pressure of 18 goes with a small stroke volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-6",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the compliance of the older aorta over the first 20 mL, in mL per mmHg. Then give the number.",
+   "stimulus": "arteries-pulse-pressure-s2",
+   "why": {
+    "correct": "Compliance is the change in volume over the change in pressure: 20/40 = 0.50 mL/mmHg."
+   },
+   "setup": {
+    "answer": "20 / (120 - 80)",
+    "mistakes": [
+     {
+      "expr": "(120 - 80) / 20",
+      "why": "That is the stiffness, mmHg per mL. Compliance has the volume on top."
+     },
+     {
+      "expr": "20 / (95 - 80)",
+      "why": "That is the younger aorta. Read the last column."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "compliance",
+      "args": [
+       20,
+       {
+        "fn": "sub",
+        "args": [
+         120,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    },
+    "units": [
+     "mL",
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-7",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as compliant is the younger aorta over the first 20 mL?",
+   "stimulus": "arteries-pulse-pressure-s2",
+   "why": {
+    "correct": "The volume is the same, so compare the pressure changes: 40/15 = 2.7 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        80
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        40
+       ]
+      },
+      "why": "That is upside down. The aorta with the smaller pressure rise is the more compliant one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        95
+       ]
+      },
+      "why": "Compare the changes from 80 mmHg, not the final pressures."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-8",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the compliance of the older aorta as it fills?",
+   "stimulus": "arteries-pulse-pressure-s2",
+   "options": [
+    "It falls, since each 10 mL raises the pressure more than the last",
+    "It rises, since the pressure goes up faster and faster",
+    "It stays the same, since equal volumes are added each time",
+    "It falls to zero at 30 mL, since the wall can give no more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At first springy elastin takes the load. Further out, stiff collagen takes over.",
+    "options": [
+     "Right: the rises are 18, 22, 27 and 33 mmHg.",
+     "A faster rise in pressure means less volume per mmHg, which is a lower compliance.",
+     "Look at the pressure changes: 18, 22, 27, 33.",
+     "The last 10 mL still go in, for 33 mmHg."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-9",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With age the aorta stiffens, while stroke volume, heart rate and total peripheral resistance stay the same. Which change do you expect?",
+   "stimulus": "arteries-pulse-pressure-s2",
+   "options": [
+    "Systolic and diastolic pressure both rise by the same amount",
+    "Systolic pressure falls, and diastolic pressure rises",
+    "Systolic pressure rises, and diastolic pressure falls",
+    "Neither changes, since mean pressure depends on output and resistance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Output and resistance set the mean. Compliance and stroke volume set the swing.",
+    "options": [
+     "That would happen with a higher resistance. Here the resistance is unchanged.",
+     "That is what a more compliant aorta would do.",
+     "Right: less blood is stored in the wall, so the peak is higher and the pressure runs down further.",
+     "The mean stays about the same, but the swings around it grow."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-10",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average velocity of blood in the aorta, in cm/s?",
+   "stimulus": "arteries-pulse-pressure-s3",
+   "why": {
+    "correct": "Velocity is flow over area: 83/4.0 = 21 cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5000,
+        60
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        4
+       ]
+      },
+      "why": "That uses the flow per minute. Divide by 60 first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5000,
+          60
+         ]
+        },
+        4
+       ]
+      },
+      "why": "A larger area makes the flow slower, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-11",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A capillary is 0.6 mm long. How long does blood spend in it, in seconds?",
+   "stimulus": "arteries-pulse-pressure-s3",
+   "why": {
+    "correct": "The velocity is 83/3000 = 0.028 cm/s, or 0.28 mm/s. Time = 0.6/0.28 = 2.2 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5000,
+          60
+         ]
+        },
+        3000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.6,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5000,
+            60
+           ]
+          },
+          3000
+         ]
+        }
+       ]
+      },
+      "why": "The length is in mm and the velocity in cm/s. Change 0.6 mm to 0.06 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-12",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water speeds up when a river narrows. A capillary is much narrower than the aorta, yet blood is slowest there. Why?",
+   "stimulus": "arteries-pulse-pressure-s3",
+   "options": [
+    "The pressure is lower there, and a low pressure means slow blood",
+    "All the capillaries together make a much wider path",
+    "The red cells rub on the wall, and this drags on the blood",
+    "Most of the blood goes back to the heart before it gets there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The river does not narrow. It spreads out into a huge, shallow delta. The slow flow gives time for exchange.",
+    "options": [
+     "The venae cavae have a lower pressure still, and blood moves faster in them.",
+     "Right: 3000 cm² against 4 cm². It is the total area that counts.",
+     "They do rub, but the flow through the whole level is still 83 cm³ per second.",
+     "The whole output passes through the capillaries."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-13",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An aorta has a radius of 1.0 cm. In one stretch it has bulged to a radius of 2.7 cm. The pressure is the same in both. How many times larger is the tension in the wall of the bulge?",
+   "why": {
+    "correct": "By the law of Laplace, tension is pressure times radius. The pressure is the same, so the ratio is 2.7/1.0 = 2.7 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        95,
+        2.7
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        95,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "radiusFlow",
+       "args": [
+        2.7
+       ]
+      },
+      "why": "The fourth power belongs to resistance. Here the radius counts once."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2.7
+       ]
+      },
+      "why": "A wider vessel has more tension in its wall, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-14",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a brisk walk a person has a cardiac output of 9.0 L/min and a total peripheral resistance of 11 mmHg per L/min. Right atrial pressure is 3 mmHg. Write the setup for the mean arterial pressure. Then give the number.",
+   "why": {
+    "correct": "The pressure drop across the body is 9.0 × 11 = 99 mmHg, and it ends at 3 mmHg. So the mean arterial pressure is 102 mmHg."
+   },
+   "setup": {
+    "answer": "9.0 * 11 + 3",
+    "mistakes": [
+     {
+      "expr": "9.0 / 11 + 3",
+      "why": "Pressure difference is flow times resistance."
+     },
+     {
+      "expr": "9.0 * 11 - 3",
+      "why": "The drop is arterial minus venous pressure, so add the venous part back."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9,
+         11
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.6
+    },
+    "units": [
+     "mmHg",
+     "L",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-15",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In hard exercise at 180 beats per minute, \"diastolic plus a third of the pulse pressure\" gives a mean that is too low. Why?",
+   "options": [
+    "The stroke volume is larger, which raises the pulse pressure",
+    "The arterioles of the muscles open, so the diastolic value falls",
+    "The arteries turn stiff during exercise, so the wave gets sharper",
+    "Diastole shortens most, so systole fills more of each beat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rule comes from a resting beat, about one third systole and two thirds diastole. A fast heart cuts diastole most.",
+    "options": [
+     "The pulse pressure is in the rule already.",
+     "The diastolic value is in the rule already as well.",
+     "The rule fails mainly because of timing.",
+     "Right: the pressure no longer spends two thirds of the time near the low value."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-16",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cuff on the upper arm is let down slowly from 180 mmHg while someone listens over the artery at the elbow. Which statements are right? Select all that apply.",
+   "options": [
+    "Above systolic pressure there is silence, since no blood gets by",
+    "Sounds are heard when the flow is smooth and laminar",
+    "Tapping starts when the peaks of pressure push past the cuff",
+    "The sounds stop when the cuff reaches the mean pressure"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Closed: silent. Open for part of the beat: tapping. Open all the time: silent again.",
+    "options": [
+     "Right: the artery is pressed flat through the whole beat.",
+     "Not right: smooth flow is silent. Spurts and swirls make the sounds.",
+     "Right: this marks the systolic pressure.",
+     "Not right: they stop near the diastolic pressure, when the artery stays open all the time."
+    ]
+   }
+  },
+  {
+   "id": "hph-arteries-pulse-pressure-17",
+   "unit": "blood-vessels",
+   "topic": "arteries-pulse-pressure",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change on its own narrows the pulse pressure? Select all that apply.",
+   "options": [
+    "A stiffer aorta",
+    "A smaller stroke volume",
+    "A slower heart at the same cardiac output",
+    "An aortic valve that leaks back into the ventricle"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Pulse pressure is roughly stroke volume over compliance. Ask what each change does to those two.",
+    "options": [
+     "Not right: it gives a larger rise for the same volume.",
+     "Right: less blood goes in, so the arteries are stretched less.",
+     "Not right: each beat is then larger, so the pulse pressure widens.",
+     "Not right: more is ejected and it drains both ways, so the pulse is wide."
+    ]
+   }
+  }
+ ]
+}
