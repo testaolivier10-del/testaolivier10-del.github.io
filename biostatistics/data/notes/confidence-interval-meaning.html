@@ -1,0 +1,63 @@
+<p>A clinic measures the fasting blood sugar of 36 night shift workers, drawn at random. The mean is 93 mg/dL. That single number is a <b>point estimate</b> of the mean for all night shift workers. It is the best guess, and it is almost surely not exactly right. How far off could it be?</p>
+
+<h2>Turning the sampling distribution around</h2>
+<p>Suppose that the standard deviation is known from years of records: σ = 12 mg/dL. Then the standard error is $\frac{12}{\sqrt{36}} = 2$ mg/dL.</p>
+<p>By the central limit theorem, 95% of all sample means land within 1.96 standard errors of the true mean. That is 3.9 mg/dL here. Now turn the sentence around. If your sample mean lies within 3.9 of the truth, then the truth lies within 3.9 of your sample mean. So reach out 3.9 to each side. For 95% of all samples, the true mean will be inside.</p>
+<p>That range is a <b>confidence interval</b>. The distance to each side is the <b>margin of error</b>.</p>
+<p>$$\text{point estimate} \pm \text{multiplier} \times \text{standard error}$$</p>
+<div class="worked">
+<p><b>Worked problem: the night shift.</b> Find and interpret the 95% confidence interval.</p>
+<p><b>1. Standard error.</b> $\frac{12}{\sqrt{36}} = 2$ mg/dL.</p>
+<p><b>2. Margin of error.</b> $1.96 \times 2 = 3.9$ mg/dL.</p>
+<p><b>3. Interval.</b> $93 \pm 3.9$, which is 89.1 to 96.9 mg/dL.</p>
+<p><b>4. Interpret.</b> We are 95% confident that the mean fasting blood sugar of all night shift workers is between 89.1 and 96.9 mg/dL.</p>
+</div>
+<p>This version, with a known σ, is called a <b>z-interval for a mean</b>. You rarely know σ in real life. The next topic deals with that.</p>
+
+<h2>What does 95% mean?</h2>
+<p>Imagine 25 clinics that each draw their own 36 workers from the same population. Each gets a different mean, and so a different interval.</p>
+<figure id="fig-25" data-fig="confidence-interval-25"><figcaption>A simulation with a true mean of 92 mg/dL. Here 24 of 25 intervals contain it. In the long run, 95 of 100 will.</figcaption></figure>
+<p>The <b>confidence level</b> is the share of all random samples for which the method gives an interval that contains the parameter. It is the success rate of the <i>method</i>.</p>
+<p>Your study is one line in the picture. In real life there is no vertical line to compare with, so you cannot see whether yours is one of the misses. "95% confident" is short for: "this came from a method that works 95% of the time."</p>
+<table class="compare">
+<thead><tr><th>Statement about 89.1 to 96.9</th><th>Right?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>We are 95% confident that the true mean is in this range</th><td>yes</td><td>the usual wording</td></tr>
+<tr><th>95% of workers have a blood sugar in this range</th><td>no</td><td>individuals vary by 12, far more than the mean</td></tr>
+<tr><th>95% of new sample means will be in this range</th><td>no</td><td>the range is centered on your sample mean, not on μ</td></tr>
+<tr><th>The true mean has a 95% probability of being in this range</th><td>no</td><td>μ is fixed, so it is in or out</td></tr>
+</tbody>
+</table>
+<p>The last row looks picky, and people say it all the time. Before you draw the sample, the chance is 95% that your interval will work. Once you have the numbers, nothing random is left. Another branch of statistics, in the last chapter, does give probabilities to parameters, but it needs more information to start with.</p>
+
+<h2>Choosing the level</h2>
+<p>95% is a custom. You can have any level by changing the multiplier <i>z</i>*, which marks off the middle part of the normal curve.</p>
+<p>90%: 1.645. &nbsp; 95%: 1.960. &nbsp; 98%: 2.326. &nbsp; 99%: 2.576.</p>
+<figure id="fig-levels" data-fig="confidence-interval-levels"><figcaption>The same data at three levels. The point estimate stays at 93.</figcaption></figure>
+<p>For a quick check by eye, use 2 in place of 1.96: the estimate plus and minus two standard errors is roughly a 95% interval.</p>
+<div class="worked">
+<p><b>Worked problem: read an interval backward.</b> A paper gives a 99% confidence interval of 41.4 to 54.2 cm for the mean height of a grass. It used the normal multiplier. Find the point estimate, the margin of error, the standard error and the 95% interval.</p>
+<p><b>1. Middle.</b> $\frac{41.4 + 54.2}{2} = 47.8$ cm.</p>
+<p><b>2. Half of the width.</b> $\frac{54.2 - 41.4}{2} = 6.4$ cm.</p>
+<p><b>3. Standard error.</b> $\frac{6.4}{2.576} = 2.48$ cm.</p>
+<p><b>4. 95% interval.</b> $47.8 \pm 1.96 \times 2.48 = 47.8 \pm 4.9$, so 42.9 to 52.7 cm.</p>
+</div>
+
+<h2>What makes it narrower?</h2>
+<ul>
+<li><b>A lower level.</b> It costs you confidence.</li>
+<li><b>More data.</b> Four times the sample halves the margin of error.</li>
+<li><b>Less scatter.</b> Better instruments, or a more uniform group, make σ smaller.</li>
+</ul>
+
+<h2>What it needs, and what it cannot do</h2>
+<p>The method needs a random sample, or random assignment in an experiment. It needs independent values. And the sample mean has to be close to normal, which holds for a normal population or a large sample.</p>
+<p>The margin of error covers one thing: the luck of the draw. It does not cover a meter that reads 5 mg/dL too high, or workers who ate breakfast and did not say so. A biased study gives a neat, narrow interval around the wrong number.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using σ in place of the standard error.</b> Divide by the root of <i>n</i> first.</li>
+<li><b>Interpreting without a parameter.</b> "95% confident that it is between 89 and 97": that <i>what</i> is?</li>
+<li><b>Taking the width as the margin of error.</b> The margin is half of the width.</li>
+<li><b>Thinking that a higher level is better science.</b> It is the same data with a wider net.</li>
+</ul>

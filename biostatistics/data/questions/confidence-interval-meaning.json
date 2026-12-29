@@ -1,0 +1,813 @@
+{
+ "stimuli": {
+  "confidence-interval-meaning-s1": {
+   "kind": "quantitative",
+   "title": "Oxygen in a river",
+   "text": "A sensor takes 64 readings of dissolved oxygen at random times in July. The mean is 8.2 mg/L. From years of records, the standard deviation of single readings is known: 1.6 mg/L.",
+   "invented": true,
+   "table": {
+    "caption": "Multipliers from the normal curve (invented data for practice)",
+    "cols": [
+     "Confidence level",
+     "Multiplier <i>z</i>*"
+    ],
+    "rows": [
+     [
+      "90%",
+      "1.645"
+     ],
+     [
+      "95%",
+      "1.960"
+     ],
+     [
+      "99%",
+      "2.576"
+     ]
+    ]
+   }
+  },
+  "confidence-interval-meaning-s2": {
+   "kind": "quantitative",
+   "title": "Two hundred teams, one jar",
+   "text": "A teacher fills a huge jar with beans and weighs each one, so the true mean mass is known. Then 200 student teams each draw a random sample and build three confidence intervals.",
+   "invented": true,
+   "table": {
+    "caption": "Results of 200 teams (invented data for practice)",
+    "cols": [
+     "Confidence level",
+     "Intervals that contain the true mean",
+     "Intervals that miss it"
+    ],
+    "rows": [
+     [
+      "80%",
+      "163",
+      "37"
+     ],
+     [
+      "95%",
+      "191",
+      "9"
+     ],
+     [
+      "99%",
+      "198",
+      "2"
+     ]
+    ]
+   }
+  },
+  "confidence-interval-meaning-s3": {
+   "kind": "quantitative",
+   "title": "Four intervals from four papers",
+   "text": "Each paper gives a 95% confidence interval for a mean.",
+   "invented": true,
+   "table": {
+    "caption": "Intervals reported in four papers (invented data for practice)",
+    "cols": [
+     "Paper",
+     "What was measured",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "1",
+      "length of a cold",
+      "6.8 to 8.0 days"
+     ],
+     [
+      "2",
+      "weight gained by a calf in a month",
+      "18 to 30 kg"
+     ],
+     [
+      "3",
+      "time to run 2 km",
+      "9.4 to 9.8 min"
+     ],
+     [
+      "4",
+      "change in pain score",
+      "−1.9 to 0.3 points"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-confidence-interval-meaning-1",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the 95% in \"95% confidence interval\" describe?",
+   "options": [
+    "How often the method captures the parameter",
+    "How much of the data lies inside the interval",
+    "How likely it is that the study was done well",
+    "How close the sample mean is to the true mean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The confidence level belongs to the method, not to one interval.",
+    "options": [
+     "Right: it is the long-run success rate of the method over many random samples.",
+     "The interval is about the parameter, such as the mean, not about individuals.",
+     "No number from the data can tell you that.",
+     "Closeness is what the margin of error is about."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-2",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the margin of error of the 95% confidence interval for the July mean, in mg/L?",
+   "stimulus": "confidence-interval-meaning-s1",
+   "why": {
+    "correct": "The standard error is $\\frac{1.6}{\\sqrt{64}} = 0.2$ mg/L. Then $1.96 \\times 0.2 = 0.39$ mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "zCrit",
+       "args": [
+        0.95
+       ]
+      },
+      {
+       "fn": "se",
+       "args": [
+        1.6,
+        64
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        1.6
+       ]
+      },
+      "why": "Multiply by the standard error, not by the standard deviation."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the standard error. Multiply it by 1.96."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-3",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the <i>lower</i> end of the 95% confidence interval, in mg/L?",
+   "stimulus": "confidence-interval-meaning-s1",
+   "why": {
+    "correct": "$8.2 - 0.39 = 7.81$ mg/L. The interval runs from 7.81 to 8.59 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8.2,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        {
+         "fn": "se",
+         "args": [
+          1.6,
+          64
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        8.2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          {
+           "fn": "se",
+           "args": [
+            1.6,
+            64
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the upper end."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          1.6
+         ]
+        }
+       ]
+      },
+      "why": "That uses the standard deviation of single readings in place of the standard error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-4",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as wide as the 95% interval is the 99% interval from the same data?",
+   "stimulus": "confidence-interval-meaning-s1",
+   "why": {
+    "correct": "The standard error is the same, so just the multiplier changes: $\\frac{2.576}{1.960} = 1.31$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "zCrit",
+       "args": [
+        0.99
+       ]
+      },
+      {
+       "fn": "zCrit",
+       "args": [
+        0.95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        99,
+        95
+       ]
+      },
+      "why": "The width does not grow in step with the level. Compare the multipliers."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        {
+         "fn": "zCrit",
+         "args": [
+          0.99
+         ]
+        }
+       ]
+      },
+      "why": "This is upside down. More confidence needs a wider interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-5",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence interprets the 95% interval best?",
+   "stimulus": "confidence-interval-meaning-s1",
+   "options": [
+    "95% of the readings in July lie between 7.81 and 8.59 mg/L",
+    "95% of the times that you sample, the mean will be 8.2 mg/L",
+    "We are 95% confident that the July mean is from 7.81 to 8.59 mg/L",
+    "The July mean moves between 7.81 and 8.59 mg/L with 95% probability"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good interpretation names the parameter in context.",
+    "options": [
+     "Single readings vary by 1.6 mg/L, so they spread far beyond the interval.",
+     "The sample mean changes each time.",
+     "Right: it names the parameter, the range, the unit and the level.",
+     "The July mean is one fixed number. The interval is what varies."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-6",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 200 intervals at the 95% level would you <i>expect</i> to miss?",
+   "stimulus": "confidence-interval-meaning-s2",
+   "why": {
+    "correct": "$0.05 \\times 200 = 10$. The class had 9, which is ordinary luck."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "9 is what happened. The expected number follows from the level."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.95
+       ]
+      },
+      "why": "That is the number expected to contain the true mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-7",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One team's 95% interval missed the true mean. What did the team do wrong?",
+   "stimulus": "confidence-interval-meaning-s2",
+   "options": [
+    "It drew a sample that was not random",
+    "It made a slip in the calculation",
+    "It used a sample that was too small for this level",
+    "Probably nothing, since 1 in 20 will miss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a real study you never learn whether yours was one of the misses.",
+    "options": [
+     "A random sample can miss too.",
+     "It may have, but a miss does not show it.",
+     "The level is 95% for small and large samples. A small one just gives a wider interval.",
+     "Right: a 95% method fails in 5% of the samples, by design."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-8",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Three teams each draw their own random sample. What is the probability that all three of their 95% intervals contain the true mean?",
+   "stimulus": "confidence-interval-meaning-s2",
+   "why": {
+    "correct": "The samples are independent, so multiply: $0.95^3 = 0.857$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.95,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.95,
+      "why": "That is the probability for one team."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.05,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is the probability that at least one of the three captures it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-9",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says, \"Then we should use 99.99% intervals and almost never miss.\" What is the cost?",
+   "stimulus": "confidence-interval-meaning-s2",
+   "options": [
+    "The point estimate gets worse",
+    "The intervals get too wide to be of use",
+    "The standard error gets larger",
+    "The samples stop being random ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Between 0 and 1,000 grams\" is nearly sure to be right, and useless.",
+    "options": [
+     "The point estimate stays the same at any level.",
+     "Right: you pay for confidence with width.",
+     "The standard error does not depend on the level.",
+     "The level has nothing to do with how the samples are drawn."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-10",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the sample mean in Paper 2, in kg?",
+   "stimulus": "confidence-interval-meaning-s3",
+   "why": {
+    "correct": "The point estimate sits in the middle: $\\frac{18 + 30}{2} = 24$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       18,
+       30
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the width of the interval. The mean is the midpoint."
+     },
+     {
+      "value": 6,
+      "why": "That is the margin of error, half of the width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-11",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Paper 1 used the normal multiplier 1.96. Write the setup for its standard error. Then give the value in days.",
+   "stimulus": "confidence-interval-meaning-s3",
+   "why": {
+    "correct": "The margin of error is half of the width: $\\frac{8.0 - 6.8}{2} = 0.6$ days. Divide by 1.96 to get $SE = 0.306$ days."
+   },
+   "setup": {
+    "answer": "(8.0-6.8)/2/1.96",
+    "mistakes": [
+     {
+      "expr": "(8.0-6.8)/1.96",
+      "why": "Take half of the width first. The interval reaches 1.96 standard errors to <i>each</i> side."
+     },
+     {
+      "expr": "(8.0-6.8)/2*1.96",
+      "why": "The margin of error is 1.96 times the standard error, so divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           8,
+           6.8
+          ]
+         },
+         2
+        ]
+       },
+       1.96
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-12",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements fit Paper 4? Select all that apply.",
+   "stimulus": "confidence-interval-meaning-s3",
+   "options": [
+    "The mean change is zero, since 0 lies inside the interval",
+    "95% of the patients changed by −1.9 to 0.3 points",
+    "The data fit both a clear drop in pain and a tiny rise",
+    "The mean change is most likely below −1.9 points"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Read the whole range, not just whether it contains 0.",
+    "options": [
+     "0 is one plausible value among many. So is −1.5.",
+     "The interval is about the mean change, not about single patients.",
+     "Right: values from −1.9 to 0.3 are plausible.",
+     "Values outside the interval fit the data less well."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-13",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reader says, \"Paper 3 has the narrowest interval, so it is the most trustworthy.\" What is the best reply?",
+   "stimulus": "confidence-interval-meaning-s3",
+   "options": [
+    "Narrow means precise, but the interval says nothing about bias",
+    "Correct, because a narrow interval is more likely to be right than a wide one",
+    "Wrong, because a narrow interval has a lower confidence level",
+    "Wrong, because minutes and kilograms are not comparable"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The margin of error covers sampling error. It does not cover a bad sample or a bad measurement.",
+    "options": [
+     "Right: if all the runners came from one track club, the interval could be narrow and wrong.",
+     "All four are 95% intervals, so they have the same success rate.",
+     "All four papers use 95%.",
+     "True for the units, but that is not the main problem with trust."
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-14",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 95% interval for a mean has a margin of error of 6 units with 50 animals. About what would the margin be with 200 animals and the same σ, in units?",
+   "why": {
+    "correct": "4 times the data halves the standard error, and so the margin of error: $\\frac{6}{2} = 3$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "You divided by 4. The margin falls with the square root of <i>n</i>."
+     },
+     {
+      "value": 12,
+      "why": "More data makes the margin smaller, not larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-15",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about one data set.",
+   "why": {
+    "correct": "More data is the way to be both confident and precise."
+   },
+   "specific": {
+    "frame": "If you raise the confidence level, the multiplier gets ___ and the interval gets ___. The point estimate ___.",
+    "slots": {
+     "a": {
+      "label": "Multiplier",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You have to reach farther out to capture the parameter more often."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "wider",
+       "narrower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More confidence comes at the price of width."
+      }
+     },
+     "c": {
+      "label": "Point estimate",
+      "options": [
+       "stays the same",
+       "moves up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The center of the interval is the sample mean at any level."
+      }
+     }
+    },
+    "model": "If you raise the confidence level, the multiplier gets larger and the interval gets wider. The point estimate stays the same."
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-16",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What multiplier <i>z</i>* gives an 80% confidence level? Give two decimal places.",
+   "why": {
+    "correct": "Keep 80% in the middle and leave 10% in each tail. The <i>z</i>-score with 90% of the area below it is 1.28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zCrit",
+     "args": [
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.8
+       ]
+      },
+      "why": "That leaves 20% in one tail. Split the 20% over both tails."
+     },
+     {
+      "value": 0.8,
+      "why": "0.80 is the area, not the <i>z</i>-score that marks it off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confidence-interval-meaning-17",
+   "unit": "estimation",
+   "topic": "confidence-interval-meaning",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 95% confidence interval for a mean runs from 12 to 16. Which statements are right? Select all that apply.",
+   "options": [
+    "The sample mean is 14",
+    "95% of the population lies between 12 and 16",
+    "A new sample will have a mean from 12 to 16 with a chance of 95%",
+    "About 95% of intervals made this way contain the true mean"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Three things are easily mixed up: individuals, the next sample mean, and the true mean.",
+    "options": [
+     "Right: it lies in the middle.",
+     "That would be about individuals.",
+     "A new mean can miss by its own luck as well, so the chance is lower, about 83% on average.",
+     "Right: that is what the level means."
+    ]
+   }
+  }
+ ]
+}
