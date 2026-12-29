@@ -1,0 +1,53 @@
+<p>You are asked how many cushion plants grow on a mountain pass the size of six tennis courts. Counting them all would take days, and the wind is cold. So you count a few small squares and scale up. That is <b>sampling</b>, and most numbers in ecology come from it.</p>
+
+<h2>Quadrats: a known area</h2>
+<p>A <b>quadrat</b> is a frame or marked plot of known area. You put it down, count what is inside, and repeat. The known area is what makes the count useful: it turns "24 plants" into "12 plants per square meter".</p>
+<p>For a plant that grows in mats, counting individuals makes no sense. Then you estimate <b>percent cover</b>, the share of the ground under the species. One way is to read a tape and add up the lengths that lie under it.</p>
+<div class="worked">
+<p><b>Worked problem: from frames to a hillside.</b> Ten quadrats of 0.5 m by 0.5 m hold 35 seedlings in all. The clearing has an area of 600 m². How many seedlings are there?</p>
+<p><b>1. Area of one frame:</b> $0.5 \times 0.5 = 0.25$ m².</p>
+<p><b>2. Area sampled:</b> $10 \times 0.25 = 2.5$ m².</p>
+<p><b>3. Seedlings per square meter:</b> $\frac{35}{2.5} = 14$.</p>
+<p><b>4. Scale up:</b> $14 \times 600 = 8{,}400$ seedlings.</p>
+<p><b>Check:</b> you looked at 2.5 of 600 m², about 0.4% of the clearing. The answer is an estimate. Ten other frames would give a somewhat different one.</p>
+</div>
+<p>Plants on the edge of the frame need a rule set in advance. A common one is to count those that touch the top or left side and skip those that touch the bottom or right.</p>
+
+<h2>Where to put them</h2>
+<p>If you place frames where the plants look nice, your estimate will be too high. This is <b>sampling bias</b>: an error that pushes the result one way.</p>
+<figure id="fig-designs" data-fig="sampling-designs"><figcaption>The same patchy meadow sampled three ways.</figcaption></figure>
+<ul>
+<li><b>Random sampling.</b> Lay a grid over the map and draw random numbers for the coordinates. Every spot has the same chance. By bad luck, a small but important zone may get no frames.</li>
+<li><b>Systematic sampling.</b> Take a sample every 10 m from a random start. It is fast and covers the site evenly. It fails if the site has its own regular pattern, such as crop rows 10 m apart.</li>
+<li><b>Stratified sampling.</b> Divide the site into zones that differ, then sample at random inside each. Every zone is covered.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: weigh the zones.</b> A valley has 30 hectares of wet meadow with 8 orchids per hectare and 90 hectares of dry pasture with 2 per hectare. What is the total, and what is the average per hectare?</p>
+<p><b>1. Each zone by itself:</b> $30 \times 8 = 240$ and $90 \times 2 = 180$.</p>
+<p><b>2. Add:</b> 420 orchids.</p>
+<p><b>3. Divide by the whole area:</b> $\frac{420}{120} = 3.5$ per hectare.</p>
+<p><b>The tempting mistake:</b> $\frac{8 + 2}{2} = 5$ per hectare. That treats the small wet meadow as if it were as large as the pasture.</p>
+</div>
+
+<h2>Transects: follow the change</h2>
+<p>Sometimes the change across a site is the question. Then you lay a <b>transect</b>, a line along the gradient: from high shore to low shore, from forest into field, from valley to ridge. You can record what touches the line, or place quadrats along it.</p>
+<figure id="fig-transect" data-fig="shore-transect"><figcaption>Quadrats along a tape show how the species change from high to low on the shore.</figcaption></figure>
+<p>One line shows one path. Several parallel lines show whether the pattern holds along the shore.</p>
+
+<h2>Animals hide</h2>
+<p>A plant waits to be counted. A bird is silent, a frog dives, a hare sits still. The chance that an animal that is present gets noticed is its <b>detection probability</b>. If you notice 60% of the hares and see 12, about $\frac{12}{0.60} = 20$ were there.</p>
+<p>Often that chance is unknown. Then you keep the effort the same, so that counts can at least be compared. The North American Breeding Bird Survey has done this since 1966: fixed roads, 50 stops, 3 minutes at each, every June. Its numbers show trends well. They are not a full count, and birds far from roads are under-recorded.</p>
+<p>Traps, nets, cameras, sound recorders and traces of DNA in water all extend what we can detect. Each one favors some species over others. A pitfall trap catches running beetles and misses those that sit in the treetops.</p>
+
+<h2>How many samples?</h2>
+<p>More samples make an estimate steadier. The gain shrinks as you go on. Plot the running average as you add frames. When it stops jumping about, you have enough for that species. Patchy species need more frames than evenly spread ones. A rare species may need larger frames, so that most are not empty.</p>
+<p>Keep two words apart. <b>Precise</b> means that repeated estimates agree. <b>Accurate</b> means close to the truth. More samples improve precision. They do nothing about bias: a thousand frames beside the path still describe the path.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the side of the frame.</b> Use its area.</li>
+<li><b>Dropping the empty frames.</b> A zero tells you that the species is missing there.</li>
+<li><b>Throwing the frame "at random".</b> You pick the direction. Use random numbers.</li>
+<li><b>Averaging zones of different size.</b> Weight each by its area.</li>
+<li><b>Reading a count as the true number.</b> Ask how many were missed.</li>
+</ul>

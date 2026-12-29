@@ -1968,6 +1968,85 @@
    ]
   },
   {
+   "id": "quadrat",
+   "term": "quadrat",
+   "aliases": [],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": []
+  },
+  {
+   "id": "transect",
+   "term": "transect",
+   "aliases": [
+    "line transect",
+    "belt transect"
+   ],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "quadrat"
+   ]
+  },
+  {
+   "id": "random-sampling",
+   "term": "random sampling",
+   "aliases": [
+    "random sample"
+   ],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": []
+  },
+  {
+   "id": "systematic-sampling",
+   "term": "systematic sampling",
+   "aliases": [
+    "systematic sample"
+   ],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "random-sampling"
+   ]
+  },
+  {
+   "id": "stratified-sampling",
+   "term": "stratified sampling",
+   "aliases": [
+    "stratified sample"
+   ],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "random-sampling"
+   ]
+  },
+  {
+   "id": "sampling-bias",
+   "term": "sampling bias",
+   "aliases": [],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "random-sampling"
+   ]
+  },
+  {
+   "id": "percent-cover",
+   "term": "percent cover",
+   "aliases": [],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "quadrat"
+   ]
+  },
+  {
+   "id": "detection-probability",
+   "term": "detection probability",
+   "aliases": [
+    "detectability"
+   ],
+   "taughtIn": "sampling-field-data",
+   "dependsOn": [
+    "sampling-bias"
+   ]
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [
