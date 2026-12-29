@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "p-value-misreadings-s1": {
+   "kind": "quantitative",
+   "title": "800 blood markers",
+   "text": "A project tests 800 substances in blood as possible early signs of a disease. Suppose that 80 of them are truly linked to it and 720 are not. Each test uses α = 0.05 and has a power of 0.60 for the true links.",
+   "invented": true,
+   "table": {
+    "caption": "The 800 tests (invented data for practice)",
+    "cols": [
+     "",
+     "Truly linked",
+     "Not linked",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Markers tested",
+      "80",
+      "720",
+      "800"
+     ],
+     [
+      "Significant results",
+      "?",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "p-value-misreadings-s2": {
+   "kind": "quantitative",
+   "title": "A headache trial",
+   "text": "A trial with 120 patients compares a new tablet with a placebo. Patients on the tablet had 1.5 fewer headache days a month.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the headache trial (invented data for practice)",
+    "cols": [
+     "Result",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mean difference",
+      "1.5 days fewer a month"
+     ],
+     [
+      "95% confidence interval",
+      "0.15 to 2.85 days fewer"
+     ],
+     [
+      "p-value, two-sided",
+      "0.03"
+     ]
+    ]
+   }
+  },
+  "p-value-misreadings-s3": {
+   "kind": "quantitative",
+   "title": "Works in one group only?",
+   "text": "A study of a sleep program reports results for two separate groups. The last row compares the groups with each other.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of the sleep program (invented data for practice)",
+    "cols": [
+     "",
+     "Minutes of extra sleep",
+     "Standard error",
+     "p-value"
+    ],
+    "rows": [
+     [
+      "Nurses",
+      "4.8",
+      "1.6",
+      "0.003"
+     ],
+     [
+      "Drivers",
+      "2.4",
+      "1.6",
+      "0.13"
+     ],
+     [
+      "Nurses minus drivers",
+      "2.4",
+      "2.26",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-p-value-misreadings-1",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A study reports p = 0.01. What does the 0.01 describe?",
+   "options": [
+    "The chance that the null hypothesis is still true after the study",
+    "The chance that the result would not show up if repeated",
+    "How rare such data would be if the null hypothesis were true",
+    "How large the effect is, as a share of the usual value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keep the condition in front: if the null hypothesis were true.",
+    "options": [
+     "A p-value takes the null hypothesis as true. It cannot give its chance.",
+     "That depends on the true effect and on the power of the second study.",
+     "Right: it is a chance for data, under one condition.",
+     "A p-value is not a size. Look at the estimate and its interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-2",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the truly linked markers should give a significant result?",
+   "stimulus": "p-value-misreadings-s1",
+   "why": {
+    "correct": "Power is the share of true effects that are found: $80 \\times 0.60 = 48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That would need a power of 1. Here 40% of the true links are missed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-3",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the markers that are not linked should give a significant result?",
+   "stimulus": "p-value-misreadings-s1",
+   "why": {
+    "correct": "α is the share of true null hypotheses that are rejected: $720 \\times 0.05 = 36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      720,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        800,
+        0.05
+       ]
+      },
+      "why": "Use the 720 markers that are not linked. A false alarm needs a true null hypothesis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-4",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of the significant results are false alarms?",
+   "stimulus": "p-value-misreadings-s1",
+   "why": {
+    "correct": "There are $48 + 36 = 84$ significant results, and 36 of them are false: $\\frac{36}{84} = 0.43$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      {
+       "fn": "add",
+       "args": [
+        36,
+        48
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "0.05 is the share among the markers that are not linked. The question is about the share among significant results."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        84
+       ]
+      },
+      "why": "That is the share of true finds. The false alarms are the other part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-5",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is that share so much larger than 5%?",
+   "stimulus": "p-value-misreadings-s1",
+   "options": [
+    "The project probably used the wrong kind of test for its markers",
+    "Few of the tested markers were truly linked to begin with",
+    "The p-values of the project were worked out for one tail",
+    "A power of 0.60 makes false alarms far more common than α"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the same arithmetic as for a screening test when a disease is rare.",
+    "options": [
+     "The arithmetic assumes that each test works just as it should.",
+     "Right: 5% of a large group of 720 can rival 60% of a small group of 80.",
+     "The tail does not matter here. The false alarm rate is 5% either way.",
+     "Power changes how many true links are found. False alarms stay at 5% of 720."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-6",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would lower the share of false alarms among the significant results? Select all that apply.",
+   "stimulus": "p-value-misreadings-s1",
+   "options": [
+    "Testing 5,000 more markers picked at random",
+    "Using α = 0.01, with more data so that power stays at 0.60",
+    "Repeating the analysis on the same data",
+    "Testing the 84 significant markers again in new patients"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Stricter cutoffs, more power, better chosen ideas and a repeat study all help.",
+    "options": [
+     "Few of them would be truly linked, so this adds mostly false alarms.",
+     "Right: about 7 false alarms in place of 36, and still 48 true finds.",
+     "The same data give the same false alarms.",
+     "Right: most false alarms fail the second test, and most true links with good power pass."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-7",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements do these results support? Select all that apply.",
+   "stimulus": "p-value-misreadings-s2",
+   "options": [
+    "There is a 97% chance that the tablet works",
+    "The result has a 97% chance to be significant again in a new trial",
+    "If the tablet did nothing, a difference this large would be unusual",
+    "Most patients had fewer headaches on the tablet than before"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Turn each claim back into the definition and see whether it fits.",
+    "options": [
+     "1 minus the p-value is not the chance that the alternative is true.",
+     "A repeat depends on the true effect and on the power, not on 1 − p.",
+     "Right: that is what a p-value of 0.03 says.",
+     "The result is about means. Some patients may have had more."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-8",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient asks, \"Is the benefit big enough to be worth it?\" Which part of the table helps most?",
+   "stimulus": "p-value-misreadings-s2",
+   "options": [
+    "The p-value of 0.03",
+    "The number of patients in it, 120",
+    "The fact that p is below 0.05",
+    "The interval of 0.15 to 2.85 days"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size and uncertainty are in the interval. Whether that is worth it is a judgment, not a statistic.",
+    "options": [
+     "It says that chance is a poor explanation. It says nothing about size.",
+     "It affects precision, but it does not give a benefit.",
+     "That is a yes or no about chance.",
+     "Right: the benefit could be tiny or almost three days a month."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-9",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the true benefit is exactly the 1.5 days that the trial saw. Another team repeats the trial with the same design. About how likely is p below 0.05 this time?",
+   "stimulus": "p-value-misreadings-s2",
+   "options": [
+    "A bit better than a coin toss, because the first result barely passed",
+    "About 97%, because the first p-value was 0.03 and the design is just the same",
+    "About 95%, because that is the level of confidence used for the interval",
+    "Close to 5%, because that is the significance level of the test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A single p-value just below 0.05 is weaker than it sounds. Repeats often land on the other side.",
+    "options": [
+     "Right: half of the new estimates would fall below 1.5 days, and those not far below it already miss the cutoff.",
+     "That is 1 − p. It is not a chance of repeating the result.",
+     "The confidence level is about capturing the true mean, not about p-values.",
+     "5% would fit if the tablet did nothing."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-10",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the test statistic <i>z</i> for a difference between the two groups?",
+   "stimulus": "p-value-misreadings-s3",
+   "why": {
+    "correct": "The null value is 0: $z = \\frac{2.4}{2.26} = 1.06$. That is far from 1.96."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.4,
+      2.26
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.4,
+        1.6
+       ]
+      },
+      "why": "1.6 is the standard error for one group. The difference has its own, 2.26."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-11",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is its two-sided p-value?",
+   "stimulus": "p-value-misreadings-s3",
+   "why": {
+    "correct": "The area above 1.06 is 0.144. Two tails give 0.29."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2.4,
+        2.26
+       ]
+      },
+      "two"
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.4,
+          2.26
+         ]
+        },
+        "greater"
+       ]
+      },
+      "why": "That is one tail. Double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-12",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"Sleep program works for nurses but not for drivers.\" What is the best comment?",
+   "stimulus": "p-value-misreadings-s3",
+   "options": [
+    "It is right, because one p-value is below 0.05 and the other is not",
+    "It is not supported, because the two effects do not differ clearly",
+    "It is not supported, because the program seems to work for no one",
+    "It is right, because 4.8 minutes is twice as much as 2.4 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To claim that two groups respond differently, test the difference between them.",
+    "options": [
+     "Two p-values on different sides of 0.05 do not show that the effects differ.",
+     "Right: the test of the difference gives p = 0.29.",
+     "The result for nurses is strong evidence of an effect there.",
+     "The gap of 2.4 minutes is well within what chance could give."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-13",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 16 people, a mean change of 1 mmHg gives <i>z</i> = 0.5. In 1,600 people the mean change and the standard deviation are the same. What is <i>z</i> now?",
+   "why": {
+    "correct": "100 times the people makes the standard error $\\sqrt{100} = 10$ times smaller, so <i>z</i> is 10 times larger: 5.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1600,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        100
+       ]
+      },
+      "why": "The standard error falls with the square root of the sample size, so multiply by 10."
+     },
+     {
+      "value": 0.5,
+      "why": "The change is the same, but it is now measured much more precisely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-14",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study of 40,000 people finds that a tea lowers blood pressure by a mean of 0.4 mmHg, p < 0.001. What follows?",
+   "options": [
+    "The effect is a large one, because the p-value is so very small",
+    "The result is an error, because the change is so small",
+    "The tea works in fewer than 1 in 1,000 people",
+    "The effect is likely real, but it is too small to matter much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Significant answers \"could this be chance?\" It does not answer \"does it matter?\"",
+    "options": [
+     "The small p-value comes mostly from the huge sample.",
+     "A small true effect can be found with enough people.",
+     "A p-value is not a share of people.",
+     "Right: 0.4 mmHg is tiny next to the usual ups and downs of blood pressure."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-15",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial of a splint in 14 people finds p = 0.40. The 95% interval for the change in grip strength runs from −4 to 11 kg. Experts say that 5 kg would matter. Complete the reading.",
+   "why": {
+    "correct": "Absence of evidence is not evidence of absence. The interval tells you which one you have."
+   },
+   "specific": {
+    "frame": "The result is ___. The interval contains ___. So the trial ___.",
+    "slots": {
+     "a": {
+      "label": "Test",
+      "options": [
+       "not significant",
+       "significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.40 is above 0.05."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "both no change and changes that would matter",
+       "no change and small changes at most"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It reaches 11 kg, well above the 5 kg that would matter."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "leaves the question open",
+       "shows that the splint is useless",
+       "shows that the splint works"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the interval would have to leave out changes of 5 kg and more.",
+       "2": "The interval contains 0 and even losses."
+      }
+     }
+    },
+    "model": "The result is not significant. The interval contains both no change and changes that would matter. So the trial leaves the question open."
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-16",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most people who have the flu have a fever. Someone concludes, \"So most people with a fever have the flu.\" Which mistake about p-values is just like this?",
+   "options": [
+    "Reading a p-value as the chance that the null hypothesis is true",
+    "Using a one-sided test in a study where a two-sided one was needed",
+    "Reading a small p-value as a sign of a large effect",
+    "Rounding a p-value of 0.0004 down to 0.000"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "P(fever if flu) is not P(flu if fever). In the same way, P(data if null) is not P(null if data).",
+    "options": [
+     "Right: both swap the condition and the outcome.",
+     "That is about direction, not about swapping a condition.",
+     "That mixes up evidence and size.",
+     "That is about reporting."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-misreadings-17",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-misreadings",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website asks its own readers whether a diet helped them. Of 9,000 who answer, 71% say yes, and a test of \"50% say yes\" gives p < 0.0001. Which problem does the tiny p-value deal with?",
+   "options": [
+    "The choice of who answered, since 9,000 people is a large sample",
+    "The lack of a control group, since the result is so clear",
+    "Chance as an explanation, and neither of the other two problems",
+    "The wording of the question, since most of the people agreed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A p-value weighs chance. Bias and confounding are matters of design.",
+    "options": [
+     "A large sample of the wrong people is still a sample of the wrong people.",
+     "People may feel better on their own, and no test repairs that.",
+     "Right: readers chose to answer, and there is no control group. A p-value deals with neither.",
+     "Agreement can come from the wording itself."
+    ]
+   }
+  }
+ ]
+}
