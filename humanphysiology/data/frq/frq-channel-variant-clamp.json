@@ -1,0 +1,201 @@
+{
+ "id": "frq-channel-variant-clamp",
+ "type": "problem",
+ "points": 9,
+ "title": "A sodium channel that does not shut fully",
+ "units": [
+  "electrical-signals"
+ ],
+ "topics": [
+  "voltage-gated-channels",
+  "driving-force-conductance",
+  "action-potential-phases"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two sodium channels under voltage clamp",
+  "invented": true,
+  "text": "Cells that make either the usual Na<sup>+</sup> channel or a variant are stepped from −90 mV to −10 mV under voltage clamp. K<sup>+</sup> channels are blocked. <i>E</i><sub>Na</sub> is +50 mV.",
+  "table": {
+   "caption": "Sodium current during the step (invented data for practice)",
+   "cols": [
+    "Time after the step",
+    "Usual channel (nA)",
+    "Variant (nA)"
+   ],
+   "rows": [
+    [
+     "0.5 ms (peak)",
+     "−7.2",
+     "−7.2"
+    ],
+    [
+     "5 ms",
+     "−0.04",
+     "−0.90"
+    ],
+    [
+     "20 ms",
+     "−0.03",
+     "−0.90"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the peak Na<sup>+</sup> conductance of either cell, in nS.",
+   "rubric": [
+    {
+     "point": "The driving force is −10 − 50 = −60 mV.",
+     "accept": [
+      "60 mV inward"
+     ]
+    },
+    {
+     "point": "The conductance is 7200 pA / 60 mV = 120 nS.",
+     "accept": [
+      "0.12 μS"
+     ]
+    }
+   ],
+   "sample": "The driving force is −10 − 50 = −60 mV. $g = \\frac{-7200\\ \\text{pA}}{-60\\ \\text{mV}} = 120$ nS.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       -7200,
+       {
+        "fn": "sub",
+        "args": [
+         -10,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nS",
+     "askUnit": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "value": 720,
+       "why": "You divided by −10 mV. Divide by the driving force, −60 mV."
+      },
+      {
+       "value": 180,
+       "why": "The driving force is −10 − 50 = −60 mV, not −40 mV."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the peak conductance is left at 20 ms in the variant? Explain why you may compare the currents directly.",
+   "rubric": [
+    {
+     "point": "0.90/7.2 = 12.5%.",
+     "accept": [
+      "about 12 or 13%"
+     ]
+    },
+    {
+     "point": "The voltage is clamped, so the driving force is the same at both times.",
+     "accept": [
+      "same voltage and same equilibrium potential"
+     ]
+    }
+   ],
+   "sample": "0.90/7.2 = 0.125, or 12.5%. The voltage is held at −10 mV, so the driving force is the same at both times and the currents are in proportion to the conductances.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       0.9,
+       7.2
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 0.125,
+       "why": "That is the fraction. Multiply by 100."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which step of the channel's cycle is changed in the variant? Use the data.",
+   "rubric": [
+    {
+     "point": "Inactivation is incomplete.",
+     "accept": [
+      "the inactivation gate does not plug every channel"
+     ]
+    },
+    {
+     "point": "The peaks are equal, so opening is normal, but a steady current remains after 5 ms.",
+     "accept": [
+      "same peak but lasting current"
+     ]
+    }
+   ],
+   "sample": "The peak is the same at 0.5 ms, so the channels open normally. After that the usual current almost vanishes, while the variant keeps 12.5%. Its inactivation is incomplete."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Predict how the variant changes the shape of an action potential, and explain.",
+   "rubric": [
+    {
+     "point": "The action potential lasts longer.",
+     "accept": [
+      "slower or delayed repolarization"
+     ]
+    },
+    {
+     "point": "A lasting inward Na<sup>+</sup> current works against the outward K<sup>+</sup> current.",
+     "accept": [
+      "sodium entry opposes potassium leaving"
+     ]
+    }
+   ],
+   "sample": "Repolarization needs outward K<sup>+</sup> current to win. Here some Na<sup>+</sup> keeps coming in and opposes it, so the voltage falls more slowly and the action potential lasts longer."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Why would a drug that blocks Na<sup>+</sup> channels at a low dose be a reasonable thing to test?",
+   "rubric": [
+    {
+     "point": "It could remove the small lasting current while leaving enough of the peak current for firing.",
+     "accept": [
+      "reduces the persistent current",
+      "the peak has some to spare"
+     ]
+    }
+   ],
+   "sample": "A light block could cut the small lasting current that prolongs the action potential. The peak current is much larger, so an axon can lose a little of it and still reach threshold."
+  }
+ ]
+}

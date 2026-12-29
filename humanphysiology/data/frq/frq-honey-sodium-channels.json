@@ -1,0 +1,245 @@
+{
+ "id": "frq-honey-sodium-channels",
+ "type": "problem",
+ "points": 9,
+ "title": "A honey that keeps sodium channels open",
+ "units": [
+  "electrical-signals"
+ ],
+ "topics": [
+  "resting-potential-ghk",
+  "driving-force-conductance",
+  "action-potential-phases",
+  "voltage-gated-channels"
+ ],
+ "practices": [
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before and after the toxin",
+  "invented": true,
+  "text": "Nectar of some rhododendrons contains grayanotoxin, and honey made from it can poison people. The toxin binds to voltage-gated Na<sup>+</sup> channels and keeps them from closing or inactivating. A nerve cell is studied at 37 °C. Leave Cl<sup>−</sup> out.",
+  "table": {
+   "caption": "A nerve cell with and without the toxin (invented data for practice)",
+   "cols": [
+    "",
+    "Before",
+    "After"
+   ],
+   "rows": [
+    [
+     "K<sup>+</sup> outside / inside (mM)",
+     "4 / 140",
+     "4 / 140"
+    ],
+    [
+     "Na<sup>+</sup> outside / inside (mM)",
+     "145 / 14",
+     "145 / 14"
+    ],
+    [
+     "Permeability to Na<sup>+</sup>, with K<sup>+</sup> = 1",
+     "0.03",
+     "0.50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the resting potential before the toxin.",
+   "rubric": [
+    {
+     "point": "Sets up the ratio (4 + 0.03 × 145)/(140 + 0.03 × 14).",
+     "accept": [
+      "8.35/140.4"
+     ]
+    },
+    {
+     "point": "About −75 mV.",
+     "accept": [
+      "any value from −74 to −77 mV"
+     ]
+    }
+   ],
+   "sample": "Top: 4 + 0.03 × 145 = 8.35. Bottom: 140 + 0.03 × 14 = 140.4. $61.5 \\times \\log(8.35/140.4) = -75$ mV.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ghk",
+      "args": [
+       [
+        1,
+        0.03,
+        0
+       ],
+       [
+        4,
+        145,
+        0
+       ],
+       [
+        140,
+        14,
+        0
+       ]
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "equilibriumMv",
+        "args": [
+         1,
+         4,
+         140
+        ]
+       },
+       "why": "That is the equilibrium potential of potassium alone. Add the sodium terms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the membrane potential with the toxin, and name the change.",
+   "rubric": [
+    {
+     "point": "About −17 mV.",
+     "accept": [
+      "any value from −16 to −19 mV"
+     ]
+    },
+    {
+     "point": "It is a depolarization.",
+     "accept": [
+      "the inside becomes less negative"
+     ]
+    }
+   ],
+   "sample": "Top: 4 + 0.50 × 145 = 76.5. Bottom: 140 + 0.50 × 14 = 147. $61.5 \\times \\log(76.5/147) = -17$ mV. The cell is depolarized.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ghk",
+      "args": [
+       [
+        1,
+        0.5,
+        0
+       ],
+       [
+        4,
+        145,
+        0
+       ],
+       [
+        140,
+        14,
+        0
+       ]
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ghk",
+        "args": [
+         [
+          1,
+          0.05,
+          0
+         ],
+         [
+          4,
+          145,
+          0
+         ],
+         [
+          140,
+          14,
+          0
+         ]
+        ]
+       },
+       "why": "Check the permeability. It is 0.50, not 0.05."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "No concentration in the table changes. Explain why the voltage does.",
+   "rubric": [
+    {
+     "point": "More open Na<sup>+</sup> channels raise the weight of Na<sup>+</sup> compared with K<sup>+</sup>.",
+     "accept": [
+      "permeability to sodium rises"
+     ]
+    },
+    {
+     "point": "So the voltage moves toward the equilibrium potential of Na<sup>+</sup>.",
+     "accept": [
+      "toward about +62 mV",
+      "sodium enters and brings in positive charge"
+     ]
+    }
+   ],
+   "sample": "The voltage depends on which ions can cross as well as on the gradients. With more open Na<sup>+</sup> channels, Na<sup>+</sup> enters and the voltage moves toward <i>E</i><sub>Na</sub>, about +62 mV."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "At first the cell fires many action potentials. Later it falls silent, although it is still depolarized. Explain the silence.",
+   "rubric": [
+    {
+     "point": "Channels without bound toxin inactivate while the cell stays depolarized.",
+     "accept": [
+      "sodium channels inactivate"
+     ]
+    },
+    {
+     "point": "They reset only at a negative membrane potential, so too few are ready to start an action potential.",
+     "accept": [
+      "no recovery from inactivation",
+      "the cell is refractory"
+     ]
+    }
+   ],
+   "sample": "The Na<sup>+</sup> channels that carry no toxin inactivate, since the cell is depolarized. They can reset only when the membrane is negative again, and it is not. Too few channels are left that can open together, so no new action potential starts."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Tetrodotoxin plugs Na<sup>+</sup> channels. What would it do to the resting potential of this poisoned cell?",
+   "rubric": [
+    {
+     "point": "It would bring it back toward −75 mV or a little below, because the open Na<sup>+</sup> path is blocked.",
+     "accept": [
+      "repolarize the cell",
+      "make it more negative again"
+     ]
+    }
+   ],
+   "sample": "It would block the channels that the toxin holds open. With little Na<sup>+</sup> entering, K<sup>+</sup> sets the voltage again, so the cell returns to about −75 mV."
+  }
+ ]
+}
