@@ -1,0 +1,76 @@
+{
+ "topic": "translation-ribosomes",
+ "hook": "The white of one hen’s egg holds about 2 grams of a single protein. Each molecule of it is a chain of 385 amino acids in exactly the right order, and an egg has more than 10 billion billion of them. The hen makes a new batch almost every day. Every link was set by a ribosome, one at a time.",
+ "prereq": [
+  {
+   "q": "Which codon usually starts a protein?",
+   "options": [
+    "AUG",
+    "UAA",
+    "UUU"
+   ],
+   "correct": 0,
+   "why": "AUG sets the reading frame and stands for methionine.",
+   "review": "central-dogma-code"
+  },
+  {
+   "q": "Where does an mRNA of a eukaryote go after it is processed?",
+   "options": [
+    "To the cytoplasm",
+    "To the Golgi apparatus",
+    "Back into the DNA"
+   ],
+   "correct": 0,
+   "why": "Ribosomes are in the cytoplasm, free or on the ER.",
+   "review": "rna-splicing-processing"
+  }
+ ],
+ "figure": {
+  "figure": "translation-ribosomes-sites",
+  "caption": "Read the mRNA from left to right. The ribosome moves to the right too."
+ },
+ "chain": [
+  {
+   "cause": "A synthetase loads a tRNA",
+   "effect": "the tRNA carries the amino acid that fits its anticodon"
+  },
+  {
+   "cause": "The tRNA pairs with the codon in the A site",
+   "effect": "its amino acid is next in line"
+  },
+  {
+   "cause": "The ribosome makes a peptide bond",
+   "effect": "the chain moves over to the new tRNA"
+  },
+  {
+   "cause": "The ribosome moves by one codon",
+   "effect": "the A site is free for the next tRNA"
+  },
+  {
+   "cause": "A stop codon comes up",
+   "effect": "a release factor sets the chain free"
+  }
+ ],
+ "ideas": [
+  "<b>A</b> arrives, <b>P</b> holds the polypeptide, <b>E</b> is the exit.",
+  "Anticodon and codon pair in opposite directions: codon 5′-GAC-3′, anticodon 3′-CUG-5′.",
+  "The ribosome checks the anticodon. The <b>synthetase</b> checks the amino acid.",
+  "Time for one protein = amino acids ÷ speed. Many ribosomes share one mRNA.",
+  "A <b>signal peptide</b> sends a protein to the ER. Without an address it stays in the cytoplasm."
+ ],
+ "misconception": {
+  "wrong": "The amino acid on a tRNA recognizes the codon.",
+  "right": "The anticodon does. The ribosome will add whatever amino acid the tRNA happens to carry."
+ },
+ "check": [
+  "gbi-translation-ribosomes-1",
+  "gbi-translation-ribosomes-2",
+  "gbi-translation-ribosomes-3",
+  "gbi-translation-ribosomes-6",
+  "gbi-translation-ribosomes-7",
+  "gbi-translation-ribosomes-9",
+  "gbi-translation-ribosomes-14",
+  "gbi-translation-ribosomes-16"
+ ],
+ "summary": "Translation takes place on ribosomes. A tRNA brings each amino acid, and its anticodon pairs with a codon. The ribosome joins the amino acids and moves along the mRNA by one codon at a time, until a stop codon lets a release factor in. The new protein folds and goes to where its address sends it."
+}

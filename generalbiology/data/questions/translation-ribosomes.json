@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "translation-ribosomes-s1": {
+   "kind": "visual",
+   "title": "Caught in the middle",
+   "text": "A ribosome is frozen while it reads this mRNA:<br><b>5′-GG AUG UCC AAG CAU GGA UGA CC-3′</b><br>At this moment the P site is over the codon AAG, and the A site is empty.",
+   "invented": true,
+   "figure": "central-dogma-code-table"
+  },
+  "translation-ribosomes-s2": {
+   "kind": "quantitative",
+   "title": "Silk under water",
+   "text": "The larva of a caddisfly builds a case from sand grains and glues them with silk. One silk protein has 900 amino acids. In the silk gland ribosomes follow each other along its mRNA.",
+   "invented": true,
+   "table": {
+    "caption": "Making a silk protein (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Amino acids in the protein",
+      "900"
+     ],
+     [
+      "Speed of a ribosome",
+      "5 amino acids per second"
+     ],
+     [
+      "Distance from one ribosome to the next",
+      "90 bases"
+     ]
+    ]
+   }
+  },
+  "translation-ribosomes-s3": {
+   "kind": "quantitative",
+   "title": "Where does the glow go?",
+   "text": "A lab adds short stretches of amino acids to a glowing protein and lets mammal cells make each version. Then it looks for the glow.",
+   "invented": true,
+   "table": {
+    "caption": "Four versions of a glowing protein (invented data for practice)",
+    "cols": [
+     "Version",
+     "Added stretch",
+     "Where the glow is found"
+    ],
+    "rows": [
+     [
+      "1",
+      "None",
+      "Throughout the cytoplasm"
+     ],
+     [
+      "2",
+      "Signal peptide at the front",
+      "Outside the cell"
+     ],
+     [
+      "3",
+      "Signal peptide at the front, and 20 nonpolar amino acids in a row near the end",
+      "In the plasma membrane"
+     ],
+     [
+      "4",
+      "A short stretch rich in positive side chains",
+      "In the nucleus"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-translation-ribosomes-1",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a tRNA do?",
+   "options": [
+    "It carries the message from the gene to the ribosome",
+    "It joins the exons of a pre-mRNA in the nucleus",
+    "It opens the double helix so that a gene can be read",
+    "It brings an amino acid and pairs with a codon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One end of a tRNA has the anticodon. The other end holds an amino acid.",
+    "options": [
+     "That is mRNA.",
+     "The spliceosome does that.",
+     "RNA polymerase opens the helix.",
+     "Right: it is the link between the language of bases and the language of amino acids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-2",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain is attached to the tRNA in the P site?",
+   "stimulus": "translation-ribosomes-s1",
+   "options": [
+    "Met-Ser",
+    "Met-Ser-Lys-His",
+    "Met-Ser-Lys",
+    "Gly-Met-Ser-Lys"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The P site holds the tRNA with the growing chain. P is for peptidyl, or simply for polypeptide.",
+    "options": [
+     "The chain in the P site includes the amino acid of the codon there, AAG.",
+     "His belongs to CAU, which is in the A site. Its tRNA has not come yet.",
+     "Right: AUG, UCC and AAG have been read. The tRNA for AAG holds the whole chain.",
+     "GG at the front is before the start codon and is not read."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-3",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which anticodon will the next tRNA have?",
+   "stimulus": "translation-ribosomes-s1",
+   "options": [
+    "3′-GUA-5′",
+    "3′-CAU-5′",
+    "5′-GUA-3′",
+    "3′-GTA-5′"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Written from 5′ to 3′ the same anticodon is 5′-AUG-3′. It is easy to mistake that for a start codon.",
+    "options": [
+     "Right: G pairs with C, U with A, and A with U.",
+     "These are the bases of the codon itself. The anticodon pairs with it.",
+     "The bases are right, but the ends are not. The two strands run in opposite directions.",
+     "tRNA is an RNA, so it has U and not T."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-4",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids will the finished chain have?",
+   "stimulus": "translation-ribosomes-s1",
+   "why": {
+    "correct": "AUG, UCC, AAG, CAU and GGA stand for five amino acids. UGA stops the reading."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        18,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "amino acids",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "UGA is a stop codon. No tRNA brings an amino acid for it."
+     },
+     {
+      "value": 3,
+      "why": "That is the chain at the moment shown. Two more follow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-5",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens when UGA reaches the A site?",
+   "stimulus": "translation-ribosomes-s1",
+   "options": [
+    "A tRNA with no amino acid pairs with it",
+    "A release factor enters, and the chain is cut free",
+    "RNA polymerase lets go of the mRNA there",
+    "The ribosome slides back to the start codon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After that the ribosome splits into its two subunits, which can be used again.",
+    "options": [
+     "Ordinary cells have no tRNA for a stop codon.",
+     "Right: it is a protein with a shape a little like a tRNA. It makes water split the chain from the last tRNA.",
+     "RNA polymerase works on DNA and was done long ago.",
+     "The two parts of the ribosome come apart. They may start again on another mRNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-6",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many seconds does one ribosome take to make the protein?",
+   "stimulus": "translation-ribosomes-s2",
+   "why": {
+    "correct": "900 ÷ 5 = 180 seconds, or 3 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 540,
+      "why": "That treats the speed as 5 bases per second. The speed is given in amino acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-7",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of ribosomes on the coding part of one mRNA. Ignore the stop codon. Then give the number.",
+   "stimulus": "translation-ribosomes-s2",
+   "why": {
+    "correct": "The coding part has 900 × 3 = 2,700 bases. With one ribosome every 90 bases there are 30."
+   },
+   "setup": {
+    "answer": "900 * 3 / 90",
+    "mistakes": [
+     {
+      "expr": "900 / 90 * 1",
+      "why": "The spacing is in bases, so turn 900 amino acids into bases first."
+     },
+     {
+      "expr": "900 * 3 * 90",
+      "why": "Divide the length by the distance between ribosomes."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         900,
+         3
+        ]
+       },
+       90
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-8",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many finished proteins come off this mRNA each minute, once ribosomes cover all of it?",
+   "stimulus": "translation-ribosomes-s2",
+   "why": {
+    "correct": "90 bases are 30 codons, and a ribosome covers them in 30 ÷ 5 = 6 seconds. So one ribosome finishes every 6 seconds: 60 ÷ 6 = 10 per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        30,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "proteins",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is the output of a single ribosome. Thirty work at the same time."
+     },
+     {
+      "value": 30,
+      "why": "That is the number of ribosomes. Each needs 3 minutes, so 30 ÷ 3 finish each minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-9",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the comparison of versions 1 and 2 show?",
+   "stimulus": "translation-ribosomes-s3",
+   "options": [
+    "The signal peptide is enough to send this protein out",
+    "The signal peptide makes the protein glow more brightly",
+    "Proteins without a signal peptide are not translated",
+    "Proteins leave the cell unless a signal keeps them inside"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The address is part of the protein itself. Without one, a protein stays in the cytoplasm.",
+    "options": [
+     "Right: the rest of the protein is the same, and only the signal peptide was added.",
+     "The table gives the place of the glow, not how bright it is.",
+     "Version 1 glows in the cytoplasm, so it was made.",
+     "Version 1 has no signal, and it stays inside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-10",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which order does version 2 pass through the cell?",
+   "stimulus": "translation-ribosomes-s3",
+   "options": [
+    "Nucleus, Golgi apparatus, ER, plasma membrane",
+    "Golgi apparatus, ER, vesicle, plasma membrane",
+    "ER, nucleus, Golgi apparatus, plasma membrane",
+    "ER, Golgi apparatus, vesicle, plasma membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal peptide brings the ribosome to the ER. From there the protein travels in vesicles.",
+    "options": [
+     "Proteins are not made in the nucleus, and the ER comes before the Golgi.",
+     "The ER comes first. Its vesicles carry proteins to the Golgi.",
+     "A protein that leaves the cell does not pass through the nucleus.",
+     "Right: this is the route through the endomembrane system. The vesicle fuses with the plasma membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-11",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does version 3 stay in the membrane?",
+   "stimulus": "translation-ribosomes-s3",
+   "options": [
+    "Its signal peptide is missing, so it does not reach the ER",
+    "Its nonpolar stretch fits among the fatty acid tails",
+    "Its nonpolar stretch pairs with the RNA of the ribosome",
+    "It is too large to pass through the pores of the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It enters the ER membrane during translation and stays in a membrane all the way: ER, Golgi, vesicle, plasma membrane.",
+    "options": [
+     "It has the same signal peptide as version 2.",
+     "Right: these amino acids avoid water, so the chain gets stuck there while it crosses the ER membrane.",
+     "Pairing is between bases. Amino acids do not pair with RNA in this way.",
+     "It is not on its way to the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-12",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect if the stretch from version 4 were added to version 1, but all of its positive side chains were changed to nonpolar ones?",
+   "stimulus": "translation-ribosomes-s3",
+   "options": [
+    "The glow would move to the outside of the cell",
+    "The glow would still collect in the nucleus",
+    "The glow would no longer collect in the nucleus",
+    "The glow would vanish, as the protein is not made"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An address works because another protein fits it. Change the key side chains and it no longer fits.",
+    "options": [
+     "That takes a signal peptide at the front.",
+     "The proteins that carry cargo into the nucleus recognize the positive charges.",
+     "Right: without its charges the address cannot be read.",
+     "The change does not touch the start codon or add a stop codon."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-13",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Attaching an amino acid to its tRNA costs a cell about 2 ATP. Each step of the ribosome costs about 2 GTP, which are worth as much as ATP. About how many ATP does it cost to join 250 amino acids? Count 4 for each.",
+   "why": {
+    "correct": "250 × (2 + 2) = 1,000. That does not include making the mRNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "unit": "ATP",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "That counts one of the two costs. Add tRNA loading and ribosome steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-14",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A faulty enzyme puts serine on some of the tRNAs that should carry histidine. What will the ribosome do with them?",
+   "options": [
+    "It will put serine where the mRNA calls for histidine",
+    "It will reject them, because serine does not fit the codon",
+    "It will stop, as it would at a stop codon",
+    "It will put histidine in, taken from another tRNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the accuracy of the code depends on the synthetases as much as on the ribosome. Many of them check their own work and remove a wrong amino acid.",
+    "options": [
+     "Right: the ribosome checks the anticodon, not the amino acid.",
+     "The amino acid does not touch the codon. The anticodon does.",
+     "The anticodon fits, so reading goes on.",
+     "Each tRNA hands over what it carries."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-15",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Human cells have about 45 to 50 kinds of tRNA anticodons but 61 codons for amino acids. How can this work?",
+   "options": [
+    "Some codons are left out of the mRNA of human genes",
+    "Some tRNAs carry two amino acids at the same time",
+    "Some tRNAs can pair with more than one codon",
+    "Some codons are read by the ribosome without a tRNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Codons for one amino acid often differ only in the third base, so wobble does little harm.",
+    "options": [
+     "Human genes use all 61.",
+     "Each carries one.",
+     "Right: the pairing at the third base of a codon is less strict. This is called wobble.",
+     "Each of the 61 needs a tRNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-16",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow one tRNA through the ribosome.",
+   "why": {
+    "correct": "Think of arrive, polypeptide, exit."
+   },
+   "specific": {
+    "frame": "A tRNA enters at the ___ site. After the ribosome moves by one codon, it is in the ___ site. After the next move it leaves from the ___ site.",
+    "slots": {
+     "a": {
+      "label": "Enters",
+      "options": [
+       "A",
+       "P",
+       "E"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only the first tRNA of a chain starts in the P site.",
+       "2": "E is the exit, not the entrance."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "P",
+       "A",
+       "E"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It moves one place toward the 5′ end of the mRNA, out of the A site.",
+       "2": "It is there after two moves."
+      }
+     },
+     "c": {
+      "label": "Leaves",
+      "options": [
+       "E",
+       "A",
+       "P"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "New tRNAs arrive there.",
+       "2": "The tRNA there still holds the chain."
+      }
+     }
+    },
+    "model": "A tRNA enters at the A site. After the ribosome moves by one codon, it is in the P site. After the next move it leaves from the E site."
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-17",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these jobs in translation are done by RNA? Select all that apply.",
+   "options": [
+    "Forming the peptide bond in the ribosome",
+    "Attaching each amino acid to its tRNA",
+    "Setting the chain free at a stop codon",
+    "Recognizing the codon in the mRNA"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "RNA can store information and also do work. That is one reason why many biologists think that RNA came before DNA and proteins.",
+    "options": [
+     "Right: ribosomal RNA does this. The ribosome is a ribozyme.",
+     "Not right: enzymes, the synthetases, do this.",
+     "Not right: this needs a release factor, which is a protein.",
+     "Right: the anticodon of a tRNA pairs with it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-translation-ribosomes-18",
+   "unit": "gene-to-protein",
+   "topic": "translation-ribosomes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poison sticks in the A site of ribosomes. Which effect should appear first? Select all that apply.",
+   "options": [
+    "RNA polymerase stops copying genes",
+    "Amino acids are no longer attached to tRNAs",
+    "New tRNAs cannot enter, so chains stop growing",
+    "Finished proteins in the cell lose their shape"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Several medicines against bacteria block the A site. They fit bacterial ribosomes much better than ours.",
+    "options": [
+     "Not right: it does not need a ribosome to move along DNA.",
+     "Not right: the synthetases go on until free tRNA runs out.",
+     "Right: the next amino acid has no place to arrive.",
+     "Not right: proteins that are already folded are not touched."
+    ]
+   }
+  }
+ ]
+}
