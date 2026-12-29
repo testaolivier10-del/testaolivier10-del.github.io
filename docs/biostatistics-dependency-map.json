@@ -2541,6 +2541,98 @@
    ]
   },
   {
+   "id": "vital-statistics",
+   "term": "vital statistics",
+   "aliases": [],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "crude-rate",
+   "term": "crude rate",
+   "aliases": [
+    "crude death rate",
+    "crude birth rate",
+    "crude rates"
+   ],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "vital-statistics"
+   ]
+  },
+  {
+   "id": "age-specific-rate",
+   "term": "age-specific rate",
+   "aliases": [
+    "age-specific death rate",
+    "age-specific rates",
+    "age-specific death rates"
+   ],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "crude-rate"
+   ]
+  },
+  {
+   "id": "infant-mortality-rate",
+   "term": "infant mortality rate",
+   "aliases": [],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "vital-statistics"
+   ]
+  },
+  {
+   "id": "case-fatality",
+   "term": "case fatality",
+   "aliases": [
+    "case fatality rate",
+    "case fatality ratio"
+   ],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "incidence"
+   ]
+  },
+  {
+   "id": "standard-population",
+   "term": "standard population",
+   "aliases": [],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "age-specific-rate"
+   ]
+  },
+  {
+   "id": "age-adjusted-rate",
+   "term": "age-adjusted rate",
+   "aliases": [
+    "age-adjusted rates",
+    "age-adjusted death rate",
+    "direct standardization",
+    "age-standardized rate"
+   ],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "age-specific-rate",
+    "standard-population"
+   ]
+  },
+  {
+   "id": "standardized-mortality-ratio",
+   "term": "standardized mortality ratio",
+   "aliases": [
+    "SMR",
+    "indirect standardization"
+   ],
+   "taughtIn": "vital-statistics-adjusted-rates",
+   "dependsOn": [
+    "age-specific-rate"
+   ]
+  },
+  {
    "id": "hypothesis-test",
    "term": "hypothesis test",
    "aliases": [
