@@ -1,0 +1,195 @@
+{
+ "id": "frq-private-wells-lead",
+ "type": "problem",
+ "points": 9,
+ "title": "Lead in private wells",
+ "units": [
+  "estimation"
+ ],
+ "topics": [
+  "interval-for-proportion",
+  "central-limit",
+  "confidence-interval-meaning",
+  "standard-error-bars"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A survey of wells",
+  "invented": true,
+  "text": "A county has about 6,000 private wells. A health office draws 160 of them at random and tests the water for lead. Separately, it tests a random sample of 50 wells in one valley with newer pipes.",
+  "table": {
+   "caption": "Wells above the action level for lead (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Wells tested",
+    "Above the action level"
+   ],
+   "rows": [
+    [
+     "County",
+     "160",
+     "24"
+    ],
+    [
+     "Valley",
+     "50",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Check whether the standard interval for a proportion can be used for the county sample and for the valley sample.",
+   "rubric": [
+    {
+     "point": "County: a random sample with 24 wells above and 136 not above, both at least 10, so yes.",
+     "accept": [
+      "24 and 136 are both large enough, by the rule of 10 or of 5"
+     ]
+    },
+    {
+     "point": "Valley: 0 wells above, so there are too few successes, and the standard interval cannot be used.",
+     "accept": [
+      "0 is below 10 (or 5)"
+     ]
+    }
+   ],
+   "sample": "The county sample is random and has 24 wells above the level and 136 not above, so the standard interval works. The valley sample has 0 wells above the level, so it does not."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the 95% confidence interval for the proportion of all wells in the county that are above the action level. Number to check: the margin of error.",
+   "rubric": [
+    {
+     "point": "The sample proportion is 24/160 = 0.15.",
+     "accept": [
+      "15%"
+     ]
+    },
+    {
+     "point": "The standard error is √(0.15 × 0.85/160) = 0.0282.",
+     "accept": [
+      "0.028"
+     ]
+    },
+    {
+     "point": "The interval is 0.15 ± 1.96 × 0.0282, or 0.095 to 0.205.",
+     "accept": [
+      "0.09 to 0.21",
+      "plus four: 0.103 to 0.215"
+     ]
+    }
+   ],
+   "sample": "The sample proportion is 0.15 and the standard error is √(0.15 × 0.85/160) = 0.0282. The margin is 0.055, so the interval is 0.095 to 0.205.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "zCrit",
+        "args": [
+         0.95
+        ]
+       },
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.15,
+             0.85
+            ]
+           },
+           160
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.001,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.15,
+             0.85
+            ]
+           },
+           160
+          ]
+         }
+        ]
+       },
+       "why": "That is the standard error. Multiply it by 1.96 to get the margin of error."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A newspaper writes that one in four wells in the county is above the level. Does this fit the data? Then turn the interval into a number of wells.",
+   "rubric": [
+    {
+     "point": "It does not fit: 0.25 lies outside the interval, above its upper end.",
+     "accept": [
+      "no, 25% is more than 20.5%"
+     ]
+    },
+    {
+     "point": "Between about 570 and 1,230 of the 6,000 wells are above the level.",
+     "accept": [
+      "6,000 times the ends of the interval from part b"
+     ]
+    }
+   ],
+   "sample": "One in four is 0.25, which lies above the interval, so it does not fit the data. In wells, the interval is 0.095 × 6,000 = 570 to 0.205 × 6,000 = 1,230."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A resident of the valley says, \"None of the 50 wells was above the level, so all of our water is fine.\" Reply, with a number.",
+   "rubric": [
+    {
+     "point": "By the rule of three, up to about 3/50 = 6% of the wells in the valley could be above the level (95% confidence).",
+     "accept": [
+      "1 − 0.05^(1/50) = 5.8%",
+      "an exact or Wilson upper limit of about 7%"
+     ]
+    },
+    {
+     "point": "Zero in a sample does not show that the true proportion is zero.",
+     "accept": [
+      "a well that was not tested may still be above the level"
+     ]
+    }
+   ],
+   "sample": "None in 50 does not mean none in the valley. By the rule of three, we can be about 95% confident that the true proportion is below 3/50, or 6%. Some wells that were not tested could still be above the level."
+  }
+ ]
+}
