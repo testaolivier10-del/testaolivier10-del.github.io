@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "atp-energy-coupling-s1": {
+   "kind": "quantitative",
+   "title": "Can one ATP pay for it?",
+   "text": "Inside a certain cell, ATP hydrolysis has ΔG = −50 kJ/mol. The cell needs three reactions that do not go by themselves. Each can be coupled to ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Three uphill reactions (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "ΔG (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+22"
+     ],
+     [
+      "2",
+      "+38"
+     ],
+     [
+      "3",
+      "+70"
+     ]
+    ]
+   }
+  },
+  "atp-energy-coupling-s2": {
+   "kind": "quantitative",
+   "title": "Following a marked phosphate",
+   "text": "A lab wants to join X and Y into XY, a reaction with a positive ΔG. The last phosphate of the ATP is radioactive, so it can be followed.",
+   "invented": true,
+   "table": {
+    "caption": "Three tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "XY made (units)",
+     "Where the marked phosphate is after 1 minute"
+    ],
+    "rows": [
+     [
+      "X + Y + joining enzyme",
+      "0",
+      "(no ATP added)"
+     ],
+     [
+      "X + Y + ATP + joining enzyme",
+      "40",
+      "On X at first, then free in the water"
+     ],
+     [
+      "X + Y + ATP + an enzyme that just splits ATP",
+      "0",
+      "Free in the water. The tube gets warmer"
+     ]
+    ]
+   }
+  },
+  "atp-energy-coupling-s3": {
+   "kind": "quantitative",
+   "title": "Is the kitchen counter clean?",
+   "text": "Fireflies make light with an enzyme that uses ATP. Food inspectors use the same enzyme. They wipe a counter, add the enzyme, and measure the light. All living cells contain ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Light from known amounts of ATP (invented data for practice)",
+    "cols": [
+     "ATP added (picomoles)",
+     "Light (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2"
+     ],
+     [
+      "10",
+      "52"
+     ],
+     [
+      "20",
+      "102"
+     ],
+     [
+      "40",
+      "202"
+     ]
+    ]
+   }
+  },
+  "atp-energy-coupling-s4": {
+   "kind": "quantitative",
+   "title": "How long does it last?",
+   "text": "A muscle cell in a leaping frog holds a small store of ATP and spends it fast.",
+   "invented": true,
+   "table": {
+    "caption": "ATP in one muscle cell (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "ATP in the cell at one moment",
+      "8.0 × 10<sup>9</sup> molecules"
+     ],
+     [
+      "ATP used at rest",
+      "2.0 × 10<sup>7</sup> per second"
+     ],
+     [
+      "ATP used in a leap",
+      "4.0 × 10<sup>9</sup> per second"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-atp-energy-coupling-1",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the parts of an ATP molecule?",
+   "options": [
+    "Three sugars and one phosphate group",
+    "Three fatty acids and a glycerol",
+    "The base adenine, the sugar ribose and three phosphate groups",
+    "Three amino acids joined by peptide bonds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The name helps: adenosine is adenine plus ribose, and triphosphate means three phosphates.",
+    "options": [
+     "It has one sugar, ribose, and three phosphate groups.",
+     "That is a fat, which stores far more energy and releases it more slowly.",
+     "Right: it is an RNA nucleotide with two extra phosphates.",
+     "That would be a tiny piece of protein."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-2",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Reaction 1 is coupled to the hydrolysis of one ATP. What is ΔG for the two together, in kJ/mol?",
+   "stimulus": "atp-energy-coupling-s1",
+   "why": {
+    "correct": "Add the two: +22 + (−50) = −28 kJ/mol. The pair is exergonic, so it goes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      22,
+      -50
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        22,
+        50
+       ]
+      },
+      "why": "ATP hydrolysis releases energy, so its sign is negative."
+     },
+     {
+      "value": 28,
+      "why": "The size is right. The sum is below zero, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-3",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest whole number of ATP that can drive reaction 3?",
+   "stimulus": "atp-energy-coupling-s1",
+   "why": {
+    "correct": "One ATP leaves 70 − 50 = +20 kJ/mol, still uphill. Two give 70 − 100 = −30 kJ/mol. So 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        70,
+        30
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One ATP gives 50 kJ/mol, and 70 is needed."
+     },
+     {
+      "value": 1.4,
+      "why": "That is 70 ÷ 50. ATP is spent whole, so round up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-4",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a test tube with equal, high amounts of ATP and its products, ATP hydrolysis gives just −30 kJ/mol. What happens to reaction 2 there, coupled to one ATP?",
+   "stimulus": "atp-energy-coupling-s1",
+   "options": [
+    "It goes forward, because ATP is present and ATP has high energy",
+    "It does not go forward, because the sum is +8 kJ/mol",
+    "It goes forward, because the sum is −12 kJ/mol",
+    "It does not go forward, because coupling needs a living cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells keep a lot of ATP and little ADP. That keeps hydrolysis far from equilibrium and makes each ATP worth more.",
+    "options": [
+     "What counts is the sum of the two values, not the name of the molecule.",
+     "Right: +38 − 30 = +8 kJ/mol, so it is still uphill.",
+     "That is the sum in the cell, where ATP gives −50 kJ/mol.",
+     "Coupling works in a tube as well, if the numbers allow it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-5",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second tube show about how ATP helps?",
+   "stimulus": "atp-energy-coupling-s2",
+   "options": [
+    "ATP gives its phosphate to X, and X then reacts with Y",
+    "ATP heats the tube, and the heat joins X to Y",
+    "ATP joins to Y, which stays part of the product",
+    "ATP holds X and Y side by side until they react"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "X with a phosphate is a phosphorylated intermediate. It holds more free energy than X alone, so its reaction with Y is downhill.",
+    "options": [
+     "Right: the marked phosphate sits on X before it ends up in the water.",
+     "The third tube got warmer and made no XY.",
+     "The mark was found on X, and it left again.",
+     "Then the phosphate would not have moved to X."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-6",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The third tube splits as much ATP as the second, yet it makes no XY. Why?",
+   "stimulus": "atp-energy-coupling-s2",
+   "options": [
+    "The enzyme there used up the X before Y could react with it",
+    "The free phosphate in the water blocks the reaction of X with Y",
+    "The reaction in that tube releases less free energy per ATP",
+    "The two reactions are not coupled, so the energy leaves as heat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Coupling needs a link between the reactions. Here the link is the phosphate that is passed to X.",
+    "options": [
+     "That enzyme just splits ATP. Nothing in the data shows a loss of X.",
+     "The second tube also ends with free phosphate and makes XY.",
+     "The same reaction with the same ATP releases the same amount.",
+     "Right: energy released next to a reaction does not drive it. They need a shared step."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-7",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fourth tube has X, Y, ATP and the joining enzyme, but X has been changed so that it cannot hold a phosphate. What do you predict?",
+   "stimulus": "atp-energy-coupling-s2",
+   "options": [
+    "About 40 units of XY, since ATP is there to be split",
+    "More than 40 units, since no phosphate gets in the way",
+    "Almost no XY",
+    "XY with a marked phosphate still on it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Remove the shared step and the coupling is gone.",
+    "options": [
+     "ATP has to pass its phosphate to X. This X cannot take it.",
+     "The phosphate is what makes the reaction possible.",
+     "Right: without the intermediate the two reactions are not linked.",
+     "The changed X cannot carry a phosphate at all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-8",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wipe from a counter gives 77 units of light. How many picomoles of ATP does it hold?",
+   "stimulus": "atp-energy-coupling-s3",
+   "why": {
+    "correct": "The blank gives 2 units, so 75 come from ATP. Each picomole gives 5 units: 75 ÷ 5 = 15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        77,
+        2
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "picomoles",
+    "units": [
+     "picomole",
+     "pmol"
+    ],
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        77,
+        5
+       ]
+      },
+      "why": "Take away the 2 units that appear with no ATP at all."
+     },
+     {
+      "value": 75,
+      "why": "That is the light from ATP. Divide by 5 units per picomole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-9",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bacterium holds about 1.0 × 10<sup>−6</sup> picomoles of ATP. If all of the ATP came from bacteria, how many were on the wipe?",
+   "stimulus": "atp-energy-coupling-s3",
+   "why": {
+    "correct": "$\\frac{15}{1.0 \\times 10^{-6}} = 1.5 \\times 10^{7}$, or 15 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          77,
+          2
+         ]
+        },
+        5
+       ]
+      },
+      1e-06
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        1e-06
+       ]
+      },
+      "why": "Divide the total by the amount in one cell. The answer is a count, so it should be large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-10",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these would make the test report bacteria that are not there?",
+   "stimulus": "atp-energy-coupling-s3",
+   "options": [
+    "The bacteria were killed with heat an hour before, and their ATP broke down",
+    "A smear of fresh tomato juice was left on the counter",
+    "The wipe missed a corner in which many bacteria were growing",
+    "The light meter was set to zero with a blank before the wipe was read"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test measures ATP from any cells. A high reading means \"not clean\", not \"bacteria\".",
+    "options": [
+     "Then the test would report too few cells, not too many.",
+     "Right: tomato cells hold ATP too.",
+     "Then the test would report too few.",
+     "That is good practice. It removes the background."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-11",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With no new ATP, how many seconds of leaping would the store last?",
+   "stimulus": "atp-energy-coupling-s4",
+   "why": {
+    "correct": "$\\frac{8.0 \\times 10^{9}}{4.0 \\times 10^{9}} = 2.0$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8000000000.0,
+      4000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8000000000.0,
+        20000000.0
+       ]
+      },
+      "why": "That is the time at rest. Use the rate for a leap."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000000000.0,
+        8000000000.0
+       ]
+      },
+      "why": "That is upside down. Divide the store by the rate of use."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-12",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest, how many times is the whole store used and rebuilt in one hour? Write the setup, then the number.",
+   "stimulus": "atp-energy-coupling-s4",
+   "why": {
+    "correct": "In an hour the cell uses 2.0 × 10<sup>7</sup> × 3,600 = 7.2 × 10<sup>10</sup>. Divided by the store of 8.0 × 10<sup>9</sup>, that is 9 times."
+   },
+   "setup": {
+    "answer": "2e7 * 3600 / 8e9",
+    "mistakes": [
+     {
+      "expr": "2e7 * 60 / 8e9",
+      "why": "That is for one minute. An hour has 3,600 seconds."
+     },
+     {
+      "expr": "8e9 / (2e7 * 3600)",
+      "why": "That is upside down. Divide what is used by the store."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20000000.0,
+         3600
+        ]
+       },
+       8000000000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-13",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers say about the job of ATP?",
+   "stimulus": "atp-energy-coupling-s4",
+   "options": [
+    "It is a means of payment that is made and spent all the time",
+    "It is a long-term store that the cell fills before hard work",
+    "It is a building material that ends up in new muscle",
+    "It is a waste product that the cell gets rid of"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cash in your pocket, not savings in the bank.",
+    "options": [
+     "Right: the store is tiny, and it turns over again and again.",
+     "Two seconds of supply is no long-term store. Fat and glycogen do that.",
+     "It is spent and rebuilt, with its parts used again.",
+     "The cell rebuilds it from its own products all the time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-14",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these jobs in a cell are paid for by ATP? Select all that apply.",
+   "options": [
+    "Oxygen moving into the cell through the bilayer",
+    "Pumping Na<sup>+</sup> out of the cell",
+    "Water entering through aquaporins",
+    "A muscle protein pulling on its neighbor"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Three kinds of work: transport, mechanical and chemical, such as building a polymer.",
+    "options": [
+     "Not this one. It is passive.",
+     "Right: this is transport work.",
+     "Not this one. Osmosis is passive.",
+     "Right: this is mechanical work."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-15",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does ATP hydrolysis release so much free energy? Select all that apply.",
+   "options": [
+    "Breaking the bond to the last phosphate gives off energy",
+    "ATP is hotter than ADP",
+    "The products are more stable than ATP and water were",
+    "Adenine burns in water"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Compare the whole start with the whole end. A bond is not a box with energy inside.",
+    "options": [
+     "Not true. Breaking a bond takes energy. New bonds that form give off more.",
+     "Not true. They are at the same temperature.",
+     "Right: three negative phosphates crowd each other in ATP, and splitting one off relieves that.",
+     "Not true. Adenine is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-16",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "ATP is spent and rebuilt in a cycle. Complete the statement.",
+   "why": {
+    "correct": "Plants also use light for this. The next two chapters show how."
+   },
+   "specific": {
+    "frame": "When ATP reacts with water it becomes ___ and a phosphate. Rebuilding ATP is ___, so it needs energy from ___.",
+    "slots": {
+     "a": {
+      "label": "Product",
+      "options": [
+       "ADP",
+       "adenine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two phosphates and the sugar are still attached."
+      }
+     },
+     "b": {
+      "label": "Rebuilding",
+      "options": [
+       "endergonic",
+       "exergonic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If splitting releases free energy, the reverse needs it."
+      }
+     },
+     "c": {
+      "label": "Energy from",
+      "options": [
+       "breaking down food",
+       "osmosis of water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Osmosis does not rebuild ATP."
+      }
+     }
+    },
+    "model": "When ATP reacts with water it becomes ADP and a phosphate. Rebuilding ATP is endergonic, so it needs energy from breaking down food."
+   }
+  }
+ ]
+}
