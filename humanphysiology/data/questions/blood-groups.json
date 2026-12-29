@@ -77,35 +77,31 @@
   },
   "blood-groups-s4": {
    "kind": "quantitative",
-   "title": "Skin grafts in mice",
-   "text": "Small pieces of skin are moved between mice. Strain names stand for different MHC types.",
+   "title": "Twins in a herd",
+   "text": "In cattle the placentas of non-identical twins usually grow together, so blood cells and stem cells pass between the two calves before birth. Later small pieces of skin are exchanged between grown animals.",
    "invented": true,
    "table": {
-    "caption": "Survival of skin grafts (invented data for practice)",
+    "caption": "Skin exchanged between cattle (invented data for practice)",
     "cols": [
-     "Graft",
-     "Days until lost"
+     "Donor and recipient",
+     "Grafts lost within 60 days"
     ],
     "rows": [
      [
-      "Strain K to strain K",
-      "Not lost"
+      "Identical twins",
+      "0 of 12"
      ],
      [
-      "Strain L to strain K, first time",
-      "12"
+      "Non-identical twins",
+      "2 of 24"
      ],
      [
-      "Strain L to the same K mouse, second time",
-      "6"
+      "Ordinary brothers and sisters",
+      "30 of 30"
      ],
      [
-      "Strain M to that K mouse",
-      "12"
-     ],
-     [
-      "Strain L to a K mouse without a thymus",
-      "Not lost"
+      "A cow without kinship and one of the non-identical twins",
+      "24 of 24"
      ]
     ]
    }
@@ -542,22 +538,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the loss after 6 days show, together with the 12 days for strain M?",
+   "q": "Non-identical twins differ in their genes as much as ordinary brothers and sisters do. Why do they keep most of the grafts?",
    "stimulus": "blood-groups-s4",
    "options": [
-    "Skin of strain L dies sooner than skin of strain M",
-    "The K mouse has become weaker after two operations",
-    "Innate immunity gets faster with each new graft",
-    "The mouse has a memory for the MHC type of L"
+    "Twins have the same MHC proteins in each case",
+    "The skin of cattle carries no MHC proteins",
+    "Twins have a weak immune system for life",
+    "Contact before birth made the cells of the twin count as self"
    ],
    "correct": 3,
    "why": {
-    "correct": "Fast and specific the second time: that is adaptive immunity.",
+    "correct": "Self is learned. What the young immune system meets early counts as its own.",
     "options": [
-     "The first graft from L lasted 12 days, like the one from M.",
-     "Then the graft from M would also be lost sooner or later than usual.",
-     "Then strain M would be lost faster too.",
-     "Right: the second loss is faster, and just for the type it has met."
+     "They are no more alike than ordinary brothers and sisters, and those lose all grafts.",
+     "Ordinary brothers and sisters lose their grafts, so the skin does carry something to attack.",
+     "The last row speaks against it: they reject skin from another cow every time.",
+     "Right: cells of the twin settled in the marrow before birth, and lymphocytes learned to leave them alone."
     ]
    }
   },
@@ -569,7 +565,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Which cells are needed for this rejection, according to the last row?",
+   "q": "Ordinary brothers and sisters have cells that attack the graft. In the twins such cells were removed or are held back. Which kind of cell is meant?",
    "stimulus": "blood-groups-s4",
    "options": [
     "T cells",
@@ -579,12 +575,12 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "T cells recognize the foreign MHC proteins on the graft directly, or read peptides of them on their own MHC.",
+    "correct": "T cells recognize the foreign MHC proteins on a graft directly, or read peptides of them on their own MHC.",
     "options": [
-     "Right: without a thymus there are none, and the foreign skin stays.",
-     "They mature in the marrow, so this mouse has them.",
-     "They play no part, and the mouse has them.",
-     "They do not need a thymus either."
+     "Right: those that bind the MHC proteins of the twin strongly are removed or held back.",
+     "They have no receptors for the MHC type of one donor.",
+     "They carry antigens and attack nothing.",
+     "They act through IgE and are not trained in this way."
     ]
    }
   },
@@ -596,22 +592,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What is the best comparison to a person who gets a kidney from an identical twin?",
+   "q": "A person gets blood stem cells from a sister, and they settle in the marrow. Later the person gets a kidney from the same sister. Which row is the closest comparison?",
    "stimulus": "blood-groups-s4",
    "options": [
-    "Strain L to strain K, first time",
-    "Strain K to strain K",
-    "Strain M to that K mouse",
-    "Strain L to a K mouse without a thymus"
+    "Identical twins",
+    "Non-identical twins",
+    "Ordinary brothers and sisters",
+    "A cow without kinship and one of the twins"
    ],
    "correct": 1,
    "why": {
-    "correct": "Mice of one inbred strain are as alike as twins.",
+    "correct": "Doctors have tried this path in small trials, so that a kidney can stay without drugs for life.",
     "options": [
-     "That stands for an unrelated donor.",
-     "Right: the MHC proteins are the same, so there is nothing foreign to see.",
-     "That is a different unrelated donor.",
-     "Here the types differ, and the attack fails for lack of T cells."
+     "The sister is not an identical twin.",
+     "Right: in both cases blood stem cells of the donor live in the recipient and teach new lymphocytes.",
+     "They never shared blood cells, and they reject.",
+     "Here nothing of the donor was met early, and the graft is lost."
     ]
    }
   },

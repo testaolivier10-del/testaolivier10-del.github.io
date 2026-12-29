@@ -2,41 +2,31 @@
  "stimuli": {
   "innate-immunity-inflammation-s1": {
    "kind": "quantitative",
-   "title": "A blister without a microbe",
-   "text": "New boots rub a blister on the heel of a hiker. The skin on top stays closed, and no bacteria grow from the fluid. Cells in the tissue below are counted.",
+   "title": "Crystals in a knee",
+   "text": "A man wakes up with a hot, swollen knee. Tiny crystals of uric acid have formed in the joint, as happens in gout. No bacteria grow from the fluid. White cells in the fluid are counted three times. Those that are not neutrophils are mostly monocytes and macrophages.",
    "invented": true,
    "table": {
-    "caption": "Cells below the blister (invented data for practice)",
+    "caption": "White cells in the fluid of the knee (invented data for practice)",
     "cols": [
-     "Hours",
-     "Neutrophils per field",
-     "Macrophages per field"
+     "Time",
+     "White cells per µL",
+     "Neutrophils"
     ],
     "rows": [
      [
-      "0",
-      "0",
-      "2"
+      "12 hours",
+      "40,000",
+      "92%"
      ],
      [
-      "6",
-      "45",
-      "3"
+      "Day 3",
+      "12,000",
+      "45%"
      ],
      [
-      "24",
-      "90",
-      "15"
-     ],
-     [
-      "48",
-      "36",
-      "54"
-     ],
-     [
-      "96",
-      "4",
-      "60"
+      "Day 7",
+      "1,500",
+      "6%"
      ]
     ]
    }
@@ -162,18 +152,18 @@
    "q": "Which statement fits the counts?",
    "stimulus": "innate-immunity-inflammation-s1",
    "options": [
-    "Neutrophils peak first, and macrophages take over later",
-    "Macrophages turn into neutrophils after two days",
-    "Both cell types arrive together and leave together",
-    "Neutrophils divide in the tissue until day four"
+    "Neutrophils come first, and other cells take over later",
+    "Neutrophils turn into macrophages after some days",
+    "The other white cells fall together with the neutrophils",
+    "Neutrophils divide in the joint until day three"
    ],
    "correct": 0,
    "why": {
-    "correct": "Resident macrophages are there from the start and raise the alarm. The later rise comes from monocytes that leave the blood.",
+    "correct": "The wave of neutrophils from the blood is quick and short. Monocytes follow, become macrophages and stay longer.",
     "options": [
-     "Right: neutrophils lead at 24 hours, macrophages from 48 hours on.",
+     "Right: neutrophils make up 92% at first and just 6% on day 7.",
      "Neutrophils come from the marrow. The change that does happen is from monocytes to macrophages.",
-     "Their peaks are days apart.",
+     "The other cells rise at first, from 3,200 to 6,600 per µL.",
      "Neutrophils do not divide. They arrive from the blood and die within a day or two."
     ]
    }
@@ -186,41 +176,47 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor does the ratio of macrophages to neutrophils rise from 24 to 96 hours?",
+   "q": "The total count falls from 12 hours to day 3. By what factor does the number of cells that are not neutrophils change in the same time?",
    "stimulus": "innate-immunity-inflammation-s1",
    "why": {
-    "correct": "The ratio at 24 hours: 15/90 = 0.167. At 96 hours: 60/4 = 15. The ratio rises 15/0.167 = 90 times."
+    "correct": "At 12 hours 8% of 40,000 is 3,200 per µL. On day 3, 55% of 12,000 is 6,600 per µL. 6,600/3,200 = 2.1, so they doubled while the total fell."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        60,
-        4
+        12000,
+        0.55
        ]
       },
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        15,
-        90
+        40000,
+        0.08
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 1,
+    "tol": 0.06,
     "mistakes": [
      {
-      "value": 15,
-      "why": "That is the ratio at 96 hours. Divide it by the ratio at 24 hours."
+      "value": 0.3,
+      "why": "That is the change in all white cells. Find the number of the others first: share times total."
      },
      {
-      "value": 4,
-      "why": "That is the rise in macrophages alone, 60/15."
+      "from": {
+       "fn": "div",
+       "args": [
+        55,
+        8
+       ]
+      },
+      "why": "That compares the shares. The total has changed as well."
      }
     ]
    }
@@ -233,22 +229,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the main job of the macrophages at 96 hours?",
+   "q": "There are no bacteria in the knee. What most likely starts the inflammation?",
    "stimulus": "innate-immunity-inflammation-s1",
    "options": [
-    "Opening the small vessels so that more plasma leaks out",
-    "Forming the first platelet plug in the injured vessels",
-    "Releasing histamine to call the first neutrophils",
-    "Clearing dead cells and sending signals for repair"
+    "New antibodies, made against the knee overnight",
+    "Fibrin threads that form a clot in the joint",
+    "Red cells that burst and spill hemoglobin",
+    "Resident macrophages that detect the crystals"
    ],
    "correct": 3,
    "why": {
-    "correct": "Inflammation has to be ended, not just started. Clearing up is an active step.",
+    "correct": "Inflammation is an answer to harm of many kinds, and not to microbes alone.",
     "options": [
-     "That is an early step, driven by histamine and other signals.",
-     "Platelets do this within seconds.",
-     "Mast cells release histamine in the first minutes.",
-     "Right: they swallow the dead neutrophils and call in the cells that rebuild tissue."
+     "Making a new antibody takes days, and none is needed here.",
+     "Platelets and fibrin close an injured vessel. They do not detect crystals.",
+     "Nothing in the case points to broken red cells.",
+     "Right: macrophages in the joint swallow crystals and release interleukin-1, and this calls the neutrophils."
     ]
    }
   },
@@ -260,22 +256,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "In a rare inherited condition, white cells lack the protein that lets them grip the vessel wall. What do you expect after the same injury?",
+   "q": "Suppose a drug taken the evening before keeps neutrophils from following a chemical trail. What would you expect at 12 hours?",
    "stimulus": "innate-immunity-inflammation-s1",
    "options": [
-    "Few neutrophils in the blood and few in the tissue",
-    "Many neutrophils in the blood and few in the tissue",
-    "Few neutrophils in the blood and many in the tissue",
-    "Many neutrophils in the blood and many in the tissue"
+    "Few neutrophils in the blood and few in the joint",
+    "Many neutrophils in the blood and few in the joint",
+    "Few neutrophils in the blood and many in the joint",
+    "Many neutrophils in the blood and many in the joint"
    ],
    "correct": 1,
    "why": {
-    "correct": "A high count in the blood does not prove that the cells reach the place where they are needed.",
+    "correct": "Neutrophils have to be called, and they have to find the way.",
     "options": [
-     "They cannot leave the blood, so they pile up there.",
-     "Right: the call goes out and the marrow answers, but the cells cannot stop and get out. Wounds form no pus.",
-     "Without grip they cannot reach the tissue.",
-     "That is the usual response to a severe infection."
+     "The drug does not act on the marrow, which supplies the blood.",
+     "Right: the supply is there, but the cells do not follow the signal out of the vessel and to the crystals.",
+     "Without a trail they would not gather in the joint.",
+     "That is what happens without the drug."
     ]
    }
   },

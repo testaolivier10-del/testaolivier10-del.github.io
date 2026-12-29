@@ -72,41 +72,53 @@
   },
   "t-cells-antigens-s3": {
    "kind": "quantitative",
-   "title": "Starting a new T cell",
-   "text": "T cells that have never met their antigen are kept in four dishes with cells that show it. Division is measured on day 3. Then all T cells move to a new dish with alerted dendritic cells and antigen, and division is measured again.",
+   "title": "Two things to show",
+   "text": "Dendritic cells are kept for a day with a protein, with pieces of bacterial wall, or with both. Then the lab measures how much peptide of the protein they show and how much of the second signal proteins they carry. T cells that fit the peptide and have never met it are added, and their division is measured.",
    "invented": true,
    "table": {
-    "caption": "Division (units) (invented data for practice)",
+    "caption": "Dendritic cells and the T cells they meet (units) (invented data for practice)",
     "cols": [
      "Dish",
-     "Partner on day 0",
-     "Division, day 3",
-     "Division after the move"
+     "Dendritic cells kept with",
+     "Peptide shown",
+     "Second signal",
+     "Division of T cells"
     ],
     "rows": [
      [
       "1",
-      "None",
-      "2",
-      "870"
+      "Salt water",
+      "0",
+      "5",
+      "2"
      ],
      [
       "2",
-      "Resting cell with antigen",
-      "5",
-      "11"
+      "Protein",
+      "100",
+      "6",
+      "14"
      ],
      [
       "3",
-      "Alerted dendritic cell with antigen",
-      "880",
-      "900"
+      "Bacterial wall",
+      "0",
+      "92",
+      "4"
      ],
      [
       "4",
-      "As 3, plus regulatory T cells",
-      "220",
-      "860"
+      "Both",
+      "105",
+      "95",
+      "880"
+     ],
+     [
+      "5",
+      "Both, then regulatory T cells added",
+      "104",
+      "30",
+      "220"
      ]
     ]
    }
@@ -411,22 +423,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What happened to the T cells in dish 2?",
+   "q": "In dish 2 the peptide is on display, yet the T cells hardly divide. Why?",
    "stimulus": "t-cells-antigens-s3",
    "options": [
-    "Antigen without a second signal switched them off",
-    "They did not meet their antigen in the first dish",
+    "Antigen without a second signal does not start them",
+    "Their receptor does not fit the peptide on display",
     "They used up their energy by dividing too early",
-    "They were killed by the resting cells next to them"
+    "They fit pieces of the bacterial wall and not the protein"
    ],
    "correct": 0,
    "why": {
     "correct": "This is a safety rule. Antigen seen without any sign of danger is probably the own body.",
     "options": [
-     "Right: they did not divide, and later even a good partner could not start them.",
-     "Cells that met nothing, in dish 1, respond well later. Those in dish 2 had been changed.",
-     "They hardly divided: 5 units.",
-     "Nothing in the setup kills. A state of no response fits the data."
+     "Right: the peptide is there, but the second signal is at 6 units, as in salt water. Such T cells are often switched off.",
+     "The peptide is on display, 100 units of it, and these T cells fit it.",
+     "They hardly divided: 14 units.",
+     "Dish 3 has bacterial wall and no protein, and nothing happens there."
     ]
    }
   },
@@ -438,7 +450,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent did the regulatory T cells lower the division in dish 4 compared with dish 3?",
+   "q": "By what percent did the regulatory T cells lower the division in dish 5 compared with dish 4?",
    "stimulus": "t-cells-antigens-s3",
    "why": {
     "correct": "(880 − 220)/880 = 660/880 = 75%."

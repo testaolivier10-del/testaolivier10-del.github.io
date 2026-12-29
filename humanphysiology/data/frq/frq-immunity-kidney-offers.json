@@ -2,7 +2,7 @@
  "id": "frq-immunity-kidney-offers",
  "type": "problem",
  "points": 9,
- "title": "Four offers of a kidney",
+ "title": "A kidney, a drug and a sleeping virus",
  "units": [
   "blood-immunity"
  ],
@@ -18,46 +18,46 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "One recipient, four possible donors",
+  "title": "The first months with a new kidney",
   "invented": true,
-  "text": "Noor, an invented adult with blood group B, needs a kidney. Four people offer one. HLA differences are counted out of 6. In the crossmatch, serum of Noor is mixed with lymphocytes of the donor, and a positive result means that antibodies in the serum bind them. Noor has had several transfusions and two pregnancies.",
+  "text": "Noor, an invented adult with blood group B, got a kidney from a donor with group O and other HLA types. Noor takes a drug that blocks the signal for interleukin-2. Shortly before week 16 Noor forgot the tablets for two weeks. In week 16 the dose was raised far above the usual one, and in week 20 it was brought back. The virus in the table sleeps in the cells of many healthy people.",
   "table": {
-   "caption": "Donors (invented data for practice)",
+   "caption": "Blood tests and kidney (invented data for practice)",
    "cols": [
-    "Donor",
-    "Relation",
-    "ABO group",
-    "HLA differences",
-    "Crossmatch"
+    "Week",
+    "Drug in blood (µg/L)",
+    "T cells against donor cells (per mL)",
+    "Virus (copies per mL)",
+    "Kidney function (% of best)"
    ],
    "rows": [
     [
+     "12",
+     "10",
+     "25",
+     "Below 100",
+     "100"
+    ],
+    [
+     "16",
      "1",
-     "Sister",
-     "B",
-     "0",
-     "Negative"
+     "1,600",
+     "Below 100",
+     "60"
     ],
     [
-     "2",
-     "Brother",
-     "A",
-     "3",
-     "Negative"
+     "20",
+     "19",
+     "50",
+     "64,000",
+     "85"
     ],
     [
-     "3",
-     "Friend",
-     "O",
-     "5",
-     "Negative"
-    ],
-    [
-     "4",
-     "Husband",
-     "B",
-     "6",
-     "Positive"
+     "28",
+     "10",
+     "40",
+     "800",
+     "85"
     ]
    ]
   }
@@ -66,127 +66,124 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Which kidney is the best match? Name one donor who does not fit for ABO and explain why. Say why donor 3 fits for ABO.",
+   "prompt": "Why does a kidney from a group O donor fit Noor? What would have happened within hours to a kidney from a group A donor?",
    "rubric": [
     {
-     "point": "Donor 1: the ABO group fits, there is no HLA difference, and the crossmatch is negative.",
+     "point": "A group O kidney carries neither A nor B, so the anti-A of Noor has nothing to bind.",
      "accept": [
-      "the sister"
+      "O has no A or B antigen"
      ]
     },
     {
-     "point": "Donor 2 has A antigens, also on the vessels of the kidney, and Noor has anti-A.",
+     "point": "Noor has group B and so has anti-A, without any earlier transfusion. A antigens also sit on the vessel lining of a kidney.",
      "accept": [
-      "the brother, group A"
+      "anti-A is already there"
      ]
     },
     {
-     "point": "Donor 3 has group O, so there is no A or B antigen for antibodies to bind.",
-     "accept": [
-      "O cells carry neither antigen"
-     ]
-    }
-   ],
-   "sample": "Donor 1 is the best: same ABO group, no HLA difference, negative crossmatch. Donor 2 has group A. Noor has group B and so has anti-A, which would bind the vessels of that kidney. Donor 3 has group O. That kidney carries neither antigen, so the ABO antibodies of Noor find nothing."
-  },
-  {
-   "label": "b",
-   "points": 2,
-   "prompt": "The kidney of donor 4 would fit for ABO. What would happen to it within hours, and how could Noor have made these antibodies?",
-   "rubric": [
-    {
-     "point": "Antibodies bind HLA on the vessel lining, complement and clotting start, and the vessels close: hyperacute rejection.",
+     "point": "Antibodies start complement and clotting, and the vessels close: hyperacute rejection.",
      "accept": [
       "hyperacute rejection",
       "vessels clot"
      ]
-    },
-    {
-     "point": "Earlier contact with foreign HLA, in a transfusion or in pregnancy, led to antibodies and memory.",
-     "accept": [
-      "pregnancy with cells of the husband",
-      "transfusions"
-     ]
     }
    ],
-   "sample": "The antibodies are already there. They bind HLA proteins on the vessel lining of the new kidney and start complement. Platelets and fibrin close the vessels, and the kidney dies within hours. Noor met foreign HLA in transfusions and in pregnancies. A baby carries HLA proteins from its father."
+   "sample": "The vessels of a group O kidney carry neither A nor B, so the ABO antibodies of Noor find no target. Noor has group B and has had anti-A since the first year of life. It would bind the A antigens on the vessel lining of a group A kidney at once and start complement. Platelets and fibrin would close the vessels, and the kidney would die within hours."
   },
   {
-   "label": "c",
+   "label": "b",
    "points": 2,
-   "prompt": "Noor has three siblings in all who could be tested. Each sibling has a chance of 1/4 to have the same HLA types. Before any test, what was the chance that at least one of the three matched?",
+   "prompt": "How many times did the T cells against donor cells double between week 12 and week 16? Suppose that all of this growth took place in 6 days. What was the doubling time in hours?",
    "rubric": [
     {
-     "point": "None matches: (3/4)<sup>3</sup> = 27/64 = 0.42.",
+     "point": "1,600/25 = 64 = 2<sup>6</sup>, so 6 doublings.",
      "accept": [
-      "0.42"
+      "6 doublings"
      ]
     },
     {
-     "point": "At least one: 1 − 0.42 = 0.58.",
+     "point": "6 days are 144 hours. 144/6 = 24 hours.",
      "accept": [
-      "58%",
-      "37/64"
+      "24 h",
+      "1 day"
      ]
     }
    ],
-   "sample": "Each sibling fails to match with a chance of 3/4. All three fail with (3/4)<sup>3</sup> = 0.42. So at least one matches with a chance of 1 − 0.42 = 0.58, or 58%.",
+   "sample": "The number rose 1,600/25 = 64 times. 64 is 2<sup>6</sup>, so the cells doubled 6 times. 6 days are 144 hours, and 144/6 = 24 hours for each doubling.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "sub",
+      "fn": "div",
       "args": [
-       1,
+       144,
        {
-        "fn": "pow",
+        "fn": "generations",
         "args": [
-         0.75,
-         3
+         25,
+         1600
         ]
        }
       ]
      },
      "prob": false,
-     "tol": 0.006,
+     "unit": "h",
+     "askUnit": false,
+     "tol": 0.5,
      "mistakes": [
       {
-       "value": 0.75,
-       "why": "Adding 1/4 three times counts families with two matches twice. Use 1 minus the chance of none."
+       "value": 2.25,
+       "why": "You divided 144 by the fold rise of 64. Divide by the number of doublings, 6."
       },
       {
-       "from": {
-        "fn": "pow",
-        "args": [
-         0.75,
-         3
-        ]
-       },
-       "why": "That is the chance that none matches. Subtract it from 1."
+       "value": 6,
+       "why": "That is the number of doublings. Divide 144 hours by it."
       }
      ]
     }
    }
   },
   {
-   "label": "d",
+   "label": "c",
    "points": 2,
-   "prompt": "Suppose the kidney of donor 3 is used. Noor takes a drug that blocks the signal for interleukin-2. Explain how it protects the kidney and why infections with viruses become more likely.",
+   "prompt": "Explain the values of week 16: from the missing tablets to the weaker kidney.",
    "rubric": [
     {
-     "point": "T cells that recognize the foreign HLA need interleukin-2 to multiply. With the drug the clone stays small.",
+     "point": "With little drug the interleukin-2 signal is back, so T cells that recognize the foreign HLA multiply.",
      "accept": [
-      "fewer T cells attack the graft"
+      "clonal expansion",
+      "interleukin-2 works again"
      ]
     },
     {
-     "point": "T cells against viruses need the same signal, so infected cells are killed less well.",
+     "point": "They attack cells of the kidney, and its function falls: acute rejection.",
      "accept": [
-      "the drug is not specific"
+      "acute rejection"
      ]
     }
    ],
-   "sample": "T cells of Noor that fit the foreign HLA would multiply and attack the kidney. They need interleukin-2 for that, and the drug stops its production, so few killer cells form. The drug does not know which T cells are harmful. Those that fit a virus are held back as well, and infected cells survive longer."
+   "sample": "The drug was nearly gone, 1 in place of 10 µg/L, so T cells could make and answer interleukin-2 again. Those that recognize the foreign HLA proteins divided into a large clone. They attacked the kidney, and its function fell to 60%. This is acute rejection."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In week 20 the kidney is better, but the virus has appeared. Explain why. Why is the dose brought back to 10 µg/L and not to zero?",
+   "rubric": [
+    {
+     "point": "The drug holds back all T cells, also those that keep the virus in check, so infected cells are not killed and the virus multiplies.",
+     "accept": [
+      "the drug is not specific",
+      "cytotoxic T cells against the virus are held back"
+     ]
+    },
+    {
+     "point": "The dose is a compromise: enough to protect the kidney, low enough to leave some defense against the virus. Without the drug, rejection would start again.",
+     "accept": [
+      "balance between rejection and infection"
+     ]
+    }
+   ],
+   "sample": "The drug does not know which T cells are harmful. At 19 µg/L it also holds back the cytotoxic T cells that keep the sleeping virus in check, so the virus copies itself. At 10 µg/L these T cells recover enough to push the virus down to 800 copies, while those against the kidney stay few. At zero they would multiply again, as in week 16, and the kidney could be lost."
   }
  ]
 }
