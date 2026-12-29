@@ -7230,6 +7230,75 @@
    ]
   },
   {
+   "id": "keystone-species",
+   "term": "keystone species",
+   "aliases": [
+    "keystone",
+    "keystone predator"
+   ],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "dominant-species",
+    "food-web"
+   ]
+  },
+  {
+   "id": "foundation-species",
+   "term": "foundation species",
+   "aliases": [],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "dominant-species"
+   ]
+  },
+  {
+   "id": "ecosystem-engineer",
+   "term": "ecosystem engineer",
+   "aliases": [
+    "ecosystem engineers",
+    "ecosystem engineering"
+   ],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "community"
+   ]
+  },
+  {
+   "id": "allogenic-engineer",
+   "term": "allogenic engineer",
+   "aliases": [
+    "autogenic engineer",
+    "autogenic",
+    "allogenic"
+   ],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "ecosystem-engineer"
+   ]
+  },
+  {
+   "id": "community-importance",
+   "term": "community importance",
+   "aliases": [],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "keystone-species",
+    "species-richness"
+   ]
+  },
+  {
+   "id": "interaction-strength",
+   "term": "interaction strength",
+   "aliases": [
+    "interaction strengths",
+    "per capita interaction strength"
+   ],
+   "taughtIn": "keystone-foundation-species",
+   "dependsOn": [
+    "food-web"
+   ]
+  },
+  {
    "id": "ecological-disturbance",
    "term": "ecological disturbance",
    "aliases": [],
@@ -7988,6 +8057,1041 @@
    "taughtIn": "urban-farm-ecology",
    "dependsOn": [
     "agroecosystem"
+   ]
+  },
+  {
+   "id": "biogeochemical-cycle",
+   "term": "biogeochemical cycle",
+   "aliases": [
+    "nutrient cycle",
+    "nutrient cycling"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "biotic-factor",
+    "abiotic-factor"
+   ]
+  },
+  {
+   "id": "pool-biogeochemical",
+   "term": "pool (biogeochemical)",
+   "aliases": [
+    "reservoir (biogeochemical)"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "biogeochemical-cycle"
+   ]
+  },
+  {
+   "id": "flux-biogeochemical",
+   "term": "flux (biogeochemical)",
+   "aliases": [],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "pool-biogeochemical"
+   ]
+  },
+  {
+   "id": "residence-time",
+   "term": "residence time",
+   "aliases": [
+    "mean residence time"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "pool-biogeochemical",
+    "flux-biogeochemical",
+    "equilibrium-model"
+   ]
+  },
+  {
+   "id": "mass-balance-eco",
+   "term": "mass balance",
+   "aliases": [
+    "mass balance equation"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "flux-biogeochemical"
+   ]
+  },
+  {
+   "id": "water-cycle",
+   "term": "water cycle",
+   "aliases": [
+    "hydrologic cycle",
+    "hydrological cycle"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "biogeochemical-cycle",
+    "transpiration"
+   ]
+  },
+  {
+   "id": "surface-runoff",
+   "term": "surface runoff",
+   "aliases": [
+    "infiltration"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "water-cycle"
+   ]
+  },
+  {
+   "id": "groundwater-recharge",
+   "term": "groundwater recharge",
+   "aliases": [
+    "aquifer"
+   ],
+   "taughtIn": "pools-fluxes-water-cycle",
+   "dependsOn": [
+    "water-cycle"
+   ]
+  },
+  {
+   "id": "carbon-cycle",
+   "term": "carbon cycle",
+   "aliases": [],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "biogeochemical-cycle"
+   ]
+  },
+  {
+   "id": "slow-carbon-cycle",
+   "term": "slow carbon cycle",
+   "aliases": [
+    "geological carbon cycle"
+   ],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "carbon-cycle",
+    "weathering"
+   ]
+  },
+  {
+   "id": "soil-respiration",
+   "term": "soil respiration",
+   "aliases": [],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "carbon-cycle",
+    "decomposer"
+   ]
+  },
+  {
+   "id": "biological-pump",
+   "term": "biological pump",
+   "aliases": [],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "carbon-cycle",
+    "marine-snow"
+   ]
+  },
+  {
+   "id": "solubility-pump",
+   "term": "solubility pump",
+   "aliases": [],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "carbon-cycle",
+    "thermohaline-circulation"
+   ]
+  },
+  {
+   "id": "global-carbon-budget",
+   "term": "global carbon budget",
+   "aliases": [
+    "carbon budget"
+   ],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "carbon-cycle",
+    "mass-balance-eco"
+   ]
+  },
+  {
+   "id": "airborne-fraction",
+   "term": "airborne fraction",
+   "aliases": [],
+   "taughtIn": "carbon-cycle-ecology",
+   "dependsOn": [
+    "global-carbon-budget"
+   ]
+  },
+  {
+   "id": "nitrogen-cycle",
+   "term": "nitrogen cycle",
+   "aliases": [],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "biogeochemical-cycle"
+   ]
+  },
+  {
+   "id": "nitrogen-fixation",
+   "term": "nitrogen fixation",
+   "aliases": [
+    "nitrogen fixer",
+    "nitrogen fixers",
+    "nitrogen-fixing"
+   ],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrogen-cycle"
+   ]
+  },
+  {
+   "id": "nitrogen-mineralization",
+   "term": "mineralization",
+   "aliases": [
+    "ammonification",
+    "mineralize",
+    "mineralized"
+   ],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrogen-cycle",
+    "decomposer"
+   ]
+  },
+  {
+   "id": "nitrogen-immobilization",
+   "term": "immobilization",
+   "aliases": [
+    "immobilize",
+    "immobilized"
+   ],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrogen-mineralization"
+   ]
+  },
+  {
+   "id": "nitrification",
+   "term": "nitrification",
+   "aliases": [
+    "nitrify",
+    "nitrifying"
+   ],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrogen-mineralization"
+   ]
+  },
+  {
+   "id": "denitrification",
+   "term": "denitrification",
+   "aliases": [
+    "denitrify",
+    "denitrifying"
+   ],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrification"
+   ]
+  },
+  {
+   "id": "reactive-nitrogen",
+   "term": "reactive nitrogen",
+   "aliases": [],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "nitrogen-fixation"
+   ]
+  },
+  {
+   "id": "nitrogen-deposition",
+   "term": "nitrogen deposition",
+   "aliases": [],
+   "taughtIn": "nitrogen-cycle-ecology",
+   "dependsOn": [
+    "reactive-nitrogen"
+   ]
+  },
+  {
+   "id": "phosphorus-cycle",
+   "term": "phosphorus cycle",
+   "aliases": [],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "biogeochemical-cycle",
+    "weathering"
+   ]
+  },
+  {
+   "id": "sorbed-phosphorus",
+   "term": "sorbed phosphorus",
+   "aliases": [
+    "occluded phosphorus",
+    "phosphorus sorption"
+   ],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "phosphorus-cycle"
+   ]
+  },
+  {
+   "id": "internal-loading",
+   "term": "internal loading",
+   "aliases": [],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "phosphorus-cycle",
+    "hypolimnion"
+   ]
+  },
+  {
+   "id": "legacy-phosphorus",
+   "term": "legacy phosphorus",
+   "aliases": [],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "sorbed-phosphorus"
+   ]
+  },
+  {
+   "id": "sulfur-cycle",
+   "term": "sulfur cycle",
+   "aliases": [],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "biogeochemical-cycle"
+   ]
+  },
+  {
+   "id": "sulfate-reduction",
+   "term": "sulfate reduction",
+   "aliases": [
+    "sulfate-reducing",
+    "sulfate reducer"
+   ],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "sulfur-cycle"
+   ]
+  },
+  {
+   "id": "dimethyl-sulfide",
+   "term": "dimethyl sulfide",
+   "aliases": [
+    "DMS"
+   ],
+   "taughtIn": "phosphorus-sulfur-cycles",
+   "dependsOn": [
+    "sulfur-cycle"
+   ]
+  },
+  {
+   "id": "litter-decomposition",
+   "term": "litter decomposition",
+   "aliases": [],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "decomposer",
+    "detritus"
+   ]
+  },
+  {
+   "id": "litterbag",
+   "term": "litterbag",
+   "aliases": [
+    "litter bag"
+   ],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "litter-decomposition"
+   ]
+  },
+  {
+   "id": "decomposition-constant",
+   "term": "decomposition constant",
+   "aliases": [
+    "decay constant"
+   ],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "litter-decomposition"
+   ]
+  },
+  {
+   "id": "lignin",
+   "term": "lignin",
+   "aliases": [],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "litter-decomposition"
+   ]
+  },
+  {
+   "id": "critical-cn-ratio",
+   "term": "critical C:N ratio",
+   "aliases": [
+    "critical C:N"
+   ],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "nitrogen-immobilization",
+    "nitrogen-mineralization"
+   ]
+  },
+  {
+   "id": "ecological-stoichiometry",
+   "term": "ecological stoichiometry",
+   "aliases": [
+    "stoichiometry",
+    "stoichiometric"
+   ],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "limiting-nutrient"
+   ]
+  },
+  {
+   "id": "redfield-ratio",
+   "term": "Redfield ratio",
+   "aliases": [],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "ecological-stoichiometry"
+   ]
+  },
+  {
+   "id": "threshold-elemental-ratio",
+   "term": "threshold elemental ratio",
+   "aliases": [],
+   "taughtIn": "decomposition-stoichiometry",
+   "dependsOn": [
+    "ecological-stoichiometry"
+   ]
+  },
+  {
+   "id": "watershed",
+   "term": "watershed",
+   "aliases": [
+    "catchment",
+    "drainage basin"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "river-discharge"
+   ]
+  },
+  {
+   "id": "small-watershed-method",
+   "term": "small watershed method",
+   "aliases": [
+    "small watershed approach",
+    "paired watershed",
+    "paired watersheds"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "watershed",
+    "mass-balance-eco"
+   ]
+  },
+  {
+   "id": "nutrient-budget",
+   "term": "nutrient budget",
+   "aliases": [],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "small-watershed-method"
+   ]
+  },
+  {
+   "id": "nutrient-retention",
+   "term": "nutrient retention",
+   "aliases": [
+    "vegetation regulation"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "nutrient-budget"
+   ]
+  },
+  {
+   "id": "nitrogen-saturation",
+   "term": "nitrogen saturation",
+   "aliases": [
+    "nitrogen-saturated"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "nutrient-retention",
+    "nitrogen-deposition"
+   ]
+  },
+  {
+   "id": "nutrient-spiraling",
+   "term": "nutrient spiraling",
+   "aliases": [
+    "uptake length",
+    "spiraling length"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "nutrient-retention"
+   ]
+  },
+  {
+   "id": "riparian-buffer",
+   "term": "riparian buffer",
+   "aliases": [
+    "buffer strip"
+   ],
+   "taughtIn": "nutrient-retention-watersheds",
+   "dependsOn": [
+    "riparian-zone",
+    "denitrification"
+   ]
+  },
+  {
+   "id": "ecosystem-function",
+   "term": "ecosystem function",
+   "aliases": [
+    "ecosystem functioning"
+   ],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "ecosystem",
+    "net-primary-production"
+   ]
+  },
+  {
+   "id": "complementarity-effect",
+   "term": "complementarity effect",
+   "aliases": [
+    "niche complementarity",
+    "complementarity"
+   ],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "ecosystem-function",
+    "resource-partitioning"
+   ]
+  },
+  {
+   "id": "selection-effect",
+   "term": "selection effect",
+   "aliases": [],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "ecosystem-function"
+   ]
+  },
+  {
+   "id": "overyielding",
+   "term": "overyielding",
+   "aliases": [
+    "transgressive overyielding"
+   ],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "complementarity-effect"
+   ]
+  },
+  {
+   "id": "functional-redundancy",
+   "term": "functional redundancy",
+   "aliases": [],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "functional-group"
+   ]
+  },
+  {
+   "id": "functional-diversity",
+   "term": "functional diversity",
+   "aliases": [
+    "functional trait diversity"
+   ],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "functional-group"
+   ]
+  },
+  {
+   "id": "portfolio-effect",
+   "term": "portfolio effect",
+   "aliases": [
+    "insurance hypothesis"
+   ],
+   "taughtIn": "biodiversity-ecosystem-function",
+   "dependsOn": [
+    "ecosystem-function"
+   ]
+  },
+  {
+   "id": "greenhouse-effect",
+   "term": "greenhouse effect",
+   "aliases": [],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "albedo"
+   ]
+  },
+  {
+   "id": "greenhouse-gas",
+   "term": "greenhouse gas",
+   "aliases": [],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "greenhouse-effect"
+   ]
+  },
+  {
+   "id": "radiative-forcing",
+   "term": "radiative forcing",
+   "aliases": [],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "greenhouse-gas"
+   ]
+  },
+  {
+   "id": "climate-feedback",
+   "term": "climate feedback",
+   "aliases": [],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "positive-feedback",
+    "radiative-forcing"
+   ]
+  },
+  {
+   "id": "climate-sensitivity",
+   "term": "climate sensitivity",
+   "aliases": [
+    "equilibrium climate sensitivity"
+   ],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "climate-feedback"
+   ]
+  },
+  {
+   "id": "carbon-isotope-fingerprint",
+   "term": "Suess effect",
+   "aliases": [
+    "carbon isotope fingerprint"
+   ],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "carbon-cycle"
+   ]
+  },
+  {
+   "id": "emissions-scenario",
+   "term": "emissions scenario",
+   "aliases": [
+    "emission scenario"
+   ],
+   "taughtIn": "greenhouse-climate-change",
+   "dependsOn": [
+    "radiative-forcing"
+   ]
+  },
+  {
+   "id": "phenology",
+   "term": "phenology",
+   "aliases": [
+    "phenological"
+   ],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "day-length"
+   ]
+  },
+  {
+   "id": "phenological-mismatch",
+   "term": "phenological mismatch",
+   "aliases": [
+    "trophic mismatch"
+   ],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "phenology"
+   ]
+  },
+  {
+   "id": "range-shift",
+   "term": "range shift",
+   "aliases": [],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "geographic-range"
+   ]
+  },
+  {
+   "id": "climate-velocity",
+   "term": "climate velocity",
+   "aliases": [
+    "velocity of climate change"
+   ],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "range-shift"
+   ]
+  },
+  {
+   "id": "mountaintop-extinction",
+   "term": "mountaintop extinction",
+   "aliases": [
+    "escalator to extinction"
+   ],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "range-shift"
+   ]
+  },
+  {
+   "id": "thermal-safety-margin",
+   "term": "thermal safety margin",
+   "aliases": [],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "critical-thermal-maximum"
+   ]
+  },
+  {
+   "id": "assisted-migration",
+   "term": "assisted migration",
+   "aliases": [
+    "managed relocation",
+    "assisted colonization"
+   ],
+   "taughtIn": "species-climate-responses",
+   "dependsOn": [
+    "range-shift"
+   ]
+  },
+  {
+   "id": "marine-heatwave",
+   "term": "marine heatwave",
+   "aliases": [
+    "marine heat wave"
+   ],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": []
+  },
+  {
+   "id": "coral-bleaching",
+   "term": "coral bleaching",
+   "aliases": [
+    "bleached coral",
+    "bleached corals"
+   ],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "zooxanthellae",
+    "marine-heatwave"
+   ]
+  },
+  {
+   "id": "degree-heating-week",
+   "term": "degree heating week",
+   "aliases": [],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "coral-bleaching"
+   ]
+  },
+  {
+   "id": "ocean-acidification",
+   "term": "ocean acidification",
+   "aliases": [],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "carbon-cycle"
+   ]
+  },
+  {
+   "id": "carbonate-saturation",
+   "term": "aragonite saturation state",
+   "aliases": [
+    "saturation state"
+   ],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "ocean-acidification"
+   ]
+  },
+  {
+   "id": "calcifier",
+   "term": "calcifier",
+   "aliases": [
+    "calcifying organism"
+   ],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "carbonate-saturation"
+   ]
+  },
+  {
+   "id": "ocean-deoxygenation",
+   "term": "ocean deoxygenation",
+   "aliases": [
+    "deoxygenation"
+   ],
+   "taughtIn": "ocean-warming-acidification",
+   "dependsOn": [
+    "dissolved-oxygen"
+   ]
+  },
+  {
+   "id": "cultural-eutrophication",
+   "term": "cultural eutrophication",
+   "aliases": [
+    "eutrophication"
+   ],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "eutrophic-lake",
+    "limiting-nutrient"
+   ]
+  },
+  {
+   "id": "harmful-algal-bloom",
+   "term": "harmful algal bloom",
+   "aliases": [
+    "algal bloom"
+   ],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "cultural-eutrophication"
+   ]
+  },
+  {
+   "id": "dead-zone",
+   "term": "dead zone",
+   "aliases": [],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "hypoxia",
+    "cultural-eutrophication"
+   ]
+  },
+  {
+   "id": "nonpoint-source",
+   "term": "nonpoint source",
+   "aliases": [
+    "point source"
+   ],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "cultural-eutrophication"
+   ]
+  },
+  {
+   "id": "nutrient-loading",
+   "term": "nutrient loading",
+   "aliases": [
+    "nutrient load"
+   ],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "cultural-eutrophication",
+    "watershed"
+   ]
+  },
+  {
+   "id": "acid-rain",
+   "term": "acid rain",
+   "aliases": [
+    "acid deposition"
+   ],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "sulfur-cycle"
+   ]
+  },
+  {
+   "id": "acid-neutralizing-capacity",
+   "term": "acid neutralizing capacity",
+   "aliases": [],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "acid-rain"
+   ]
+  },
+  {
+   "id": "critical-load",
+   "term": "critical load",
+   "aliases": [],
+   "taughtIn": "eutrophication-acid-rain",
+   "dependsOn": [
+    "acid-rain"
+   ]
+  },
+  {
+   "id": "bioaccumulation",
+   "term": "bioaccumulation",
+   "aliases": [
+    "bioaccumulate"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": []
+  },
+  {
+   "id": "biomagnification",
+   "term": "biomagnification",
+   "aliases": [
+    "biomagnify"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": [
+    "bioaccumulation",
+    "trophic-level"
+   ]
+  },
+  {
+   "id": "trophic-magnification-factor",
+   "term": "trophic magnification factor",
+   "aliases": [],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": [
+    "biomagnification",
+    "trophic-position"
+   ]
+  },
+  {
+   "id": "persistent-pollutant",
+   "term": "persistent organic pollutant",
+   "aliases": [
+    "persistent organic pollutants"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": [
+    "bioaccumulation"
+   ]
+  },
+  {
+   "id": "lc50",
+   "term": "LC50",
+   "aliases": [
+    "LC<sub>50</sub>",
+    "median lethal concentration"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": []
+  },
+  {
+   "id": "endocrine-disruptor",
+   "term": "endocrine disruptor",
+   "aliases": [
+    "endocrine disruptors"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": []
+  },
+  {
+   "id": "ozone-layer",
+   "term": "ozone layer",
+   "aliases": [
+    "ozone hole",
+    "stratospheric ozone"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": []
+  },
+  {
+   "id": "chlorofluorocarbon",
+   "term": "chlorofluorocarbon",
+   "aliases": [
+    "CFC"
+   ],
+   "taughtIn": "toxins-ozone",
+   "dependsOn": [
+    "ozone-layer"
+   ]
+  },
+  {
+   "id": "introduced-species",
+   "term": "introduced species",
+   "aliases": [
+    "alien species",
+    "nonnative species",
+    "exotic species"
+   ],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "invasive-species",
+   "term": "invasive species",
+   "aliases": [],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "introduced-species"
+   ]
+  },
+  {
+   "id": "invasion-stages",
+   "term": "invasion process",
+   "aliases": [
+    "tens rule"
+   ],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "invasive-species"
+   ]
+  },
+  {
+   "id": "propagule-pressure",
+   "term": "propagule pressure",
+   "aliases": [],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "invasive-species",
+    "allee-effect"
+   ]
+  },
+  {
+   "id": "enemy-release",
+   "term": "enemy release hypothesis",
+   "aliases": [
+    "enemy release"
+   ],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "invasive-species"
+   ]
+  },
+  {
+   "id": "biotic-resistance",
+   "term": "biotic resistance hypothesis",
+   "aliases": [
+    "biotic resistance"
+   ],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "invasive-species"
+   ]
+  },
+  {
+   "id": "invasion-lag",
+   "term": "invasion lag",
+   "aliases": [
+    "lag phase"
+   ],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "invasive-species"
+   ]
+  },
+  {
+   "id": "classical-biological-control",
+   "term": "classical biological control",
+   "aliases": [],
+   "taughtIn": "invasive-species-ecology",
+   "dependsOn": [
+    "enemy-release"
    ]
   }
  ],
