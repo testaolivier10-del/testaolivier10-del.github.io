@@ -201,18 +201,18 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Each stack in layer 2 makes 7 new cells a day. Each cell adds 0.030 mm to the length by the time it has swelled. How much longer does the bone get at this plate in 60 days, in mm?",
+   "q": "Each stack in layer 2 makes 9 new cells in 10 days. Each cell adds 0.030 mm to the length by the time it has swelled. How much longer does the bone get at this plate in 365 days, in mm?",
    "stimulus": "bone-remodeling-s1",
    "why": {
-    "correct": "7 × 0.030 mm = 0.21 mm a day. Times 60 days: 12.6 mm."
+    "correct": "0.9 cells a day × 0.030 mm = 0.027 mm a day. Times 365 days: 9.9 mm, about 1 cm."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      7,
+      0.9,
       0.03,
-      60
+      365
      ]
     },
     "prob": false,
@@ -220,11 +220,24 @@
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 0.21,
-      "why": "That is for one day. Multiply by 60."
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        0.03,
+        365
+       ]
+      },
+      "why": "9 cells in 10 days is 0.9 a day."
      },
      {
-      "value": 420,
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.9,
+        365
+       ]
+      },
       "why": "That is the number of cells. Each adds 0.030 mm."
      }
     ]
@@ -637,23 +650,23 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A bone gets wider on the outside while its marrow space grows as well. Which cells are at work, and where? Select all that apply.",
+   "q": "A child's broken arm heals with a slight bend. Each load presses the inside of the bend together and unloads the outside. Two years later the bone is nearly straight. Which cells did this? Select all that apply.",
    "options": [
-    "Osteoblasts inside, osteoclasts outside",
-    "Chondrocytes on both surfaces",
-    "Osteoblasts outside, osteoclasts inside",
-    "Osteocytes on the outer surface"
+    "Osteoblasts on the outside, osteoclasts on the inside",
+    "Chondrocytes in the middle of the shaft",
+    "Osteoblasts on the inside, osteoclasts on the outside",
+    "Osteocytes that shorten and pull the shaft straight"
    ],
    "correct": [
     2
    ],
    "why": {
-    "correct": "Growth in width goes on at the surface, with no cartilage in between. It can go on after the plates have closed.",
+    "correct": "The shape follows the load. Growth at the plates helps as well, so this works far better in children than in adults.",
     "options": [
-     "Not right: this would make the bone thinner.",
-     "Not right: cartilage cells add length at the plate, not width.",
-     "Right: the wall moves outward and the bone does not get too heavy.",
-     "Not right: they lie within the bone and do not build new layers."
+     "Not right: this would make the bend larger.",
+     "Not right: cartilage cells add length at the plates, near the ends.",
+     "Right: bone is added where the load is high and taken away where it is low.",
+     "Not right: they sense the load and send signals. They do not pull."
     ]
    }
   },
