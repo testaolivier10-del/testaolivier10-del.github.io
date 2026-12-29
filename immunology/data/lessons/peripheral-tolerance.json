@@ -1,0 +1,71 @@
+{
+ "topic": "peripheral-tolerance",
+ "hook": "A healthy person carries T cells that recognize insulin, myelin and thyroid proteins. You can find them in blood. Almost nobody with these cells gets the matching disease. The thymus let them through, and something outside it keeps them quiet every day of your life.",
+ "prereq": [
+  {
+   "q": "What happens to a thymocyte that binds a self peptide too strongly?",
+   "options": [
+    "It dies by apoptosis",
+    "It leaves as a memory cell",
+    "It becomes a B cell"
+   ],
+   "correct": 0,
+   "why": "That is negative selection, part of central tolerance.",
+   "review": "negative-selection-aire"
+  },
+  {
+   "q": "What is the second signal that a naive T cell needs?",
+   "options": [
+    "Costimulation, such as CD80 or CD86 binding CD28",
+    "A cytokine from a B cell",
+    "An antibody on its surface"
+   ],
+   "correct": 0,
+   "why": "Signal 1 is peptide on MHC; signal 2 comes from a dendritic cell that met danger.",
+   "review": "costimulation-cd28"
+  }
+ ],
+ "figure": {
+  "figure": "peripheral-tolerance-five-ways",
+  "caption": "Five mechanisms, three aimed at the cell and two at its surroundings."
+ },
+ "chain": [
+  {
+   "cause": "Central tolerance misses some self-reactive cells",
+   "effect": "they circulate in a healthy person"
+  },
+  {
+   "cause": "A self antigen is shown without a danger signal",
+   "effect": "the T cell gets signal 1 alone and becomes anergic"
+  },
+  {
+   "cause": "The same antigen is met again and again",
+   "effect": "Fas and Fas ligand kill the activated cell"
+  },
+  {
+   "cause": "An infection brings danger signals to the same tissue",
+   "effect": "tolerance can break, and autoimmunity becomes possible"
+  }
+ ],
+ "ideas": [
+  "Peripheral tolerance: anergy, deletion, ignorance, suppression and privileged sites.",
+  "Signal 1 without signal 2 silences a T cell instead of arming it.",
+  "Ignorance is weak. It ends when the antigen reaches a lymph node with a danger signal.",
+  "Privileged sites, such as the eye, brain and testis, damp responses. An injury can break the privilege."
+ ],
+ "misconception": {
+  "wrong": "Self-reactive lymphocytes are all removed before they leave the thymus or marrow.",
+  "right": "Many get out. Controls outside keep them quiet, and these controls can fail."
+ },
+ "check": [
+  "imm-peripheral-tolerance-1",
+  "imm-peripheral-tolerance-4",
+  "imm-peripheral-tolerance-5",
+  "imm-peripheral-tolerance-8",
+  "imm-peripheral-tolerance-9",
+  "imm-peripheral-tolerance-13",
+  "imm-peripheral-tolerance-14",
+  "imm-peripheral-tolerance-16"
+ ],
+ "summary": "Central tolerance is not complete, so self-reactive T and B cells circulate in healthy people. Peripheral tolerance keeps them quiet. A self antigen shown without costimulation makes a T cell anergic. Repeated strong stimulation kills it through Fas. Some antigens are simply never met, which is ignorance. Regulatory T cells suppress, and privileged sites such as the eye and brain damp responses in place. An infection or an injury can break any of these."
+}

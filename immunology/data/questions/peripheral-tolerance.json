@@ -1,0 +1,618 @@
+{
+ "stimuli": {
+  "peripheral-tolerance-s1": {
+   "kind": "quantitative",
+   "title": "A protein in one organ",
+   "text": "Mice carry a gene so that a harmless viral protein is made only in the pancreas. They also carry T cells that recognize it. Nothing happens to the pancreas. The table shows what follows four treatments.",
+   "invented": true,
+   "table": {
+    "caption": "Mice that develop diabetes (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Diabetes within 3 weeks"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "0 of 20 mice"
+     ],
+     [
+      "the protein injected with a strong danger signal",
+      "17 of 20 mice"
+     ],
+     [
+      "the protein injected in salt solution alone",
+      "1 of 20 mice"
+     ],
+     [
+      "the real virus, which infects the pancreas",
+      "18 of 20 mice"
+     ]
+    ]
+   }
+  },
+  "peripheral-tolerance-s2": {
+   "kind": "quantitative",
+   "title": "Four fates of one T cell",
+   "text": "A lab uses T cells that all recognize the same peptide. Each group meets the peptide in a different way. After three days the cells are counted and tested.",
+   "invented": true,
+   "table": {
+    "caption": "T cells after three days (invented data for practice)",
+    "cols": [
+     "How the peptide was met",
+     "Living cells after 3 days (% of start)",
+     "IL-2 made",
+     "Response to a later full activation"
+    ],
+    "rows": [
+     [
+      "on a dendritic cell with a danger signal",
+      "3,400",
+      "high",
+      "strong"
+     ],
+     [
+      "on a dendritic cell with no danger signal",
+      "96",
+      "none",
+      "weak"
+     ],
+     [
+      "free peptide at a very high dose, repeatedly",
+      "21",
+      "low at first",
+      "weak"
+     ],
+     [
+      "never met (no peptide)",
+      "98",
+      "none",
+      "strong"
+     ]
+    ]
+   }
+  },
+  "peripheral-tolerance-s3": {
+   "kind": "quantitative",
+   "title": "Grafts in three places",
+   "text": "Invented data in the style of the classic experiments. Skin from an unrelated mouse is grafted into three sites of a mouse, and a protein is injected into the eye of other mice.",
+   "invented": true,
+   "table": {
+    "caption": "Grafts that survive (invented data for practice)",
+    "cols": [
+     "Site",
+     "Graft survives at 60 days",
+     "Comment"
+    ],
+    "rows": [
+     [
+      "under the skin",
+      "0 of 15",
+      "the usual rejection by about day 12"
+     ],
+     [
+      "front chamber of the eye",
+      "11 of 15",
+      "no visible inflammation"
+     ],
+     [
+      "brain, behind the barrier",
+      "9 of 15",
+      "a few were rejected"
+     ],
+     [
+      "eye, in a mouse whose eye was injured 2 weeks before",
+      "2 of 15",
+      "inflammation present"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-peripheral-tolerance-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does nothing happen in the untreated mice?",
+   "stimulus": "peripheral-tolerance-s1",
+   "options": [
+    "The protein is not recognized by these T cells",
+    "The T cells never get the two signals they need",
+    "The T cells for this protein were deleted in the thymus",
+    "The pancreas has no blood supply"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both the cells and the antigen are present and still nothing happens. That is ignorance held in place by the lack of a second signal.",
+    "options": [
+     "It is, which is why the infected mice get sick.",
+     "Right: the protein sits in an organ where no dendritic cell shows it with costimulation.",
+     "Then injecting the protein with a danger signal would not cause disease.",
+     "It is well supplied, like any organ."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the third row add?",
+   "stimulus": "peripheral-tolerance-s1",
+   "options": [
+    "T cells need the virus to recognize the protein",
+    "The injection itself causes the disease",
+    "The protein alone is not enough",
+    "The protein is destroyed in salt solution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The design separates the antigen from the danger. The danger is what changes the outcome.",
+    "options": [
+     "The second row shows them acting on the protein without the virus.",
+     "Then the salt solution group would be as sick as the others.",
+     "Right: without a danger signal the same protein does almost nothing.",
+     "Then the second row would not work either, since it uses the same protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the mice given the real virus develop diabetes?",
+   "stimulus": "peripheral-tolerance-s1",
+   "why": {
+    "correct": "$\\frac{18}{20} \\times 100 = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the number of mice, not a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this experiment suggest about autoimmunity after some infections?",
+   "stimulus": "peripheral-tolerance-s1",
+   "options": [
+    "Infections remove regulatory cells from the thymus",
+    "Infections create new self-reactive T cells",
+    "An infection changes the self protein into a foreign one",
+    "An infection can break tolerance to a self antigen in the same tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chapter 17 takes this further. Self-reactive cells are common. What keeps them quiet is the point.",
+    "options": [
+     "Nothing here measures regulatory cells, and the thymus is not involved.",
+     "The cells were present before the infection.",
+     "The protein is the same in all four groups.",
+     "Right: it brings the danger signals that were missing, and the self-reactive cells are already there."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows anergy?",
+   "stimulus": "peripheral-tolerance-s2",
+   "options": [
+    "No danger signal",
+    "No peptide",
+    "A danger signal",
+    "Free peptide at a high dose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Anergy is a living, silenced cell. Keep it apart from death and from ignorance.",
+    "options": [
+     "Right: the cells live but make no IL-2 and answer poorly later.",
+     "These cells are untouched and still respond.",
+     "These cells multiply 34 times and respond well.",
+     "Most cells are gone, so this is deletion rather than silence."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor do the cells with a danger signal outnumber the anergic ones after three days?",
+   "stimulus": "peripheral-tolerance-s2",
+   "why": {
+    "correct": "$\\frac{3{,}400}{96} = 35$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3400,
+      96
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3304,
+      "why": "That is the difference in percentage points of the starting number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened in the third row?",
+   "stimulus": "peripheral-tolerance-s2",
+   "options": [
+    "Repeated signals led to death",
+    "The dose was too low to be noticed",
+    "The cells left the dish",
+    "The peptide blocked the T cell receptor without binding"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A T cell that keeps seeing the same antigen again and again can be removed this way.",
+    "options": [
+     "Right: this is activation-induced cell death, through Fas and Fas ligand.",
+     "The dose was very high.",
+     "A dish has nowhere to go.",
+     "It bound, since the cells first made IL-2."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which row is closest to how a healthy body treats most self antigens all day long?",
+   "stimulus": "peripheral-tolerance-s2",
+   "options": [
+    "A danger signal",
+    "No peptide",
+    "No danger signal",
+    "Free peptide at a high dose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This quiet showing of self antigens is called tolerogenic presentation. It silences rather than arms.",
+    "options": [
+     "That happens during an infection, not at rest.",
+     "Self peptides are shown all the time, so this is not the usual case.",
+     "Right: dendritic cells pick up dying self cells all the time and show their peptides without costimulation.",
+     "Few self antigens reach cells as free peptide at a very high dose."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the second and third rows show?",
+   "stimulus": "peripheral-tolerance-s3",
+   "options": [
+    "The mice accepted foreign tissue anywhere",
+    "Skin cells change into eye cells",
+    "Some sites damp responses",
+    "These sites have no blood supply"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Privileged sites are not sealed boxes. They are places where responses are held back.",
+    "options": [
+     "They rejected the same graft under the skin.",
+     "A graft does not change into the tissue around it.",
+     "Right: the same graft that is rejected elsewhere survives there.",
+     "Both have a blood supply, though with tight vessel walls."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of grafts in the front chamber of the eye survive to 60 days?",
+   "stimulus": "peripheral-tolerance-s3",
+   "why": {
+    "correct": "$\\frac{11}{15} \\times 100 = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the number of grafts, not a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show about privilege?",
+   "stimulus": "peripheral-tolerance-s3",
+   "options": [
+    "Grafts heal faster in injured tissue",
+    "It is a property of the graft, not the site",
+    "Privilege fades after 14 days",
+    "An injury can take it away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In people, an injury to one eye can lead to an attack on both. That is sympathetic ophthalmia.",
+    "options": [
+     "Fewer survive here, not more.",
+     "The same graft survives in an uninjured eye.",
+     "In uninjured eyes the grafts last past 60 days.",
+     "Right: inflammation brings the signals and cells that the site normally keeps out."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which control would you add to be sure that the eye grafts are not simply ignored?",
+   "stimulus": "peripheral-tolerance-s3",
+   "options": [
+    "Challenge the mouse elsewhere with the same tissue and see if the eye graft is lost",
+    "Use a graft from the same mouse",
+    "Count the blood vessels in the eye",
+    "Measure the size of the graft each week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good control makes the two explanations predict different results.",
+    "options": [
+     "Right: if the mouse can reject that tissue and the eye graft still survives, the site is doing the work.",
+     "That would not be rejected anywhere.",
+     "Vessels do not say whether a response is held back.",
+     "Size alone does not separate ignorance from suppression."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is peripheral tolerance needed at all?",
+   "options": [
+    "Antibodies escape central control",
+    "Lymphocytes turn self-reactive after birth",
+    "The thymus starts working in adults",
+    "Central tolerance misses some cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Healthy people carry self-reactive T and B cells. What differs in autoimmunity is the control.",
+    "options": [
+     "B cells have central tolerance as well, with receptor editing and deletion.",
+     "Self-reactive cells are made before birth too.",
+     "It is largest in childhood and shrinks with age.",
+     "Right: not every self antigen is shown in the thymus or marrow, and the test has a threshold."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are ways that peripheral tolerance works? Select all that apply.",
+   "options": [
+    "Suppression by regulatory T cells",
+    "Receptor editing in the bone marrow",
+    "Deletion of thymocytes in the medulla",
+    "Death of cells activated again and again",
+    "Anergy after signal 1 without signal 2"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Central means in the marrow or thymus, while cells mature. Peripheral means everywhere else, afterwards.",
+    "options": [
+     "The next topic is about them.",
+     "Also central, and in B cells.",
+     "That is central tolerance, in the thymus.",
+     "Activation-induced cell death through Fas.",
+     "A living but silenced cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the brake receptor CTLA-4 in a cancer patient. Besides attacking the tumor, the patient’s T cells inflame the gut and the thyroid. What does this show?",
+   "options": [
+    "The drug creates new self-reactive T cells",
+    "The same brakes hold self-reactive cells back",
+    "CTLA-4 sits on tumor cells",
+    "The tumor spread to the gut and thyroid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Checkpoint drugs are the clearest proof that peripheral tolerance is at work in a healthy person every day. Chapter 20 returns to them.",
+    "options": [
+     "It does not make cells. It lowers a threshold for cells that are present.",
+     "Right: take the brake off, and both responses grow.",
+     "It is on T cells, including regulatory T cells.",
+     "Inflammation there is caused by T cells, not by tumor cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A self protein is made only inside the lens of the eye and never reaches a lymph node. A person has T cells that fit it and no disease. The lens is then damaged in an accident, with inflammation. Predict the outcome and name the mechanism.",
+   "options": [
+    "Nothing changes, because the lens has no antigens",
+    "Disease becomes impossible, because inflammation deletes the T cells",
+    "Nothing changes, because the T cells were deleted",
+    "Disease becomes possible, because the ignorance ends"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hidden antigens are a weak kind of tolerance. They depend on the hiding place holding.",
+    "options": [
+     "It has proteins of its own that the body rarely sees.",
+     "Inflammation activates them. It does not clear them.",
+     "They are present, since the question says so.",
+     "Right: the antigen now reaches dendritic cells with a danger signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-peripheral-tolerance-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "peripheral-tolerance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A T cell meets its peptide on a resting dendritic cell that has met no microbe. Complete the statement.",
+   "why": {
+    "correct": "One signal silences. Two signals arm. That rule runs through the whole course."
+   },
+   "specific": {
+    "frame": "The T cell gets signal ___ without signal ___, and the result is ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "1",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Signal 1 is the peptide on MHC. Signal 2 is costimulation."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "2",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The peptide is signal 1, and the cell did get it."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "anergy",
+       "clonal expansion",
+       "death by neglect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs both signals.",
+       "2": "That happens to thymocytes that get no signal at all."
+      }
+     }
+    },
+    "model": "The T cell gets signal 1 without signal 2, and the result is anergy."
+   }
+  }
+ ]
+}
