@@ -1,0 +1,797 @@
+{
+ "stimuli": {
+  "population-age-structure-s1": {
+   "kind": "quantitative",
+   "title": "Three populations of a clam",
+   "text": "Clams were aged by the rings on their shells at three beaches.",
+   "invented": true,
+   "table": {
+    "caption": "Clams per beach by age (invented data for practice)",
+    "cols": [
+     "Age class (years)",
+     "Beach R",
+     "Beach S",
+     "Beach T"
+    ],
+    "rows": [
+     [
+      "0 to 1",
+      "620",
+      "300",
+      "90"
+     ],
+     [
+      "2 to 3",
+      "230",
+      "250",
+      "150"
+     ],
+     [
+      "4 to 5",
+      "100",
+      "220",
+      "240"
+     ],
+     [
+      "6 and older",
+      "50",
+      "230",
+      "520"
+     ]
+    ]
+   }
+  },
+  "population-age-structure-s2": {
+   "kind": "quantitative",
+   "title": "From one year to the next",
+   "text": "In a rodent, females in class 0 have no young, class 1 has 2 daughters each, and class 2 has 1 daughter each per year. 50% of class 0 and 40% of class 1 live to the next class. The class 2 females die after breeding.",
+   "invented": true,
+   "table": {
+    "caption": "Rodent females (invented data for practice)",
+    "cols": [
+     "Class",
+     "Females now"
+    ],
+    "rows": [
+     [
+      "0",
+      "100"
+     ],
+     [
+      "1",
+      "60"
+     ],
+     [
+      "2",
+      "20"
+     ]
+    ]
+   }
+  },
+  "population-age-structure-s3": {
+   "kind": "quantitative",
+   "title": "A steady population",
+   "text": "In a population of an antelope, births and survival have been steady for many years and the number does not change. Its survivorship at ages 0, 1, 2, 3 and 4 is given.",
+   "invented": true,
+   "table": {
+    "caption": "Antelope survivorship (invented data for practice)",
+    "cols": [
+     "Age",
+     "<i>l<sub>x</sub></i>"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.00"
+     ],
+     [
+      "1",
+      "0.60"
+     ],
+     [
+      "2",
+      "0.50"
+     ],
+     [
+      "3",
+      "0.30"
+     ],
+     [
+      "4",
+      "0.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-population-age-structure-1",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by a stable age distribution?",
+   "options": [
+    "The population has the same number of individuals each year",
+    "Each age class holds the same number of individuals as the next",
+    "The share of each age class stays the same over time",
+    "The individuals live to the same age before they die"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stable refers to the shares, not to the total.",
+    "options": [
+     "Its size may change. Only the shares are fixed.",
+     "Younger classes are usually larger, because some die.",
+     "Right: all classes grow or shrink by the same factor.",
+     "The term is about the shares now alive, not about age at death."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-2",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the clams on beach R are in the youngest class?",
+   "stimulus": "population-age-structure-s1",
+   "why": {
+    "correct": "The total is $620 + 230 + 100 + 50 = 1{,}000$, so 62% are 0 to 1 years old."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      620,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        620,
+        1010
+       ]
+      },
+      "why": "Check the sum. The four classes add up to 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-3",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which beach is most likely to lose clams in the coming years, and why?",
+   "stimulus": "population-age-structure-s1",
+   "options": [
+    "R, since most of its clams are young and may die",
+    "S, since its classes are nearly equal",
+    "T, since it has the fewest clams",
+    "T, since few young follow the old"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The young of today are the breeders of tomorrow.",
+    "options": [
+     "Many young ones suggest that births have been going well.",
+     "Its youngest class is still the largest, so new clams do arrive.",
+     "T has 1,000 clams, the same as the others.",
+     "Right: 9% are young and 52% are old."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-4",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What else could explain the few young clams on beach T?",
+   "stimulus": "population-age-structure-s1",
+   "options": [
+    "The old clams have eaten the young ones",
+    "Young clams settled badly in the last two or three years",
+    "The clams on T have grown younger over time",
+    "More old clams than young ones is normal in a steady population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One look at the ages cannot tell a bad spell from a lasting decline. Repeat the count.",
+    "options": [
+     "Clams filter water for tiny food. They do not hunt.",
+     "Right: one or two poor years leave a gap that says little about the long run.",
+     "Animals do not grow younger.",
+     "In a steady population there are at least as many young as old, since some die on the way."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-5",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many females will be in class 0 next year?",
+   "stimulus": "population-age-structure-s2",
+   "why": {
+    "correct": "Add the daughters: $60 \\times 2 + 20 \\times 1 = 140$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0,
+        2,
+        1
+       ],
+       [
+        0.5,
+        0,
+        0
+       ],
+       [
+        0,
+        0.4,
+        0
+       ]
+      ],
+      [
+       100,
+       60,
+       20
+      ],
+      1,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Those in class 0 now will be a year older. The new class 0 is made of births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-6",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many females will be in class 1 next year?",
+   "stimulus": "population-age-structure-s2",
+   "why": {
+    "correct": "Half of the 100 in class 0 live and move up: 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0,
+        2,
+        1
+       ],
+       [
+        0.5,
+        0,
+        0
+       ],
+       [
+        0,
+        0.4,
+        0
+       ]
+      ],
+      [
+       100,
+       60,
+       20
+      ],
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "Those are in class 1 now. Next year they are in class 2 or dead."
+     },
+     {
+      "value": 24,
+      "why": "That is the next class 2: 40% of 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-7",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is λ for the whole population over this one year? Give two decimals.",
+   "stimulus": "population-age-structure-s2",
+   "why": {
+    "correct": "Next year there are $140 + 50 + 24 = 214$ females: $\\lambda = \\frac{214}{180} = 1.19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "project",
+       "args": [
+        [
+         [
+          0,
+          2,
+          1
+         ],
+         [
+          0.5,
+          0,
+          0
+         ],
+         [
+          0,
+          0.4,
+          0
+         ]
+        ],
+        [
+         100,
+         60,
+         20
+        ],
+        1
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        214,
+        100
+       ]
+      },
+      "why": "Divide by all females now, 180."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        190,
+        180
+       ]
+      },
+      "why": "You left out class 2, which gets 24 females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-8",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over the next years, λ of this population goes 1.19, 1.00, 1.17, 1.03 and so on, coming closer to one value each time. What is happening?",
+   "stimulus": "population-age-structure-s2",
+   "options": [
+    "The shares are moving toward a stable set",
+    "Survival and births change from year to year",
+    "Crowding is slowing the population down",
+    "The population is getting close to a fixed number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With steady rates, uneven shares settle down. After that λ is steady too.",
+    "options": [
+     "Right: λ of the whole changes until each class grows by the same factor.",
+     "They are the same each year here.",
+     "The model has no crowding.",
+     "λ stays above 1, so it goes on growing."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-9",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the share of the population that is in age class 0. Then give the number as a decimal.",
+   "stimulus": "population-age-structure-s3",
+   "why": {
+    "correct": "In a steady population the classes stand in the ratio of the <i>l<sub>x</sub></i> values. Their sum is 2.50, so class 0 holds $\\frac{1.00}{2.50} = 0.40$."
+   },
+   "setup": {
+    "answer": "1.00/(1.00+0.60+0.50+0.30+0.10)",
+    "mistakes": [
+     {
+      "expr": "1.00/(0.60+0.50+0.30+0.10)",
+      "why": "The whole includes class 0 itself."
+     },
+     {
+      "expr": "1.00/(1+1+1+1+1)",
+      "why": "The five classes are not equal in size."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       2.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-population-age-structure-10",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If there are 2,000 antelopes, how many are in age class 3?",
+   "stimulus": "population-age-structure-s3",
+   "why": {
+    "correct": "$2000 \\times \\frac{0.30}{2.50} = 240$ antelopes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "antelopes",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is 0.30 of the total. Divide 0.30 by the sum of all <i>l<sub>x</sub></i> first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-11",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another herd has the same survivorship but has grown by 20% a year for a long time. How do its shares differ?",
+   "stimulus": "population-age-structure-s3",
+   "options": [
+    "They are the same, since survivorship is the same",
+    "It has a larger share of young animals",
+    "It has a larger share of old animals",
+    "It has no young animals of age 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Growth tilts the age structure toward the young. Decline tilts it toward the old.",
+    "options": [
+     "Growth adds more newborns each year, so the shares change.",
+     "Right: this year's births come from a larger herd than the births of years ago.",
+     "Old animals were born when the herd was small.",
+     "A growing herd has many."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-12",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about age pyramids with the young at the bottom.",
+   "why": {
+    "correct": "Compare the base with the classes that breed now."
+   },
+   "specific": {
+    "frame": "A pyramid with a wide base suggests a population that is ___. A base a little wider than the next class suggests one that is ___. A base narrower than the middle suggests one that will ___.",
+    "slots": {
+     "a": {
+      "label": "Wide base",
+      "options": [
+       "growing",
+       "shrinking",
+       "steady"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many young mean many future breeders.",
+       "2": "A steady population has a base only a little wider than the next classes."
+      }
+     },
+     "b": {
+      "label": "Slightly wider base",
+      "options": [
+       "nearly steady",
+       "growing fast",
+       "dying out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then each new class would be much larger than the last.",
+       "2": "Then the base would be narrow."
+      }
+     },
+     "c": {
+      "label": "Narrow base",
+      "options": [
+       "shrink",
+       "grow",
+       "stay the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There will be fewer breeders than now.",
+       "2": "The small young classes will soon be the breeding classes."
+      }
+     }
+    },
+    "model": "A pyramid with a wide base suggests a population that is growing. A base a little wider than the next class suggests one that is nearly steady. A base narrower than the middle suggests one that will shrink."
+   }
+  },
+  {
+   "id": "eco-population-age-structure-13",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Foresters count 1,200 seedlings, 90 saplings, 4 young trees and 160 old trees of an oak on one hectare. What percent of the stems are young trees or saplings?",
+   "why": {
+    "correct": "$\\frac{90 + 4}{1454} = 6.5\\%$. The gap between seedlings and old trees suggests that something, such as deer, kills the plants before they grow tall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      94,
+      1454
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        94,
+        1360
+       ]
+      },
+      "why": "Include the young trees and saplings themselves in the total."
+     },
+     {
+      "value": 0.065,
+      "why": "That is the share as a decimal. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-14",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A deer population has a large class of 5 year olds and small classes around it. Which explanations could fit? Select all that apply.",
+   "options": [
+    "There was a mild winter five years ago in which most fawns lived",
+    "Deer of age 5 live longer than deer of other ages",
+    "Many yearlings arrived four years ago from outside",
+    "Deer have the most fawns at the age of 5"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A bulge moves up one class each year. Trace it back to the year when it was born.",
+    "options": [
+     "Right: one good year leaves a large class that can be seen for years.",
+     "A long life ahead does not make a class large now.",
+     "Right: arrivals of one age swell that class.",
+     "That adds to class 0, not to class 5."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-15",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fishery took most of the large, old fish of a species. Ten years after fishing stops, most of the fish are still young. Why does recovery take so long?",
+   "options": [
+    "Old fish have been replaced by another species",
+    "Young fish do not breed until the old fish have returned",
+    "Old classes fill no faster than the young age",
+    "The survival of young fish is lower without any old fish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Numbers can come back fast. An age structure cannot be hurried.",
+    "options": [
+     "The question gives no sign of that.",
+     "They breed when they are mature.",
+     "Right: a fish of age 20 takes 20 years to make.",
+     "That may or may not be so. The missing years are reason enough."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-16",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lizard population has long grown with λ = 1.20 and has reached its stable shares. There are 500 females of age 1 this year. How many females of age 1 will there be in 3 years?",
+   "why": {
+    "correct": "With stable shares, every class grows by λ: $500 \\times 1.20^3 = 500 \\times 1.728 = 864$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "geoGrow",
+     "args": [
+      500,
+      1.2,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "The share stays the same, but the whole population grows."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        1.6
+       ]
+      },
+      "why": "You added 20% of the first number three times. Growth multiplies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-17",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two herds of 600 zebras have the same survival and births per age. Herd J has 400 breeding adults and herd K has 150. What will next year show?",
+   "options": [
+    "Equal growth, since the rates are the same",
+    "More births in J, though both follow the same rates",
+    "More births in K, since it has more young animals",
+    "A decline in both, since 600 is a small herd"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Until the shares settle, growth depends on the ages as well as on the rates.",
+    "options": [
+     "The rates apply to different numbers of adults.",
+     "Right: total births depend on how many are of breeding age.",
+     "Young animals do not breed yet. Their turn comes later.",
+     "The size alone says nothing about growth."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-age-structure-18",
+   "unit": "life-tables-histories",
+   "topic": "population-age-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stable age distribution is also a stationary one when a further condition holds. Which?",
+   "options": [
+    "λ is 1",
+    "λ is above 1",
+    "Survival is equal at each age",
+    "Births are equal at each age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stable: steady shares. Stationary: steady shares and steady numbers.",
+    "options": [
+     "Right: then births just replace deaths and the shares follow <i>l<sub>x</sub></i>.",
+     "Then the shares are stable, but the population grows.",
+     "Survival may differ between ages.",
+     "Births may differ between ages."
+    ]
+   }
+  }
+ ]
+}
