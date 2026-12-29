@@ -1,0 +1,216 @@
+{
+ "id": "frq-hatchery-salmon-fin-clips",
+ "type": "problem",
+ "points": 10,
+ "title": "Hatchery salmon and clipped fins",
+ "units": [
+  "probability-rules"
+ ],
+ "topics": [
+  "independence-multiplication-rule",
+  "conditional-probability-trees",
+  "bayes-rule-events",
+  "probability-addition-rule"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Who hatched in the river?",
+  "invented": true,
+  "text": "A hatchery releases young salmon into a river where wild salmon also live. Before release it clips a small fin so that its fish can be told apart later. Some fish are missed by the clipping machine. A few wild fish have lost the same fin in an accident. Years later the adults return.",
+  "table": {
+   "caption": "Adult salmon in the river (invented data for practice)",
+   "cols": [
+    "Origin",
+    "Share of the adults",
+    "Fin missing, given the origin"
+   ],
+   "rows": [
+    [
+     "Hatchery",
+     "0.40",
+     "0.90"
+    ],
+    [
+     "Wild",
+     "0.60",
+     "0.03"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the probability that a random adult is a hatchery fish with the fin missing, and the probability that it is a wild fish with the fin missing.",
+   "rubric": [
+    {
+     "point": "Hatchery and missing: 0.40 × 0.90 = 0.36.",
+     "accept": [
+      "0.36",
+      "36%"
+     ]
+    },
+    {
+     "point": "Wild and missing: 0.60 × 0.03 = 0.018.",
+     "accept": [
+      "0.018",
+      "1.8%"
+     ]
+    }
+   ],
+   "sample": "Multiply along each path. Hatchery and missing: 0.40 × 0.90 = 0.36. Wild and missing: 0.60 × 0.03 = 0.018."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What proportion of all adults has the fin missing? Say which rule you use and why it applies.",
+   "rubric": [
+    {
+     "point": "0.36 + 0.018 = 0.378.",
+     "accept": [
+      "37.8%"
+     ]
+    },
+    {
+     "point": "Add, because a fish cannot be both wild and from the hatchery (the two paths are mutually exclusive).",
+     "accept": [
+      "law of total probability",
+      "addition rule for disjoint events"
+     ]
+    }
+   ],
+   "sample": "A fish comes from the hatchery or it is wild, never both. So the two paths are mutually exclusive, and their probabilities add: 0.36 + 0.018 = 0.378.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         0.9
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.6,
+         0.03
+        ]
+       }
+      ]
+     },
+     "prob": true,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "value": 0.465,
+       "why": "That is the plain mean of 0.90 and 0.03. The two groups are not equally large, so weight them."
+      },
+      {
+       "value": 0.93,
+       "why": "You added the conditional probabilities. Multiply each by the share of its group first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "An angler catches a salmon with the fin missing. What is the probability that it is a hatchery fish?",
+   "rubric": [
+    {
+     "point": "Divide the hatchery path by all fish with the fin missing: 0.36/0.378.",
+     "accept": [
+      "Bayes' theorem set up correctly",
+      "360 of 378 fish out of 1,000"
+     ]
+    },
+    {
+     "point": "0.952.",
+     "accept": [
+      "about 95%"
+     ]
+    }
+   ],
+   "sample": "Of all fish with a missing fin, 0.378, the share from the hatchery is 0.36/0.378 = 0.952. In 1,000 fish: 360 of 378.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.36,
+       0.378
+      ]
+     },
+     "prob": true,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 0.9,
+       "why": "That is P(fin missing | hatchery). The question gives the missing fin and asks for the origin."
+      },
+      {
+       "value": 0.36,
+       "why": "That is out of all fish. You know that this one has the fin missing, so divide by 0.378."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The angler catches a salmon with all its fins and says, \"This one is certainly wild.\" Find the probability that it comes from the hatchery, and comment.",
+   "rubric": [
+    {
+     "point": "Hatchery and not missing 0.40 × 0.10 = 0.04; all with the fin 1 − 0.378 = 0.622; 0.04/0.622 = 0.064.",
+     "accept": [
+      "about 6%",
+      "40 of 622"
+     ]
+    },
+    {
+     "point": "It is probably wild but not certainly: about 1 in 16 such fish are hatchery fish that were not clipped.",
+     "accept": [
+      "not certain, 6% are from the hatchery"
+     ]
+    }
+   ],
+   "sample": "P(hatchery and fin present) = 0.40 × 0.10 = 0.04. P(fin present) = 1 − 0.378 = 0.622. So 0.04/0.622 = 0.064. The fish is probably wild, but about 6 in 100 fish with all fins come from the hatchery."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A biologist looks at 5 random adults from this large river. Find the probability that at least one has the fin missing, and state what you assume.",
+   "rubric": [
+    {
+     "point": "1 − 0.622^5 = 0.907.",
+     "accept": [
+      "0.91",
+      "1 − (1 − 0.378)^5"
+     ]
+    },
+    {
+     "point": "The five fish are independent, for example not all taken from one school of hatchery fish.",
+     "accept": [
+      "independence of the fish",
+      "a random sample from a large population"
+     ]
+    }
+   ],
+   "sample": "P(none) = 0.622^5 = 0.093, so P(at least one) = 1 − 0.093 = 0.907. This assumes that the five fish are independent. If they came from one school, they might share their origin."
+  }
+ ]
+}

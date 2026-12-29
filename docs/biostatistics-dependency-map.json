@@ -4938,6 +4938,67 @@
     "f-test-variances",
     "two-sample-t-test"
    ]
+  },
+  {
+   "id": "analysis-of-variance",
+   "term": "analysis of variance",
+   "aliases": [
+    "ANOVA",
+    "one-way ANOVA"
+   ],
+   "taughtIn": "anova-idea",
+   "dependsOn": [
+    "two-sample-t-test",
+    "variance",
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "grand-mean",
+   "term": "grand mean",
+   "aliases": [],
+   "taughtIn": "anova-idea",
+   "dependsOn": [
+    "mean"
+   ]
+  },
+  {
+   "id": "variation-within-groups",
+   "term": "variation within groups",
+   "aliases": [
+    "within-group variation",
+    "within-group variance"
+   ],
+   "taughtIn": "anova-idea",
+   "dependsOn": [
+    "variance",
+    "pooled-variance"
+   ]
+  },
+  {
+   "id": "variation-between-groups",
+   "term": "variation between groups",
+   "aliases": [
+    "between-group variation",
+    "variation among groups",
+    "between-group variance"
+   ],
+   "taughtIn": "anova-idea",
+   "dependsOn": [
+    "variance",
+    "grand-mean"
+   ]
+  },
+  {
+   "id": "f-ratio",
+   "term": "F ratio (in ANOVA)",
+   "aliases": [],
+   "taughtIn": "anova-idea",
+   "dependsOn": [
+    "variation-within-groups",
+    "variation-between-groups",
+    "test-statistic"
+   ]
   }
  ],
  "circularDependencies": []
