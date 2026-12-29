@@ -3968,6 +3968,91 @@
    ]
   },
   {
+   "id": "lipid",
+   "term": "lipid",
+   "aliases": [],
+   "taughtIn": "lipids-fats",
+   "dependsOn": []
+  },
+  {
+   "id": "fatty-acid",
+   "term": "fatty acid",
+   "aliases": [],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "lipid"
+   ]
+  },
+  {
+   "id": "triglyceride",
+   "term": "triglyceride",
+   "aliases": [
+    "triacylglycerol",
+    "fat molecule"
+   ],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "fatty-acid",
+    "dehydration-reaction"
+   ]
+  },
+  {
+   "id": "saturated-fat",
+   "term": "saturated fat",
+   "aliases": [
+    "saturated fatty acid"
+   ],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "triglyceride"
+   ]
+  },
+  {
+   "id": "unsaturated-fat",
+   "term": "unsaturated fat",
+   "aliases": [
+    "unsaturated fatty acid",
+    "trans fat"
+   ],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "triglyceride",
+    "cis-trans-isomer"
+   ]
+  },
+  {
+   "id": "phospholipid",
+   "term": "phospholipid",
+   "aliases": [],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "fatty-acid",
+    "functional-group"
+   ]
+  },
+  {
+   "id": "phospholipid-bilayer",
+   "term": "phospholipid bilayer",
+   "aliases": [
+    "lipid bilayer"
+   ],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "phospholipid"
+   ]
+  },
+  {
+   "id": "steroid",
+   "term": "steroid",
+   "aliases": [
+    "cholesterol"
+   ],
+   "taughtIn": "lipids-fats",
+   "dependsOn": [
+    "lipid"
+   ]
+  },
+  {
    "id": "homologous-chromosomes",
    "term": "homologous chromosomes",
    "aliases": [

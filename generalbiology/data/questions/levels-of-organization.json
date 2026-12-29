@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "levels-of-organization-s1": {
+   "kind": "quantitative",
+   "title": "One tide pool, one morning",
+   "text": "Students count everything they can see in a tide pool and note the conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Records from one tide pool (invented data for practice)",
+    "cols": [
+     "In the pool",
+     "Record"
+    ],
+    "rows": [
+     [
+      "Purple sea urchin",
+      "42"
+     ],
+     [
+      "Hermit crab (one species)",
+      "18"
+     ],
+     [
+      "Sea lettuce, a green alga",
+      "23"
+     ],
+     [
+      "Ochre sea star",
+      "5"
+     ],
+     [
+      "Water temperature",
+      "14 °C"
+     ],
+     [
+      "Salt in the water",
+      "34 g per kg"
+     ]
+    ]
+   }
+  },
+  "levels-of-organization-s2": {
+   "kind": "quantitative",
+   "title": "From a molecule to an oyster",
+   "text": "Typical sizes, measured across. 1 millimeter (mm) is 1,000 micrometers (µm), and 1 µm is 1,000 nanometers (nm).",
+   "source": "Common textbook values, rounded",
+   "table": {
+    "caption": "Typical sizes",
+    "cols": [
+     "Object",
+     "Size"
+    ],
+    "rows": [
+     [
+      "Water molecule",
+      "0.28 nm"
+     ],
+     [
+      "An organelle that releases energy from food",
+      "1 µm"
+     ],
+     [
+      "Human red blood cell",
+      "7.5 µm"
+     ],
+     [
+      "Human egg cell",
+      "120 µm"
+     ],
+     [
+      "Adult oyster",
+      "10 cm"
+     ]
+    ]
+   }
+  },
+  "levels-of-organization-s3": {
+   "kind": "quantitative",
+   "title": "Heart cells in a dish",
+   "text": "Heart muscle cells can be kept alive in a dish, where each one contracts again and again. Researchers count the beats in three conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Beating of heart cells (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Beats per minute of five cells"
+    ],
+    "rows": [
+     [
+      "Cells apart, not touching",
+      "38, 47, 52, 58, 61"
+     ],
+     [
+      "The same cells grown into a sheet, all touching",
+      "55, 55, 55, 55, 55"
+     ],
+     [
+      "The sheet gently pulled apart again",
+      "40, 46, 50, 59, 63"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-levels-of-organization-1",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a tissue?",
+   "options": [
+    "A part inside one cell that has its own job",
+    "A group of similar cells that share one job",
+    "A body part built from several kinds of layers",
+    "A set of organs that work on the same large task"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells of one kind working together make a tissue. Tissues together make an organ.",
+    "options": [
+     "That is an organelle.",
+     "Right: muscle and the lining of the gut are examples.",
+     "That is an organ, which is made of two or more tissues.",
+     "That is an organ system."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-2",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many populations are listed?",
+   "stimulus": "levels-of-organization-s1",
+   "why": {
+    "correct": "Each species in the pool is one population: urchins, hermit crabs, sea lettuce and sea stars make 4. The other 2 of the 6 lines, temperature and salt, are not alive."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That counts temperature and salt. A population is made of living things."
+     },
+     {
+      "value": 88,
+      "why": "That is the number of organisms. A population is a whole group of one species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-3",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many organisms make up the community in this pool?",
+   "stimulus": "levels-of-organization-s1",
+   "why": {
+    "correct": "A community is all the living things together: 42 + 18 + 23 + 5 = 88 organisms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      42,
+      18,
+      23,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "organisms",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "The sea lettuce was left out. Algae and plants are part of a community too."
+     },
+     {
+      "value": 42,
+      "why": "That is one population, the urchins. The community has all four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-4",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which record belongs to the ecosystem but not to the community?",
+   "stimulus": "levels-of-organization-s1",
+   "options": [
+    "The 42 purple sea urchins",
+    "The 23 sea lettuces",
+    "The 5 ochre sea stars",
+    "The 14 °C temperature"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Community: the living things. Ecosystem: the living things and their nonliving surroundings.",
+    "options": [
+     "They are alive, so they are part of the community.",
+     "An alga is a living thing and part of the community.",
+     "They are a population, and populations make up the community.",
+     "Right: an ecosystem is the community plus the nonliving conditions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-5",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A storm washes away all five sea stars and nothing else. What has the pool lost?",
+   "stimulus": "levels-of-organization-s1",
+   "options": [
+    "One community",
+    "One ecosystem",
+    "One population",
+    "Five populations"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All members of one species in one place are one population. Losing them changes the community around it.",
+    "options": [
+     "The other three populations are still there and still interact.",
+     "The water, the salt and most of the living things remain.",
+     "Right: all members of one species in this area are gone, so the community has one population fewer.",
+     "Five organisms of one species are one population."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-6",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the width of a red blood cell in nanometers?",
+   "stimulus": "levels-of-organization-s2",
+   "why": {
+    "correct": "1 µm is 1,000 nm, so 7.5 × 1,000 = 7,500 nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7.5,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.0075,
+      "why": "That divides by 1,000. A nanometer is smaller than a micrometer, so you need more of them."
+     },
+     {
+      "value": 7500000,
+      "why": "That multiplies by 1,000 twice. One step takes µm to nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-7",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many red blood cells, side by side, would reach across one human egg cell?",
+   "stimulus": "levels-of-organization-s2",
+   "why": {
+    "correct": "Both sizes are in µm, so divide: 120 ÷ 7.5 = 16 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "cells",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 900,
+      "why": "That multiplies the two sizes. \"How many fit across\" asks you to divide."
+     },
+     {
+      "value": 112.5,
+      "why": "That subtracts. Divide to see how many widths fit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-8",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The egg cell is much wider than the red blood cell. Which statement about their levels is right?",
+   "stimulus": "levels-of-organization-s2",
+   "options": [
+    "Both are at the level of the cell",
+    "The egg is one level higher than the red cell",
+    "The egg is a tissue, because of its size",
+    "The red cell is an organelle, because it is small"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Levels are about parts and wholes. An ostrich egg yolk is one huge cell, and a tiny insect is a whole organism.",
+    "options": [
+     "Right: a level says how something is put together, not how large it is.",
+     "It is larger, but it is still one cell and not a group of cells.",
+     "A tissue is many similar cells. An egg is one.",
+     "An organelle is a part inside a cell. A red blood cell is a whole cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-9",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sharp human eye can just make out something 0.1 mm wide. Which object is the smallest one that could be seen without a microscope?",
+   "stimulus": "levels-of-organization-s2",
+   "options": [
+    "The red blood cell",
+    "The human egg cell",
+    "The organelle",
+    "The adult oyster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put both in the same unit: 0.1 mm is 100 µm. Then compare.",
+    "options": [
+     "It is 7.5 µm, more than ten times too small.",
+     "Right: 120 µm is 0.12 mm, just above the limit.",
+     "It is 1 µm, about a hundred times too small.",
+     "It can be seen, but the egg cell is smaller and can be seen too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-10",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What can the sheet do that the separate cells do not do?",
+   "stimulus": "levels-of-organization-s3",
+   "options": [
+    "Beat more than 40 times in a minute",
+    "Stay alive in a dish with food",
+    "Contract again and again without a brain",
+    "Beat together at one shared rate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Beating belongs to each cell. Beating together appears at the level of the tissue.",
+    "options": [
+     "Four of the five separate cells also beat faster than that.",
+     "The separate cells are alive and beating too.",
+     "Each separate cell does this as well.",
+     "Right: this is an emergent property of cells that touch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-11",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which comparison best shows that the shared beat depends on how the cells are connected?",
+   "stimulus": "levels-of-organization-s3",
+   "options": [
+    "Cells apart compared with the average of the sheet",
+    "The sheet compared with the sheet after it was pulled apart",
+    "The slowest cell compared with the fastest cell",
+    "Cells apart compared with the cells pulled apart again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same cells, different arrangement, different result. That is the test for an emergent property.",
+    "options": [
+     "The averages are close. The shared beat is about the cells matching, not about the average.",
+     "Right: the same cells lose the shared beat once they no longer touch.",
+     "That shows that single cells differ, which is a different point.",
+     "Both groups are separate cells. Neither shows the shared beat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-12",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the difference between the fastest and the slowest cell before the cells were joined?",
+   "stimulus": "levels-of-organization-s3",
+   "why": {
+    "correct": "61 − 38 = 23 beats per minute. In the sheet this difference is 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61,
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "beats/minute",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the sheet. The question asks about the cells before they were joined."
+     },
+     {
+      "value": 3,
+      "why": "Look at the two ends of the row: 38 is the slowest and 61 is the fastest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-13",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which list goes from the smallest level to the largest?",
+   "options": [
+    "Cell, organelle, tissue, organism, organ",
+    "Molecule, cell, organelle, organ, tissue",
+    "Molecule, organelle, cell, tissue, organ",
+    "Organelle, molecule, tissue, cell, organ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check each pair by asking: is the second one built from the first?",
+    "options": [
+     "An organelle is inside a cell, and an organ is inside an organism.",
+     "An organelle comes before the cell, and tissues make up an organ.",
+     "Right: each item is built from the one before it.",
+     "Organelles are made of molecules, and tissues are made of cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-14",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most leaves are broad and very thin. How does this structure fit what a leaf does?",
+   "options": [
+    "It gives a large surface for catching light",
+    "It makes the leaf strong enough to hold up the stem",
+    "It keeps the leaf at one temperature through the day",
+    "It lets the leaf hold more water than a thick one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structure and function go together at every level. Look at a shape and ask what it makes easy.",
+    "options": [
+     "Right: a thin, wide sheet has a lot of surface for its amount of material.",
+     "The stem holds up the leaf. A thin sheet is not good at bearing weight.",
+     "A thin leaf warms and cools quickly.",
+     "A thick, rounded leaf holds more water. Many desert plants have those."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-15",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between how energy and matter move through an ecosystem?",
+   "options": [
+    "Both are used up and have to come from the sun",
+    "Energy is used again and again, while matter leaves as heat",
+    "Both go around in circles within the ecosystem",
+    "Energy passes through, while matter is reused"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Energy flows, matter cycles. It is one of the ideas you will meet in every part of biology.",
+    "options": [
+     "Matter is not used up, and very little of it arrives from space.",
+     "This is reversed. Heat is energy.",
+     "Energy does not come back. It ends as heat that spreads away.",
+     "Right: sunlight has to keep arriving, but the same atoms go around."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-16",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A glass jar with moss, soil, water and air is sealed. It weighs 812.4 g. After two months in the light the moss has gained 6.1 g. Nothing has leaked. What does the sealed jar weigh now, in grams?",
+   "why": {
+    "correct": "812.4 g. The moss grew by taking in atoms that were already in the jar, from the air, water and soil. Nothing entered or left except light and heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      812.4,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        812.4,
+        6.1
+       ]
+      },
+      "why": "The moss did not make new matter. What it gained came out of the air, water and soil in the same jar."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        812.4,
+        6.1
+       ]
+      },
+      "why": "Nothing left the jar, so its total cannot fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-17",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Oysters clean water by pumping it past their gills. Suppose that each oyster on a reef pumps 120 L a day, there are 90 oysters per square meter, and the reef covers 2,000 square meters. The small bay around it holds 1.08 × 10<sup>8</sup> L. How many days would the reef take to pump a volume equal to the whole bay? Write the setup, then the number.",
+   "why": {
+    "correct": "The reef pumps 120 × 90 × 2,000 = 2.16 × 10<sup>7</sup> L a day. 1.08 × 10<sup>8</sup> ÷ 2.16 × 10<sup>7</sup> = 5 days. Small actions of single organisms add up to a large effect on an ecosystem."
+   },
+   "setup": {
+    "answer": "1.08e8 / (120*90*2000)",
+    "mistakes": [
+     {
+      "expr": "(120*90*2000) / 1.08e8",
+      "why": "That is upside down. Divide the volume of the bay by the volume pumped each day."
+     },
+     {
+      "expr": "1.08e8 / (120*90)",
+      "why": "That is for one square meter of reef. Multiply by the 2,000 square meters as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       108000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         120,
+         90,
+         2000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "units": [
+     "L",
+     "days",
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-18",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are emergent properties? Select all that apply.",
+   "options": [
+    "Billions of nerve cells working together can remember a face",
+    "A bag of ten apples weighs ten times as much as one apple",
+    "A tall tree has more leaves than a short tree of its kind",
+    "A colony of ants finds the shortest path to food"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "If you can get it by adding up the parts, it is not emergent. If it needs the parts to work together, it is.",
+    "options": [
+     "Right: no single nerve cell holds a face.",
+     "Not emergent. The weight is the sum of the parts.",
+     "Not emergent. It is more of the same part.",
+     "Right: no single ant knows the path. It comes from many ants following one another."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-19",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a community? Select all that apply.",
+   "options": [
+    "The gray wolves of one national park, taken together",
+    "A pond with its water, mud, air and living things",
+    "All the plants, animals, fungi and bacteria in a meadow",
+    "A pack of wolves that hunt and raise pups together"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In biology a community is made of many species. One species is a population, and adding water and air makes it an ecosystem.",
+    "options": [
+     "Not right: that is one species in one area, a population.",
+     "Not right: that includes nonliving things, so it is an ecosystem.",
+     "Right: all the living things in one area, of many species.",
+     "Not right: in daily speech it might be called one, but it is part of one population."
+    ]
+   }
+  },
+  {
+   "id": "gbi-levels-of-organization-20",
+   "unit": "science-of-life",
+   "topic": "levels-of-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bat's wing, a whale's flipper and your arm have the same bones in the same order. Which big idea of biology explains this best?",
+   "options": [
+    "Homeostasis: bodies keep their insides steady",
+    "Evolution: the three inherited the plan from a shared ancestor",
+    "Energy flow: each of the three animals needs food to live",
+    "Emergence: a limb can do more than one bone alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Evolution explains both sides of life: the likeness (shared ancestors) and the variety (change over generations).",
+    "options": [
+     "A steady inside does not explain why the bones match.",
+     "Right: descent from one ancestor explains what is alike, and later change explains what differs.",
+     "Insects need food too, and their legs have no bones at all.",
+     "True of any limb, but it does not explain why three different limbs share one plan."
+    ]
+   }
+  }
+ ]
+}
