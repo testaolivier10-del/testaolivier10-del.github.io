@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "photosynthesis-light-reactions-s1": {
+   "kind": "quantitative",
+   "title": "Pearls on a water plant",
+   "text": "Under a bright lamp, a plant in a fish tank releases tiny bubbles. In one hour it gives off 0.50 mmol of O₂ by linear electron flow. Each electron has to be lifted by two photons, one at each photosystem.",
+   "invented": true,
+   "table": {
+    "caption": "The bookkeeping of linear flow (invented data for practice)",
+    "cols": [
+     "For each O₂ released",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Water molecules split",
+      "2"
+     ],
+     [
+      "Electrons moved",
+      "4"
+     ],
+     [
+      "Electrons needed for one NADPH",
+      "2"
+     ]
+    ]
+   }
+  },
+  "photosynthesis-light-reactions-s2": {
+   "kind": "quantitative",
+   "title": "Three strains of a pond alga",
+   "text": "Chloroplast membranes from three strains of an alga are lit. With water as the source of electrons, two things are measured. In a last test, a dye is added that hands electrons straight to photosystem I.",
+   "invented": true,
+   "table": {
+    "caption": "Results as percent of the usual strain (invented data for practice)",
+    "cols": [
+     "Strain",
+     "O₂ released",
+     "NADPH made from water",
+     "NADPH made with the dye"
+    ],
+    "rows": [
+     [
+      "Usual strain",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "Strain Fern",
+      "0",
+      "0",
+      "97"
+     ],
+     [
+      "Strain Moss",
+      "6",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "photosynthesis-light-reactions-s3": {
+   "kind": "quantitative",
+   "title": "Three flasks of thylakoids",
+   "text": "Thylakoids are given water, ADP, phosphate and NADP<sup>+</sup>. The pH of the space inside them is measured, along with their products. The fluid outside stays at pH 8.0.",
+   "invented": true,
+   "table": {
+    "caption": "Results after five minutes (invented data for practice)",
+    "cols": [
+     "Flask",
+     "pH inside the thylakoid",
+     "ATP made (units)",
+     "NADPH made (units)"
+    ],
+    "rows": [
+     [
+      "Light",
+      "5.5",
+      "30",
+      "20"
+     ],
+     [
+      "Light, with a chemical that lets H⁺ leak",
+      "7.9",
+      "1",
+      "26"
+     ],
+     [
+      "Dark",
+      "8.0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-photosynthesis-light-reactions-1",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the light reactions make that the sugar-building reactions need?",
+   "options": [
+    "O<sub>2</sub> and water",
+    "CO<sub>2</sub> and ATP",
+    "Glucose and NADPH",
+    "ATP and NADPH"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Oxygen is a third product, but the plant does not need it to build sugar.",
+    "options": [
+     "O<sub>2</sub> is released, and water is used up.",
+     "CO<sub>2</sub> comes from the air.",
+     "No sugar is made in the light reactions.",
+     "Right: one brings energy, the other brings electrons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-2",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the electrons that photosystem II loses get replaced from?",
+   "options": [
+    "From NADPH",
+    "From water",
+    "From carbon dioxide",
+    "From photosystem I"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two waters give four electrons, four H<sup>+</sup> and one O<sub>2</sub>.",
+    "options": [
+     "NADPH is where the electrons end up.",
+     "Right: water is split, and its oxygen is released as O<sub>2</sub>.",
+     "CO<sub>2</sub> takes electrons later. It does not give them.",
+     "Electrons go from photosystem II to photosystem I, not the other way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-3",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many mmol of water were split in that hour?",
+   "stimulus": "photosynthesis-light-reactions-s1",
+   "why": {
+    "correct": "Two waters for each O<sub>2</sub>: 0.50 × 2 = 1.0 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "One water has one O atom, and O<sub>2</sub> needs two of them. Multiply by two."
+     },
+     {
+      "value": 0.5,
+      "why": "Each O<sub>2</sub> takes its two O atoms from two waters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-4",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mmol of NADPH did the plant make?",
+   "stimulus": "photosynthesis-light-reactions-s1",
+   "why": {
+    "correct": "0.50 × 4 = 2.0 mmol of electrons. Each NADPH takes two: 1.0 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number of electrons. Each NADPH carries two."
+     },
+     {
+      "value": 4,
+      "why": "Divide the electrons by two. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-5",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the smallest number of mmol of photons that could do this?",
+   "stimulus": "photosynthesis-light-reactions-s1",
+   "why": {
+    "correct": "2.0 mmol of electrons, each lifted twice: 4.0 mmol of photons. That is 8 photons for each O<sub>2</sub>. Real plants need more, since some energy is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Each electron is lifted at both photosystems, so it takes two photons."
+     },
+     {
+      "value": 1,
+      "why": "That is one photon for each water. Count the electrons first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-6",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plant also respires. What does that mean for the bubbles?",
+   "stimulus": "photosynthesis-light-reactions-s1",
+   "options": [
+    "They hold carbon dioxide and no oxygen in bright light",
+    "They hold more O<sub>2</sub> than the light reactions made",
+    "They hold less O<sub>2</sub> than the light reactions made",
+    "They stop, because a cell does one or the other, not both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What you measure is made minus used. That is called net photosynthesis.",
+    "options": [
+     "The bubbles are mostly O<sub>2</sub> in bright light.",
+     "Respiration uses O<sub>2</sub>. It does not add any.",
+     "Right: the mitochondria use some of it before it can leave.",
+     "Plant cells do both at the same time in daylight."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-7",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is most likely missing in strain Fern?",
+   "stimulus": "photosynthesis-light-reactions-s2",
+   "options": [
+    "Photosystem II",
+    "Photosystem I",
+    "ATP synthase",
+    "The enzyme that loads NADP<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The dye is a detour. If the detour saves the result, the break is before the point where it joins.",
+    "options": [
+     "Right: with no splitting of water there is no O<sub>2</sub>. The rest of the path works when the dye feeds it.",
+     "Then the dye would not help. It hands electrons to photosystem I.",
+     "That would not stop water from being split or NADPH from being made at once.",
+     "NADPH is made with the dye, so this enzyme works."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-8",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Strain Moss still releases a little O<sub>2</sub> when the light goes on, then stops. Why?",
+   "stimulus": "photosynthesis-light-reactions-s2",
+   "options": [
+    "It has no photosystem II, so it has no way at all to split water",
+    "It uses the little O<sub>2</sub> it has to make NADPH from NADP<sup>+</sup>",
+    "Its electrons have nowhere to go once the carriers are full",
+    "Its pigments have been used up by the first few moments of light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare this with a mitochondrion without oxygen. Block the exit, and everything before it fills up.",
+    "options": [
+     "Some water is split at the start, so photosystem II works.",
+     "O<sub>2</sub> is not used to make NADPH.",
+     "Right: photosystem II works for a moment, then backs up because photosystem I does not take the electrons.",
+     "Pigments are used again and again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-9",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which strain could still make ATP by cyclic electron flow?",
+   "stimulus": "photosynthesis-light-reactions-s2",
+   "options": [
+    "Neither strain, since both lack a photosystem",
+    "Fern, since its photosystem I works",
+    "Moss, since its photosystem II works",
+    "Both strains, since cyclic flow needs no light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cyclic flow: photosystem I, the chain, and back to photosystem I.",
+    "options": [
+     "Cyclic flow needs one photosystem, not two.",
+     "Right: cyclic flow uses photosystem I and the chain, and needs no water.",
+     "Photosystem II is not part of the cycle.",
+     "It needs light at photosystem I."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-10",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the light, how many times more H⁺ is there inside the thylakoid than outside, for each liter?",
+   "stimulus": "photosynthesis-light-reactions-s3",
+   "why": {
+    "correct": "The difference is 2.5 pH units, and $10^{2.5} = 316$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        5.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the difference in pH. Raise 10 to that power."
+     },
+     {
+      "value": 25,
+      "why": "pH is a power of ten. Two and a half units is not 2.5 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-11",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the H<sup>+</sup> inside the thylakoid come from?",
+   "stimulus": "photosynthesis-light-reactions-s3",
+   "options": [
+    "From ATP synthase, which pumps it in as it makes ATP",
+    "From NADPH, which lets go of it inside the thylakoid",
+    "From light, which turns into H<sup>+</sup> when it is absorbed by the pigments in the membrane",
+    "From water that is split, and from pumping by the electron transport chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Making NADPH also takes H<sup>+</sup> out of the stroma, which widens the gap.",
+    "options": [
+     "H<sup>+</sup> flows out through ATP synthase when ATP is made.",
+     "NADPH is made in the stroma and stays there.",
+     "Light brings energy, not particles of matter.",
+     "Right: both add H<sup>+</sup> to the space inside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-12",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The leaky thylakoids made almost no ATP but somewhat more NADPH. What explains the NADPH?",
+   "stimulus": "photosynthesis-light-reactions-s3",
+   "options": [
+    "Electrons flow more easily when the chain does not push against a high H<sup>+</sup> level",
+    "ATP that is not made is turned into NADPH by the same enzyme in the membrane",
+    "The chemical gives its own electrons to NADP<sup>+</sup> in the dark and in the light",
+    "H<sup>+</sup> that leaks out splits more water on its way through the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same story as an uncoupler in mitochondria: the flow goes on, but it earns no ATP.",
+    "options": [
+     "Right: NADPH depends on electron flow, and that is not blocked by a leak.",
+     "They are made by different proteins from different parts.",
+     "The flask with the chemical was in the light, and nothing suggests it gives electrons.",
+     "Water is split at photosystem II with the energy of light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-13",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow one electron in linear flow. Put its stops in order.",
+   "options": [
+    "Water",
+    "Photosystem II",
+    "The electron transport chain",
+    "Photosystem I",
+    "NADPH"
+   ],
+   "why": {
+    "correct": "Out of water, lifted once at photosystem II, down the chain, lifted again at photosystem I, and onto NADP<sup>+</sup>."
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-14",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these does cyclic electron flow make? Select all that apply.",
+   "options": [
+    "NADPH",
+    "ATP",
+    "O<sub>2</sub>",
+    "Glucose"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It helps when a chloroplast needs more ATP than linear flow gives.",
+    "options": [
+     "Not made. The electrons go back to the chain in place of NADP<sup>+</sup>.",
+     "Right: H<sup>+</sup> is still pumped, so ATP synthase can work.",
+     "Not made. No water is split.",
+     "Not made. No sugar is built in the light reactions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-15",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which ways are the light reactions like the last stage of respiration in a mitochondrion? Select all that apply.",
+   "options": [
+    "A chain of carriers uses electrons to pump H<sup>+</sup>",
+    "Oxygen takes the electrons at the end",
+    "The energy of the electrons comes from food",
+    "ATP synthase makes ATP as H<sup>+</sup> flows through"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Same machine, different power source.",
+    "options": [
+     "Right: both build an H<sup>+</sup> difference in this way.",
+     "Not shared. In the light reactions O<sub>2</sub> is a product, and NADP<sup>+</sup> takes the electrons.",
+     "Not shared. In a chloroplast it comes from light.",
+     "Right: the two enzymes are close relatives."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-16",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chlorophyll taken out of a leaf and lit with blue light glows red. A living leaf hardly glows. What is different in the leaf?",
+   "options": [
+    "The leaf has no chlorophyll a, which is the pigment that glows",
+    "The excited electrons are passed to a neighbor before they can fall back",
+    "The leaf turns the blue light into green light before it is absorbed",
+    "The leaf takes in the blue light without any electron being excited"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An excited electron has to go somewhere. A photosystem gives it somewhere useful to go.",
+    "options": [
+     "Every green leaf has chlorophyll a.",
+     "Right: in a photosystem the energy is put to use. In a tube it is lost as heat and red light.",
+     "Leaves do not change the color of light in this way.",
+     "Absorbing a photon is what excites an electron."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photosynthesis-light-reactions-17",
+   "unit": "photosynthesis",
+   "topic": "photosynthesis-light-reactions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the number of photons needed for linear flow to load 12 NADPH, using the electrons in each NADPH and the photons for each electron.",
+   "why": {
+    "correct": "12 NADPH × 2 electrons × 2 photons = 48 photons. This is about what one glucose needs at the least."
+   },
+   "setup": {
+    "answer": "12*2*2",
+    "mistakes": [
+     {
+      "expr": "12*2*1",
+      "why": "Each electron needs two photons, one at each photosystem."
+     },
+     {
+      "expr": "12*4*2",
+      "why": "Each NADPH carries two electrons, not four."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12,
+         2
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  }
+ ]
+}
