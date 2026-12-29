@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "populations-parameters-s1": {
+   "kind": "quantitative",
+   "title": "Eggs on a turtle beach",
+   "text": "A protected beach held 1,180 loggerhead sea turtle nests last summer. The team could not open them all, so they drew 60 nest numbers in a lottery. In those 60 nests they counted the eggs and looked for signs that raccoons had dug.",
+   "invented": true,
+   "table": {
+    "caption": "Loggerhead nests, one summer (invented data for practice)",
+    "cols": [
+     "What was recorded",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Nests on the beach",
+      "1,180"
+     ],
+     [
+      "Nests opened",
+      "60"
+     ],
+     [
+      "Average eggs per opened nest",
+      "112"
+     ],
+     [
+      "Opened nests with raccoon damage",
+      "21"
+     ]
+    ]
+   }
+  },
+  "populations-parameters-s2": {
+   "kind": "quantitative",
+   "title": "Four students, one salmon pen",
+   "text": "A sea pen holds 900 salmon. A camera counted the sea lice on every one of them. The mean was 2.6 lice per fish, and 36% of the fish had no lice. For practice, four students then each drew 25 of the fish in a lottery.",
+   "invented": true,
+   "table": {
+    "caption": "Sea lice in four samples (invented data for practice)",
+    "cols": [
+     "Student",
+     "Mean lice per fish",
+     "Fish with no lice (of 25)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "2.4",
+      "10"
+     ],
+     [
+      "Ben",
+      "3.0",
+      "7"
+     ],
+     [
+      "Chi",
+      "2.5",
+      "9"
+     ],
+     [
+      "Dev",
+      "2.7",
+      "11"
+     ]
+    ]
+   }
+  },
+  "populations-parameters-s3": {
+   "kind": "quantitative",
+   "title": "Vitamin D in a clinic network",
+   "text": "A researcher wants to know how common low vitamin D is among adults in a county. The records come from one clinic network, and only patients whose doctor ordered a blood test have a result.",
+   "invented": true,
+   "table": {
+    "caption": "From county to sample (invented data for practice)",
+    "cols": [
+     "Group",
+     "People"
+    ],
+    "rows": [
+     [
+      "Adults in the county",
+      "212,000"
+     ],
+     [
+      "Adult patients of the clinic network",
+      "8,400"
+     ],
+     [
+      "Patients with a vitamin D test this March",
+      "640"
+     ],
+     [
+      "Test results drawn by lottery from the 640",
+      "80"
+     ],
+     [
+      "Low results among the 80",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-populations-parameters-1",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a parameter?",
+   "options": [
+    "A number that describes the part that was measured",
+    "A number that describes a whole population",
+    "The number of individuals in a sample",
+    "A mistake made while measuring"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Parameter goes with population and statistic goes with sample. The first letters match.",
+    "options": [
+     "That is a statistic. It comes from the part that was measured.",
+     "Right: it belongs to the whole group, whether or not anyone has worked it out.",
+     "That is the sample size, <i>n</i>.",
+     "A parameter has nothing wrong with it. It is the true value for the whole group."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-2",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The team wants to describe that beach last summer. What is the population?",
+   "stimulus": "populations-parameters-s1",
+   "options": [
+    "The 60 nests that were opened",
+    "The eggs inside the 60 opened nests",
+    "Loggerhead nests around the world",
+    "All 1,180 nests on the beach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The population is the whole group the question is about. Here it is small enough to number, but too large to open.",
+    "options": [
+     "Those are the sample, the part that was measured.",
+     "The nests were drawn in the lottery, and the question is about the beach.",
+     "The lottery drew from this one beach, so other beaches are outside the study.",
+     "Right: that is the whole group the team wants to describe."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-3",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the opened nests had raccoon damage?",
+   "stimulus": "populations-parameters-s1",
+   "why": {
+    "correct": "$\\hat{p} = \\frac{21}{60} = 0.35$. It is a statistic, because it describes the 60 opened nests."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      60
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21,
+        1180
+       ]
+      },
+      "why": "You divided by all the nests on the beach. Divide by the nests that were looked at, 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-4",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the sample to estimate how many nests on the whole beach had raccoon damage.",
+   "stimulus": "populations-parameters-s1",
+   "why": {
+    "correct": "The best guess for the whole beach is the same proportion: $0.35 \\times 1180 = 413$ nests."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        21,
+        60
+       ]
+      },
+      1180
+     ]
+    },
+    "prob": false,
+    "unit": "nests",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the count in the sample. Carry the proportion, 0.35, over to all 1,180 nests."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-5",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which symbol goes with the 112 eggs per nest?",
+   "stimulus": "populations-parameters-s1",
+   "options": [
+    "$\\bar{x}$, because it comes from the opened nests",
+    "$\\mu$, because it is an average number of eggs in a nest",
+    "$n$, because it was found by counting",
+    "$\\hat{p}$, because it describes a sample"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask two things: population or sample, and mean or proportion?",
+    "options": [
+     "Right: a mean worked out from a sample is $\\bar{x}$.",
+     "$\\mu$ is also an average, but of the whole population. Here most nests were never opened.",
+     "$n$ is the sample size, 60 nests.",
+     "It does describe a sample, but $\\hat{p}$ is a proportion. This is a mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-6",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which numbers are parameters of the pen? Select all that apply.",
+   "stimulus": "populations-parameters-s2",
+   "options": [
+    "The mean of 2.6 lice per fish",
+    "The mean of 2.4 lice per fish",
+    "The 36% of fish with no lice",
+    "The 10 of 25 fish with no lice"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A number is a parameter when it is based on the whole population. The camera counted all 900 fish.",
+    "options": [
+     "Right: all 900 fish were counted, so it describes the whole pen.",
+     "That is from the 25 fish Ana drew, so it is a statistic.",
+     "Right: it is based on every fish in the pen.",
+     "That is a count in one sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-7",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\hat{p}$, the proportion of fish with no lice, in the sample Dev drew?",
+   "stimulus": "populations-parameters-s2",
+   "why": {
+    "correct": "$\\hat{p} = \\frac{11}{25} = 0.44$. The parameter it estimates is $p = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      25
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "That is $p$, the proportion in the whole pen. $\\hat{p}$ comes from the 25 fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-8",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far is the mean Ben found from the parameter, in lice per fish?",
+   "stimulus": "populations-parameters-s2",
+   "why": {
+    "correct": "$3.0 - 2.6 = 0.4$ lice per fish. We can work this out only because the whole pen was counted. In a real study $\\mu$ is unknown."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.0,
+      2.6
+     ]
+    },
+    "prob": false,
+    "unit": "lice per fish",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.0,
+        2.4
+       ]
+      },
+      "why": "You compared two samples. Compare with the mean of the whole pen, 2.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-9",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the four students get four different means?",
+   "stimulus": "populations-parameters-s2",
+   "options": [
+    "At least three of them made a counting mistake",
+    "The mean of the pen changed between the draws",
+    "Each lottery drew a different set of 25 fish",
+    "A sample of 25 fish has no real mean"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Parameters stay put and statistics move around. Measuring how much they move is what most of this course is about.",
+    "options": [
+     "Perfect counting would still give different answers.",
+     "The pen stayed the same. $\\mu$ is one fixed number.",
+     "Right: different fish carry different numbers of lice, so the statistic changes with the sample.",
+     "Each sample has a mean. It is $\\bar{x}$, a statistic."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-10",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which group can the 80 results speak for most safely?",
+   "stimulus": "populations-parameters-s3",
+   "options": [
+    "The 212,000 adults who live in the county",
+    "The 640 patients who had the test",
+    "The 8,400 patients of the network",
+    "The 36 patients with low results"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sample speaks for the group it was drawn from. That can be much smaller than the group the researcher had in mind.",
+    "options": [
+     "Most of them had no chance of being drawn, and people who get tested may differ from them.",
+     "Right: the lottery gave each of these results a chance, and nobody else.",
+     "Doctors order the test when they suspect a problem, so tested patients may differ from the rest.",
+     "They are part of the sample. A sample is used to learn about a larger group."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-11",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate how many of the 640 tested patients had a low result.",
+   "stimulus": "populations-parameters-s3",
+   "why": {
+    "correct": "$\\hat{p} = \\frac{36}{80} = 0.45$, and $0.45 \\times 640 = 288$ patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36,
+        80
+       ]
+      },
+      640
+     ]
+    },
+    "prob": false,
+    "unit": "patients",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          36,
+          80
+         ]
+        },
+        8400
+       ]
+      },
+      "why": "You used the whole network. The question is about the 640 with a test."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-12",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The researcher writes, \"45% of adults in the county have low vitamin D.\" What is the main problem?",
+   "stimulus": "populations-parameters-s3",
+   "options": [
+    "Tested patients may differ from other adults",
+    "A sample of 80 is too small to give a percent",
+    "The percent should be worked out from 212,000",
+    "The number 45% is a parameter of the county"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before trusting a number, ask who had a chance to be in the sample.",
+    "options": [
+     "Right: many were tested because a doctor suspected a problem, so 45% is probably too high for the county.",
+     "80 results do give a percent. The trouble is whom they describe.",
+     "You divide by the people who were measured, 80.",
+     "It is a statistic from 80 results. The county parameter is unknown."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-13",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab tests 30 vials from a batch of 5,000 vials of insulin. Which sentence is statistical inference?",
+   "options": [
+    "The 30 vials held 99.1 units per mL on average",
+    "The lowest of the 30 vials held 97.8 units per mL",
+    "The batch probably averages about 99.1 units per mL",
+    "Two of the 30 vials were set aside because their glass was cracked"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Descriptive statistics stay with the data in hand. Inference reaches past them to the population, and admits some doubt.",
+    "options": [
+     "That describes the vials in hand. It is descriptive.",
+     "That is a fact about one measured vial.",
+     "Right: it goes from the 30 tested vials to all 5,000.",
+     "That reports what happened in the lab."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-14",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A zoo has 14 snow leopards and weighs all 14. The average is 41 kg. The zoo asks about its own leopards. What is 41 kg?",
+   "options": [
+    "A statistic, because 14 is a small number",
+    "An estimate, because weights change from day to day",
+    "A sample, because other zoos have leopards too",
+    "A parameter, because the whole population was weighed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The question decides the population. If the same 14 animals stood for all snow leopards in zoos, 41 kg would be a statistic.",
+    "options": [
+     "Size does not decide it. All members of the group were weighed.",
+     "The number describes the 14 animals exactly on that day.",
+     "The question is about this zoo, and a sample is a group, not a number.",
+     "Right: the population is the 14 animals, and this was a census."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-15",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse wants to know the average wait of all 5,200 patients seen last year. The records of 100 of them are drawn in a lottery, and those waits average 34 minutes. Complete the statement.",
+   "why": {
+    "correct": "Name the group first. Then ask whether the number describes that part or the whole."
+   },
+   "specific": {
+    "frame": "The 100 patients are the ___. The 34 minutes is a ___, and it estimates the unknown ___.",
+    "slots": {
+     "a": {
+      "label": "Group",
+      "options": [
+       "sample",
+       "population",
+       "census"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The population is all 5,200 patients.",
+       "2": "A census would use all 5,200 records."
+      }
+     },
+     "b": {
+      "label": "Kind of number",
+      "options": [
+       "statistic",
+       "parameter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A parameter describes all 5,200 patients. These are 100 of them."
+      }
+     },
+     "c": {
+      "label": "Target",
+      "options": [
+       "parameter μ",
+       "statistic x̄",
+       "sample size n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "x̄ is the 34 minutes itself, and it is known.",
+       "2": "The sample size is known. It is 100."
+      }
+     }
+    },
+    "model": "The 100 patients are the sample. The 34 minutes is a statistic, and it estimates the unknown parameter μ, the mean wait of all 5,200 patients."
+   }
+  },
+  {
+   "id": "bst-populations-parameters-16",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do biologists usually study a sample and not the whole population? Select all that apply.",
+   "options": [
+    "Measuring can use up or harm the thing measured",
+    "The population can be too large to reach",
+    "A statistic is known to equal the parameter",
+    "A sample gives the true value with no uncertainty"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A sample trades certainty for something that can be done. The price is that the answer is an estimate.",
+    "options": [
+     "Right: a tested vial or an opened nest cannot be put back as it was.",
+     "Right: nobody can catch all the mosquitoes in a valley.",
+     "It is usually close at best. A different sample would give a different value.",
+     "That is what a census aims for. A sample gives an estimate."
+    ]
+   }
+  },
+  {
+   "id": "bst-populations-parameters-17",
+   "unit": "data-samples",
+   "topic": "populations-parameters",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "To an ecologist, a population is the members of one species living in one area. How is the word used in statistics?",
+   "options": [
+    "In the same way: it has to be living things of one species",
+    "More broadly: any whole group a question is about",
+    "More narrowly: just the individuals that were measured",
+    "For people, as in the population of a city or a country"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two meanings sometimes match and sometimes do not. In a statistics question, look for the whole group the question asks about.",
+    "options": [
+     "Vials, hospitals and blood samples can form a statistical population too.",
+     "Right: it might be all the nests on a beach or all the blood tests in a year.",
+     "Those are the sample.",
+     "Statistics borrowed the word from there, but it now covers any group."
+    ]
+   }
+  }
+ ]
+}
