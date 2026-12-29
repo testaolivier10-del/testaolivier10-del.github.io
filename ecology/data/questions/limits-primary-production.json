@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "limits-primary-production-s1": {
+   "kind": "quantitative",
+   "title": "Flasks from a sound",
+   "text": "Water from a coastal sound is put into flasks. Some get nitrogen (N), some phosphorus (P), some both, some nothing. After four days the green pigment chlorophyll shows how much algae there is. Each value is the average of five flasks.",
+   "invented": true,
+   "table": {
+    "caption": "Algae after four days (invented data for practice)",
+    "cols": [
+     "Added",
+     "Chlorophyll (µg/L)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "5"
+     ],
+     [
+      "P",
+      "6"
+     ],
+     [
+      "N",
+      "20"
+     ],
+     [
+      "N and P",
+      "62"
+     ]
+    ]
+   }
+  },
+  "limits-primary-production-s2": {
+   "kind": "quantitative",
+   "title": "Five sites on land",
+   "text": "Actual evapotranspiration (AET) is the water that really goes back to the air from soil and plants.",
+   "invented": true,
+   "table": {
+    "caption": "Climate and production (invented data for practice)",
+    "cols": [
+     "Site",
+     "Rain (mm per year)",
+     "Average temperature (°C)",
+     "AET (mm per year)",
+     "NPP (g of dry mass per m² per year)"
+    ],
+    "rows": [
+     [
+      "Desert",
+      "100",
+      "24",
+      "95",
+      "75"
+     ],
+     [
+      "Tundra",
+      "300",
+      "−8",
+      "130",
+      "130"
+     ],
+     [
+      "Steppe",
+      "400",
+      "9",
+      "380",
+      "340"
+     ],
+     [
+      "Temperate forest",
+      "1,000",
+      "10",
+      "600",
+      "700"
+     ],
+     [
+      "Rainforest",
+      "2,600",
+      "26",
+      "1,350",
+      "2,000"
+     ]
+    ]
+   }
+  },
+  "limits-primary-production-s3": {
+   "kind": "quantitative",
+   "title": "Iron for a patch of sea",
+   "text": "In 1995 the IronEx II team spread iron over a patch of the equatorial Pacific in which nitrate is left over all year. They added 225 kg at first and two more loads of 112 kg on days 3 and 7. The patch was about 72 km² at the start.",
+   "source": "Coale and colleagues, Nature 383 (1996), rounded",
+   "table": {
+    "caption": "Chlorophyll in the iron patch",
+    "cols": [
+     "Time",
+     "Chlorophyll in the patch (µg/L)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "0.2"
+     ],
+     [
+      "Day 9",
+      "4"
+     ],
+     [
+      "Day 17",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "limits-primary-production-s4": {
+   "kind": "quantitative",
+   "title": "Light in a quarry lake",
+   "text": "Gross production and respiration of the algae at four depths, in mg of carbon per m³ per hour.",
+   "invented": true,
+   "table": {
+    "caption": "Production and depth (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Gross production",
+     "Respiration"
+    ],
+    "rows": [
+     [
+      "0",
+      "14",
+      "3"
+     ],
+     [
+      "5",
+      "7.4",
+      "3"
+     ],
+     [
+      "12",
+      "3",
+      "3"
+     ],
+     [
+      "20",
+      "1",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-limits-primary-production-1",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the law of the minimum say?",
+   "options": [
+    "Plants grow with the least possible use of water",
+    "Growth depends on the sum of the resources that are there",
+    "Production is lowest in the places where the most species live",
+    "The scarcest resource relative to need sets growth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The idea is linked with the chemist Justus von Liebig, who wrote about crops in the 1800s.",
+    "options": [
+     "It is about shortage, not about thrift.",
+     "More of one cannot make up for a lack of another.",
+     "It says nothing about species.",
+     "Right: add more of any other and little happens."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-2",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much chlorophyll do the flasks with N have as those with nothing?",
+   "stimulus": "limits-primary-production-s1",
+   "why": {
+    "correct": "$\\frac{20}{5} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in µg/L. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-3",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which nutrient limits the algae in the sound now?",
+   "stimulus": "limits-primary-production-s1",
+   "options": [
+    "Nitrogen, since adding it alone raises growth",
+    "Phosphorus, since N and P together give the most algae",
+    "Neither, since algae also grow in the flasks with nothing added",
+    "Iron, since it was not tested"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at the single additions first.",
+    "options": [
+     "Right: phosphorus alone changes almost nothing.",
+     "P helps after N has been added. Alone it does little.",
+     "They hold 5 µg/L there, far less than with N.",
+     "Growth rose with N alone, so N was the first thing missing."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-4",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town plans to stop all nitrogen from its sewage but not the phosphorus. What do the flasks suggest?",
+   "stimulus": "limits-primary-production-s1",
+   "options": [
+    "Algae in the sound would increase",
+    "Algae in the sound would decrease",
+    "Nothing would change, since P is still there",
+    "The sound would become limited by light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In many lakes the long-term answer is different, because some bacteria can take nitrogen from the air.",
+    "options": [
+     "Less of the limiting nutrient means less growth.",
+     "Right: N is the nutrient in shortest supply, so less of it means fewer algae, at least at first.",
+     "P alone gave 6 against 5: the algae cannot use it without N.",
+     "With fewer algae the water gets clearer."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-5",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does each treatment have five flasks?",
+   "stimulus": "limits-primary-production-s1",
+   "options": [
+    "To give the algae more room to grow",
+    "To make the average larger",
+    "To tell the nutrient effect from chance differences",
+    "To be able to test five different nutrients at the same time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Replicates show the natural spread.",
+    "options": [
+     "The room in each flask stays the same.",
+     "More flasks do not shift the average in one direction.",
+     "Right: the five values show how much flasks differ without any treatment.",
+     "There are four treatments, and each has five flasks."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-6",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much NPP does the steppe make for each mm of AET, in g/m²?",
+   "stimulus": "limits-primary-production-s2",
+   "why": {
+    "correct": "$\\frac{340}{380} = 0.89$ g per m² for each mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      340,
+      380
+     ]
+    },
+    "prob": false,
+    "unit": "g/m²",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        340,
+        400
+       ]
+      },
+      "why": "You divided by the rain. Use the AET, 380 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-7",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The tundra gets three times the rain of the desert, but its AET is hardly higher. Why?",
+   "stimulus": "limits-primary-production-s2",
+   "options": [
+    "Its plants use water more carefully than desert plants",
+    "Its rain falls in the dark of winter and is lost",
+    "It is too cold for much water to evaporate",
+    "Its soils let the rain drain away at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "AET joins warmth and water in one number. That is why it goes along with production so well.",
+    "options": [
+     "The site is short of warmth, not of water.",
+     "Much falls as snow, but the main point is the cold.",
+     "Right: AET needs both water and energy. The tundra lacks energy.",
+     "Frozen ground below holds water at the surface."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-8",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which site would watering raise production most, compared with its present level?",
+   "stimulus": "limits-primary-production-s2",
+   "options": [
+    "Tundra",
+    "Desert",
+    "Rainforest",
+    "Temperate forest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare AET with rain. If they are nearly equal, water is the limit.",
+    "options": [
+     "It is limited by cold and by nutrients that are slow to be set free.",
+     "Right: it has warmth and light, and almost all of its rain is used up already.",
+     "It has more rain than its AET. The rest runs off.",
+     "It has more rain than AET over the year. Water would help in dry summers, not on the scale of a desert."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-9",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did chlorophyll rise up to day 9?",
+   "stimulus": "limits-primary-production-s3",
+   "why": {
+    "correct": "$\\frac{4}{0.2} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3.8,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-10",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How much iron was added in all for each square meter of the first patch, in mg? (1 km² = 10<sup>6</sup> m², 1 kg = 10<sup>6</sup> mg)",
+   "stimulus": "limits-primary-production-s3",
+   "why": {
+    "correct": "$225 + 112 + 112 = 449$ kg. Per km² that is $\\frac{449}{72} = 6.2$ kg. One kg per km² is 1 mg per m², so it is 6.2 mg/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      449,
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "mg/m²",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        225,
+        72
+       ]
+      },
+      "why": "That is the first load alone. Add the two later ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-11",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the experiment show?",
+   "stimulus": "limits-primary-production-s3",
+   "options": [
+    "Algae there have too little nitrate to grow",
+    "Animals there eat the algae so fast that a bloom is impossible",
+    "The sea there is too dark for a bloom",
+    "Lack of iron keeps algae scarce in that part of the sea"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Algae need just a trace of iron, but there is hardly any in water far from land.",
+    "options": [
+     "Nitrate was left over before the iron came.",
+     "They increased 20 times.",
+     "A bloom formed within days.",
+     "Right: with a few milligrams per square meter the algae bloomed and used up nitrate."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-12",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the compensation depth of these algae, in m?",
+   "stimulus": "limits-primary-production-s4",
+   "why": {
+    "correct": "At 12 m gross production equals respiration, 3 and 3. Net production is zero there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "At 20 m the algae lose more than they fix: 1 against 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-13",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net production at 5 m, in mg of carbon per m³ per hour?",
+   "stimulus": "limits-primary-production-s4",
+   "why": {
+    "correct": "$7.4 - 3 = 4.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "npp",
+     "args": [
+      7.4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10.4,
+      "why": "Take respiration away from gross production."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-14",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heavy rain washes clay into the lake and the water turns cloudy. What happens to the compensation depth?",
+   "stimulus": "limits-primary-production-s4",
+   "options": [
+    "It moves up, since light now fades faster",
+    "It moves down, since clay brings nutrients into the lake",
+    "It stays at 12 m, since respiration is the same",
+    "It disappears, since algae need no light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Algae mixed below this depth live on their reserves.",
+    "options": [
+     "Right: the depth with just enough light is now closer to the surface.",
+     "Nutrients do not make light reach deeper.",
+     "Gross production falls at each depth below the surface.",
+     "They need light to fix carbon."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-15",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result would show that a grassland is co-limited by N and P? Select all that apply.",
+   "options": [
+    "N alone doubles growth, and P alone does nothing",
+    "Neither N nor P nor both together change growth",
+    "N alone and P alone do little, and both together triple growth",
+    "P alone doubles growth, and adding N as well changes nothing"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In 2007 James Elser and colleagues compared hundreds of such tests. Adding N and P together had a strong effect in lakes, in the sea and on land.",
+    "options": [
+     "Not right: this is limitation by N.",
+     "Not right: then something else is limiting, such as water.",
+     "Right: each is short, so that relief of one runs into the lack of the other.",
+     "Not right: this is limitation by P."
+    ]
+   }
+  },
+  {
+   "id": "eco-limits-primary-production-16",
+   "unit": "food-webs-energy",
+   "topic": "limits-primary-production",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the forests of Hawaii.",
+   "why": {
+    "correct": "The limiting nutrient of a place can change as its soil ages."
+   },
+   "specific": {
+    "frame": "Lava contains phosphorus but no nitrogen. On a 300-year-old flow, tree growth is limited by ___. Over millions of years rain washes phosphorus out or it gets locked up. On soil of 4 million years, growth is limited by ___. In between, on soil of 20,000 years, trees respond to ___.",
+    "slots": {
+     "a": {
+      "label": "Young soil",
+      "options": [
+       "nitrogen",
+       "phosphorus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fresh lava still has phosphorus. Nitrogen has to come from the air."
+      }
+     },
+     "b": {
+      "label": "Very old soil",
+      "options": [
+       "phosphorus",
+       "nitrogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrogen has built up by then."
+      }
+     },
+     "c": {
+      "label": "In between",
+      "options": [
+       "both together",
+       "neither"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growth rises when both are added."
+      }
+     }
+    },
+    "model": "Young soil: nitrogen. Very old soil: phosphorus. In between: both together."
+   }
+  }
+ ]
+}
