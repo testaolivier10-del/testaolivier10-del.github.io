@@ -1,0 +1,52 @@
+<p>Nationwide, 10% of patients return to the hospital within 30 days of a hip operation. At one hospital, 37 of the last 250 patients did, which is 14.8% (invented data). Is this hospital's true rate different, or could a hospital with a 10% rate have a year like this?</p>
+<p>The data are one count: so many successes in <i>n</i> trials. ("Success" just means the outcome you count.) There are two ways to test such a count. One is exact, and the other uses the normal curve.</p>
+
+<h2>The exact way: the binomial test</h2>
+<p>If the null hypothesis is true, each trial succeeds with the null value $p_0$. Then the count follows a binomial distribution with that probability. The <b>binomial test</b> adds up the chances of all counts at least as extreme as yours. You did this for the snails in the topic on p-values, without the name.</p>
+<div class="worked">
+<p><b>Worked problem: a small study.</b> Each of 14 crayfish walks once into a forked tunnel, and 11 turn left. Do crayfish favor one side?</p>
+<p><b>1. Hypotheses.</b> Let <i>p</i> be the proportion of all such crayfish that turn left. $H_0: p = 0.5$ and $H_A: p \ne 0.5$.</p>
+<p><b>2. Conditions.</b> 14 separate animals, one trial each, two outcomes. Good.</p>
+<p><b>3. Upper tail.</b> $P(X \ge 11) = \frac{364 + 91 + 14 + 1}{16384} = 0.0287$.</p>
+<p><b>4. Two sides.</b> With a null value of 0.5 the distribution is symmetric, so double it: 0.057.</p>
+<p><b>5. Decide.</b> 0.057 is above 0.05, so fail to reject. The data lean toward left turns, but 14 animals are not enough to rule out chance.</p>
+</div>
+
+<h2>The quick way: the z-test</h2>
+<p>For a large sample the binomial distribution is close to normal. Then you can count standard errors, as in the last topic. The <b>z-test for a proportion</b> uses</p>
+<p>$$z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1 - p_0)}{n}}}$$</p>
+<p>Look at the square root. It uses $p_0$, not $\hat{p}$. A p-value is worked out as if the null hypothesis were true, and then the spread follows from the null value too. This is the <b>null standard error</b>. A confidence interval has no claimed value, so it uses $\hat{p}$ there.</p>
+<div class="worked">
+<p><b>Worked problem: the hospital.</b> Test whether the true return rate differs from 10%, with α = 0.05.</p>
+<p><b>1. Hypotheses.</b> $H_0: p = 0.10$ and $H_A: p \ne 0.10$, where <i>p</i> is this hospital's true return rate.</p>
+<p><b>2. Conditions.</b> Treat the 250 patients as independent and as typical of the hospital's patients. Expected counts: $250 \times 0.10 = 25$ and $250 \times 0.90 = 225$. Both are at least 10.</p>
+<p><b>3. Test statistic.</b> $\hat{p} = \frac{37}{250} = 0.148$. The null standard error is $\sqrt{\frac{0.10 \times 0.90}{250}} = 0.0190$. So $z = \frac{0.148 - 0.10}{0.0190} = 2.53$.</p>
+<p><b>4. p-value.</b> The area above 2.53 is 0.0057. Two tails: 0.011. (The exact binomial test gives 0.015.)</p>
+<p><b>5. Decide and conclude.</b> 0.011 is below 0.05, so reject the null hypothesis. There is evidence that this hospital's true return rate is above the national 10%.</p>
+<p><b>6. What it does not show.</b> It does not show why. Perhaps this hospital treats older or sicker patients.</p>
+</div>
+
+<h2>Which one should you use?</h2>
+<figure id="fig-fit" data-fig="one-proportion-exact-normal"><figcaption>The crayfish data. The curve looks close, but in the tails it is not close enough: its p-value falls below 0.05, and the exact one does not.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Binomial test</th><th>z-test for a proportion</th></tr></thead>
+<tbody>
+<tr><th>p-value</th><td>exact</td><td>approximate</td></tr>
+<tr><th>Sample size</th><td>any</td><td>$np_0$ and $n(1 - p_0)$ both at least 10 (some classes use 5)</td></tr>
+<tr><th>Trials</th><td colspan="2">independent, two outcomes, the same chance each time</td></tr>
+<tr><th>By hand</th><td>slow for large <i>n</i></td><td>quick</td></tr>
+</tbody>
+</table>
+<p>With a computer, the binomial test is a good first choice. With a large sample the two agree closely, so it hardly matters. Some programs also move the count half a step toward the null value to make the curve fit better. This gives a slightly larger p-value.</p>
+
+<h2>Two sides when the null value is not 0.5</h2>
+<p>If $p_0$ is 0.25, the binomial distribution is lopsided, and "just as extreme on the other side" is not obvious. Some books double the smaller tail. Many programs add up every count that is no more likely than the one observed. The answers can differ, so name your method. For a one-sided test there is no such problem.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using $\hat{p}$ in the square root of a test.</b> Use $p_0$.</li>
+<li><b>Checking expected counts with the sample.</b> Use $np_0$ and $n(1 - p_0)$.</li>
+<li><b>Judging by <i>n</i> alone.</b> 200 trials are not many when the null value is 0.04.</li>
+<li><b>Counting trials that are not independent.</b> Ten turns by one crayfish are not ten crayfish.</li>
+<li><b>Reading a cause into the result.</b> The test only weighs chance.</li>
+</ul>

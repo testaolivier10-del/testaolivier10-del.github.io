@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "one-proportion-tests-s1": {
+   "kind": "quantitative",
+   "title": "Caterpillars and four leaves",
+   "text": "Each of 12 caterpillars is placed at the center of its own dish with leaves of four plants, one of them mint. If caterpillars have no preference, each picks mint with probability 0.25. In the study, 7 of the 12 pick mint. The researchers had asked whether caterpillars pick mint <i>more</i> often than by chance.",
+   "invented": true,
+   "table": {
+    "caption": "Binomial probabilities for n = 12 and p = 0.25 (invented data for practice)",
+    "cols": [
+     "Number that pick mint",
+     "Probability if the null hypothesis is true"
+    ],
+    "rows": [
+     [
+      "0 to 3",
+      "0.6488"
+     ],
+     [
+      "4",
+      "0.1936"
+     ],
+     [
+      "5",
+      "0.1032"
+     ],
+     [
+      "6",
+      "0.0401"
+     ],
+     [
+      "7",
+      "0.0115"
+     ],
+     [
+      "8",
+      "0.0024"
+     ],
+     [
+      "9 to 12",
+      "0.0004"
+     ]
+    ]
+   }
+  },
+  "one-proportion-tests-s2": {
+   "kind": "quantitative",
+   "title": "Text reminders for a second dose",
+   "text": "Across a country, 22% of adults who get the first dose of a two-dose vaccine miss the second. One clinic starts to send text reminders. In a random sample of 240 of its patients, 39 miss the second dose. The clinic asks whether its rate differs from 22%.",
+   "invented": true,
+   "table": {
+    "caption": "Missed second doses (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Null value",
+      "0.22"
+     ],
+     [
+      "Sample size",
+      "240"
+     ],
+     [
+      "Missed the second dose",
+      "39"
+     ],
+     [
+      "Sample proportion",
+      "0.1625"
+     ]
+    ]
+   }
+  },
+  "one-proportion-tests-s3": {
+   "kind": "quantitative",
+   "title": "Four plans for one-proportion tests",
+   "text": "Four students plan a test of one proportion. A common rule for the z-test asks for at least 10 expected successes and at least 10 expected failures, worked out with the null value.",
+   "invented": true,
+   "table": {
+    "caption": "Planned sample sizes (invented data for practice)",
+    "cols": [
+     "Student",
+     "Sample size",
+     "Null value"
+    ],
+    "rows": [
+     [
+      "Ana (ants)",
+      "8",
+      "0.50"
+     ],
+     [
+      "Ben (bees)",
+      "60",
+      "0.10"
+     ],
+     [
+      "Cy (clover)",
+      "200",
+      "0.04"
+     ],
+     [
+      "Dee (ducks)",
+      "90",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-one-proportion-tests-1",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the binomial test use as its null distribution?",
+   "options": [
+    "The normal distribution, centered at the sample proportion",
+    "The binomial distribution, with the null value as its probability",
+    "The binomial distribution, with the sample proportion as its probability",
+    "The Poisson distribution, with the sample size as its mean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fixed <i>n</i>, two outcomes, and the null value for the chance of success: that is a binomial distribution.",
+    "options": [
+     "No curve is needed, and the center comes from the null value.",
+     "Right: it gives exact chances for each count, if the null hypothesis is true.",
+     "A null distribution is built from the null value, not from the data.",
+     "That fits counts with no fixed number of trials."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-2",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the p-value of the binomial test. Give at least three decimal places.",
+   "stimulus": "one-proportion-tests-s1",
+   "why": {
+    "correct": "Add the chances of 7 or more: $0.0115 + 0.0024 + 0.0004 = 0.0143$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      12,
+      7,
+      12,
+      0.25
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        12,
+        7,
+        0.25
+       ]
+      },
+      "why": "That is the chance of exactly 7. Add the more extreme counts, 8 to 12."
+     },
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        12,
+        6,
+        12,
+        0.25
+       ]
+      },
+      "why": "That includes 6, which is less extreme than the result."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-3",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conclusion at α = 0.05?",
+   "stimulus": "one-proportion-tests-s1",
+   "options": [
+    "Caterpillars pick mint 7 times out of 12 in the long run",
+    "Caterpillars choose at random among the four leaves",
+    "Caterpillars seem to pick mint more often than by chance",
+    "Mint is healthier for caterpillars than the other three leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reject the null hypothesis, and say it in the words of the study.",
+    "options": [
+     "7 of 12 is the sample. The test does not give the exact true proportion.",
+     "The p-value is below 0.05, so the data do not fit random choice well.",
+     "Right: 0.014 is below 0.05, and the question asked about \"more often\".",
+     "The test is about choices, not about health."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-4",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many caterpillars would you expect to pick mint if the null hypothesis is true?",
+   "stimulus": "one-proportion-tests-s1",
+   "why": {
+    "correct": "$12 \\times 0.25 = 3$. This is far below 10, so a normal curve would be a poor stand-in. That is why the exact test is used here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the observed count. The expected count uses the null value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-5",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the smallest number of mint choices that would lead to rejecting the null hypothesis in this one-sided test at α = 0.05?",
+   "stimulus": "one-proportion-tests-s1",
+   "why": {
+    "correct": "For 6 or more the chance is $0.0401 + 0.0115 + 0.0024 + 0.0004 = 0.0544$, which is above 0.05. For 7 or more it is 0.0143. So 7 is the first count that rejects."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "6 or more has a chance of 0.0544, just above 0.05."
+     },
+     {
+      "value": 8,
+      "why": "8 or more would reject, but so does 7 or more, with 0.0143."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-6",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the test statistic <i>z</i>. Then give its value.",
+   "stimulus": "one-proportion-tests-s2",
+   "why": {
+    "correct": "The null standard error is $\\sqrt{\\frac{0.22 \\times 0.78}{240}} = 0.0267$, so $z = \\frac{0.1625 - 0.22}{0.0267} = -2.15$."
+   },
+   "setup": {
+    "answer": "(39/240 - 0.22) / sqrt(0.22 * 0.78 / 240)",
+    "mistakes": [
+     {
+      "expr": "(39/240 - 0.22) / sqrt(0.1625 * 0.8375 / 240)",
+      "why": "A test uses the null value, 0.22, inside the square root. The sample proportion goes there for a confidence interval."
+     },
+     {
+      "expr": "(0.22 - 39/240) / sqrt(0.22 * 0.78 / 240)",
+      "why": "The order is sample minus null value. The clinic is below 22%, so <i>z</i> is negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "z1prop",
+      "args": [
+       0.1625,
+       0.22,
+       240
+      ],
+      "pick": "z"
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-7",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the two-sided p-value?",
+   "stimulus": "one-proportion-tests-s2",
+   "why": {
+    "correct": "The area below −2.15 is 0.0158. Two tails: 0.032."
+   },
+   "numeric": {
+    "from": {
+     "fn": "z1prop",
+     "args": [
+      0.1625,
+      0.22,
+      240
+     ],
+     "pick": "p.two"
+    },
+    "prob": true,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "z1prop",
+       "args": [
+        0.1625,
+        0.22,
+        240
+       ],
+       "pick": "p.less"
+      },
+      "why": "That is one tail. \"Differs\" counts both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-8",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion is best at α = 0.05?",
+   "stimulus": "one-proportion-tests-s2",
+   "options": [
+    "The true share of this clinic's patients who miss the second dose seems to be below 22%",
+    "Exactly 16.25% of the patients of this clinic will miss their second dose of the vaccine",
+    "There is a 3.2% chance that the clinic has the same rate as the rest of the country",
+    "The rate at this clinic is equal to the national rate, since the p-value is so small"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "State the parameter, the direction and the comparison value.",
+    "options": [
+     "Right: 0.032 is below 0.05, and the sample lies below the null value.",
+     "That is the sample proportion. The true value is uncertain.",
+     "The p-value is worked out as if the rates were the same. It is not the chance of that.",
+     "A small p-value speaks against equality."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-9",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Can the clinic say that the text reminders caused the lower rate?",
+   "stimulus": "one-proportion-tests-s2",
+   "options": [
+    "Yes, because the p-value is below 0.05",
+    "Yes, because the patients were chosen at random",
+    "No, because 240 patients are too few for any test",
+    "No, because its patients may differ in other ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test handles chance. The design handles cause.",
+    "options": [
+     "The p-value deals with chance. It does not deal with other explanations.",
+     "Random sampling lets the clinic generalize to its patients. It does not show a cause.",
+     "The sample is large enough for this test.",
+     "Right: no one was assigned at random to get reminders, so other differences remain possible."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-10",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many successes should Cy expect if the null hypothesis is true?",
+   "stimulus": "one-proportion-tests-s3",
+   "why": {
+    "correct": "$200 \\times 0.04 = 8$. Even 200 plants give few successes when the proportion is this small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.96
+       ]
+      },
+      "why": "That is the expected number of failures."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-11",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By the rule of 10, who can use the z-test?",
+   "stimulus": "one-proportion-tests-s3",
+   "options": [
+    "Ana, with 8 ants",
+    "Ben, with 60 bees",
+    "Cy, with 200 clover plants",
+    "Dee, with 90 ducks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check both counts with the null value. Sample size alone does not decide.",
+    "options": [
+     "Ana expects 4 of each, too few.",
+     "Ben expects 6 successes, too few.",
+     "Cy expects 8 successes, too few.",
+     "Right: 27 expected successes and 63 expected failures."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-12",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some classes ask for expected counts of at least 5 in place of 10. Whose plan passes the rule of 5 but not the rule of 10? Select all that apply.",
+   "stimulus": "one-proportion-tests-s3",
+   "options": [
+    "Ana",
+    "Ben",
+    "Cy",
+    "Dee"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Use the rule of your class. When a plan is near the line, the binomial test is a safe choice.",
+    "options": [
+     "Ana expects 4 and 4, so this plan fails both rules.",
+     "Right: 6 successes and 54 failures.",
+     "Right: 8 successes and 192 failures.",
+     "27 and 63 pass both rules."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-13",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A harmless color pattern is seen in 10% of a species of fish. In a small pond, 4 of 8 fish have it. Find the one-sided p-value (\"more common in this pond\") with the binomial test. Give at least three decimal places.",
+   "why": {
+    "correct": "$P(X \\ge 4)$ for $n = 8$ and $p = 0.1$ is $0.0046 + 0.0004 = 0.0050$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      8,
+      4,
+      8,
+      0.1
+     ]
+    },
+    "prob": true,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        8,
+        4,
+        0.1
+       ]
+      },
+      "why": "That is the chance of exactly 4. Add the chances of 5 to 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-14",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the z-test for a proportion use the null value inside the square root?",
+   "options": [
+    "The sample proportion is not known until the test is finished",
+    "The null value makes the standard error as large as it can be",
+    "A p-value is worked out as if the null hypothesis were true",
+    "The null value is closer to the truth than the sample is"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a test there is a claimed value to use. A confidence interval has none, so it uses the sample proportion.",
+    "options": [
+     "It is known as soon as the data are in.",
+     "The largest standard error comes from 0.5, whatever the null value is.",
+     "Right: if the null value is the true one, it also sets the spread.",
+     "Nobody knows that. It is taken as true for the sake of the calculation."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-15",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two programs run a two-sided binomial test on the same data, 7 of 12 with a null value of 0.25. One prints p = 0.014 and the other p = 0.029. What is the likely reason?",
+   "options": [
+    "They define \"as extreme\" on the other side in different ways",
+    "One of the two programs has mixed up successes and failures",
+    "One of the programs drew a new random sample before the test",
+    "One of the programs used the sample proportion as the null value"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the null value is not 0.5, the binomial distribution is lopsided and \"both sides\" can be counted in two ways. Say which program you used.",
+    "options": [
+     "Right: one doubles the tail. The other adds the counts that are no more likely than 7, and here the lower side has none.",
+     "Swapping them, with a null value of 0.75, gives the same p-values.",
+     "A program works with the data that it is given.",
+     "Then the p-value would be close to 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-16",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sample proportion gives <i>z</i> = 1.3. A second study is 4 times as large and finds the same sample proportion. What is its <i>z</i>?",
+   "why": {
+    "correct": "The null standard error is divided by $\\sqrt{4} = 2$, so <i>z</i> doubles: 2.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.3,
+        4
+       ]
+      },
+      "why": "The standard error shrinks with the square root of the sample size, so multiply by 2."
+     },
+     {
+      "value": 1.3,
+      "why": "The distance is the same, but the standard error is now half as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-one-proportion-tests-17",
+   "unit": "hypothesis-tests",
+   "topic": "one-proportion-tests",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would make a binomial test unsuitable? Select all that apply.",
+   "options": [
+    "Counting 30 seedlings from 3 pots, where pot mates tend to share the same fate",
+    "Having just 9 animals in the study",
+    "A null value of 0.02 and not 0.5",
+    "A sample proportion of 0"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The binomial test needs a fixed number of independent trials with two outcomes and one probability. It does not need a large sample.",
+    "options": [
+     "Right: seedlings in one pot are not independent, so there are fewer real trials than 30.",
+     "The test is exact, so it works for small samples.",
+     "Any null value between 0 and 1 will do.",
+     "That is a possible result like any other."
+    ]
+   }
+  }
+ ]
+}

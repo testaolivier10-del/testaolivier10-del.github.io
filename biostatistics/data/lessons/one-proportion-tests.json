@@ -1,0 +1,71 @@
+{
+ "topic": "one-proportion-tests",
+ "hook": "Nationwide, 10% of patients come back to the hospital within a month of a hip operation. At one hospital it was 37 of 250. Is that hospital doing worse, or did it have a run of bad luck?",
+ "prereq": [
+  {
+   "q": "How does a binomial distribution get its probabilities?",
+   "options": [
+    "From n and the chance of success",
+    "From the mean and the standard deviation",
+    "From the sample proportion alone"
+   ],
+   "correct": 0,
+   "why": "A fixed number of trials and one probability are all it needs.",
+   "review": "binomial-probabilities"
+  },
+  {
+   "q": "What do you divide by to get a z test statistic?",
+   "options": [
+    "The standard error",
+    "The sample size",
+    "The p-value"
+   ],
+   "correct": 0,
+   "why": "It says how many standard errors the data lie from the null value.",
+   "review": "significance-critical-values"
+  }
+ ],
+ "figure": {
+  "figure": "one-proportion-exact-normal",
+  "caption": "With 14 trials the curve is a rough fit, and the two methods land on different sides of 0.05."
+ },
+ "chain": [
+  {
+   "cause": "The null value gives the chance of success in each trial",
+   "effect": "the count follows a known binomial distribution"
+  },
+  {
+   "cause": "You add up the counts at least as extreme as yours",
+   "effect": "you have the exact p-value of the binomial test"
+  },
+  {
+   "cause": "The sample is large",
+   "effect": "the binomial distribution looks normal, and a z-test gives nearly the same answer"
+  },
+  {
+   "cause": "The expected counts are small",
+   "effect": "the curve fits badly, so stay with the exact test"
+  }
+ ],
+ "ideas": [
+  "Binomial test: exact, any sample size.",
+  "z-test: $z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$, with the null value in the square root.",
+  "Use the z-test when $np_0$ and $n(1 - p_0)$ are both at least 10. Some classes use 5.",
+  "Both need independent trials."
+ ],
+ "misconception": {
+  "wrong": "The sample has 200 plants, so the z-test is safe.",
+  "right": "With a null value of 0.04, 200 plants give 8 expected successes. Check the expected counts, not just the sample size."
+ },
+ "check": [
+  "bst-one-proportion-tests-1",
+  "bst-one-proportion-tests-2",
+  "bst-one-proportion-tests-3",
+  "bst-one-proportion-tests-4",
+  "bst-one-proportion-tests-6",
+  "bst-one-proportion-tests-7",
+  "bst-one-proportion-tests-11",
+  "bst-one-proportion-tests-15"
+ ],
+ "summary": "To test one proportion, compare the sample with a null value. The binomial test adds up exact probabilities and works for any sample size. The z-test counts standard errors, uses the null value in the standard error, and needs enough expected successes and failures. Neither can show what caused a difference."
+}

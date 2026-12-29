@@ -1,0 +1,204 @@
+{
+ "id": "frq-one-proportion-tests-park-ticks",
+ "type": "problem",
+ "points": 10,
+ "title": "Ticks in a fenced park",
+ "units": [
+  "hypothesis-tests"
+ ],
+ "topics": [
+  "one-proportion-tests",
+  "null-alternative",
+  "significance-critical-values"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A tick survey",
+  "invented": true,
+  "text": "In the forests of one region, 35% of adult ticks carry a certain bacterium. Two years ago a park in the region was fenced to keep deer out. Biologists now collect a random sample of 260 adult ticks in the park and test each one. They ask whether the share of carriers in the park differs from 35%. They chose α = 0.05.",
+  "table": {
+   "caption": "Tick survey (invented data for practice)",
+   "cols": [
+    "Result",
+    "Ticks"
+   ],
+   "rows": [
+    [
+     "Carry the bacterium",
+     "75"
+    ],
+    [
+     "Do not carry it",
+     "185"
+    ],
+    [
+     "Total",
+     "260"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Define the parameter in words and write the two hypotheses.",
+   "rubric": [
+    {
+     "point": "The parameter is the proportion of all adult ticks in the park that carry the bacterium.",
+     "accept": [
+      "the true share of carriers in the park"
+     ]
+    },
+    {
+     "point": "$H_0: p = 0.35$ and $H_A: p \\ne 0.35$.",
+     "accept": [
+      "the same in words"
+     ]
+    }
+   ],
+   "sample": "Let <i>p</i> be the proportion of all adult ticks in the park that carry the bacterium. $H_0: p = 0.35$ and $H_A: p \\ne 0.35$. The question says \"differs\", so the test is two-sided."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Check the conditions for a z-test for a proportion.",
+   "rubric": [
+    {
+     "point": "The ticks are a random sample, so they can be treated as independent.",
+     "accept": [
+      "a random sample of ticks"
+     ]
+    },
+    {
+     "point": "Expected counts are 260(0.35) = 91 and 260(0.65) = 169, both at least 10.",
+     "accept": [
+      "both at least 5"
+     ]
+    }
+   ],
+   "sample": "The ticks were sampled at random, so it is reasonable to treat them as independent. With the null value, we expect 260 × 0.35 = 91 carriers and 260 × 0.65 = 169 others. Both are at least 10, so the normal curve fits well enough."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the test statistic and the p-value.",
+   "rubric": [
+    {
+     "point": "The null standard error is $\\sqrt{\\frac{0.35 \\times 0.65}{260}} = 0.0296$.",
+     "accept": [
+      "0.03, with the null value in the square root"
+     ]
+    },
+    {
+     "point": "<i>z</i> is about −2.08.",
+     "accept": [
+      "2.08 with a note that the sample is lower"
+     ]
+    },
+    {
+     "point": "The two-sided p-value is about 0.038.",
+     "accept": [
+      "0.037 to 0.039"
+     ]
+    }
+   ],
+   "sample": "$\\hat{p} = \\frac{75}{260} = 0.288$. The null standard error is $\\sqrt{\\frac{0.35 \\times 0.65}{260}} = 0.0296$, so $z = \\frac{0.288 - 0.35}{0.0296} = -2.08$. The area below −2.08 is 0.0188, and two tails give 0.038.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "z1prop",
+      "args": [
+       0.28846153846153844,
+       0.35,
+       260
+      ],
+      "pick": "z"
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           0.28846153846153844,
+           0.35
+          ]
+         },
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               0.28846153846153844,
+               0.7115384615384616
+              ]
+             },
+             260
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That puts the sample proportion in the square root. A test uses the null value, 0.35."
+      },
+      {
+       "from": {
+        "fn": "z1prop",
+        "args": [
+         0.28846153846153844,
+         0.35,
+         65
+        ],
+        "pick": "z"
+       },
+       "why": "The standard error is too large by a factor of 2. Check that you divided by 260 inside the square root."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "State the conclusion in context. Then name one thing that this result does not show.",
+   "rubric": [
+    {
+     "point": "0.038 is below 0.05, so reject the null hypothesis.",
+     "accept": [
+      "reject at the 0.05 level"
+     ]
+    },
+    {
+     "point": "There is evidence that the true share of carriers in the park is below 35%.",
+     "accept": [
+      "the park has a lower share than the region"
+     ]
+    },
+    {
+     "point": "It does not show that the fence caused the difference (or how large the true difference is, or that the chance of the null hypothesis is 3.8%).",
+     "accept": [
+      "the park may have been different before the fence",
+      "no random assignment"
+     ]
+    }
+   ],
+   "sample": "Since 0.038 is below 0.05, reject the null hypothesis. There is evidence that the true share of adult ticks in the park that carry the bacterium is below the regional 35%. This does not show that the fence is the reason. One park was studied, it was not picked at random to be fenced, and it may have had fewer carriers all along."
+  }
+ ]
+}
