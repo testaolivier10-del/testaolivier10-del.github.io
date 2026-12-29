@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "tonicity-fluid-shifts-s1": {
+   "kind": "quantitative",
+   "title": "Red cells in four solutions",
+   "text": "Red cells, which hold about 290 mOsm/L of trapped solute, are put into large volumes of four solutions. Their volume is followed as a percent of the start. Urea enters red cells quickly.",
+   "invented": true,
+   "table": {
+    "caption": "Red cells in four solutions (invented data for practice)",
+    "cols": [
+     "Solution",
+     "Osmolarity (mOsm/L)",
+     "Volume at 1 second",
+     "Volume at 5 minutes"
+    ],
+    "rows": [
+     [
+      "P: 145 mM NaCl",
+      "290",
+      "100",
+      "100"
+     ],
+     [
+      "Q: 290 mM urea",
+      "290",
+      "115",
+      "cells have burst"
+     ],
+     [
+      "R: 145 mM NaCl and 200 mM urea",
+      "490",
+      "80",
+      "100"
+     ],
+     [
+      "S: 220 mM NaCl",
+      "440",
+      "75",
+      "75"
+     ]
+    ]
+   }
+  },
+  "tonicity-fluid-shifts-s2": {
+   "kind": "quantitative",
+   "title": "Three events in one adult",
+   "text": "Wren has 14 L of fluid outside cells and 28 L inside, all at 290 mOsm/L. Take each event alone, starting from this state, before the kidneys respond. Salt stays outside cells.",
+   "invented": true,
+   "table": {
+    "caption": "Three events in one adult (invented data for practice)",
+    "cols": [
+     "Event",
+     "Water",
+     "Salt"
+    ],
+    "rows": [
+     [
+      "Drinks plain water",
+      "+2.0 L",
+      "0"
+     ],
+     [
+      "Eats salty food without a drink",
+      "0",
+      "+420 mOsm"
+     ],
+     [
+      "Loses diarrhea fluid",
+      "−2.0 L",
+      "−580 mOsm"
+     ]
+    ]
+   }
+  },
+  "tonicity-fluid-shifts-s3": {
+   "kind": "quantitative",
+   "title": "Name the shift",
+   "text": "Three invented patients are compared with their own usual values. Arrows give the change in each volume and in osmolarity.",
+   "invented": true,
+   "table": {
+    "caption": "Name the shift (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Fluid outside cells",
+     "Fluid inside cells",
+     "Osmolarity"
+    ],
+    "rows": [
+     [
+      "Aurelio",
+      "lower",
+      "lower",
+      "higher"
+     ],
+     [
+      "Bettina",
+      "higher",
+      "higher",
+      "lower"
+     ],
+     [
+      "Casimir",
+      "higher",
+      "lower",
+      "higher"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-tonicity-fluid-shifts-1",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "P and Q have the same osmolarity. Why do cells burst in Q?",
+   "stimulus": "tonicity-fluid-shifts-s1",
+   "options": [
+    "Urea is a poison that dissolves the lipid of the membrane",
+    "Urea draws water out of the cells until they are torn",
+    "Urea enters the cells, and water follows it in",
+    "Urea has a higher osmolarity than it seems to have"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Q is isosmotic, meaning equal in osmolarity, and yet hypotonic. Only trapped solutes hold water in the end.",
+    "options": [
+     "Cells in R meet urea too, and they come through unharmed.",
+     "The cells swell in Q. They do not shrink.",
+     "Right: soon nothing outside holds water back, while the cell keeps its trapped solutes.",
+     "Both solutions are 290 mOsm/L."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-2",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells in R shrink at first and then recover. What explains the recovery?",
+   "stimulus": "tonicity-fluid-shifts-s1",
+   "options": [
+    "Urea crosses and evens out, which leaves NaCl to set the volume",
+    "Urea is pumped out again, which gives the cells back their water",
+    "NaCl leaks in and evens out, which leaves urea to set the volume",
+    "The cells make new solutes, which pull the lost water back inside"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At first the urea outside pulls water. Once it is equal on both sides, its pull is gone.",
+    "options": [
+     "Right: 145 mM NaCl matches the cell, so the volume returns to 100%.",
+     "Urea crosses passively and evens out. No pump is needed.",
+     "NaCl is the solute that stays outside.",
+     "Five minutes is too short, and there is a simpler cause."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-3",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solution is hypertonic?",
+   "stimulus": "tonicity-fluid-shifts-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Judge tonicity by the final volume, not by the osmolarity on the label.",
+    "options": [
+     "Cells keep their volume, so P is isotonic.",
+     "Cells swell and burst, so Q is hypotonic.",
+     "It is hyperosmotic, but in the end cells keep their volume. It is isotonic.",
+     "Right: the cells shrink and stay shrunken."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-4",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take solution T, with 100 mM NaCl and 150 mM urea. Counting only the effective osmoles, what is its osmolarity in mOsm/L?",
+   "stimulus": "tonicity-fluid-shifts-s1",
+   "why": {
+    "correct": "Only NaCl stays outside: 100 × 2 = 200 mOsm/L. That is below 290, so T is hypotonic, though its full osmolarity is 350."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/L",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 350,
+      "why": "That is the full osmolarity. Urea crosses, so leave it out."
+     },
+     {
+      "value": 100,
+      "why": "NaCl gives two particles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-5",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the new osmolarity of the body fluids after the plain water. Then give the number, in mOsm/L.",
+   "stimulus": "tonicity-fluid-shifts-s2",
+   "why": {
+    "correct": "The solutes have not changed: 42 × 290 = 12,180 mOsm. They are now in 44 L: 277 mOsm/L."
+   },
+   "setup": {
+    "answer": "42 * 290 / (42 + 2)",
+    "mistakes": [
+     {
+      "expr": "14 * 290 / (14 + 2)",
+      "why": "Water does not stay outside cells. It spreads through all the body water."
+     },
+     {
+      "expr": "42 * 290 / 2",
+      "why": "Divide by all the water there is now, not by the water added."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         42,
+         290
+        ]
+       },
+       44
+      ]
+     },
+     "prob": false,
+     "unit": "mOsm/L",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-6",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the plain water, what is the volume inside cells, in liters?",
+   "stimulus": "tonicity-fluid-shifts-s2",
+   "why": {
+    "correct": "Cells still hold 28 × 290 = 8120 mOsm. At 277 mOsm/L that takes 8120 ÷ 276.8 = 29.3 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        290
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          42,
+          290
+         ]
+        },
+        44
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Not all the water enters cells. Two thirds of it does."
+     },
+     {
+      "value": 28,
+      "why": "Osmolarity outside has dropped, so water moves into cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-7",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the salty food, what is the volume outside cells, in liters?",
+   "stimulus": "tonicity-fluid-shifts-s2",
+   "why": {
+    "correct": "New osmolarity: (12,180 + 420) ÷ 42 = 300 mOsm/L. Cells: 8120 ÷ 300 = 27.07 L. Outside: 42 − 27.07 = 14.9 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      42,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          290
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              42,
+              290
+             ]
+            },
+            420
+           ]
+          },
+          42
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Salt outside cells draws water out of them, so this volume grows."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          290
+         ]
+        },
+        300
+       ]
+      },
+      "why": "That is the volume inside cells. Take it away from 42 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-8",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the diarrhea do to the cells of the body at first?",
+   "stimulus": "tonicity-fluid-shifts-s2",
+   "options": [
+    "They shrink, because 2 L of water has gone from the body",
+    "Their volume holds, because the fluid lost was isotonic",
+    "They swell, because the lost salt leaves the outside dilute",
+    "They swell, because water moves in to escape the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All of the loss falls on the fluid outside cells, which drops from 14 to 12 L. That includes the plasma.",
+    "options": [
+     "The loss came from outside the cells and took its salt along.",
+     "Right: 580 mOsm in 2 L is 290 mOsm/L, so osmolarity does not change.",
+     "Salt and water left in the usual proportion.",
+     "Water moves only if there is an osmotic difference."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-9",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which event would lower the volume of blood plasma the most?",
+   "stimulus": "tonicity-fluid-shifts-s2",
+   "options": [
+    "Drinking plain water",
+    "Eating salty food",
+    "Losing diarrhea fluid",
+    "The three have equal effects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An isotonic loss is not shared with the cells, so plasma takes the full force.",
+    "options": [
+     "This raises the volume outside cells a little.",
+     "Water comes out of cells, so the volume outside them rises.",
+     "Right: the whole 2 L comes from the 14 L outside cells.",
+     "Two of them raise it."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-10",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could explain Aurelio's pattern?",
+   "stimulus": "tonicity-fluid-shifts-s3",
+   "options": [
+    "Heavy sweating with nothing to drink",
+    "Vomiting and then drinking plain water",
+    "A large infusion of 0.9% saline",
+    "A salty meal without any water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Osmolarity up means that water was lost in excess of salt. Cells then give up water as well.",
+    "options": [
+     "Right: sweat has more water than salt for its volume, so both spaces shrink and what is left is concentrated.",
+     "That would lower the osmolarity.",
+     "That would expand the fluid outside cells.",
+     "That would expand the fluid outside cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-11",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could explain Casimir's pattern?",
+   "stimulus": "tonicity-fluid-shifts-s3",
+   "options": [
+    "Bleeding after an injury",
+    "Drinking a lot of pure water",
+    "Sweating through a long hike",
+    "An infusion of 3% saline"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One space grew and the other shrank, with a higher osmolarity. Solute was added outside.",
+    "options": [
+     "Volume outside cells would fall and osmolarity would hold.",
+     "Osmolarity would fall and cells would swell.",
+     "Volume outside cells would fall.",
+     "Right: salt stays outside and pulls water out of the cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-12",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bettina's osmolarity fell within a few hours. Why are doctors most concerned about the brain?",
+   "stimulus": "tonicity-fluid-shifts-s3",
+   "options": [
+    "The brain has no aquaporins, so water collects outside the cells",
+    "Its cells swell, and the skull leaves no room to expand",
+    "Its cells shrink, and that pulls on the small blood vessels",
+    "The brain uses more ATP than usual, since water has to be pumped"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Given a day or two, brain cells lose some solute and shrink back. That is why speed matters, in the change and in its correction.",
+    "options": [
+     "Water moves readily into brain cells.",
+     "Right: pressure inside the skull rises.",
+     "Shrinking happens when osmolarity rises quickly.",
+     "Water is not pumped."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-13",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell holds 80 fL of water with trapped solute at 300 mOsm/L. It is moved to a large volume of 200 mOsm/L NaCl. What is its water volume once water has settled, in fL?",
+   "why": {
+    "correct": "The solute stays: 80 × 300 = V × 200. V = 120 fL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        300
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "fL",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          200
+         ]
+        },
+        300
+       ]
+      },
+      "why": "The outside is more dilute, so the cell gains water. Check the direction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-14",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"hypotonic\" say about a solution?",
+   "options": [
+    "It has a lower osmolarity than body fluid",
+    "It has less water in it than a cell has",
+    "Cells that are placed in it swell",
+    "Cells that are placed in it shrink"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Osmolarity describes the solution. Tonicity describes the effect on a cell.",
+    "options": [
+     "That is hypo-osmotic. The two words often agree, but not in every case.",
+     "It has more free water.",
+     "Right: tonicity is defined by what happens to cell volume.",
+     "That is hypertonic."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-15",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bag of 5% glucose (278 mOsm/L) is infused slowly into a healthy person. Which statements are right? Select all that apply.",
+   "options": [
+    "It is close to isosmotic in the bag",
+    "It keeps its water outside the cells",
+    "It acts like plain water once the glucose is used",
+    "It bursts red cells as it enters the vein"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This is a way to give plain water without bursting cells at the needle.",
+    "options": [
+     "Right: 278 is near the 290 of plasma.",
+     "Without its glucose, the water spreads into cells too.",
+     "Right: cells take up the glucose, and the water is left behind.",
+     "At first the glucose is outside the cells and holds the water."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-16",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these solutes acts as an effective osmole outside most cells? Select all that apply.",
+   "options": [
+    "Urea",
+    "Ethanol",
+    "Oxygen",
+    "Na<sup>+</sup>"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The pump makes Na<sup>+</sup> act as if it could not cross.",
+    "options": [
+     "It crosses most cell membranes and evens out.",
+     "It crosses lipid quickly.",
+     "It crosses lipid quickly, and there is little of it.",
+     "Right: it leaks in slowly and is pumped back out, so in effect it stays outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-tonicity-fluid-shifts-17",
+   "unit": "membrane-transport",
+   "topic": "tonicity-fluid-shifts",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone receives 1.5 L of 0.9% saline into a vein. Complete the prediction, before the kidneys act.",
+   "why": {
+    "correct": "An isotonic fluid stays in the space it was added to."
+   },
+   "specific": {
+    "frame": "The volume outside cells rises by ___. The volume inside cells ___. The osmolarity of the body fluids ___.",
+    "slots": {
+     "a": {
+      "label": "Outside",
+      "options": [
+       "about 1.5 L",
+       "about 0.5 L",
+       "about 1.0 L"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would fit plain water, which spreads through both spaces.",
+       "2": "Nothing moves into the cells, so none of it is lost from this space."
+      }
+     },
+     "b": {
+      "label": "Inside",
+      "options": [
+       "does not change",
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The osmolarity outside has not changed, so water does not enter.",
+       "2": "The osmolarity outside has not changed, so water does not leave."
+      }
+     },
+     "c": {
+      "label": "Osmolarity",
+      "options": [
+       "stays about the same",
+       "rises clearly",
+       "falls clearly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.9% saline is close to body fluid.",
+       "2": "0.9% saline is close to body fluid."
+      }
+     }
+    },
+    "model": "The volume outside cells rises by about 1.5 L. The volume inside cells does not change. The osmolarity stays about the same."
+   }
+  }
+ ]
+}

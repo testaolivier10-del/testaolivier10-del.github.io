@@ -1,0 +1,72 @@
+{
+ "topic": "tonicity-fluid-shifts",
+ "hook": "Two bags of fluid hang side by side in a hospital. Both have about the same osmolarity as blood. One stays in the space around the cells, and most of the other ends up inside them. The label does not tell you which. The cells do.",
+ "prereq": [
+  {
+   "q": "What is the osmolarity of 145 mM NaCl?",
+   "options": [
+    "290 mOsm/L",
+    "145 mOsm/L",
+    "435 mOsm/L"
+   ],
+   "correct": 0,
+   "why": "Each NaCl splits into two ions.",
+   "review": "osmosis-osmolarity"
+  },
+  {
+   "q": "How much of the body's water is inside cells?",
+   "options": [
+    "About two thirds",
+    "About one third",
+    "About one tenth"
+   ],
+   "correct": 0,
+   "why": "About 28 of 42 L in a 70 kg man.",
+   "review": "body-fluid-compartments"
+  }
+ ],
+ "figure": {
+  "figure": "tonicity-fluid-shifts-shifts",
+  "caption": "Boxes show volume and osmolarity after each event. The dashed line is the starting point."
+ },
+ "chain": [
+  {
+   "cause": "Something changes outside cells",
+   "effect": "the effective osmolarity outside goes up, down or stays the same"
+  },
+  {
+   "cause": "Water crosses toward more trapped solute",
+   "effect": "cells shrink or swell"
+  },
+  {
+   "cause": "Osmolarity becomes equal again",
+   "effect": "inside and outside match at a new value"
+  },
+  {
+   "cause": "Solute inside cells stays put",
+   "effect": "its amount divided by the new osmolarity gives the cell volume"
+  }
+ ],
+ "ideas": [
+  "<b>Osmolarity</b> counts all solutes. <b>Tonicity</b> counts only those that stay outside cells.",
+  "Isotonic: volume holds. Hypotonic: cells swell. Hypertonic: cells shrink.",
+  "A solution of urea alone is hypotonic, whatever its osmolarity.",
+  "Fluid shifts: add up total solute and total water, divide, then find the cell volume from its fixed solute.",
+  "Isotonic gains and losses stay outside cells. Plain water spreads through both spaces."
+ ],
+ "misconception": {
+  "wrong": "A solution with the same osmolarity as a cell is isotonic.",
+  "right": "Only if its solutes stay outside. 290 mM urea matches the osmolarity of a cell and still bursts it."
+ },
+ "check": [
+  "hph-tonicity-fluid-shifts-1",
+  "hph-tonicity-fluid-shifts-2",
+  "hph-tonicity-fluid-shifts-3",
+  "hph-tonicity-fluid-shifts-5",
+  "hph-tonicity-fluid-shifts-6",
+  "hph-tonicity-fluid-shifts-7",
+  "hph-tonicity-fluid-shifts-8",
+  "hph-tonicity-fluid-shifts-13"
+ ],
+ "summary": "Tonicity is about cell volume, and only solutes that stay outside set it. To predict a fluid shift, find the new osmolarity from total solute and total water, then divide the solute in cells by it. Water spreads through both spaces, while isotonic fluid stays outside cells."
+}
