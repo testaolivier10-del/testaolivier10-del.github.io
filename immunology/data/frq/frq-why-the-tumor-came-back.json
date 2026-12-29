@@ -1,0 +1,166 @@
+{
+ "id": "frq-why-the-tumor-came-back",
+ "type": "problem",
+ "points": 9,
+ "title": "Why the tumor came back",
+ "units": [
+  "tumor-immunotherapy"
+ ],
+ "topics": [
+  "tumor-antigens-surveillance",
+  "tumor-immune-evasion",
+  "checkpoint-inhibitors"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One patient, three biopsies",
+  "invented": true,
+  "text": "A woman has a tumor of the lining of the bladder. A piece is taken before treatment. She gets an antibody that blocks PD-1, and the tumor shrinks for 14 months. Then it grows again, and a second piece is taken. A third piece is taken from a new lump that appeared in the liver three months after that. The laboratory counts CD8 T cells per square millimeter, measures MHC class I and PD-L1 on the tumor cells, and tests whether interferon gamma raises class I in a dish.",
+  "table": {
+   "caption": "Three biopsies from one patient (invented data for practice)",
+   "cols": [
+    "Biopsy",
+    "CD8 T cells per mm²",
+    "MHC class I on tumor cells",
+    "PD-L1 on tumor cells",
+    "Class I rises with interferon gamma",
+    "Mutations per million bases"
+   ],
+   "rows": [
+    [
+     "before treatment",
+     "620",
+     "present",
+     "high",
+     "yes",
+     "21"
+    ],
+    [
+     "bladder, 14 months later",
+     "580",
+     "present",
+     "high",
+     "no",
+     "20"
+    ],
+    [
+     "liver lump, 17 months later",
+     "30",
+     "absent",
+     "none",
+     "no",
+     "19"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Before treatment, two signs made a response to a PD-1 blocker likely. Name them and say why each matters.",
+   "rubric": [
+    {
+     "point": "Many CD8 T cells inside the tumor: the drug sets free T cells that are already there.",
+     "accept": [
+      "620 per mm², a hot tumor"
+     ]
+    },
+    {
+     "point": "PD-L1 high on the tumor cells (and 21 mutations per million bases, a fair number of possible neoantigens).",
+     "accept": [
+      "PD-L1 present, so there is a brake to block"
+     ]
+    }
+   ],
+   "sample": "The tumor was hot: 620 CD8 T cells per mm² were sitting among the tumor cells, and a PD-1 blocker works by freeing T cells that are already there. PD-L1 was high, so a brake was being pressed, and 21 mutations per million bases give a fair chance of neoantigens."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "In the second biopsy, class I no longer rises with interferon gamma, although T cells and class I are still present. Name a likely genetic change and trace what it does.",
+   "rubric": [
+    {
+     "point": "A broken JAK1 or JAK2 in the tumor cells, so the interferon gamma receptor cannot signal.",
+     "accept": [
+      "loss of JAK1/JAK2 or of the receptor pathway"
+     ]
+    },
+    {
+     "point": "Without that signal, STAT1 is not activated, class I is not raised and growth is not slowed, so the T cells see less and do less.",
+     "accept": [
+      "no STAT1 signal, so no rise of class I"
+     ]
+    }
+   ],
+   "sample": "The tumor cells have probably lost JAK1 or JAK2. Interferon gamma then binds its receptor but no phosphate is added to STAT1, so the genes that raise MHC class I and slow growth stay off. The T cells are still there and still see some peptides, but the tumor no longer answers the main cytokine they use."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "The liver lump has no MHC class I. Explain in one or two sentences why a second course of the PD-1 blocker is unlikely to help it.",
+   "rubric": [
+    {
+     "point": "Without class I, CD8 T cells have no peptide to read, so taking a brake off cells that cannot see the target changes nothing.",
+     "accept": [
+      "no class I, no target for CD8 T cells"
+     ]
+    }
+   ],
+   "sample": "Blocking PD-1 only frees T cells that can recognize the tumor. Without MHC class I there is no peptide on the surface, so the freed CD8 T cells have nothing to read."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Which killer cells could still attack the liver lump, and what tells them to?",
+   "rubric": [
+    {
+     "point": "NK cells: missing class I takes away the inhibitory signal, and stress ligands such as MICA give an activating one.",
+     "accept": [
+      "NK cells, missing self"
+     ]
+    }
+   ],
+   "sample": "NK cells. The loss of class I removes the brake through KIR and NKG2A, and stress ligands such as MICA on the tumor press NKG2D."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The three biopsies come from one person over 17 months. Use them to describe what immunoediting means, and say which phase the liver lump represents.",
+   "rubric": [
+    {
+     "point": "Tumor cells vary; treatment and T cells kill the ones that can be seen, and the variants that cannot be seen are left and grow out.",
+     "accept": [
+      "selection by the immune system, not a plan by the tumor"
+     ]
+    },
+    {
+     "point": "The liver lump is escape.",
+     "accept": [
+      "escape phase"
+     ]
+    }
+   ],
+   "sample": "The tumor cells were not all alike. T cells, set free by the drug, killed the cells they could see, and cells that happened to have lost the interferon gamma route or class I were left behind and multiplied. That is immunoediting: protection and selection at once. The liver lump, with no class I and almost no T cells, is the escape phase."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Name one treatment in this chapter that could still reach a tumor cell with no MHC class I, and say in one sentence why it works there.",
+   "rubric": [
+    {
+     "point": "A CAR T cell, a bispecific antibody with a CD3 arm, or an antibody that flags the cell for NK cells or macrophages: each binds a protein on the surface and does not need MHC.",
+     "accept": [
+      "any one of these, with the reason that it binds a surface protein"
+     ]
+    }
+   ],
+   "sample": "A bispecific antibody with one arm on a surface protein of the tumor and one on CD3. It binds a whole protein on the outside of the cell and gives the T cell signal 1 directly, so the missing MHC class I does not matter."
+  }
+ ]
+}

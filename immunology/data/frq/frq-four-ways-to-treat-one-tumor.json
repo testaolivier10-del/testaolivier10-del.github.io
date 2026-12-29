@@ -1,0 +1,180 @@
+{
+ "id": "frq-four-ways-to-treat-one-tumor",
+ "type": "problem",
+ "points": 8,
+ "title": "Four ways to treat one tumor",
+ "units": [
+  "tumor-immunotherapy"
+ ],
+ "topics": [
+  "therapeutic-antibodies",
+  "car-t-cells",
+  "cancer-vaccines-cytokines"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One leukemia, four plans",
+  "invented": true,
+  "text": "A young man has a leukemia of B cells. The cells carry a surface protein called S on every cell, about 90,000 copies each. Healthy B cells carry S as well. The cells also carry a changed protein inside them, from a mutation found in this patient alone. He has an HLA type that is common in his country. A team discusses four plans.",
+  "table": {
+   "caption": "Four plans for one patient (invented data for practice)",
+   "cols": [
+    "Plan",
+    "What is given",
+    "Made for this patient?",
+    "Weeks until it can be given"
+   ],
+   "rows": [
+    [
+     "1",
+     "an antibody against S, with a cell poison on it",
+     "no",
+     "1"
+    ],
+    [
+     "2",
+     "a small antibody with one arm on S and one on CD3",
+     "no",
+     "1"
+    ],
+    [
+     "3",
+     "the patient's own T cells carrying a built receptor against S",
+     "yes",
+     "4"
+    ],
+    [
+     "4",
+     "a messenger RNA vaccine encoding pieces of the changed protein",
+     "yes",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Plans 2 and 3 both bring T cells to the leukemia without asking which peptide those T cells recognize. Explain how each does it.",
+   "rubric": [
+    {
+     "point": "Plan 2: the small antibody binds S on the leukemia cell and CD3 on any T cell, so pulling CD3 together gives signal 1.",
+     "accept": [
+      "bispecific antibody bridges the two cells"
+     ]
+    },
+    {
+     "point": "Plan 3: the built receptor has an antibody binding site for S outside and CD3 zeta with a costimulatory part inside, so binding S signals into the T cell.",
+     "accept": [
+      "CAR gives signal 1 and signal 2 from one receptor"
+     ]
+    }
+   ],
+   "sample": "Plan 2 is a bridge: one arm holds S on the leukemia cell, the other holds CD3 on a T cell, and bringing CD3 together gives that T cell signal 1 whatever its own receptor is for. Plan 3 puts a new receptor into the T cells. Its outside part is an antibody binding site for S, and its inside part is the CD3 zeta chain with a costimulatory piece, so binding S starts signals 1 and 2 in the same cell."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Plan 1 needs S to be taken into the cell after binding. Why?",
+   "rubric": [
+    {
+     "point": "The poison is released inside, in the lysosome, after the antibody with its target is taken up.",
+     "accept": [
+      "no uptake, no release of the poison"
+     ]
+    }
+   ],
+   "sample": "The poison is only freed inside the cell, when the linker is cut or the antibody is digested in the lysosome. If S stayed on the surface, the poison would stay outside with it."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Each leukemia cell carries 90,000 copies of S. Suppose that 60% of them are taken in during the first day and that each antibody carries 3 molecules of poison. How many molecules of poison enter one cell? Then explain why a healthy B cell with 9,000 copies of S is also at risk.",
+   "rubric": [
+    {
+     "point": "0.60 × 90,000 = 54,000 antibodies, and 54,000 × 3 = 162,000 molecules of poison.",
+     "accept": [
+      "162,000"
+     ]
+    },
+    {
+     "point": "A healthy B cell carries the same protein, so it takes up the antibody too, with a tenth of the dose; loss of B cells is expected.",
+     "accept": [
+      "S is not found on the leukemia alone"
+     ]
+    }
+   ],
+   "sample": "60% of 90,000 is 54,000 antibodies taken up, and at 3 molecules each that is 162,000 molecules of poison. A healthy B cell with 9,000 copies would take up about 5,400 antibodies and 16,200 molecules, which can be enough to kill it. S is a protein of B cells, not of the leukemia alone, so losing healthy B cells is part of the price.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         90000,
+         0.6
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "value": 270000,
+       "why": "You used all 90,000 copies. Only 60% are taken into the cell."
+      },
+      {
+       "value": 54000,
+       "why": "That is the number of antibodies. Each carries 3 molecules of poison."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Plan 4 aims at the changed protein inside the cell. Explain why a vaccine can reach it although no antibody can, and name the one thing about the patient that decides whether a given piece can be used.",
+   "rubric": [
+    {
+     "point": "The protein is cut up inside the cell and pieces are shown on MHC class I, which T cell receptors read; antibodies only reach the outside of a living cell.",
+     "accept": [
+      "peptides on MHC class I, read by T cells"
+     ]
+    },
+    {
+     "point": "His HLA type: a piece is useful only if it binds one of his own MHC molecules.",
+     "accept": [
+      "the patient's HLA alleles"
+     ]
+    }
+   ],
+   "sample": "Antibodies bind what is on the outside of a living cell, and this protein never gets there. But the proteasome cuts it up inside, TAP carries pieces into the ER, and MHC class I brings them to the surface, where a T cell receptor can read them. Which pieces are worth encoding depends on his HLA type, because a peptide has to bind one of his own class I molecules to be shown at all."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The leukemia is growing fast and the team must start something within a week. Which plans are still possible, and what is the reason the others are not?",
+   "rubric": [
+    {
+     "point": "Plans 1 and 2, which come ready made; plans 3 and 4 need 4 and 6 weeks because the cells or the vaccine are made for this one patient.",
+     "accept": [
+      "ready-made against made for one patient"
+     ]
+    }
+   ],
+   "sample": "Only plans 1 and 2. Both are protein drugs from a vial and can be given at once. Plans 3 and 4 have to be built from this patient's own cells or tumor sequence, which takes four and six weeks."
+  }
+ ]
+}
