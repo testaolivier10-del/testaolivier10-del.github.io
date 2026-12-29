@@ -2,60 +2,43 @@
  "stimuli": {
   "aids-progression-treatment-s1": {
    "kind": "quantitative",
-   "title": "One person, ten years",
-   "text": "A man is infected with HIV and takes no treatment. The lab measures frozen samples later.",
+   "title": "Three people, three courses",
+   "text": "Three people were infected with HIV in the same year. None of them takes treatment in the six years shown. The lab measures frozen samples later.",
    "invented": true,
    "table": {
-    "caption": "Course of HIV infection without treatment (invented data for practice)",
+    "caption": "HIV infection in three people without treatment (invented data for practice)",
     "cols": [
-     "Time after infection",
-     "Viral load (copies per mL)",
-     "CD4 T cells per µL",
-     "HIV-specific CD8 T cells per million",
-     "Antibody to HIV"
+     "Person",
+     "Viral load at week 2 (copies per mL)",
+     "Viral load at month 6 (copies per mL)",
+     "HIV-specific CD8 T cells at month 6 (per million)",
+     "CD4 T cells per µL at month 6",
+     "CD4 T cells per µL at year 6"
     ],
     "rows": [
      [
-      "2 weeks",
+      "T",
+      "3,000,000",
+      "200,000",
+      "900",
+      "520",
+      "130"
+     ],
+     [
+      "U",
       "2,000,000",
+      "20,000",
+      "4,500",
       "640",
-      "10",
-      "none"
+      "410"
      ],
      [
-      "4 weeks",
-      "600,000",
-      "480",
-      "9,000",
-      "weak"
-     ],
-     [
-      "6 months",
-      "30,000",
-      "650",
-      "4,200",
-      "strong"
-     ],
-     [
-      "4 years",
-      "45,000",
-      "440",
-      "3,900",
-      "strong"
-     ],
-     [
-      "8 years",
-      "90,000",
-      "230",
-      "2,100",
-      "strong"
-     ],
-     [
-      "10 years",
-      "500,000",
-      "90",
-      "600",
-      "strong"
+      "V",
+      "900,000",
+      "below 50",
+      "12,000",
+      "780",
+      "760"
      ]
     ]
    }
@@ -89,38 +72,30 @@
   "aids-progression-treatment-s3": {
    "kind": "quantitative",
    "title": "What treatment leaves behind",
-   "text": "A woman starts treatment with three drugs. The table gives her viral load. Later the lab estimates that 300,000 resting T cells in her body carry a silent provirus that could wake up.",
+   "text": "A woman has taken three drugs without a break since her first year with HIV. Her viral load has been below 20 copies per mL since then. The lab counts her resting CD4 T cells in two ways: those that carry any HIV DNA, and those that release virus when they are activated in a dish.",
    "invented": true,
    "table": {
-    "caption": "Viral load during treatment (invented data for practice)",
+    "caption": "Resting CD4 T cells during treatment (invented data for practice)",
     "cols": [
-     "Time on treatment",
-     "Viral load (copies per mL)"
+     "Year of treatment",
+     "Cells with HIV DNA (per million)",
+     "Cells that release virus when activated (per million)"
     ],
     "rows": [
      [
-      "day 0",
-      "160,000"
+      "1",
+      "1,200",
+      "4.0"
      ],
      [
-      "week 1",
-      "10,000"
+      "5",
+      "760",
+      "1.9"
      ],
      [
-      "week 4",
-      "900"
-     ],
-     [
-      "month 6",
-      "below 20"
-     ],
-     [
-      "year 5",
-      "below 20"
-     ],
-     [
-      "year 5, drugs stopped for 3 weeks",
-      "70,000"
+      "9",
+      "540",
+      "0.9"
      ]
     ]
    }
@@ -188,22 +163,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which change most likely brings the viral load down between week 2 and month 6?",
+   "q": "What goes along with a lower viral load at month 6 in these three people?",
    "stimulus": "aids-progression-treatment-s1",
    "options": [
-    "The man begins to take drugs against the virus",
-    "CD8 T cells kill infected cells",
-    "Strong antibody blocks the virus in week 2",
-    "The virus runs out of CD4 T cells for good"
+    "A drug that was started early",
+    "More CD8 T cells against HIV",
+    "A higher viral load at week 2",
+    "A faster loss of CD4 T cells"
    ],
    "correct": 1,
    "why": {
-    "correct": "Timing is a hint, not proof. Studies in monkeys whose CD8 T cells were removed support the same idea.",
+    "correct": "Three people show a pattern, not proof. Studies in monkeys whose CD8 T cells were removed support the same idea.",
     "options": [
-     "The text says that he takes none.",
-     "Right: they rise from 10 to 9,000 per million as the virus falls. The strong antibody comes later.",
-     "No antibody is found in week 2.",
-     "They fall to 480 and rise again to 650."
+     "The text says that none of them takes treatment.",
+     "Right: 900, 4,500 and 12,000 per million go with 200,000, 20,000 and fewer than 50 copies.",
+     "The person with the highest value at week 2 also has the highest at month 6.",
+     "The lower the viral load, the slower the loss."
     ]
    }
   },
@@ -215,21 +190,21 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "What is his viral set point?",
+   "q": "What is the viral set point of person U?",
    "stimulus": "aids-progression-treatment-s1",
    "options": [
     "About 2,000,000 copies per mL",
-    "About 650 copies per mL",
-    "About 500,000 copies per mL",
-    "About 30,000 copies per mL"
+    "About 640 copies per mL",
+    "About 4,500 copies per mL",
+    "About 20,000 copies per mL"
    ],
    "correct": 3,
    "why": {
-    "correct": "People differ widely in their set point. It helps to predict how fast the illness will go.",
+    "correct": "People differ widely in their set point. It helps to predict how fast the illness will go. Person V, below 50 without drugs, is an elite controller.",
     "options": [
      "That is the early peak.",
-     "That is his CD4 count at 6 months.",
-     "That is the late rise, when control fails.",
+     "That is the CD4 count at month 6.",
+     "That is the number of CD8 T cells against HIV.",
      "Right: it is the level at which the virus settles after the first months."
     ]
    }
@@ -242,10 +217,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many CD4 T cells per µL did he lose per year on average, from month 6 to year 10?",
+   "q": "From month 6 to year 6, how many times as many CD4 T cells per µL did person T lose as person U?",
    "stimulus": "aids-progression-treatment-s1",
    "why": {
-    "correct": "$\\frac{650 - 90}{10 - 0.5} = \\frac{560}{9.5} = 59$ per µL each year."
+    "correct": "T lost $520 - 130 = 390$ and U lost $640 - 410 = 230$. $\\frac{390}{230} = 1.7$ times."
    },
    "numeric": {
     "from": {
@@ -254,37 +229,35 @@
       {
        "fn": "sub",
        "args": [
-        650,
-        90
+        520,
+        130
        ]
       },
       {
        "fn": "sub",
        "args": [
-        10,
-        0.5
+        640,
+        410
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "per µL each year",
-    "askUnit": false,
-    "tol": 0.6,
+    "tol": 0.05,
     "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the difference between the two losses. Divide one by the other."
+     },
      {
       "from": {
        "fn": "div",
        "args": [
-        560,
-        10
+        410,
+        130
        ]
       },
-      "why": "From month 6 to year 10 is 9.5 years."
-     },
-     {
-      "value": 560,
-      "why": "That is the whole loss. Divide by the time."
+      "why": "That compares what is left at year 6. The question asks about the loss."
      }
     ]
    }
@@ -297,13 +270,13 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "At year 10 a fungus is found in his lungs, <i>Pneumocystis</i>. Why now?",
+   "q": "At year 6 a fungus is found in the lungs of person T, <i>Pneumocystis</i>. Why in T, and not in U or V?",
    "stimulus": "aids-progression-treatment-s1",
    "options": [
-    "His antibodies to HIV have attacked the lungs",
-    "The virus itself has changed into a fungus in the lungs",
-    "His CD8 T cells have grown to a very high number",
-    "Too few helper T cells are left to direct the defense"
+    "T’s antibodies to HIV have attacked the lungs",
+    "The virus itself has changed into a fungus in T’s lungs",
+    "T has the most CD8 T cells against HIV",
+    "T has too few helper T cells left to direct the defense"
    ],
    "correct": 3,
    "why": {
@@ -311,8 +284,8 @@
     "options": [
      "Nothing here suggests that. The fungus explains the illness.",
      "A virus cannot become a fungus.",
-     "They have fallen to 600 per million.",
-     "Right: with 90 per µL, microbes that he had held in check for years can grow."
+     "T has the fewest of the three, 900 per million.",
+     "Right: with 130 per µL, microbes that were held in check for years can grow."
     ]
    }
   },
@@ -436,36 +409,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By how many powers of ten (log<sub>10</sub>) did the viral load fall in the first four weeks?",
+   "q": "In year 1, how many cells with HIV DNA are there for each cell that can release virus?",
    "stimulus": "aids-progression-treatment-s3",
    "why": {
-    "correct": "$\\log_{10}\\frac{160{,}000}{900} = \\log_{10} 178 = 2.25$."
+    "correct": "$\\frac{1200}{4.0} = 300$. In most of these cells the viral DNA is damaged and can no longer make virus."
    },
    "numeric": {
     "from": {
-     "fn": "log10",
+     "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        160000,
-        900
-       ]
-      }
+      1200,
+      4
      ]
     },
     "prob": false,
-    "tol": 0.04,
+    "tol": 3,
     "mistakes": [
+     {
+      "value": 1196,
+      "why": "That is the difference. Divide one number by the other."
+     },
      {
       "from": {
        "fn": "div",
        "args": [
-        160000,
-        900
+        540,
+        0.9
        ]
       },
-      "why": "That is the factor. Take its log."
+      "why": "That is year 9. Use the row for year 1."
      }
     ]
    }
@@ -478,7 +450,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Studies found that such resting cells decline with a half-life of about 44 months on treatment. At that rate, after how many years would 300,000 of them have fallen to 1?",
+   "q": "Suppose that 300,000 cells in her whole body can release virus. Studies found that such cells decline with a half-life of about 44 months on treatment. At that rate, after how many years would they have fallen to 1?",
    "stimulus": "aids-progression-treatment-s3",
    "why": {
     "correct": "$\\log_2 300{,}000 = 18.2$ half-lives. $18.2 \\times 44 = 801$ months, which is 67 years."
@@ -525,22 +497,22 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "After five years with no virus in the blood, it is back within three weeks. Where did it come from?",
+   "q": "In year 9 she stops the drugs, and three weeks later the viral load is 70,000. Which part of the data explains where the virus came from?",
    "stimulus": "aids-progression-treatment-s3",
    "options": [
-    "From resting T cells with a silent provirus that woke up",
-    "From mutations that the drugs had caused in her own genes",
-    "From particles that had floated in her blood for five years",
-    "From a second infection during the three weeks"
+    "The few resting T cells that can still release virus",
+    "The drugs, which had caused mutations in her own genes",
+    "Free particles, which had stayed in her blood for nine years",
+    "A second infection, since the first one was cleared"
    ],
    "correct": 0,
    "why": {
     "correct": "This is why treatment goes on for life.",
     "options": [
-     "Right: this is the latent reservoir. Drugs do not reach DNA in a chromosome.",
+     "Right: 0.9 per million are left, and one that wakes up can be enough. This is the latent reservoir.",
      "HIV does not arise from human genes.",
-     "Free particles are cleared within hours.",
-     "Possible in theory, but the return is seen in nearly everyone who stops, and the virus matches the old one."
+     "Free particles are cleared within hours, and hardly any were found.",
+     "The cells with HIV DNA show that the first one was not cleared."
     ]
    }
   },

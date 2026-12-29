@@ -14,7 +14,7 @@
 <li><b>Bind.</b> gp120 binds CD4. This opens a hidden site that binds a chemokine receptor: <b>CCR5</b> for most strains, CXCR4 for some.</li>
 <li><b>Fuse.</b> gp41 pulls the two membranes together. The capsid enters.</li>
 <li><b>Copy.</b> <b>Reverse transcriptase</b> makes DNA from the RNA. A virus that does this is a <b>retrovirus</b>. Recent work shows that the capsid travels into the nucleus and that copying is finished there. Older books place this step in the cytoplasm.</li>
-<li><b>Join.</b> <b>Integrase</b> joins the DNA to a chromosome. It is now a <b>provirus</b>.</li>
+<li><b>Join.</b> <b>Integrase</b> splices this DNA into a chromosome. Viral DNA in that state is called a <b>provirus</b>.</li>
 <li><b>Read.</b> The cell makes RNA from the provirus. This works best in an activated T cell, because NF-κB, which the T cell switches on for its own genes, also switches on the viral ones.</li>
 <li><b>Build.</b> Viral proteins and RNA gather under the membrane and bud.</li>
 <li><b>Ripen.</b> The <b>HIV protease</b> cuts the long proteins. The particle can now infect.</li>
@@ -31,11 +31,13 @@
 <h2>A sloppy copier</h2>
 <p>Reverse transcriptase does not check its work. It makes about 1 mistake in 30,000 bases, and the genome has about 9,700. So about one copy in three has a new mutation. In a person without treatment millions of cells are infected each day.</p>
 <div class="worked">
-<p><b>Worked problem: is a given mutation already there?</b> A certain change of one base makes the virus resistant to a drug. Suppose that each site changes to that one base with a chance of 1 in 100,000 per copy, and that 10 million cells are infected each day. How often does this mutation arise?</p>
-<p><b>1. Multiply:</b> 10,000,000 / 100,000 = 100 times a day.</p>
-<p><b>2. Read it:</b> the mutant is there before the first pill is taken. The drug does not create it. It removes the rivals.</p>
-<p><b>3. Two such changes at once:</b> 1 in 10<sup>10</sup> per copy. That is about once in 1,000 days. Three at once is 1 in 10<sup>15</sup>, which hardly happens. This is the reason for treating with several drugs.</p>
+<p><b>Worked problem: how long does a genome stay the same?</b> Take a genome of 9,700 bases and a chance of 1 in 30,000 for a mistake at each base. What share of new copies has no mistake at all? What share still has none after ten rounds, one after another?</p>
+<p><b>1. One base:</b> it is copied correctly with a chance of 29,999/30,000.</p>
+<p><b>2. One genome:</b> all 9,700 bases must be right: (29,999/30,000)<sup>9,700</sup> = 0.72. So 72% of the copies are perfect.</p>
+<p><b>3. Ten rounds:</b> 0.72<sup>10</sup> is about 0.04. Only about 4% are unchanged.</p>
+<p><b>4. Read it:</b> after months of infection, hardly any two viruses in a person are the same.</p>
 </div>
+<p>This has two results. Antibodies and T cells keep meeting new variants. And a virus that resists one given drug exists before the first pill is taken: the drug does not create it, it removes the rivals. A single virus that resists three drugs by chance hardly ever arises. This is why several drugs are given together.</p>
 
 <h2>People who resist</h2>
 <p>Some people met the virus many times and stayed free of it. In 1996 the reason was found in a few of them. A piece of 32 bases is missing in both copies of their <i>CCR5</i> gene, and the receptor does not reach the surface. The change is called CCR5-Δ32. About 1 in 100 people of northern European descent have two copies, and about 1 in 10 have one. With one copy a person can be infected, but the illness tends to go more slowly.</p>

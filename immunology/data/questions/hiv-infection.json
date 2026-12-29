@@ -102,27 +102,26 @@
   },
   "hiv-infection-s3": {
    "kind": "quantitative",
-   "title": "A copying machine without a proofreader",
-   "text": "The numbers are rounded estimates for a person who has had HIV for months and takes no treatment.",
-   "source": "Rounded estimates widely quoted since Perelson and colleagues, Science, 1996, and Mansky and Temin, J Virol, 1995",
+   "title": "Two copiers, one with a proofreader",
+   "text": "HIV and a large DNA virus each copy their genome in cells in a dish. After one round of copying, a lab reads many genomes of each and counts the mistakes. The DNA virus has an enzyme that removes most wrong letters.",
+   "invented": true,
    "table": {
-    "caption": "Copying of HIV",
+    "caption": "Mistakes in one round of copying (invented data for practice)",
     "cols": [
-     "Quantity",
-     "Value"
+     "Virus",
+     "Length of the genome (bases)",
+     "Mistakes per million bases copied"
     ],
     "rows": [
      [
-      "length of the HIV genome",
-      "9,700 bases"
+      "HIV",
+      "10,000",
+      "30"
      ],
      [
-      "mistakes of reverse transcriptase",
-      "about 1 in 30,000 bases copied"
-     ],
-     [
-      "cells newly infected per day",
-      "about 10 million"
+      "large DNA virus",
+      "150,000",
+      "0.1"
      ]
     ]
    }
@@ -352,31 +351,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "On average, how many new mutations does one round of copying put into a genome?",
+   "q": "On average, how many new mutations does one round of copying put into an HIV genome?",
    "stimulus": "hiv-infection-s3",
    "why": {
-    "correct": "$9700 \\times \\frac{1}{30{,}000} = 0.32$, about one mutation in every three copies."
+    "correct": "$10{,}000 \\times \\frac{30}{1{,}000{,}000} = 0.30$, about one mutation in every three copies."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      9700,
-      30000
+      {
+       "fn": "mul",
+       "args": [
+        10000,
+        30
+       ]
+      },
+      1000000
      ]
     },
     "prob": false,
     "tol": 0.02,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        30000,
-        9700
-       ]
-      },
-      "why": "That is the number of copies per mutation. The question asks for mutations per copy."
+      "value": 0.015,
+      "why": "That is the DNA virus. Use the row for HIV."
+     },
+     {
+      "value": 300000,
+      "why": "The mistakes are given per million bases. Divide by 1,000,000."
      }
     ]
    }
@@ -389,21 +392,27 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "About how many new mutations arise in all newly infected cells together in one day?",
+   "q": "In the dish, 5 million cells are infected with HIV, and in each the genome is copied once. About how many new mutations arise in all of them together?",
    "stimulus": "hiv-infection-s3",
    "why": {
-    "correct": "$10^7 \\times 0.32 = 3.2 \\times 10^6$, about 3 million."
+    "correct": "$5 \\times 10^6 \\times 0.30 = 1.5 \\times 10^6$, or 1.5 million."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      10000000.0,
+      5000000,
       {
        "fn": "div",
        "args": [
-        9700,
-        30000
+        {
+         "fn": "mul",
+         "args": [
+          10000,
+          30
+         ]
+        },
+        1000000
        ]
       }
      ]
@@ -412,14 +421,8 @@
     "rel": 0.06,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        9700,
-        30000
-       ]
-      },
-      "why": "That is for one cell. Multiply by the 10 million cells infected each day."
+      "value": 0.3,
+      "why": "That is for one copy. Multiply by the 5 million cells."
      }
     ]
    }
@@ -432,22 +435,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why is one drug alone soon useless against HIV, while three drugs together keep working?",
+   "q": "After a year, antibody that once blocked the HIV in a person hardly binds it. Antibody against the DNA virus still works. Which point in the data explains this best?",
    "stimulus": "hiv-infection-s3",
    "options": [
-    "Three drugs kill the cells that carry the virus in their chromosomes",
-    "Mutants that resist three drugs at once are very rare",
-    "One drug makes the virus mutate, and three drugs cancel this out",
-    "Three drugs repair the mistakes of the enzyme that copies the RNA"
+    "The genome of the DNA virus is too long to change",
+    "Each copy of HIV gains 20 times as many new mutations",
+    "Antibody makes HIV copy itself with more mistakes",
+    "HIV has a longer genome, so it has more places to change"
    ],
    "correct": 1,
    "why": {
-    "correct": "Take 1 in 100,000 for each resistance. For three independent ones that is 1 in 10<sup>15</sup>.",
+    "correct": "Many variants arise by chance, and those that the antibody misses go on to multiply.",
     "options": [
-     "Those cells survive the treatment. That is why it must go on.",
-     "Right: with millions of mutations a day, mutants that resist one drug already exist. Three right changes in one genome hardly ever meet.",
-     "Mutations arise by copying. Drugs decide which mutants are favored.",
-     "The drugs block steps. They do not correct mistakes."
+     "A long genome offers more places for mistakes. Its enzyme corrects most of them.",
+     "Right: 0.30 mutations for each copy of HIV, against $150{,}000 \\times 0.1 / 1{,}000{,}000 = 0.015$ for the DNA virus.",
+     "The mistakes come from the copying enzyme. Antibody only selects among the variants.",
+     "The HIV genome is the shorter one, 10,000 bases against 150,000."
     ]
    }
   },
