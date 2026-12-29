@@ -2,13 +2,13 @@
  "stimuli": {
   "interferons-antiviral-state-s1": {
    "kind": "quantitative",
-   "title": "When does interferon come?",
-   "text": "Dishes of lung cells receive the same dose of a virus. Interferon alpha is added at different times. After two days the lab counts plaques, the holes that the virus leaves in the layer of cells.",
+   "title": "A head start",
+   "text": "Dishes of lung cells are kept with interferon alpha for different times. Then each dish gets the same dose of a virus. After two days the lab counts plaques, the holes that the virus leaves in the layer of cells.",
    "invented": true,
    "table": {
     "caption": "Plaques in four dishes (invented data for practice)",
     "cols": [
-     "Interferon added",
+     "Time with interferon before the virus",
      "Plaques"
     ],
     "rows": [
@@ -17,16 +17,16 @@
       "250"
      ],
      [
-      "24 hours before the virus",
+      "1 hour",
+      "205"
+     ],
+     [
+      "6 hours",
+      "60"
+     ],
+     [
+      "24 hours",
       "10"
-     ],
-     [
-      "together with the virus",
-      "110"
-     ],
-     [
-      "12 hours after the virus",
-      "235"
      ]
     ]
    }
@@ -160,7 +160,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percentage did interferon given 24 hours early lower the number of plaques?",
+   "q": "By what percentage did 24 hours with interferon lower the number of plaques?",
    "stimulus": "interferons-antiviral-state-s1",
    "why": {
     "correct": "$\\frac{250 - 10}{250} = 0.96$, or 96%."
@@ -199,13 +199,13 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the early dose work best?",
+   "q": "Why does a longer time with interferon protect better?",
    "stimulus": "interferons-antiviral-state-s1",
    "options": [
     "Cells need hours to make the protective proteins",
     "The virus grows more slowly in older dishes of cells",
     "Interferon needs a day to find and destroy the virus",
-    "Late interferon helps the virus to enter cells"
+    "A short time with interferon helps the virus to enter cells"
    ],
    "correct": 0,
    "why": {
@@ -214,7 +214,7 @@
      "Right: the signal must reach the genes, and then mRNA and protein must be made.",
      "The dish with no interferon is just as old and has 250 plaques.",
      "There was no virus in the dish yet. Interferon works on cells.",
-     "The late dish has slightly fewer plaques than the dish with none."
+     "One hour gives slightly fewer plaques than none."
     ]
    }
   },
@@ -226,10 +226,10 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The test is repeated with cells that lack the type I interferon receptor. How many plaques do you expect with the early dose?",
+   "q": "The test is repeated with cells that lack the type I interferon receptor. How many plaques do you expect after 24 hours with interferon?",
    "stimulus": "interferons-antiviral-state-s1",
    "options": [
-    "About 110",
+    "About 60",
     "About 250",
     "About 0",
     "About 10"
@@ -238,7 +238,7 @@
    "why": {
     "correct": "Interferon has no direct effect on the virus, so without the receptor nothing changes.",
     "options": [
-     "That is the result for normal cells warned too late.",
+     "That is the result for normal cells after 6 hours.",
      "Right: a cell that cannot hear the warning is as open as one that got none.",
      "Losing the receptor cannot protect a cell.",
      "That needs a working receptor."

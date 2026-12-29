@@ -122,36 +122,36 @@
   },
   "leukocyte-extravasation-s4": {
    "kind": "quantitative",
-   "title": "Following a trail, or just restless?",
-   "text": "Neutrophils sit above a filter with small holes. CXCL8 is put above the filter, below it, or in both places. After an hour the cells that have moved through are counted.",
+   "title": "Walking, or going somewhere?",
+   "text": "Neutrophils crawl on a glass plate under a microscope for 20 minutes. For each cell the lab measures the whole path it walked and how far it ended up toward the right side. The values are averages.",
    "invented": true,
    "table": {
-    "caption": "Neutrophils that crossed the filter (invented data for practice)",
+    "caption": "Paths of neutrophils (invented data for practice)",
     "cols": [
-     "CXCL8 above",
-     "CXCL8 below",
-     "Cells moved through"
+     "CXCL8 on the plate",
+     "Path walked (µm)",
+     "Distance gained toward the right (µm)"
     ],
     "rows": [
      [
-      "no",
-      "no",
-      "10"
+      "none",
+      "60",
+      "1"
      ],
      [
-      "no",
-      "yes",
-      "95"
+      "the same level everywhere",
+      "210",
+      "3"
      ],
      [
-      "yes",
-      "yes",
-      "28"
+      "rising toward the right",
+      "220",
+      "154"
      ],
      [
-      "yes",
-      "no",
-      "9"
+      "rising toward the right, receptors for CXCL8 blocked",
+      "65",
+      "2"
      ]
     ]
    }
@@ -511,7 +511,7 @@
      "Right: pus is mostly dead neutrophils, and few arrive.",
      "The extra cells are in the blood, not in the tissue.",
      "Bacteria multiply when neutrophils stay away.",
-     "They use the same integrins, so they are held back too."
+     "Eosinophils answer to worms and allergy, and nothing here calls them."
     ]
    }
   },
@@ -523,31 +523,43 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times more cells moved through with CXCL8 below only than with none at all?",
+   "q": "What percentage of the path walked in the gradient was gained toward the right?",
    "stimulus": "leukocyte-extravasation-s4",
    "why": {
-    "correct": "$\\frac{95}{10} = 9.5$ times."
+    "correct": "$\\frac{154}{220} = 0.70$, or 70%. With the same level everywhere it is about 1%."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pct",
      "args": [
-      95,
-      10
+      154,
+      220
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
     "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        210
+       ]
+      },
+      "why": "That is the row with the same level everywhere."
+     },
      {
       "from": {
        "fn": "div",
        "args": [
-        28,
-        10
+        154,
+        220
        ]
       },
-      "why": "That is the row with CXCL8 on both sides."
+      "why": "That is the fraction. Multiply by 100 for a percent."
      }
     ]
    }
@@ -560,22 +572,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What does the row with CXCL8 on both sides show?",
+   "q": "What does the row with the same level everywhere show?",
    "stimulus": "leukocyte-extravasation-s4",
    "options": [
-    "CXCL8 has no effect without a filter",
-    "The cells had used up the CXCL8 below",
-    "CXCL8 makes cells stick to the filter",
-    "Most of the movement needs a difference in level"
+    "CXCL8 has no effect on crawling cells",
+    "The cells had used up the CXCL8 on the plate",
+    "CXCL8 makes cells stick to one spot",
+    "To move one way, cells need a difference in level"
    ],
    "correct": 3,
    "why": {
-    "correct": "CXCL8 makes cells more restless, so 28 is above 10. To send them one way takes a gradient. That is chemotaxis.",
+    "correct": "CXCL8 makes cells more restless, so 210 µm is far above 60. To send them one way takes a gradient. That is chemotaxis.",
     "options": [
-     "A filter was there in each test.",
-     "There is no sign of that, and in the second row they still moved.",
-     "Then the row with CXCL8 below only would be low too.",
-     "Right: with the same amount on both sides the number falls from 95 to 28."
+     "They walked 210 µm, compared with 60 µm without it.",
+     "There is no sign of that. They kept walking.",
+     "They walked more than three times as far as without it.",
+     "Right: they walk as far as in the gradient but end up almost where they began."
     ]
    }
   },

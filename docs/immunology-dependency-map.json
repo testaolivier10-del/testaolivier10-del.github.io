@@ -7989,7 +7989,8 @@
    "id": "antigenic-drift",
    "term": "antigenic drift",
    "aliases": [
-    "drift"
+    "drift variant",
+    "drift variants"
    ],
    "taughtIn": "immune-evasion",
    "dependsOn": [
@@ -8001,7 +8002,8 @@
    "id": "antigenic-shift",
    "term": "antigenic shift",
    "aliases": [
-    "shift"
+    "shift strain",
+    "shift strains"
    ],
    "taughtIn": "immune-evasion",
    "dependsOn": [
@@ -8116,6 +8118,92 @@
    "dependsOn": [
     "immune-complex",
     "immune-globulin"
+   ]
+  },
+  {
+   "id": "live-attenuated-vaccine",
+   "term": "live attenuated vaccine",
+   "aliases": [
+    "live vaccine",
+    "live attenuated"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "attenuation",
+    "active-immunity"
+   ]
+  },
+  {
+   "id": "inactivated-vaccine",
+   "term": "inactivated vaccine",
+   "aliases": [
+    "killed vaccine",
+    "whole inactivated vaccine"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "active-immunity"
+   ]
+  },
+  {
+   "id": "subunit-vaccine",
+   "term": "subunit vaccine",
+   "aliases": [
+    "recombinant protein vaccine",
+    "protein subunit vaccine"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "active-immunity",
+    "antigen"
+   ]
+  },
+  {
+   "id": "toxoid-vaccine",
+   "term": "toxoid",
+   "aliases": [
+    "toxoid vaccine"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "antitoxin",
+    "subunit-vaccine"
+   ]
+  },
+  {
+   "id": "polysaccharide-vaccine",
+   "term": "polysaccharide vaccine",
+   "aliases": [
+    "pure polysaccharide vaccine"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "t-independent-antigen"
+   ]
+  },
+  {
+   "id": "conjugate-vaccine",
+   "term": "conjugate vaccine",
+   "aliases": [
+    "glycoconjugate vaccine"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "polysaccharide-vaccine",
+    "linked-recognition"
+   ]
+  },
+  {
+   "id": "virus-like-particle",
+   "term": "virus-like particle",
+   "aliases": [
+    "VLP",
+    "VLPs"
+   ],
+   "taughtIn": "vaccine-types",
+   "dependsOn": [
+    "subunit-vaccine",
+    "epitope"
    ]
   },
   {
@@ -8500,6 +8588,71 @@
    "taughtIn": "type-iv-hypersensitivity",
    "dependsOn": [
     "delayed-type-hypersensitivity"
+   ]
+  },
+  {
+   "id": "autoantibody",
+   "term": "autoantibody",
+   "aliases": [
+    "autoantibodies"
+   ],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "antibody",
+    "autoimmunity"
+   ]
+  },
+  {
+   "id": "molecular-mimicry",
+   "term": "molecular mimicry",
+   "aliases": [],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "epitope",
+    "cross-reactivity"
+   ]
+  },
+  {
+   "id": "bystander-activation",
+   "term": "bystander activation",
+   "aliases": [],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "costimulation",
+    "inflammation"
+   ]
+  },
+  {
+   "id": "epitope-spreading",
+   "term": "epitope spreading",
+   "aliases": [],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "epitope",
+    "autoantibody"
+   ]
+  },
+  {
+   "id": "hla-association",
+   "term": "HLA association",
+   "aliases": [
+    "disease association"
+   ],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "human-leukocyte-antigen",
+    "hla-polymorphism"
+   ]
+  },
+  {
+   "id": "twin-concordance",
+   "term": "twin concordance",
+   "aliases": [
+    "concordance"
+   ],
+   "taughtIn": "autoimmunity-causes",
+   "dependsOn": [
+    "autoimmunity"
    ]
   },
   {
