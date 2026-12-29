@@ -2,53 +2,47 @@
  "stimuli": {
   "logistic-regression-idea-s1": {
    "kind": "quantitative",
-   "title": "How much is too much for a bee?",
-   "text": "A lab gives honeybees one of six doses of an insecticide, 50 bees for each dose, and counts the dead bees after two days. The fitted logistic regression is log odds of death = −3.235 + 0.980 × dose, with the dose in nanograms per bee.",
+   "title": "Quiet fish for a quick tag",
+   "text": "Before trout get a tag, they swim in a bath with a sleep drug. A hatchery tries five strengths and notes how many fish lie still after three minutes. The fitted logistic regression is log odds of lying still = −3.585 + 0.0796 × dose, with the dose in milligrams per liter.",
    "invented": true,
    "table": {
-    "caption": "Bees after two days, n = 300 (invented data for practice)",
+    "caption": "Trout after three minutes in the bath, n = 199 (invented data for practice)",
     "cols": [
-     "Dose (ng)",
-     "Dead",
-     "Alive",
+     "Dose (mg/L)",
+     "Still",
+     "Still swimming",
      "Observed proportion"
     ],
     "rows": [
      [
-      "1",
-      "5",
-      "45",
+      "20",
+      "4",
+      "36",
       "0.10"
      ],
      [
-      "2",
-      "10",
-      "40",
-      "0.20"
+      "30",
+      "9",
+      "27",
+      "0.25"
      ],
      [
-      "3",
-      "20",
-      "30",
+      "40",
+      "18",
+      "27",
       "0.40"
      ],
      [
-      "4",
+      "60",
+      "30",
+      "8",
+      "0.79"
+     ],
+     [
+      "80",
       "37",
-      "13",
-      "0.74"
-     ],
-     [
-      "5",
-      "41",
-      "9",
-      "0.82"
-     ],
-     [
-      "6",
-      "46",
-      "4",
-      "0.92"
+      "3",
+      "0.93"
      ]
     ]
    }
@@ -102,10 +96,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the observed log odds of death at a dose of 3 ng.",
+   "q": "Find the observed log odds of lying still at a dose of 40 mg/L.",
    "stimulus": "logistic-regression-idea-s1",
    "why": {
-    "correct": "The odds are $\\frac{20}{30} = 0.667$, and $\\ln(0.667) = -0.405$. It is negative because fewer than half died."
+    "correct": "The odds are $\\frac{18}{27} = 0.667$, and $\\ln(0.667) = -0.405$. It is negative because fewer than half lay still."
    },
    "numeric": {
     "from": {
@@ -121,8 +115,8 @@
       "from": {
        "fn": "div",
        "args": [
-        20,
-        30
+        18,
+        27
        ]
       },
       "why": "Those are the odds. Take the natural logarithm."
@@ -147,21 +141,21 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for the predicted probability of death at 5 ng. Then give its value.",
+   "q": "Write the setup for the predicted probability of lying still at 60 mg/L. Then give its value.",
    "stimulus": "logistic-regression-idea-s1",
    "why": {
-    "correct": "The log odds are $-3.235 + 4.900 = 1.665$, so $p = \\frac{1}{1 + e^{-1.665}} = 0.84$. The observed proportion was 0.82."
+    "correct": "The log odds are $-3.585 + 4.776 = 1.191$, so $p = \\frac{1}{1 + e^{-1.191}} = 0.77$. The observed proportion was 0.79."
    },
    "setup": {
-    "answer": "1 / (1 + exp(-(-3.235 + 0.980*5)))",
+    "answer": "1 / (1 + exp(-(-3.585 + 0.0796*60)))",
     "mistakes": [
      {
-      "expr": "-3.235 + 0.980*5",
+      "expr": "-3.585 + 0.0796*60",
       "why": "These are the log odds. Turn them into a probability."
      },
      {
-      "expr": "exp(-3.235 + 0.980*5)",
-      "why": "These are the odds, about 5.3. Divide the odds by 1 + odds."
+      "expr": "exp(-3.585 + 0.0796*60)",
+      "why": "These are the odds, about 3.3. Divide the odds by 1 + odds."
      }
     ],
     "then": {
@@ -171,12 +165,12 @@
        {
         "fn": "add",
         "args": [
-         -3.235,
+         -3.585,
          {
           "fn": "mul",
           "args": [
-           0.98,
-           5
+           0.0796,
+           60
           ]
          }
         ]
@@ -196,22 +190,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the dose, in ng, at which half of the bees are expected to die (the LD50).",
+   "q": "Find the dose, in mg/L, at which half of the trout are expected to lie still (the ED50).",
    "stimulus": "logistic-regression-idea-s1",
    "why": {
-    "correct": "At $p = 0.5$ the log odds are 0: $0 = -3.235 + 0.980 \\times \\text{dose}$, so the dose is $\\frac{3.235}{0.980} = 3.30$ ng."
+    "correct": "At $p = 0.5$ the log odds are 0: $0 = -3.585 + 0.0796 \\times \\text{dose}$, so the dose is $\\frac{3.585}{0.0796} = 45.0$ mg/L."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      3.235,
-      0.98
+      3.585,
+      0.0796
      ]
     },
     "prob": false,
-    "unit": "ng",
-    "tol": 0.03,
+    "unit": "mg/L",
+    "tol": 0.3,
     "mistakes": [
      {
       "from": {
@@ -220,11 +214,11 @@
         {
          "fn": "sub",
          "args": [
-          3.235,
+          3.585,
           0.5
          ]
         },
-        0.98
+        0.0796
        ]
       },
       "why": "Set the log odds to 0, not to 0.5."
@@ -233,8 +227,8 @@
       "from": {
        "fn": "div",
        "args": [
-        0.98,
-        3.235
+        0.0796,
+        3.585
        ]
       },
       "why": "Turn the fraction over."
@@ -250,13 +244,13 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Why not fit an ordinary straight line to the six proportions?",
+   "q": "Why not fit an ordinary straight line to the five proportions?",
    "stimulus": "logistic-regression-idea-s1",
    "options": [
-    "Six proportions are too few for a line",
+    "Five proportions are too few for a line",
     "A line leaves the range from 0 to 1",
     "A line needs a dose of zero in the data",
-    "A line can fit just one of the six doses"
+    "A line can fit just one of the five doses"
    ],
    "correct": 1,
    "why": {

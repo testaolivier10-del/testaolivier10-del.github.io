@@ -29,7 +29,7 @@
 <p><b>Worked problem: the halfway point.</b> At what altitude is the chance 0.5?</p>
 <p><b>1. Log odds.</b> A probability of 0.5 means odds of 1 and log odds of 0.</p>
 <p><b>2. Solve.</b> $0 = -6.02 + 1.60 \times x$, so $x = \frac{6.02}{1.60} = 3.76$ km.</p>
-<p><b>3. In general.</b> The halfway point is $-\frac{b_0}{b_1}$. If <i>x</i> is a dose and the response is death, it is the <b>LD50</b>, the dose that is expected to kill half. For a wanted effect it is the ED50. Some labs fit a very similar curve called probit.</p>
+<p><b>3. In general.</b> The halfway point is $-\frac{b_0}{b_1}$. If <i>x</i> is a dose and the response is death, it is the <b>LD50</b>, the dose that is expected to kill half. For a wanted effect, such as sleep, it is the <b>ED50</b>. Some labs fit a very similar curve called probit.</p>
 </div>
 
 <h2>What the slope says, and what it does not</h2>
@@ -47,7 +47,7 @@
 <tr><th>Scatter</th><td>normal, equal spread</td><td>binomial, set by <i>p</i></td></tr>
 </tbody>
 </table>
-<p>For altitude, the slope is 1.60 with a standard error of 0.203, so $z = \frac{1.60}{0.203} = 7.9$ and p is below 0.001. Some programs print $z^2$ and call it Wald chi-square.</p>
+<p>For altitude, the slope is 1.60 with a standard error of 0.203, so $z = \frac{1.60}{0.203} = 7.9$ and p is below 0.001. Some programs print $z^2$ in place of <i>z</i>, with the same p-value.</p>
 <p>The conditions: independent units, one yes or no for each, and log odds that follow a straight line in <i>x</i>. Look at the last one by grouping the data, as in the figure. You also need enough cases of <i>both</i> results. With 300 patients and 4 infections, the sample is small in the way that counts.</p>
 
 <h2>Slips to watch for</h2>

@@ -1,0 +1,237 @@
+{
+ "id": "frq-survival-elbow-strap",
+ "type": "problem",
+ "points": 10,
+ "title": "A strap for a sore elbow",
+ "units": [
+  "survival-analysis"
+ ],
+ "topics": [
+  "censoring-life-tables",
+  "kaplan-meier",
+  "log-rank",
+  "hazard-ratio-cox"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Months until the pain returns",
+  "invented": true,
+  "text": "Sixteen tennis players have just recovered from a sore elbow. By lot, eight of them wear a strap when they play and eight do not. The event is the return of the pain. The study ends after 24 months. A plus sign means censored.",
+  "table": {
+   "caption": "Months until the pain returned (invented data for practice)",
+   "cols": [
+    "Group",
+    "Times in months"
+   ],
+   "rows": [
+    [
+     "Strap",
+     "7, 12, 15+, 18, 22+, 24+, 24+, 24+"
+    ],
+    [
+     "No strap",
+     "2, 4, 7, 9+, 10, 13, 16, 21"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is known about the player with the time 9+? Why would it be wrong to leave this player out?",
+   "rubric": [
+    {
+     "point": "The player was free of pain for at least 9 months; what happened later is not known.",
+     "accept": [
+      "the time to the event is longer than 9 months"
+     ]
+    },
+    {
+     "point": "Leaving the player out throws away 9 months without the event and makes the group look worse than it is.",
+     "accept": [
+      "bias toward short times"
+     ]
+    }
+   ],
+   "sample": "This player had no pain up to month 9 and was not seen after that. The true time is longer than 9 months. Leaving the player out would remove a person who did well for 9 months, so the estimate for this group would be too low."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the Kaplan-Meier estimate for the group without a strap after 10 months. Show each step. What is the median time in this group?",
+   "rubric": [
+    {
+     "point": "Steps: 7/8, 6/7 and 5/6 at months 2, 4 and 7.",
+     "accept": [
+      "0.875, 0.75, 0.625"
+     ]
+    },
+    {
+     "point": "Month 10: 4 at risk (month 9 is censored), so 0.625 × 3/4 = 0.469.",
+     "accept": [
+      "0.47"
+     ]
+    },
+    {
+     "point": "Median: 10 months, the first time with the estimate at or below 0.5.",
+     "accept": [
+      "10"
+     ]
+    }
+   ],
+   "sample": "Month 2: 7/8 = 0.875. Month 4: 0.875 × 6/7 = 0.750. Month 7: 0.750 × 5/6 = 0.625. The player of month 9 leaves without a step. Month 10: 4 are at risk, so 0.625 × 3/4 = 0.469. This is the first value at or below 0.5, so the median is 10 months.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "kaplan",
+      "args": [
+       [
+        [
+         1,
+         8
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "kaplan",
+        "args": [
+         [
+          [
+           1,
+           8
+          ],
+          [
+           1,
+           7
+          ],
+          [
+           1,
+           6
+          ],
+          [
+           1,
+           5
+          ]
+         ]
+        ]
+       },
+       "why": "At month 10 four players are at risk. The one censored at month 9 has left."
+      },
+      {
+       "value": 0.5,
+       "why": "Four of eight had the event, but one was censored early. Multiply the steps."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "At month 7, pain returns in one player of each group. How many events are expected in the strap group at this time under the null hypothesis of the log-rank test?",
+   "rubric": [
+    {
+     "point": "At risk at month 7: 8 with a strap and 6 without.",
+     "accept": [
+      "8 and 6"
+     ]
+    },
+    {
+     "point": "Expected: 2 × 8/14 = 1.14.",
+     "accept": [
+      "1.143"
+     ]
+    }
+   ],
+   "sample": "Just before month 7, all 8 players with a strap and 6 without are at risk. The 2 events are shared out in this proportion: 2 × 8/14 = 1.14.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       16,
+       14
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 1,
+       "why": "The groups are no longer equally large. Use the numbers at risk, 8 and 6."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         8,
+         14
+        ]
+       },
+       "why": "There are two events at this time. Multiply by 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Over all event times, 3 events were observed in the strap group and 6.53 were expected. The variance is 2.12. Test at α = 0.05 (critical value 3.841) and state the conclusion in context.",
+   "rubric": [
+    {
+     "point": "Chi-square = (3 − 6.53)²/2.12 = 5.9 with 1 degree of freedom.",
+     "accept": [
+      "5.88"
+     ]
+    },
+    {
+     "point": "5.9 is above 3.841, so reject: the pain returned later with the strap.",
+     "accept": [
+      "p is about 0.015; the survival functions differ, in favor of the strap"
+     ]
+    }
+   ],
+   "sample": "(3 − 6.53)² / 2.12 = 12.46/2.12 = 5.88. This is above 3.841, so we reject the null hypothesis that both groups have the same survival function. The pain came back later in players with the strap. Lots assigned the strap, so it is a fair explanation."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A Cox regression gives a hazard ratio of 0.21 for the strap (95% confidence interval 0.05 to 0.84). A player says, \"With the strap, the pain comes back in only 21% of players.\" Correct this statement.",
+   "rubric": [
+    {
+     "point": "At any moment, among players still free of pain, the rate at which the pain returns is about 0.21 times as high (79% lower) with the strap; it is not the share of players.",
+     "accept": [
+      "a ratio of rates, not a proportion; the interval is wide"
+     ]
+    }
+   ],
+   "sample": "The hazard ratio compares rates. Among players who are still free of pain, the rate of return with the strap is about 0.21 times the rate without it. It does not tell what share of players get the pain back, and with 10 events the interval is very wide."
+  }
+ ]
+}

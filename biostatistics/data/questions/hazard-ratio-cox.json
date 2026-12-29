@@ -61,7 +61,7 @@
   "hazard-ratio-cox-s3": {
    "kind": "quantitative",
    "title": "A ratio that will not stand still",
-   "text": "A trial compares a strong new treatment for a blood cancer with the standard one. The Cox regression gives a hazard ratio of 0.90 (new against standard), 95% confidence interval 0.74 to 1.09. A statistician then splits the time into three periods.",
+   "text": "A trial compares a strong new treatment for a blood cancer with the standard one. The Cox regression gives a hazard ratio of 0.95 (new against standard), 95% confidence interval 0.77 to 1.17. A statistician then splits the time into three periods.",
    "invented": true,
    "table": {
     "caption": "Hazard ratios for death by period (invented data for practice)",
@@ -469,7 +469,7 @@
     "More deaths early on, and fewer after the first year",
     "The same small benefit in each of the three periods",
     "A benefit at first that wears off with the months",
-    "No effect at any time, as the overall interval from 0.74 to 1.09 shows"
+    "No effect at any time, as the overall interval from 0.77 to 1.17 shows"
    ],
    "correct": 0,
    "why": {
@@ -490,7 +490,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "In months 13 to 36, by what percent is the rate of death lower with the new treatment? Give the largest reduction that the 95% interval allows.",
+   "q": "For months 13 to 36, what is the largest reduction in the rate of death, in percent, that the 95% interval allows?",
    "stimulus": "hazard-ratio-cox-s3",
    "why": {
     "correct": "The lowest ratio in the interval is 0.36, so the largest reduction is $1 - 0.36 = 0.64$, or 64%. The estimate is 50%."
