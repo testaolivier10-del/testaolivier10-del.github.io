@@ -1,0 +1,57 @@
+<p>Ten rowers keep a diary of back pain for a year. Two of them already have pain on the first day. Four others get it at some point. How common is back pain on this team? That question has more than one right answer, because "common" can mean two things: how many <i>have</i> it, and how many <i>get</i> it.</p>
+<figure id="fig-time" data-fig="prevalence-incidence-timeline"><figcaption>Each row is one rower, and each bar is a spell of back pain (invented data).</figcaption></figure>
+
+<h2>Prevalence: who has it now</h2>
+<p>Pick one moment and take a snapshot. The <b>prevalence</b> is the proportion of the population that has the condition at that moment.</p>
+<p>$$\text{prevalence} = \frac{\text{all current cases}}{\text{everyone in the population}}$$</p>
+<p>At month 6 the dashed line crosses three bars, so the prevalence is 3/10, or 30%. It does not matter when each spell began. Because it is taken at one point, this is also called point prevalence.</p>
+<p>You can also ask who had the condition at any time in a period. That is the <b>period prevalence</b>. For the whole year it is 6/10 here.</p>
+<p>In 2023, about 40.1 million people in the United States had diabetes, or 12.0% of the population (CDC). That is a prevalence. It includes people who have had diabetes for 40 years.</p>
+
+<h2>Incidence: who gets it</h2>
+<p><b>Incidence</b> counts new cases in a stated period. Only people who do not have the condition yet can become a new case, so first find the <b>population at risk</b>. Rowers 2 and 6 already had pain at the start. That leaves 8 at risk.</p>
+<p>The <b>incidence proportion</b> is</p>
+<p>$$\text{incidence proportion} = \frac{\text{new cases in the period}}{\text{people at risk at its start}}$$</p>
+<p>Four of the 8 got back pain during the year, so it is 4/8 = 0.50. Always name the period: "50% in one year". This number has several names. You will see "cumulative incidence" and simply "risk". In an outbreak it is called the <b>attack rate</b>.</p>
+
+<h2>Incidence rate: when people are watched for different times</h2>
+<p>People move away, join late or die of something else. Then "4 out of 8" is not fair, because some were hardly watched. The cure is to count time as well as people. <b>Person-time</b> is the time each person was watched and at risk, added up. The <b>incidence rate</b> is</p>
+<p>$$\text{incidence rate} = \frac{\text{new cases}}{\text{person-time at risk}}$$</p>
+<p>Its unit matters. "0.02 per person-year" and "20 per 1,000 person-years" are the same rate. A person stops adding time once they become a case, because they are no longer at risk of a <i>first</i> case.</p>
+<div class="worked">
+<p><b>Worked problem: person-time by hand.</b> Find the incidence rate for the eight rowers who had no pain at month 0, counting first spells.</p>
+<p><b>1. Time at risk.</b> Rowers 1, 4, 8 and 10 never had pain: 12 months each, 48 in all. Rower 3 was at risk for 2 months, rower 5 for 4, rower 7 for 7 and rower 9 for 5. That adds 18.</p>
+<p><b>2. Total:</b> 48 + 18 = 66 person-months.</p>
+<p><b>3. New cases:</b> 4.</p>
+<p><b>4. Rate:</b> $\frac{4}{66} = 0.061$ per person-month. Times 12 gives 0.73 per person-year.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>Prevalence</th><th>Incidence proportion</th><th>Incidence rate</th></tr></thead>
+<tbody>
+<tr><th>Top</th><td>all current cases</td><td>new cases</td><td>new cases</td></tr>
+<tr><th>Bottom</th><td>everyone</td><td>people at risk at the start</td><td>person-time at risk</td></tr>
+<tr><th>Range</th><td>0 to 1</td><td>0 to 1</td><td>0 and up</td></tr>
+<tr><th>Good for</th><td>planning care</td><td>one person's chance</td><td>uneven follow-up</td></tr>
+</tbody>
+</table>
+<p>For a large town nobody tracks each person. Then person-time for one year is estimated by the population in the middle of the year.</p>
+
+<h2>How the two are linked</h2>
+<p>Think of a bathtub. New cases pour in, and people leave by recovering or dying. Prevalence is the water level. If the level is steady and the condition is uncommon,</p>
+<p>$$\text{prevalence} \approx \text{incidence rate} \times \text{average duration}$$</p>
+<div class="worked">
+<p><b>Worked problem: the same prevalence, two stories.</b> In a steady population, condition A has 60 new cases per 1,000 person-years and lasts one month. Condition B has 0.25 per 1,000 person-years and lasts 20 years. Compare their prevalence.</p>
+<p><b>1. Match the units.</b> One month is 1/12 of a year.</p>
+<p><b>2. Condition A:</b> 60 × 1/12 = 5 per 1,000.</p>
+<p><b>3. Condition B:</b> 0.25 × 20 = 5 per 1,000.</p>
+<p><b>4. Read it.</b> On any day the two look equally common. But a person is 240 times as likely to be struck by A in a year. A survey taken on one day cannot tell them apart.</p>
+</div>
+<p>This is why a better treatment can <i>raise</i> prevalence. If people live longer with a disease and nobody is cured, the tub drains more slowly. And it is why researchers who look for causes prefer incidence. Prevalence mixes up getting a disease with living long after getting it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving old cases in the bottom of an incidence.</b> They cannot become new cases. (Some reports divide by everyone when the condition is rare, since it hardly changes the answer.)</li>
+<li><b>Giving an incidence without a period.</b> "The risk is 5%" means nothing until you say in how long.</li>
+<li><b>Comparing counts.</b> A larger group has more cases. Divide first.</li>
+<li><b>Calling every fraction a rate.</b> Strictly, a rate has time on the bottom. Everyday names such as "attack rate" break this rule, so check what was divided by what.</li>
+</ul>

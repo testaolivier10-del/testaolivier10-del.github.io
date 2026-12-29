@@ -1,0 +1,71 @@
+{
+ "topic": "prevalence-incidence",
+ "hook": "Two towns each report 300 people with a lung disease. In one town, 200 of them fell ill this year. In the other, almost all have been ill for decades. The same count, and two very different problems.",
+ "prereq": [
+  {
+   "q": "What is a proportion?",
+   "options": [
+    "A part divided by its whole",
+    "One group divided by another group",
+    "The number of cases in a group"
+   ],
+   "correct": 0,
+   "why": "The people in the top number are also counted in the bottom number.",
+   "review": "populations-parameters"
+  },
+  {
+   "q": "What does a cohort study do?",
+   "options": [
+    "It follows people over time and counts new outcomes",
+    "It starts with ill people and looks back",
+    "It surveys people once"
+   ],
+   "correct": 0,
+   "why": "Because it follows people, it can count new cases.",
+   "review": "cohort-case-control"
+  }
+ ],
+ "figure": {
+  "figure": "prevalence-incidence-timeline",
+  "caption": "The dashed line is a snapshot. Orange bars are new cases, and gray bars were there at the start."
+ },
+ "chain": [
+  {
+   "cause": "People at risk become ill",
+   "effect": "new cases appear, and that is incidence"
+  },
+  {
+   "cause": "New cases join the people who are already ill",
+   "effect": "prevalence goes up"
+  },
+  {
+   "cause": "People recover or die",
+   "effect": "they leave the pool, and prevalence goes down"
+  },
+  {
+   "cause": "A disease lasts for years",
+   "effect": "even a low incidence builds a high prevalence"
+  }
+ ],
+ "ideas": [
+  "Prevalence = all current cases / everyone, at one time.",
+  "Incidence proportion = new cases / people at risk at the start.",
+  "Incidence rate = new cases / person-time at risk.",
+  "In a steady state, for an uncommon condition: prevalence ≈ incidence rate × average duration."
+ ],
+ "misconception": {
+  "wrong": "More people live with this disease than ten years ago, so more people must be catching it.",
+  "right": "Prevalence also rises when people live longer with a disease. Look at incidence to learn whether more people are getting it."
+ },
+ "check": [
+  "bst-prevalence-incidence-1",
+  "bst-prevalence-incidence-2",
+  "bst-prevalence-incidence-3",
+  "bst-prevalence-incidence-5",
+  "bst-prevalence-incidence-6",
+  "bst-prevalence-incidence-14",
+  "bst-prevalence-incidence-15",
+  "bst-prevalence-incidence-18"
+ ],
+ "summary": "Prevalence is the share of a population that has a condition at one time. Incidence counts new cases: as a proportion of the people at risk at the start, or as a rate per person-time when people are watched for different lengths of time. Prevalence depends on how many cases arrive and on how long each one lasts."
+}

@@ -1,0 +1,815 @@
+{
+ "stimuli": {
+  "prevalence-incidence-s1": {
+   "kind": "quantitative",
+   "title": "A skin fungus in marked toads",
+   "text": "In May, biologists mark and test 400 toads in one wetland. In September they find and test the same 400 toads again.",
+   "invented": true,
+   "table": {
+    "caption": "Two rounds of testing (invented data for practice)",
+    "cols": [
+     "Finding",
+     "Toads"
+    ],
+    "rows": [
+     [
+      "Infected in May",
+      "60"
+     ],
+     [
+      "Not infected in May",
+      "340"
+     ],
+     [
+      "Not infected in May, infected in September",
+      "85"
+     ],
+     [
+      "Infected in May, clear in September",
+      "37"
+     ]
+    ]
+   }
+  },
+  "prevalence-incidence-s2": {
+   "kind": "quantitative",
+   "title": "Hearing loss at four workplaces",
+   "text": "A health agency follows workers who had normal hearing at the start. It counts new cases of hearing loss.",
+   "invented": true,
+   "table": {
+    "caption": "New cases of hearing loss (invented data for practice)",
+    "cols": [
+     "Workplace",
+     "New cases",
+     "Person-years at risk"
+    ],
+    "rows": [
+     [
+      "Sawmills",
+      "18",
+      "1,200"
+     ],
+     [
+      "Orchards",
+      "6",
+      "1,500"
+     ],
+     [
+      "Bottling plants",
+      "24",
+      "3,000"
+     ],
+     [
+      "Offices",
+      "5",
+      "2,500"
+     ]
+    ]
+   }
+  },
+  "prevalence-incidence-s3": {
+   "kind": "quantitative",
+   "title": "Eight puppies and ear infections",
+   "text": "A veterinarian enrolls 8 healthy puppies and watches each one for up to 12 months. Watching stops at the first ear infection, or when a family moves away.",
+   "invented": true,
+   "table": {
+    "caption": "Follow-up of each puppy (invented data for practice)",
+    "cols": [
+     "Puppy",
+     "Months watched",
+     "How it ended"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "no infection"
+     ],
+     [
+      "2",
+      "5",
+      "infection"
+     ],
+     [
+      "3",
+      "12",
+      "no infection"
+     ],
+     [
+      "4",
+      "3",
+      "moved away"
+     ],
+     [
+      "5",
+      "9",
+      "infection"
+     ],
+     [
+      "6",
+      "12",
+      "no infection"
+     ],
+     [
+      "7",
+      "1",
+      "infection"
+     ],
+     [
+      "8",
+      "6",
+      "moved away"
+     ]
+    ]
+   }
+  },
+  "prevalence-incidence-s4": {
+   "kind": "quantitative",
+   "title": "Four conditions in one region",
+   "text": "In this region the numbers have been steady for years, and each condition is uncommon.",
+   "invented": true,
+   "table": {
+    "caption": "Incidence rate and duration (invented data for practice)",
+    "cols": [
+     "Condition",
+     "New cases per 1,000 person-years",
+     "Average duration"
+    ],
+    "rows": [
+     [
+      "Stomach virus",
+      "20",
+      "0.05 years"
+     ],
+     [
+      "Joint disease",
+      "2",
+      "20 years"
+     ],
+     [
+      "Skin rash",
+      "5",
+      "2 years"
+     ],
+     [
+      "Back strain",
+      "10",
+      "0.5 years"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-prevalence-incidence-1",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does prevalence count?",
+   "options": [
+    "The new cases that appear in a group during a stated year",
+    "The people who could still get the condition",
+    "Everyone who has the condition at a given time",
+    "The deaths that the condition caused last year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Prevalence is a photograph. Incidence is a film of new cases arriving.",
+    "options": [
+     "That is incidence.",
+     "That is the population at risk.",
+     "Right: it is a snapshot of old and new cases. It does not matter when each one began.",
+     "That is counted by a mortality rate, which comes in the next topic."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-2",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the prevalence of the fungus in May? Give a proportion or a percent.",
+   "stimulus": "prevalence-incidence-s1",
+   "why": {
+    "correct": "$\\frac{60}{400} = 0.15$, or 15% of the toads."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      400
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        340
+       ]
+      },
+      "why": "You compared infected with uninfected toads. Divide by all 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-3",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the incidence proportion from May to September?",
+   "stimulus": "prevalence-incidence-s1",
+   "why": {
+    "correct": "Only the 340 clear toads could become new cases: $\\frac{85}{340} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      340
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        85,
+        400
+       ]
+      },
+      "why": "Leave out the 60 toads that were already infected in May. They were not at risk of becoming new cases."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        145,
+        400
+       ]
+      },
+      "why": "That adds the old cases. Incidence counts new cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-4",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was the prevalence in September?",
+   "stimulus": "prevalence-incidence-s1",
+   "why": {
+    "correct": "Start with 60, take away the 37 that cleared and add the 85 new ones: $60 - 37 + 85 = 108$. Then $\\frac{108}{400} = 0.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      108,
+      400
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        85,
+        400
+       ]
+      },
+      "why": "That counts the new cases and forgets the 23 toads that stayed infected."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        145,
+        400
+       ]
+      },
+      "why": "You did not take away the 37 toads that cleared the infection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-5",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that no new toads had been infected over the summer, and the same 37 had cleared. What would have happened?",
+   "stimulus": "prevalence-incidence-s1",
+   "options": [
+    "Prevalence would have stayed at 15%, with no new cases",
+    "Prevalence would have fallen, with an incidence of zero",
+    "Incidence would have fallen below zero",
+    "Both would have stayed the same as in the real data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "New cases fill the pool. Recovery and death drain it. Prevalence is how full the pool is.",
+    "options": [
+     "The 37 toads that cleared would have lowered it.",
+     "Right: 23 of 400 is about 6%, and there are no new cases to count.",
+     "Recoveries are not negative new cases. Incidence cannot go below zero.",
+     "Without the 85 new cases, both are smaller."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-6",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the incidence rate in sawmills, in cases per 1,000 person-years?",
+   "stimulus": "prevalence-incidence-s2",
+   "why": {
+    "correct": "$\\frac{18}{1200} \\times 1000 = 15$ cases per 1,000 person-years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      18,
+      1200,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          18,
+          100
+         ]
+        },
+        1200
+       ]
+      },
+      "why": "That is per 100 person-years. Multiply by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-7",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bottling plants had the most new cases. Were their workers losing hearing at the highest rate?",
+   "stimulus": "prevalence-incidence-s2",
+   "options": [
+    "Yes, because 24 is the largest number of new cases",
+    "Yes, because they have the most person-years",
+    "No, the rate was highest in the orchards",
+    "No, the rate was highest in the sawmills"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare rates, not counts, when the groups differ in size or follow-up.",
+    "options": [
+     "A count depends on how many people were watched, and for how long.",
+     "More person-years give more chances for cases. That is why you divide by them.",
+     "Orchards had 4 per 1,000 person-years.",
+     "Right: 15 per 1,000 person-years, against 8 in the bottling plants."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-8",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the bottling plant rate, how many new cases would you expect among 800 workers who are each at risk for 5 years?",
+   "stimulus": "prevalence-incidence-s2",
+   "why": {
+    "correct": "The rate is $\\frac{24}{3000} = 0.008$ per person-year. There are $800 \\times 5 = 4000$ person-years, so expect $0.008 \\times 4000 = 32$ cases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        3000
+       ]
+      },
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          3000
+         ]
+        },
+        800
+       ]
+      },
+      "why": "That is for one year. Each worker is at risk for 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-9",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the table use person-years and not the number of workers?",
+   "stimulus": "prevalence-incidence-s2",
+   "options": [
+    "A person-year is a more exact way to test the hearing of one worker",
+    "Some workers were followed for longer than others",
+    "The number of workers at each workplace is not a whole number",
+    "New cases are counted once a year, on the same day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dividing by person-time makes groups with different follow-up comparable.",
+    "options": [
+     "It says nothing about how hearing is tested. It measures time at risk.",
+     "Right: a worker followed for 6 years had more chances to become a case than one followed for 6 months.",
+     "People come in whole numbers. Time does not have to.",
+     "Cases can be counted whenever they appear."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-10",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many puppy-months at risk are there in total?",
+   "stimulus": "prevalence-incidence-s3",
+   "why": {
+    "correct": "$12 + 5 + 12 + 3 + 9 + 12 + 1 + 6 = 60$ puppy-months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         5,
+         12,
+         3,
+         9,
+         12,
+         1,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is 8 puppies times 12 months. Five of them were watched for less than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-11",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the incidence rate in cases per puppy-month. Then give its value.",
+   "stimulus": "prevalence-incidence-s3",
+   "why": {
+    "correct": "$\\frac{3}{60} = 0.05$ cases per puppy-month. That is 0.6 per puppy-year."
+   },
+   "setup": {
+    "answer": "3 / (12 + 5 + 12 + 3 + 9 + 12 + 1 + 6)",
+    "mistakes": [
+     {
+      "expr": "3 / (8 * 12)",
+      "why": "Not every puppy was watched for 12 months. Add up the real times."
+     },
+     {
+      "expr": "5 / (12 + 5 + 12 + 3 + 9 + 12 + 1 + 6)",
+      "why": "The two puppies that moved away are not cases. Count the 3 infections."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3,
+       60
+      ]
+     },
+     "prob": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-12",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a rate per puppy-month a better summary here than 3 out of 8?",
+   "stimulus": "prevalence-incidence-s3",
+   "options": [
+    "Two puppies left before the 12 months were over",
+    "A proportion may not be used with fewer than ten animals",
+    "The infections happened in different puppies",
+    "A rate removes the luck involved in who gets ill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An incidence proportion needs everyone to be followed for the whole period. A rate does not.",
+    "options": [
+     "Right: nobody knows whether they fell ill later. Person-time counts them for exactly as long as they were seen.",
+     "It may be used. It is just less certain in a small group.",
+     "They would in any study that stops at the first infection.",
+     "Chance affects a rate as much as a proportion."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-13",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many people per 1,000 have the skin rash at any one time?",
+   "stimulus": "prevalence-incidence-s4",
+   "why": {
+    "correct": "Prevalence is about incidence rate times average duration: $5 \\times 2 = 10$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        2
+       ]
+      },
+      "why": "Multiply by the duration. A condition that lasts longer piles up more cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-14",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which condition has the highest prevalence?",
+   "stimulus": "prevalence-incidence-s4",
+   "options": [
+    "The stomach virus",
+    "The joint disease",
+    "The skin rash",
+    "The back strain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "High incidence with a short duration can mean low prevalence, and the other way round.",
+    "options": [
+     "It has the most new cases, but each lasts about 18 days. That gives about 1 per 1,000.",
+     "Right: 2 × 20 = 40 per 1,000. Few new cases, but each one stays for decades.",
+     "That gives 5 × 2 = 10 per 1,000.",
+     "That gives 10 × 0.5 = 5 per 1,000."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-15",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new treatment lets people with the joint disease live years longer, but it cures nobody. What happens in the long run?",
+   "stimulus": "prevalence-incidence-s4",
+   "options": [
+    "Incidence and prevalence both fall",
+    "Incidence rises, and prevalence stays the same",
+    "Prevalence rises, and incidence stays the same",
+    "Prevalence falls, and incidence stays the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rising prevalence can be good news. Always ask whether more people get ill, or whether ill people live longer.",
+    "options": [
+     "The treatment prevents no new cases, and nobody leaves by being cured.",
+     "People who already have the disease are not new cases.",
+     "Right: people stay in the pool of cases for longer.",
+     "That is what a cure would do. Longer life with the disease does the opposite."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-16",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a camp, 90 people eat the chicken stew. Within two days, 27 of them are ill. What is the attack rate among those who ate the stew?",
+   "why": {
+    "correct": "$\\frac{27}{90} = 0.30$, or 30%. An attack rate is an incidence proportion for a short outbreak."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      90
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        63
+       ]
+      },
+      "why": "You divided by the people who stayed well. Divide by everyone who ate the stew."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-17",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions are answered by a prevalence? Select all that apply.",
+   "options": [
+    "How likely is a healthy nurse to get a needle injury in the next year?",
+    "How many beds for people with dementia does a county need today?",
+    "Does a new mosquito net lower the number of new malaria cases?",
+    "Did more workers catch the flu this winter than last winter?"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Use prevalence to plan care. Use incidence to study causes and prevention.",
+    "options": [
+     "That asks about new cases in a period, so it is incidence.",
+     "Right: it depends on how many people have the condition now.",
+     "Prevention is judged by new cases, so use incidence.",
+     "Catching the flu is becoming a new case. That is incidence."
+    ]
+   }
+  },
+  {
+   "id": "bst-prevalence-incidence-18",
+   "unit": "rates-risk-screening",
+   "topic": "prevalence-incidence",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "On January 1, 50 of 1,000 people in a village have asthma. During the year, 19 others develop it. Complete the statement.",
+   "why": {
+    "correct": "The two measures have different numbers on top and on the bottom."
+   },
+   "specific": {
+    "frame": "The prevalence on January 1 was ___. The population at risk was ___ people, so the incidence proportion for the year was ___.",
+    "slots": {
+     "a": {
+      "label": "Prevalence",
+      "options": [
+       "5%",
+       "1.9%",
+       "6.9%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That uses the new cases. Prevalence on January 1 uses the 50 existing ones.",
+       "2": "That adds the new cases of the year. The question is about January 1."
+      }
+     },
+     "b": {
+      "label": "At risk",
+      "options": [
+       "950",
+       "1,000"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The 50 people who have asthma already cannot become new cases."
+      }
+     },
+     "c": {
+      "label": "Incidence",
+      "options": [
+       "2%",
+       "1.9%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 19 out of 1,000. Divide by the 950 people at risk."
+      }
+     }
+    },
+    "model": "The prevalence on January 1 was 5%. The population at risk was 950 people, so the incidence proportion for the year was 2%."
+   }
+  }
+ ]
+}
