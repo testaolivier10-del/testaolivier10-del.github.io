@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "nested-random-effects-s1": {
+   "kind": "quantitative",
+   "title": "Two filters, six tanks",
+   "text": "A fish farm tests two water filters. Lots decide which filter goes to which of six tanks, three tanks for each. After a month, 10 fish from each tank are weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Nested ANOVA (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom",
+     "Mean square"
+    ],
+    "rows": [
+     [
+      "Filters",
+      "735",
+      "1",
+      "735"
+     ],
+     [
+      "Tanks within filters",
+      "640",
+      "?",
+      "160"
+     ],
+     [
+      "Fish within tanks",
+      "864",
+      "54",
+      "16"
+     ]
+    ]
+   }
+  },
+  "nested-random-effects-s2": {
+   "kind": "quantitative",
+   "title": "How steady is a bird's song?",
+   "text": "Biologists pick 12 male wrens at random from a large wood and record 3 songs of each. The response is the lowest pitch of a song, in units of 100 Hz.",
+   "invented": true,
+   "table": {
+    "caption": "One-way ANOVA with birds as groups (invented data for practice)",
+    "cols": [
+     "Source",
+     "Degrees of freedom",
+     "Mean square"
+    ],
+    "rows": [
+     [
+      "Between birds",
+      "11",
+      "40"
+     ],
+     [
+      "Within birds",
+      "24",
+      "4"
+     ]
+    ]
+   }
+  },
+  "nested-random-effects-s3": {
+   "kind": "quantitative",
+   "title": "Who meets whom?",
+   "text": "Four studies, each with two factors.",
+   "invented": true,
+   "table": {
+    "caption": "Descriptions of the designs (invented data for practice)",
+    "cols": [
+     "Study",
+     "Description"
+    ],
+    "rows": [
+     [
+      "1",
+      "Each of 5 judges scores all 8 wines"
+     ],
+     [
+      "2",
+      "Three schools use lesson plan A, three others use plan B"
+     ],
+     [
+      "3",
+      "Each of 9 plants gives 4 leaves, and each leaf is cut into 2 pieces"
+     ],
+     [
+      "4",
+      "Every one of 3 temperatures is combined with every one of 2 foods"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-nested-random-effects-1",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom belong to tanks within filters?",
+   "stimulus": "nested-random-effects-s1",
+   "why": {
+    "correct": "Each filter has 3 tanks, which gives $3 - 1 = 2$. Two filters: 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Six tanks minus 1 also counts the difference between the filters. Take one off for each filter."
+     },
+     {
+      "value": 54,
+      "why": "That belongs to the fish: 6 tanks × 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-2",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the correct F for the filters.",
+   "stimulus": "nested-random-effects-s1",
+   "why": {
+    "correct": "The filters were given to tanks, so tanks are the yardstick: $F = \\frac{735}{160} = 4.59$ with 1 and 4 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      735,
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        735,
+        16
+       ]
+      },
+      "why": "That compares filters with single fish. Filters were not given to single fish."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        16
+       ]
+      },
+      "why": "That is F for the tanks: it asks if tanks differ within a filter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-3",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The critical value for 1 and 4 degrees of freedom is 7.71 at α = 0.05. What is the conclusion?",
+   "stimulus": "nested-random-effects-s1",
+   "options": [
+    "The filters differ, since fish weigh more in some tanks than in others",
+    "The filters have the same effect, since 4.59 is a small number",
+    "The study does not show a difference between the filters",
+    "The filters differ, since 60 fish are more than enough for a test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Six tanks, not 60 fish, carry the information about filters.",
+    "options": [
+     "Tanks differ even under the same filter.",
+     "Failing to reject does not show equality.",
+     "Right: with three tanks each, a gap like this could be tank luck (p = 0.10).",
+     "The number of tanks counts, and there are six."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-4",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student ignores the tanks and runs a one-way ANOVA on 60 fish in two groups. What F does the student get?",
+   "stimulus": "nested-random-effects-s1",
+   "why": {
+    "correct": "Tanks and fish fall together into the scatter: $\\frac{640 + 864}{4 + 54} = 25.9$. So $F = \\frac{735}{25.9} = 28.3$, six times too large. The p-value looks tiny, a false claim of strong evidence. This is pseudoreplication."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      735,
+      {
+       "fn": "div",
+       "args": [
+        1504,
+        58
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        735,
+        160
+       ]
+      },
+      "why": "That is the correct F. The student does not separate tanks from fish."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        735,
+        16
+       ]
+      },
+      "why": "With the tanks ignored, their sum of squares, 640, joins the scatter too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-5",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The farm can afford to weigh 120 fish next time. Which plan gives the most power to compare the filters?",
+   "stimulus": "nested-random-effects-s1",
+   "options": [
+    "6 tanks with 20 fish each",
+    "12 tanks with 10 fish each",
+    "2 tanks with 60 fish each",
+    "1 tank with 120 fish, first with one filter and then the other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add replicates at the level where the treatment is given.",
+    "options": [
+     "More fish per tank do little, since the tanks differ so much.",
+     "Right: more tanks give more independent units for each filter.",
+     "With one tank for each filter, filter and tank cannot be told apart.",
+     "Time and filter would be confounded, and there would be one unit."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-6",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the variance component <i>between</i> birds.",
+   "stimulus": "nested-random-effects-s2",
+   "why": {
+    "correct": "The mean square between birds contains the variance within birds plus 3 times the variance between birds. So $\\frac{40 - 4}{3} = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "Divide by the number of songs for each bird, 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        3
+       ]
+      },
+      "why": "Take off the mean square within birds first: 40 − 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-7",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the repeatability of song pitch?",
+   "stimulus": "nested-random-effects-s2",
+   "why": {
+    "correct": "$\\frac{12}{12 + 4} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      16
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        44
+       ]
+      },
+      "why": "Use the variance components, 12 and 4, not the mean squares."
+     },
+     {
+      "value": 3,
+      "why": "Divide by the total of both components, 12 + 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-8",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a repeatability of 0.75 mean here?",
+   "stimulus": "nested-random-effects-s2",
+   "options": [
+    "Three out of four songs have the same pitch",
+    "A bird has a 75% chance to sing the same song again",
+    "The pitch of the 12 birds is 75% higher than average",
+    "Three quarters of the variance in pitch lies between birds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High repeatability: one song already tells you much about the bird.",
+    "options": [
+     "It is a share of variance, not a count of songs.",
+     "It is not the chance of an event.",
+     "It does not compare the birds with an average.",
+     "Right: birds differ a lot, and each one is quite steady."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-9",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the birds treated as a random effect?",
+   "stimulus": "nested-random-effects-s2",
+   "options": [
+    "They are a sample, and the question is how much birds in the wood vary",
+    "They sang at random times, which could not be controlled by the biologists",
+    "They differ from each other, and a factor with real differences is random",
+    "They were assigned at random to three songs, one after the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask: would a new study use the same levels? New birds would be other birds, so birds are random.",
+    "options": [
+     "Right: these 12 stand for many others. Nobody asks about bird 7 as such.",
+     "A random effect has to do with how the levels were picked, not with timing.",
+     "Fixed factors can have real differences too.",
+     "Songs were not assigned to the birds."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-10",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which studies is one factor <i>nested</i> in another? Select all that apply.",
+   "stimulus": "nested-random-effects-s3",
+   "options": [
+    "Study 1",
+    "Study 2",
+    "Study 3",
+    "Study 4"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Crossed: every level meets every level. Nested: each level stays inside one level of the other factor.",
+    "options": [
+     "Each judge meets each wine, so the factors are crossed.",
+     "Right: each school has one plan, so schools are nested in plans.",
+     "Right: a leaf belongs to one plant, and a piece to one leaf.",
+     "All combinations occur. That is a crossed, factorial design."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-11",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In study 2, 25 children in each school take a test. How many independent units does each lesson plan have?",
+   "stimulus": "nested-random-effects-s3",
+   "why": {
+    "correct": "The plan was given to schools, so there are 3 units for each plan. The 25 children in a school are subsamples."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the number of children for each plan. Children in one school share teachers and lessons."
+     },
+     {
+      "value": 25,
+      "why": "That is the number of children in one school."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-12",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In study 1, the 5 judges were drawn from a list of 200, and the 8 wines are the ones that a shop wants to compare. Which is which?",
+   "stimulus": "nested-random-effects-s3",
+   "options": [
+    "Judges fixed, wines random",
+    "Both fixed, since both are listed by name",
+    "Judges random, wines fixed",
+    "Both random, since tastes differ from day to day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A study with both kinds is analyzed with a mixed model.",
+    "options": [
+     "It is the other way round.",
+     "Judges were drawn to stand for many others.",
+     "Right: the shop cares about these 8 wines, and about judges in general.",
+     "Changing tastes do not make a factor random."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-13",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "The variance between tanks is 12 and between fish in a tank 24. A treatment has 4 tanks with 6 fish each. The variance of its mean is $\\frac{12}{4} + \\frac{24}{4 \\times 6}$. What is it?",
+   "why": {
+    "correct": "$3 + 1 = 4$, so the standard error is 2. Three quarters of the uncertainty comes from the tanks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "36 ÷ 24 treats all 24 fish as independent. The tank part shrinks with the number of tanks alone."
+     },
+     {
+      "value": 2,
+      "why": "That is the standard error. The question asks for the variance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-14",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Same variances: 12 between tanks and 24 between fish. What would the variance of the mean be with 4 tanks and 24 fish in each?",
+   "why": {
+    "correct": "$\\frac{12}{4} + \\frac{24}{4 \\times 24} = 3 + 0.25 = 3.25$. Four times as many fish barely help. Even with endless fish the variance cannot fall below 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        24,
+        96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The tank part stays at 12 ÷ 4 = 3, however many fish you weigh."
+     },
+     {
+      "value": 4,
+      "why": "That is the value for 6 fish in each tank."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-15",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which factor is best treated as fixed?",
+   "options": [
+    "Twelve families picked at random from a health register",
+    "Three doses chosen because a clinic wants to compare them",
+    "Eight days on which samples happened to be taken",
+    "Six batches of a chemical, drawn from a large stock"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fixed: the levels themselves are of interest. Random: they are examples of many.",
+    "options": [
+     "They stand for many other families.",
+     "Right: the question is about exactly these doses.",
+     "Days stand for all possible days.",
+     "Batches stand for the whole stock."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-16",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each of 5 mice gets drug X and each of 5 others gets drug Y. From each mouse, 40 nerve cells are measured. What is a simple and correct analysis?",
+   "options": [
+    "Average the 40 cells of each mouse, then compare 5 means with 5 means",
+    "Compare the 200 cells of drug X with the 200 cells of drug Y in a t-test",
+    "Pick the most typical cell of each mouse and leave out the other 39",
+    "Run a separate t-test for each cell number, from cell 1 to cell 40"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With equal numbers per mouse, this gives the same F as the nested ANOVA.",
+    "options": [
+     "Right: one number per mouse, and a two-sample t-test with 8 degrees of freedom.",
+     "That is pseudoreplication: cells in one mouse are alike.",
+     "Picking by eye invites bias, and it wastes data.",
+     "Cell 1 of one mouse has nothing to do with cell 1 of another."
+    ]
+   }
+  },
+  {
+   "id": "bst-nested-random-effects-17",
+   "unit": "anova-several-factors",
+   "topic": "nested-random-effects",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight clinics are assigned at random to two training programs, 4 clinics each. In each clinic 30 patients are surveyed. Complete the methods section.",
+   "why": {
+    "correct": "The program was given to clinics, so clinics count. Trials like this are called cluster randomized."
+   },
+   "specific": {
+    "frame": "Clinics are {a}, and patients are {b}.",
+    "slots": {
+     "a": {
+      "label": "The clinics",
+      "options": [
+       "nested in programs, and count as the units",
+       "crossed with programs, and count as the units",
+       "a fixed factor that needs no attention"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each clinic has one program, so clinics and programs are not crossed.",
+       "2": "Clinics differ, and ignoring that gives false alarms."
+      }
+     },
+     "b": {
+      "label": "The patients",
+      "options": [
+       "subsamples within clinics",
+       "240 independent units",
+       "a treatment factor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Patients of one clinic share its staff and habits.",
+       "2": "Nobody compares single patients as treatments."
+      }
+     }
+    },
+    "model": "Clinics are nested in programs, and count as the units, and patients are subsamples within clinics."
+   }
+  }
+ ]
+}

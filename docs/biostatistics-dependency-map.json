@@ -7594,6 +7594,107 @@
    "dependsOn": [
     "odds"
    ]
+  },
+  {
+   "id": "noninferiority-trial",
+   "term": "noninferiority trial",
+   "aliases": [
+    "noninferiority trials",
+    "noninferiority test",
+    "noninferiority",
+    "noninferior"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "randomized-controlled-trial",
+    "minimal-important-difference"
+   ]
+  },
+  {
+   "id": "noninferiority-margin",
+   "term": "noninferiority margin",
+   "aliases": [
+    "noninferiority margins",
+    "equivalence margin"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "noninferiority-trial"
+   ]
+  },
+  {
+   "id": "equivalence-trial",
+   "term": "equivalence trial",
+   "aliases": [
+    "equivalence trials",
+    "equivalence test",
+    "equivalence tests"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "noninferiority-margin"
+   ]
+  },
+  {
+   "id": "two-one-sided-tests",
+   "term": "two one-sided tests",
+   "aliases": [
+    "TOST"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "one-sided-test",
+    "equivalence-trial"
+   ]
+  },
+  {
+   "id": "interim-analysis",
+   "term": "interim analysis",
+   "aliases": [
+    "interim analyses"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "monitoring-board",
+    "optional-stopping"
+   ]
+  },
+  {
+   "id": "group-sequential-design",
+   "term": "group sequential design",
+   "aliases": [
+    "group sequential designs",
+    "group sequential"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "interim-analysis"
+   ]
+  },
+  {
+   "id": "stopping-boundary",
+   "term": "stopping boundary",
+   "aliases": [
+    "stopping boundaries",
+    "O'Brien-Fleming",
+    "Pocock"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "group-sequential-design",
+    "critical-value"
+   ]
+  },
+  {
+   "id": "futility-stop",
+   "term": "stopping for futility",
+   "aliases": [
+    "futility"
+   ],
+   "taughtIn": "equivalence-interim",
+   "dependsOn": [
+    "interim-analysis"
+   ]
   }
  ],
  "circularDependencies": []
