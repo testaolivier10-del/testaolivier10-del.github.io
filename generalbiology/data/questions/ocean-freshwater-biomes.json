@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "ocean-freshwater-biomes-s1": {
+   "kind": "quantitative",
+   "title": "A lake in August",
+   "text": "A team lowers a probe into a deep lake in a cool country.",
+   "invented": true,
+   "table": {
+    "caption": "From the surface to the bottom (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Temperature (°C)",
+     "Oxygen (mg/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "22.6",
+      "8.6"
+     ],
+     [
+      "5",
+      "22.1",
+      "8.5"
+     ],
+     [
+      "8",
+      "13.4",
+      "6.0"
+     ],
+     [
+      "12",
+      "8.2",
+      "2.3"
+     ],
+     [
+      "25",
+      "6.0",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "ocean-freshwater-biomes-s2": {
+   "kind": "quantitative",
+   "title": "Two lakes, one valley",
+   "text": "Two lakes of the same size lie in one valley. A white disk is lowered until it can no longer be seen.",
+   "invented": true,
+   "table": {
+    "caption": "Two lakes compared (invented data for practice)",
+    "cols": [
+     "",
+     "Lake Alder",
+     "Lake Birch"
+    ],
+    "rows": [
+     [
+      "Phosphorus (µg/L)",
+      "4",
+      "85"
+     ],
+     [
+      "Disk disappears at (m)",
+      "8.0",
+      "0.8"
+     ],
+     [
+      "Oxygen at the bottom, late summer (mg/L)",
+      "9.1",
+      "0.2"
+     ],
+     [
+      "Land around the lake",
+      "rock and forest",
+      "farms and a town"
+     ]
+    ]
+   }
+  },
+  "ocean-freshwater-biomes-s3": {
+   "kind": "quantitative",
+   "title": "Down the river",
+   "text": "A river is sampled at three places in summer.",
+   "invented": true,
+   "table": {
+    "caption": "Three places on one river (invented data for practice)",
+    "cols": [
+     "",
+     "Mountain stream",
+     "Middle course",
+     "Near the mouth"
+    ],
+    "rows": [
+     [
+      "Width (m)",
+      "3",
+      "40",
+      "600"
+     ],
+     [
+      "Temperature (°C)",
+      "9",
+      "17",
+      "23"
+     ],
+     [
+      "Oxygen (mg/L)",
+      "11.2",
+      "9.0",
+      "6.8"
+     ],
+     [
+      "Water",
+      "clear, fast, shaded by trees",
+      "clear, sunny",
+      "slow, cloudy with mud"
+     ],
+     [
+      "Main food of the small animals",
+      "fallen leaves",
+      "algae on stones",
+      "fine bits from upstream"
+     ]
+    ]
+   }
+  },
+  "ocean-freshwater-biomes-s4": {
+   "kind": "quantitative",
+   "title": "Where young fish grow up",
+   "text": "In an estuary, a team counts young fish in four habitats with the same net.",
+   "invented": true,
+   "table": {
+    "caption": "Counts of young fish (invented data for practice)",
+    "cols": [
+     "Habitat",
+     "Young fish per 100 m²"
+    ],
+    "rows": [
+     [
+      "Salt marsh creeks",
+      "64"
+     ],
+     [
+      "Eelgrass beds",
+      "90"
+     ],
+     [
+      "Bare mud",
+      "12"
+     ],
+     [
+      "Open water outside the river mouth",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-ocean-freshwater-biomes-1",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the photic zone?",
+   "options": [
+    "The part of a lake that is warmest in summer",
+    "The strip of shore between the tides",
+    "The layer with light for photosynthesis",
+    "The deep water where fish make their own light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On land light is seldom the main limit. Under water it fades within meters.",
+    "options": [
+     "Warmth and light often go together, but the zone is defined by light.",
+     "That is the intertidal zone.",
+     "Right: below it, plants and algae cannot make a living.",
+     "That is in the dark aphotic zone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-2",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many °C does the water cool for each meter between 5 m and 8 m?",
+   "stimulus": "ocean-freshwater-biomes-s1",
+   "why": {
+    "correct": "$\\frac{22.1 - 13.4}{8 - 5} = \\frac{8.7}{3} = 2.9$ °C per meter. This is the thermocline."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22.1,
+        13.4
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "°C/m",
+    "units": [
+     "°C per meter",
+     "°C"
+    ],
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22.1,
+        13.4
+       ]
+      },
+      "why": "That is the change over 3 m. Divide by 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          22.1,
+          13.4
+         ]
+        },
+        8
+       ]
+      },
+      "why": "Divide by the distance between the two depths, 3 m, not by the lower depth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-3",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there so little oxygen at 25 m?",
+   "stimulus": "ocean-freshwater-biomes-s1",
+   "options": [
+    "Cold water can hold less oxygen",
+    "It is used up there and not replaced",
+    "Fish carry the oxygen up with them",
+    "The pressure at that depth pushes the gas out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The warm layer is lighter and floats on the cold one like a lid.",
+    "options": [
+     "Cold water can hold more oxygen than warm water.",
+     "Right: decomposers use it, it is too dark for photosynthesis, and warm water on top keeps air away.",
+     "They use oxygen where they are. They do not move it.",
+     "High pressure holds more gas in the water, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-4",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in fall, when the surface cools to the temperature of the deep water?",
+   "stimulus": "ocean-freshwater-biomes-s1",
+   "options": [
+    "The lake freezes at the bottom first",
+    "The layers separate more sharply",
+    "The deep water loses its last oxygen",
+    "Wind mixes it to the bottom"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In places with ice in winter a second turnover follows in spring.",
+    "options": [
+     "Water is densest at about 4 °C. Ice floats and forms on top.",
+     "Layers need a difference in density. It disappears.",
+     "It gets new oxygen from above.",
+     "Right: oxygen goes down and nutrients come up. This is the fall turnover."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-5",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "As a rule of thumb, there is enough light for photosynthesis down to about 2.5 times the depth of the disk. How deep is the photic zone of Lake Alder, in meters?",
+   "stimulus": "ocean-freshwater-biomes-s2",
+   "why": {
+    "correct": "$2.5 \\times 8.0 = 20$ m. In Lake Birch it is just 2 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        2.5
+       ]
+      },
+      "why": "You divided. The light reaches deeper than the point where the disk is seen."
+     },
+     {
+      "value": 2,
+      "why": "That is Lake Birch. Use the 8.0 m of Lake Alder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-6",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which words fit the two lakes?",
+   "stimulus": "ocean-freshwater-biomes-s2",
+   "options": [
+    "Alder oligotrophic, Birch eutrophic",
+    "Alder eutrophic, Birch oligotrophic",
+    "Alder photic, Birch aphotic",
+    "Alder tropical, Birch temperate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The words describe nutrients. They do not mean “good” or “bad”.",
+    "options": [
+     "Right: Alder is poor in nutrients and clear, Birch rich and green.",
+     "That is the reverse. “Eu” stands for well fed.",
+     "These words name layers, not lakes.",
+     "They lie in one valley."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-7",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do more nutrients lead to less oxygen at the bottom of Lake Birch?",
+   "stimulus": "ocean-freshwater-biomes-s2",
+   "options": [
+    "Phosphorus reacts with the oxygen",
+    "Algae use up the oxygen at the bottom by photosynthesis",
+    "Dead algae sink and are decomposed",
+    "Nutrients make the water heavier"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More nutrients, more algae, more dead matter, more respiration at the bottom.",
+    "options": [
+     "Phosphate does not use up oxygen by itself.",
+     "Photosynthesis makes oxygen, and it is dark there.",
+     "Right: decomposers use oxygen as they break them down.",
+     "The amounts are far too small to matter for density."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-8",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there more oxygen in the mountain stream than near the mouth?",
+   "stimulus": "ocean-freshwater-biomes-s3",
+   "options": [
+    "More algae grow in the stream",
+    "Fish are missing from the stream",
+    "The stream has been flowing for longer",
+    "Cold, tumbling water takes up more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trout and many insect larvae need such water.",
+    "options": [
+     "It is shaded. Its animals feed on fallen leaves.",
+     "The table does not say so.",
+     "It is the start of the river.",
+     "Right: cold water holds more oxygen, and splashing mixes air in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-9",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would probably happen in the mountain stream if the trees along it were cut?",
+   "stimulus": "ocean-freshwater-biomes-s3",
+   "options": [
+    "Little, since the animals live under water",
+    "It would get warmer, with fewer leaf eaters",
+    "It would get colder and richer in oxygen",
+    "It would turn into a eutrophic lake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stream is fed by the land around it.",
+    "options": [
+     "They live on leaves that fall from the trees.",
+     "Right: more sun and less leaf litter. Algae and their grazers would gain.",
+     "Without shade it warms, and warm water holds less oxygen.",
+     "A fast stream does not become a lake for lack of trees."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-10",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the oxygen lower near the mouth than in the mountain stream?",
+   "stimulus": "ocean-freshwater-biomes-s3",
+   "why": {
+    "correct": "$\\frac{11.2 - 6.8}{11.2} = \\frac{4.4}{11.2} = 0.39$, or 39%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11.2,
+        6.8
+       ]
+      },
+      11.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.8,
+        11.2
+       ]
+      },
+      "why": "That is what is left. Ask how much was lost."
+     },
+     {
+      "value": 4.4,
+      "why": "That is the difference in mg/L. Divide it by 11.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-11",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A harbor is to be built on 3 hectares of eelgrass, which would become as bare as mud. One hectare is 10,000 m². How many young fish would the area hold fewer than before?",
+   "stimulus": "ocean-freshwater-biomes-s4",
+   "why": {
+    "correct": "Each 100 m² loses $90 - 12 = 78$ fish. 3 ha are 30,000 m², or 300 squares of 100 m²: $78 \\times 300 = 23{,}400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        12
+       ]
+      },
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        300
+       ]
+      },
+      "why": "Bare mud still holds 12 per 100 m². Use the difference."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        78,
+        3
+       ]
+      },
+      "why": "You multiplied by hectares. The counts are per 100 m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-12",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the numbers in eelgrass?",
+   "stimulus": "ocean-freshwater-biomes-s4",
+   "options": [
+    "Plants give food and cover",
+    "Young fish eat the blades of the plants",
+    "The water over eelgrass is fresh",
+    "The net works better on eelgrass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Estuaries are called nurseries of the sea for this reason.",
+    "options": [
+     "Right: small animals live on the blades, and large fish cannot hunt well between them.",
+     "Few fish do. Most eat small animals.",
+     "Eelgrass grows in salty and mixed water.",
+     "Plants make netting harder, so the real number could be even higher."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-13",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says that the open sea is unimportant for fish, since it has 5 per 100 m². What does this overlook?",
+   "stimulus": "ocean-freshwater-biomes-s4",
+   "options": [
+    "That young fish avoid salty water",
+    "That the open sea is huge",
+    "That mud has even fewer fish",
+    "That nets catch no fish in the open sea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Per area and in total are two different questions.",
+    "options": [
+     "The table does not show this.",
+     "Right: a small number per area, times a vast area, is a large total.",
+     "Mud has 12, which is more.",
+     "They caught 5 per 100 m²."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-14",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do coral reefs grow mostly in warm, clear, shallow water? Select all that apply.",
+   "options": [
+    "Corals feed on seaweed that needs light",
+    "Algae live in their tissue and need light",
+    "The waves of deep water would break them",
+    "Reefs are built from sand that washes in"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "From the topic on sponges and cnidarians you know these partners, and what happens when the coral loses them.",
+    "options": [
+     "Not right: polyps catch tiny animals and get food from partners.",
+     "Right: they feed the coral, so it has to stay in the photic zone.",
+     "Not right: waves are strongest at the surface.",
+     "Not right: corals build them from calcium carbonate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-15",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Off the coast of Peru, wind pushes surface water out to sea and cold water rises from below. Why are there so many fish?",
+   "options": [
+    "Fish prefer the cold",
+    "The wind blows the fish together",
+    "Deep water brings nutrients into the light",
+    "Rising water carries deep-sea fish upward"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such upwelling joins the two things that algae need: light from above and nutrients from below.",
+    "options": [
+     "Temperature alone feeds no one.",
+     "They stay because of the food.",
+     "Right: algae grow, tiny animals eat them, and fish eat those.",
+     "The large schools live near the surface."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-16",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town drains the marsh between its fields and a lake. Which changes should it expect? Select all that apply.",
+   "options": [
+    "Higher floods after heavy rain",
+    "Clearer water in the lake",
+    "More birds that nest in reeds",
+    "More algae in the lake"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Wetlands store water, trap mud and take up nutrients.",
+    "options": [
+     "Right: the marsh used to hold the water back and let it go slowly.",
+     "Not right: mud and fertilizer now reach the lake.",
+     "Not right: their habitat is gone.",
+     "Right: marsh plants used to take up part of the nutrients from the fields."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ocean-freshwater-biomes-17",
+   "unit": "population-ecology",
+   "topic": "ocean-freshwater-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 2,500 m, where no sunlight arrives, dense groups of tube worms and clams live around a hot vent. Where does their energy come from?",
+   "options": [
+    "From the heat of the water",
+    "From light that the vent gives off",
+    "From chemicals that microbes use",
+    "From algae that sink from the surface"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met chemoautotrophs in the chapter on bacteria and archaea.",
+    "options": [
+     "Animals cannot make food from warmth.",
+     "The faint glow is far too weak to feed such a community.",
+     "Right: chemoautotrophs get energy from substances such as hydrogen sulfide and make sugar. Animals live on them.",
+     "Too little arrives to feed such dense groups."
+    ]
+   }
+  }
+ ]
+}
