@@ -10,7 +10,7 @@
     "cols": [
      "Solution",
      "Osmolarity (mOsm/L)",
-     "Volume at 1 second",
+     "Volume in the first moment",
      "Volume at 5 minutes"
     ],
     "rows": [
@@ -56,7 +56,7 @@
     "rows": [
      [
       "Drinks plain water",
-      "+2.0 L",
+      "+1.5 L",
       "0"
      ],
      [
@@ -238,17 +238,17 @@
    "q": "Write the setup for the new osmolarity of the body fluids after the plain water. Then give the number, in mOsm/L.",
    "stimulus": "tonicity-fluid-shifts-s2",
    "why": {
-    "correct": "The solutes have not changed: 42 × 290 = 12,180 mOsm. They are now in 44 L: 277 mOsm/L."
+    "correct": "The solutes have not changed: 42 × 290 = 12,180 mOsm. They are now in 43.5 L: 280 mOsm/L."
    },
    "setup": {
-    "answer": "42 * 290 / (42 + 2)",
+    "answer": "42 * 290 / (42 + 1.5)",
     "mistakes": [
      {
-      "expr": "14 * 290 / (14 + 2)",
+      "expr": "14 * 290 / (14 + 1.5)",
       "why": "Water does not stay outside cells. It spreads through all the body water."
      },
      {
-      "expr": "42 * 290 / 2",
+      "expr": "42 * 290 / 1.5",
       "why": "Divide by all the water there is now, not by the water added."
      }
     ],
@@ -263,7 +263,7 @@
          290
         ]
        },
-       44
+       43.5
       ]
      },
      "prob": false,
@@ -284,7 +284,7 @@
    "q": "After the plain water, what is the volume inside cells, in liters?",
    "stimulus": "tonicity-fluid-shifts-s2",
    "why": {
-    "correct": "Cells still hold 28 × 290 = 8120 mOsm. At 277 mOsm/L that takes 8120 ÷ 276.8 = 29.3 L."
+    "correct": "Cells still hold 28 × 290 = 8120 mOsm. At 280 mOsm/L that takes 8120 ÷ 280 = 29.0 L."
    },
    "numeric": {
     "from": {
@@ -307,7 +307,7 @@
           290
          ]
         },
-        44
+        43.5
        ]
       }
      ]
@@ -318,7 +318,7 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 30,
+      "value": 29.5,
       "why": "Not all the water enters cells. Two thirds of it does."
      },
      {
@@ -640,7 +640,7 @@
    "why": {
     "correct": "This is a way to give plain water without bursting cells at the needle.",
     "options": [
-     "Right: 278 is near the 290 of plasma.",
+     "Right: 278 is near the 290 of plasma. (Bags in the United States are labeled 252, because the sugar is weighed with some water in its crystals.)",
      "Without its glucose, the water spreads into cells too.",
      "Right: cells take up the glucose, and the water is left behind.",
      "At first the glucose is outside the cells and holds the water."

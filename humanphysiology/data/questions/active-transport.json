@@ -39,7 +39,7 @@
   "active-transport-s2": {
    "kind": "quantitative",
    "title": "Which kind of transport?",
-   "text": "Cells take up three solutes, each against its own gradient or down it. Uptake is measured over one minute, as a percent of normal. Ouabain is a plant toxin that blocks the sodium-potassium pump.",
+   "text": "Cells take up three solutes, each against its own gradient or down it. Uptake is measured in the first minute, as a percent of normal. In some tests the lab sets Na<sup>+</sup> or removes ATP and holds the rest as it was.",
    "invented": true,
    "table": {
     "caption": "Uptake of three solutes (invented data for practice)",
@@ -58,27 +58,21 @@
      ],
      [
       "No Na<sup>+</sup> outside",
-      "4",
+      "7",
       "99",
       "97"
      ],
      [
-      "Ouabain, 1 minute",
-      "96",
-      "101",
-      "98"
+      "Na<sup>+</sup> made equal inside and outside, ATP present",
+      "11",
+      "102",
+      "95"
      ],
      [
-      "Ouabain, 1 hour",
-      "15",
+      "No ATP, normal Na<sup>+</sup> gradient held in place",
+      "91",
       "98",
-      "90"
-     ],
-     [
-      "No ATP, Na<sup>+</sup> gradient still in place",
-      "93",
-      "100",
-      "3"
+      "4"
      ]
     ]
    }
@@ -280,22 +274,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Ouabain leaves Revene uptake at 96% after a minute but at 15% after an hour. Why the delay?",
+   "q": "Compare the last two rows for Revene: 11% with ATP but no Na<sup>+</sup> gradient, and 91% with the gradient but no ATP. What does the pair show?",
    "stimulus": "active-transport-s2",
    "options": [
-    "The Na<sup>+</sup> gradient that drives it runs down slowly",
-    "Ouabain takes an hour to cross the membrane and reach the Revene carrier",
-    "The cells need an hour to use up the Revene they had stored",
-    "Ouabain blocks the Revene carrier, though much more weakly"
+    "The Na<sup>+</sup> gradient drives it, and ATP serves to keep that gradient up",
+    "ATP drives it, and Na<sup>+</sup> has to be there to help Revene bind",
+    "Revene moves down its own gradient, through a gate that Na<sup>+</sup> opens",
+    "Revene is moved by a pump that can split ATP or burn Na<sup>+</sup> for energy"
    ],
    "correct": 0,
    "why": {
-    "correct": "The carrier runs on the gradient. The pump only keeps the gradient charged, like a battery.",
+    "correct": "The carrier runs on the gradient. The sodium-potassium pump keeps the gradient charged, like a battery. That is secondary active transport.",
     "options": [
-     "Right: with the pump off, Na<sup>+</sup> leaks in and builds up over many minutes.",
-     "Ouabain acts on the pump, and it binds from the outside.",
-     "The test measures entry into the cell, not use.",
-     "If it did, uptake would be low in the first minute too."
+     "Right: with the gradient held in place, uptake goes on without any ATP.",
+     "Then uptake would stop without ATP. It stays at 91%.",
+     "In that row Na<sup>+</sup> is present on both sides, so such a gate would be open. Uptake still fell to 11%.",
+     "Na<sup>+</sup> is not a fuel. Only its fall down the gradient gives energy."
     ]
    }
   },
@@ -321,7 +315,7 @@
     "options": [
      "Then removing Na<sup>+</sup> would stop it.",
      "Then removing ATP would stop it.",
-     "Right: it needs no Na<sup>+</sup>, no ATP and no pump.",
+     "Right: it needs neither a Na<sup>+</sup> gradient nor ATP.",
      "The Na<sup>+</sup> changes do not affect it."
     ]
    }
@@ -465,22 +459,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A cell has 800,000 pumps, and each runs 50 cycles per second. How many more positive charges leave than enter each second? Answer in millions.",
+   "q": "The sodium-potassium pumps of one cell send out 90 million Na<sup>+</sup> each second. How many more positive charges do these pumps carry out than in each second? Answer in millions.",
    "why": {
-    "correct": "Each cycle takes out one more charge than it brings in. 800,000 × 50 = 4.0 × 10<sup>7</sup>, or 40 million per second."
+    "correct": "90 million Na<sup>+</sup> need 30 million turns. Each turn carries 3 charges out and 2 in, a net of 1. So 30 million more charges leave than enter."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        800000,
-        50
-       ]
-      },
-      1000000.0
+      90,
+      3
      ]
     },
     "prob": false,
@@ -489,8 +477,12 @@
     "tol": 0.4,
     "mistakes": [
      {
-      "value": 120,
-      "why": "That counts the Na⁺ out. Take away the 2 K⁺ that come in with each cycle."
+      "value": 90,
+      "why": "That counts the Na⁺ alone. K⁺ comes in on the same pumps."
+     },
+     {
+      "value": 60,
+      "why": "That is the K⁺ that comes in. Take it away from the 90 million Na⁺."
      }
     ]
    }
