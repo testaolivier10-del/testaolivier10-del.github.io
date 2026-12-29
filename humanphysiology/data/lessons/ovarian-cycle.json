@@ -1,0 +1,73 @@
+{
+ "topic": "ovarian-cycle",
+ "hook": "A girl is born with all the egg cells she will ever have, give or take a few. Each of them has already begun the division that it will finish, if at all, twenty or forty years later.",
+ "prereq": [
+  {
+   "q": "Which cells of the testis make testosterone when LH acts on them?",
+   "options": [
+    "Leydig cells",
+    "Sertoli cells",
+    "Sperm cells"
+   ],
+   "correct": 0,
+   "why": "The ovary has a cell with a similar job: the theca cell.",
+   "review": "testis-sperm-testosterone"
+  },
+  {
+   "q": "What does aromatase do?",
+   "options": [
+    "It turns androgens into estrogens",
+    "It turns testosterone into DHT",
+    "It breaks down LH"
+   ],
+   "correct": 0,
+   "why": "In the follicle this step takes place in a different cell from the one that makes the androgen.",
+   "review": "testis-sperm-testosterone"
+  }
+ ],
+ "figure": {
+  "figure": "ovarian-cycle-ovary",
+  "caption": "Follow the arrows: resting, growing, release, corpus luteum, scar."
+ },
+ "chain": [
+  {
+   "cause": "A group of small follicles is exposed to rising FSH",
+   "effect": "they grow and release estradiol and inhibin"
+  },
+  {
+   "cause": "Estradiol and inhibin hold FSH back",
+   "effect": "the follicle with the most FSH receptors goes on, and the others die"
+  },
+  {
+   "cause": "The dominant follicle makes much estradiol",
+   "effect": "a burst of LH follows, and the oocyte is released"
+  },
+  {
+   "cause": "The empty follicle becomes the corpus luteum",
+   "effect": "progesterone rises for about two weeks"
+  }
+ ],
+ "ideas": [
+  "An oocyte stops twice: in division I from before birth until ovulation, and in division II until a sperm enters.",
+  "One oocyte gives one egg and tiny polar bodies. One spermatocyte gives four sperm.",
+  "<b>LH, theca, androgen. FSH, granulosa, estradiol.</b>",
+  "Falling FSH selects one follicle a month.",
+  "More than 99% of follicles die in the ovary. They are never released.",
+  "The corpus luteum makes progesterone and needs LH."
+ ],
+ "misconception": {
+  "wrong": "Women run out of eggs because one is released each month.",
+  "right": "About 400 to 500 eggs are released in a lifetime. Hundreds of thousands are lost inside the ovary, whether or not a woman ovulates."
+ },
+ "check": [
+  "hph-ovarian-cycle-1",
+  "hph-ovarian-cycle-3",
+  "hph-ovarian-cycle-4",
+  "hph-ovarian-cycle-6",
+  "hph-ovarian-cycle-7",
+  "hph-ovarian-cycle-10",
+  "hph-ovarian-cycle-14",
+  "hph-ovarian-cycle-15"
+ ],
+ "summary": "All oocytes start meiosis before birth and wait. Each month a group of follicles grows under FSH. Theca cells make androgens, granulosa cells turn them into estradiol, and falling FSH leaves one dominant follicle. It ovulates and becomes the corpus luteum, which makes progesterone for about two weeks."
+}
