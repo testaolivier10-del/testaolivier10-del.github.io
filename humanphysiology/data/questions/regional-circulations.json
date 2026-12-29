@@ -1,0 +1,844 @@
+{
+ "stimuli": {
+  "regional-circulations-s1": {
+   "kind": "quantitative",
+   "title": "A narrowed coronary artery",
+   "text": "Two invented adults cycle harder and harder. One has a healthy coronary artery. In the other, a plaque narrows the same artery. Flow is given for 100 g of heart muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Coronary blood flow for 100 g of muscle (invented data for practice)",
+    "cols": [
+     "State",
+     "Healthy: flow (mL/min)",
+     "Narrowed: flow (mL/min)",
+     "Oxygen need of the muscle (mL/min)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "80",
+      "80",
+      "9"
+     ],
+     [
+      "Light cycling",
+      "160",
+      "160",
+      "18"
+     ],
+     [
+      "Hard cycling",
+      "290",
+      "170",
+      "33"
+     ],
+     [
+      "Largest flow with a dilating drug",
+      "360",
+      "170",
+      ""
+     ]
+    ]
+   }
+  },
+  "regional-circulations-s2": {
+   "kind": "quantitative",
+   "title": "Brain blood flow under four conditions",
+   "text": "An invented volunteer is studied awake. Flow is for 100 g of brain. The carbon dioxide value is that of arterial blood, and 40 mmHg is usual.",
+   "invented": true,
+   "table": {
+    "caption": "Brain blood flow (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Mean arterial pressure (mmHg)",
+     "Carbon dioxide in blood (mmHg)",
+     "Brain blood flow (mL/min)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "90",
+      "40",
+      "50"
+     ],
+     [
+      "Drug that raises pressure",
+      "115",
+      "40",
+      "52"
+     ],
+     [
+      "Breathing fast and deep",
+      "90",
+      "25",
+      "30"
+     ],
+     [
+      "Breathing air with added CO₂",
+      "92",
+      "50",
+      "69"
+     ]
+    ]
+   }
+  },
+  "regional-circulations-s3": {
+   "kind": "quantitative",
+   "title": "Muscle and skin on a hot day",
+   "text": "Blood flow in an invented adult, in L/min.",
+   "invented": true,
+   "table": {
+    "caption": "Where the cardiac output goes (invented data for practice)",
+    "cols": [
+     "Organ",
+     "Rest, cool room",
+     "Hard run, cool day",
+     "Hard run, hot day"
+    ],
+    "rows": [
+     [
+      "Skeletal muscle",
+      "1.0",
+      "17.0",
+      "15.2"
+     ],
+     [
+      "Skin",
+      "0.4",
+      "1.6",
+      "4.4"
+     ],
+     [
+      "Brain",
+      "0.75",
+      "0.80",
+      "0.78"
+     ],
+     [
+      "Heart muscle",
+      "0.25",
+      "0.90",
+      "0.92"
+     ],
+     [
+      "Gut, liver and kidneys",
+      "2.5",
+      "0.9",
+      "0.6"
+     ],
+     [
+      "Everything else",
+      "0.3",
+      "0.3",
+      "0.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-regional-circulations-1",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What has the strongest effect on the blood flow of the brain from minute to minute?",
+   "options": [
+    "Sympathetic nerves to the brain arterioles",
+    "Epinephrine that reaches it in the blood",
+    "Carbon dioxide in the blood and brain tissue",
+    "Force of the heartbeat felt in the arteries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Carbon dioxide passes easily from blood to brain tissue. There it makes the fluid more acidic, and this relaxes the arterioles.",
+    "options": [
+     "They have a small effect in everyday conditions.",
+     "Little of it crosses the wall of brain capillaries.",
+     "Right: more of it widens the arterioles, less of it narrows them.",
+     "Autoregulation cancels most changes in pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-2",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coronary flow reserve of the healthy artery?",
+   "stimulus": "regional-circulations-s1",
+   "why": {
+    "correct": "Highest flow over resting flow: 360/80 = 4.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      360,
+      80
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 280,
+      "why": "The reserve is a ratio here: divide, do not subtract."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        290,
+        80
+       ]
+      },
+      "why": "Hard cycling did not reach the maximum. Use the flow with the drug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-3",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Arterial blood carries 0.20 mL of oxygen in each mL, and heart muscle can take out 75% of it. What is the most oxygen that the narrowed artery can supply for each 100 g, in mL/min?",
+   "stimulus": "regional-circulations-s1",
+   "why": {
+    "correct": "170 × 0.20 × 0.75 = 25.5 mL/min. In hard cycling the muscle needs 33, so it falls short."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      170,
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "That is what arrives. The muscle can take out 75% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-4",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the resting flow the same in both people, although one artery is narrowed?",
+   "stimulus": "regional-circulations-s1",
+   "options": [
+    "The arterioles beyond the plaque have opened to make up for it",
+    "The plaque does not touch the flow until it closes the artery fully",
+    "The heart muscle beyond the plaque has learned to need less oxygen",
+    "The heart pumps harder at rest to push more blood past the plaque"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resting flow can be normal with a badly narrowed artery. The problem shows when the arterioles have nothing left to give.",
+    "options": [
+     "Right: part of the reserve is used up at rest.",
+     "It adds resistance long before that, which shows in the lower maximum.",
+     "The need at rest is the same, 9 mL/min.",
+     "Nothing in the data shows that, and it would raise the need for oxygen."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-5",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The second person feels a tightness in the chest during hard cycling. Which two changes from cycling make the shortage worse?",
+   "stimulus": "regional-circulations-s1",
+   "options": [
+    "Arterioles of the heart narrow, and the blood holds less oxygen",
+    "Right atrial pressure falls, and the blood becomes much thinner",
+    "The heart beats less often, and each of the beats is much weaker",
+    "The heart needs more oxygen, and diastole gets shorter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Supply and demand pull apart. Rest brings both back: the need drops and diastole gets longer.",
+    "options": [
+     "They widen, and arterial oxygen stays about the same.",
+     "Neither happens to a degree that matters here.",
+     "Both go up in exercise.",
+     "Right: need goes up while the time for filling the left coronary vessels goes down."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-6",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the flow change for each mmHg of carbon dioxide between rest and fast breathing? Give the size, relative to the resting flow.",
+   "stimulus": "regional-circulations-s2",
+   "why": {
+    "correct": "The flow falls by 20/50 = 40% for a fall of 15 mmHg: 40/15 = 2.7% for each mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          50,
+          30
+         ]
+        },
+        50
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        15
+       ]
+      },
+      "why": "That is in mL/min for each mmHg. Turn it into a percent of the resting flow, 50."
+     },
+     {
+      "value": 40,
+      "why": "That is the whole change. Divide by the 15 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-7",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From rest to the drug that raises pressure, by what factor did the resistance of the brain vessels change? Take the pressure at the far end as zero.",
+   "stimulus": "regional-circulations-s2",
+   "why": {
+    "correct": "Rest: 90/50 = 1.80. Drug: 115/52 = 2.21. The ratio is 1.23."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        115,
+        52
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        90,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        115,
+        90
+       ]
+      },
+      "why": "That is the factor for the pressure. The flow also changed a little."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        52,
+        50
+       ]
+      },
+      "why": "That is the factor for the flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-8",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The volunteer felt dizzy while breathing fast. Why?",
+   "stimulus": "regional-circulations-s2",
+   "options": [
+    "Fast breathing fills the blood with too much oxygen for the brain",
+    "Fast breathing washes out carbon dioxide, and brain arterioles narrow",
+    "Fast breathing lowers arterial pressure, so less blood gets to the brain",
+    "Fast breathing sends the blood to the breathing muscles and away from it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Less carbon dioxide means less acid around the arterioles. They constrict, although the brain needs as much oxygen as before.",
+    "options": [
+     "Blood leaving the lungs is nearly full of oxygen at rest already.",
+     "Right: flow fell from 50 to 30 mL/min for each 100 g.",
+     "The pressure was 90 mmHg in both.",
+     "The arterial pressure held, so other organs keep their share."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-9",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output during the hard run on the cool day, in L/min?",
+   "stimulus": "regional-circulations-s3",
+   "why": {
+    "correct": "The organs are in parallel, so their flows add up: 17.0 + 1.6 + 0.80 + 0.90 + 0.9 + 0.3 = 21.5 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      1.6,
+      0.8,
+      0.9,
+      0.9,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is muscle alone. Add the other organs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-10",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of the cardiac output that reaches the muscles during the hard run on the cool day. Then give the number.",
+   "stimulus": "regional-circulations-s3",
+   "why": {
+    "correct": "17.0/21.5 = 79%. At rest it was 1.0/5.2 = 19%."
+   },
+   "setup": {
+    "answer": "17.0 / (17.0 + 1.6 + 0.80 + 0.90 + 0.9 + 0.3) * 100",
+    "mistakes": [
+     {
+      "expr": "17.0 / 1.0 * 100",
+      "why": "That compares exercise with rest. The question asks for the share of the output."
+     },
+     {
+      "expr": "(17.0 - 1.0) / (17.0 + 1.6 + 0.80 + 0.90 + 0.9 + 0.3) * 100",
+      "why": "Use the whole muscle flow, not the rise."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       17,
+       21.5
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8
+    }
+   }
+  },
+  {
+   "id": "hph-regional-circulations-11",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the hot day do to the runner?",
+   "stimulus": "regional-circulations-s3",
+   "options": [
+    "The skin gets more blood, and so the muscles get more as well",
+    "Skin and muscle compete, and muscle gives up some of its flow",
+    "The brain gives up most of its flow to let the skin cool the body",
+    "The gut takes more blood, since it has to bring in more water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The heart is near its limit. When two large organs both open their vessels, there is not enough for both, and speed drops.",
+    "options": [
+     "Muscle flow is lower on the hot day.",
+     "Right: the skin gains 2.8 L/min and muscle loses 1.8, while the output rises little.",
+     "Its flow changes by a few hundredths of a liter.",
+     "Its flow is lowest on the hot day."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-12",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sympathetic nerves to the arterioles fire fast during the run. How can muscle flow be 17 times its resting value?",
+   "stimulus": "regional-circulations-s3",
+   "options": [
+    "Chemicals from working fibers overrule the nerves on the spot",
+    "The nerves to working muscles are switched off by the brain",
+    "Muscle arterioles have no receptors for norepinephrine",
+    "The rise in arterial pressure is large enough to explain it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both signals reach the same arteriole. Where the muscle works, local signals win. Elsewhere the nerves hold the pressure up.",
+    "options": [
+     "Right: this is functional sympatholysis. In resting muscles the nerves still win.",
+     "Recordings show that they fire faster in exercise.",
+     "They have α1 receptors. Resting muscle does constrict.",
+     "Mean pressure rises by perhaps 10 to 30%, not 17 times."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-13",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a head injury the pressure inside the skull is 28 mmHg. The mean arterial pressure is 84 mmHg. What is the cerebral perfusion pressure, in mmHg?",
+   "why": {
+    "correct": "The skull is a closed box. When the pressure in it is above that in the veins, it sets the downstream end: 84 − 28 = 56 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      84,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 112,
+      "why": "The pressure in the skull presses the vessels shut. It works against flow, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-14",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 60 beats per minute, systole lasts 0.36 s in each beat. At 160 beats per minute it lasts 0.22 s. By what percent does the time that the heart spends in diastole during each minute fall?",
+   "why": {
+    "correct": "At 60: each beat has 1.00 − 0.36 = 0.64 s of diastole, 38.4 s in a minute. At 160: 0.375 − 0.22 = 0.155 s, 24.8 s in a minute. The fall is 13.6/38.4 = 35%. The left coronary vessels have to take in more blood in less time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            160,
+            {
+             "fn": "sub",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                60,
+                160
+               ]
+              },
+              0.22
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            {
+             "fn": "sub",
+             "args": [
+              1,
+              0.36
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                60,
+                160
+               ]
+              },
+              0.22
+             ]
+            },
+            0.64
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the fall for one beat. There are also more beats in a minute."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            0.22,
+            0.36
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is systole. Diastole is the rest of the beat: 60/rate minus systole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-15",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison for a sudden loss of blood.",
+   "why": {
+    "correct": "One reflex, different receptors and different local control in each organ."
+   },
+   "specific": {
+    "frame": "Sympathetic nerves fire faster. Skin arterioles ___, and those of the brain ___. In this way the smaller cardiac output goes mainly to the ___.",
+    "slots": {
+     "a": {
+      "label": "Skin",
+      "options": [
+       "narrow",
+       "widen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Skin turns pale and cool, because its flow is cut."
+      }
+     },
+     "b": {
+      "label": "Brain",
+      "options": [
+       "hardly narrow",
+       "narrow just as much"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These nerves have a weak hold on brain vessels."
+      }
+     },
+     "c": {
+      "label": "Who is served",
+      "options": [
+       "brain and the heart",
+       "gut and the kidneys",
+       "skin and the muscles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their arterioles narrow along with those of the skin.",
+       "2": "Their resistance goes up, so their flow falls."
+      }
+     }
+    },
+    "model": "Sympathetic nerves fire faster. Skin arterioles narrow, and those of the brain hardly narrow. In this way the smaller cardiac output goes mainly to the brain and the heart."
+   }
+  },
+  {
+   "id": "hph-regional-circulations-16",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the left coronary artery are right? Select all that apply.",
+   "options": [
+    "It gets most of its flow while the ventricle relaxes",
+    "It is fed from the blood inside the left ventricle",
+    "Its muscle takes out about a quarter of the oxygen at rest",
+    "Its flow has to rise when the heart needs more oxygen"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "High extraction at rest and flow in diastole make the heart depend on wide arteries and enough time.",
+    "options": [
+     "Right: the contracting muscle squeezes its own small vessels.",
+     "Not right: it branches off the aorta just past the valve.",
+     "Not right: about 70 to 80%. A quarter is the average for the whole body.",
+     "Right: little oxygen is left in the blood to take."
+    ]
+   }
+  },
+  {
+   "id": "hph-regional-circulations-17",
+   "unit": "blood-vessels",
+   "topic": "regional-circulations",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the blood flow of the skin is right? Select all that apply.",
+   "options": [
+    "It is set mostly by how much oxygen the skin needs",
+    "Its direct links between arteries and veins are under nerve control",
+    "It is held steady by strong autoregulation",
+    "It rises when a person loses blood"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In skin the brain is in charge. In heart and brain the tissue is.",
+    "options": [
+     "Not right: skin needs little. Its flow serves body temperature.",
+     "Right: they open when sympathetic firing drops.",
+     "Not right: it ranges from almost nothing to several liters a minute.",
+     "Not right: skin arterioles constrict, and the skin turns pale and cool."
+    ]
+   }
+  }
+ ]
+}
