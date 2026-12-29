@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "touch-temperature-pain-s1": {
+   "kind": "quantitative",
+   "title": "A hammer and a thumb",
+   "text": "Rosa’s thumb is hit by a hammer. The nerve path from thumb to spinal cord is 0.80 m. Three kinds of sensory axon carry the news. The table gives typical speeds for each kind.",
+   "invented": true,
+   "table": {
+    "caption": "Speeds of three kinds of axon (invented data for practice)",
+    "cols": [
+     "Axon",
+     "What it carries",
+     "Speed (m/s)"
+    ],
+    "rows": [
+     [
+      "A-beta",
+      "Touch and pressure",
+      "50"
+     ],
+     [
+      "A-delta",
+      "Sharp, first pain; cold",
+      "16"
+     ],
+     [
+      "C",
+      "Dull, second pain; warmth",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "touch-temperature-pain-s2": {
+   "kind": "quantitative",
+   "title": "Two halves of the spinal cord",
+   "text": "Theo was injured in the middle of the back. The examiner tests both legs. Nerves and skin of the legs are not damaged.",
+   "invented": true,
+   "table": {
+    "caption": "Sensation in the legs (invented data for practice)",
+    "cols": [
+     "Test",
+     "Right leg",
+     "Left leg"
+    ],
+    "rows": [
+     [
+      "Light touch with cotton",
+      "Lost",
+      "Normal"
+     ],
+     [
+      "Vibration of a tuning fork",
+      "Lost",
+      "Normal"
+     ],
+     [
+      "Position of the toes, eyes closed",
+      "Lost",
+      "Normal"
+     ],
+     [
+      "Pinprick feels sharp",
+      "Normal",
+      "Lost"
+     ],
+     [
+      "Warm or cool?",
+      "Normal",
+      "Lost"
+     ]
+    ]
+   }
+  },
+  "touch-temperature-pain-s3": {
+   "kind": "quantitative",
+   "title": "Before and after a sunburn",
+   "text": "Volunteers rate heat on a small patch of arm from 0 (no pain) to 10. The same patch is tested again a day after a mild sunburn.",
+   "invented": true,
+   "table": {
+    "caption": "Pain rating at five temperatures (invented data for practice)",
+    "cols": [
+     "Skin temperature",
+     "Pain before",
+     "Pain after the sunburn"
+    ],
+    "rows": [
+     [
+      "36 °C",
+      "0",
+      "0"
+     ],
+     [
+      "39 °C",
+      "0",
+      "2"
+     ],
+     [
+      "42 °C",
+      "0",
+      "5"
+     ],
+     [
+      "45 °C",
+      "3",
+      "8"
+     ],
+     [
+      "48 °C",
+      "6",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-touch-temperature-pain-1",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milliseconds does the signal in the C fibers need to reach the spinal cord?",
+   "stimulus": "touch-temperature-pain-s1",
+   "why": {
+    "correct": "0.80 m / 1.0 m/s = 0.80 s, or 800 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is in seconds. Multiply by 1000 for milliseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-2",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the delay, in seconds, between the arrival of the sharp pain signal and the dull pain signal at the spinal cord. Then give the number.",
+   "stimulus": "touch-temperature-pain-s1",
+   "why": {
+    "correct": "0.80 s − 0.050 s = 0.75 s. You feel a sharp pain at once and a dull, spreading one most of a second later."
+   },
+   "setup": {
+    "answer": "0.80 / 1.0 - 0.80 / 16",
+    "mistakes": [
+     {
+      "expr": "0.80 / (16 - 1.0)",
+      "why": "Speeds cannot be subtracted first. Find each time and subtract the times."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       0.8,
+       {
+        "fn": "div",
+        "args": [
+         0.8,
+         16
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "askUnit": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-3",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far along the arm, in cm, has the signal in the C fibers come when the A-delta signal arrives at the spinal cord?",
+   "stimulus": "touch-temperature-pain-s1",
+   "why": {
+    "correct": "The A-delta signal needs 0.80/16 = 0.050 s. In that time the C signal covers 1.0 m/s × 0.050 s = 0.050 m, or 5 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          0.8,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is in meters. Multiply by 100 for cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-4",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tight cuff on Rosa’s arm cuts off blood. Thick axons with myelin stop conducting first and C fibers last. What is left after some time?",
+   "stimulus": "touch-temperature-pain-s1",
+   "options": [
+    "Fine touch, but no pain",
+    "Sharp pain and cold, but no dull pain or warmth",
+    "Dull pain and warmth, but no fine touch",
+    "No sensation of any kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each sensation has its own set of axons, so they can be lost one at a time.",
+    "options": [
+     "Touch runs in the thick A-beta fibers, which fail early.",
+     "Sharp pain runs in A-delta fibers, which have myelin and fail before C fibers.",
+     "Right: the C fibers go on longest.",
+     "C fibers still conduct at this stage."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-5",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rosa rubs the thumb and it hurts less. Which explanation fits best?",
+   "stimulus": "touch-temperature-pain-s1",
+   "options": [
+    "Touch signals make interneurons inhibit the pain pathway",
+    "Rubbing makes the C fibers conduct faster, so the pain is over sooner",
+    "The brain can feel one sensation at a time, and touch is the stronger one",
+    "Rubbing takes away the chemicals that carry the pain to the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spinal cord does more than pass signals on. It mixes them.",
+    "options": [
+     "Right: this is the idea of gate control. Touch partly closes the gate for pain.",
+     "Speed depends on the axon. Rubbing does not change it.",
+     "You can feel touch and pain together.",
+     "The message is carried by action potentials, not by chemicals that travel to the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-6",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the spinal cord is damaged?",
+   "stimulus": "touch-temperature-pain-s2",
+   "options": [
+    "The left half",
+    "The right half",
+    "Both halves",
+    "Neither, the damage is in the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One group crosses in the cord and the other in the medulla. Damage to half of the cord splits them.",
+    "options": [
+     "Then touch would be lost in the left leg.",
+     "Right: fine touch climbs on its own side, so it is lost on the right. Pain signals from the left leg had already crossed to the right.",
+     "Then each leg would have lost both groups of sensations.",
+     "Damage on one side of the brain would affect all sensations of one leg."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-7",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the pinprick signal from the left leg. Where does it cross to the other side?",
+   "stimulus": "touch-temperature-pain-s2",
+   "options": [
+    "In the thalamus, just before the signal goes to the cortex",
+    "In the medulla",
+    "Nowhere: it climbs on the left",
+    "In the spinal cord, near where it entered"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The spinothalamic pathway crosses early. The dorsal column pathway crosses late.",
+    "options": [
+     "By then it has long been on the other side.",
+     "That is where fine touch crosses.",
+     "It ends in the right half of the brain, so it must cross.",
+     "Right: the second neuron crosses within one or two segments and climbs on the right."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-8",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the damage were in the right thalamus and not in the cord. What would the examiner find?",
+   "stimulus": "touch-temperature-pain-s2",
+   "options": [
+    "Touch, vibration, position, pain and temperature reduced in the left leg",
+    "The same pattern as in the table",
+    "Touch and vibration lost in the left leg, pain and temperature lost in the right leg",
+    "Pain lost in both legs and touch normal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Above the last crossing, one side of the brain has everything from the opposite side of the body.",
+    "options": [
+     "Right: above the medulla both pathways have crossed, so all signals from the left side run on the right.",
+     "Splitting the two groups needs damage below the medulla.",
+     "At this height both groups from one leg run together.",
+     "Each side of the thalamus serves the opposite side of the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-9",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What has the sunburn done to the lowest tested temperature that hurts?",
+   "stimulus": "touch-temperature-pain-s3",
+   "options": [
+    "Raised it from 39 to 45 °C",
+    "Left it unchanged",
+    "Lowered it from 45 to 39 °C",
+    "Lowered it a lot, from 48 to 36 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The nociceptors have become more sensitive.",
+    "options": [
+     "It is the other way round. Before the burn, 39 and 42 °C did not hurt.",
+     "Before it was 45 °C, and now it is 39 °C.",
+     "Right: warm water that was pleasant now hurts.",
+     "36 °C still has a rating of 0."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-10",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain explains the change?",
+   "stimulus": "touch-temperature-pain-s3",
+   "options": [
+    "Damaged cells release chemicals that block the heat-gated channels in the endings nearby",
+    "Damaged cells release chemicals that make heat-gated channels open sooner",
+    "The burn gives the skin more nerve endings within a day",
+    "The burned skin is hotter, so the same water has a higher temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prostaglandins are among these chemicals. Drugs such as ibuprofen lower their production. That is how they reduce this kind of soreness.",
+    "options": [
+     "Blocked channels would mean less pain.",
+     "Right: the endings then reach threshold at a lower temperature.",
+     "The endings are the same ones. Their channels have changed.",
+     "The table gives the temperature of the skin."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-11",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows more pain from a stimulus that already hurt before?",
+   "stimulus": "touch-temperature-pain-s3",
+   "options": [
+    "36 °C",
+    "39 °C",
+    "42 °C",
+    "45 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pain from a harmless stimulus is called allodynia. More pain from a painful one is hyperalgesia.",
+    "options": [
+     "Here nothing changed.",
+     "This did not hurt before, so it is pain from a harmless stimulus.",
+     "This did not hurt before either.",
+     "Right: from 3 to 8. This is hyperalgesia in the strict sense."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-12",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which ending is the best detector of vibration at 200 times a second?",
+   "options": [
+    "Pacinian corpuscle",
+    "Merkel ending",
+    "Ruffini ending",
+    "Free nerve ending"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Very fast adaptation makes a vibration detector.",
+    "options": [
+     "Right: its layers let fast changes through and hold back steady pressure.",
+     "It adapts slowly and reports fine detail and steady pressure.",
+     "It adapts slowly and reports stretch of the skin.",
+     "Most of these report pain or temperature."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-13",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mint feels cool in your mouth, although your mouth is no colder. Why?",
+   "options": [
+    "Mint evaporates quickly and takes heat away from the tongue",
+    "Mint blocks the receptors for warmth",
+    "Menthol opens the same channel that cold opens",
+    "Menthol changes signals into cold in the cortex"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Capsaicin from chili does the same with the heat channel TRPV1. This is the labeled line rule at work.",
+    "options": [
+     "The feeling comes even when nothing evaporates and the temperature stays the same.",
+     "A block of warmth is not needed. The cool endings are active.",
+     "Right: TRPM8 opens below about 26 °C, or when menthol binds. The brain reads the line as cool.",
+     "The first step happens at the nerve ending."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-14",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A heart attack is often felt in the left arm. Which statements belong to the explanation? Select all that apply.",
+   "options": [
+    "Nerves of the arm grow into the heart when it is damaged",
+    "Sensory axons from the heart and the arm enter the same part of the spinal cord",
+    "Pain signals leak from the heart into the blood and reach the arm",
+    "The brain expects signals on that pathway to come from the surface of the body"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is referred pain: a labeled line shared by two sources.",
+    "options": [
+     "No new nerves are involved.",
+     "Right: they end on some of the same second neurons.",
+     "Pain is carried by axons.",
+     "Right: skin and muscle send most of the messages, so the source is misjudged."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-15",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one invented test, two pins must be 2 mm apart on a fingertip and 40 mm apart on the back to be felt as two. What do the numbers show? Select all that apply.",
+   "options": [
+    "The distance on the back is 20 times larger",
+    "The skin of the back is 20 times thicker",
+    "The back needs 20 times more pressure to feel a pin",
+    "The fingertip has a smaller area in the cortex than the back"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Small receptive fields and a large share of cortex go with fine resolution.",
+    "options": [
+     "Right: 40/2 = 20.",
+     "Thickness was not measured. The density of receptors and the size of fields explain the difference.",
+     "The test is about telling two points apart, not about the pressure.",
+     "It has a much larger one for its size."
+    ]
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-16",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the route of a signal for fine touch from the left hand.",
+   "why": {
+    "correct": "Three neurons do the job: skin to medulla, medulla to thalamus, thalamus to cortex."
+   },
+   "specific": {
+    "frame": "It climbs the spinal cord on the ___ side, crosses in the ___, and ends in the somatosensory cortex on the ___ side.",
+    "slots": {
+     "a": {
+      "label": "Side in the cord",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fine touch does not cross in the cord. Pain does."
+      }
+     },
+     "b": {
+      "label": "Place of crossing",
+      "options": [
+       "medulla",
+       "thalamus",
+       "spinal cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The thalamus is the relay after the crossing.",
+       "2": "That is true for pain and temperature."
+      }
+     },
+     "c": {
+      "label": "Side in the cortex",
+      "options": [
+       "right",
+       "left"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each half of the cortex serves the opposite side of the body."
+      }
+     }
+    },
+    "model": "It climbs the spinal cord on the left side, crosses in the medulla, and ends in the somatosensory cortex on the right side."
+   }
+  },
+  {
+   "id": "hph-touch-temperature-pain-17",
+   "unit": "sensory-physiology",
+   "topic": "touch-temperature-pain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Morphine acts on receptors for the body’s own opioids in the spinal cord. At the ends of pain axons it closes Ca<sup>2+</sup> channels. What follows?",
+   "options": [
+    "Action potentials in the pain axons stop in the skin",
+    "The axons release less transmitter onto the next neuron",
+    "The pain axons depolarize more and fire more often in the skin",
+    "Touch is lost along with the pain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neurons from the brainstem use the same receptors when they turn pain down in an emergency.",
+    "options": [
+     "The action in question is at the far end, in the spinal cord.",
+     "Right: without Ca<sup>2+</sup> entry vesicles do not fuse, so the message is not passed on.",
+     "Closing Ca<sup>2+</sup> channels does not do that.",
+     "Opioid receptors sit mainly on the pain pathway, so touch is mostly spared."
+    ]
+   }
+  }
+ ]
+}

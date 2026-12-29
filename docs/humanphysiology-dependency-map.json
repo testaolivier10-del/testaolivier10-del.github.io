@@ -4442,6 +4442,95 @@
    ]
   },
   {
+   "id": "synapse",
+   "term": "synapse",
+   "aliases": [
+    "chemical synapse",
+    "synaptic transmission"
+   ],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "neurotransmitter",
+    "axon"
+   ]
+  },
+  {
+   "id": "electrical-synapse",
+   "term": "electrical synapse",
+   "aliases": [],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synapse",
+    "gap-junction"
+   ]
+  },
+  {
+   "id": "synaptic-cleft",
+   "term": "synaptic cleft",
+   "aliases": [],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "synaptic-vesicle",
+   "term": "synaptic vesicle",
+   "aliases": [
+    "presynaptic",
+    "postsynaptic"
+   ],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "snare-proteins",
+   "term": "SNARE protein",
+   "aliases": [
+    "synaptotagmin",
+    "botulinum toxin"
+   ],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synaptic-vesicle",
+    "exocytosis"
+   ]
+  },
+  {
+   "id": "quantal-release",
+   "term": "quantal release",
+   "aliases": [
+    "quantum of transmitter"
+   ],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synaptic-vesicle"
+   ]
+  },
+  {
+   "id": "synaptic-delay",
+   "term": "synaptic delay",
+   "aliases": [],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "transmitter-reuptake",
+   "term": "reuptake",
+   "aliases": [
+    "reuptake inhibitor"
+   ],
+   "taughtIn": "synaptic-transmission",
+   "dependsOn": [
+    "synaptic-cleft",
+    "secondary-active-transport"
+   ]
+  },
+  {
    "id": "sensory-transduction",
    "term": "sensory transduction",
    "aliases": [],
@@ -4554,18 +4643,6 @@
    "taughtIn": "touch-temperature-pain",
    "dependsOn": [
     "sensory-receptor-classes"
-   ]
-  },
-  {
-   "id": "sensory-fiber-classes",
-   "term": "C fiber",
-   "aliases": [
-    "A-delta fiber",
-    "A-beta fiber"
-   ],
-   "taughtIn": "touch-temperature-pain",
-   "dependsOn": [
-    "axon"
    ]
   },
   {
@@ -5212,6 +5289,79 @@
    "dependsOn": [
     "laminar-flow"
    ]
+  },
+  {
+   "id": "vascular-compliance",
+   "term": "vascular compliance",
+   "aliases": [
+    "arterial compliance",
+    "venous compliance"
+   ],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": []
+  },
+  {
+   "id": "windkessel-effect",
+   "term": "Windkessel effect",
+   "aliases": [
+    "pressure reservoir"
+   ],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": [
+    "vascular-compliance",
+    "diastole"
+   ]
+  },
+  {
+   "id": "pulse-pressure",
+   "term": "pulse pressure",
+   "aliases": [],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": [
+    "stroke-volume",
+    "vascular-compliance"
+   ]
+  },
+  {
+   "id": "mean-arterial-pressure",
+   "term": "mean arterial pressure",
+   "aliases": [],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": [
+    "cardiac-output",
+    "total-peripheral-resistance"
+   ]
+  },
+  {
+   "id": "korotkoff-sounds",
+   "term": "Korotkoff sounds",
+   "aliases": [
+    "Korotkoff sound"
+   ],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": [
+    "turbulent-flow"
+   ]
+  },
+  {
+   "id": "blood-flow-velocity",
+   "term": "velocity of blood flow",
+   "aliases": [
+    "flow velocity"
+   ],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": [
+    "bulk-flow"
+   ]
+  },
+  {
+   "id": "laplace-law",
+   "term": "law of Laplace",
+   "aliases": [
+    "Laplace's law"
+   ],
+   "taughtIn": "arteries-pulse-pressure",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
