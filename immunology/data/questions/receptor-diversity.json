@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "receptor-diversity-s1": {
+   "kind": "quantitative",
+   "title": "Reading one seam",
+   "text": "A heavy chain joint from one B cell is compared with the segments it came from. The segments are shortened for practice. In the seam, bases that match no segment were added while the ends were joined.",
+   "invented": true,
+   "table": {
+    "caption": "One heavy chain joint (invented data for practice)",
+    "cols": [
+     "Piece",
+     "Sequence, 5' to 3'"
+    ],
+    "rows": [
+     [
+      "End of the V segment",
+      "TGTGCGAGA"
+     ],
+     [
+      "Whole D segment",
+      "GGTATAGCAGC"
+     ],
+     [
+      "Start of the J segment",
+      "ACTACTGG"
+     ],
+     [
+      "Joint found in the B cell",
+      "TGTGCGAGA TC CCA TATAGCA TT GT ACTACTGG"
+     ]
+    ]
+   }
+  },
+  "receptor-diversity-s2": {
+   "kind": "quantitative",
+   "title": "Mice without TdT",
+   "text": "Researchers read 1,000 heavy chain joints from each of three groups of mice.",
+   "invented": true,
+   "table": {
+    "caption": "Heavy chain joints in three groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "N nucleotides per joint, average",
+     "Different sequences in 1,000 joints",
+     "Joints also found in a second mouse"
+    ],
+    "rows": [
+     [
+      "Adult, complete",
+      "3.8",
+      "964",
+      "5"
+     ],
+     [
+      "Adult, no TdT",
+      "0.1",
+      "618",
+      "74"
+     ],
+     [
+      "Newborn, complete",
+      "0.3",
+      "655",
+      "66"
+     ]
+    ]
+   }
+  },
+  "receptor-diversity-s3": {
+   "kind": "quantitative",
+   "title": "Is the seam readable?",
+   "text": "Four developing B cells have each joined one heavy chain gene. The lab counts the bases from the first base of the last conserved codon in V to the last base of the first conserved codon in J, and looks for stop codons in between.",
+   "invented": true,
+   "table": {
+    "caption": "Four joints (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Bases",
+     "Stop codon in frame?"
+    ],
+    "rows": [
+     [
+      "1",
+      "45",
+      "no"
+     ],
+     [
+      "2",
+      "43",
+      "no"
+     ],
+     [
+      "3",
+      "51",
+      "yes"
+     ],
+     [
+      "4",
+      "38",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-receptor-diversity-1",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which enzyme adds random bases, with no template, where gene segments are joined?",
+   "options": [
+    "DNA polymerase, copying the strand opposite",
+    "DNA ligase IV, working together with the protein Ku",
+    "The RAG recombinase, made of RAG1 and RAG2",
+    "Terminal deoxynucleotidyl transferase, TdT"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "N is for \"nontemplated\": nothing dictates the sequence.",
+    "options": [
+     "A polymerase needs a template to copy, so its bases are not random.",
+     "Ligase seals the ends. It adds no bases either.",
+     "RAG cuts the DNA beside the segments. It adds no bases.",
+     "Right: TdT adds N nucleotides to open DNA ends."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-2",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bases of the D segment were trimmed away?",
+   "stimulus": "receptor-diversity-s1",
+   "why": {
+    "correct": "The D segment has 11 bases, and 7 of them (TATAGCA) are in the joint. So $11 - 7 = 4$ were lost, two from each end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is how many bases of D were kept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-3",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two bases TC lie right after the V segment, which ends in GA. Why are they called P nucleotides?",
+   "stimulus": "receptor-diversity-s1",
+   "options": [
+    "They were copied from the J segment beside them",
+    "They are the first two bases of the D segment",
+    "They were placed there by TdT without any template",
+    "They mirror the V end, as opened hairpins do"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "P is for \"palindrome\". A hairpin opened off center leaves the end of the other strand hanging out.",
+    "options": [
+     "The J segment begins with AC. Its mirror image is the GT found next to J.",
+     "The D segment begins with GG, and its first two bases were trimmed.",
+     "Those are N nucleotides. TC can be predicted from the end of V.",
+     "Right: TC is the partner strand of GA read backward, so GATC is a palindrome."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-4",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the P nucleotides TC and GT are counted, how many bases in the joint are N nucleotides?",
+   "stimulus": "receptor-diversity-s1",
+   "why": {
+    "correct": "CCA and TT match no segment and mirror no end: $3 + 2 = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That counts the four P nucleotides as well. Those mirror the ends of V and J."
+     },
+     {
+      "value": 3,
+      "why": "There is a second group on the other side of D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-5",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many codons does this joint spell, from TGT at the start to TGG at the end?",
+   "stimulus": "receptor-diversity-s1",
+   "why": {
+    "correct": "The joint has $9 + 2 + 3 + 7 + 2 + 2 + 8 = 33$ bases, and $\\frac{33}{3} = 11$ codons. A whole number means that J is read in frame."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        9,
+        2,
+        3,
+        7,
+        2,
+        2,
+        8
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the number of bases. Three bases make one codon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-6",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen if TdT had added one more base to this joint?",
+   "stimulus": "receptor-diversity-s1",
+   "options": [
+    "J would be read out of frame, and the chain would fail",
+    "Nothing would change, since N bases are cut out later",
+    "One amino acid would be added, and the chain would work",
+    "The V segment would be misread from its first codon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About two joints in three fail in this way. Variety has a price.",
+    "options": [
+     "Right: 34 bases is not a multiple of 3, so everything after the extra base is misread.",
+     "They are part of the exon. Splicing removes introns.",
+     "That takes three extra bases, one whole codon.",
+     "Reading starts in V, before the seam. The error begins at the extra base."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-7",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does losing TdT do to the joints?",
+   "stimulus": "receptor-diversity-s2",
+   "options": [
+    "Variety drops, and two mice share more joints",
+    "Joining stops, so there are few B cells to test",
+    "Variety rises, because fewer joints are spoiled",
+    "Variety stays the same, but joints become longer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without random bases, many cells reach the same sequence by the same route.",
+    "options": [
+     "Right: 618 different sequences instead of 964, and 74 shared joints instead of 5.",
+     "A thousand joints were read. Joining goes on without TdT.",
+     "The number of different sequences fell from 964 to 618.",
+     "Joints without N nucleotides are shorter, and variety fell."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-8",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Shared joints are how many times as common in mice without TdT as in complete adults?",
+   "stimulus": "receptor-diversity-s2",
+   "why": {
+    "correct": "$\\frac{74}{5} = 14.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      74,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        74,
+        5
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-9",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason that newborn mice resemble the mice without TdT?",
+   "stimulus": "receptor-diversity-s2",
+   "options": [
+    "They have already met the microbes of the adults",
+    "Their developing B cells lack the RAG proteins",
+    "They have inherited fewer V, D and J segments",
+    "Their developing B cells make little TdT"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Early in life mice make a simpler set of receptors. Adults make a wider one.",
+    "options": [
+     "Joining happens before any microbe is met, so it does not depend on infection.",
+     "Without RAG there would be no joints to read.",
+     "Newborns and adults of one strain carry the same segments.",
+     "Right: they have hardly any N nucleotides, and the enzyme that adds them is switched on after birth."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-10",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusions do these data support? Select all that apply.",
+   "stimulus": "receptor-diversity-s2",
+   "options": [
+    "Joints without N nucleotides give no antibody",
+    "Mice without TdT catch more infections",
+    "Segment choice alone still gives much variety",
+    "TdT chooses which V segment is used"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Stay with what was measured.",
+    "options": [
+     "The table does not measure antibody, and newborns do make antibody.",
+     "Infections were not measured here.",
+     "Without TdT, 618 of 1,000 joints were still different.",
+     "The table counts N nucleotides and sequences. It says nothing about V choice."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-11",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the cells has a productive joint?",
+   "stimulus": "receptor-diversity-s3",
+   "options": [
+    "Cell 3",
+    "Cell 2",
+    "Cell 1",
+    "Cell 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two tests: in frame, and no stop.",
+    "options": [
+     "51 is a multiple of 3, but a stop codon ends the chain early.",
+     "43 divided by 3 leaves 1, so J is out of frame.",
+     "Right: 45 is a multiple of 3, and there is no stop codon.",
+     "38 divided by 3 leaves 2, so J is out of frame."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-12",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the number of bases at a seam is random, what is the chance that J ends up in frame? Give a fraction or a decimal.",
+   "stimulus": "receptor-diversity-s3",
+   "why": {
+    "correct": "The count can leave 0, 1 or 2 after division by 3, and just one of these is in frame: $\\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "There are three reading frames, not two."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the chance of being out of frame."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-13",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell has two copies of the heavy chain locus. What is the chance that both joints are out of frame?",
+   "stimulus": "receptor-diversity-s3",
+   "why": {
+    "correct": "Each fails with a chance of $\\frac{2}{3}$, and the two are independent: $\\frac{2}{3} \\times \\frac{2}{3} = \\frac{4}{9}$, about 0.44. Such a cell dies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      "2/3",
+      "2/3"
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the chance for one copy. Both must fail."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        9
+       ]
+      },
+      "why": "That is the chance that both are in frame."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-14",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "TdT adds 6 bases at one seam, and each can be A, C, G or T. How many different sequences are possible?",
+   "why": {
+    "correct": "Four choices at each of six places: $4^6 = 4096$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      4,
+      6
+     ]
+    },
+    "prob": false,
+    "rel": 0.005,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "You multiplied 4 by 6. The choices at each place multiply with one another."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-15",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Identical twins compare the antibody genes of their B cells. Which features should match closely between them? Select all that apply.",
+   "options": [
+    "The V segments in their germline DNA",
+    "The N nucleotides in their heavy chain joints",
+    "The spacer lengths in their recombination signals",
+    "The CDR3 sequences of most of their B cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Inherited parts match. Seams do not.",
+    "options": [
+     "Twins inherit the same loci.",
+     "TdT adds them at random in each cell, so they differ.",
+     "These are part of the inherited DNA as well.",
+     "CDR3 is made at the seam, which differs from cell to cell and from twin to twin."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-16",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A joint has two P nucleotides beside V but none beside D. What most likely happened at the D end?",
+   "options": [
+    "Its tip was trimmed, and the mirror bases went with it",
+    "Its hairpin was sealed by the ligase before it was opened",
+    "Its bases were copied from the V segment next to it",
+    "Its recombination signal was left in the finished joint"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "P nucleotides survive when a segment end is not trimmed.",
+    "options": [
+     "Right: P nucleotides sit at the very tip. Trimming removes them first.",
+     "A sealed hairpin could not be joined to anything.",
+     "No step in the process copies one segment into another.",
+     "The signals leave with the signal joint."
+    ]
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-17",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the sources of variety.",
+   "why": {
+    "correct": "Choosing and pairing are combinatorial. Changing the seam is junctional."
+   },
+   "specific": {
+    "frame": "Choosing one of 40 V segments is ___ diversity. Trimming two bases from a D segment is ___ diversity. Pairing one heavy chain with a kappa or a lambda chain is ___ diversity.",
+    "slots": {
+     "a": {
+      "label": "V choice",
+      "options": [
+       "combinatorial",
+       "junctional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No base changes at a seam here. A ready-made piece is chosen."
+      }
+     },
+     "b": {
+      "label": "Trimming",
+      "options": [
+       "junctional",
+       "combinatorial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The choice of D has been made. Now its end is altered at the seam."
+      }
+     },
+     "c": {
+      "label": "Pairing chains",
+      "options": [
+       "combinatorial",
+       "junctional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two finished chains are combined. No joint is altered."
+      }
+     }
+    },
+    "model": "V choice is combinatorial, trimming is junctional, and pairing chains is combinatorial."
+   }
+  },
+  {
+   "id": "imm-receptor-diversity-18",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "receptor-diversity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Estimates for human antibodies run to 10<sup>13</sup> possible sequences or more. A person has roughly 10<sup>11</sup> B cells. What follows?",
+   "options": [
+    "The estimate is wrong, because cells limit variety",
+    "A person carries a small sample of what is possible",
+    "Two people will have nearly identical B cell receptors",
+    "Each B cell carries about 100 kinds of receptor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Possible and present are different numbers.",
+    "options": [
+     "The estimate counts what the process could make. It does not claim that all exist at once.",
+     "Right: there are at least 100 times more possible sequences than cells to carry them.",
+     "Each person draws a different small sample, so most sequences differ, even between identical twins.",
+     "One B cell carries one kind. The extra sequences are simply not present."
+    ]
+   }
+  }
+ ]
+}

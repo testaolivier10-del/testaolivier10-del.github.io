@@ -1,0 +1,57 @@
+<p>Identical twins inherit the same V, D and J segments. Yet if you read the antibody genes in their B cells, most of the sequences differ, between the twins and from cell to cell. The segments are the same. The seams are not.</p>
+<p>This topic adds up the sources of variety in antigen receptors. B cells and T cells use the same tricks.</p>
+
+<h2>Source 1: choosing and pairing</h2>
+<p><b>Combinatorial diversity</b> is variety by choice. A cell chooses one V, one J and, in some chains, one D. Then two different chains pair up, and each pair makes its own binding site.</p>
+<p>With typical human numbers, choosing segments gives several thousand heavy chains and about 300 light chains. Together that is one to two million pairs. It sounds like a lot. It is the small part.</p>
+
+<h2>Source 2: changing the seam</h2>
+<p><b>Junctional diversity</b> is made where the segments meet. Recall from RAG and V(D)J recombination that the cut ends are closed hairpins. Three things happen to them.</p>
+<ul>
+<li><b>P nucleotides.</b> Artemis often opens the hairpin a few bases away from the tip. One strand is then longer, and its extra bases mirror the end of the segment. An end that reads GA gains TC. The seam reads GATC, a palindrome, and that is what P stands for.</li>
+<li><b>Trimming.</b> Enzymes chew back the open ends, so part of a segment is lost.</li>
+<li><b>N nucleotides.</b> The enzyme <b>terminal deoxynucleotidyl transferase</b> (TdT) adds bases at random, often up to about 20 of them. N stands for "nontemplated".</li>
+</ul>
+<figure id="fig-seam" data-fig="receptor-diversity-seam"><figcaption>Top: how a P nucleotide arises. Bottom: a whole seam, 33 bases or 11 codons long.</figcaption></figure>
+<p>A trimmed end shows no P nucleotides, because the palindrome was at the tip that was removed. That is why the D segment in the figure has none.</p>
+<p>The seam codes for CDR3, the loop in the middle of the binding site. So receptors differ most exactly where they touch the antigen.</p>
+
+<h2>Reading a seam</h2>
+<div class="worked">
+<p><b>Worked problem: name every base.</b> A light chain V segment ends in …TGTCAGCAG. The J segment starts with TGGACG. The joined gene reads …TGTCAGCAG CT AG CA TGGACG. What are the extra bases?</p>
+<p><b>1. Mark the segments.</b> V is complete, and J is complete. Six bases lie between them: CTAGCA.</p>
+<p><b>2. Test for P next to V.</b> V ends in AG. Its mirror image is the partner strand read backward: CT. The first two extra bases are CT, so they are P nucleotides.</p>
+<p><b>3. Test for P next to J.</b> J starts with TG. The mirror image is CA. The last two extra bases are CA, so they are P nucleotides.</p>
+<p><b>4. The rest.</b> AG matches nothing. These are 2 N nucleotides.</p>
+<p><b>5. Check the frame.</b> From TGT to the TGG at the start of J there are 9 + 6 + 3 = 18 bases, or 6 codons. J is in frame.</p>
+</div>
+
+<h2>Two out of three fail</h2>
+<p>Bases come in threes. The number at a seam is random, so it can leave 0, 1 or 2 bases over. Only a remainder of 0 keeps J in frame. A joint that can be read through is a <b>productive rearrangement</b>. About one in three passes, and stop codons spoil some more.</p>
+<div class="worked">
+<p><b>Worked problem: does a second try help?</b> A developing B cell can try its heavy chain locus on one chromosome and, if that fails, on the other. Count a joint as good if it is in frame. What share of cells succeeds?</p>
+<p><b>1. First try works:</b> 1/3.</p>
+<p><b>2. First fails, second works:</b> 2/3 × 1/3 = 2/9.</p>
+<p><b>3. Add:</b> 3/9 + 2/9 = 5/9, about 56%.</p>
+<p><b>4. Check with the failures.</b> Both fail: 2/3 × 2/3 = 4/9. And 5/9 + 4/9 = 1. Good.</p>
+</div>
+
+<h2>The whole count</h2>
+<table class="compare">
+<thead><tr><th>Source</th><th>Type</th><th>Adds roughly</th></tr></thead>
+<tbody>
+<tr><th>Choice of V, D and J</th><td>combinatorial</td><td>thousands of heavy chains, hundreds of light chains</td></tr>
+<tr><th>Pairing of two chains</th><td>combinatorial</td><td>one to two million pairs</td></tr>
+<tr><th>Trimming, P and N at the seams</th><td>junctional</td><td>a further factor of ten million or more</td></tr>
+</tbody>
+</table>
+<p>Textbooks reach totals near 10<sup>13</sup> or 10<sup>14</sup> for antibodies, and more for T cell receptors. Newer estimates differ widely, because the answer depends on how many random bases you allow. The lesson is safe: the number of possible receptors is far larger than the number of lymphocytes in one body. Each of us carries a sample.</p>
+<div class="imm-preview"><p><b>Looking ahead.</b> B cells have one more source, used after they meet an antigen. They mutate their finished antibody genes. It is called somatic hypermutation, and T cells do not do it. You will meet it in Chapter 11.</p></div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping P and N.</b> P can be predicted from the segment beside it. N cannot.</li>
+<li><b>Crediting RAG with the added bases.</b> RAG cuts. TdT adds.</li>
+<li><b>Thinking microbes shape the seams.</b> The cell has met no antigen yet. Variety comes first, and selection comes after.</li>
+<li><b>Reading "possible" as "present".</b> No one has 10<sup>13</sup> B cells.</li>
+</ul>
