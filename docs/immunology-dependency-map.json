@@ -7009,6 +7009,82 @@
    ]
   },
   {
+   "id": "dimeric-iga",
+   "term": "dimeric IgA",
+   "aliases": [
+    "IgA dimer",
+    "IgA dimers"
+   ],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "iga",
+    "j-chain"
+   ]
+  },
+  {
+   "id": "polymeric-ig-receptor",
+   "term": "polymeric immunoglobulin receptor",
+   "aliases": [
+    "polymeric Ig receptor",
+    "poly-Ig receptor",
+    "pIgR"
+   ],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "dimeric-iga"
+   ]
+  },
+  {
+   "id": "transcytosis",
+   "term": "transcytosis",
+   "aliases": [],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "polymeric-ig-receptor"
+   ]
+  },
+  {
+   "id": "secretory-component",
+   "term": "secretory component",
+   "aliases": [],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "polymeric-ig-receptor"
+   ]
+  },
+  {
+   "id": "secretory-iga-term",
+   "term": "secretory IgA",
+   "aliases": [
+    "SIgA",
+    "sIgA"
+   ],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "secretory-component"
+   ]
+  },
+  {
+   "id": "immune-exclusion",
+   "term": "immune exclusion",
+   "aliases": [],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "secretory-iga-term"
+   ]
+  },
+  {
+   "id": "iga-protease",
+   "term": "IgA protease",
+   "aliases": [
+    "IgA proteases"
+   ],
+   "taughtIn": "secretory-iga",
+   "dependsOn": [
+    "secretory-iga-term"
+   ]
+  },
+  {
    "id": "extracellular-bacterium",
    "term": "extracellular bacterium",
    "aliases": [
