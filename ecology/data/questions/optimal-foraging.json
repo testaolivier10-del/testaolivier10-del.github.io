@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "optimal-foraging-s1": {
+   "kind": "quantitative",
+   "title": "Gulls and cockles",
+   "text": "Gulls fly up with a cockle and drop it on rocks. If it does not break, they pick it up and try again. Researchers dropped cockles from four heights.",
+   "invented": true,
+   "table": {
+    "caption": "Dropping cockles on rock (invented data for practice)",
+    "cols": [
+     "Drop height (m)",
+     "Mean number of drops until it breaks",
+     "Total climb (m)"
+    ],
+    "rows": [
+     [
+      "1.5",
+      "20",
+      "30"
+     ],
+     [
+      "3.0",
+      "6.0",
+      "18"
+     ],
+     [
+      "4.5",
+      "3.4",
+      "?"
+     ],
+     [
+      "7.0",
+      "2.6",
+      "18.2"
+     ]
+    ]
+   }
+  },
+  "optimal-foraging-s2": {
+   "kind": "quantitative",
+   "title": "A kingfisher and two kinds of fish",
+   "text": "A kingfisher meets large and small fish. The table shows the energy in one fish and the time to catch, kill and swallow it.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of prey (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Energy (kJ)",
+     "Handling time (s)"
+    ],
+    "rows": [
+     [
+      "Large",
+      "30",
+      "60"
+     ],
+     [
+      "Small",
+      "4",
+      "20"
+     ]
+    ]
+   }
+  },
+  "optimal-foraging-s3": {
+   "kind": "quantitative",
+   "title": "A hamster fills its cheeks",
+   "text": "A wild hamster collects seeds in patches and carries them to its burrow. The longer it stays, the slower the seeds come in, because the easy ones go first.",
+   "invented": true,
+   "table": {
+    "caption": "Loading seeds (invented data for practice)",
+    "cols": [
+     "Time in the patch (s)",
+     "Seeds in the cheeks"
+    ],
+    "rows": [
+     [
+      "10",
+      "20"
+     ],
+     [
+      "20",
+      "32"
+     ],
+     [
+      "30",
+      "38"
+     ],
+     [
+      "40",
+      "44"
+     ],
+     [
+      "60",
+      "50"
+     ]
+    ]
+   }
+  },
+  "optimal-foraging-s4": {
+   "kind": "quantitative",
+   "title": "Seeds left in a tray",
+   "text": "Trays with 10.0 g of seeds mixed into sand are set out for gerbils. In the morning the seeds that are left are weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Mean mass of seeds left (invented data for practice)",
+    "cols": [
+     "Place of the tray",
+     "Seeds left, dark night (g)",
+     "Seeds left, full moon (g)"
+    ],
+    "rows": [
+     [
+      "Under a bush",
+      "1.2",
+      "1.8"
+     ],
+     [
+      "In the open",
+      "2.0",
+      "4.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-optimal-foraging-1",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A robin sings in spring because longer days raise its hormone levels. What kind of explanation is this?",
+   "options": [
+    "A proximate one",
+    "An ultimate one",
+    "An explanation by optimal foraging",
+    "An explanation by genetic drift"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Proximate: how does it work? Ultimate: why did it evolve? Both can be true of the same song.",
+    "options": [
+     "Right: it says how the song is set off inside the bird.",
+     "That would say how singing helps the bird to leave offspring.",
+     "Foraging is about finding food.",
+     "Drift is chance change in a population."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-2",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total climb at 4.5 m, in meters?",
+   "stimulus": "optimal-foraging-s1",
+   "why": {
+    "correct": "$4.5 \\times 3.4 = 15.3$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.5,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        4.5,
+        3.4
+       ]
+      },
+      "why": "The gull climbs 4.5 m for each drop, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-3",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If gulls spend as little energy on climbing as possible, from which of these heights should they drop?",
+   "stimulus": "optimal-foraging-s1",
+   "options": [
+    "1.5 m, because each climb is short",
+    "3.0 m, because it is close to the lowest height that works",
+    "4.5 m, because the total climb is smallest",
+    "7.0 m, because the fewest drops are needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low drops need many tries. High drops waste climbing. The best height lies between.",
+    "options": [
+     "It takes 20 climbs, 30 m in all.",
+     "18 m in all, more than needed.",
+     "Right: 15.3 m in all.",
+     "Few drops, but each one costs 7 m: 18.2 m in all."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-4",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where many other gulls stand nearby and steal broken cockles, the gulls drop from 2 to 3 m. How does this fit the idea that they do what pays best?",
+   "stimulus": "optimal-foraging-s1",
+   "options": [
+    "It does not fit, since the total climb is larger",
+    "A low drop lets the gull reach its food before a thief",
+    "It shows that gulls choose heights at random",
+    "It shows that cockles break more easily near other gulls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A model that fails often has a missing cost. Add it and test again.",
+    "options": [
+     "Climbing is one cost. Losing the meal is another.",
+     "Right: with thieves about, the best height is lower.",
+     "They change height with the situation, which is the opposite of random.",
+     "The shells and the rocks are the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-5",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the profitability of a small fish, in kJ per second?",
+   "stimulus": "optimal-foraging-s2",
+   "why": {
+    "correct": "$\\frac{4}{20} = 0.20$ kJ per second. A large fish gives $\\frac{30}{60} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "kJ per second",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        4
+       ]
+      },
+      "why": "Divide energy by time, not time by energy."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        60
+       ]
+      },
+      "why": "That is the large fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-6",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, the bird searches 240 s to find a large fish. Write the setup for its rate of gain if it takes large fish and nothing else. Then give the number in kJ per second.",
+   "stimulus": "optimal-foraging-s2",
+   "why": {
+    "correct": "Each large fish takes 240 s to find and 60 s to eat: $\\frac{30}{300} = 0.10$ kJ per second."
+   },
+   "setup": {
+    "answer": "30/(240+60)",
+    "mistakes": [
+     {
+      "expr": "(30+4)/(240+60)",
+      "why": "Leave the small fish out. The bird takes large fish and nothing else."
+     },
+     {
+      "expr": "30/240 + 30/60",
+      "why": "Add the two times first. You cannot add the two rates."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "marginal",
+      "args": [
+       30,
+       60,
+       240
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-7",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "It now meets a small fish. What should it do to gain energy fastest?",
+   "stimulus": "optimal-foraging-s2",
+   "options": [
+    "Pass it by, since a large fish is more profitable",
+    "Take it, since 0.20 is more than 0.10 kJ per second",
+    "Take it, since 4 kJ is more than nothing",
+    "Pass it by, since it holds just 4 kJ"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the profitability of the poorer item with the rate the bird gets without it, search included.",
+    "options": [
+     "It is, but finding one takes 240 s on average.",
+     "Right: eating the small fish pays better than going on with the search.",
+     "That would be true of any food. The question is what else the bird could do in 20 s.",
+     "A small meal that is fast to eat can still be worth it."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-8",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Large fish become more common, so the search gets shorter. At what search time, in seconds, does the small fish stop being worth it?",
+   "stimulus": "optimal-foraging-s2",
+   "why": {
+    "correct": "The rate from large fish must equal 0.20: $\\frac{30}{S + 60} = 0.20$, so $S + 60 = 150$ and $S = 90$ s. With less search than that, the bird should ignore small fish."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        30,
+        0.2
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is search and handling together. Take off the 60 s of handling."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        0.5
+       ]
+      },
+      "why": "That uses the profitability of the large fish. Use that of the small one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-9",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With large fish at a search time of 60 s, small fish become ten times as common. What does the model predict?",
+   "stimulus": "optimal-foraging-s2",
+   "options": [
+    "The bird switches to small fish",
+    "The bird takes both kinds in equal numbers",
+    "The bird takes small fish, but in one out of ten cases",
+    "It goes on ignoring small fish"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In this model, whether to eat the poorer food depends on how common the better food is.",
+    "options": [
+     "Each small fish still yields 0.20 kJ per second, against 0.25 without it.",
+     "The decision depends on the gain rates, not on what is there.",
+     "The simple model gives all or nothing.",
+     "Right: $\\frac{30}{120} = 0.25$ is more than 0.20, however many small fish there are."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-10",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The trip to the patch and back takes 20 s. How many seeds per second does the hamster bring home if it stays 20 s?",
+   "stimulus": "optimal-foraging-s3",
+   "why": {
+    "correct": "$\\frac{32}{20 + 20} = 0.80$ seeds per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      32,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "seeds per second",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        32,
+        20
+       ]
+      },
+      "why": "The trip takes time as well. Divide by 40 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-11",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another patch is three times as far, so the trip takes 60 s. Which of the listed times in the patch gives the highest rate, in seconds?",
+   "stimulus": "optimal-foraging-s3",
+   "why": {
+    "correct": "Rates for 10, 20, 30, 40 and 60 s: 0.29, 0.40, 0.42, 0.44 and 0.42 seeds per second. The best is 40 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That was best for the short trip."
+     },
+     {
+      "value": 60,
+      "why": "50 seeds are the most per trip, but $\\frac{50}{120} = 0.42$ is less than 0.44."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-12",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a longer trip make a longer stay worthwhile?",
+   "stimulus": "optimal-foraging-s3",
+   "options": [
+    "Each trip costs more, so it pays to come home with more",
+    "Distant patches hold more seeds",
+    "The hamster needs to rest after the trip",
+    "Seeds come in faster after a long trip"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a prediction of the marginal value theorem, and many animals that carry food home follow it.",
+    "options": [
+     "Right: the fixed cost of travel is spread over a larger load.",
+     "In this example the seeds come in at the same pace in both.",
+     "Rest is not part of the reasoning.",
+     "The table is the same for both patches."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-13",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams did the gerbils take from a tray in the open under a full moon?",
+   "stimulus": "optimal-foraging-s4",
+   "why": {
+    "correct": "$10.0 - 4.6 = 5.4$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      4.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.6,
+      "why": "That is what they left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-14",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of the pattern?",
+   "stimulus": "optimal-foraging-s4",
+   "options": [
+    "Gerbils are less hungry when the moon is full",
+    "Seeds are harder to find in moonlight",
+    "Gerbils quit sooner where owls can see them",
+    "Seeds in the open taste worse to gerbils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The food left behind, the giving-up density, measures how high the animal rates the cost of staying.",
+    "options": [
+     "Then they would also leave much more under the bush.",
+     "Light would make them easier to find, if anything.",
+     "Right: open ground and moonlight together mean danger.",
+     "They are the same seeds, and in the dark the gerbils took nearly as many."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-15",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under a full moon, how many times as much seed is left in the open as under the bush?",
+   "stimulus": "optimal-foraging-s4",
+   "why": {
+    "correct": "$\\frac{4.6}{1.8} = 2.6$ times as much. In the dark it is $\\frac{2.0}{1.2} = 1.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.6,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.6,
+        1.8
+       ]
+      },
+      "why": "That is the difference in grams. Divide to get \"times as much\"."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.6,
+        2.0
+       ]
+      },
+      "why": "That compares two nights in the open. Compare the two places."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-16",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A crab gains 0.060 kJ per second from its usual prey, search included. A snail takes 45 s to open and eat. How much energy must the snail hold, in kJ, to be worth taking?",
+   "why": {
+    "correct": "The snail must match 0.060 kJ per second for 45 s: $0.060 \\times 45 = 2.7$ kJ or more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.06,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        0.06
+       ]
+      },
+      "why": "Energy is rate times time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-17",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements give an <i>ultimate</i> cause of the behavior? Select all that apply.",
+   "options": [
+    "Bees fly to blue flowers because their eyes are sensitive to blue",
+    "Squirrels bury nuts because those that did so survived more winters",
+    "Young owls hunt better each week because they learn",
+    "Toads snap at small moving things because these trigger certain nerve cells"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ultimate explanations speak of survival, reproduction or evolutionary history.",
+    "options": [
+     "That is how it works in the bee.",
+     "Right: it names the effect on survival that selection worked on.",
+     "Learning during life is a proximate matter.",
+     "Nerve cells are part of the mechanism."
+    ]
+   }
+  },
+  {
+   "id": "eco-optimal-foraging-18",
+   "unit": "evolution-behavior",
+   "topic": "optimal-foraging",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The marginal value theorem is tested with birds that carry food to a nest. What should the researcher change to test its main prediction?",
+   "options": [
+    "The number of chicks, while patch and distance stay the same",
+    "The color of the feeder, while its distance stays the same",
+    "The species of bird, with each at its natural distance",
+    "The distance to the feeder, while the feeder stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vary what the model says matters. Hold the rest constant.",
+    "options": [
+     "This tests the effect of demand. The theorem is about travel and patches.",
+     "Color is not part of the theorem.",
+     "Species differ in many ways at once.",
+     "Right: longer trips should go with larger loads."
+    ]
+   }
+  }
+ ]
+}
