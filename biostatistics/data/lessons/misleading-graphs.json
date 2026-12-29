@@ -1,0 +1,71 @@
+{
+ "topic": "misleading-graphs",
+ "hook": "An advertisement shows two bars, and one is three times as tall as the other. The numbers in small print are 82% and 86%. Nobody lied about the numbers. The picture did the lying.",
+ "prereq": [
+  {
+   "q": "Bars of a bar graph show a count or a percent by their...",
+   "options": [
+    "length",
+    "color",
+    "order"
+   ],
+   "correct": 0,
+   "why": "The reader compares lengths.",
+   "review": "frequency-tables-bar-graphs"
+  },
+  {
+   "q": "Counts at one pond are made each week. Which graph shows the change?",
+   "options": [
+    "A line graph",
+    "A pie chart",
+    "A mosaic plot"
+   ],
+   "correct": 0,
+   "why": "The order in time matters, so join the points.",
+   "review": "two-variable-graphs"
+  }
+ ],
+ "figure": {
+  "figure": "bars-full-and-truncated",
+  "caption": "Both graphs are drawn from the same two numbers."
+ },
+ "chain": [
+  {
+   "cause": "The axis of a bar graph is cut off",
+   "effect": "bar lengths no longer match the values, and small gaps look huge"
+  },
+  {
+   "cause": "Pictures grow in height and width at once",
+   "effect": "twice the value looks four times as large"
+  },
+  {
+   "cause": "The time window starts at a low point",
+   "effect": "a long fall can be sold as a rise"
+  },
+  {
+   "cause": "Two scales share one graph",
+   "effect": "the lines meet wherever the drawer wants"
+  }
+ ],
+ "ideas": [
+  "Bars start at zero. Points and lines need not, but the axis must be labeled.",
+  "On a log scale equal steps are equal factors, and zero has no place.",
+  "Before you believe a graph, read the axes: where do they start, what are the units, is the spacing even?",
+  "A clear graph shows the data, names each line directly, gives units and the sample size, and leaves out decoration."
+ ],
+ "misconception": {
+  "wrong": "The bar for L is three times as tall, so L works three times as well.",
+  "right": "The axis starts at 80%. The values are 86% and 82%, a ratio of 1.05."
+ },
+ "check": [
+  "bst-misleading-graphs-1",
+  "bst-misleading-graphs-2",
+  "bst-misleading-graphs-3",
+  "bst-misleading-graphs-5",
+  "bst-misleading-graphs-7",
+  "bst-misleading-graphs-10",
+  "bst-misleading-graphs-12",
+  "bst-misleading-graphs-16"
+ ],
+ "summary": "A misleading graph can be drawn from correct numbers. Check where the axis starts, whether pictures exaggerate by area, whether the scale is logarithmic, whether two scales share a panel, and which part of the data was left out. For your own graphs: bars from zero, even spacing, clear labels, colors that everyone can tell apart, and each value shown when there are few."
+}

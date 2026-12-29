@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "misleading-graphs-s1": {
+   "kind": "visual",
+   "title": "Two cough drops",
+   "text": "In a trial, 82% of people who used drop K and 86% of people who used drop L stopped coughing within 10 days. The two graphs show these same results.",
+   "invented": true,
+   "figure": "bars-full-and-truncated"
+  },
+  "misleading-graphs-s2": {
+   "kind": "quantitative",
+   "title": "Cases in an outbreak",
+   "text": "A town counts the total number of cases during an outbreak.",
+   "invented": true,
+   "table": {
+    "caption": "Total cases by day (invented data for practice)",
+    "cols": [
+     "Day",
+     "Total cases"
+    ],
+    "rows": [
+     [
+      "0",
+      "10"
+     ],
+     [
+      "5",
+      "40"
+     ],
+     [
+      "10",
+      "160"
+     ],
+     [
+      "15",
+      "640"
+     ],
+     [
+      "20",
+      "2,560"
+     ]
+    ]
+   }
+  },
+  "misleading-graphs-s3": {
+   "kind": "visual",
+   "title": "Deer in a reserve",
+   "text": "A reserve counts its deer from the air. The figure shows the counts twice.",
+   "invented": true,
+   "figure": "deer-two-windows"
+  }
+ },
+ "items": [
+  {
+   "id": "bst-misleading-graphs-1",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why should the axis of a bar graph start at zero?",
+   "options": [
+    "Because a measured value is at least zero in biology",
+    "Because the bars would not fit on the page otherwise",
+    "Because the reader compares the lengths of the bars",
+    "Because journals ask for a zero on each axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A bar says \"this much\". Cut off part of it and the message changes.",
+    "options": [
+     "Some values are negative, such as a temperature in °C. That is not the reason.",
+     "Cutting the axis makes more room, not less.",
+     "Right: if the bottom is cut off, the lengths are no longer in proportion to the values.",
+     "Many good line graphs and scatter plots do not start at zero."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-2",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the graph on the right, how many times as tall as the bar for K is the bar for L?",
+   "stimulus": "misleading-graphs-s1",
+   "why": {
+    "correct": "That axis starts at 80, so the bars are $86 - 80 = 6$ and $82 - 80 = 2$ units tall: $\\frac{6}{2} = 3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        86,
+        80
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        82,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        86,
+        82
+       ]
+      },
+      "why": "That is the true ratio of the values. The drawn bars start at 80, not at zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-3",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the true ratio of the two results, L to K?",
+   "stimulus": "misleading-graphs-s1",
+   "why": {
+    "correct": "$\\frac{86}{82} = 1.05$. L did about 5% better than K, not three times as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      86,
+      82
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the ratio of the drawn bars on the right. Use the values."
+     },
+     {
+      "value": 4,
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-4",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fairest way to describe the results in words?",
+   "stimulus": "misleading-graphs-s1",
+   "options": [
+    "L works far better than K for a cough",
+    "86% of L users and 82% of K users stopped coughing within 10 days",
+    "K hardly works for a cough, compared with L",
+    "Compared with K, L triples the chance that a cough stops within 10 days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give the actual values. A reader can then see for themselves how large the gap is.",
+    "options": [
+     "The gap is 4 percentage points on top of 82%.",
+     "Right: it gives both numbers and lets the reader judge the gap.",
+     "82% of K users stopped coughing within 10 days.",
+     "The threefold height comes from the cut axis."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-5",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The company says that a full axis hides the difference. What would show a small difference honestly?",
+   "stimulus": "misleading-graphs-s1",
+   "options": [
+    "Bars from 80 to 90, with a note about the axis in small print",
+    "Bars from 80 to 90, in two bright colors",
+    "Bars from zero, with L drawn twice as wide",
+    "Dots on an axis from 75 to 95, clearly labeled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you need to zoom in, use points and not bars, and label the axis so that nobody misses it.",
+    "options": [
+     "The eye reads the bars long before the note.",
+     "Color does not repair the lengths.",
+     "Width would add a false size difference.",
+     "Right: a dot shows a position, not a length, so a cut axis does not distort it."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-6",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor do the cases grow every 5 days?",
+   "stimulus": "misleading-graphs-s2",
+   "why": {
+    "correct": "$\\frac{40}{10} = 4$, $\\frac{160}{40} = 4$, and so on. The factor is 4 each time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is how many cases were added from day 5 to day 10. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-7",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On an ordinary scale the line looks flat until day 10 and then shoots up. A reporter writes, \"On day 15 something changed.\" What do the numbers say?",
+   "stimulus": "misleading-graphs-s2",
+   "options": [
+    "Nothing changed: the cases grew fourfold in each 5 days",
+    "The reporter is right: growth became much faster after day 10",
+    "The outbreak slowed down after day 15",
+    "The counts before day 10 were too low to be real"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a quantity multiplies, look at ratios, or use a log scale.",
+    "options": [
+     "Right: steady multiplication looks flat first and steep later on an ordinary scale.",
+     "More cases were added, but the factor stayed 4.",
+     "From day 15 to day 20 the factor was 4 again.",
+     "10, 40 and 160 fit the same pattern as the later counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-8",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do these points look on a log scale?",
+   "stimulus": "misleading-graphs-s2",
+   "options": [
+    "They bend upward even more",
+    "They lie on a flat line",
+    "They lie on a straight line that climbs",
+    "They climb steeply first and then slowly level off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On a log scale a straight line means a constant factor, and its steepness shows how large the factor is.",
+    "options": [
+     "A log scale pulls large values together.",
+     "A flat line would mean no growth.",
+     "Right: equal factors become equal steps.",
+     "That would show growth that is slowing."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-9",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What must a reader of a log scale be warned about?",
+   "stimulus": "misleading-graphs-s2",
+   "options": [
+    "Large differences between values look even larger than they are",
+    "Equal steps up the axis do not add equal numbers of cases",
+    "The order of the values is changed",
+    "Zero cases will sit at the bottom of the axis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A log scale is honest about ratios and hides amounts. Label it clearly.",
+    "options": [
+     "They look smaller. From 640 to 2,560 is the same step as from 10 to 40.",
+     "Right: the last step adds 1,920 cases and the first adds 30, and they look alike.",
+     "A larger value still lies higher.",
+     "Zero has no place on a log scale. Dividing by 10 again and again never gets there."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-10",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the count rise from 2016 (120 deer) to 2020 (155 deer)?",
+   "stimulus": "misleading-graphs-s3",
+   "why": {
+    "correct": "$\\frac{155 - 120}{120} = 0.292$, a rise of about 29%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        155,
+        120
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the number of deer. Divide by the starting count, 120."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          155,
+          120
+         ]
+        },
+        155
+       ]
+      },
+      "why": "You divided by the end value. A percent change is measured from the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-11",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the count change from 2004 (310 deer) to 2020 (155 deer)? Give a fall as a negative number.",
+   "stimulus": "misleading-graphs-s3",
+   "why": {
+    "correct": "$\\frac{155 - 310}{310} = -0.50$, a fall of 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        155,
+        310
+       ]
+      },
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": -100,
+      "why": "That divides by the end value. A percent change is measured from the start, 310."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-12",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A press release shows just the years from 2016 and says, \"Deer numbers are up 29%.\" What is wrong?",
+   "stimulus": "misleading-graphs-s3",
+   "options": [
+    "The number 29% is worked out wrongly",
+    "Animals should be shown with bars and not with a line",
+    "The graph does not give the name of the reserve",
+    "The start year was chosen at the lowest point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A true number can mislead. Ask why the graph starts where it starts. Picking a handy window is called cherry-picking.",
+    "options": [
+     "35 more deer on top of 120 is 29%.",
+     "A line is fine for counts over time.",
+     "That would be nice to have. It does not mislead.",
+     "Right: from 2004 on, the count fell by half. The rise is real, but it is a small part of the story."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-13",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A poster shows hospital beds in two years as pictures of a bed. The number of beds doubled, so the second picture is twice as tall and twice as wide. How many times as large is its area?",
+   "why": {
+    "correct": "Height and width both double: $2 \\times 2 = 4$ times the area. The eye sees four times as many beds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the true change in beds. The picture doubles in two directions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-14",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A graph shows ice cream sales on the left axis (0 to 500) and tick bites on the right axis (0 to 20). The two lines lie almost on top of each other. What can you conclude?",
+   "options": [
+    "Little: new axis ranges would move the lines apart",
+    "Ice cream sales lead to tick bites",
+    "There are as many tick bites as ice creams sold",
+    "Both have the same average over the year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two panels, one above the other, are more honest than two scales in one panel.",
+    "options": [
+     "Right: with two scales, the person who draws the graph decides where the lines meet.",
+     "A graph of two lines cannot show that. Warm weather may drive both.",
+     "The scales differ by a factor of 25.",
+     "One runs to 500 and the other to 20."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-15",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps make a graph easier to understand without changing its message? Select all that apply.",
+   "options": [
+    "Writing the name of each line next to it",
+    "Adding a shadow and depth to each bar",
+    "Using colors that people with red-green color blindness can tell apart",
+    "Starting the time axis just before the largest jump"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Good design takes work away from the reader. It does not add decoration.",
+    "options": [
+     "Right: the reader does not have to go back and forth to a color key.",
+     "Depth makes it harder to see where a bar ends.",
+     "Right: many readers have trouble with red against green.",
+     "That changes the message. It picks a window."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-16",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A line graph of a lake's oxygen level spaces the years 1990, 2000, 2010, 2018, 2019 and 2020 evenly along the axis. What does this do?",
+   "options": [
+    "It makes the oxygen levels of the last years look higher",
+    "It stretches the last two years as wide as two decades",
+    "It hides which years were measured",
+    "It does nothing, as long as the years are labeled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time needs a true number line: equal distances for equal times, with gaps where nothing was measured.",
+    "options": [
+     "The heights are not affected.",
+     "Right: a slow change before 2010 looks fast, and one after 2018 looks slow.",
+     "The years are written below. Their spacing is wrong.",
+     "The steepness of a line is read by eye, and the eye does not read labels."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-17",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bar graph shows the average healing time for two bandages: 9 days and 11 days, with 6 patients each. What would you add first?",
+   "options": [
+    "A third dimension, so that the bars stand out",
+    "Exact averages with three decimal places",
+    "A dot for each patient",
+    "A picture of each bandage inside its bar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An average of 11 could come from six patients near 11, or from five at 8 and one at 26.",
+    "options": [
+     "That adds nothing about the patients.",
+     "More digits would suggest an exactness that 6 patients cannot give.",
+     "Right: with 6 patients in a group, the reader should see how much they differ.",
+     "It decorates and does not inform."
+    ]
+   }
+  },
+  {
+   "id": "bst-misleading-graphs-18",
+   "unit": "graphs-summaries",
+   "topic": "misleading-graphs",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A magazine draws a bar graph of the average body temperature in two groups, 36.6 °C and 36.9 °C, with an axis from 36.5 to 37.0. Complete the statement.",
+   "why": {
+    "correct": "Subtract the start of the axis from each value to find the drawn heights: 0.1 and 0.4."
+   },
+   "specific": {
+    "frame": "The bars look very different because the axis is ___. One bar looks ___ times as tall as the other. A better graph uses ___.",
+    "slots": {
+     "a": {
+      "label": "Problem",
+      "options": [
+       "truncated",
+       "logarithmic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A log axis would show multiplications. This is an ordinary axis that does not start at zero."
+      }
+     },
+     "b": {
+      "label": "Height",
+      "options": [
+       "4",
+       "1.01",
+       "0.3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the true ratio. The drawn heights are 0.4 and 0.1.",
+       "2": "That is the difference in degrees."
+      }
+     },
+     "c": {
+      "label": "Better",
+      "options": [
+       "dots",
+       "wider bars"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bars would still start at 36.5."
+      }
+     }
+    },
+    "model": "The bars look very different because the axis is truncated. One bar looks 4 times as tall as the other. A better graph uses dots."
+   }
+  }
+ ]
+}
