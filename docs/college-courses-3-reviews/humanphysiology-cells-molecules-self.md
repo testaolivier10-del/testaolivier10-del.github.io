@@ -15,9 +15,9 @@ Written problems: `frq-hormone-carrier-protein` (9 points), `frq-cell-without-ox
 - Cells replaced per day (330 billion, 80 g): Sender and Milo 2021, nature.com. The split by cell type: sciencealert.com report of the same paper.
 - ATP 0.136 kg per liter of oxygen, about one body weight a day: BioNumbers 105606 (Buono and Kolkhorst 2001).
 - Alcohol dehydrogenase, *K*m about 1 mM for most forms, saturated at low levels: Cederbaum 2012, PMC3484320.
+- Oral rehydration recipe (2.6, 13.5, 1.5, 2.9 g/L; sodium 75, glucose 75 mM): WHO essential medicines list, list.essentialmeds.org.
 
 ## From general knowledge, not looked up
-- WHO oral rehydration recipe (2.6, 13.5, 1.5, 2.9 g/L). Only the total, 20.5 g, was matched, to the title of a UNICEF supply page.
 - Ion concentrations inside and outside cells; about 0.1 kg of ATP in the body; protein synthesis and the Na/K pump each about a quarter of resting
   ATP use (Rolfe and Brown 1997: the PubMed page did not load); 106 ATP and 23 oxygen per palmitic acid; about 20,000 genes; red cells 2.5 × 10¹³, 120 days.
 
