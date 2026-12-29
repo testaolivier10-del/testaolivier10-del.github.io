@@ -2180,7 +2180,9 @@
    "glucagon",
    "prolactin",
    "thyroxine",
-   "adrenal cortex"
+   "adrenal cortex",
+   "vitamin D",
+   "diabetes"
   ]
  },
  "concepts": [
@@ -10912,6 +10914,98 @@
    "taughtIn": "long-term-blood-pressure",
    "dependsOn": [
     "angiotensin-converting-enzyme"
+   ]
+  },
+  {
+   "id": "diuretic",
+   "term": "diuretic",
+   "aliases": [
+    "diuretics"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "tubular-reabsorption"
+   ]
+  },
+  {
+   "id": "loop-diuretic",
+   "term": "loop diuretic",
+   "aliases": [
+    "loop diuretics"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "diuretic",
+    "nkcc2"
+   ]
+  },
+  {
+   "id": "thiazide-diuretic",
+   "term": "thiazide",
+   "aliases": [
+    "thiazides",
+    "thiazide diuretic"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "diuretic"
+   ]
+  },
+  {
+   "id": "potassium-sparing-diuretic",
+   "term": "potassium-sparing diuretic",
+   "aliases": [
+    "potassium-sparing diuretics"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "diuretic",
+    "principal-cell"
+   ]
+  },
+  {
+   "id": "acute-kidney-injury",
+   "term": "acute kidney injury",
+   "aliases": [
+    "AKI"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "glomerular-filtration"
+   ]
+  },
+  {
+   "id": "chronic-kidney-disease",
+   "term": "chronic kidney disease",
+   "aliases": [
+    "CKD"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "glomerular-filtration"
+   ]
+  },
+  {
+   "id": "uremia",
+   "term": "uremia",
+   "aliases": [
+    "uremic"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "chronic-kidney-disease"
+   ]
+  },
+  {
+   "id": "dialysis",
+   "term": "dialysis",
+   "aliases": [
+    "hemodialysis",
+    "peritoneal dialysis"
+   ],
+   "taughtIn": "diuretics-kidney-disease",
+   "dependsOn": [
+    "chronic-kidney-disease"
    ]
   },
   {

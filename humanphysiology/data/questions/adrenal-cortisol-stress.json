@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "adrenal-cortisol-stress-s1": {
+   "kind": "quantitative",
+   "title": "Cortisol at three times of day",
+   "text": "Three adults with a regular night’s sleep give blood at three times. The usual range at 8 in the morning is 140 to 690 nM.",
+   "invented": true,
+   "table": {
+    "caption": "Cortisol in plasma (invented data for practice)",
+    "cols": [
+     "Time",
+     "Ana (nM)",
+     "Bo (nM)",
+     "Cy (nM)"
+    ],
+    "rows": [
+     [
+      "8 in the morning",
+      "430",
+      "590",
+      "60"
+     ],
+     [
+      "4 in the afternoon",
+      "190",
+      "560",
+      "55"
+     ],
+     [
+      "Midnight",
+      "45",
+      "530",
+      "50"
+     ]
+    ]
+   }
+  },
+  "adrenal-cortisol-stress-s2": {
+   "kind": "quantitative",
+   "title": "A missing enzyme",
+   "text": "A newborn and a healthy baby are compared. In the newborn the enzyme 21-hydroxylase hardly works. The adrenal cortex needs it to make cortisol and aldosterone, but not to make androgens.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones of two babies (invented data for practice)",
+    "cols": [
+     "Measured",
+     "Healthy baby",
+     "Newborn"
+    ],
+    "rows": [
+     [
+      "17-hydroxyprogesterone, a building block of cortisol (nM)",
+      "3",
+      "290"
+     ],
+     [
+      "Cortisol (nM)",
+      "300",
+      "40"
+     ],
+     [
+      "ACTH (pM)",
+      "6",
+      "85"
+     ],
+     [
+      "Aldosterone (nM)",
+      "1.5",
+      "0.1"
+     ],
+     [
+      "Androgens",
+      "Usual",
+      "High"
+     ]
+    ]
+   }
+  },
+  "adrenal-cortisol-stress-s3": {
+   "kind": "quantitative",
+   "title": "After a year of tablets",
+   "text": "Eli took a strong cortisol-like medicine for a year because of a disease of the immune system. It is then stopped. His own hormones are measured each time in the morning.",
+   "invented": true,
+   "table": {
+    "caption": "The slow return of an axis (invented data for practice)",
+    "cols": [
+     "Weeks after stopping",
+     "ACTH (pM)",
+     "Cortisol (nM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.4",
+      "40"
+     ],
+     [
+      "4",
+      "3",
+      "60"
+     ],
+     [
+      "16",
+      "15",
+      "160"
+     ],
+     [
+      "40",
+      "6",
+      "390"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-adrenal-cortisol-stress-1",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is Ana’s midnight value as a percent of her morning value?",
+   "stimulus": "adrenal-cortisol-stress-s1",
+   "why": {
+    "correct": "45/430 = 0.105, or about 10%. A deep fall in the evening is part of a healthy rhythm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      430
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        430,
+        45
+       ]
+      },
+      "why": "The midnight value goes on top, since it is compared with the morning."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-2",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose pattern suggests that the body makes too much cortisol?",
+   "stimulus": "adrenal-cortisol-stress-s1",
+   "options": [
+    "Ana’s",
+    "Bo’s",
+    "Cy’s",
+    "The patterns of Ana, Bo and Cy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the missing fall at night.",
+    "options": [
+     "She has a high morning value and a deep fall, as usual.",
+     "Right: the level stays above 500 nM at midnight, when it should be low.",
+     "Cy’s values are low all day, which suggests too little.",
+     "Ana’s rhythm is healthy, and Cy’s level is too low."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-3",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor tests Bo just once, at 8 in the morning. What would the doctor conclude?",
+   "stimulus": "adrenal-cortisol-stress-s1",
+   "options": [
+    "That Bo makes far too much cortisol",
+    "That Bo makes too little cortisol",
+    "That the pituitary has failed",
+    "That the value is within the usual range, so the disorder is missed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For too much cortisol, late evening is the telling time. For too little, it is the morning.",
+    "options": [
+     "590 nM lies within the range for the morning.",
+     "The value is in the upper half of the range.",
+     "One value of cortisol within its range does not suggest this.",
+     "Right: 590 nM is a possible healthy value in the morning."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-4",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dee has worked nights for months and sleeps from 9 in the morning to 5 in the afternoon. If her body clock has fully shifted, when is her cortisol highest?",
+   "stimulus": "adrenal-cortisol-stress-s1",
+   "options": [
+    "Around 5 in the afternoon",
+    "Around 8 in the morning, as in others",
+    "Around midnight, in the middle of her work",
+    "At no special time, since shift work removes the rhythm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The peak goes with the body clock and comes around the time of waking.",
+    "options": [
+     "Right: the peak moves along with the time at which she wakes.",
+     "The peak follows the body clock, and hers has moved.",
+     "The peak comes near waking, not in the middle of the active time.",
+     "The question says that her clock has shifted, so it still runs."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-5",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is ACTH so high in the newborn?",
+   "stimulus": "adrenal-cortisol-stress-s2",
+   "options": [
+    "The missing enzyme normally breaks ACTH down",
+    "The androgens drive the pituitary",
+    "There is little cortisol to hold it back",
+    "The pituitary has a tumor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pituitary reads cortisol, not the size of the gland or the sum of all steroids.",
+    "options": [
+     "21-hydroxylase works on steroids. ACTH is a peptide.",
+     "Androgens do not raise ACTH in this way.",
+     "Right: negative feedback is missing, so the pituitary keeps on driving the gland.",
+     "One broken enzyme explains all the values."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-6",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the androgens high?",
+   "stimulus": "adrenal-cortisol-stress-s2",
+   "options": [
+    "The missing enzyme normally breaks androgens down",
+    "The testes of the baby make more testosterone",
+    "Building blocks pile up and flow into the path that is still open",
+    "Cortisol is changed into androgens in the liver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A blocked road sends the traffic down the open one.",
+    "options": [
+     "It is used in making cortisol and aldosterone.",
+     "The disorder also raises androgens in girls.",
+     "Right: ACTH pushes more cholesterol in, and the androgen path does not need the enzyme.",
+     "There is hardly any cortisol."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-7",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which danger follows from the low aldosterone in the first weeks of life?",
+   "stimulus": "adrenal-cortisol-stress-s2",
+   "options": [
+    "The baby loses sodium and water, and potassium rises",
+    "The baby keeps too much sodium and gets high blood pressure",
+    "The baby’s blood glucose rises far too high",
+    "The baby grows too quickly in the first weeks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Aldosterone keeps sodium in and moves potassium out.",
+    "options": [
+     "Right: this can lead to shock, which is why many countries test newborns for this disorder.",
+     "That is the effect of too much aldosterone.",
+     "Glucose depends on cortisol and other hormones, and it tends to be low here.",
+     "That is a later effect of androgens, not of low aldosterone."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-8",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The baby is given cortisol. What happens to ACTH and to the androgens?",
+   "stimulus": "adrenal-cortisol-stress-s2",
+   "options": [
+    "ACTH falls, and the androgens rise",
+    "ACTH rises, and the androgens fall",
+    "Neither changes, because the enzyme is still missing",
+    "Both fall"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The treatment replaces what is missing and restores the brake.",
+    "options": [
+     "Less ACTH means less drive for all steroids of the cortex, androgens included.",
+     "Cortisol inhibits ACTH.",
+     "The enzyme is still missing, but the drive from the pituitary falls.",
+     "Right: cortisol holds the pituitary back, and with less ACTH fewer building blocks enter the open path."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-9",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Eli make so little cortisol at week 0?",
+   "stimulus": "adrenal-cortisol-stress-s3",
+   "options": [
+    "The medicine destroyed the cells of his adrenal cortex for good",
+    "The medicine shut off ACTH, and his glands shrank",
+    "The disease of the immune system attacked his pituitary",
+    "The medicine blocks the receptors for ACTH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To the pituitary the medicine looks like cortisol.",
+    "options": [
+     "At week 40 the glands work again.",
+     "Right: feedback does not ask where the hormone comes from.",
+     "The pituitary recovers by itself after the medicine is stopped.",
+     "It acts like cortisol. At week 0 there is hardly any ACTH."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-10",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At week 16 ACTH is above the usual range, but cortisol is still low. What is the explanation?",
+   "stimulus": "adrenal-cortisol-stress-s3",
+   "options": [
+    "The pituitary is now overactive and harms the glands",
+    "The pituitary has recovered, and the shrunken glands need more time",
+    "Eli has started to take the medicine again",
+    "Cortisol no longer inhibits ACTH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The levels recover from the top down.",
+    "options": [
+     "High ACTH makes the glands grow. It is a normal answer to low cortisol.",
+     "Right: they have to grow back under the influence of ACTH.",
+     "Then ACTH would be low.",
+     "At week 40 cortisol is up and ACTH is back in its range."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-11",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is such a medicine reduced step by step and not stopped in one day?",
+   "stimulus": "adrenal-cortisol-stress-s3",
+   "options": [
+    "The medicine stays in the body for a year",
+    "The pituitary would make far too much ACTH and burst",
+    "The body would make too much cortisol at once",
+    "His own glands cannot supply enough cortisol at first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Never stop such a medicine without medical advice: that is the practical result of this axis.",
+    "options": [
+     "Such medicines are gone within hours to days.",
+     "At week 0 the pituitary is nearly silent.",
+     "It makes far too little.",
+     "Right: an infection or an operation in this time could lead to dangerously low blood pressure and glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-12",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which layer or part of the adrenal gland makes which hormone?",
+   "options": [
+    "Outer layer of the cortex: aldosterone",
+    "Middle layer of the cortex: epinephrine",
+    "Inner layer of the cortex: aldosterone",
+    "Medulla: cortisol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From the outside in: salt, sugar, sex, and then the medulla with its amines.",
+    "options": [
+     "Right: the middle layer makes cortisol, the inner one mostly androgens, and the medulla epinephrine.",
+     "Epinephrine comes from the medulla in the center.",
+     "The inner layer makes mostly androgens.",
+     "Cortisol is a steroid of the cortex."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-13",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report from the USA gives cortisol as 18 μg/dL. How much is this in nM? (362 g/mol; 1 dL is 0.1 L)",
+   "why": {
+    "correct": "18 μg/dL = 180 μg/L. 180 μg/L ÷ 362 μg/μmol = 0.497 μmol/L = 497 nM. In short: multiply μg/dL by 27.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          18,
+          10
+         ]
+        },
+        362
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          18,
+          362
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Change dL to L first: 18 μg/dL is 180 μg/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-14",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The aldosterone receptor in the kidney binds cortisol just as tightly, and there is far more cortisol. An enzyme in these cells changes cortisol into inactive cortisone. A compound in real licorice blocks this enzyme. What happens to a person who eats a lot of it?",
+   "options": [
+    "Blood pressure falls and potassium rises",
+    "The adrenal glands stop making cortisol",
+    "Blood pressure rises and potassium falls",
+    "Cortisol loses its effects on other tissues"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enzyme guards the receptor. Without the guard, cortisol acts like aldosterone.",
+    "options": [
+     "That is what a lack of aldosterone would do.",
+     "Cortisol in the blood is still needed and is still made.",
+     "Right: cortisol turns on the receptor for aldosterone, and the kidneys keep sodium.",
+     "Its own receptor elsewhere is not affected."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-15",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects does cortisol have over hours to days? Select all that apply.",
+   "options": [
+    "Muscle protein is broken down, and the liver makes glucose from its amino acids",
+    "Immune cells become more active, and wounds heal faster",
+    "Blood vessels respond better to norepinephrine",
+    "Bone is built up more quickly"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It moves fuel into the blood and holds back what can wait.",
+    "options": [
+     "Right: this keeps the brain supplied.",
+     "Not so: cortisol does the reverse.",
+     "Right: this is a permissive effect that supports blood pressure.",
+     "Not so: long exposure weakens bone."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-16",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would point to failure of the adrenal glands themselves, and not of the pituitary? Select all that apply.",
+   "options": [
+    "Low cortisol in the morning",
+    "Darker skin and high potassium",
+    "Tiredness and weight loss",
+    "Low blood glucose after a day without food"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Primary: ACTH high, aldosterone lost too. Secondary: ACTH low, aldosterone kept.",
+    "options": [
+     "Not so: both disorders have it.",
+     "Right: much ACTH and its relatives drive pigment cells, and potassium rises when aldosterone is missing.",
+     "Not so: both disorders have them.",
+     "Not so: low cortisol explains this in both."
+    ]
+   }
+  },
+  {
+   "id": "hph-adrenal-cortisol-stress-17",
+   "unit": "endocrine-control",
+   "topic": "adrenal-cortisol-stress",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the time course of a stressful event, such as a car accident.",
+   "why": {
+    "correct": "One gland, two speeds: amines first, steroids later."
+   },
+   "specific": {
+    "frame": "Within seconds, nerves and the ___ respond. Within minutes the pituitary releases ___, and cortisol peaks after about ___. It changes the activity of genes, so its main effects outlast the event.",
+    "slots": {
+     "a": {
+      "label": "First response",
+      "options": [
+       "adrenal medulla",
+       "adrenal cortex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cortex has to make its steroid first and comes later."
+      }
+     },
+     "b": {
+      "label": "Hormone of the pituitary",
+      "options": [
+       "ACTH",
+       "TSH",
+       "CRH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one drives the thyroid.",
+       "2": "This one comes from the hypothalamus."
+      }
+     },
+     "c": {
+      "label": "Peak of cortisol",
+      "options": [
+       "half an hour",
+       "one second",
+       "one week"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A steroid is made on demand, so it takes longer.",
+       "2": "The axis answers far sooner."
+      }
+     }
+    },
+    "model": "Within seconds, nerves and the adrenal medulla respond. Within minutes the pituitary releases ACTH, and cortisol peaks after about half an hour. It changes the activity of genes, so its main effects outlast the event."
+   }
+  }
+ ]
+}
