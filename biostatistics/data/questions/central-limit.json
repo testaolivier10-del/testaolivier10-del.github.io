@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "central-limit-s1": {
+   "kind": "quantitative",
+   "title": "Mercury in lake perch",
+   "text": "In a large lake, the mercury in perch is strongly skewed right, with a mean of 0.30 mg/kg and a standard deviation of 0.16 mg/kg. An agency measures 64 perch drawn at random.",
+   "invented": true,
+   "table": {
+    "caption": "Mercury in the perch of one lake (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Population mean",
+      "0.30 mg/kg"
+     ],
+     [
+      "Population standard deviation",
+      "0.16 mg/kg"
+     ],
+     [
+      "Shape",
+      "strongly skewed right"
+     ],
+     [
+      "Sample size",
+      "64"
+     ]
+    ]
+   }
+  },
+  "central-limit-s2": {
+   "kind": "quantitative",
+   "title": "A rash from a skin patch",
+   "text": "A medicine patch gives 20% of its users a mild rash. In a random sample of 100 users, let <i>X</i> be the number who get the rash.",
+   "invented": true,
+   "table": {
+    "caption": "Users of a medicine patch (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Users in the sample",
+      "100"
+     ],
+     [
+      "Probability of a rash",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "central-limit-s3": {
+   "kind": "quantitative",
+   "title": "Four plans, four shapes",
+   "text": "Four students want to use a normal curve for the mean of their random sample.",
+   "invented": true,
+   "table": {
+    "caption": "Plans for four studies (invented data for practice)",
+    "cols": [
+     "Student",
+     "Population",
+     "Sample size"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "normal",
+      "5"
+     ],
+     [
+      "Joel",
+      "slightly skewed",
+      "40"
+     ],
+     [
+      "Kofi",
+      "strongly skewed, with a few huge values",
+      "8"
+     ],
+     [
+      "Lena",
+      "two separate peaks, no extreme values",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-central-limit-1",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the central limit theorem say becomes close to normal as the sample grows?",
+   "options": [
+    "The distribution of the individuals in the population",
+    "The histogram of the values in your sample",
+    "The size of the standard error of the mean",
+    "The sampling distribution of the mean"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Data do not turn normal. Means do.",
+    "options": [
+     "The population keeps its shape, whatever you do.",
+     "That histogram comes to look like the population, skewed or not.",
+     "That is one number. It shrinks, and it has no shape.",
+     "Right: the theorem is about means of samples."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-2",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the standard error of the mean, in mg/kg?",
+   "stimulus": "central-limit-s1",
+   "why": {
+    "correct": "$\\frac{0.16}{\\sqrt{64}} = 0.02$ mg/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      0.16,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 0.16,
+      "why": "That is the spread of single fish. Divide it by $\\sqrt{64}$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.16,
+        64
+       ]
+      },
+      "why": "Divide by the square root of 64, which is 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-3",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that the sample mean is above 0.33 mg/kg? Give at least three decimal places.",
+   "stimulus": "central-limit-s1",
+   "why": {
+    "correct": "With 64 fish the mean is close to normal. $z = \\frac{0.33 - 0.30}{0.02} = 1.5$, and the area above 1.5 is 0.067."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        0.33,
+        0.3,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        1.5
+       ]
+      },
+      "why": "That is the area below 1.5. The question asks for above."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          0.33,
+          0.3,
+          0.16
+         ]
+        }
+       ]
+      },
+      "why": "That uses the standard deviation of single fish. A question about a mean needs the standard error, 0.02."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-4",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the probability that <i>one</i> perch has more than 0.33 mg/kg?",
+   "stimulus": "central-limit-s1",
+   "options": [
+    "About 0.067, the same as for the mean of 64 perch",
+    "It cannot be found from a normal curve",
+    "About 0.43, from a <i>z</i>-score of 0.19 and the normal curve",
+    "0.50, because the mean splits a population into halves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First ask: one individual or a mean? For one individual you need the shape of the population.",
+    "options": [
+     "A single fish varies 8 times as much as a mean of 64.",
+     "Right: single fish are strongly skewed, and the theorem does not help with one fish.",
+     "The <i>z</i>-score is right, but the normal table does not fit a skewed population.",
+     "The median does that. In skewed data the mean does not."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-5",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take the lake mean as 0.30 mg/kg again. How many perch are needed so that a sample mean of 0.33 mg/kg lies 3 standard errors above it?",
+   "stimulus": "central-limit-s1",
+   "why": {
+    "correct": "The gap is 0.03 mg/kg, so the standard error has to be 0.01. Then $\\sqrt{n} = \\frac{0.16}{0.01} = 16$ and $n = 256$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.16,
+        0.01
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 128,
+      "why": "You doubled the sample. To halve the standard error, take 4 times the 64 fish."
+     },
+     {
+      "value": 16,
+      "why": "That is the square root of <i>n</i>. Square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-6",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of <i>X</i>, in users?",
+   "stimulus": "central-limit-s2",
+   "why": {
+    "correct": "For a binomial count it is $\\sqrt{np(1 - p)} = \\sqrt{100 \\times 0.20 \\times 0.80} = 4$ users."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        0.2,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the variance. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            0.8
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      "why": "That is the standard error of the <i>proportion</i>, 0.04. The question asks about the count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-7",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "You want the probability of 26 or more rashes from the normal curve, with the continuity correction. Write the setup for <i>z</i>. Then give its value.",
+   "stimulus": "central-limit-s2",
+   "why": {
+    "correct": "26 or more starts at 25.5 on a smooth scale. $z = \\frac{25.5 - 20}{4} = 1.375$. The area above it is 0.085, close to the exact binomial answer of 0.087."
+   },
+   "setup": {
+    "answer": "(25.5-20)/sqrt(100*0.2*0.8)",
+    "mistakes": [
+     {
+      "expr": "(26-20)/sqrt(100*0.2*0.8)",
+      "why": "This leaves out the correction. The bar for 26 starts at 25.5."
+     },
+     {
+      "expr": "(26.5-20)/sqrt(100*0.2*0.8)",
+      "why": "This moves the wrong way and drops the bar for 26. Go down to 25.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5.5,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bst-central-limit-8",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the probability if you leave the continuity correction out and use 26 as the cutoff?",
+   "stimulus": "central-limit-s2",
+   "options": [
+    "It comes out too small, because half a bar is lost",
+    "It comes out too large, because the bar for 25 is counted",
+    "It does not change, because a normal curve is continuous",
+    "It comes out as 0, because a single value has no area"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A count of 26 fills the space from 25.5 to 26.5.",
+    "options": [
+     "Right: it gives 0.067, and the exact value is 0.087.",
+     "Starting at 26 counts nothing from the bar for 25.",
+     "The curve is continuous, but the counts are not. That is the reason for the correction.",
+     "The question is about 26 <i>or more</i>, which has area."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-9",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rare side effect hits 1% of users. How many users would you need before the expected number of cases reaches 10, so that the normal curve is reasonable?",
+   "stimulus": "central-limit-s2",
+   "why": {
+    "correct": "$n \\times 0.01 = 10$ gives $n = 1000$ users. With rare events, even a sample of several hundred is too small for the normal curve."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "30 is a guide for means of measurements. For a rare event, 30 users would mostly show no case at all."
+     },
+     {
+      "value": 100,
+      "why": "With 100 users you expect just 1 case."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-10",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which student should not trust the normal curve?",
+   "stimulus": "central-limit-s3",
+   "options": [
+    "Ines, because a sample of 5 is far below 30",
+    "Joel, because his population is not symmetric",
+    "Kofi, because one huge value can still pull his mean",
+    "Lena, because her population has two peaks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The more skewed the population, the larger the sample you need.",
+    "options": [
+     "If the population is normal, the mean is normal for any sample size.",
+     "A slight skew is gone from the mean long before 40.",
+     "Right: a strong skew and a tiny sample leave the mean skewed.",
+     "The means of 60 values form a single peak."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-11",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is Ines safe with just 5 values?",
+   "stimulus": "central-limit-s3",
+   "options": [
+    "The central limit theorem works for a sample of any size",
+    "Means from a normal population are normal at any size",
+    "A sample of 5 has a smaller standard error than a sample of 40",
+    "Her 5 values will form a neat bell-shaped histogram"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The normal shape comes from the population here, not from the sample size.",
+    "options": [
+     "It needs a large sample when the population is not normal.",
+     "Right: no theorem about large samples is needed.",
+     "It has a larger one, for the same σ.",
+     "Five values are too few to show a shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-12",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lena makes a histogram of her 60 values. What will it probably look like?",
+   "stimulus": "central-limit-s3",
+   "options": [
+    "Two peaks, like the population",
+    "One peak in the middle, because of the central limit theorem",
+    "Skewed right, because samples tend to miss large values",
+    "Flat, because 60 values are spread over a wide range"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "She sees 60 individuals. The normal curve describes the 60-value means of studies she did not do.",
+    "options": [
+     "Right: the data keep the shape of the population. Just the mean behaves normally.",
+     "The theorem is about her mean, which is a single number in this study.",
+     "There is no such rule for random samples.",
+     "A sample of 60 shows the two peaks fairly well."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-13",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bumblebee carries a mean of 15 mg of pollen per trip, with a standard deviation of 6 mg. She makes 36 independent trips. What is the probability that she brings back more than 576 mg in total? Give at least two decimal places.",
+   "why": {
+    "correct": "A total of 576 mg over 36 trips is a mean of $\\frac{576}{36} = 16$ mg. The standard error is $\\frac{6}{\\sqrt{36}} = 1$ mg, so $z = 1$ and the area above it is 0.16."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        16,
+        15,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        1
+       ]
+      },
+      "why": "That is the chance of less than 576 mg."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          16,
+          15,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "For the mean of 36 trips, divide 6 by $\\sqrt{36}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-14",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher raises the sample size from 10 to 100. The population is skewed. Which statements are right? Select all that apply.",
+   "options": [
+    "The data in the sample become less skewed",
+    "The sampling distribution of the mean becomes less skewed",
+    "The mean of the sampling distribution moves toward μ",
+    "The standard error becomes about a third as large"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Three things to keep apart: center, spread and shape.",
+    "options": [
+     "The data copy the population, skew and all.",
+     "Right: that is the central limit theorem.",
+     "It was at μ from the start. The sample mean is unbiased.",
+     "Right: $\\sqrt{10} = 3.16$, so it is divided by about 3."
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-15",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about random samples of size <i>n</i> from a skewed population with mean μ and standard deviation σ.",
+   "why": {
+    "correct": "Shape, center and spread: the whole sampling distribution in one line."
+   },
+   "specific": {
+    "frame": "For a large <i>n</i>, the sample mean is close to ___, with mean ___ and standard deviation ___.",
+    "slots": {
+     "a": {
+      "label": "Shape",
+      "options": [
+       "normal",
+       "skewed like the population",
+       "flat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true for small samples. The skew fades as <i>n</i> grows.",
+       "2": "Means pile up near μ."
+      }
+     },
+     "b": {
+      "label": "Center",
+      "options": [
+       "μ",
+       "μ/√n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The center does not depend on the sample size."
+      }
+     },
+     "c": {
+      "label": "Spread",
+      "options": [
+       "σ/√n",
+       "σ",
+       "σ/n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the spread of individuals.",
+       "2": "Divide by the square root of the sample size."
+      }
+     }
+    },
+    "model": "For a large n, the sample mean is close to normal, with mean μ and standard deviation σ/√n."
+   }
+  },
+  {
+   "id": "bst-central-limit-16",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Resting heart rates in a large group have mean 70 and standard deviation 12 beats per minute. For random samples of 36 people, within what distance of 70 do about 95% of the sample means lie? Use 2 standard errors.",
+   "why": {
+    "correct": "The standard error is $\\frac{12}{\\sqrt{36}} = 2$, and $2 \\times 2 = 4$ beats per minute. So about 95% of the means lie between 66 and 74."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "se",
+       "args": [
+        12,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is 2 standard deviations of single people."
+     },
+     {
+      "value": 2,
+      "why": "That is 1 standard error, which covers about 68% of the means."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-central-limit-17",
+   "unit": "estimation",
+   "topic": "central-limit",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team has 40 values from a population with a few enormous outliers. What is the best reason to doubt \"n is above 30, so the normal curve is fine\"?",
+   "options": [
+    "The rule asks for at least 50 values, so 40 is too few",
+    "Outliers make the sample mean a biased estimator of μ",
+    "30 is a rough guide, and extreme skew takes many more values",
+    "The theorem does not hold for populations that contain outliers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at a graph of the data before you trust the number 30.",
+    "options": [
+     "No sharp limit exists, at 30 or at 50.",
+     "The mean of a random sample stays unbiased. The problem is the shape.",
+     "Right: how fast the mean becomes normal depends on the population.",
+     "It holds, but the approach to normal is slow."
+    ]
+   }
+  }
+ ]
+}

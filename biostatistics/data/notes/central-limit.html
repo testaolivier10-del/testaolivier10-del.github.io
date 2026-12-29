@@ -1,0 +1,63 @@
+<p>Most dandelion seeds land close to the plant. A few catch the wind and travel far. In one meadow the distances have a mean of 6 m and a standard deviation of 5 m, with a long tail to the right (invented numbers). No normal curve fits that. Now collect 100 seeds and take their mean distance. For the <i>mean</i>, a normal curve fits very well.</p>
+
+<h2>The theorem</h2>
+<p>You already know the center and the spread of the sampling distribution of the mean. The <b>central limit theorem</b> adds the shape:</p>
+<p><b>For a large random sample, the sample mean is close to normally distributed, whatever the shape of the population.</b></p>
+<p>$$\bar{x} \text{ is close to normal, with mean } \mu \text{ and standard deviation } \frac{\sigma}{\sqrt{n}}$$</p>
+<figure id="fig-seeds" data-fig="central-limit-dandelion"><figcaption>Each curve is scaled to the same height, so that you can compare the shapes. The dashed line marks the mean, 6 m.</figcaption></figure>
+<p>Why does it work? For a mean to land far out in the tail, nearly all of its values would have to be large at once. That hardly ever happens. Some are large, more are small, and their average ends up in the middle.</p>
+
+<h2>Using it</h2>
+<div class="worked">
+<p><b>Worked problem: 100 seeds.</b> What is the probability that the mean distance of 100 random seeds is more than 7 m?</p>
+<p><b>1. One seed or a mean?</b> A mean. So use the sampling distribution.</p>
+<p><b>2. Shape.</b> The population is skewed, but 100 is large. The mean is close to normal.</p>
+<p><b>3. Spread.</b> $\frac{5}{\sqrt{100}} = 0.5$ m.</p>
+<p><b>4. z-score.</b> $z = \frac{7 - 6}{0.5} = 2$. The area above 2 is 0.023.</p>
+<p><b>5. Read it.</b> A mean above 7 m would turn up in about 2 of 100 such samples.</p>
+</div>
+<p>Could you do the same for one seed? No. $z = \frac{7 - 6}{5} = 0.2$ is a correct z-score, but the normal table does not apply, since single seeds are not normally distributed.</p>
+
+<h2>How large is large?</h2>
+<p>Many books say 30. Treat it as a rough guide. What matters is how far the population is from normal.</p>
+<table class="compare">
+<thead><tr><th>Population</th><th>Sample size for a nearly normal mean</th></tr></thead>
+<tbody>
+<tr><th>Normal</th><td>any size, even 2</td></tr>
+<tr><th>Symmetric, no outliers</th><td>often 10 or so is enough</td></tr>
+<tr><th>Moderately skewed</th><td>about 30</td></tr>
+<tr><th>Strongly skewed, or with extreme outliers</th><td>perhaps 100 or more</td></tr>
+</tbody>
+</table>
+<p>The theorem also needs values that are independent, as in a random sample. A hundred seeds from one gust of wind are not a hundred independent seeds.</p>
+
+<h2>Counts become normal too</h2>
+<p>Score each mouse 1 if it carries an antibody and 0 if not. The sample proportion is then simply the mean of zeros and ones. So the theorem covers proportions, and it covers counts. The result is the <b>normal approximation to the binomial</b>: for a large enough sample, the count <i>X</i> is close to normal, with</p>
+<p>$$\mu = np \qquad \sigma = \sqrt{np(1 - p)}$$</p>
+<p>Large enough means that you expect plenty of both kinds. The usual rule asks that $np$ and $n(1 - p)$ are both at least 10. Some classes ask for 5.</p>
+<p>One detail remains. Counts are whole numbers, and a normal curve is smooth. The bar for 16 mice fills the space from 15.5 to 16.5. So for "16 or more", start at 15.5. That half step is the <b>continuity correction</b>.</p>
+<div class="worked">
+<p><b>Worked problem: antibodies in mice.</b> In a wild population, 30% of the mice carry an antibody. You trap 40 at random. What is the probability that 16 or more carry it?</p>
+<p><b>1. Check.</b> $np = 40 \times 0.3 = 12$ and $n(1 - p) = 28$. Both are at least 10.</p>
+<p><b>2. Center and spread.</b> $\mu = 12$ and $\sigma = \sqrt{40 \times 0.3 \times 0.7} = 2.90$ mice.</p>
+<p><b>3. Correct the cutoff.</b> 16 or more starts at 15.5.</p>
+<p><b>4. z-score.</b> $z = \frac{15.5 - 12}{2.90} = 1.21$. The area above it is 0.113 (0.114 without rounding).</p>
+<p><b>5. Compare.</b> The exact binomial probability is 0.115. Without the correction you would get 0.084.</p>
+</div>
+<figure id="fig-mice" data-fig="central-limit-binomial"><figcaption>The curve follows the bars. The orange bars are the exact probability of 16 or more, and the area under the curve to the right of 15.5 comes very close.</figcaption></figure>
+<p>A computer gives the exact binomial answer, so why bother? The approximation is quick by hand. More important, it is the reason why the intervals and tests for proportions use <i>z</i>. Many classes skip the continuity correction. With large samples it hardly matters.</p>
+
+<h2>What the theorem does not say</h2>
+<ul>
+<li>It does not say that large data sets are normal. A histogram of 10,000 seed distances is just as skewed as the population.</li>
+<li>It does not repair a biased sample. The means pile up neatly around the wrong value.</li>
+<li>It does not cover every statistic. The largest value in a sample, for example, does not become normal.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using σ for a question about a mean.</b> Divide by the root of <i>n</i> first.</li>
+<li><b>Using a normal curve for one individual from a skewed population.</b></li>
+<li><b>Moving the half step the wrong way.</b> "16 or more" starts at 15.5. "More than 16" starts at 16.5. "At most 16" ends at 16.5.</li>
+<li><b>Checking $n \ge 30$ for a proportion.</b> Check the two expected counts.</li>
+</ul>
