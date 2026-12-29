@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "phagocytosis-killing-s1": {
+   "kind": "quantitative",
+   "title": "Swallowing a slippery bacterium",
+   "text": "Invented data. Macrophages are mixed with bacteria for 30 minutes, and the average number of bacteria inside each macrophage is counted.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake in 30 minutes (invented data for practice)",
+    "cols": [
+     "Bacteria and macrophages",
+     "Bacteria inside each macrophage"
+    ],
+    "rows": [
+     [
+      "With a sugar capsule",
+      "0.3"
+     ],
+     [
+      "Without a capsule",
+      "3.6"
+     ],
+     [
+      "With a capsule, coated with antibody",
+      "4.5"
+     ],
+     [
+      "With a capsule, coated with antibody; macrophages lack the receptor for the antibody’s tail",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "phagocytosis-killing-s2": {
+   "kind": "quantitative",
+   "title": "Oxygen in a jar",
+   "text": "Invented data. One million neutrophils are kept in a closed jar, and their use of oxygen is measured. Then coated bacteria are added.",
+   "invented": true,
+   "table": {
+    "caption": "Use of oxygen (invented data for practice)",
+    "cols": [
+     "Neutrophils",
+     "Oxygen used (nmol per minute)"
+    ],
+    "rows": [
+     [
+      "Healthy donor, resting",
+      "0.5"
+     ],
+     [
+      "Healthy donor, with bacteria",
+      "8.0"
+     ],
+     [
+      "Healthy donor, with bacteria and an inhibitor of mitochondria",
+      "7.9"
+     ],
+     [
+      "Donor with chronic granulomatous disease, with bacteria",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "phagocytosis-killing-s3": {
+   "kind": "quantitative",
+   "title": "Eaten but alive",
+   "text": "Invented data. Neutrophils from a healthy donor and from a donor with chronic granulomatous disease swallow equal numbers of two bacteria. Bacterium F breaks down hydrogen peroxide. Bacterium E does not, and it gives off some peroxide itself.",
+   "invented": true,
+   "table": {
+    "caption": "Survival inside neutrophils (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "Alive after 2 hours: healthy cells",
+     "Alive after 2 hours: patient’s cells"
+    ],
+    "rows": [
+     [
+      "E",
+      "5%",
+      "11%"
+     ],
+     [
+      "F",
+      "6%",
+      "78%"
+     ],
+     [
+      "F, with beads that make peroxide in the vesicle",
+      "5%",
+      "19%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-phagocytosis-killing-1",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does NADPH oxidase make first?",
+   "options": [
+    "Hypochlorous acid",
+    "Water",
+    "Nitric oxide",
+    "Superoxide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From superoxide the cell gets hydrogen peroxide and then stronger products.",
+    "options": [
+     "Another enzyme, myeloperoxidase, makes that later, from hydrogen peroxide.",
+     "Turning oxygen all the way to water would not harm microbes.",
+     "A different enzyme makes that, from the amino acid arginine.",
+     "Right: it adds one electron to each oxygen molecule."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-2",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an opsonin?",
+   "options": [
+    "A protein that coats a microbe and helps uptake",
+    "An enzyme that digests a microbe in a vesicle",
+    "A receptor on a phagocyte that binds sugars",
+    "A hole in the membrane of a microbe"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Antibodies and certain other blood proteins are opsonins.",
+    "options": [
+     "Right: phagocytes have receptors that grip the coat.",
+     "Such enzymes come from lysosomes and granules.",
+     "The receptor belongs to the cell. The opsonin sits on the microbe.",
+     "Some defenses make holes. Opsonins mark."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-3",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the capsule do?",
+   "stimulus": "phagocytosis-killing-s1",
+   "options": [
+    "It kills the macrophages",
+    "It prevents antibody from binding",
+    "It makes the bacteria hard to grip",
+    "It helps the bacteria to be swallowed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A smooth sugar coat hides the patterns below it. Several bacteria that cause pneumonia and meningitis have one.",
+    "options": [
+     "The macrophages took up coated bacteria with a capsule well.",
+     "Antibody raised uptake, so it did bind.",
+     "Right: uptake falls from 3.6 to 0.3.",
+     "Bacteria without a capsule are swallowed more."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-4",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times does antibody raise the uptake of bacteria with a capsule?",
+   "stimulus": "phagocytosis-killing-s1",
+   "why": {
+    "correct": "4.5/0.3 = 15 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.5,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.5,
+        0.3
+       ]
+      },
+      "why": "That is the difference. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-5",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the antibody help, according to the last row?",
+   "stimulus": "phagocytosis-killing-s1",
+   "options": [
+    "It dissolves the capsule",
+    "It links the bacterium to a receptor",
+    "It switches on genes in the bacterium",
+    "It makes the macrophage larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One end of the antibody holds the bacterium. The phagocyte holds the other end.",
+    "options": [
+     "Then macrophages without the receptor would swallow well too.",
+     "Right: without the receptor for its tail, the coat is useless.",
+     "Nothing in the data points to that.",
+     "Size was not measured, and the receptor explains the result."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-6",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times does oxygen use rise in healthy cells when bacteria are added?",
+   "stimulus": "phagocytosis-killing-s2",
+   "why": {
+    "correct": "8.0/0.5 = 16 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8,
+        0.5
+       ]
+      },
+      "why": "That is the rise in nmol per minute. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-7",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the extra oxygen used for?",
+   "stimulus": "phagocytosis-killing-s2",
+   "options": [
+    "Making reactive oxygen species",
+    "Making ATP in the mitochondria",
+    "Feeding the bacteria",
+    "Building new membrane for the vesicle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hence the older name \"respiratory burst\": it looks like breathing, but it is a weapon.",
+    "options": [
+     "Right: blocking mitochondria changes nothing, and cells without a working oxidase show no rise.",
+     "With mitochondria blocked the use is still 7.9.",
+     "With the patient’s cells the same bacteria cause no rise.",
+     "That needs energy, but it does not explain the last row."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-8",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "NADPH oxidase uses one NADPH for every two oxygen molecules. How many nmol of NADPH does the burst use in 10 minutes? Count only the oxygen above the resting level.",
+   "stimulus": "phagocytosis-killing-s2",
+   "why": {
+    "correct": "The extra oxygen is 7.5 nmol per minute, or 75 nmol in 10 minutes. Half of that is 37.5 nmol of NADPH."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8,
+          0.5
+         ]
+        },
+        10
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nmol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8,
+          0.5
+         ]
+        },
+        10
+       ]
+      },
+      "why": "That is the oxygen. Each NADPH serves two oxygen molecules, so divide by 2."
+     },
+     {
+      "value": 40,
+      "why": "You forgot to take off the resting use, 0.5 nmol per minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-9",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong in the patient’s neutrophils?",
+   "stimulus": "phagocytosis-killing-s3",
+   "options": [
+    "They do not swallow bacteria",
+    "They are missing from the blood",
+    "They kill both kinds of bacteria badly",
+    "They kill bacterium F badly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Swallowing is not the same as killing.",
+    "options": [
+     "Equal numbers were swallowed.",
+     "The test was done with the patient’s neutrophils.",
+     "Only 11% of E are alive.",
+     "Right: 78% survive, compared with 6% in healthy cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-10",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the beads show?",
+   "stimulus": "phagocytosis-killing-s3",
+   "options": [
+    "Peroxide helps bacterium F to grow",
+    "Peroxide replaces swallowing",
+    "Lack of peroxide explains most of the defect",
+    "Healthy cells lack peroxide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Putting back the missing product is a strong test of the idea.",
+    "options": [
+     "Survival of F falls when peroxide is added.",
+     "The bacteria had been swallowed in all the tests.",
+     "Right: supplying it brings survival of F down from 78% to 19%.",
+     "Beads change almost nothing in healthy cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-11",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the beads lower the survival of F in the patient’s cells?",
+   "stimulus": "phagocytosis-killing-s3",
+   "why": {
+    "correct": "78 − 19 = 59 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      78,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        19
+       ]
+      },
+      "why": "That is a ratio. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-12",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the patient’s cells kill E better than F?",
+   "stimulus": "phagocytosis-killing-s3",
+   "options": [
+    "E is swallowed faster than F",
+    "E supplies some peroxide itself",
+    "E has a thicker capsule than F",
+    "E is killed by antibody alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the classic explanation. Experiments with bacteria that lack catalase show that it is not the whole story.",
+    "options": [
+     "Equal numbers were swallowed.",
+     "Right: the cell can use it, while F destroys what little there is.",
+     "A capsule would hinder uptake, which was equal.",
+     "Nothing in the test shows that, and both had the same treatment."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-13",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drop of blood holds 2 × 10<sup>4</sup> neutrophils, and each can kill about 15 bacteria in an hour. If 6 × 10<sup>5</sup> bacteria enter this drop and do not divide, how many hours do the neutrophils need? (Invented rates.)",
+   "why": {
+    "correct": "Together they kill 2 × 10<sup>4</sup> × 15 = 3 × 10<sup>5</sup> an hour, so 6 × 10<sup>5</sup> takes 2 hours. With a tenth of the neutrophils it would take 20 hours, long enough for the bacteria to win."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600000.0,
+      {
+       "fn": "mul",
+       "args": [
+        20000.0,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600000.0,
+        20000.0
+       ]
+      },
+      "why": "That is the number of bacteria for each neutrophil. Divide by 15 an hour as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-14",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bacterium swallowed by a macrophage releases a protein that stops lysosomes from fusing with its vesicle. What follows?",
+   "options": [
+    "It survives inside the cell",
+    "It is killed faster by enzymes",
+    "It leaves the macrophage at once",
+    "It is no longer seen by any sensor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cell meant to kill it becomes its home.",
+    "options": [
+     "Right: the acid and the enzymes do not reach it.",
+     "The enzymes stay in the lysosomes.",
+     "Blocking fusion keeps it in its vesicle, where it can stay.",
+     "Receptors in the vesicle and elsewhere can still detect it."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-15",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events in order, from contact to waste.",
+   "options": [
+    "Receptors bind the microbe or its coat",
+    "Membrane arms close around it",
+    "A phagosome forms inside the cell",
+    "Lysosomes fuse with it, and the vesicle turns acidic",
+    "Remains are released or shown to other cells"
+   ],
+   "why": {
+    "correct": "Grip, engulf, enclose, fuse, dispose."
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-16",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which weapons work without oxygen? Select all that apply.",
+   "options": [
+    "Defensins from granules",
+    "Superoxide",
+    "Lysozyme and other enzymes",
+    "Hypochlorous acid"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "That is why people without a working oxidase still kill many microbes.",
+    "options": [
+     "Right: they break membranes.",
+     "It is made from oxygen.",
+     "Right: they digest walls, proteins and fats.",
+     "It is made from hydrogen peroxide, which comes from oxygen."
+    ]
+   }
+  },
+  {
+   "id": "imm-phagocytosis-killing-17",
+   "unit": "innate-immune-recognition",
+   "topic": "phagocytosis-killing",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are neutrophil extracellular traps made of? Select all that apply.",
+   "options": [
+    "Sugar chains from the capsule of bacteria",
+    "DNA with granule proteins attached",
+    "Threads of antibody",
+    "Pieces of the cell membrane"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The web holds microbes and keeps toxic proteins close to them. Too many traps can harm vessels and tissue.",
+    "options": [
+     "The trap comes from the neutrophil.",
+     "Right: the threads are the cell’s own DNA.",
+     "Antibodies are not the threads.",
+     "The main threads are DNA with its packing proteins."
+    ]
+   }
+  }
+ ]
+}

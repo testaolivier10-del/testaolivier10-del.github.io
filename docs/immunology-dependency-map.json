@@ -3931,6 +3931,54 @@
    "aliases": [],
    "taughtIn": "dendritic-cells-cross-presentation",
    "dependsOn": []
+  },
+  {
+   "id": "mhc-restriction",
+   "term": "MHC restriction",
+   "aliases": [
+    "MHC-restricted",
+    "HLA-restricted"
+   ],
+   "taughtIn": "mhc-restriction",
+   "dependsOn": [
+    "peptide-mhc-complex"
+   ]
+  },
+  {
+   "id": "h2-complex",
+   "term": "H-2",
+   "aliases": [
+    "H-2 haplotype",
+    "H2"
+   ],
+   "taughtIn": "mhc-restriction",
+   "dependsOn": [
+    "mhc-class-i",
+    "mhc-class-ii",
+    "hla-haplotype"
+   ]
+  },
+  {
+   "id": "inbred-strain",
+   "term": "inbred strain",
+   "aliases": [
+    "inbred mouse",
+    "inbred mice"
+   ],
+   "taughtIn": "mhc-restriction",
+   "dependsOn": []
+  },
+  {
+   "id": "congenic-strain",
+   "term": "congenic",
+   "aliases": [
+    "congenic mice"
+   ],
+   "taughtIn": "mhc-restriction",
+   "dependsOn": [
+    "inbred-strain",
+    "h2-complex"
+   ]
   }
  ],
  "circularDependencies": []
