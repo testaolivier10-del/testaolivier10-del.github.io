@@ -1,0 +1,71 @@
+{
+ "topic": "simpson-mantel-haenszel",
+ "hook": "Fenced saplings do better than unfenced ones on the ridge. They do better in the valley too. Yet over the whole forest, more unfenced saplings survive. How can all three be true?",
+ "prereq": [
+  {
+   "q": "What makes a third variable a confounder?",
+   "options": [
+    "It is linked to the exposure and it affects the outcome",
+    "It is measured less exactly than the others",
+    "It has more than two categories"
+   ],
+   "correct": 0,
+   "why": "Both links are needed.",
+   "review": "confounding-cause"
+  },
+  {
+   "q": "An odds ratio of 1 means:",
+   "options": [
+    "No association",
+    "Equal numbers of cases in both groups",
+    "A certain link"
+   ],
+   "correct": 0,
+   "why": "The odds are the same in both groups.",
+   "review": "odds-odds-ratio"
+  }
+ ],
+ "figure": {
+  "figure": "simpson-fenced-saplings",
+  "caption": "Blue lies above orange at both places. The squares, the overall rates, are the other way round."
+ },
+ "chain": [
+  {
+   "cause": "Most fences stand on the dry ridge",
+   "effect": "fenced saplings face harder conditions"
+  },
+  {
+   "cause": "You lump ridge and valley together",
+   "effect": "the place hides or turns around the effect of the fence"
+  },
+  {
+   "cause": "You compare within each place",
+   "effect": "the place is held constant"
+  },
+  {
+   "cause": "The odds ratios within the strata are alike",
+   "effect": "combine them into one Mantel-Haenszel odds ratio"
+  }
+ ],
+ "ideas": [
+  "Simpson's paradox needs a third variable that is spread unevenly over the groups.",
+  "$OR_{MH} = \\frac{\\sum ad/n}{\\sum bc/n}$: one term for each stratum on top and below.",
+  "The Mantel-Haenszel test asks whether the shared odds ratio is 1.",
+  "If the strata point in different directions, report them separately."
+ ],
+ "misconception": {
+  "wrong": "The larger table is always the better one, because it has more data.",
+  "right": "More data do not help if they mix unlike groups. Which table is right depends on what the third variable does."
+ },
+ "check": [
+  "bst-simpson-mantel-haenszel-1",
+  "bst-simpson-mantel-haenszel-2",
+  "bst-simpson-mantel-haenszel-3",
+  "bst-simpson-mantel-haenszel-4",
+  "bst-simpson-mantel-haenszel-6",
+  "bst-simpson-mantel-haenszel-8",
+  "bst-simpson-mantel-haenszel-10",
+  "bst-simpson-mantel-haenszel-13"
+ ],
+ "summary": "When a third variable is linked to the exposure and to the outcome, the lumped table can mislead, even about the direction. Compare within strata. If the strata agree, the Mantel-Haenszel odds ratio sums them up and the Mantel-Haenszel test judges them together. This adjusts for the variables you stratify by, and for no others."
+}

@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "simpson-mantel-haenszel-s1": {
+   "kind": "quantitative",
+   "title": "A powder for rose cuttings",
+   "text": "A nursery wants rose cuttings to grow roots. Workers treat some of them with a powder. Some beds are warm and some are cold. After six weeks they count the cuttings with roots.",
+   "invented": true,
+   "table": {
+    "caption": "Rooting of 360 cuttings (invented data for practice)",
+    "cols": [
+     "Bed",
+     "Treatment",
+     "Rooted",
+     "Not rooted",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Warm",
+      "Powder",
+      "30",
+      "20",
+      "50"
+     ],
+     [
+      "Warm",
+      "No powder",
+      "60",
+      "80",
+      "140"
+     ],
+     [
+      "Cold",
+      "Powder",
+      "24",
+      "96",
+      "120"
+     ],
+     [
+      "Cold",
+      "No powder",
+      "6",
+      "44",
+      "50"
+     ]
+    ]
+   }
+  },
+  "simpson-mantel-haenszel-s2": {
+   "kind": "quantitative",
+   "title": "Night shifts and heartburn",
+   "text": "A survey of 300 hospital workers asks about night shifts and heartburn. Software analyzes the workers under 45 and from 45 up as two strata.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a stratified analysis (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Under 45: night shift, heartburn yes, no",
+      "18, 42"
+     ],
+     [
+      "Under 45: day shift, heartburn yes, no",
+      "20, 100"
+     ],
+     [
+      "45 and over: night shift, heartburn yes, no",
+      "40, 20"
+     ],
+     [
+      "45 and over: day shift, heartburn yes, no",
+      "24, 36"
+     ],
+     [
+      "Crude odds ratio",
+      "2.89"
+     ],
+     [
+      "Mantel-Haenszel odds ratio",
+      "2.54"
+     ],
+     [
+      "Mantel-Haenszel chi-square (1 df)",
+      "12.5, p = 0.0004"
+     ]
+    ]
+   }
+  },
+  "simpson-mantel-haenszel-s3": {
+   "kind": "quantitative",
+   "title": "A spray in dry and wet years",
+   "text": "Foresters spray some oak seedlings against mildew and count how many are alive after a year. They repeat this in a dry and in a wet year.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of 240 oak seedlings (invented data for practice)",
+    "cols": [
+     "Year",
+     "Spray: alive, dead",
+     "No spray: alive, dead",
+     "Odds ratio"
+    ],
+    "rows": [
+     [
+      "Wet",
+      "36, 24",
+      "20, 40",
+      "3.00"
+     ],
+     [
+      "Dry",
+      "10, 50",
+      "18, 42",
+      "0.47"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-simpson-mantel-haenszel-1",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Ignore the beds. What proportion of all cuttings with powder rooted?",
+   "stimulus": "simpson-mantel-haenszel-s1",
+   "why": {
+    "correct": "$\\frac{30 + 24}{50 + 120} = \\frac{54}{170} = 0.32$. Without powder it is $\\frac{66}{190} = 0.35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54,
+      170
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the plain mean of 0.60 and 0.20. Add up the cuttings of both beds first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-2",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you see when you look at each bed on its own?",
+   "stimulus": "simpson-mantel-haenszel-s1",
+   "options": [
+    "Powder lowers rooting in both beds",
+    "Powder helps in warm beds and harms in cold ones",
+    "Powder goes with more rooting in both beds",
+    "Powder makes no difference in either bed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The direction turns around when the beds are lumped together.",
+    "options": [
+     "60% against 43% in warm beds and 20% against 12% in cold ones: higher with powder.",
+     "In cold beds 20% rooted with powder and 12% without.",
+     "Right, although the lumped table says the opposite.",
+     "The gaps are 17 and 8 percentage points."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-3",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the lumped table mislead?",
+   "stimulus": "simpson-mantel-haenszel-s1",
+   "options": [
+    "Most powder went to cold beds, where few cuttings root",
+    "There were more cuttings without powder than with it",
+    "The number of cuttings in the cold beds is too small",
+    "The powder works in a different way in each bed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bed temperature is linked to the treatment and affects the outcome. That makes it a confounder.",
+    "options": [
+     "Right: 120 of 170 treated cuttings were in cold beds, but 50 of 190 untreated ones.",
+     "Unequal groups alone do not turn a result around.",
+     "170 cuttings are plenty.",
+     "It helps in both. The trouble is how it was spread over the beds."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-4",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the Mantel-Haenszel odds ratio. (Warm beds: 190 cuttings. Cold beds: 170.) Then give its value.",
+   "stimulus": "simpson-mantel-haenszel-s1",
+   "why": {
+    "correct": "Top: $\\frac{30 \\times 80}{190} + \\frac{24 \\times 44}{170} = 12.63 + 6.21 = 18.84$. Bottom: $\\frac{20 \\times 60}{190} + \\frac{96 \\times 6}{170} = 6.32 + 3.39 = 9.70$. The ratio is 1.94."
+   },
+   "setup": {
+    "answer": "(30*80/190 + 24*44/170) / (20*60/190 + 96*6/170)",
+    "mistakes": [
+     {
+      "expr": "(54*124) / (116*66)",
+      "why": "That is the crude odds ratio of the lumped table. Keep the beds apart."
+     },
+     {
+      "expr": "(20*60/190 + 96*6/170) / (30*80/190 + 24*44/170)",
+      "why": "The top holds rooted with powder times not rooted without powder."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             30,
+             80
+            ]
+           },
+           190
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             24,
+             44
+            ]
+           },
+           170
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             20,
+             60
+            ]
+           },
+           190
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             96,
+             6
+            ]
+           },
+           170
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-5",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could the nursery have avoided the problem from the start?",
+   "stimulus": "simpson-mantel-haenszel-s1",
+   "options": [
+    "By using more cuttings in each of the four groups",
+    "By leaving out the cold beds after the results were in",
+    "By lumping the beds before the powder was applied",
+    "By assigning powder at random within each bed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is blocking, from the chapter on study design. Bed is the block.",
+    "options": [
+     "A larger sample repeats the same mix of beds.",
+     "Dropping data after a look at them causes new trouble.",
+     "Then nobody would know which bed was warm.",
+     "Right: then warm and cold beds hold equal shares of treated cuttings."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-6",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the odds ratio for heartburn, night against day, among workers of 45 and over.",
+   "stimulus": "simpson-mantel-haenszel-s2",
+   "why": {
+    "correct": "$\\frac{40 \\times 36}{20 \\times 24} = \\frac{1440}{480} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      40,
+      20,
+      24,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        40,
+        20,
+        24,
+        36
+       ]
+      },
+      "why": "That is the risk ratio, 0.667/0.40. For the odds ratio use the cross product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-7",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the change from 2.89 to 2.54 tell you?",
+   "stimulus": "simpson-mantel-haenszel-s2",
+   "options": [
+    "Age explains the whole link between night shifts and heartburn",
+    "Age explains a small part of the link, and most of it remains",
+    "The crude odds ratio was worked out in the wrong way",
+    "Older workers have fewer heartburn complaints than younger ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the crude with the adjusted value to see how much the third variable matters.",
+    "options": [
+     "Then the adjusted odds ratio would be close to 1.",
+     "Right: older workers have more heartburn, and half of them work nights against a third of the younger ones.",
+     "It is correct for the lumped table. It just mixes two things.",
+     "They have more: 64 of 120 against 38 of 180."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-8",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion fits p = 0.0004?",
+   "stimulus": "simpson-mantel-haenszel-s2",
+   "options": [
+    "Night shifts cause heartburn in hospital workers",
+    "The odds ratio is the same in both age groups",
+    "There is a 0.04% chance that age matters",
+    "Night shifts and heartburn are associated within age groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The null hypothesis is an odds ratio of 1 within the strata.",
+    "options": [
+     "A survey assigned nobody to nights. Diet or weight may differ too.",
+     "This test does not check that. It takes a shared odds ratio for granted.",
+     "The p-value is not the chance of a hypothesis, and it is not about age.",
+     "Right: at least when age is split in two, it cannot explain the link."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-9",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements about the adjustment for age are right? Select all that apply.",
+   "stimulus": "simpson-mantel-haenszel-s2",
+   "options": [
+    "It handles age just as far as the two groups are alike inside",
+    "It handles weight and diet as well, since the strata are balanced",
+    "It could be done in the same way for smokers and nonsmokers",
+    "It turns the survey into an experiment"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A stratified analysis can only adjust for what was measured, and only as finely as the strata.",
+    "options": [
+     "Right: within \"45 and over\" the night workers may still be older.",
+     "Just the variable that forms the strata is held constant.",
+     "Right: any variable that was written down can form strata.",
+     "No analysis adds random assignment."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-10",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Software gives a Mantel-Haenszel odds ratio of 1.35 with p = 0.27. How should the foresters report the result?",
+   "stimulus": "simpson-mantel-haenszel-s3",
+   "options": [
+    "The spray has no effect, since p is above 0.05",
+    "Each year on its own, since the effects are opposite",
+    "The spray raises the odds of survival by 35%",
+    "The wet year alone, since its odds ratio is larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the strata before you combine them. A mean of 3.0 and 0.47 hides the story.",
+    "options": [
+     "It seems to help in wet years and to harm in dry ones. The two cancel.",
+     "Right: one shared value describes neither year.",
+     "That holds in neither year.",
+     "Leaving out the other year would hide a possible harm."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-11",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of the sprayed seedlings survived in the dry year?",
+   "stimulus": "simpson-mantel-haenszel-s3",
+   "why": {
+    "correct": "$\\frac{10}{60} = 0.17$. Without spray it was $\\frac{18}{60} = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      60
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the odds, 10 to 50. For a proportion divide by all 60 seedlings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-12",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the Mantel-Haenszel test say if the odds ratios had been 3.0 in the wet year and 3.2 in the dry year?",
+   "stimulus": "simpson-mantel-haenszel-s3",
+   "options": [
+    "Stronger evidence, since both years point the same way",
+    "The same as before, since the number of seedlings is equal",
+    "Nothing, since two strata have to have equal odds ratios",
+    "Weaker evidence, since the strata do not differ much"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test adds signed gaps. Opposite signs cancel, and equal signs build up.",
+    "options": [
+     "Right: the gaps between observed and expected add up in place of canceling.",
+     "The direction in each stratum matters, not just the numbers.",
+     "Small differences between strata are normal.",
+     "Similar strata are the situation that this test is made for."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-13",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is Simpson's paradox?",
+   "options": [
+    "A large study and a small study give different results",
+    "A result is significant but too small to matter",
+    "A pattern turns around when groups are lumped",
+    "Two tests on the same data give different p-values"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nothing is wrong with the arithmetic. The lumped comparison just answers a different question.",
+    "options": [
+     "That is ordinary sampling variability.",
+     "That is the gap between statistical and practical significance.",
+     "Right: a third variable is spread unevenly over the comparison.",
+     "That happens when methods differ, and it is no paradox."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-14",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clinic P treats 100 mild cases, of whom 90 recover, and 20 severe cases, of whom 10 recover. Clinic Q treats 20 mild and 100 severe cases with the same recovery rates for each kind. By how many percentage points does the overall recovery rate of P exceed that of Q?",
+   "why": {
+    "correct": "P: $\\frac{90 + 10}{120} = 83.3\\%$. Q: $\\frac{18 + 50}{120} = 56.7\\%$. The gap is 26.7 points, and it comes from the mix of patients alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          100,
+          120
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          68,
+          120
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Within each kind of case the clinics are equal. The overall rates still differ, because P has more mild cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-15",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one stratum of a Mantel-Haenszel test, 15 of 40 exposed and 10 of 60 unexposed people are ill. By how much does the count of exposed ill people exceed its expected count?",
+   "why": {
+    "correct": "The expected count is $\\frac{40 \\times 25}{100} = 10$, so the gap is $15 - 10 = 5$. The test adds such gaps over the strata, with their signs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      15,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          25
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the expected count itself. Subtract it from 15."
+     },
+     {
+      "value": 2.5,
+      "why": "12.5 is half of the 25 ill people. Expect them in proportion to the group sizes, 40 and 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-16",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug lowers blood pressure, and lower blood pressure prevents strokes. A researcher compares strokes with and without the drug, stratified by blood pressure <i>after</i> treatment. What goes wrong?",
+   "options": [
+    "Nothing, since more strata make a comparison fairer",
+    "The strata are too small for the test",
+    "Blood pressure is a number, so it does not form strata",
+    "It hides the effect that the drug has on strokes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stratify by variables that come before the treatment. A step on the path from cause to effect is not a confounder.",
+    "options": [
+     "That depends on what forms the strata.",
+     "The size is not the trouble. More people would not repair it.",
+     "A number can be cut into groups, such as high and low.",
+     "Right: people with equal pressure after treatment have lost the very benefit that is under study."
+    ]
+   }
+  },
+  {
+   "id": "bst-simpson-mantel-haenszel-17",
+   "unit": "categorical-tests",
+   "topic": "simpson-mantel-haenszel",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hospital A has a higher death rate than hospital B. Among patients who arrive on foot, A has the lower rate. Among those who arrive by ambulance, A has the lower rate too. Complete the explanation.",
+   "why": {
+    "correct": "Patients who arrive by ambulance are sicker. A hospital that takes more of them has more deaths."
+   },
+   "specific": {
+    "frame": "This is ___. Hospital A must treat a larger share of ___ patients. To compare the hospitals, use the rates ___.",
+    "slots": {
+     "a": {
+      "label": "Name",
+      "options": [
+       "Simpson's paradox",
+       "a Type I error",
+       "recall bias"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No test was made. The pattern is one of mixing.",
+       "2": "Nobody had to remember anything here."
+      }
+     },
+     "b": {
+      "label": "Mix",
+      "options": [
+       "ambulance",
+       "walking"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have lower death rates, which would pull the overall rate of A down."
+      }
+     },
+     "c": {
+      "label": "Fair comparison",
+      "options": [
+       "within each kind of arrival",
+       "of all patients together"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That mixes the quality of care with the kind of patient."
+      }
+     }
+    },
+    "model": "This is Simpson's paradox. Hospital A must treat a larger share of ambulance patients. To compare the hospitals, use the rates within each kind of arrival."
+   }
+  }
+ ]
+}
