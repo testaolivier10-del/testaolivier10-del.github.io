@@ -1,0 +1,71 @@
+{
+ "topic": "citric-acid-cycle",
+ "hook": "On an ordinary day you breathe out close to a kilogram of carbon dioxide. Your lungs do not make it. It is stripped, one carbon at a time, from the food in your cells. If the food is glucose, two carbons of every six leave at one enzyme complex, and the other four leave in a small ring of reactions.",
+ "prereq": [
+  {
+   "q": "How many pyruvates does glycolysis make from one glucose?",
+   "options": [
+    "Two",
+    "One",
+    "Six"
+   ],
+   "correct": 0,
+   "why": "The six carbon sugar is split in half. So the steps in this topic happen twice for each glucose.",
+   "review": "glycolysis-steps"
+  },
+  {
+   "q": "What does NAD<sup>+</sup> become when it takes two electrons and one H<sup>+</sup>?",
+   "options": [
+    "NADH",
+    "ATP",
+    "FAD"
+   ],
+   "correct": 0,
+   "why": "NADH is the loaded form. It will unload its electrons later.",
+   "review": "redox-respiration-overview"
+  }
+ ],
+ "figure": {
+  "figure": "citric-acid-cycle-ring",
+  "caption": "Follow the carbons: 4 + 2 = 6, then 5, then 4."
+ },
+ "chain": [
+  {
+   "cause": "Pyruvate enters the matrix and loses a carbon",
+   "effect": "one CO<sub>2</sub> and one NADH form, and acetyl CoA is left"
+  },
+  {
+   "cause": "Acetyl CoA gives its two carbons to oxaloacetate",
+   "effect": "citrate forms, with six carbons"
+  },
+  {
+   "cause": "Two carbons leave as CO<sub>2</sub>",
+   "effect": "their electrons load NADH"
+  },
+  {
+   "cause": "The four carbons left are rearranged",
+   "effect": "ATP, FADH<sub>2</sub> and NADH form, and oxaloacetate is ready again"
+  }
+ ],
+ "ideas": [
+  "<b>For one pyruvate:</b> 1 CO<sub>2</sub>, 1 NADH and 1 acetyl CoA.",
+  "<b>For one turn:</b> 2 CO<sub>2</sub>, 3 NADH, 1 FADH<sub>2</sub> and 1 ATP (or GTP).",
+  "<b>For one glucose:</b> double everything. All six carbons have now left as CO<sub>2</sub>.",
+  "The cycle uses no O<sub>2</sub> itself, but it stops without it, because NAD<sup>+</sup> runs out."
+ ],
+ "misconception": {
+  "wrong": "The citric acid cycle makes most of the ATP in respiration.",
+  "right": "It makes only two ATP for each glucose. Its main product is loaded carriers, and those pay off in the next stage."
+ },
+ "check": [
+  "gbi-citric-acid-cycle-1",
+  "gbi-citric-acid-cycle-3",
+  "gbi-citric-acid-cycle-4",
+  "gbi-citric-acid-cycle-5",
+  "gbi-citric-acid-cycle-7",
+  "gbi-citric-acid-cycle-8",
+  "gbi-citric-acid-cycle-14",
+  "gbi-citric-acid-cycle-15"
+ ],
+ "summary": "Each pyruvate loses a carbon and becomes acetyl CoA. The cycle joins those two carbons to oxaloacetate, releases two carbon dioxides, and loads three NADH and one FADH<sub>2</sub>. After two turns for each glucose, all of its carbon is gone and its electrons are on carriers."
+}

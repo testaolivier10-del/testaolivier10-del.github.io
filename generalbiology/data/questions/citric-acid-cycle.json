@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "citric-acid-cycle-s1": {
+   "kind": "quantitative",
+   "title": "A honeybee warms up",
+   "text": "Before a cold morning flight, a honeybee shivers its flight muscles. In one minute they send 12 nmol of glucose all the way through glycolysis, pyruvate oxidation and the citric acid cycle. (A nmol is a billionth of a mole.) Each turn of the cycle gives 3 NADH, 1 FADH<sub>2</sub> and 1 ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Products of each stage (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Made from one molecule that enters"
+    ],
+    "rows": [
+     [
+      "Glycolysis",
+      "2 pyruvate, 2 NADH, 2 ATP (net)"
+     ],
+     [
+      "Pyruvate oxidation",
+      "1 acetyl CoA, 1 CO₂, 1 NADH"
+     ],
+     [
+      "One turn of the cycle",
+      "2 CO₂, 3 NADH, 1 FADH₂, 1 ATP"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Which carbon leaves first?",
+   "text": "Pyruvate has three carbons. Carbon 1 is the carboxyl carbon. Mitochondria get a short pulse of pyruvate with a radioactive label on one carbon. After one minute, the label in CO<sub>2</sub> is measured. Half of the samples also get a chemical that stops acetyl CoA from joining oxaloacetate.",
+   "invented": true,
+   "table": {
+    "caption": "Label in carbon dioxide after one minute (invented data for practice)",
+    "cols": [
+     "Labeled carbon",
+     "Label found in CO₂, no chemical (%)",
+     "Label found in CO₂, with the chemical (%)"
+    ],
+    "rows": [
+     [
+      "Carbon 1",
+      "90",
+      "88"
+     ],
+     [
+      "Carbon 2",
+      "12",
+      "0"
+     ],
+     [
+      "Carbon 3",
+      "4",
+      "0"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-s3": {
+   "kind": "quantitative",
+   "title": "A block before the cycle",
+   "text": "Heart cells in a dish get one fuel each. Fatty acids are cut into acetyl CoA inside mitochondria, without passing through pyruvate. A test chemical blocks the enzyme complex that oxidizes pyruvate and touches nothing else.",
+   "invented": true,
+   "table": {
+    "caption": "Heart cells with and without the chemical (invented data for practice)",
+    "cols": [
+     "Fuel",
+     "Chemical",
+     "CO₂ released (% of normal)",
+     "ATP level (% of normal)"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "No",
+      "100",
+      "100"
+     ],
+     [
+      "Glucose",
+      "Yes",
+      "5",
+      "35"
+     ],
+     [
+      "Fatty acids",
+      "No",
+      "100",
+      "100"
+     ],
+     [
+      "Fatty acids",
+      "Yes",
+      "98",
+      "97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-citric-acid-cycle-1",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does pyruvate oxidation make from one pyruvate?",
+   "options": [
+    "Two acetyl CoA, one CO<sub>2</sub> and one ATP",
+    "One citrate, one NADH and one ATP",
+    "One acetyl CoA, three CO<sub>2</sub> and one FADH<sub>2</sub>",
+    "One acetyl CoA, one CO<sub>2</sub> and one NADH"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lose a carbon, lose two electrons, gain a coenzyme A.",
+    "options": [
+     "Pyruvate has three carbons, enough for one acetyl group and one CO<sub>2</sub>.",
+     "Citrate forms in the next step, in the citric acid cycle.",
+     "That adds up to five carbons. Pyruvate has three.",
+     "Right: three carbons in, two in the acetyl group and one in CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-2",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a eukaryotic cell, where does the citric acid cycle take place?",
+   "options": [
+    "In the matrix of the mitochondrion",
+    "In the cytosol, next to the ribosomes",
+    "In the space between the two mitochondrial membranes",
+    "In the outer membrane of the mitochondrion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In bacteria, which have no mitochondria, the cycle runs in the cytosol.",
+    "options": [
+     "Right: most of its enzymes are dissolved there.",
+     "That is where glycolysis happens.",
+     "H<sup>+</sup> collects there in a later stage.",
+     "One enzyme of the cycle sits in the inner membrane. None is in the outer one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-3",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nmol of acetyl CoA enter the cycle in that minute?",
+   "stimulus": "citric-acid-cycle-s1",
+   "why": {
+    "correct": "Each glucose gives two pyruvates, and each pyruvate gives one acetyl CoA: 12 × 2 = 24 nmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nmol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "One glucose gives two pyruvates, so two acetyl CoA."
+     },
+     {
+      "value": 72,
+      "why": "That is the number of carbon atoms in the glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-4",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nmol of CO<sub>2</sub> do the muscles release?",
+   "stimulus": "citric-acid-cycle-s1",
+   "why": {
+    "correct": "Two CO<sub>2</sub> come from pyruvate oxidation and four from the cycle for each glucose: 12 × 6 = 72 nmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "nmol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the cycle alone. Pyruvate oxidation releases two more for each glucose."
+     },
+     {
+      "value": 36,
+      "why": "That is for one pyruvate from each glucose. There are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-5",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many nmol of NADH are made in all the stages listed?",
+   "stimulus": "citric-acid-cycle-s1",
+   "why": {
+    "correct": "For one glucose: 2 from glycolysis, 2 from pyruvate oxidation and 6 from two turns of the cycle. That is 10, and 12 × 10 = 120 nmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nmol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the cycle alone. Add the NADH from the two earlier stages."
+     },
+     {
+      "value": 84,
+      "why": "You counted one turn of the cycle for each glucose. There are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-6",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The stages listed make only 4 ATP directly from each glucose. Where is most of the energy of the glucose now?",
+   "stimulus": "citric-acid-cycle-s1",
+   "options": [
+    "In the carbon dioxide that the bee has released",
+    "In the acetyl CoA that is left over in the matrix",
+    "In the electrons held by NADH and FADH<sub>2</sub>",
+    "In the pyruvate that stays behind in the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Up to here the main product is loaded carriers. The next stage turns them into ATP.",
+    "options": [
+     "CO<sub>2</sub> has very little energy left to give. Its carbon is fully oxidized.",
+     "The acetyl CoA has gone through the cycle.",
+     "Right: ten NADH and two FADH<sub>2</sub> for each glucose are waiting to unload.",
+     "All the pyruvate has gone into the mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-7",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the results for carbon 1 show?",
+   "stimulus": "citric-acid-cycle-s2",
+   "options": [
+    "Carbon 1 is released in glycolysis",
+    "Carbon 1 is released before the cycle, in pyruvate oxidation",
+    "Carbon 1 is released in the first turn of the cycle",
+    "Carbon 1 is released from acetyl CoA by the chemical"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chemical closes the door to the cycle. Whatever still leaves must leave before that door.",
+    "options": [
+     "The mitochondria were given pyruvate, so glycolysis was already over.",
+     "Right: it leaves even when nothing can enter the cycle.",
+     "Then the chemical would have kept it from leaving.",
+     "It leaves just as well without the chemical."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-8",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the label from carbon 2 when the chemical is present?",
+   "stimulus": "citric-acid-cycle-s2",
+   "options": [
+    "In citrate, the first molecule of the cycle",
+    "In glucose, which the mitochondria rebuild",
+    "In carbon dioxide that has not been measured",
+    "In acetyl CoA, which has nowhere to go"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the carbon as far as the block. It piles up in the last molecule before it.",
+    "options": [
+     "Citrate cannot form if acetyl CoA does not join oxaloacetate.",
+     "These mitochondria cannot turn pyruvate into glucose in a minute.",
+     "The table shows none in CO<sub>2</sub>.",
+     "Right: carbons 2 and 3 form the acetyl group."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-9",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without the chemical, how would the label from carbon 2 in CO<sub>2</sub> change if the mitochondria were left for an hour?",
+   "stimulus": "citric-acid-cycle-s2",
+   "options": [
+    "It would rise, because the carbon leaves in later turns of the cycle",
+    "It would fall, because the cycle takes that CO<sub>2</sub> back up again later on",
+    "It would stay at 12%, because the pulse of label was short",
+    "It would reach 12% for carbon 3 and drop to 4% for carbon 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Carbon atoms ride around the ring for a while before they leave.",
+    "options": [
+     "Right: the two carbons that enter are not the two that leave in the same turn. They come out in later turns.",
+     "The cycle releases CO<sub>2</sub>. It does not take it up in this way.",
+     "The label is still inside molecules of the cycle, and the cycle keeps turning.",
+     "Nothing in an hour would make the two swap places."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-10",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the cells fed with fatty acids hardly notice the chemical?",
+   "stimulus": "citric-acid-cycle-s3",
+   "options": [
+    "Fatty acids are broken down in glycolysis, which makes enough ATP",
+    "Fatty acids give off no CO<sub>2</sub>, so the block has no effect on them",
+    "Fatty acids enter as acetyl CoA, after the blocked step",
+    "Fatty acids push the chemical off the enzyme complex, so it works again"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A block matters only for the traffic that has to pass it.",
+    "options": [
+     "Glycolysis is a pathway for sugars.",
+     "The table shows that they do release CO<sub>2</sub>.",
+     "Right: the block is upstream of the place where they join.",
+     "Nothing in the data suggests that. The same result follows from the pathway."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-11",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which molecule builds up in the cells given glucose and the chemical?",
+   "stimulus": "citric-acid-cycle-s3",
+   "options": [
+    "Acetyl CoA",
+    "Pyruvate",
+    "Citrate",
+    "Fructose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before the block: too much. After the block: too little.",
+    "options": [
+     "That is made by the blocked complex, so it runs short.",
+     "Right: glycolysis still makes it, and the way out is closed.",
+     "Citrate needs acetyl CoA, which is short.",
+     "The sugar still passes through glycolysis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-12",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A different chemical blocks the enzyme that joins acetyl CoA to oxaloacetate. What would the heart cells do now?",
+   "stimulus": "citric-acid-cycle-s3",
+   "options": [
+    "Cells on glucose would be normal, and cells on fatty acids would fail",
+    "Cells on fatty acids would be normal, and cells on glucose would fail",
+    "Cells on both fuels would be normal, since other steps still work",
+    "Cells on both fuels would release much less CO<sub>2</sub> and make less ATP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glucose and fat take separate roads to acetyl CoA. After that they share one.",
+    "options": [
+     "Both fuels need the cycle.",
+     "That is the result for the first chemical. This block is further on.",
+     "A ring cannot turn with one step missing.",
+     "Right: both fuels meet at acetyl CoA, just before this block."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-13",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does one turn of the citric acid cycle make? Select all that apply.",
+   "options": [
+    "3 NADH and 1 FADH<sub>2</sub>",
+    "1 acetyl CoA",
+    "2 CO<sub>2</sub>",
+    "1 glucose"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It also makes one ATP, or one GTP, which is worth the same.",
+    "options": [
+     "Right: four pairs of electrons are loaded onto carriers.",
+     "Not true. Acetyl CoA goes in.",
+     "Right: two carbons leave, to match the two that came in.",
+     "Not true. The cycle breaks fuel down."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-14",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "No step of the citric acid cycle uses O<sub>2</sub>. Yet the cycle stops within moments when O<sub>2</sub> runs out. Why?",
+   "options": [
+    "The enzymes of the cycle fall apart when there is no oxygen",
+    "The cycle runs out of NAD<sup>+</sup>, because NADH can no longer unload",
+    "The cycle needs oxygen atoms to build its carbon dioxide molecules",
+    "The cycle fills up with glucose that is left unbroken"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A shuttle bus that cannot let people off cannot pick anyone up.",
+    "options": [
+     "They are unharmed and start again when oxygen returns.",
+     "Right: with no oxygen to take electrons at the end, the carriers stay full.",
+     "Those oxygen atoms come from the fuel and from water.",
+     "Glucose is split in the cytosol, and that step can go on for a while."
+    ]
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-15",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the number of ATP the cycle itself makes from 35 glucose molecules, using the pyruvates from each glucose and the ATP from each turn.",
+   "why": {
+    "correct": "35 glucose × 2 pyruvate × 1 ATP for each turn = 70."
+   },
+   "setup": {
+    "answer": "35*2*1",
+    "mistakes": [
+     {
+      "expr": "35*1",
+      "why": "One glucose drives two turns of the cycle, not one."
+     },
+     {
+      "expr": "35*2*3",
+      "why": "Three is the NADH from a turn. Each turn makes one ATP."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       35,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-16",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the count of carbons at the start of the cycle.",
+   "why": {
+    "correct": "2 + 4 = 6. Then two carbons leave as CO<sub>2</sub>, and four are left to begin again."
+   },
+   "specific": {
+    "frame": "An acetyl group with ___ carbons joins oxaloacetate, which has ___ carbons. The product, citrate, has ___.",
+    "slots": {
+     "a": {
+      "label": "Acetyl group",
+      "options": [
+       "two",
+       "three"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pyruvate has three. One was lost on the way."
+      }
+     },
+     "b": {
+      "label": "Oxaloacetate",
+      "options": [
+       "four",
+       "six"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Six is the total after the two have joined."
+      }
+     },
+     "c": {
+      "label": "Citrate",
+      "options": [
+       "six",
+       "five"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Five is the number after the first CO₂ has left."
+      }
+     }
+    },
+    "model": "An acetyl group with two carbons joins oxaloacetate, which has four carbons. The product, citrate, has six."
+   }
+  }
+ ]
+}

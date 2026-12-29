@@ -4841,6 +4841,48 @@
    ]
   },
   {
+   "id": "pyruvate-oxidation",
+   "term": "pyruvate oxidation",
+   "aliases": [
+    "link reaction"
+   ],
+   "taughtIn": "citric-acid-cycle",
+   "dependsOn": [
+    "pyruvate",
+    "electron-carrier"
+   ]
+  },
+  {
+   "id": "acetyl-coa",
+   "term": "acetyl CoA",
+   "aliases": [
+    "acetyl coenzyme A",
+    "coenzyme A"
+   ],
+   "taughtIn": "citric-acid-cycle",
+   "dependsOn": [
+    "pyruvate-oxidation"
+   ]
+  },
+  {
+   "id": "decarboxylation",
+   "term": "decarboxylation",
+   "aliases": [],
+   "taughtIn": "citric-acid-cycle",
+   "dependsOn": [
+    "pyruvate-oxidation"
+   ]
+  },
+  {
+   "id": "oxaloacetate",
+   "term": "oxaloacetate (cycle)",
+   "aliases": [],
+   "taughtIn": "citric-acid-cycle",
+   "dependsOn": [
+    "citric-acid-cycle"
+   ]
+  },
+  {
    "id": "ligand",
    "term": "ligand",
    "aliases": [
@@ -5017,6 +5059,81 @@
    "taughtIn": "signal-transduction",
    "dependsOn": [
     "signal-transduction"
+   ]
+  },
+  {
+   "id": "eukaryotic-chromosome",
+   "term": "chromosome (of a eukaryote)",
+   "aliases": [],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "dna"
+   ]
+  },
+  {
+   "id": "sister-chromatid",
+   "term": "sister chromatids",
+   "aliases": [
+    "sister chromatid",
+    "chromatid",
+    "chromatids"
+   ],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "eukaryotic-chromosome"
+   ]
+  },
+  {
+   "id": "centromere",
+   "term": "centromere",
+   "aliases": [],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "sister-chromatid"
+   ]
+  },
+  {
+   "id": "binary-fission",
+   "term": "binary fission",
+   "aliases": [],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "cell"
+   ]
+  },
+  {
+   "id": "cell-cycle",
+   "term": "cell cycle",
+   "aliases": [],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "cell"
+   ]
+  },
+  {
+   "id": "interphase",
+   "term": "interphase",
+   "aliases": [
+    "G1 phase",
+    "S phase",
+    "G2 phase"
+   ],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "cell-cycle"
+   ]
+  },
+  {
+   "id": "mitosis",
+   "term": "mitosis",
+   "aliases": [
+    "mitotic",
+    "M phase"
+   ],
+   "taughtIn": "chromosomes-cell-cycle",
+   "dependsOn": [
+    "sister-chromatid",
+    "cell-cycle"
    ]
   },
   {
