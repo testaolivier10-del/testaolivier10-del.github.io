@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "barriers-innate-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Dust on the escalator",
+   "text": "The windpipe is lined with mucus that cilia push up toward the throat. Researchers breathe the same small dose of harmless bacteria into three groups of rabbits, kept in different air. They measure how fast the mucus moves and how many live bacteria reach the deep lung.",
+   "invented": true,
+   "table": {
+    "caption": "Mucus and bacteria (invented data for practice)",
+    "cols": [
+     "Air for two weeks",
+     "Speed of the mucus (mm per minute)",
+     "Live bacteria in the deep lung after 6 hours"
+    ],
+    "rows": [
+     [
+      "Clean and moist",
+      "8.0",
+      "300"
+     ],
+     [
+      "Cold and dry",
+      "4.0",
+      "1,500"
+     ],
+     [
+      "Smoky",
+      "1.6",
+      "9,000"
+     ]
+    ]
+   }
+  },
+  "barriers-innate-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Which receptor is missing?",
+   "text": "Macrophages from three lines of mice are grown in dishes. Each dish gets one pure molecule taken from microbes. Researchers then measure a cytokine that the cells release.",
+   "invented": true,
+   "table": {
+    "caption": "Cytokine released (units) (invented data for practice)",
+    "cols": [
+     "Molecule added",
+     "Line P",
+     "Line Q",
+     "Line R"
+    ],
+    "rows": [
+     [
+      "Lipopolysaccharide",
+      "95",
+      "3",
+      "91"
+     ],
+     [
+      "Flagellin",
+      "60",
+      "58",
+      "2"
+     ],
+     [
+      "Double-stranded RNA",
+      "44",
+      "47",
+      "45"
+     ],
+     [
+      "Nothing",
+      "2",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  },
+  "barriers-innate-immunity-s3": {
+   "kind": "quantitative",
+   "title": "A thorn in the thumb",
+   "text": "A gardener has a thorn in the thumb. A small study follows such wounds and counts cells in a drop of tissue fluid.",
+   "invented": true,
+   "table": {
+    "caption": "Cells and warmth (invented data for practice)",
+    "cols": [
+     "Hours after the injury",
+     "Neutrophils",
+     "Macrophages",
+     "Skin temperature above the other thumb (°C)"
+    ],
+    "rows": [
+     [
+      "0",
+      "5",
+      "20",
+      "0.0"
+     ],
+     [
+      "6",
+      "900",
+      "40",
+      "1.8"
+     ],
+     [
+      "24",
+      "2,400",
+      "300",
+      "2.4"
+     ],
+     [
+      "72",
+      "200",
+      "1,100",
+      "0.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-barriers-innate-immunity-1",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A speck of dust lands 60 mm below the throat. How many minutes does its trip to the throat take in clean, moist air?",
+   "stimulus": "barriers-innate-immunity-s1",
+   "why": {
+    "correct": "Time is distance over speed: $\\frac{60}{8.0} = 7.5$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 480,
+      "why": "You multiplied. Divide the distance by the speed."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        4
+       ]
+      },
+      "why": "That is the speed in cold, dry air. In clean, moist air it is 8.0 mm per minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-2",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many bacteria reach the deep lung in smoky air as in clean air?",
+   "stimulus": "barriers-innate-immunity-s1",
+   "why": {
+    "correct": "$\\frac{9000}{300} = 30$ times as many, while the mucus moves at one fifth of the speed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9000,
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8700,
+      "why": "That is the difference. “How many times as many” asks for a ratio."
+     },
+     {
+      "value": 5,
+      "why": "That compares the speeds. The question asks about the bacteria."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-3",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement do the data support?",
+   "stimulus": "barriers-innate-immunity-s1",
+   "options": [
+    "Smoke kills most of the bacteria that reach the lung",
+    "Cold air makes bacteria divide faster",
+    "Slower mucus lets more bacteria get deep",
+    "Mucus stops bacteria by itself, without moving"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mucus traps, and cilia carry the trap away. Both parts are needed.",
+    "options": [
+     "More live bacteria were found in smoky air.",
+     "Growth rate was not measured, and slower mucus explains the rise.",
+     "Right: as speed falls from 8.0 to 1.6, the count rises from 300 to 9,000.",
+     "In all three groups there is mucus. Its speed differs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-4",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to most of the bacteria that arrive at the throat on the mucus?",
+   "stimulus": "barriers-innate-immunity-s1",
+   "options": [
+    "They are swallowed and grow in the stomach",
+    "They are killed by stomach acid",
+    "They go back down the windpipe",
+    "They pass through the throat into the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Barriers work in a row. Each lets few microbes through.",
+    "options": [
+     "They are swallowed, but the stomach is too acid for most of them.",
+     "Right: one barrier hands them to the next. The stomach is at about pH 1.5 to 3.5.",
+     "The cilia beat toward the throat.",
+     "An unbroken lining keeps them out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-5",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is most likely wrong with the macrophages of line Q?",
+   "stimulus": "barriers-innate-immunity-s2",
+   "options": [
+    "They lack one kind of receptor",
+    "They have lost the genes for the cytokine",
+    "They lack receptors for microbes of any kind",
+    "They were infected before the test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One missing answer among several good ones points to one missing receptor.",
+    "options": [
+     "Right: they answer to the other two molecules, so the rest of the machinery works.",
+     "They make 58 and 47 units with other molecules.",
+     "They answer to flagellin and to RNA.",
+     "Without any molecule they are as quiet as line P."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-6",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which microbe would line R notice least well?",
+   "stimulus": "barriers-innate-immunity-s2",
+   "options": [
+    "A virus that makes double-stranded RNA",
+    "A Gram-negative rod without flagella",
+    "A Gram-negative rod with flagella",
+    "A Gram-positive rod with flagella"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most microbes carry several telltale molecules, so losing one receptor seldom blinds the cell.",
+    "options": [
+     "Line R answers to this RNA as well as line P does.",
+     "Its lipopolysaccharide gives a strong answer in line R.",
+     "Line R misses the flagellin but still senses the lipopolysaccharide.",
+     "Right: it has no lipopolysaccharide, and line R does not sense flagellin. Receptors for wall parts, not tested here, may still help."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-7",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is double-stranded RNA a useful sign of a virus?",
+   "stimulus": "barriers-innate-immunity-s2",
+   "options": [
+    "Healthy body cells contain no RNA of any kind",
+    "It is rare in healthy cells",
+    "It is part of the capsid of a virus",
+    "It is poisonous to macrophages"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Innate receptors bind what microbes have and healthy body cells mostly lack.",
+    "options": [
+     "Your own cells are full of RNA, most of it single-stranded.",
+     "Right: many viruses make it when they copy their genomes.",
+     "A capsid is made of protein.",
+     "The cells respond to it and stay alive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-8",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why was one dish left with nothing added?",
+   "stimulus": "barriers-innate-immunity-s2",
+   "options": [
+    "To give the cells time to rest",
+    "To find out which of the lines grows fastest",
+    "To show the release without any signal",
+    "To see if the molecules are harmful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare each reading with the control, not with zero.",
+    "options": [
+     "Each dish holds its own cells.",
+     "Growth was not measured.",
+     "Right: this is the control. A reading of 2 or 3 means no response.",
+     "A dish without molecules cannot show that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-9",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cells come first in great numbers?",
+   "stimulus": "barriers-innate-immunity-s3",
+   "options": [
+    "Neutrophils",
+    "Macrophages",
+    "Red blood cells",
+    "Mast cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neutrophils are the most common white blood cells in human blood, so many can come fast.",
+    "options": [
+     "Right: from 5 to 900 in 6 hours. They come from the blood.",
+     "A few are in the tissue from the start, but their number rises later.",
+     "They were not counted.",
+     "They sit in the tissue already and were not counted."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-10",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the ratio of neutrophils to macrophages fall from 24 to 72 hours?",
+   "stimulus": "barriers-innate-immunity-s3",
+   "why": {
+    "correct": "At 24 hours the ratio is $\\frac{2400}{300} = 8$. At 72 hours it is $\\frac{200}{1100} = 0.18$. The factor is $\\frac{8}{0.182} = 44$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2400,
+        300
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        200,
+        1100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        200
+       ]
+      },
+      "why": "That is the fall in neutrophils alone. The macrophages change too."
+     },
+     {
+      "value": 8,
+      "why": "That is the ratio at 24 hours. Divide it by the ratio at 72 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-11",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the thumb warmer at 6 and 24 hours?",
+   "stimulus": "barriers-innate-immunity-s3",
+   "options": [
+    "The growing bacteria give off a lot of heat",
+    "The thorn rubs against the skin",
+    "Neutrophils burn sugar when they die",
+    "Wide vessels bring in more warm blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Redness and warmth have one cause: more blood.",
+    "options": [
+     "Their heat is far too small to feel.",
+     "The warmth lasts for days and without movement.",
+     "That is not where the heat comes from.",
+     "Right: histamine and other signals relax the walls of small arteries."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-12",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the macrophages most likely doing at 72 hours?",
+   "stimulus": "barriers-innate-immunity-s3",
+   "options": [
+    "Making the blood vessels leak even more",
+    "Clearing away dead cells",
+    "Turning into neutrophils",
+    "Holding the thorn in place"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good response also has to end.",
+    "options": [
+     "The warmth is fading, so the response is calming down.",
+     "Right: they swallow the remains and release signals that help repair.",
+     "These are two separate kinds of cell.",
+     "They swallow small things and would help to break down what is left."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-13",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks innate immunity?",
+   "options": [
+    "It takes a week or more to start",
+    "It is found in mammals but not in insects",
+    "It acts within hours",
+    "It makes a new receptor for each microbe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast and general. The other branch is slow at first and precise.",
+    "options": [
+     "That fits the first response of the other branch, the subject of the next lesson.",
+     "Insects have it too. All animals do.",
+     "Right: it recognizes features shared by many microbes.",
+     "Its receptors are few and fixed in the genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-14",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match the defender with what it does.",
+   "why": {
+    "correct": "Three chemical defenses, three targets."
+   },
+   "specific": {
+    "frame": "An enzyme in tears that cuts bacterial walls is ___. A cell infected by a virus warns its neighbors with ___. Blood proteins that punch holes in bacteria belong to the ___.",
+    "slots": {
+     "a": {
+      "label": "In tears",
+      "options": [
+       "lysozyme",
+       "histamine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Histamine widens blood vessels. It does not cut walls."
+      }
+     },
+     "b": {
+      "label": "A warning",
+      "options": [
+       "interferon",
+       "lipopolysaccharide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is part of the outer membrane of some bacteria."
+      }
+     },
+     "c": {
+      "label": "Holes",
+      "options": [
+       "complement system",
+       "electron transport chain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is in mitochondria and makes ATP possible."
+      }
+     }
+    },
+    "model": "Lysozyme cuts bacterial walls. Interferon warns neighbor cells of a virus. The complement system can punch holes in bacterial membranes."
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-15",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells in a dish are given interferon. A day later a virus is added, and few new viruses form. What did the interferon do?",
+   "options": [
+    "It made the cells ready to block viral genes",
+    "It bound to the viruses and stuck them together",
+    "It cut the walls of the viruses",
+    "It killed the cells before the virus came"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Interferon works through the cells. It never touches the virus itself.",
+    "options": [
+     "Right: the cells made proteins that break down RNA and slow the making of viral proteins.",
+     "Interferon binds to receptors on cells.",
+     "Viruses have no cell wall.",
+     "Dead cells would not count as protected."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-16",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A virus stops an infected cell from showing the usual surface proteins of a healthy cell. Which defender is made for this case?",
+   "options": [
+    "Lysozyme in the tissue fluid",
+    "A mast cell with its histamine",
+    "Stomach acid",
+    "A natural killer cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hiding from one guard gives the cell away to another.",
+    "options": [
+     "It cuts peptidoglycan, which no virus or body cell has.",
+     "It widens vessels. It does not kill infected cells.",
+     "The infected cell is not in the stomach.",
+     "Right: it checks for these proteins and makes cells without them go through apoptosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-17",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is born without working neutrophils. What do you expect? Select all that apply.",
+   "options": [
+    "Frequent infections with bacteria",
+    "Tears without lysozyme",
+    "Little pus in infected wounds",
+    "No histamine release after a cut"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Each part of the defense has its own job, so each loss has its own pattern.",
+    "options": [
+     "Right: the cells that arrive first and swallow bacteria are missing.",
+     "Not right: gland cells make lysozyme, not neutrophils.",
+     "Right: pus is mostly dead neutrophils, with fluid and debris.",
+     "Not right: histamine comes mainly from mast cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-barriers-innate-immunity-18",
+   "unit": "immune-system",
+   "topic": "barriers-innate-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an infection of the whole blood, inflammation starts everywhere at once. Why can this become deadly?",
+   "options": [
+    "The body runs out of histamine",
+    "Leaking vessels everywhere let blood pressure fall",
+    "The skin becomes too red to sweat",
+    "Bacteria turn into viruses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What helps in a thumb can kill when it happens in the whole body. Sepsis is an emergency.",
+    "options": [
+     "Lack of histamine is not the danger.",
+     "Right: fluid leaves the blood, pressure drops, and organs get too little oxygen. This is septic shock.",
+     "Red skin still sweats.",
+     "One cannot become the other."
+    ]
+   }
+  }
+ ]
+}
