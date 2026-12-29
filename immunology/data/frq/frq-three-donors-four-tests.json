@@ -1,0 +1,208 @@
+{
+ "id": "frq-three-donors-four-tests",
+ "type": "problem",
+ "points": 10,
+ "title": "Three donors, four tests",
+ "units": [
+  "innate-immune-recognition"
+ ],
+ "topics": [
+  "toll-like-receptors",
+  "inflammasomes-cytosolic-sensors",
+  "phagocytosis-killing"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Innate cells from three people",
+  "invented": true,
+  "text": "Three people have had severe infections since childhood. A laboratory tests their blood cells beside those of a healthy person. \"Cytokine\" is an alarm cytokine that needs NF-κB. All four people have normal numbers of white blood cells.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "Test",
+    "Healthy",
+    "Donor 1",
+    "Donor 2",
+    "Donor 3"
+   ],
+   "rows": [
+    [
+     "Cytokine after flagellin (pg/mL)",
+     "620",
+     "18",
+     "600",
+     "640"
+    ],
+    [
+     "Cytokine after double-stranded RNA in vesicles (pg/mL)",
+     "400",
+     "390",
+     "410",
+     "385"
+    ],
+    [
+     "Interferon after DNA in the cytoplasm (units)",
+     "90",
+     "88",
+     "91",
+     "4"
+    ],
+    [
+     "Interferon after cGAMP in the cytoplasm (units)",
+     "95",
+     "92",
+     "94",
+     "96"
+    ],
+    [
+     "Swallowed bacteria alive after 2 hours",
+     "6%",
+     "8%",
+     "74%",
+     "7%"
+    ],
+    [
+     "Oxygen use, times the resting level, after bacteria",
+     "15",
+     "14",
+     "1",
+     "16"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which adaptor protein is most likely missing in donor 1? Support your answer with two results.",
+   "rubric": [
+    {
+     "point": "MyD88.",
+     "accept": [
+      "the MyD88 step"
+     ]
+    },
+    {
+     "point": "The response to flagellin (TLR5) is nearly gone, while the response to double-stranded RNA (TLR3, which uses TRIF) is normal.",
+     "accept": [
+      "both results named"
+     ]
+    }
+   ],
+   "sample": "MyD88. Flagellin acts through TLR5, which needs MyD88, and the response falls from 620 to 18. Double-stranded RNA acts through TLR3 and TRIF, and that response is normal, so NF-κB itself works."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Donor 2: name the step that fails, name the enzyme, and explain why the bacteria survive although the cells swallow them.",
+   "rubric": [
+    {
+     "point": "The respiratory burst fails: oxygen use does not rise.",
+     "accept": [
+      "no burst"
+     ]
+    },
+    {
+     "point": "NADPH oxidase.",
+     "accept": [
+      "the oxidase that makes superoxide"
+     ]
+    },
+    {
+     "point": "Without it no superoxide, peroxide or hypochlorous acid forms, so bacteria that resist the other weapons live on in the vesicle.",
+     "accept": [
+      "no reactive oxygen species"
+     ]
+    }
+   ],
+   "sample": "The respiratory burst fails, since oxygen use stays at the resting level. The enzyme is NADPH oxidase. Without it the cells make no reactive oxygen species, so many swallowed bacteria survive acid, enzymes and peptides."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "How many times more swallowed bacteria are alive in the cells of donor 2 than in healthy cells?",
+   "rubric": [
+    {
+     "point": "74/6 = 12.3 times.",
+     "accept": [
+      "about 12 times"
+     ]
+    }
+   ],
+   "sample": "74% / 6% = 12.3, so about 12 times more bacteria are alive.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       74,
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         74,
+         6
+        ]
+       },
+       "why": "That is the difference in percentage points. Divide for a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In donor 3, which protein is most likely missing, and how does the test with cGAMP show that STING works?",
+   "rubric": [
+    {
+     "point": "cGAS.",
+     "accept": [
+      "the DNA sensor that makes cGAMP"
+     ]
+    },
+    {
+     "point": "cGAMP is the product of cGAS and binds STING. Adding it gives normal interferon, so STING and the later steps work.",
+     "accept": [
+      "the fault lies before cGAMP"
+     ]
+    }
+   ],
+   "sample": "cGAS. The cells do not respond to DNA but respond normally to cGAMP, the messenger that cGAS makes. So STING and everything after it work, and the step that makes cGAMP fails."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "For donors 1 and 3, predict one kind of infection that each would handle poorly. Give a reason for each.",
+   "rubric": [
+    {
+     "point": "Donor 1: bacteria, because most Toll-like receptors for bacterial molecules need MyD88.",
+     "accept": [
+      "pus-forming bacteria"
+     ]
+    },
+    {
+     "point": "Donor 3: DNA viruses, because their DNA in the cytoplasm is not detected.",
+     "accept": [
+      "a virus with a DNA genome"
+     ]
+    }
+   ],
+   "sample": "Donor 1 would struggle with bacteria, since the receptors for lipoproteins, flagellin and bacterial DNA all signal through MyD88. Donor 3 would struggle with DNA viruses, since cGAS is the main sensor for DNA in the cytoplasm."
+  }
+ ]
+}
