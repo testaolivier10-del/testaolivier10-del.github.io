@@ -1,0 +1,842 @@
+{
+ "stimuli": {
+  "gfr-autoregulation-s1": {
+   "kind": "quantitative",
+   "title": "Pressures in four people",
+   "text": "Average pressures in the glomeruli of four invented adults, in mmHg. The filtration coefficient is the same in all of them.",
+   "invented": true,
+   "table": {
+    "caption": "Forces at the filter (invented data for practice)",
+    "cols": [
+     "Person",
+     "Glomerular capillary pressure",
+     "Pressure in Bowman's space",
+     "Oncotic pressure of the blood"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "54",
+      "14",
+      "29"
+     ],
+     [
+      "Stone blocking the ureters",
+      "56",
+      "23",
+      "29"
+     ],
+     [
+      "Low plasma protein",
+      "54",
+      "14",
+      "26"
+     ],
+     [
+      "After heavy bleeding",
+      "47",
+      "13",
+      "29"
+     ]
+    ]
+   }
+  },
+  "gfr-autoregulation-s2": {
+   "kind": "quantitative",
+   "title": "Three drugs and two arterioles",
+   "text": "A computer model of a pair of kidneys is given three drugs, one at a time. Arterial pressure is held steady.",
+   "invented": true,
+   "table": {
+    "caption": "Flow and filtration (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Renal plasma flow (mL/min)",
+     "GFR (mL/min)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "600",
+      "120"
+     ],
+     [
+      "Drug 1",
+      "450",
+      "90"
+     ],
+     [
+      "Drug 2",
+      "480",
+      "125"
+     ],
+     [
+      "Drug 3",
+      "750",
+      "150"
+     ]
+    ]
+   }
+  },
+  "gfr-autoregulation-s3": {
+   "kind": "quantitative",
+   "title": "GFR at six pressures",
+   "text": "Average arterial pressure to a dog kidney is changed in steps, and GFR is measured once it is steady. The test is repeated with a drug that stops macula densa cells from taking up salt. GFR is a percent of its value at 100 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "Holding filtration steady (invented data for practice)",
+    "cols": [
+     "Pressure (mmHg)",
+     "GFR, no drug (%)",
+     "GFR, with drug (%)"
+    ],
+    "rows": [
+     [
+      "60",
+      "55",
+      "55"
+     ],
+     [
+      "80",
+      "94",
+      "86"
+     ],
+     [
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "140",
+      "104",
+      "121"
+     ],
+     [
+      "180",
+      "108",
+      "141"
+     ],
+     [
+      "210",
+      "131",
+      "172"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gfr-autoregulation-1",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does the glomerulus filter so much more fluid than a muscle capillary bed?",
+   "options": [
+    "Its net filtration pressure is hundreds of times higher",
+    "Its blood contains no proteins to hold the water back",
+    "Its walls use ATP to pump water into the capsule",
+    "Its wall is very leaky and has a large area"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Filtration = coefficient × net pressure, and the coefficient is what stands out here.",
+    "options": [
+     "It is higher, but only by a few to some ten mmHg.",
+     "Plasma proteins stay in the blood and do pull water back.",
+     "Water is never pumped. It moves by pressure.",
+     "Right: the filtration coefficient is far higher, and the push stays above the pull."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-2",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net filtration pressure in the healthy person, in mmHg?",
+   "stimulus": "gfr-autoregulation-s1",
+   "why": {
+    "correct": "54 − 14 − 29 = 11 mmHg. The proteins in the blood and the fluid in the capsule both push back."
+   },
+   "numeric": {
+    "from": {
+     "fn": "netFiltration",
+     "args": [
+      54,
+      14,
+      29
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        54,
+        29
+       ]
+      },
+      "why": "The fluid already in the capsule pushes back as well. Subtract 14."
+     },
+     {
+      "value": 39,
+      "why": "Capsule pressure works against filtration, so subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-3",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The healthy person has a GFR of 132 mL/min. What is the filtration coefficient, in mL/min per mmHg?",
+   "stimulus": "gfr-autoregulation-s1",
+   "why": {
+    "correct": "132/11 = 12 mL/min for each mmHg of net pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      132,
+      {
+       "fn": "netFiltration",
+       "args": [
+        54,
+        14,
+        29
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min/mmHg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        132,
+        54
+       ]
+      },
+      "why": "Divide by the net pressure, not by the capillary pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-4",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What GFR do you predict for the person with the stone, in mL/min?",
+   "stimulus": "gfr-autoregulation-s1",
+   "why": {
+    "correct": "NFP is 56 − 23 − 29 = 4 mmHg, and 12 × 4 = 48 mL/min. Urine that cannot drain raises the pressure in the capsule."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "netFiltration",
+       "args": [
+        56,
+        23,
+        29
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        {
+         "fn": "sub",
+         "args": [
+          56,
+          29
+         ]
+        }
+       ]
+      },
+      "why": "You left out the 23 mmHg in the capsule, the very thing the stone raised."
+     },
+     {
+      "value": 4,
+      "why": "That is the net pressure. Multiply by the coefficient, 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-5",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the bleeding, capillary pressure is 13% lower than in the healthy person. By what percent is the net filtration pressure lower?",
+   "stimulus": "gfr-autoregulation-s1",
+   "why": {
+    "correct": "NFP is 47 − 13 − 29 = 5 mmHg. The drop is 6 out of 11, or 55%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        {
+         "fn": "netFiltration",
+         "args": [
+          47,
+          13,
+          29
+         ]
+        }
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "The forces against filtration hardly changed, so the small difference that is left shrinks far more."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        11
+       ]
+      },
+      "why": "That is what remains. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-6",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What general lesson do these four rows teach?",
+   "stimulus": "gfr-autoregulation-s1",
+   "options": [
+    "GFR follows capillary pressure alone",
+    "GFR hangs on a small difference between larger pressures",
+    "GFR is set by proteins alone, since they hold most of the water",
+    "GFR stays the same as long as the wall is healthy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NFP is what is left after two large subtractions.",
+    "options": [
+     "The stone and the low protein changed GFR with almost the same capillary pressure.",
+     "Right: a few mmHg on any of the three make a large change in GFR.",
+     "The bleeding and the stone changed GFR with the same oncotic pressure.",
+     "The wall is the same in all four, and GFR would differ more than threefold."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-7",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the plasma is filtered under Drug 2?",
+   "stimulus": "gfr-autoregulation-s2",
+   "why": {
+    "correct": "125/480 = 0.26, or 26%. Without a drug it is 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      125,
+      480
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        480
+       ]
+      },
+      "why": "That mixes two rows. Use the GFR under Drug 2."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        480,
+        600
+       ]
+      },
+      "why": "That compares two plasma flows. The filtration fraction is GFR over plasma flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-8",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did Drug 1 most likely do?",
+   "stimulus": "gfr-autoregulation-s2",
+   "options": [
+    "It narrowed the arteriole before the glomerulus",
+    "It narrowed the arteriole after the glomerulus",
+    "It widened the arteriole before the glomerulus",
+    "It widened both of the arterioles by the same amount"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Flow and GFR down together, with the same fraction filtered, points to the inflow side.",
+    "options": [
+     "Right: less blood arrives and the pressure behind the narrowing falls, so flow and GFR drop together.",
+     "That holds pressure up in the glomerulus, so GFR would not fall in step with flow.",
+     "That would raise both numbers, as Drug 3 does.",
+     "Flow would rise if both opened."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-9",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Under Drug 2, how does the blood that reaches the peritubular capillaries differ from before?",
+   "stimulus": "gfr-autoregulation-s2",
+   "options": [
+    "It has a higher hydrostatic pressure and more water",
+    "It has the same protein concentration, since proteins are not filtered",
+    "It has more concentrated proteins and a lower pressure",
+    "It has fewer proteins, since they were filtered with the water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What the filter does decides how well the second capillary bed can take fluid in.",
+    "options": [
+     "The blood has passed an extra narrowing, so its pressure is lower, and more water was filtered out.",
+     "The proteins are now in less plasma water, so their concentration is higher.",
+     "Right: a larger share of the water left in the glomerulus. Both changes favor taking fluid back from the tubules.",
+     "Proteins stay in the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-10",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Plasma enters the glomeruli with 70 g/L of protein. No protein is filtered. What is its protein concentration when it leaves under Drug 2, in g/L?",
+   "stimulus": "gfr-autoregulation-s2",
+   "why": {
+    "correct": "The same protein is now in 480 − 125 = 355 of the 480 mL: 70 × 480/355 = 94.6 g/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        70,
+        480
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        480,
+        125
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        70,
+        1.26
+       ]
+      },
+      "why": "Divide by the share of plasma that is left, 0.74. Multiplying by 1.26 is not the same."
+     },
+     {
+      "value": 70,
+      "why": "Water left and the protein stayed, so the concentration rises."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-11",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If GFR simply rose in proportion to pressure, what would it be at 180 mmHg, in percent?",
+   "stimulus": "gfr-autoregulation-s3",
+   "why": {
+    "correct": "180/100 × 100% = 180%. The kidney shows just 108%, so something holds it back."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 108,
+      "why": "That is the measured value. The question asks what a passive system would do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-12",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With the drug, GFR rises more than usual but far less than in proportion to pressure. What does that show?",
+   "stimulus": "gfr-autoregulation-s3",
+   "options": [
+    "The drug has raised arterial pressure in the whole animal",
+    "Signals from the macula densa do not take part in the control",
+    "The macula densa signals are the one means of control",
+    "Part of the control does not depend on the macula densa"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Remove one mechanism and see what remains.",
+    "options": [
+     "Pressure was set by the researchers.",
+     "Without them, the control got worse.",
+     "Then the drug would leave a passive kidney, with 180% at 180 mmHg.",
+     "Right: arterioles also narrow when pressure stretches them, the myogenic response."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-13",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without the drug, what happens to the afferent arteriole when pressure goes from 100 to 140 mmHg?",
+   "stimulus": "gfr-autoregulation-s3",
+   "options": [
+    "It widens, so that the extra pressure is let out",
+    "It narrows, so that more pressure is lost before the filter",
+    "It stays as it is, and the efferent arteriole narrows",
+    "It closes, and the blood passes the glomerulus by"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Constant flow under rising pressure needs a rising resistance.",
+    "options": [
+     "A wider inflow vessel would let more pressure through to the glomerulus.",
+     "Right: a higher resistance ahead of the glomerulus uses up the extra pressure.",
+     "Narrowing the outflow would add to the pressure at the filter.",
+     "GFR stayed at 104%, so blood is still flowing through."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-14",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 210 mmHg, how many percentage points does GFR rise for each extra 10 mmHg above 180, without the drug?",
+   "stimulus": "gfr-autoregulation-s3",
+   "why": {
+    "correct": "(131 − 108)/3 = 7.7 points for each 10 mmHg. Between 100 and 180 it was just 1. The arterioles cannot narrow any further."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        131,
+        108
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the rise over 30 mmHg. Divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-15",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a GFR of 105 mL/min and a plasma glucose of 0.92 mg/mL. How many grams of glucose are filtered in a day?",
+   "why": {
+    "correct": "105 × 0.92 = 96.6 mg/min. Over 1440 minutes that is 139,000 mg, or 139 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "filteredLoad",
+         "args": [
+          105,
+          0.92
+         ]
+        },
+        1440
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "filteredLoad",
+       "args": [
+        105,
+        0.92
+       ]
+      },
+      "why": "That is in mg each minute. Go on to a day and to grams."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "filteredLoad",
+           "args": [
+            105,
+            0.92
+           ]
+          },
+          24
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A day has 1440 minutes, not 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-16",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the loop for one nephron in which filtration has just risen.",
+   "why": {
+    "correct": "More filtrate, more salt, narrower inflow, less filtrate: negative feedback."
+   },
+   "specific": {
+    "frame": "Fluid now moves through the loop of Henle ___, so ___ salt reaches the macula densa. Its cells release a signal that makes the afferent arteriole ___. Filtration in this nephron then falls back.",
+    "slots": {
+     "a": {
+      "label": "Speed",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More filtrate means more flow along the tubule."
+      }
+     },
+     "b": {
+      "label": "Salt",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fast fluid leaves less time for salt to be taken out, so more is left."
+      }
+     },
+     "c": {
+      "label": "Arteriole",
+      "options": [
+       "narrow",
+       "widen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would raise filtration still further."
+      }
+     }
+    },
+    "model": "Fluid now moves through the loop of Henle faster, so more salt reaches the macula densa. Its cells release a signal that makes the afferent arteriole narrow. Filtration in this nephron then falls back."
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-17",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise GFR, if nothing else changes? Select all that apply.",
+   "options": [
+    "The afferent arteriole widens",
+    "Plasma protein concentration rises",
+    "The efferent arteriole narrows a little",
+    "Half of the glomeruli are lost to disease"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Check pressure, pull and area one at a time.",
+    "options": [
+     "Right: more flow and more pressure reach the glomerulus.",
+     "Not right: the proteins pull harder against filtration.",
+     "Right: it dams up the glomerulus and raises the pressure there.",
+     "Not right: the area of the filter shrinks."
+    ]
+   }
+  },
+  {
+   "id": "hph-gfr-autoregulation-18",
+   "unit": "kidney-physiology",
+   "topic": "gfr-autoregulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the filter of the glomerulus is right? Select all that apply.",
+   "options": [
+    "Its slits let albumin through but stop glucose",
+    "A small drug passes poorly if it is bound to albumin",
+    "Sodium is filtered less than water, because it is charged",
+    "Red blood cells pass when they fold up"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Size decides for small solutes. What is stuck to a protein stays with it.",
+    "options": [
+     "Not right: glucose is much smaller and passes freely.",
+     "Right: only the free part of the drug is small enough to pass.",
+     "Not right: small ions pass as easily as water.",
+     "Not right: cells stay in the blood. In urine they point to damage or to bleeding further down."
+    ]
+   }
+  }
+ ]
+}
