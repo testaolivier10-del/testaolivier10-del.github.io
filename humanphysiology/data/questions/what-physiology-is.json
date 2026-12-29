@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "what-physiology-is-s1": {
+   "kind": "quantitative",
+   "title": "Harvey counts the blood",
+   "text": "In 1628 the English physician William Harvey argued that blood moves in a circle. Most doctors then believed that the body makes new blood from food and uses it up. Harvey estimated how much the heart pumps. The table uses his figures and ounces.",
+   "source": "William Harvey, De Motu Cordis (1628), chapter 9",
+   "table": {
+    "caption": "Harvey's estimates",
+    "cols": [
+     "Guess for blood pushed out per beat (ounces)",
+     "Beats in half an hour"
+    ],
+    "rows": [
+     [
+      "1/8 (his lowest)",
+      "1,000"
+     ],
+     [
+      "1/2",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "what-physiology-is-s2": {
+   "kind": "quantitative",
+   "title": "Cold water on the face",
+   "text": "Six volunteers held their breath for 30 seconds with the face in a bowl of water, once at 33 °C and once at 10 °C. The order was random, and they rested for 20 minutes in between. The table gives the heart rate at the end of each breath-hold.",
+   "invented": true,
+   "table": {
+    "caption": "Heart rate during a breath-hold (invented data for practice)",
+    "cols": [
+     "Volunteer",
+     "Water at 33 °C (beats/min)",
+     "Water at 10 °C (beats/min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "72",
+      "61"
+     ],
+     [
+      "2",
+      "66",
+      "58"
+     ],
+     [
+      "3",
+      "80",
+      "70"
+     ],
+     [
+      "4",
+      "75",
+      "60"
+     ],
+     [
+      "5",
+      "69",
+      "66"
+     ],
+     [
+      "6",
+      "82",
+      "63"
+     ],
+     [
+      "<b>Mean</b>",
+      "74",
+      "63"
+     ]
+    ]
+   }
+  },
+  "what-physiology-is-s3": {
+   "kind": "quantitative",
+   "title": "Three linings",
+   "text": "Three samples of epithelial tissue from different organs are seen under a microscope. Each one lines or covers a surface.",
+   "invented": true,
+   "table": {
+    "caption": "Three samples of epithelium (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Cells",
+     "Thickness (µm)",
+     "Other features"
+    ],
+    "rows": [
+     [
+      "P",
+      "One layer, very flat",
+      "0.3",
+      "Few mitochondria"
+     ],
+     [
+      "Q",
+      "About 30 layers",
+      "100",
+      "Outer cells are dead and tough"
+     ],
+     [
+      "R",
+      "One layer, tall",
+      "25",
+      "Folded upper surface, many mitochondria"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-what-physiology-is-1",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question is a question about physiology rather than anatomy?",
+   "options": [
+    "Which bones surround the heart and lungs?",
+    "How many lobes does the right lung have, and where do they meet?",
+    "How does the heart push out more blood in exercise?",
+    "What lies between the stomach and the spine?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Anatomy asks what is there and where. Physiology asks how it works. Each helps to answer the other.",
+    "options": [
+     "That asks where parts are and what they look like, which is anatomy.",
+     "Counting the parts of a structure is anatomy.",
+     "Right: it asks how something works and changes.",
+     "Position is anatomy."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-2",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list runs from the smallest level of organization to the largest?",
+   "options": [
+    "Cell, molecule, organ, tissue, organ system",
+    "Molecule, cell, tissue, organ, organ system",
+    "Molecule, tissue, cell, organ system, organ",
+    "Tissue, cell, molecule, organ, organ system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Molecules make cells, cells make tissues, tissues make organs, and organs make organ systems.",
+    "options": [
+     "Cells are built from molecules, so molecules come first.",
+     "Right: each level is built from the one before it.",
+     "Tissues are made of cells, and organ systems are made of organs.",
+     "This starts by going down, from tissue to molecule."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-3",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "With half an ounce for each beat, how many ounces does the heart pump in half an hour?",
+   "stimulus": "what-physiology-is-s1",
+   "why": {
+    "correct": "$\\frac{1}{2} \\times 1000 = 500$ ounces, in only half an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "ounces",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "You divided by one half. Multiply the amount per beat by the number of beats."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-4",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now use his lowest guess, 1/8 ounce a beat. How many ounces does the heart pump in 24 hours?",
+   "stimulus": "what-physiology-is-s1",
+   "why": {
+    "correct": "One half hour gives $\\frac{1}{8} \\times 1000 = 125$ ounces. A day has 48 half hours: $125 \\times 48 = 6{,}000$ ounces."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.125,
+      1000,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "ounces",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.125,
+        1000,
+        24
+       ]
+      },
+      "why": "A day has 48 half hours. You used 24."
+     },
+     {
+      "value": 125,
+      "why": "That is for half an hour. The question asks about a whole day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-5",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers show best?",
+   "stimulus": "what-physiology-is-s1",
+   "options": [
+    "That the heart beats about 1,000 times in half an hour",
+    "That food is turned into blood by the liver",
+    "That blood passes from arteries to veins through tiny vessels",
+    "That the same blood must be pumped again and again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No one can make thousands of ounces of new blood a day, so the blood has to return to the heart.",
+    "options": [
+     "That was one of the numbers he put in. It is not the conclusion.",
+     "This was the older view, which his sum made hard to believe.",
+     "He could not see these vessels. The sum says that blood must get back, not by which route.",
+     "Right: 6,000 ounces a day is far more than a person eats, drinks or holds."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-6",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Harvey's real value would have been larger than 1/8 ounce, and he said so. Why did he argue with his lowest guess?",
+   "stimulus": "what-physiology-is-s1",
+   "options": [
+    "If even the lowest guess is far too much, a larger one is too",
+    "A low guess is more likely to be the true value than a high one",
+    "Low numbers make the total match the amount of food eaten",
+    "The volume of a heart could not be estimated in 1628"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strong argument still works when its weakest number is used. You can use the same trick to check your own reasoning.",
+    "options": [
+     "Right: the argument then does not depend on the exact number.",
+     "He thought that the true amount was higher.",
+     "The total is far above the amount eaten even so. That is his point.",
+     "He did estimate it, by measuring hearts of the dead."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-7",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage was the mean heart rate lower with the face in cold water than in warm water?",
+   "stimulus": "what-physiology-is-s2",
+   "why": {
+    "correct": "The difference is $74 - 63 = 11$ beats/min, and $\\frac{11}{74} \\times 100 = 15\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        74,
+        63
+       ]
+      },
+      74
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        63
+       ]
+      },
+      "why": "You divided by the cold value. Compare with the warm water, which is the starting point."
+     },
+     {
+      "value": 11,
+      "why": "That is the difference in beats per minute, not a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-8",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was the 33 °C test needed? Everyone already knew their resting heart rate.",
+   "stimulus": "what-physiology-is-s2",
+   "options": [
+    "It gave the volunteers practice at holding their breath",
+    "It made the study longer, and a longer study gives more reliable results",
+    "It has the breath-hold, the bowl and the wet face, but not the cold",
+    "It showed what a normal resting heart rate is"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Holding the breath and getting wet can change the heart rate too. The control condition contains everything except the factor being tested.",
+    "options": [
+     "The order was random, so for some people it came second.",
+     "Length alone does not make a comparison fair.",
+     "Right: the two tests differ in one thing, so a difference between them is due to cold.",
+     "A breath-hold with a wet face is not rest."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-9",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heart rates differ a lot between people, from 66 to 82 in warm water. How does the design deal with that?",
+   "stimulus": "what-physiology-is-s2",
+   "options": [
+    "By leaving out people with an unusual heart rate",
+    "By comparing each person with themselves",
+    "By testing the two temperatures on two groups",
+    "By using the same number of people as other studies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each volunteer's own drop is what counts: 11, 8, 10, 15, 3 and 19 beats/min. All six are drops.",
+    "options": [
+     "Nobody was left out.",
+     "Right: this is a crossover study, so the differences between people drop out.",
+     "All six people did both tests.",
+     "The number of people does not remove the differences between them."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-10",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions does this study support? Select all that apply.",
+   "stimulus": "what-physiology-is-s2",
+   "options": [
+    "Cold water on the face slowed the heart during a breath-hold in these volunteers",
+    "Cold water on the face slows the heart by 11 beats/min in each person",
+    "The heart slows in order to save oxygen",
+    "Nerves carry the signal from the face to the heart"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Say what was measured, in whom, and under which conditions. How the response works needs other experiments.",
+    "options": [
+     "Right: that is exactly what was compared.",
+     "Not right: 11 is the mean. Single drops ran from 3 to 19.",
+     "Not right: that may be why the response is useful, but the study did not measure oxygen.",
+     "Not right: it may be true, but nothing here tests the pathway."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-11",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which job suits sample P best?",
+   "stimulus": "what-physiology-is-s3",
+   "options": [
+    "Letting oxygen pass quickly into the blood",
+    "Protecting a surface that is rubbed day after day",
+    "Pumping salt out of a hollow organ",
+    "Holding an organ to the bone beside it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structure hints at function: thin and flat suits exchange.",
+    "options": [
+     "Right: a thin layer means a short distance to cross.",
+     "A single thin layer would soon be damaged.",
+     "Pumping needs ATP, and P has few mitochondria.",
+     "That is a job for connective tissue."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-12",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug stops mitochondria from making ATP. Which sample would lose most of its function first?",
+   "stimulus": "what-physiology-is-s3",
+   "options": [
+    "P, because it is thin",
+    "Q, because it has the most layers",
+    "P and Q equally, because both cover a surface",
+    "R, because it is packed with mitochondria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells do not keep costly machinery without a use. A cell full of mitochondria is a cell that spends ATP.",
+    "options": [
+     "P mainly lets substances through. That needs little ATP from its cells.",
+     "The outer layers of Q are dead already and protect by being there.",
+     "Neither relies much on ATP for its main job.",
+     "Right: many mitochondria suggest work that uses a lot of ATP, such as moving salt."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-13",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as thick as sample P is sample Q?",
+   "stimulus": "what-physiology-is-s3",
+   "why": {
+    "correct": "$\\frac{100}{0.3} = 333$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        0.3
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        100
+       ]
+      },
+      "why": "That is upside down: P divided by Q."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-14",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does skin turn pink on a hot day? Which answer is a mechanistic explanation?",
+   "options": [
+    "The body has taken up too much heat and wants to get rid of it before it does harm",
+    "Pink skin is useful because it cools the body",
+    "The muscle in the walls of skin vessels relaxes, so more blood flows near the surface",
+    "People who could cool themselves were more likely to survive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"What is it for?\" and \"How does it work?\" are both fair questions. In physiology the \"how\" is needed, and it is the part that is most often left out.",
+    "options": [
+     "This names a goal. A body has no wants, and no step is given.",
+     "This says what the response is good for, not how it happens.",
+     "Right: it gives a cause and what follows from it.",
+     "This is about how the trait evolved. It is a good answer to another question."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-15",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A blood vessel is an organ. Complete the statement about its tissues.",
+   "why": {
+    "correct": "An organ is made of several tissues that work together."
+   },
+   "specific": {
+    "frame": "The smooth inner lining is ___ tissue. The layer that changes the width of the vessel is ___ tissue. The tough outer layer of fibers is ___ tissue.",
+    "slots": {
+     "a": {
+      "label": "Inner lining",
+      "options": [
+       "epithelial",
+       "muscle",
+       "nervous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Muscle shortens. A lining is a sheet of joined cells.",
+       "2": "Nervous tissue carries signals. It does not line vessels."
+      }
+     },
+     "b": {
+      "label": "Layer that changes the width",
+      "options": [
+       "muscle",
+       "connective",
+       "epithelial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Connective tissue holds things together. It does not shorten.",
+       "2": "This lines the vessel. It does not pull the wall in."
+      }
+     },
+     "c": {
+      "label": "Outer layer",
+      "options": [
+       "connective",
+       "nervous",
+       "muscle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nerve endings reach the wall, but they are not its tough layer.",
+       "2": "The muscle lies in the middle layer."
+      }
+     }
+    },
+    "model": "The smooth inner lining is epithelial tissue. The layer that changes the width of the vessel is muscle tissue. The tough outer layer of fibers is connective tissue."
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-16",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a survey, people who sleep less have higher blood pressure. What would best test whether short sleep raises blood pressure?",
+   "options": [
+    "Asking twice as many people the same questions about their sleep and their health",
+    "Measuring the same people after short and normal nights, in random order",
+    "Measuring blood pressure more exactly in the same survey",
+    "Asking people with high blood pressure how they slept as children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A link found in a survey can run either way, or both can follow from something else, such as stress. An experiment changes one factor and watches the other.",
+    "options": [
+     "More people make the link more certain. It could still have another cause.",
+     "Right: only the sleep is changed, and people are compared with themselves.",
+     "Exact numbers do not show which one causes the other.",
+     "This adds errors of memory and still changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "hph-what-physiology-is-17",
+   "unit": "physiology-foundations",
+   "topic": "what-physiology-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are at the level of cells or molecules? Select all that apply.",
+   "options": [
+    "The lungs take in about half a liter of air with a quiet breath",
+    "Pumps in the membrane move sodium out of the cell",
+    "A protein in red cells picks up oxygen",
+    "Heart rate rises when a person stands up"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A full explanation usually links several levels: from a molecule to the change you can measure in a person.",
+    "options": [
+     "Not right: this is about an organ.",
+     "Right: pumps are molecules in the membrane of a cell.",
+     "Right: this is about a molecule and the cell that holds it.",
+     "Not right: this is the response of an organ in a whole person."
+    ]
+   }
+  }
+ ]
+}

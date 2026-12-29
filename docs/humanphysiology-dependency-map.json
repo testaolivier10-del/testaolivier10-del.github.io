@@ -2160,9 +2160,238 @@
    "skin",
    "temperature",
    "pressure",
-   "energy"
+   "energy",
+   "insulin",
+   "epinephrine",
+   "adrenaline",
+   "cortisol",
+   "estrogen",
+   "testosterone",
+   "neuron"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "physiology",
+   "term": "physiology",
+   "aliases": [
+    "physiologist",
+    "physiologists"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": []
+  },
+  {
+   "id": "levels-of-organization",
+   "term": "levels of organization",
+   "aliases": [
+    "level of organization"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": []
+  },
+  {
+   "id": "epithelial-tissue",
+   "term": "epithelial tissue",
+   "aliases": [
+    "epithelium",
+    "epithelial"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": [
+    "levels-of-organization"
+   ]
+  },
+  {
+   "id": "connective-tissue",
+   "term": "connective tissue",
+   "aliases": [],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": [
+    "levels-of-organization"
+   ]
+  },
+  {
+   "id": "organ-system",
+   "term": "organ system",
+   "aliases": [
+    "organ systems"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": [
+    "levels-of-organization"
+   ]
+  },
+  {
+   "id": "mechanistic-explanation",
+   "term": "mechanistic explanation",
+   "aliases": [
+    "mechanistic explanations"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": [
+    "physiology"
+   ]
+  },
+  {
+   "id": "control-condition",
+   "term": "control condition",
+   "aliases": [
+    "control conditions"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": []
+  },
+  {
+   "id": "crossover-study",
+   "term": "crossover study",
+   "aliases": [
+    "crossover studies",
+    "crossover design"
+   ],
+   "taughtIn": "what-physiology-is",
+   "dependsOn": [
+    "control-condition"
+   ]
+  },
+  {
+   "id": "total-body-water",
+   "term": "total body water",
+   "aliases": [
+    "TBW"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": []
+  },
+  {
+   "id": "intracellular-fluid",
+   "term": "intracellular fluid",
+   "aliases": [
+    "ICF"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "total-body-water"
+   ]
+  },
+  {
+   "id": "extracellular-fluid",
+   "term": "extracellular fluid",
+   "aliases": [
+    "ECF"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "total-body-water"
+   ]
+  },
+  {
+   "id": "interstitial-fluid",
+   "term": "interstitial fluid",
+   "aliases": [],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "extracellular-fluid"
+   ]
+  },
+  {
+   "id": "blood-plasma",
+   "term": "plasma (blood)",
+   "aliases": [
+    "blood plasma",
+    "plasma volume"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "extracellular-fluid"
+   ]
+  },
+  {
+   "id": "indicator-dilution",
+   "term": "indicator dilution",
+   "aliases": [
+    "dilution method",
+    "dilution principle"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "total-body-water"
+   ]
+  },
+  {
+   "id": "volume-of-distribution",
+   "term": "volume of distribution",
+   "aliases": [
+    "apparent volume"
+   ],
+   "taughtIn": "body-fluid-compartments",
+   "dependsOn": [
+    "indicator-dilution"
+   ]
+  },
+  {
+   "id": "systemic-circulation",
+   "term": "systemic circulation",
+   "aliases": [
+    "systemic circuit"
+   ],
+   "taughtIn": "circulation-design",
+   "dependsOn": []
+  },
+  {
+   "id": "pulmonary-circulation",
+   "term": "pulmonary circulation",
+   "aliases": [
+    "pulmonary circuit"
+   ],
+   "taughtIn": "circulation-design",
+   "dependsOn": [
+    "systemic-circulation"
+   ]
+  },
+  {
+   "id": "heart-chambers",
+   "term": "atria and ventricles (heart)",
+   "aliases": [],
+   "taughtIn": "circulation-design",
+   "dependsOn": []
+  },
+  {
+   "id": "atrioventricular-valve",
+   "term": "atrioventricular valve",
+   "aliases": [
+    "AV valve",
+    "mitral valve",
+    "tricuspid valve"
+   ],
+   "taughtIn": "circulation-design",
+   "dependsOn": [
+    "heart-chambers"
+   ]
+  },
+  {
+   "id": "semilunar-valve",
+   "term": "semilunar valve",
+   "aliases": [
+    "aortic valve",
+    "pulmonary valve"
+   ],
+   "taughtIn": "circulation-design",
+   "dependsOn": [
+    "heart-chambers"
+   ]
+  },
+  {
+   "id": "portal-circulation",
+   "term": "portal circulation",
+   "aliases": [
+    "hepatic portal vein"
+   ],
+   "taughtIn": "circulation-design",
+   "dependsOn": [
+    "systemic-circulation"
+   ]
+  }
+ ],
  "circularDependencies": []
 }
