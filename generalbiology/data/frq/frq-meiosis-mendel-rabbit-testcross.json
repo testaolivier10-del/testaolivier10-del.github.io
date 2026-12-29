@@ -181,22 +181,22 @@
   {
    "label": "e",
    "points": 2,
-   "prompt": "The next litter has 4 young. What is the chance that at least one of them has long fur and spots?",
+   "prompt": "The next litter has 6 young. What is the chance that at least one of them has long fur and spots?",
    "rubric": [
     {
-     "point": "The chance for one is 1/4, so the chance of none in four is (3/4)<sup>4</sup> = 0.32.",
+     "point": "The chance for one is 1/4, so the chance of none in six is (3/4)<sup>6</sup> = 0.18.",
      "accept": [
-      "uses 3/4 four times"
+      "uses 3/4 six times"
      ]
     },
     {
-     "point": "At least one: 1 − 0.32 = 0.68.",
+     "point": "At least one: 1 − 0.18 = 0.82.",
      "accept": [
-      "175/256"
+      "3367/4096"
      ]
     }
    ],
-   "sample": "Each young rabbit is <i>rrdd</i> with a chance of 1/4. None of four: $\\left(\\frac{3}{4}\\right)^4 = 0.316$. At least one: $1 - 0.316 = 0.68$.",
+   "sample": "Each young rabbit is <i>rrdd</i> with a chance of 1/4. None of six: $\\left(\\frac{3}{4}\\right)^6 = 0.178$. At least one: $1 - 0.178 = 0.82$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -204,22 +204,22 @@
       "fn": "atLeastOne",
       "args": [
        0.25,
-       4
+       6
       ]
      },
      "prob": true,
      "tol": 0.005,
      "mistakes": [
       {
-       "value": 1,
-       "why": "You added 1/4 four times. Find the chance of none and subtract it from 1."
+       "value": 1.5,
+       "why": "You added 1/4 six times, and a chance cannot be above 1. Find the chance of none and subtract it from 1."
       },
       {
        "from": {
         "fn": "pow",
         "args": [
          0.75,
-         4
+         6
         ]
        },
        "why": "That is the chance of none. Subtract it from 1."
