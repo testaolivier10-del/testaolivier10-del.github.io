@@ -1,0 +1,59 @@
+<p>A kidney stone hurts, and it often comes back. A clinic follows 10 patients after their first stone, for at most 18 months, and notes when a second one appears (invented data). Five patients get one, after 3, 6, 6, 10 and 13 months. One moves away after 4 months, one changes doctors after 9, and one stops answering after 15. Two are fine at 18 months, when the study ends.</p>
+<p>How long does a patient stay free of stones? You cannot take the mean of ten times. For five patients you know a time that is too short.</p>
+
+<h2>Survival times and censoring</h2>
+<p>A <b>survival time</b> is the time from a defined start to a defined event. The event need not be death. It can be a relapse, a pregnancy, a healed bone or a dead battery. The methods for such data are called <b>survival analysis</b>.</p>
+<p>A time is <b>censored</b> if the event had not happened when the unit was last seen. There are three usual reasons: the study ended, the person was lost to follow-up, or something else ended the watch, such as a move or a death from another cause. All you know is that the time to the event is longer than what you saw. (This is called right-censoring. Other kinds exist, but it is by far the most common.) In tables a plus sign marks it: 4+ means "more than 4 months".</p>
+<figure id="fig-stones" data-fig="censoring-kidney-stones"><figcaption>Red lines are complete. Blue lines go on, out of sight.</figcaption></figure>
+
+<h2>Two easy ways to get it wrong</h2>
+<table class="compare">
+<thead><tr><th>Shortcut</th><th>Result for the 10 patients</th><th>Problem</th></tr></thead>
+<tbody>
+<tr><th>Leave out the censored patients</th><td>5 of 5 have a new stone: 100%</td><td>too gloomy, since those who did well are gone</td></tr>
+<tr><th>Count them as never having one</th><td>5 of 10: 50%</td><td>too rosy, since some will have a stone later</td></tr>
+</tbody>
+</table>
+<p>The truth lies between. The patient who left after 4 months tells us nothing about month 12. But the patient does tell us that month 1, 2, 3 and 4 went well. So use each patient for as long as they were watched.</p>
+
+<h2>The life table</h2>
+<p>The <b>survival function</b> <i>S(t)</i> is the probability of still being free of the event at time <i>t</i>. It starts at 1 and can only fall. A <b>life table</b> estimates it interval by interval. To survive three years, you have to survive the first, then the second, then the third. So multiply.</p>
+<p>What about those who are censored <i>during</i> an interval? The actuarial method assumes that they leave evenly over the interval, so each is at risk for half of it on average. It counts them as half.</p>
+<div class="worked">
+<p><b>Worked problem: dental implants.</b> A dentist follows 200 implants for three years.</p>
+<table>
+<thead><tr><th>Year</th><th>At the start</th><th>Censored</th><th>At risk</th><th>Lost</th><th>Lasted the year</th><th>Lasted so far</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>200</td><td>20</td><td>190</td><td>19</td><td>0.900</td><td>0.900</td></tr>
+<tr><td>2</td><td>161</td><td>22</td><td>150</td><td>12</td><td>0.920</td><td>0.828</td></tr>
+<tr><td>3</td><td>127</td><td>34</td><td>110</td><td>11</td><td>0.900</td><td>0.745</td></tr>
+</tbody>
+</table>
+<p><b>1. At risk in year 1.</b> $200 - \frac{20}{2} = 190$.</p>
+<p><b>2. Lasted the year.</b> $1 - \frac{19}{190} = 0.900$.</p>
+<p><b>3. Start of year 2.</b> $200 - 19 - 20 = 161$. At risk: $161 - 11 = 150$. Lasted the year: $1 - \frac{12}{150} = 0.920$.</p>
+<p><b>4. Multiply.</b> $0.900 \times 0.920 = 0.828$ last two years, and $0.828 \times 0.900 = 0.745$ last three.</p>
+<p><b>5. In words.</b> An estimated 75% of the implants last three years. A plain count of 42 losses in 200 would have said 79%.</p>
+</div>
+
+<h2>Life tables for whole populations</h2>
+<p>The word also names the tables of statistical offices. A <b>cohort</b> life table follows people born in one year until the last one dies. That takes a century. A <b>current</b> (or period) life table takes the death rates of one year at each age and applies them to an imagined group of 100,000 newborns. From it comes <b>life expectancy</b>: all the years that the group still lives, divided by the number alive at that age.</p>
+<div class="worked">
+<p><b>Worked problem: from 80 on.</b> In a life table, 60,000 of 100,000 newborns reach 80. From then on they live 540,000 years together. Find the chance to reach 80, and the life expectancy at 80.</p>
+<p><b>1. Chance.</b> $\frac{60{,}000}{100{,}000} = 0.60$ at birth.</p>
+<p><b>2. Life expectancy at 80.</b> $\frac{540{,}000}{60{,}000} = 9$ more years on average.</p>
+<p><b>3. Careful.</b> This is no forecast for a baby. If death rates go on falling, people born today will live longer than the current table says.</p>
+</div>
+
+<h2>The assumption behind it all</h2>
+<p>Every method in this chapter assumes <b>noninformative censoring</b>: those who leave have the same outlook as those who stay. The end of a study is harmless. A patient who stops coming because of feeling worse is not. Then the result is too rosy, and no formula repairs it. So keep losses small, record why people left, and compare them with the rest.</p>
+<p>A death from another cause needs care too. If the event is a new stone, a person who dies in an accident can never have one. Such <b>competing events</b> have their own methods.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dropping censored units, or taking the mean of all the times.</b></li>
+<li><b>Calling a censored patient a failure or a success.</b> The patient is "not yet".</li>
+<li><b>Taking away all the censored units</b> in the actuarial method. Take away half.</li>
+<li><b>Adding the yearly risks.</b> Multiply the yearly chances of survival.</li>
+<li><b>Using the wrong start.</b> Count from a day that means the same for each patient, such as the day of diagnosis.</li>
+</ul>

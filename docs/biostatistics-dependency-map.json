@@ -7544,6 +7544,81 @@
    ]
   },
   {
+   "id": "survival-time",
+   "term": "survival time",
+   "aliases": [
+    "survival times",
+    "time-to-event data",
+    "survival analysis",
+    "survival data"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "numerical-variable"
+   ]
+  },
+  {
+   "id": "censored-observation",
+   "term": "censored",
+   "aliases": [
+    "censoring",
+    "right-censored",
+    "censored observation"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "survival-time"
+   ]
+  },
+  {
+   "id": "noninformative-censoring",
+   "term": "noninformative censoring",
+   "aliases": [
+    "informative censoring",
+    "independent censoring"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "censored-observation"
+   ]
+  },
+  {
+   "id": "survival-function",
+   "term": "survival function",
+   "aliases": [
+    "survivor function",
+    "survival probability",
+    "survival probabilities"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "survival-time",
+    "probability"
+   ]
+  },
+  {
+   "id": "life-table",
+   "term": "life table",
+   "aliases": [
+    "life tables",
+    "actuarial method"
+   ],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "censored-observation",
+    "survival-function"
+   ]
+  },
+  {
+   "id": "life-expectancy",
+   "term": "life expectancy",
+   "aliases": [],
+   "taughtIn": "censoring-life-tables",
+   "dependsOn": [
+    "life-table"
+   ]
+  },
+  {
    "id": "unit-of-analysis",
    "term": "unit of analysis",
    "aliases": [

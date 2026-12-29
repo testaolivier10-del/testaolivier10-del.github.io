@@ -1,0 +1,818 @@
+{
+ "stimuli": {
+  "censoring-life-tables-s1": {
+   "kind": "quantitative",
+   "title": "Owls with transmitters",
+   "text": "Biologists put radio transmitters on 8 young owls and follow each one until it dies, the signal is lost or the study ends at 20 weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Follow-up of 8 young owls (invented data for practice)",
+    "cols": [
+     "Owl",
+     "Weeks followed",
+     "How it ended"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "signal lost"
+     ],
+     [
+      "2",
+      "6",
+      "died"
+     ],
+     [
+      "3",
+      "9",
+      "transmitter fell off"
+     ],
+     [
+      "4",
+      "12",
+      "died"
+     ],
+     [
+      "5",
+      "14",
+      "died"
+     ],
+     [
+      "6",
+      "15",
+      "died"
+     ],
+     [
+      "7",
+      "20",
+      "alive at the end"
+     ],
+     [
+      "8",
+      "20",
+      "alive at the end"
+     ]
+    ]
+   }
+  },
+  "censoring-life-tables-s2": {
+   "kind": "quantitative",
+   "title": "How long do hearing aids last?",
+   "text": "A clinic follows 150 hearing aids until they fail. Some owners move away or change to another model, and their hearing aids are censored. Use the actuarial method, which counts a unit censored during a year as half a unit at risk.",
+   "invented": true,
+   "table": {
+    "caption": "Hearing aids over three years (invented data for practice)",
+    "cols": [
+     "Year",
+     "Working at the start",
+     "Failed",
+     "Censored"
+    ],
+    "rows": [
+     [
+      "1",
+      "150",
+      "21",
+      "20"
+     ],
+     [
+      "2",
+      "109",
+      "12",
+      "18"
+     ],
+     [
+      "3",
+      "79",
+      "9",
+      "14"
+     ]
+    ]
+   }
+  },
+  "censoring-life-tables-s3": {
+   "kind": "quantitative",
+   "title": "Life table of a country",
+   "text": "A life table for one year follows an imagined group of 100,000 newborns who meet the death rates of that year at each age. The last column holds all the years that the group still lives from that age on.",
+   "invented": true,
+   "table": {
+    "caption": "Short life table (invented data for practice)",
+    "cols": [
+     "Age",
+     "Alive at this age",
+     "Deaths before the next age shown",
+     "Years still lived by the group"
+    ],
+    "rows": [
+     [
+      "0",
+      "100,000",
+      "1,000",
+      "7,860,000"
+     ],
+     [
+      "20",
+      "99,000",
+      "2,000",
+      "5,870,000"
+     ],
+     [
+      "40",
+      "97,000",
+      "7,000",
+      "3,910,000"
+     ],
+     [
+      "60",
+      "90,000",
+      "30,000",
+      "2,040,000"
+     ],
+     [
+      "80",
+      "60,000",
+      "60,000",
+      "540,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-censoring-life-tables-1",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many owls are censored?",
+   "stimulus": "censoring-life-tables-s1",
+   "why": {
+    "correct": "Four: the lost signal, the fallen transmitter and the two owls alive at the end. For each of them, the time of death is later than the last contact."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "A lost signal or a fallen transmitter is censoring too, not just the end of the study."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-2",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the death rate in deaths per owl-week.",
+   "stimulus": "censoring-life-tables-s1",
+   "why": {
+    "correct": "The owls were watched for $4 + 6 + 9 + 12 + 14 + 15 + 20 + 20 = 100$ weeks. The rate is $\\frac{4}{100} = 0.04$ deaths per owl-week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      {
+       "fn": "add",
+       "args": [
+        4,
+        6,
+        9,
+        12,
+        14,
+        15,
+        20,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        8
+       ]
+      },
+      "why": "That ignores how long the owls were watched. Divide by the total time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        47
+       ]
+      },
+      "why": "The time of the censored owls counts as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-3",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student leaves out the censored owls. The mean of the other four times is 11.75 weeks. Is this a fair estimate of how long young owls live?",
+   "stimulus": "censoring-life-tables-s1",
+   "options": [
+    "Yes, since the time of death is known exactly for each of these four owls",
+    "No, it is too low, since the owls that lived longest are gone",
+    "No, it is too high, since lost owls have often died",
+    "Yes, if the four times have a normal distribution"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Among units with an observed event, short times are overrepresented.",
+    "options": [
+     "They are not a fair sample: they are the ones that died early.",
+     "Right: two owls passed 20 weeks and are not counted at all.",
+     "Some may have. But dropping the two owls that lived past 20 weeks pulls the other way for sure.",
+     "The shape is not the problem."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-4",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that owl 1 was in fact taken by a fox that destroyed the transmitter. What kind of censoring would that be?",
+   "stimulus": "censoring-life-tables-s1",
+   "options": [
+    "No censoring, since the owl was followed for four full weeks",
+    "Censoring that does no harm, since one owl is a small part",
+    "Noninformative, since the biologists did not cause the loss of the signal",
+    "Informative, since the signal was lost because the owl died"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The methods of this chapter assume that censored units have the same outlook as those who stay.",
+    "options": [
+     "The data would still say \"signal lost\".",
+     "One owl of eight can change the result a good deal.",
+     "What counts is whether leaving is linked to the risk of dying.",
+     "Right: then the survival of the owls is overestimated."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-5",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the effective number at risk in year 1.",
+   "stimulus": "censoring-life-tables-s2",
+   "why": {
+    "correct": "$150 - \\frac{20}{2} = 140$. Units that leave during the year are watched for about half of it on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      150,
+      {
+       "fn": "div",
+       "args": [
+        20,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        150,
+        20
+       ]
+      },
+      "why": "Take away half of the censored units, not all."
+     },
+     {
+      "value": 150,
+      "why": "The 20 censored units were not at risk for the whole year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-6",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the probability that a hearing aid that works at the start of year 2 still works at its end.",
+   "stimulus": "censoring-life-tables-s2",
+   "why": {
+    "correct": "At risk: $109 - 9 = 100$. Failed: $\\frac{12}{100} = 0.12$. So the probability is 0.88."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        {
+         "fn": "sub",
+         "args": [
+          109,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        100
+       ]
+      },
+      "why": "That is the probability of failing in year 2."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          109
+         ]
+        }
+       ]
+      },
+      "why": "Take away half of the 18 censored units first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-7",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The yearly probabilities of lasting are 0.85, 0.88 and 0.875. Write the setup for the probability that a hearing aid works for three years. Then give its value.",
+   "stimulus": "censoring-life-tables-s2",
+   "why": {
+    "correct": "$0.85 \\times 0.88 \\times 0.875 = 0.65$. To last three years, it has to last each one."
+   },
+   "setup": {
+    "answer": "0.85 * 0.88 * 0.875",
+    "mistakes": [
+     {
+      "expr": "(0.85 + 0.88 + 0.875) / 3",
+      "why": "A mean is one year's value. Multiply the probabilities."
+     },
+     {
+      "expr": "1 - 0.15 - 0.12 - 0.125",
+      "why": "The yearly risks apply to fewer and fewer hearing aids, so they do not simply add up."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.85,
+       0.88,
+       0.875
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-8",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the 79 hearing aids that work at the start of year 3, find the probability of failing during that year.",
+   "stimulus": "censoring-life-tables-s2",
+   "why": {
+    "correct": "At risk: $79 - \\frac{14}{2} = 72$. So $\\frac{9}{72} = 0.125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      {
+       "fn": "sub",
+       "args": [
+        79,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        79
+       ]
+      },
+      "why": "Take away half of the 14 censored units first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        150
+       ]
+      },
+      "why": "Those who failed or left earlier are no longer at risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-9",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic says: \"42 of 150 failed, so 72% last three years.\" Why does this differ from the life table?",
+   "stimulus": "censoring-life-tables-s2",
+   "options": [
+    "It treats the censored ones as if they had lasted three years",
+    "It uses the wrong total, since 42 hearing aids failed",
+    "It leaves out the 52 hearing aids that were censored in those three years",
+    "It should divide by the 79 that began year 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neither \"all lasted\" nor \"leave them out\" is right. The life table uses the time that each one was watched.",
+    "options": [
+     "Right: some of these 52 will have failed later, out of sight.",
+     "21 + 12 + 9 is indeed 42.",
+     "That would give 42 of 98, or 43% failures, which is wrong in the other direction.",
+     "These are just the ones that were left."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-10",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a person of 20 reaches the age of 60?",
+   "stimulus": "censoring-life-tables-s3",
+   "why": {
+    "correct": "$\\frac{90{,}000}{99{,}000} = 0.909$. Divide by those alive at 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90000,
+      99000
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the probability for a newborn. Start with the 99,000 who are alive at 20."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9000,
+        99000
+       ]
+      },
+      "why": "That is the probability of dying between 20 and 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-11",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the life expectancy at age 60, in further years.",
+   "stimulus": "censoring-life-tables-s3",
+   "why": {
+    "correct": "$\\frac{2{,}040{,}000}{90{,}000} = 22.7$ more years on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2040000,
+      90000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7860000,
+        100000
+       ]
+      },
+      "why": "That is the life expectancy at birth."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2040000,
+        100000
+       ]
+      },
+      "why": "Divide by those who are alive at 60, not by all newborns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-12",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a newborn of this table dies between the ages of 40 and 60?",
+   "stimulus": "censoring-life-tables-s3",
+   "why": {
+    "correct": "$\\frac{7{,}000}{100{,}000} = 0.07$. The question is about a newborn, so all 100,000 are on the bottom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7000,
+      100000
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7000,
+        97000
+       ]
+      },
+      "why": "That is the probability for a person who has reached 40."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7000,
+        90000
+       ]
+      },
+      "why": "Divide by the group that the question is about, the newborns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-13",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Life expectancy at birth is 78.6 years. A person of 60 is expected to reach 82.7 on average. How can both be right?",
+   "stimulus": "censoring-life-tables-s3",
+   "options": [
+    "People of 60 grew up in healthier times than newborns",
+    "The table has a mistake, since both should be 78.6",
+    "The person of 60 has already survived the earlier risks",
+    "Life expectancy grows by some years for each year of age lived"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Life expectancy is a mean for a group with this table. It is not a prediction for one person.",
+    "options": [
+     "Both numbers come from the same death rates of one year.",
+     "The numbers follow from the table.",
+     "Right: early deaths pull down the mean at birth.",
+     "The further years shrink with age: 78.6 at birth, 22.7 at 60."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-14",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which record is censored in a study of the time until a second heart attack?",
+   "options": [
+    "A second heart attack 14 months after the first",
+    "No second heart attack when the study closed after 30 months",
+    "A second heart attack on the last day of the study",
+    "A patient who was not asked to join the study when it began"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Censored means \"not yet, when last seen\".",
+    "options": [
+     "The event was seen, so the time is complete.",
+     "Right: the time is known to be longer than 30 months.",
+     "It happened while the patient was watched.",
+     "This person has no record at all."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-15",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study compares survival with cancer from the day of diagnosis. In town 1 a new scan finds tumors a year earlier than in town 2. Treatment is the same, and patients die at the same ages. What will the study show?",
+   "options": [
+    "Equal survival, since patients die at the same ages",
+    "Longer survival in town 2, since its tumors are found later",
+    "Longer survival in town 1, with no life prolonged",
+    "A difference in censoring but not in survival times"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The start of the clock has to mean the same thing in both groups.",
+    "options": [
+     "The clock starts at the diagnosis, and that day differs.",
+     "The clock of town 2 starts later, so its times are shorter.",
+     "Right: the clock starts a year earlier. This is called lead time bias.",
+     "Nothing here is about patients who leave."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-16",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which cases is censoring likely to be linked to the outcome (informative)? Select all that apply.",
+   "options": [
+    "In a cancer trial, patients who feel worse stop coming",
+    "The study closes on a date that was set at the start",
+    "A family moves because a parent finds a new job",
+    "Athletes leave a study of knee injuries when a knee begins to hurt"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Compare those who left with those who stayed, and ask why they left.",
+    "options": [
+     "Right: those who leave have a poorer outlook than those who stay.",
+     "A fixed date has nothing to do with the health of a patient.",
+     "This is hardly linked to the risk of the event.",
+     "Right: the pain is an early sign of the event."
+    ]
+   }
+  },
+  {
+   "id": "bst-censoring-life-tables-17",
+   "unit": "survival-analysis",
+   "topic": "censoring-life-tables",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study of nicotine patches asks how long people stay smoke free. Define the survival time.",
+   "why": {
+    "correct": "A clear start, a clear event and a clear time scale come before any calculation."
+   },
+   "specific": {
+    "frame": "The start is ___, the event is ___, and a person who is smoke free at the end is ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "the day on which the person quits",
+       "the birth of the person",
+       "the day on which the study was planned"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Age at quitting would swamp the time that matters.",
+       "2": "That day means nothing for a person who quits later."
+      }
+     },
+     "b": {
+      "label": "Event",
+      "options": [
+       "the first cigarette after that day",
+       "the end of the study"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The end of the study censors a time. It is not the event."
+      }
+     },
+     "c": {
+      "label": "Status at the end",
+      "options": [
+       "censored",
+       "left out",
+       "counted as an event"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The time without a cigarette is useful information.",
+       "2": "No cigarette was smoked."
+      }
+     }
+    },
+    "model": "The start is the day on which the person quits, the event is the first cigarette after that day, and a person who is smoke free at the end is censored."
+   }
+  }
+ ]
+}
