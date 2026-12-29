@@ -1,0 +1,72 @@
+{
+ "topic": "t-cell-help-b-cells",
+ "hook": "In the 1960s researchers found that mice without a thymus make few antibodies. That was odd, because antibodies come from cells of the bone marrow. The marrow cells made the antibody, and the thymus cells gave permission.",
+ "prereq": [
+  {
+   "q": "What does a B cell do with the antigen that its receptor has caught?",
+   "options": [
+    "It takes it in and shows peptides on MHC class II",
+    "It passes it whole to a T cell receptor",
+    "It sends it back into the lymph"
+   ],
+   "correct": 0,
+   "why": "The receptor is also a hook for taking in antigen.",
+   "review": "b-cell-receptor-signaling"
+  },
+  {
+   "q": "What is a hapten?",
+   "options": [
+    "A small molecule that causes a response only when attached to a carrier",
+    "A piece of an antibody with one arm",
+    "A protein that carries peptides into the ER"
+   ],
+   "correct": 0,
+   "why": "Haptens bind antibody but cannot start a response alone.",
+   "review": "antigens-epitopes"
+  }
+ ],
+ "figure": {
+  "figure": "t-cell-help-b-cells-contact",
+  "caption": "The two cells look at different parts of the same virus."
+ },
+ "chain": [
+  {
+   "cause": "A B cell binds a protein",
+   "effect": "it takes the protein in and shows peptides on MHC class II"
+  },
+  {
+   "cause": "CCR7 goes up",
+   "effect": "the B cell moves to the edge of the T cell zone"
+  },
+  {
+   "cause": "A helper T cell knows one of the peptides",
+   "effect": "it gives CD40 ligand and cytokines to this B cell"
+  },
+  {
+   "cause": "The B cell divides",
+   "effect": "some daughters become plasmablasts and others go back into the follicle"
+  }
+ ],
+ "ideas": [
+  "Most protein antigens need a B cell and a T cell that know the same antigen.",
+  "They need not know the same epitope. The parts must hang together.",
+  "CD40 ligand is the key message. IL-21 and IL-4 add direction.",
+  "The meeting takes place at the T-B border.",
+  "A sugar joined to a protein gains the help of T cells."
+ ],
+ "misconception": {
+  "wrong": "The B cell and the T cell must recognize the same epitope.",
+  "right": "They must recognize parts of the same antigen. The B cell reads the surface and the T cell reads a peptide, often from another place."
+ },
+ "check": [
+  "imm-t-cell-help-b-cells-1",
+  "imm-t-cell-help-b-cells-2",
+  "imm-t-cell-help-b-cells-3",
+  "imm-t-cell-help-b-cells-6",
+  "imm-t-cell-help-b-cells-7",
+  "imm-t-cell-help-b-cells-8",
+  "imm-t-cell-help-b-cells-13",
+  "imm-t-cell-help-b-cells-14"
+ ],
+ "summary": "A B cell that binds a protein takes it in and shows its peptides on MHC class II. At the edge of the follicle it meets a helper T cell that knows one of the peptides. The T cell gives CD40 ligand and cytokines, and the B cell divides. Early plasmablasts give fast antibody, and other cells return to the follicle to improve. Help is linked: both cells must know parts of the same antigen."
+}
