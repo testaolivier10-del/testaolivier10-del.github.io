@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "rivers-wetlands-estuaries-s1": {
+   "kind": "visual",
+   "title": "A stream network",
+   "text": "All streams with their branches are shown. Water flows down the page.",
+   "invented": true,
+   "figure": "stream-order-network"
+  },
+  "rivers-wetlands-estuaries-s2": {
+   "kind": "quantitative",
+   "title": "From the hills to the plain",
+   "text": "One river system is studied at three places.",
+   "invented": true,
+   "table": {
+    "caption": "Production and use of food along a river (invented data for practice)",
+    "cols": [
+     "Site",
+     "Width (m)",
+     "Shade (%)",
+     "Food made in the stream (g/m² a day)",
+     "Food used in the stream (g/m² a day)"
+    ],
+    "rows": [
+     [
+      "Hill stream",
+      "2",
+      "85",
+      "0.4",
+      "1.6"
+     ],
+     [
+      "Middle river",
+      "25",
+      "15",
+      "2.7",
+      "1.8"
+     ],
+     [
+      "Lowland river",
+      "260",
+      "1",
+      "0.9",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "rivers-wetlands-estuaries-s3": {
+   "kind": "quantitative",
+   "title": "Measuring flow",
+   "text": "A student measures three stretches of one river on the same day.",
+   "invented": true,
+   "table": {
+    "caption": "Channel measurements (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "Width (m)",
+     "Average depth (m)",
+     "Average speed (m/s)"
+    ],
+    "rows": [
+     [
+      "Riffle",
+      "12",
+      "0.4",
+      "1.25"
+     ],
+     [
+      "Bend",
+      "8",
+      "1.5",
+      "0.50"
+     ],
+     [
+      "Pool",
+      "15",
+      "?",
+      "0.20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-rivers-wetlands-estuaries-1",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a piece of land a wetland?",
+   "options": [
+    "It gets more than 2,000 mm of rain a year",
+    "Its soil is soaked and lacks oxygen",
+    "It lies below the level of the sea at high tide",
+    "It is covered by a meter of water or more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water fills the spaces between soil grains, and oxygen moves through water very slowly.",
+    "options": [
+     "Some wetlands lie in dry regions and are fed by rivers or groundwater.",
+     "Right: soaked soil and plants that can stand it are the signs of a wetland.",
+     "Many wetlands are far inland, some of them on mountains.",
+     "That would be a pond or lake. Some wetlands dry out for part of the year."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-2",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the order of the river at point R?",
+   "stimulus": "rivers-wetlands-estuaries-s1",
+   "why": {
+    "correct": "Two second-order streams meet just above R, so the order rises to 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Orders are not added. The order goes up by one when two equal streams meet."
+     },
+     {
+      "value": 2,
+      "why": "Each of the two branches is second order. Where they meet, the order goes up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-3",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small stream joins between R and S. What is the order at S?",
+   "stimulus": "rivers-wetlands-estuaries-s1",
+   "options": [
+    "1, because the last stream to join is first order",
+    "4, because one more stream has joined the river",
+    "3, because a first-order stream does not change it",
+    "6, because six streams without branches feed it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So two rivers of the same order can differ a good deal in size.",
+    "options": [
+     "The larger stream keeps its number.",
+     "The order rises when two streams of <i>equal</i> order meet.",
+     "Right: a smaller stream adds water, but not a higher order.",
+     "That is a count of the sources, not the order."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-4",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many first-order streams does this network have?",
+   "stimulus": "rivers-wetlands-estuaries-s1",
+   "why": {
+    "correct": "Four streams start the two main branches. One more joins the left branch and one joins the main river: 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Two small streams join farther down. They have no branches either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-5",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of food made to food used in the middle river?",
+   "stimulus": "rivers-wetlands-estuaries-s2",
+   "why": {
+    "correct": "$\\frac{2.7}{1.8} = 1.5$. More is made there than is used."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.7,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        2.7
+       ]
+      },
+      "why": "That is used over made. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-6",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What feeds most of the insects in the hill stream?",
+   "stimulus": "rivers-wetlands-estuaries-s2",
+   "options": [
+    "Leaves that fall in from the trees",
+    "Algae that grow on sunny stones",
+    "Drifting algae carried up from the plain",
+    "Fish that swim up from the sea to breed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Insects called shredders tear up the leaves. Smaller bits are washed downstream to other animals.",
+    "options": [
+     "Right: the stream makes a quarter of what it uses, and trees shade 85% of it.",
+     "With 85% shade little algae can grow.",
+     "Water flows from the hills to the plain.",
+     "That happens in some rivers, but nothing in the table points to it."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-7",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lowland river has almost no shade. Why does it still make little food?",
+   "stimulus": "rivers-wetlands-estuaries-s2",
+   "options": [
+    "Its water is too cold for the growth of algae",
+    "Its trees take up the light before it gets there",
+    "Its water has no nutrients left for the algae",
+    "Its water is deep and muddy, so light fades fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It lives on fine bits of food from upstream and from its floodplain.",
+    "options": [
+     "Lowland water is usually warmer than hill water.",
+     "The shade is 1%.",
+     "Rivers tend to gather nutrients on their way.",
+     "Right: most of the water and the whole bottom lie in the dark."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-8",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All trees along the hill stream are cut. What do you expect in the first summers?",
+   "stimulus": "rivers-wetlands-estuaries-s2",
+   "options": [
+    "More leaves in the water and fewer algae on the stones",
+    "Colder water with more dissolved oxygen in the afternoon",
+    "Warmer water, more algae and fewer leaf-eating insects",
+    "No change, because the stream is fed by the rain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why strips of trees are often left standing along streams.",
+    "options": [
+     "The trees were the source of the leaves and of the shade.",
+     "More sun warms the water.",
+     "Right: light comes in and the leaves are gone, so the food base changes.",
+     "Water comes from the rain. Food and shade came from the trees."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-9",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the discharge in the riffle, in m³ per second?",
+   "stimulus": "rivers-wetlands-estuaries-s3",
+   "why": {
+    "correct": "$12 \\times 0.4 \\times 1.25 = 6.0$ m³/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.4,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "m^3/s",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        0.4
+       ]
+      },
+      "why": "That is the area of the water in m². Multiply by the speed as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-10",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "No stream joins between the riffle and the pool. Write the setup for the average depth of the pool, and give it in m.",
+   "stimulus": "rivers-wetlands-estuaries-s3",
+   "why": {
+    "correct": "The same 6.0 m³/s has to pass. $6.0 = 15 \\times d \\times 0.20$, so $d = \\frac{6.0}{3.0} = 2.0$ m."
+   },
+   "setup": {
+    "answer": "6.0 / (15 * 0.20)",
+    "mistakes": [
+     {
+      "expr": "6.0 / 15 * 0.20",
+      "why": "Divide by the speed as well. Water that moves slowly needs a larger opening."
+     },
+     {
+      "expr": "6.0 * 15 * 0.20",
+      "why": "Depth is what is missing from the product, so divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12,
+         0.4,
+         1.25
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         15,
+         0.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-11",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mayfly larvae that need much oxygen live under stones in the riffle and not in the pool. Why?",
+   "stimulus": "rivers-wetlands-estuaries-s3",
+   "options": [
+    "The riffle is deeper, so more oxygen is stored in it",
+    "Fast, broken water keeps picking up oxygen from the air",
+    "The pool has salt water at the bottom of its channel",
+    "The pool is so clear that plants there use up the oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow pools collect mud and dead leaves, whose rotting uses oxygen.",
+    "options": [
+     "It is the shallowest stretch.",
+     "Right: and the current carries it past their gills.",
+     "This is a river inland.",
+     "By day plants add oxygen."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-12",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an estuary, river water (0 g/kg) and sea water (35 g/kg) mix. At one buoy the salinity is 14 g/kg. What percent of the water there came from the sea?",
+   "why": {
+    "correct": "$\\frac{14}{35} = 0.40$, so 40% is sea water and 60% is river water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          14,
+          35
+         ]
+        }
+       ]
+      },
+      "why": "That is the share from the river."
+     },
+     {
+      "value": 14,
+      "why": "That is the salinity. Compare it with 35."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-13",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Few species live in the middle of an estuary, yet those that do can be extremely numerous. Which statements help to explain this? Select all that apply.",
+   "options": [
+    "The salinity swings with each tide, and few species can stand that",
+    "The water is so clear that light reaches the deepest channels",
+    "Rivers and tides bring in plenty of nutrients and food",
+    "Fresh water and salt water stay apart from the river to the sea"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Hard conditions and rich food together give few kinds and many individuals.",
+    "options": [
+     "Right: this keeps the number of species low.",
+     "Estuaries tend to be cloudy with mud.",
+     "Right: the few that can live there find a rich supply.",
+     "Some are layered, but the waters mix along the way."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-14",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wetland gets its water from rain alone. Its water is acid with few nutrients, and peat is 5 m thick. Which name fits? Select all that apply.",
+   "options": [
+    "Marsh",
+    "Swamp",
+    "Fen",
+    "Bog"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Some bog plants, such as sundews, get extra nitrogen by trapping insects.",
+    "options": [
+     "A marsh has grasses, reeds or sedges, and usually plenty of nutrients.",
+     "A swamp is a wetland with trees or shrubs, often along a river.",
+     "A fen has peat too, but groundwater feeds it and brings minerals.",
+     "Right: fed by rain, acid, poor in nutrients, with peat built mostly by moss."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-15",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town wants to protect itself from floods. What is the best argument for keeping the wetland upstream?",
+   "options": [
+    "It spreads out and holds back water at high flow",
+    "It uses up the rain that falls in the hills",
+    "It keeps the river at one depth from month to month",
+    "It turns flood water into groundwater within an hour"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The wetland also traps mud and nutrients. Whether it is enough depends on its size and on the storm.",
+    "options": [
+     "Right: the peak comes later and is lower.",
+     "It slows and stores water. Most of the water still comes through.",
+     "The river still rises and falls, only less sharply.",
+     "Some water does soak in, but slowly."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-16",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary of a river, following the river continuum concept.",
+   "why": {
+    "correct": "Follow the light: shaded by trees, then open, then dimmed by mud."
+   },
+   "specific": {
+    "frame": "In the shaded headwaters the main food is ___. In the sunny middle reaches it is ___. In the large, muddy lowland river it is ___.",
+    "slots": {
+     "a": {
+      "label": "Headwaters",
+      "options": [
+       "leaves from the banks",
+       "algae on the stones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is too much shade for many algae."
+      }
+     },
+     "b": {
+      "label": "Middle reaches",
+      "options": [
+       "algae and water plants",
+       "leaves from the banks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The river is wide, so leaves matter less and light matters more."
+      }
+     },
+     "c": {
+      "label": "Lowland",
+      "options": [
+       "fine bits from upstream",
+       "algae on the stones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bottom is dark and covered with mud."
+      }
+     }
+    },
+    "model": "In the shaded headwaters the main food is leaves from the banks. In the sunny middle reaches it is algae and water plants. In the large, muddy lowland river it is fine bits from upstream."
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-17",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Black mangroves stand in salty mud and send up hundreds of thin roots into the air. What are these roots for?",
+   "options": [
+    "They take up rain that runs down the trunk",
+    "They hold the flowers above the salty water",
+    "They make new trees when they touch the mud",
+    "They bring oxygen to the parts in the mud"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If oil or thick mud covers these roots, the tree can suffocate.",
+    "options": [
+     "Rain runs off into the mud, where other roots are.",
+     "Flowers grow on the branches.",
+     "Mangroves spread by seedlings that drop and float.",
+     "Right: the mud has almost no oxygen, and the roots carry air down at low tide."
+    ]
+   }
+  },
+  {
+   "id": "eco-rivers-wetlands-estuaries-18",
+   "unit": "biomes-waters",
+   "topic": "rivers-wetlands-estuaries",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water crosses a wetland 900 m long at 0.05 m/s. In a straight ditch of the same length it would flow at 0.50 m/s. How many hours does the water spend in the wetland?",
+   "why": {
+    "correct": "$\\frac{900}{0.05} = 18000$ s, and $\\frac{18000}{3600} = 5.0$ h. In the ditch it would take half an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        900,
+        0.05
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          900,
+          0.5
+         ]
+        },
+        3600
+       ]
+      },
+      "why": "That is the time in the ditch."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        0.05
+       ]
+      },
+      "why": "That is in seconds. Divide by 3,600."
+     }
+    ]
+   }
+  }
+ ]
+}
