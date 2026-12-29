@@ -1,0 +1,72 @@
+{
+ "topic": "carbon-dioxide-transport",
+ "hook": "Your blood holds more than twice as much carbon dioxide as oxygen, and most of it does not look like a gas at all. It is hidden in the form of baking soda ions.",
+ "prereq": [
+  {
+   "q": "What does an enzyme do to a reaction?",
+   "options": [
+    "It makes it faster in both directions",
+    "It moves the equilibrium toward products",
+    "It supplies the energy for it"
+   ],
+   "correct": 0,
+   "why": "The end point stays the same. It is just reached sooner.",
+   "review": "protein-binding-enzymes"
+  },
+  {
+   "q": "Which way does CO<sub>2</sub> diffuse in the tissues?",
+   "options": [
+    "From cells at a higher P<sub>CO2</sub> into the blood",
+    "From blood with a higher content into the cells",
+    "From cells at a lower P<sub>CO2</sub> into the blood"
+   ],
+   "correct": 0,
+   "why": "Gases go from high to low partial pressure.",
+   "review": "gas-diffusion-lung"
+  }
+ ],
+ "figure": {
+  "figure": "carbon-dioxide-transport-cell",
+  "caption": "Three ways to travel, and most of them start inside a red cell."
+ },
+ "chain": [
+  {
+   "cause": "CO<sub>2</sub> enters the red cell",
+   "effect": "carbonic anhydrase turns it into H<sup>+</sup> and HCO<sub>3</sub><sup>−</sup>"
+  },
+  {
+   "cause": "Hemoglobin has just given up oxygen",
+   "effect": "it takes the H<sup>+</sup> and some CO<sub>2</sub>"
+  },
+  {
+   "cause": "HCO<sub>3</sub><sup>−</sup> leaves in exchange for Cl<sup>−</sup>",
+   "effect": "the reaction can go on, and plasma carries the ion"
+  },
+  {
+   "cause": "In the lungs oxygen binds",
+   "effect": "H<sup>+</sup> comes off, the reaction runs back, and CO<sub>2</sub> leaves"
+  }
+ ],
+ "ideas": [
+  "CO<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>2</sub>CO<sub>3</sub> ⇌ H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>",
+  "Three forms: bicarbonate (most), carbamino, dissolved.",
+  "<b>Chloride shift:</b> HCO<sub>3</sub><sup>−</sup> out, Cl<sup>−</sup> in, in the tissues.",
+  "<b>Haldane effect:</b> less oxygen on hemoglobin, more CO<sub>2</sub> carried.",
+  "The CO<sub>2</sub> curve is steep and has no plateau."
+ ],
+ "misconception": {
+  "wrong": "Venous blood carries CO<sub>2</sub>, and arterial blood has hardly any.",
+  "right": "Arterial blood holds about 48 mL per dL and venous blood about 52. The lungs take off only the small difference."
+ },
+ "check": [
+  "hph-carbon-dioxide-transport-1",
+  "hph-carbon-dioxide-transport-3",
+  "hph-carbon-dioxide-transport-4",
+  "hph-carbon-dioxide-transport-6",
+  "hph-carbon-dioxide-transport-7",
+  "hph-carbon-dioxide-transport-10",
+  "hph-carbon-dioxide-transport-12",
+  "hph-carbon-dioxide-transport-14"
+ ],
+ "summary": "CO<sub>2</sub> travels as bicarbonate, as carbamino compounds and dissolved. Red cells do the chemistry: carbonic anhydrase makes bicarbonate and protons, hemoglobin takes the protons, and an exchanger trades bicarbonate for chloride. Loss of oxygen helps blood take up CO<sub>2</sub>, and gain of oxygen in the lungs drives it off."
+}
