@@ -21,3 +21,6 @@ and list the sets most worth searching under "Lookalike search still to do". Bot
 Also fix every order failure of `node scripts/check-<key>-map.mjs` and the content check inside your chapters. When a later topic claimed a common word too broadly ("calibration", "survival time",
 "food web"), narrow that term in the map instead of rewriting good text, and say so. "AP-1", the transcription factor, is written AP-1 (allowed by the check since tonight).
 A long review is done chapter by chapter: commit after each chapter.
+
+Overlap (step 5): run `python3 scripts/college_overlap.py <key> <chapter>`, which prints every passage shared with the other courses. Do not write your own: one loaded the whole site and
+took half the machine's memory. The content check of a whole course is slow too: use `--topic`, and run the whole course once at the end.
