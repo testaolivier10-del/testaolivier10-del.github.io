@@ -1,0 +1,56 @@
+<p>For centuries cod off Newfoundland and Labrador seemed without end. In 1968 the catch reached 810,000 tonnes. Quotas came later, but the stock was overestimated in the 1980s and too many fish were allowed. In July 1992 Canada closed the fishery. The spawning stock was at about 1% of its peak. The commercial fishery reopened in 2024, with a limit of 18,000 tonnes. This topic is about how much can be taken, and why the simple answer has failed so often.</p>
+
+<h2>Living off the growth</h2>
+<p>Think of the stock as savings and its growth as interest. If you take only the interest, the savings last. In the logistic model the growth is <i>rN</i>(1 − <i>N/K</i>). It is zero at <i>K</i>, so an untouched stock has nothing to spare. Fishing it down makes room, and growth rises until the stock is at <i>K</i>/2. The growth there is the <b>maximum sustainable yield</b>, or MSY:</p>
+<p>$$MSY = r \cdot \frac{K}{2} \cdot \left(1 - \frac{1}{2}\right) = \frac{rK}{4}$$</p>
+<p><i>K</i> may be in animals or in tonnes, and the MSY is in the same unit per year. <b>Overfishing</b> means taking more than the stock can sustain. (Agencies often use two words: overfishing for a catch rate that is too high, and overfished for a stock that is already too small.)</p>
+<div class="worked">
+<p><b>Worked problem: deer on a reserve.</b> Deer have <i>r</i> = 0.36 per year and <i>K</i> = 2,000. How many can be hunted each year at most? If the herd stands at 1,600, what hunt would hold it there?</p>
+<p><b>1. MSY:</b> 0.36 × 2000/4 = 180 deer a year, from a herd of 1,000.</p>
+<p><b>2. At 1,600:</b> growth is 0.36 × 1600 × (1 − 0.80) = 115 deer a year. That hunt holds the herd at 1,600.</p>
+<p><b>3. Compare:</b> a larger herd gives a smaller hunt. Which herd is better is a choice about goals, such as young trees, road safety and views, not a result of the model.</p>
+</div>
+
+<h2>Two rules: a fixed amount or a fixed share</h2>
+<p>A <b>fixed quota</b> takes the same amount each year. Draw it as a flat line across the growth curve.</p>
+<figure id="fig-quota" data-fig="harvesting-populations-quota"><figcaption>A quota of 0.75 crosses the curve twice. The stock is drawn to the full dot and away from the open one.</figcaption></figure>
+<p>There are two balance points. At the upper one, small errors heal. The lower one is a tipping point. If a bad year pushes the stock below it, the quota takes more than the stock adds, and it takes a larger share every year. At a quota of exactly MSY the two points meet, and any setback starts the slide.</p>
+<p>In a <b>fixed effort harvest</b> the number of boats, traps or hunting days is held steady. If each unit of effort takes a share <i>q</i> of the stock, the catch is <i>qEN</i>. When the stock falls, so does the catch. The stock settles where <i>r</i>(1 − <i>N/K</i>) = <i>qE</i>.</p>
+<table class="compare">
+<thead><tr><th></th><th>Fixed quota</th><th>Fixed effort</th></tr></thead>
+<tbody>
+<tr><th>Held steady</th><td>Amount per year</td><td>Boats or days, so a share of the stock</td></tr>
+<tr><th>In a bad year</th><td>Takes a larger share</td><td>Takes the same share, a smaller catch</td></tr>
+<tr><th>Main risk</th><td>Sudden collapse</td><td>Better gear raises the share taken without anyone noticing</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a mussel bank.</b> Mussels have <i>r</i> = 0.60 per year and <i>K</i> = 900 tonnes. Each of 12 boats takes 2.5% of the stock per year. Where does the stock settle, and what is the catch?</p>
+<p><b>1. Share taken:</b> 12 × 0.025 = 0.30 per year.</p>
+<p><b>2. Balance:</b> 0.60 × (1 − <i>N</i>/900) = 0.30, so 1 − <i>N</i>/900 = 0.50 and <i>N</i> = 450 tonnes.</p>
+<p><b>3. Catch:</b> 0.30 × 450 = 135 tonnes a year.</p>
+<p><b>4. Check:</b> <i>rK</i>/4 = 0.60 × 900/4 = 135. Twelve boats happen to give the MSY.</p>
+</div>
+
+<h2>Money and open access</h2>
+<p>Boats cost money. The largest profit, the <b>maximum economic yield</b>, comes at less effort than the largest catch, as the figure shows. It leaves more fish in the sea as well.</p>
+<figure id="fig-effort" data-fig="harvesting-populations-effort"><figcaption>A crab ground (invented). Cost is given in tonnes of crab. The purple bar is the best profit.</figcaption></figure>
+<p>If anyone may fish, people join as long as there is a profit. Effort grows until the profit is gone, often far past the MSY. Each boat gains from its own catch, while the loss of stock is shared by all. This is the <b>tragedy of the commons</b>, a term made famous by Garrett Hardin in 1968. It is not a law of nature. Elinor Ostrom studied many fisheries, forests and pastures that groups of users have kept in good shape for generations with rules of their own.</p>
+
+<h2>Why real harvests go wrong</h2>
+<ul>
+<li><b>The stock is hard to count.</b> A common guide is <b>catch per unit effort</b>, such as tonnes per boat per day. It misleads when boats find the last dense schools.</li>
+<li><b><i>r</i> and <i>K</i> are not fixed.</b> A run of cold or hungry years lowers the growth.</li>
+<li><b>Age matters.</b> Large old females may lay far more eggs per kilogram than small ones, yet they are often taken first.</li>
+<li><b>Other species are hit.</b> Turtles, seabirds and young fish die as <b>bycatch</b>.</li>
+<li><b>Small stocks may not bounce back,</b> for example because of an Allee effect.</li>
+</ul>
+<p>So many managers treat MSY as a limit to stay under, not as a target. According to the 2026 report of the UN Food and Agriculture Organization, 62.4% of the marine fish stocks assessed were fished within sustainable levels. The other 37.6% were overfished. Counted by the size of the catch, the sustainable share was higher, 72.6%.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving <i>K</i>/2 as the MSY.</b> That is the size of the stock. The yield is <i>rK</i>/4 per year.</li>
+<li><b>Reading a larger catch as a healthier stock.</b> Catch can rise while the stock is mined.</li>
+<li><b>Mixing up the two balance points of a quota.</b> Numbers move toward the upper one and away from the lower one.</li>
+<li><b>Thinking that sustainable means untouched.</b> It means that the catch can go on.</li>
+</ul>

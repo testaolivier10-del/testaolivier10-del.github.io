@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "harvesting-populations-s1": {
+   "kind": "quantitative",
+   "title": "A snapper bank",
+   "text": "Snapper on an offshore bank grow by the logistic model with <i>r</i> = 0.40 per year and <i>K</i> = 10,000 tonnes. The table shows how much the stock adds in a year at five sizes.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of the snapper stock (invented data for practice)",
+    "cols": [
+     "Stock (tonnes)",
+     "Growth (tonnes per year)"
+    ],
+    "rows": [
+     [
+      "1,000",
+      "360"
+     ],
+     [
+      "2,500",
+      "750"
+     ],
+     [
+      "5,000",
+      "1,000"
+     ],
+     [
+      "7,500",
+      "750"
+     ],
+     [
+      "9,000",
+      "360"
+     ]
+    ]
+   }
+  },
+  "harvesting-populations-s2": {
+   "kind": "quantitative",
+   "title": "Boats on a crab ground",
+   "text": "Crabs on a coastal ground have <i>r</i> = 0.80 per year and <i>K</i> = 600 tonnes. Each boat takes 2% of the stock per year. The table shows the balance reached with a steady number of boats.",
+   "invented": true,
+   "table": {
+    "caption": "Crab ground at balance (invented data for practice)",
+    "cols": [
+     "Boats",
+     "Stock (tonnes)",
+     "Total catch (tonnes per year)"
+    ],
+    "rows": [
+     [
+      "10",
+      "450",
+      "90"
+     ],
+     [
+      "20",
+      "300",
+      "120"
+     ],
+     [
+      "30",
+      "150",
+      "90"
+     ],
+     [
+      "40",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "harvesting-populations-s3": {
+   "kind": "quantitative",
+   "title": "Northern cod",
+   "text": "Cod off Newfoundland and Labrador fed a huge fishery. In July 1992 Canada closed it. By then the mass of spawning fish was about 1% of its estimated peak.",
+   "source": "The Canadian Encyclopedia, \"Cod Moratorium of 1992\" (read December 2026)",
+   "table": {
+    "caption": "Northern cod",
+    "cols": [
+     "Year",
+     "Event",
+     "Tonnes of cod"
+    ],
+    "rows": [
+     [
+      "1968",
+      "Largest yearly catch",
+      "810,000"
+     ],
+     [
+      "1992",
+      "Fishery closed",
+      "0 allowed"
+     ],
+     [
+      "2024",
+      "Commercial fishery reopened",
+      "18,000 allowed"
+     ],
+     [
+      "2025",
+      "Limit raised",
+      "38,000 allowed"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-harvesting-populations-1",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the maximum sustainable yield of a fish stock?",
+   "options": [
+    "The largest catch that was ever landed in one year",
+    "The number of fish at carrying capacity",
+    "The catch that leaves half of the boats idle",
+    "The largest catch that can go on year after year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What you take each year can be no more than what the stock adds.",
+    "options": [
+     "A single huge catch may eat into the stock.",
+     "That is <i>K</i>. A yield is an amount taken per year.",
+     "The term says nothing about boats.",
+     "Right: it equals the fastest growth of the stock."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-2",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the maximum sustainable yield, in tonnes per year. Then give the number.",
+   "stimulus": "harvesting-populations-s1",
+   "why": {
+    "correct": "Growth is fastest at <i>K</i>/2 = 5,000 tonnes: $\\frac{rK}{4} = \\frac{0.40 \\times 10{,}000}{4} = 1{,}000$ tonnes per year."
+   },
+   "setup": {
+    "answer": "0.40*10000/4",
+    "mistakes": [
+     {
+      "expr": "0.40*10000/2",
+      "why": "At <i>K</i>/2 the bracket is 0.5 as well, so divide by 4 in all."
+     },
+     {
+      "expr": "0.40*10000",
+      "why": "That is <i>rK</i>. At <i>K</i> the stock does not grow at all."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "msy",
+      "args": [
+       0.4,
+       10000
+      ]
+     },
+     "prob": false,
+     "unit": "tonnes/year",
+     "askUnit": false,
+     "tol": 8
+    },
+    "units": [
+     "tonnes",
+     "year"
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-3",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bank is unfished, at 10,000 tonnes. A fixed quota of 750 tonnes a year begins. Where does the stock settle?",
+   "stimulus": "harvesting-populations-s1",
+   "options": [
+    "At 2,500 tonnes, where it adds 750",
+    "At 9,250 tonnes, after one year of fishing",
+    "At 7,500 tonnes, where it adds 750",
+    "At 0, since fishing goes on without a break"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A quota is in balance where it equals growth.",
+    "options": [
+     "Coming down from above, the stock meets 7,500 first and stops there.",
+     "At that size it adds less than 750, so it goes on falling.",
+     "Right: above that size it adds less than 750, and below it adds more.",
+     "A stock that replaces what is taken can last."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-4",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later a cold year cuts the stock to 2,000 tonnes, and the quota of 750 stays. What happens?",
+   "stimulus": "harvesting-populations-s1",
+   "options": [
+    "The stock climbs back to 7,500 tonnes",
+    "The stock shrinks faster and faster",
+    "The stock holds at 2,000 tonnes",
+    "The stock settles at 2,500 tonnes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below the lower balance point a fixed quota becomes a trap.",
+    "options": [
+     "That happens if it is above 2,500 tonnes.",
+     "Right: at 2,000 it adds 640, less than the 750 taken, and next year it adds even less.",
+     "It adds 0.40 × 2,000 × 0.8 = 640 and loses 750.",
+     "That balance point pushes numbers away on both sides."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-5",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The managers want a quota that could go on at the present stock of 2,000 tonnes and still let it grow by 340 tonnes this year. What is the quota, in tonnes?",
+   "stimulus": "harvesting-populations-s1",
+   "why": {
+    "correct": "Growth is $0.40 \\times 2{,}000 \\times 0.80 = 640$ tonnes. $640 - 340 = 300$ tonnes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "logisticRate",
+       "args": [
+        0.4,
+        2000,
+        10000
+       ]
+      },
+      340
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 640,
+      "why": "That holds the stock steady. Leave 340 tonnes in the water."
+     },
+     {
+      "value": 460,
+      "why": "That uses 800, growth without crowding. Multiply by (1 − 2,000/10,000)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-6",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the yearly catch per boat with 20 boats, in tonnes?",
+   "stimulus": "harvesting-populations-s2",
+   "why": {
+    "correct": "$120/20 = 6$ tonnes per boat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes/boat",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is with 10 boats."
+     },
+     {
+      "value": 120,
+      "why": "That is the catch of all boats together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-7",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens when the fleet grows from 20 to 30 boats?",
+   "stimulus": "harvesting-populations-s2",
+   "options": [
+    "The total catch falls and each boat catches half as much",
+    "The total catch rises by half, since there are more boats",
+    "The total catch stays the same and is shared by more",
+    "The total catch falls while each boat catches as much as before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More effort can bring in less. That is the mark of overfishing.",
+    "options": [
+     "Right: 120 falls to 90 tonnes, and 6 falls to 3 tonnes per boat.",
+     "More boats leave fewer crabs in the sea.",
+     "It falls from 120 to 90 tonnes.",
+     "The catch per boat follows the stock, which was cut in half."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-8",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Running one boat costs as much as 3 tonnes of crab a year. Anyone may join. At how many boats does it stop paying to join?",
+   "stimulus": "harvesting-populations-s2",
+   "why": {
+    "correct": "A boat catches 2% of the stock. It breaks even when $0.02N = 3$, so $N = 150$ tonnes. That stock goes with 30 boats. Nobody makes a profit then, and the catch is below its best."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          12
+         ]
+        }
+       ]
+      },
+      0.025
+     ]
+    },
+    "prob": false,
+    "unit": "boats",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "At 20 boats each one still clears 6 − 3 = 3 tonnes, so more will join."
+     },
+     {
+      "value": 40,
+      "why": "At 40 boats there are no crabs left, and boats lose money long before that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-9",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 15 boats the stock settles at 375 tonnes. What is the profit of the whole fleet, in tonnes of crab per year? One boat still costs 3 tonnes.",
+   "stimulus": "harvesting-populations-s2",
+   "why": {
+    "correct": "Catch: $15 \\times 0.02 \\times 375 = 112.5$ tonnes. Cost: $15 \\times 3 = 45$ tonnes. Profit: 67.5 tonnes. With 20 boats it is 120 − 60 = 60 tonnes. The best profit comes at less effort than the best catch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        0.02,
+        375
+       ]
+      },
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes/year",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 112.5,
+      "why": "That is the catch. Take away the cost of 15 boats."
+     },
+     {
+      "value": 60,
+      "why": "That is the profit with 20 boats, or with 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-10",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the largest catch was allowed in 2025?",
+   "stimulus": "harvesting-populations-s3",
+   "why": {
+    "correct": "$38{,}000/810{,}000 = 4.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        38000,
+        810000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          18000,
+          810000
+         ]
+        }
+       ]
+      },
+      "why": "That uses the limit for 2024."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-11",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1980s the stock was overestimated. Suppose the estimate was twice the true size, and the quota was set at 20% of the estimate. What percent of the true stock was taken?",
+   "stimulus": "harvesting-populations-s3",
+   "why": {
+    "correct": "Say the true stock is 100. The estimate is 200, and 20% of that is 40, which is 40% of the true stock."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of the estimate, not of the fish in the sea."
+     },
+     {
+      "value": 10,
+      "why": "The error works the other way: the stock is smaller than believed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-12",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Big trawlers went on making good catches per hour in the 1980s while the stock shrank. How can that be?",
+   "stimulus": "harvesting-populations-s3",
+   "options": [
+    "The fish grew larger, which made up for their number",
+    "Catch per hour does not depend on the number of fish",
+    "Boats find the dense schools that remain",
+    "The boats spent fewer hours at sea each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Catch per unit effort is a fair guide to the stock only if effort is not aimed at the last schools.",
+    "options": [
+     "Nothing suggests that, and it would not hide a loss of this size.",
+     "It does, if the search is spread evenly over the sea.",
+     "Right: skippers with good gear go where the fish still crowd together.",
+     "Catch per hour already takes the hours into account."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-13",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two harvest rules in a year when the stock is small.",
+   "why": {
+    "correct": "That is why a fixed effort forgives bad years better than a fixed quota."
+   },
+   "specific": {
+    "frame": "A fixed quota takes ___ share of a small stock. A fixed effort takes ___ share, so the catch ___.",
+    "slots": {
+     "a": {
+      "label": "Share under a fixed quota",
+      "options": [
+       "a larger",
+       "a smaller",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The amount is the same while the stock is smaller.",
+       "2": "The <i>amount</i> is the same. The share goes up."
+      }
+     },
+     "b": {
+      "label": "Share under a fixed effort",
+      "options": [
+       "the same",
+       "a larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each boat day takes a set share of what is there."
+      }
+     },
+     "c": {
+      "label": "Catch under a fixed effort",
+      "options": [
+       "falls with the stock",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same share of fewer fish is fewer fish."
+      }
+     }
+    },
+    "model": "A fixed quota takes a larger share of a small stock. A fixed effort takes the same share, so the catch falls with the stock."
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-14",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A whale population has <i>r</i> = 0.05 per year and <i>K</i> = 240,000. What is its maximum sustainable yield, in whales per year?",
+   "why": {
+    "correct": "$\\frac{0.05 \\times 240{,}000}{4} = 3{,}000$ whales a year. That is about 2.5% of the 120,000 whales that would then live. Slow species can stand little hunting."
+   },
+   "numeric": {
+    "from": {
+     "fn": "msy",
+     "args": [
+      0.05,
+      240000
+     ]
+    },
+    "prob": false,
+    "unit": "whales/year",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 12000,
+      "why": "That is <i>rK</i>. The best growth is a quarter of it, so divide by 4."
+     },
+     {
+      "value": 120000,
+      "why": "That is the size of the population at the best yield, not the yield."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-15",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are good reasons to set the catch well below the calculated maximum sustainable yield? Select all that apply.",
+   "options": [
+    "The size of the stock is known with a wide margin of error",
+    "A stock at <i>K</i>/2 does not grow",
+    "Fish do not reproduce while they are being caught",
+    "<i>r</i> and <i>K</i> change with weather and food"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The maximum has no safety margin on one side.",
+    "options": [
+     "Right: an estimate that is too high turns a safe catch into an unsafe one.",
+     "It grows at its fastest there.",
+     "The survivors go on breeding.",
+     "Right: a bad run of years lowers what the stock can give."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-16",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one rockfish a female of 30 cm lays 150,000 eggs a year and one of 60 cm lays 1,800,000. Which rule protects the most eggs per kilogram of fish left in the sea? The large fish weighs 8 times as much.",
+   "options": [
+    "Let boats keep fish above 50 cm",
+    "Make boats release fish above 50 cm",
+    "Let boats keep fish of any size",
+    "Make boats release fish below 20 cm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide eggs by mass. The large female gives 1.5 times as many eggs per kilogram.",
+    "options": [
+     "That takes the fish that lay the most per kilogram.",
+     "Right: 12 times the eggs from 8 times the mass.",
+     "Large ones then disappear first, as they are most at risk over time.",
+     "These may not breed yet. It helps them grow, but large fish stay unprotected."
+    ]
+   }
+  },
+  {
+   "id": "eco-harvesting-populations-17",
+   "unit": "populations-space-risk",
+   "topic": "harvesting-populations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bay is closed to fishing, and five years later it has three times as many bass as an open bay next to it. What would make the case stronger that closing caused this?",
+   "options": [
+    "Counting the bass in the closed bay once more",
+    "Asking fishers in the open bay how they feel about it",
+    "Showing that bass in the closed bay are healthy",
+    "Counts from both bays before the closing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the change in one bay with the change in the other. That is a before-after-control-impact design.",
+    "options": [
+     "A more exact number does not remove other causes.",
+     "Opinions do not show what the number would have been.",
+     "They might have been healthy before.",
+     "Right: the closed bay may have been richer from the start."
+    ]
+   }
+  }
+ ]
+}

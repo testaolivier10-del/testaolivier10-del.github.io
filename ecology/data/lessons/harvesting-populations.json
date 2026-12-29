@@ -1,0 +1,71 @@
+{
+ "topic": "harvesting-populations",
+ "hook": "In 1968 boats took 810,000 tonnes of cod off Newfoundland and Labrador. In 1992 the fishery was closed, with spawning fish at about 1% of their peak. Tens of thousands of people lost their work. The scientists had a model. What went wrong?",
+ "prereq": [
+  {
+   "q": "At which size does a logistic population add the most individuals per year?",
+   "options": [
+    "<i>K</i>/2",
+    "<i>K</i>",
+    "Close to 0"
+   ],
+   "correct": 0,
+   "why": "Growth of the whole population is an arch with its top at <i>K</i>/2.",
+   "review": "logistic-growth"
+  },
+  {
+   "q": "Which kind of species suffers most from extra adult deaths?",
+   "options": [
+    "One that breeds late and has few young",
+    "One that breeds early and has many young",
+    "One with a short life"
+   ],
+   "correct": 0,
+   "why": "Slow species cannot replace adults quickly.",
+   "review": "r-k-strategies"
+  }
+ ],
+ "figure": {
+  "figure": "harvesting-populations-quota",
+  "caption": "Growth of a stock (green) and two quotas. The full dot attracts the stock. The open dot is a tipping point."
+ },
+ "chain": [
+  {
+   "cause": "Fishing begins on a stock at <i>K</i>",
+   "effect": "numbers fall, crowding eases and the stock begins to grow each year"
+  },
+  {
+   "cause": "The catch equals this growth",
+   "effect": "the stock holds steady: a sustainable yield"
+  },
+  {
+   "cause": "The quota is set too high, or a bad year comes",
+   "effect": "the catch is more than the growth, and the stock falls below the tipping point"
+  },
+  {
+   "cause": "The same quota is kept",
+   "effect": "each year it takes a larger share, until the fishery collapses"
+  }
+ ],
+ "ideas": [
+  "In the logistic model MSY = <i>rK</i>/4, taken from a stock of <i>K</i>/2.",
+  "A fixed quota ignores the size of the stock. A fixed effort takes a fixed share.",
+  "The largest profit comes at less effort than the largest catch. Open access pushes effort past both.",
+  "Errors in <i>N</i>, <i>r</i> or <i>K</i> make a catch at MSY risky."
+ ],
+ "misconception": {
+  "wrong": "If each year's catch is no larger than the last, the stock is safe.",
+  "right": "What counts is the catch compared with the growth of the stock now. The same quota on a smaller stock takes a larger share."
+ },
+ "check": [
+  "eco-harvesting-populations-2",
+  "eco-harvesting-populations-3",
+  "eco-harvesting-populations-4",
+  "eco-harvesting-populations-6",
+  "eco-harvesting-populations-7",
+  "eco-harvesting-populations-8",
+  "eco-harvesting-populations-11",
+  "eco-harvesting-populations-15"
+ ],
+ "summary": "A population that is harvested can last if the catch equals its growth. Logistic growth is fastest at <i>K</i>/2, so the maximum sustainable yield is <i>rK</i>/4. A fixed quota has a tipping point below which the stock collapses. A fixed effort is safer, since the catch falls with the stock. Real stocks are hard to count, and their growth varies. Open access invites too much effort. So careful managers aim below the maximum."
+}
