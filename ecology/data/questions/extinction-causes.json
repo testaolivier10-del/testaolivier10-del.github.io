@@ -555,9 +555,9 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "There are about 11,000 species of birds. At a background rate of 0.1 E/MSY, how many bird extinctions would you expect in 500 years?",
+   "q": "Suppose that birds went on dying out at a rate of 130 E/MSY. How many of the roughly 11,000 species would be lost in the next 100 years?",
    "why": {
-    "correct": "$11000 \\times 500 = 5.5$ million species-years, and $5.5 \\times 0.1 = 0.55$. So about one bird would be lost in 1,000 years. In the last 500 years more than 150 have been."
+    "correct": "$11000 \\times 100 = 1.1$ million species-years, and $1.1 \\times 130 = 143$ species. A background rate of 0.1 E/MSY would give 0.11, or about one bird in 900 years."
    },
    "numeric": {
     "from": {
@@ -567,32 +567,36 @@
        "fn": "mul",
        "args": [
         11000,
-        500
+        100
        ]
       },
       {
        "fn": "div",
        "args": [
-        0.1,
+        130,
         1000000.0
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "extinctions",
+    "unit": "species",
     "askUnit": false,
-    "tol": 0.01,
+    "tol": 1.5,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        5500000.0,
-        0.1
+        1100000.0,
+        130
        ]
       },
       "why": "The rate is per <i>million</i> species-years. Divide by a million."
+     },
+     {
+      "value": 1.43,
+      "why": "That is the loss in one year. Count 100 years."
      }
     ]
    }
@@ -717,23 +721,24 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "In July 2026 the Red List had assessed 175,909 species and rated 49,505 as threatened, which is 28%. Which conclusions are sound? Select all that apply.",
+   "q": "A Red List team looks at 800 species of river crabs (invented numbers): 240 are threatened, 400 are not, and 160 have too little data to rate. Which conclusions are sound? Select all that apply.",
    "options": [
-    "About 28% of the species on Earth are threatened",
-    "Well over 40,000 species are known to be at high risk",
-    "The other 72% of the assessed species are safe",
-    "The share would stay the same if more species were assessed"
+    "At least 30% of the 800 species are threatened",
+    "The 160 species without enough data are safe",
+    "If the unknown ones are like the rest, 37.5% are threatened",
+    "The true share could be as high as 60%"
    ],
    "correct": [
-    1
+    0,
+    2
    ],
    "why": {
-    "correct": "Percentages are trustworthy for groups in which nearly all species have been assessed. For amphibians the share is about 41%.",
+    "correct": "Species without enough data turn one percentage into a range, here 30% to 50%. The Red List gives the middle way of counting, 37.5%, as its best estimate.",
     "options": [
-     "Not sound: the assessed species are not a random sample. Some were picked because people worried about them.",
-     "Right: this is what a count of assessed species can show.",
-     "Not sound: some have too little data to rate, and some are close to the limit.",
-     "Not sound: it depends on which ones come next."
+     "Right: 240 of 800 are known to be threatened, and some of the unknown ones may be as well.",
+     "Not sound: nobody knows. Species with little data are often rare.",
+     "Right: leave them out of the sum, and it is 240 of 640.",
+     "Not sound: even if all 160 were threatened, it would be 400 of 800, or 50%."
     ]
    }
   },

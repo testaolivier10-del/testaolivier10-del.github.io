@@ -28,41 +28,32 @@
   },
   "population-viability-s2": {
    "kind": "quantitative",
-   "title": "Prairie chickens in Illinois",
-   "text": "Greater prairie chickens once numbered in the millions in Illinois. By the 1960s a small flock was left, cut off from others by farmland. From 1992 on, birds from Minnesota, Kansas and Nebraska were released there.",
-   "source": "University of Illinois news release, November 1998, on Westemeier and others 1998, Science 282:1695-1698",
+   "title": "Two gentian meadows",
+   "text": "A rare gentian grows in two hill meadows. Each has been cut off by plowed land for 80 years. From 2014 on, a team brought pollen from a large, far population to the flowers of the west meadow. The east meadow was left alone. Both are mowed once a year.",
+   "invented": true,
    "table": {
-    "caption": "Birds in Jasper County, and hatching",
+    "caption": "Gentians in two meadows (invented data for practice)",
     "cols": [
-     "Year",
-     "Birds",
-     "Eggs that hatched"
+     "Measure",
+     "West, 2014",
+     "West, 2024",
+     "East, 2014",
+     "East, 2024"
     ],
     "rows": [
      [
-      "1930",
-      "",
-      "93%"
+      "Plants in flower",
+      "60",
+      "144",
+      "64",
+      "41"
      ],
      [
-      "1962",
-      "about 2,000",
-      ""
-     ],
-     [
-      "1990",
-      "",
-      "38%"
-     ],
-     [
-      "1994",
-      "fewer than 50",
-      ""
-     ],
-     [
-      "1996, after the releases",
-      "",
-      "94%"
+      "Seeds that sprout",
+      "30%",
+      "71%",
+      "32%",
+      "29%"
      ]
     ]
    }
@@ -70,10 +61,10 @@
   "population-viability-s3": {
    "kind": "quantitative",
    "title": "What the model says about a hare",
-   "text": "A team runs a model with chance in it 1,000 times for each starting size of a mountain hare population. It counts the runs that die out within 100 years. One site is modeled at a time.",
+   "text": "A team runs a model with chance in it 500 times for each starting size of a mountain hare population. It counts the runs that die out within 60 years. One site is modeled at a time.",
    "invented": true,
    "table": {
-    "caption": "1,000 runs for each size (invented data for practice)",
+    "caption": "500 runs for each size (invented data for practice)",
     "cols": [
      "Hares at the start",
      "Runs that died out"
@@ -81,23 +72,23 @@
     "rows": [
      [
       "25",
-      "620"
+      "310"
      ],
      [
       "50",
-      "380"
+      "190"
      ],
      [
       "100",
-      "170"
+      "85"
      ],
      [
       "200",
-      "60"
+      "30"
      ],
      [
       "400",
-      "20"
+      "10"
      ]
     ]
    }
@@ -289,10 +280,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Take 2,000 birds in 1962 and 50 in 1994. By what factor did the flock multiply per year, on average?",
+   "q": "By what factor did the number of plants in the west meadow multiply per year, on average?",
    "stimulus": "population-viability-s2",
    "why": {
-    "correct": "$\\left(\\frac{50}{2000}\\right)^{1/32} = 0.025^{1/32} = 0.89$. The flock lost about 11% a year."
+    "correct": "$\\left(\\frac{144}{60}\\right)^{1/10} = 2.4^{1/10} = 1.09$. The meadow gained about 9% a year."
    },
    "numeric": {
     "from": {
@@ -301,15 +292,15 @@
       {
        "fn": "div",
        "args": [
-        50,
-        2000
+        144,
+        60
        ]
       },
       {
        "fn": "div",
        "args": [
         1,
-        32
+        10
        ]
       }
      ]
@@ -321,21 +312,21 @@
       "from": {
        "fn": "div",
        "args": [
-        50,
-        2000
+        144,
+        60
        ]
       },
-      "why": "That is the factor for all 32 years."
+      "why": "That is the factor for all 10 years."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        0.025,
-        32
+        2.4,
+        10
        ]
       },
-      "why": "Take the 32nd root. Do not divide by 32."
+      "why": "Take the 10th root. Do not divide by 10."
      }
     ]
    }
@@ -348,22 +339,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Which feature of the data points to inbreeding, and not just to a lack of prairie?",
+   "q": "Which feature of the data points to inbreeding, and not just to poor weather or poor soil?",
    "stimulus": "population-viability-s2",
    "options": [
-    "The flock fell from about 2,000 birds to fewer than 50",
-    "Hatching recovered once unrelated birds arrived",
-    "Hatching was high in 1930, when birds were common",
-    "The birds came from three states with more prairie"
+    "Both meadows had few plants at the start",
+    "Sprouting rose where new pollen came, not in the other meadow",
+    "Fewer than a third of the seeds sprouted in 2014",
+    "The east meadow lost plants over the ten years"
    ],
    "correct": 1,
    "why": {
-    "correct": "A repair that works is good evidence for the cause, though a flock without new birds for comparison would make it stronger.",
+    "correct": "The untreated meadow shows what would have happened anyway. With just one meadow of each kind, a second pair would make the case stronger.",
     "options": [
-     "Loss of prairie alone could do that.",
-     "Right: the land was the same. What changed was the genes.",
-     "It shows a decline, and many things changed in 60 years.",
-     "Where they came from does not show what was wrong."
+     "Small numbers make inbreeding likely. They do not show that it did harm.",
+     "Right: weather and mowing were alike. What differed was the genes.",
+     "Bad soil or a dry year could do that too.",
+     "It shows a decline, and not what caused it."
     ]
    }
   },
@@ -375,22 +366,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A study in 2017 found that the flock stayed small and still depended on help. What explains this best?",
+   "q": "After 2024 the west meadow stays at about 150 plants, though pollen is still brought and seeds still sprout well. What explains this best?",
    "stimulus": "population-viability-s2",
    "options": [
-    "The new birds were too closely related to each other",
+    "The new pollen came from plants that were too closely related",
     "The new genes were lost again within a single year",
-    "New genes do not add prairie, and little of it was left",
-    "The birds had become used to being fed by people"
+    "New genes do not add land, and this small meadow is full",
+    "The plants have become used to pollen brought by people"
    ],
    "correct": 2,
    "why": {
     "correct": "Small numbers are often a symptom. The cause that made them small has to be treated as well.",
     "options": [
-     "They came from three states and hatching rose to 94%.",
-     "Hatching stood at 94% in 1996, four years after the first releases.",
+     "Then the seeds would not sprout well.",
+     "Sprouting is still good, so their effect is still there.",
      "Right: genetic rescue removes one brake. It does not bring back habitat.",
-     "Nothing in the text says so."
+     "Nothing in the text says so, and seeds still sprout."
     ]
    }
   },
@@ -402,10 +393,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "The goal is a chance of at least 95% to last 100 years. Which is the smallest starting size in the table that meets it?",
+   "q": "The goal is a risk of dying out of no more than 5% in 60 years. Which is the smallest starting size in the table that meets it?",
    "stimulus": "population-viability-s3",
    "why": {
-    "correct": "95% to last means at most 5% lost, or 50 runs of 1,000. With 200 hares 60 runs died out, 6%. With 400 it was 2%."
+    "correct": "5% of 500 runs is 25 runs. With 200 hares 30 runs died out, 6%. With 400 it was 10 runs, 2%."
    },
    "numeric": {
     "from": {
@@ -439,20 +430,20 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "Plan 1 keeps 200 hares at one site. Plan 2 keeps 100 hares at each of two sites whose fates are independent. Write the setup for the chance that plan 2 loses all hares within 100 years. Then give the number.",
+   "q": "Plan 1 keeps 200 hares at one site. Plan 2 keeps 100 hares at each of two sites whose fates are independent. Write the setup for the chance that plan 2 loses all hares within 60 years. Then give the number.",
    "stimulus": "population-viability-s3",
    "why": {
     "correct": "Both sites must fail: $0.17 \\times 0.17 = 0.029$. That is less than the 0.06 of plan 1."
    },
    "setup": {
-    "answer": "(170/1000)^2",
+    "answer": "(85/500)^2",
     "mistakes": [
      {
-      "expr": "2*170/1000",
+      "expr": "2*85/500",
       "why": "That adds the risks. All hares are lost only if both sites fail: multiply."
      },
      {
-      "expr": "1-(170/1000)^2",
+      "expr": "1-(85/500)^2",
       "why": "That is the chance that at least one site keeps its hares."
      }
     ],
@@ -517,7 +508,7 @@
     "correct": "Treat the output as a comparison between choices, not as a forecast.",
     "options": [
      "Each run gives another year. The model gives chances.",
-     "Twenty of 1,000 runs with 400 hares still ended in extinction.",
+     "Ten of 500 runs with 400 hares still ended in extinction.",
      "Counts are what the model is built on and checked with.",
      "Right: errors in the inputs affect all plans in a like way, so the ranking is often safer than the numbers."
     ]
