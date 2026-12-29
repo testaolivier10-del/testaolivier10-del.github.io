@@ -7903,6 +7903,98 @@
    ]
   },
   {
+   "id": "dna-sequencing",
+   "term": "DNA sequencing",
+   "aliases": [
+    "sequencing"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "dna-polymerase"
+   ]
+  },
+  {
+   "id": "sanger-sequencing",
+   "term": "Sanger sequencing",
+   "aliases": [
+    "dideoxy sequencing",
+    "dideoxynucleotide",
+    "dideoxynucleotides"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "dna-sequencing"
+   ]
+  },
+  {
+   "id": "next-generation-sequencing",
+   "term": "next-generation sequencing",
+   "aliases": [
+    "high-throughput sequencing"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "dna-sequencing"
+   ]
+  },
+  {
+   "id": "genome-assembly",
+   "term": "genome assembly",
+   "aliases": [
+    "shotgun sequencing"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "dna-sequencing"
+   ]
+  },
+  {
+   "id": "bioinformatics",
+   "term": "bioinformatics",
+   "aliases": [],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "dna-sequencing"
+   ]
+  },
+  {
+   "id": "noncoding-dna",
+   "term": "noncoding DNA",
+   "aliases": [
+    "non-coding DNA"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "transposable-element",
+   "term": "transposable element",
+   "aliases": [
+    "transposable elements",
+    "transposon",
+    "transposons",
+    "retrotransposon",
+    "retrotransposons"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "noncoding-dna"
+   ]
+  },
+  {
+   "id": "gene-family",
+   "term": "gene family",
+   "aliases": [
+    "gene families"
+   ],
+   "taughtIn": "sequencing-genomes",
+   "dependsOn": [
+    "chromosomal-duplication"
+   ]
+  },
+  {
    "id": "biological-species-concept",
    "term": "biological species concept",
    "aliases": [],
@@ -8061,6 +8153,115 @@
    "taughtIn": "speciation-patterns",
    "dependsOn": [
     "speciation"
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "term": "taxonomy",
+   "aliases": [],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": []
+  },
+  {
+   "id": "scientific-name",
+   "term": "scientific name",
+   "aliases": [
+    "scientific names",
+    "binomial name",
+    "binomial"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "taxonomy"
+   ]
+  },
+  {
+   "id": "taxon",
+   "term": "taxon",
+   "aliases": [
+    "taxa"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "taxonomy"
+   ]
+  },
+  {
+   "id": "domain-of-life",
+   "term": "three domains",
+   "aliases": [
+    "domains of life",
+    "three-domain system"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "taxon",
+    "archaea"
+   ]
+  },
+  {
+   "id": "phylogenetic-tree",
+   "term": "phylogenetic tree",
+   "aliases": [
+    "phylogenetic trees",
+    "phylogeny"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": []
+  },
+  {
+   "id": "tree-branch-point",
+   "term": "branch point",
+   "aliases": [
+    "branch points"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "sister-taxa",
+   "term": "sister taxa",
+   "aliases": [
+    "sister taxon",
+    "sister group",
+    "sister groups"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "tree-branch-point"
+   ]
+  },
+  {
+   "id": "clade",
+   "term": "clade",
+   "aliases": [
+    "clades",
+    "monophyletic group",
+    "monophyletic"
+   ],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "tree-branch-point"
+   ]
+  },
+  {
+   "id": "paraphyletic-group",
+   "term": "paraphyletic",
+   "aliases": [],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "clade"
+   ]
+  },
+  {
+   "id": "polyphyletic-group",
+   "term": "polyphyletic",
+   "aliases": [],
+   "taughtIn": "taxonomy-reading-trees",
+   "dependsOn": [
+    "clade"
    ]
   }
  ],

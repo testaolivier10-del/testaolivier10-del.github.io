@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "sequencing-genomes-s1": {
+   "kind": "quantitative",
+   "title": "Chains that stop",
+   "text": "A lab sequences a piece of rye DNA by the Sanger method. Each chain starts with the same primer, which is 18 nucleotides long. Each stopped chain ends in a labeled base. The machine sorts the chains by length and reads the label.",
+   "invented": true,
+   "table": {
+    "caption": "Chains sorted by length (invented data for practice)",
+    "cols": [
+     "Length of the chain",
+     "Label at its 3′ end"
+    ],
+    "rows": [
+     [
+      "19",
+      "G"
+     ],
+     [
+      "20",
+      "T"
+     ],
+     [
+      "21",
+      "T"
+     ],
+     [
+      "22",
+      "A"
+     ],
+     [
+      "23",
+      "C"
+     ],
+     [
+      "24",
+      "A"
+     ],
+     [
+      "25",
+      "G"
+     ]
+    ]
+   }
+  },
+  "sequencing-genomes-s2": {
+   "kind": "quantitative",
+   "title": "Four reads of a tiny ring",
+   "text": "A computer gets four short reads from the DNA of a moss chloroplast, all from the same strand and written 5′ to 3′. Neighboring reads overlap by four letters. (Real reads are at least 100 letters long, and there are millions of them.)",
+   "invented": true,
+   "table": {
+    "caption": "Four reads (invented data for practice)",
+    "cols": [
+     "Read",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "1",
+      "CTTAACGT"
+     ],
+     [
+      "2",
+      "GATTCAGG"
+     ],
+     [
+      "3",
+      "ACGTCATG"
+     ],
+     [
+      "4",
+      "CAGGCTTA"
+     ]
+    ]
+   }
+  },
+  "sequencing-genomes-s3": {
+   "kind": "quantitative",
+   "title": "What repeats in the human genome",
+   "text": "The complete human sequence of 2022 has 3,055 million base pairs. The table shows how much of it is made of different kinds of repeated DNA. The first four are transposable elements.",
+   "source": "Nurk and others, Science, 2022 (T2T-CHM13), rounded",
+   "table": {
+    "caption": "Repeated DNA in a human genome",
+    "cols": [
+     "Kind of repeat",
+     "Million base pairs"
+    ],
+    "rows": [
+     [
+      "LINEs",
+      "632"
+     ],
+     [
+      "SINEs",
+      "390"
+     ],
+     [
+      "LTR elements",
+      "270"
+     ],
+     [
+      "DNA transposons",
+      "109"
+     ],
+     [
+      "Satellites, mostly near centromeres",
+      "150"
+     ],
+     [
+      "Simple repeats, such as CACACA",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sequencing-genomes-1",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which share of the human genome codes for the amino acids of proteins?",
+   "options": [
+    "Less than 2%",
+    "About 25%",
+    "About 50%",
+    "More than 90%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most human DNA does not code for protein.",
+    "options": [
+     "Right: about 1.5%. The rest is introns, control regions, repeats and more.",
+     "Introns take up roughly that much, but they are cut out of the mRNA.",
+     "Roughly half of the genome is repeated sequence, which is something else.",
+     "That is closer to the share in many bacteria."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-2",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the sequence of the new strand after the primer, written 5′ to 3′?",
+   "stimulus": "sequencing-genomes-s1",
+   "options": [
+    "GACATTG",
+    "CAATGTC",
+    "GTTACAG",
+    "CTGTAAC"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The chain that is one nucleotide longer than the primer shows the first new base.",
+    "options": [
+     "This reads the list from the longest chain to the shortest. The shortest ends nearest the primer.",
+     "This is the complement, not the new strand itself.",
+     "Right: chains grow 5′ to 3′, so read from the shortest to the longest.",
+     "This is the template strand read 5′ to 3′."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-3",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the template strand look like across from these seven bases, read 5′ to 3′?",
+   "stimulus": "sequencing-genomes-s1",
+   "options": [
+    "GTTACAG",
+    "CAATGTC",
+    "GACATTG",
+    "CTGTAAC"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Complement first, then reverse.",
+    "options": [
+     "That is the new strand.",
+     "Those are the right partners in the right places, but read 3′ to 5′.",
+     "That is the new strand turned around. Pair the bases too.",
+     "Right: pair each base (CAATGTC), then turn it around to read 5′ to 3′."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-4",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a chain stop when a dideoxynucleotide is added?",
+   "stimulus": "sequencing-genomes-s1",
+   "options": [
+    "It pairs with the wrong base in the template",
+    "It has no 3′ OH group to build on",
+    "It cuts the new strand at that place",
+    "It makes the polymerase copy the primer again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "“Dideoxy” means that two oxygens are missing. The one at 3′ is the one that matters here.",
+    "options": [
+     "It pairs like the normal nucleotide.",
+     "Right: the polymerase joins the next nucleotide to a 3′ OH.",
+     "The strand stays whole. It just cannot grow.",
+     "The primer is used once per chain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-5",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By mistake, the tube got chain-stopping nucleotides but no normal ones. What would the machine see?",
+   "stimulus": "sequencing-genomes-s1",
+   "options": [
+    "Mostly chains one nucleotide longer than the primer",
+    "Chains of many different lengths, as usual, in equal shares",
+    "One very long chain without a label",
+    "A bare primer with no nucleotide added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method depends on a mix: many normal nucleotides and a few that stop the chain.",
+    "options": [
+     "Right: the first nucleotide added also stops the chain.",
+     "That needs normal nucleotides, so that chains stop at different places by chance.",
+     "Without normal nucleotides no chain can grow long.",
+     "The polymerase can still add the first one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-6",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order of the reads in the DNA?",
+   "stimulus": "sequencing-genomes-s2",
+   "options": [
+    "1, 2, 3, 4",
+    "2, 4, 1, 3",
+    "3, 1, 4, 2",
+    "2, 1, 4, 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for a read whose start matches the end of another.",
+    "options": [
+     "Read 1 ends in ACGT, and read 2 starts with GATT. They do not overlap.",
+     "Right: CAGG links 2 to 4, CTTA links 4 to 1, and ACGT links 1 to 3.",
+     "That is the right chain written backward. Match the end of one read with the start of the next.",
+     "Read 2 ends in CAGG, and read 1 starts with CTTA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-7",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nucleotides long is the assembled sequence?",
+   "stimulus": "sequencing-genomes-s2",
+   "why": {
+    "correct": "Four reads of 8 make 32 letters. Three overlaps of 4 are counted twice, so $32 - 12 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That counts the overlaps twice."
+     },
+     {
+      "value": 16,
+      "why": "There are 3 overlaps between 4 reads, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-8",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the average coverage, that is, how many times was each base read on average?",
+   "stimulus": "sequencing-genomes-s2",
+   "why": {
+    "correct": "32 letters were read for a sequence of 20: $\\frac{32}{20} = 1.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      32,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of reads. Divide all letters read by the length of the sequence."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        32
+       ]
+      },
+      "why": "You divided the wrong way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-9",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Real genomes hold thousands of copies of the same repeated stretch, longer than a short read. Why does that make assembly hard?",
+   "stimulus": "sequencing-genomes-s2",
+   "options": [
+    "Repeats stop the polymerase that copies the DNA",
+    "Repeats do not pair with a primer",
+    "A read from a repeat fits many places",
+    "Repeats have no overlapping reads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Longer reads solve this. They reach across the repeat into unique DNA on both sides. That is how the last gaps in the human genome were closed in 2022.",
+    "options": [
+     "They are copied like other DNA.",
+     "They can pair, and the trouble comes later, in the computer.",
+     "Right: the overlaps no longer tell you which place it came from.",
+     "They have too many reads that seem to overlap."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-10",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the genome are LINEs?",
+   "stimulus": "sequencing-genomes-s3",
+   "why": {
+    "correct": "$\\frac{632}{3{,}055} \\times 100 = 20.7\\%$, about a fifth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      632,
+      3055
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        632,
+        1629
+       ]
+      },
+      "why": "You divided by the repeats alone. Divide by the whole genome, 3,055."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-11",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the genome are transposable elements of all four kinds?",
+   "stimulus": "sequencing-genomes-s3",
+   "why": {
+    "correct": "$632 + 390 + 270 + 109 = 1{,}401$ million, and $\\frac{1{,}401}{3{,}055} \\times 100 = 45.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        632,
+        390,
+        270,
+        109
+       ]
+      },
+      3055
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1629,
+        3055
+       ]
+      },
+      "why": "You added satellites and simple repeats. They are not transposable elements."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-12",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein-coding sequence makes up about 46 million base pairs. Which comparison is right?",
+   "stimulus": "sequencing-genomes-s3",
+   "options": [
+    "Coding DNA is about as long as the LINEs",
+    "Coding DNA is longer than the simple repeats are",
+    "Coding DNA is half of the genome",
+    "Transposons are about 30 times as long"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most of our copies of these elements can no longer move. Their sequences still fill nearly half of the genome.",
+    "options": [
+     "LINEs are about 14 times as long.",
+     "Simple repeats take up 78 million.",
+     "It is 46 of 3,055 million, about 1.5%.",
+     "Right: 1,401/46 is about 30."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-13",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The honeybee genome has about 234 million base pairs and 15,300 genes for proteins. How many genes is that for each million base pairs?",
+   "why": {
+    "correct": "$\\frac{15{,}300}{234} = 65$ genes per million base pairs. In humans it is about $\\frac{20{,}000}{3{,}055} = 6.5$, ten times fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15300,
+      234
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        234,
+        15300
+       ]
+      },
+      "why": "You divided the wrong way around. That gives million base pairs for each gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-14",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fungus has a genome of 40 million base pairs. A lab reads 12 million pieces of 150 bases each. Write the setup for the coverage. Then give the number.",
+   "why": {
+    "correct": "$\\frac{12 \\times 10^6 \\times 150}{40 \\times 10^6} = 45$. Each base was read about 45 times on average."
+   },
+   "setup": {
+    "answer": "12e6 * 150 / 40e6",
+    "mistakes": [
+     {
+      "expr": "40e6 / (12e6 * 150)",
+      "why": "Turn it over: bases read over genome length."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12000000.0,
+         150
+        ]
+       },
+       40000000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-15",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Few long reads or many short ones: both need a computer to join them."
+   },
+   "specific": {
+    "frame": "Sanger sequencing reads ___ at a time, and next-generation methods read ___. Fitting the overlapping reads together is called ___.",
+    "slots": {
+     "a": {
+      "label": "Sanger",
+      "options": [
+       "one piece of DNA",
+       "a whole genome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One Sanger run gives one read of up to about 1,000 bases."
+      }
+     },
+     "b": {
+      "label": "Next generation",
+      "options": [
+       "millions of pieces",
+       "one long piece"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their strength is the number of pieces read at the same time."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "assembly",
+       "cloning",
+       "translation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cloning makes copies of a piece of DNA.",
+       "2": "Translation makes a protein."
+      }
+     }
+    },
+    "model": "Sanger sequencing reads one piece of DNA at a time, and next-generation methods read millions of pieces. Fitting the overlapping reads together is called assembly."
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-16",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Humans have about 20,000 genes for proteins, close to the number in a tiny roundworm. Which facts help to explain how we can still make many more kinds of protein and cells? Select all that apply.",
+   "options": [
+    "One gene can give several proteins by alternative splicing",
+    "Human genes use a larger genetic code",
+    "Genes are switched on in many different combinations",
+    "Human codons have four letters"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The number of genes alone tells you little about a body.",
+    "options": [
+     "Right: different exons can be joined in different cells.",
+     "Not right: the code is nearly the same in all living things.",
+     "Right: control regions decide where and when each gene is used.",
+     "Not right: codons have three letters in both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sequencing-genomes-17",
+   "unit": "biotechnology-genomes",
+   "topic": "sequencing-genomes",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people’s genomes are compared. They differ at about 1 base in 1,000. Which statement is right? Select all that apply.",
+   "options": [
+    "They have different numbers of chromosomes",
+    "Most of these differences change a protein",
+    "One of the two genomes was read wrongly",
+    "They still differ at about 3 million places"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A small percent of a very large number is still a large number.",
+    "options": [
+     "Not shown: most people have 46, and single-base differences do not change that.",
+     "Not right: most fall in noncoding DNA.",
+     "Not right: differences like these are normal between people.",
+     "Right: 3 billion base pairs divided by 1,000 is 3 million."
+    ]
+   }
+  }
+ ]
+}

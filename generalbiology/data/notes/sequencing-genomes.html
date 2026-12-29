@@ -1,0 +1,61 @@
+<p>A honeybee has about 234 million base pairs of DNA and 15,300 genes for proteins. You have about 13 times as much DNA, but only about 20,000 genes. What is all the other DNA? To find out, somebody first had to read it, letter by letter.</p>
+
+<h2>Reading DNA by stopping it</h2>
+<p><b>DNA sequencing</b> means finding the order of the bases. Frederick Sanger published the classic method in 1977. It copies a strand from a primer, as in PCR, but the mix contains a few odd nucleotides. A normal nucleotide has an OH group at its 3′ carbon, where the next one is joined. A <b>dideoxynucleotide</b> has none. When it is built in, the chain stops.</p>
+<p>By chance, some copies stop at the first base, some at the second, and so on. Each stopper carries a dye, with one color for each base. Sort the copies by length, read the colors, and you have the sequence.</p>
+<figure id="fig-sanger" data-fig="sequencing-genomes-sanger"><figcaption>Read from the shortest chain to the longest. The result is the new strand, 5′ to 3′.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: from chains to template.</b> A primer is 20 nucleotides long. The stopped chains have these lengths and end bases: 21 A, 22 C, 23 C, 24 T, 25 G. What is the template sequence, 5′ to 3′?</p>
+<p><b>1. New strand.</b> From short to long: 5′-ACCTG-3′.</p>
+<p><b>2. Pair the bases.</b> A with T, C with G, C with G, T with A, G with C: 3′-TGGAC-5′.</p>
+<p><b>3. Turn it around.</b> Read 5′ to 3′, the template is 5′-CAGGT-3′.</p>
+</div>
+
+<h2>Reading a whole genome</h2>
+<p>One Sanger run reads up to about 1,000 bases. That is still the best choice for checking one gene. A genome of billions of bases needs more. <b>Next-generation sequencing</b> reads millions of pieces at the same time. Many of these machines take a picture each time a glowing nucleotide is added. Their reads are short, often 100 to 300 bases. The newest methods read single molecules, some by pulling a strand through a tiny pore, and reach many thousands of bases.</p>
+<p>No machine reads a chromosome from end to end in one go. So the DNA is broken at random, the pieces are read, and a computer looks for overlaps. This is <b>genome assembly</b>, and the approach is called shotgun sequencing. For it to work, each base must be read many times:</p>
+<p>$$\text{coverage} = \frac{\text{number of reads} \times \text{length of a read}}{\text{length of the genome}}$$</p>
+<div class="worked">
+<p><b>Worked problem: enough reads?</b> A lab wants 30-fold coverage of a genome of 600 million base pairs with reads of 150 bases. How many reads does it need?</p>
+<p><b>1. Bases to read.</b> 30 × 600 million = 18,000 million.</p>
+<p><b>2. Divide by the read length.</b> 18,000 million / 150 = 120 million reads.</p>
+<p><b>3. Why 30 and not 1?</b> Reads fall at random, so at an average of 1 many places would be missed. And several reads of one base show which letters were errors.</p>
+</div>
+<p>Reading a human genome cost about 95 million dollars in 2001 and about 500 in 2022, by the count of the US genome institute (NHGRI).</p>
+
+<h2>Making sense of the letters</h2>
+<p>A sequence alone says little. <b>Bioinformatics</b> uses computers to find meaning in it. A program can look for start codons, long stretches without a stop codon, and splice signals, and so predict genes. It can compare a new gene with all known ones: a match to a known mouse gene hints at the job. Comparing people shows where they differ. A place where a single base varies in a population is called a SNP (“snip”).</p>
+<p>The same machines can read cDNA to show which genes a tissue uses, or read all the DNA in a spoon of soil to list the microbes living there.</p>
+
+<h2>What is in a genome</h2>
+<p>In bacteria most of the DNA codes for proteins. In humans less than 2% does. The rest is <b>noncoding DNA</b>:</p>
+<ul>
+<li>introns, roughly a quarter of the genome;</li>
+<li>promoters, enhancers and other control regions;</li>
+<li>genes for RNAs that are not translated, such as tRNA and rRNA;</li>
+<li>repeats near centromeres and at telomeres;</li>
+<li><b>transposable elements</b>, stretches of DNA that move, or once moved, around the genome.</li>
+</ul>
+<figure id="fig-parts" data-fig="sequencing-genomes-human-parts"><figcaption>Coding DNA is the smallest bar. Values for repeats from the complete human sequence (Nurk and others, 2022).</figcaption></figure>
+<p>Barbara McClintock found moving DNA in corn in the 1940s, by following colored spots on the kernels. There are two main kinds. A DNA transposon mostly moves by cut and paste. A retrotransposon is copied into RNA and then back into DNA, so the old copy stays and a new one lands elsewhere. LINEs and SINEs are of this kind. That is how they became so many. Most copies in us can no longer move.</p>
+<p>Genes get copied too. If a gene is doubled by accident, one copy can keep the old job while the other changes. After many rounds there is a <b>gene family</b>, such as the genes for hemoglobin. One set is used before birth and another after.</p>
+
+<h2>Bigger is not better</h2>
+<table class="compare">
+<thead><tr><th></th><th>Genome (million base pairs)</th><th>Protein genes</th><th>Genes per million</th></tr></thead>
+<tbody>
+<tr><th>Bacterium <i>E. coli</i></th><td>4.6</td><td>about 4,300</td><td>about 930</td></tr>
+<tr><th>Honeybee</th><td>234</td><td>about 15,300</td><td>65</td></tr>
+<tr><th>Human</th><td>3,055</td><td>about 20,000</td><td>6.5</td></tr>
+</tbody>
+</table>
+<p>Some lilies have more than ten times as much DNA as we do. Genome size depends largely on how much repeated DNA has piled up. And a list of genes does not show how they are used. Alternative splicing and gene control get many proteins and cell types out of 20,000 genes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a Sanger result from the top of the gel down.</b> The shortest chain comes first.</li>
+<li><b>Handing in the new strand when the template is asked for.</b> Complement, then reverse.</li>
+<li><b>Mixing up genome and genes.</b> The genome is all of the DNA. Genes are a part of it.</li>
+<li><b>Calling all noncoding DNA junk.</b> Some of it controls genes, and for much of it the question is open.</li>
+</ul>
