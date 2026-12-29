@@ -1,0 +1,785 @@
+{
+ "stimuli": {
+  "lotka-volterra-predation-s1": {
+   "kind": "quantitative",
+   "title": "Mice and stoats",
+   "text": "In a model, <i>N</i> is the number of mice in a meadow and <i>P</i> is the number of stoats that eat them:<br>$\\frac{dN}{dt} = rN - aNP$ and $\\frac{dP}{dt} = caNP - mP$",
+   "invented": true,
+   "table": {
+    "caption": "Values for the model (invented data for practice)",
+    "cols": [
+     "Symbol",
+     "Meaning",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>r</i>",
+      "growth rate of mice without stoats",
+      "1.2 per year"
+     ],
+     [
+      "<i>a</i>",
+      "attack rate",
+      "0.05 per stoat per year"
+     ],
+     [
+      "<i>c</i>",
+      "new stoats per mouse eaten",
+      "0.02"
+     ],
+     [
+      "<i>m</i>",
+      "death rate of stoats",
+      "0.60 per year"
+     ]
+    ]
+   }
+  },
+  "lotka-volterra-predation-s2": {
+   "kind": "quantitative",
+   "title": "Whitefish and seals",
+   "text": "A bay follows the Lotka-Volterra predator-prey model. Seals hold steady at 4,000 whitefish (in tons), and whitefish hold steady at 50 seals. The table shows four moments of one cycle, not in order.",
+   "invented": true,
+   "table": {
+    "caption": "Four moments of one cycle (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Whitefish (tons)",
+     "Seals"
+    ],
+    "rows": [
+     [
+      "W",
+      "2,500",
+      "80"
+     ],
+     [
+      "X",
+      "6,000",
+      "30"
+     ],
+     [
+      "Y",
+      "2,000",
+      "25"
+     ],
+     [
+      "Z",
+      "7,000",
+      "70"
+     ]
+    ]
+   }
+  },
+  "lotka-volterra-predation-s3": {
+   "kind": "quantitative",
+   "title": "Sharks at the fish market of Fiume",
+   "text": "During the First World War, there was much less fishing in the northern Adriatic Sea. Umberto D'Ancona looked at the share of sharks and rays, which eat other fishes, in the catch sold at the port of Fiume (now Rijeka).",
+   "source": "Data of U. D'Ancona (1926), as reprinted in histories of the Lotka-Volterra model",
+   "table": {
+    "caption": "Share of sharks and rays in the catch at Fiume",
+    "cols": [
+     "Year",
+     "1914",
+     "1915",
+     "1916",
+     "1917",
+     "1918",
+     "1919",
+     "1920",
+     "1921",
+     "1922",
+     "1923"
+    ],
+    "rows": [
+     [
+      "Sharks and rays (% of catch)",
+      "11.9",
+      "21.4",
+      "22.1",
+      "21.2",
+      "36.4",
+      "27.3",
+      "16.0",
+      "15.9",
+      "14.8",
+      "10.7"
+     ]
+    ]
+   }
+  },
+  "lotka-volterra-predation-s4": {
+   "kind": "quantitative",
+   "title": "Aphids, ladybirds and a spray",
+   "text": "On bean plants, aphids (<i>N</i>) and ladybirds (<i>P</i>) follow the model with <i>r</i> = 0.25, <i>m</i> = 0.10, <i>a</i> = 0.020 and <i>c</i> = 0.010 (all rates per day). A grower uses a spray that kills both species at an extra rate of 0.05 per day.",
+   "invented": true,
+   "table": {
+    "caption": "Per square meter of beans (invented data for practice)",
+    "cols": [
+     "Number",
+     "Before the spray"
+    ],
+    "rows": [
+     [
+      "Aphids at equilibrium",
+      "500"
+     ],
+     [
+      "Ladybirds at equilibrium",
+      "12.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-lotka-volterra-predation-1",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Mice (<i>N</i>) are eaten by stoats (<i>P</i>), and the change in mice is $\\frac{dN}{dt} = rN - aNP$. What does the term <i>aNP</i> stand for?",
+   "options": [
+    "The number of new stoats that are born per year",
+    "The number of mice eaten per year by all stoats",
+    "The number of mice eaten per year by a single stoat",
+    "The number of times a mouse sees a stoat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More mice or more stoats both mean more meetings, so the two numbers are multiplied.",
+    "options": [
+     "That is <i>caNP</i>. Not every mouse eaten becomes a stoat.",
+     "Right: one stoat eats <i>aN</i> mice a year, and there are <i>P</i> stoats.",
+     "That is <i>aN</i>. The term is multiplied by <i>P</i>.",
+     "Meetings that end without a kill are not in the term."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-2",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the number of mice change when there are 500 mice and 20 stoats?",
+   "stimulus": "lotka-volterra-predation-s1",
+   "why": {
+    "correct": "$1.2 \\times 500 - 0.05 \\times 500 \\times 20 = 600 - 500 = 100$ mice per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        500
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        500,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mice per year",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is growth without stoats. Subtract the mice that are eaten."
+     },
+     {
+      "value": 500,
+      "why": "That is the number eaten per year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-3",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the number of stoats change at that moment?",
+   "stimulus": "lotka-volterra-predation-s1",
+   "why": {
+    "correct": "$0.02 \\times 0.05 \\times 500 \\times 20 - 0.60 \\times 20 = 10 - 12 = -2$ stoats per year. Their number is falling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.02,
+        0.05,
+        500,
+        20
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "stoats per year",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 488,
+      "why": "You left out <i>c</i>. The 500 mice eaten make 10 new stoats, not 500."
+     },
+     {
+      "value": 10,
+      "why": "That is the number of new stoats. Subtract the deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-4",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what number of mice does the number of stoats stay the same?",
+   "stimulus": "lotka-volterra-predation-s1",
+   "why": {
+    "correct": "Set $caNP = mP$ and cancel <i>P</i>: $N = \\frac{m}{ca} = \\frac{0.60}{0.02 \\times 0.05} = 600$ mice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "preyEq",
+     "args": [
+      0.6,
+      0.05,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "mice",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "You left out <i>c</i>. A stoat needs many mice to raise one young."
+     },
+     {
+      "value": 24,
+      "why": "That is <i>r/a</i>, the number of stoats that holds the mice steady."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-5",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what number of stoats does the number of mice stay the same?",
+   "stimulus": "lotka-volterra-predation-s1",
+   "why": {
+    "correct": "Set $rN = aNP$ and cancel <i>N</i>: $P = \\frac{r}{a} = \\frac{1.2}{0.05} = 24$ stoats."
+   },
+   "numeric": {
+    "from": {
+     "fn": "predEq",
+     "args": [
+      1.2,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "stoats",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is <i>m/(ca)</i>, the number of mice that holds the stoats steady."
+     },
+     {
+      "value": 0.06,
+      "why": "You multiplied. Solve <i>r</i> = <i>aP</i> for <i>P</i> by dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-6",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Better cover in the meadow cuts the attack rate in half. How do the two equilibrium numbers change?",
+   "stimulus": "lotka-volterra-predation-s1",
+   "options": [
+    "Both the mice and the stoats are cut in half",
+    "The mice double and the stoats fall by half",
+    "The mice stay the same and the stoats double",
+    "Both the mice and the stoats double"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With cover, each stoat catches less. It takes more mice to feed a stoat and more stoats to hold the mice.",
+    "options": [
+     "<i>a</i> stands in the denominator of both formulas.",
+     "<i>P</i> = <i>r/a</i> rises when <i>a</i> falls.",
+     "<i>N</i> = <i>m/(ca)</i> depends on <i>a</i> as well.",
+     "Right: <i>m/(ca)</i> goes to 1,200 and <i>r/a</i> goes to 48."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-7",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is happening at moment Z?",
+   "stimulus": "lotka-volterra-predation-s2",
+   "options": [
+    "Whitefish fall and seals rise",
+    "Whitefish rise and seals fall",
+    "Both rise, at different speeds",
+    "Both fall, at different speeds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number of predators decides what the prey do. The number of prey decides what the predators do.",
+    "options": [
+     "Right: with more than 50 seals the fish fall, and with more than 4,000 tons the seals rise.",
+     "That happens where both are below their equilibrium, as at moment Y.",
+     "For that, seals would have to be below 50.",
+     "For that, whitefish would have to be below 4,000 tons."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-8",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In which order do the four moments follow each other?",
+   "stimulus": "lotka-volterra-predation-s2",
+   "options": [
+    "X, Y, W, Z, and then X again",
+    "Z, X, W, Y",
+    "X, Z, W, Y",
+    "W, X, Z, Y"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With prey on the horizontal axis, the cycle runs counterclockwise.",
+    "options": [
+     "From X, both rise, so the next step has more of both, not fewer.",
+     "At Z the seals rise. They would not drop to 30 next.",
+     "Right: both rise, then fish fall while seals rise, then both fall, then fish rise again.",
+     "At W both are falling, so the next point has fewer of both."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-9",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When do the seals reach their highest number?",
+   "stimulus": "lotka-volterra-predation-s2",
+   "options": [
+    "When the whitefish reach their highest number",
+    "When the whitefish fall past 4,000 tons",
+    "When the whitefish reach their lowest number",
+    "When the whitefish rise past 4,000 tons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The peak of the predators comes a quarter of a cycle after the peak of the prey.",
+    "options": [
+     "At that moment the seals pass 50 and are still rising.",
+     "Right: up to then there is enough food for seals to increase.",
+     "By then the seals have been falling for some time.",
+     "There the seals are at their lowest."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-10",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the average share in the four years 1915 to 1918?",
+   "stimulus": "lotka-volterra-predation-s3",
+   "why": {
+    "correct": "$\\frac{21.4 + 22.1 + 21.2 + 36.4}{4} = \\frac{101.1}{4} = 25.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       21.4,
+       22.1,
+       21.2,
+       36.4
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         11.9,
+         21.4,
+         22.1,
+         21.2,
+         36.4
+        ]
+       ]
+      },
+      "why": "You included 1914. The question starts with 1915."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-11",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the model explain the high share during the war?",
+   "stimulus": "lotka-volterra-predation-s3",
+   "options": [
+    "Sharks were hunted for food in those years",
+    "War ships drove the prey fish out of the Adriatic",
+    "Prey fish grew faster because fewer were caught",
+    "With less fishing, the average number of predators rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fishing adds to <i>m</i> and takes from <i>r</i>. Without it, <i>r/a</i> is larger and <i>m/(ca)</i> is smaller.",
+    "options": [
+     "Then their share in the sea would fall, not rise.",
+     "The model has no such term, and nothing in the data shows it.",
+     "They did gain from less fishing, but the model says that their enemies gained even more.",
+     "Right: fishing removes both. Taking it away shifts the balance toward the predators."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-12",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are these data weaker evidence than they seem at first?",
+   "stimulus": "lotka-volterra-predation-s3",
+   "options": [
+    "They are shares of a catch, and fishing itself may have changed",
+    "They cover ten years, and a model like this one needs a hundred",
+    "Sharks and rays are not predators",
+    "The share went down again after the war"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is one war, one sea and no control. D'Ancona himself had doubts later. The model is worth knowing with or without this case.",
+    "options": [
+     "Right: other boats, nets, prices or fishing grounds could change the share as well.",
+     "No such rule exists. Ten years include the war and the time around it.",
+     "Nearly all of them are.",
+     "That fits the idea: fishing began again."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-13",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of aphids at the new equilibrium. Then give the number.",
+   "stimulus": "lotka-volterra-predation-s4",
+   "why": {
+    "correct": "The spray adds to the deaths of ladybirds: $\\frac{0.10 + 0.05}{0.010 \\times 0.020} = 750$ aphids. The spray made the pest <i>more</i> common."
+   },
+   "setup": {
+    "answer": "(0.10 + 0.05) / (0.010 * 0.020)",
+    "mistakes": [
+     {
+      "expr": "(0.10 - 0.05) / (0.010 * 0.020)",
+      "why": "The spray kills ladybirds, so their death rate goes up."
+     },
+     {
+      "expr": "0.10 / (0.010 * 0.020)",
+      "why": "That is the number before the spray."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "preyEq",
+      "args": [
+       0.15,
+       0.02,
+       0.01
+      ]
+     },
+     "prob": false,
+     "tol": 4
+    }
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-14",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many ladybirds are there at the new equilibrium?",
+   "stimulus": "lotka-volterra-predation-s4",
+   "why": {
+    "correct": "The spray lowers the growth rate of aphids to $0.25 - 0.05 = 0.20$. Then $P = \\frac{0.20}{0.020} = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "predEq",
+     "args": [
+      0.2,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "ladybirds",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "You added 0.05 to <i>r</i>. The spray kills aphids, so their growth rate falls."
+     },
+     {
+      "value": 12.5,
+      "why": "That is the number before the spray."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-15",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another spray harms the aphids alone. It lowers <i>r</i> to 0.20 and leaves the ladybirds unharmed. What does the model predict for the equilibrium?",
+   "stimulus": "lotka-volterra-predation-s4",
+   "options": [
+    "Fewer aphids and the same number of ladybirds",
+    "Fewer aphids and fewer ladybirds than before the spray",
+    "The same number of aphids and fewer ladybirds",
+    "More aphids and the same number of ladybirds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this simple model, the enemies pay the price when their prey grow more slowly. Models with a carrying capacity are less extreme.",
+    "options": [
+     "The aphids are set by <i>m/(ca)</i>, which has not changed.",
+     "Just the ladybirds change, since they are set by <i>r/a</i>.",
+     "Right: aphids stay at 500, and ladybirds fall to 0.20/0.020 = 10.",
+     "That mixes up the two formulas. <i>r</i> is not in <i>m/(ca)</i>."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-16",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For small swings, one cycle of the model takes about 2π/√(<i>rm</i>). How long is a cycle for prey with <i>r</i> = 0.90 per year and predators with <i>m</i> = 0.40 per year?",
+   "why": {
+    "correct": "$\\sqrt{0.90 \\times 0.40} = \\sqrt{0.36} = 0.60$, and $\\frac{6.28}{0.60} = 10.5$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.283185,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.9,
+          0.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.283185,
+        0.36
+       ]
+      },
+      "why": "Take the square root of 0.36 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-17",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the model, a storm suddenly kills half of the prey and half of the predators. Complete the statement.",
+   "why": {
+    "correct": "This is what is meant by a neutral cycle."
+   },
+   "specific": {
+    "frame": "Afterward the populations ___. The model has no ___, so nothing pulls the numbers back to ___.",
+    "slots": {
+     "a": {
+      "label": "Afterward",
+      "options": [
+       "follow a new cycle of another size",
+       "return to the old cycle",
+       "stay where the storm left them"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would need a pull toward the old path, and the model has none.",
+       "2": "They keep changing unless they are at the equilibrium."
+      }
+     },
+     "b": {
+      "label": "Missing part",
+      "options": [
+       "carrying capacity for the prey",
+       "death rate for the predators"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has one: <i>m</i>."
+      }
+     },
+     "c": {
+      "label": "Target",
+      "options": [
+       "one fixed cycle or point",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neither number is pulled to zero."
+      }
+     }
+    },
+    "model": "Afterward the populations follow a new cycle of another size. The model has no carrying capacity for the prey, so nothing pulls the numbers back to one fixed cycle or point."
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-predation-18",
+   "unit": "predation-herbivory",
+   "topic": "lotka-volterra-predation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are assumptions of the basic Lotka-Volterra predator-prey model? Select all that apply.",
+   "options": [
+    "Without predators, the prey grow exponentially",
+    "A predator is never full: twice the prey means twice the catch",
+    "Predators switch to other food when prey are rare",
+    "Each prey eaten becomes one new predator"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Each assumption can be relaxed. The next two topics do that and get steadier or wilder cycles.",
+    "options": [
+     "Right: the first term is <i>rN</i>, with no <i>K</i>.",
+     "Right: one predator catches <i>aN</i>, however large <i>N</i> is.",
+     "Without prey the second equation is just −<i>mP</i>, so predators die out.",
+     "The conversion efficiency <i>c</i> is usually far below 1."
+    ]
+   }
+  }
+ ]
+}
