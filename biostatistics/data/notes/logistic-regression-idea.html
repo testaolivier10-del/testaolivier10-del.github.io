@@ -1,0 +1,60 @@
+<p>A mountain guide asks 240 hikers about the last night: how high did you sleep, and did you wake up with a headache? (The data are invented.) At 2 km, 3 of 32 had a headache. At 5 km, 30 of 32 did. The response is not a number on a scale. It is yes or no, a <b>binary response</b>.</p>
+
+<h2>Why a straight line fails</h2>
+<p>Code a headache as 1 and no headache as 0. You can fit a least squares line, and here it is $-0.49 + 0.27 \times \text{altitude}$. At 1.5 km it predicts −0.09, a chance below zero. At 6 km it predicts 1.12. A probability cannot do that. It should level off at both ends.</p>
+<figure id="fig-headache" data-fig="logistic-headache-curve"><figcaption>Each dot is the share of hikers with a headache at one altitude. The dotted lines show where the curve reaches 0.5.</figcaption></figure>
+
+<h2>The trick: change the scale</h2>
+<p>A probability <i>p</i> lies between 0 and 1. The odds, $\frac{p}{1 - p}$, run from 0 upward without a limit. The logarithm of the odds, called the <b>log odds</b> or logit, runs in both directions without a limit. On that scale there is room for a straight line:</p>
+<p>$$\ln\left(\frac{p}{1 - p}\right) = b_0 + b_1 x$$</p>
+<p>This is <b>logistic regression</b>. The logarithm is the natural one.</p>
+<table class="compare">
+<thead><tr><th>Probability</th><th>0.05</th><th>0.20</th><th>0.50</th><th>0.80</th><th>0.95</th></tr></thead>
+<tbody>
+<tr><th>Odds</th><td>0.053</td><td>0.25</td><td>1</td><td>4</td><td>19</td></tr>
+<tr><th>Log odds</th><td>−2.94</td><td>−1.39</td><td>0</td><td>1.39</td><td>2.94</td></tr>
+</tbody>
+</table>
+<p>To get back to a probability, undo the steps: raise e to the log odds, then divide by 1 + odds. In one formula,</p>
+<p>$$p = \frac{1}{1 + e^{-(b_0 + b_1 x)}}$$</p>
+<p>A straight line for the log odds becomes an S-shaped <b>logistic curve</b> for the probability. For the hikers the program finds log odds = −6.02 + 1.60 × altitude.</p>
+<div class="worked">
+<p><b>Worked problem: a night at 3 km.</b> What is the predicted chance of a headache?</p>
+<p><b>1. Line.</b> $-6.02 + 1.60 \times 3 = -1.22$. This is negative, so expect less than 0.5.</p>
+<p><b>2. Odds.</b> $e^{-1.22} = 0.295$.</p>
+<p><b>3. Probability.</b> $\frac{0.295}{1 + 0.295} = 0.23$.</p>
+<p><b>4. Compare.</b> In the sample, 5 of 28 hikers at 3 km had a headache, or 0.18. The curve uses all 240 hikers, so it need not hit each dot.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: the halfway point.</b> At what altitude is the chance 0.5?</p>
+<p><b>1. Log odds.</b> A probability of 0.5 means odds of 1 and log odds of 0.</p>
+<p><b>2. Solve.</b> $0 = -6.02 + 1.60 \times x$, so $x = \frac{6.02}{1.60} = 3.76$ km.</p>
+<p><b>3. In general.</b> The halfway point is $-\frac{b_0}{b_1}$. If <i>x</i> is a dose and the response is death, it is the <b>LD50</b>, the dose that is expected to kill half. For a wanted effect it is the ED50. Some labs fit a very similar curve called probit.</p>
+</div>
+
+<h2>What the slope says, and what it does not</h2>
+<p>One more kilometer adds 1.60 to the log odds, wherever you start. It does not add the same amount to the probability. From 1 to 2 km the chance rises from 0.01 to 0.06. From 3 to 4 km it rises from 0.23 to 0.59. The curve is steepest at 0.5 and flat at the ends. The sign of the slope tells you the direction. The next topic turns the slope into an odds ratio, which is easier to report.</p>
+
+<h2>How it is fitted and tested</h2>
+<p>There is no straight line of points to measure squares from, since each hiker is a 0 or a 1. The program uses maximum likelihood: it tries coefficients until the observed pattern of yes and no is as probable as possible.</p>
+<table class="compare">
+<thead><tr><th></th><th>Linear regression</th><th>Logistic regression</th></tr></thead>
+<tbody>
+<tr><th>Response</th><td>a number</td><td>yes or no</td></tr>
+<tr><th>The line describes</th><td>the mean response</td><td>the log odds of yes</td></tr>
+<tr><th>Fitted by</th><td>least squares</td><td>maximum likelihood</td></tr>
+<tr><th>Test of a slope</th><td>t</td><td>z, or a likelihood ratio test</td></tr>
+<tr><th>Scatter</th><td>normal, equal spread</td><td>binomial, set by <i>p</i></td></tr>
+</tbody>
+</table>
+<p>For altitude, the slope is 1.60 with a standard error of 0.203, so $z = \frac{1.60}{0.203} = 7.9$ and p is below 0.001. Some programs print $z^2$ and call it Wald chi-square.</p>
+<p>The conditions: independent units, one yes or no for each, and log odds that follow a straight line in <i>x</i>. Look at the last one by grouping the data, as in the figure. You also need enough cases of <i>both</i> results. With 300 patients and 4 infections, the sample is small in the way that counts.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping at the log odds.</b> A prediction of −1.22 is not a probability. Convert it.</li>
+<li><b>Reading the slope as a change in probability.</b></li>
+<li><b>Using a logarithm to base 10.</b> The formulas use the natural logarithm, <i>ln</i>.</li>
+<li><b>Not checking which result is coded 1.</b> If the program models "no headache", all the signs turn around.</li>
+<li><b>Predicting far outside the data.</b> The curve will always give a number between 0 and 1. That does not make it right.</li>
+</ul>

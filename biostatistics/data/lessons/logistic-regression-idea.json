@@ -1,0 +1,71 @@
+{
+ "topic": "logistic-regression-idea",
+ "hook": "Some hikers get a headache in thin air, and some do not. The response is yes or no. Fit a straight line to it, and at 1.5 km the line predicts a chance below zero. How do you draw a line for a chance?",
+ "prereq": [
+  {
+   "q": "The probability of rain is 0.75. What are the odds?",
+   "options": [
+    "3",
+    "0.75",
+    "0.25"
+   ],
+   "correct": 0,
+   "why": "Odds = 0.75/0.25 = 3.",
+   "review": "odds-odds-ratio"
+  },
+  {
+   "q": "What does a maximum likelihood estimate do?",
+   "options": [
+    "It makes the observed data as probable as possible",
+    "It makes the p-value as small as possible",
+    "It makes the sample as large as possible"
+   ],
+   "correct": 0,
+   "why": "Logistic regression finds its coefficients in this way.",
+   "review": "maximum-likelihood"
+  }
+ ],
+ "figure": {
+  "figure": "logistic-headache-curve",
+  "caption": "The curve bends to stay between 0 and 1. The straight line does not."
+ },
+ "chain": [
+  {
+   "cause": "A probability is squeezed between 0 and 1",
+   "effect": "a straight line does not fit on that scale"
+  },
+  {
+   "cause": "Turn the probability into odds, then take the logarithm",
+   "effect": "the scale runs from far below 0 to far above"
+  },
+  {
+   "cause": "Fit a straight line to the log odds",
+   "effect": "each unit of the explanatory variable adds the same amount"
+  },
+  {
+   "cause": "Turn the line back into probabilities",
+   "effect": "you get an S-shaped curve"
+  }
+ ],
+ "ideas": [
+  "$\\ln\\frac{p}{1 - p} = b_0 + b_1 x$",
+  "Back again: $p = \\frac{1}{1 + e^{-(b_0 + b_1 x)}}$",
+  "Log odds of 0 are a probability of 0.5, at $x = -\\frac{b_0}{b_1}$.",
+  "A positive slope means that the probability rises with <i>x</i>."
+ ],
+ "misconception": {
+  "wrong": "The slope says how much the probability rises for each unit.",
+  "right": "It says how much the log odds rise. The rise in probability is large near 0.5 and small near 0 and 1."
+ },
+ "check": [
+  "bst-logistic-regression-idea-1",
+  "bst-logistic-regression-idea-3",
+  "bst-logistic-regression-idea-4",
+  "bst-logistic-regression-idea-5",
+  "bst-logistic-regression-idea-6",
+  "bst-logistic-regression-idea-9",
+  "bst-logistic-regression-idea-12",
+  "bst-logistic-regression-idea-14"
+ ],
+ "summary": "Logistic regression is for a response of yes or no. It fits a straight line to the log odds, so the probability follows an S-shaped curve between 0 and 1. To predict, work out the line, raise e to that power, and divide the odds by 1 + odds. The coefficients come from maximum likelihood and are tested with z or with a likelihood ratio."
+}

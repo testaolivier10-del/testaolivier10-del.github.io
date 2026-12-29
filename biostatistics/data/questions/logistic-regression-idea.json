@@ -1,0 +1,767 @@
+{
+ "stimuli": {
+  "logistic-regression-idea-s1": {
+   "kind": "quantitative",
+   "title": "How much is too much for a bee?",
+   "text": "A lab gives honeybees one of six doses of an insecticide, 50 bees for each dose, and counts the dead bees after two days. The fitted logistic regression is log odds of death = −3.235 + 0.980 × dose, with the dose in nanograms per bee.",
+   "invented": true,
+   "table": {
+    "caption": "Bees after two days, n = 300 (invented data for practice)",
+    "cols": [
+     "Dose (ng)",
+     "Dead",
+     "Alive",
+     "Observed proportion"
+    ],
+    "rows": [
+     [
+      "1",
+      "5",
+      "45",
+      "0.10"
+     ],
+     [
+      "2",
+      "10",
+      "40",
+      "0.20"
+     ],
+     [
+      "3",
+      "20",
+      "30",
+      "0.40"
+     ],
+     [
+      "4",
+      "37",
+      "13",
+      "0.74"
+     ],
+     [
+      "5",
+      "41",
+      "9",
+      "0.82"
+     ],
+     [
+      "6",
+      "46",
+      "4",
+      "0.92"
+     ]
+    ]
+   }
+  },
+  "logistic-regression-idea-s2": {
+   "kind": "quantitative",
+   "title": "Days in bed",
+   "text": "Among 300 patients on a ward, 31 develop a pressure sore. Nurses record how many days each patient spent in bed, from 1 to 20.",
+   "invented": true,
+   "table": {
+    "caption": "Logistic regression, response 1 = pressure sore, n = 300 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "z",
+     "p"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "−4.41",
+      "0.658",
+      "−6.70",
+      "below 0.001"
+     ],
+     [
+      "Days in bed",
+      "0.176",
+      "0.043",
+      "4.08",
+      "below 0.001"
+     ]
+    ]
+   }
+  },
+  "logistic-regression-idea-s3": {
+   "kind": "visual",
+   "title": "Turtles and warm sand",
+   "text": "In many turtles, the temperature of the nest decides the sex of the young. A logistic model for one invented population is log odds of a female = −58 + 2.0 × temperature in °C. The graph shows its curve.",
+   "invented": true,
+   "figure": "logistic-turtle-nests"
+  }
+ },
+ "items": [
+  {
+   "id": "bst-logistic-regression-idea-1",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the observed log odds of death at a dose of 3 ng.",
+   "stimulus": "logistic-regression-idea-s1",
+   "why": {
+    "correct": "The odds are $\\frac{20}{30} = 0.667$, and $\\ln(0.667) = -0.405$. It is negative because fewer than half died."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logit",
+     "args": [
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        30
+       ]
+      },
+      "why": "Those are the odds. Take the natural logarithm."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        0.4
+       ]
+      },
+      "why": "Take the logarithm of the odds, not of the probability."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-2",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the predicted probability of death at 5 ng. Then give its value.",
+   "stimulus": "logistic-regression-idea-s1",
+   "why": {
+    "correct": "The log odds are $-3.235 + 4.900 = 1.665$, so $p = \\frac{1}{1 + e^{-1.665}} = 0.84$. The observed proportion was 0.82."
+   },
+   "setup": {
+    "answer": "1 / (1 + exp(-(-3.235 + 0.980*5)))",
+    "mistakes": [
+     {
+      "expr": "-3.235 + 0.980*5",
+      "why": "These are the log odds. Turn them into a probability."
+     },
+     {
+      "expr": "exp(-3.235 + 0.980*5)",
+      "why": "These are the odds, about 5.3. Divide the odds by 1 + odds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "expit",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         -3.235,
+         {
+          "fn": "mul",
+          "args": [
+           0.98,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-3",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the dose, in ng, at which half of the bees are expected to die (the LD50).",
+   "stimulus": "logistic-regression-idea-s1",
+   "why": {
+    "correct": "At $p = 0.5$ the log odds are 0: $0 = -3.235 + 0.980 \\times \\text{dose}$, so the dose is $\\frac{3.235}{0.980} = 3.30$ ng."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.235,
+      0.98
+     ]
+    },
+    "prob": false,
+    "unit": "ng",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.235,
+          0.5
+         ]
+        },
+        0.98
+       ]
+      },
+      "why": "Set the log odds to 0, not to 0.5."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.98,
+        3.235
+       ]
+      },
+      "why": "Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-4",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why not fit an ordinary straight line to the six proportions?",
+   "stimulus": "logistic-regression-idea-s1",
+   "options": [
+    "Six proportions are too few for a line",
+    "A line leaves the range from 0 to 1",
+    "A line needs a dose of zero in the data",
+    "A line can fit just one of the six doses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Between about 0.2 and 0.8 a line and a logistic curve look alike. At the ends they part.",
+    "options": [
+     "Two points are enough for a line. The problem is its shape.",
+     "Right: and the scatter of a yes or no response is not the same at each dose.",
+     "It does not need one.",
+     "It would come close to several of them."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-5",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the predicted probability of a sore for a patient who spends 20 days in bed.",
+   "stimulus": "logistic-regression-idea-s2",
+   "why": {
+    "correct": "Log odds: $-4.41 + 0.176 \\times 20 = -0.89$. Odds: $e^{-0.89} = 0.411$. Probability: $\\frac{0.411}{1.411} = 0.29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expit",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -4.41,
+        {
+         "fn": "mul",
+         "args": [
+          0.176,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          -4.41,
+          {
+           "fn": "mul",
+           "args": [
+            0.176,
+            20
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Those are the odds. Divide them by 1 + odds."
+     },
+     {
+      "from": {
+       "fn": "expit",
+       "args": [
+        0.89
+       ]
+      },
+      "why": "The log odds are −0.89. Watch the sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-6",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the coefficient 0.176 say?",
+   "stimulus": "logistic-regression-idea-s2",
+   "options": [
+    "Each day in bed raises the probability of a sore by 0.176",
+    "A sore develops on 17.6% of the days that patients spend in bed",
+    "Each day in bed raises the odds of a sore by 0.176",
+    "Each day in bed raises the log odds of a sore by 0.176"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The next topic turns this number into an odds ratio.",
+    "options": [
+     "After a few days the probability would be above 1.",
+     "The coefficient is not a rate.",
+     "The change is in the logarithm of the odds, not in the odds.",
+     "Right: the model is a straight line on that scale."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-7",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By the model, one more day in bed adds 0.011 to the probability after day 10 and 0.038 after day 20. Why are they different?",
+   "stimulus": "logistic-regression-idea-s2",
+   "options": [
+    "The curve is steeper where the probability is nearer to 0.5",
+    "The coefficient of days grows with the number of days",
+    "The patients with many days in bed follow a different equation",
+    "A rounding error in the coefficient adds up over the days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal steps in the log odds are unequal steps in the probability.",
+    "options": [
+     "Right: 0.066 at day 10 is on the flat foot of the curve, and 0.29 at day 20 is on the slope.",
+     "The coefficient is one number, 0.176.",
+     "One equation is used for all patients.",
+     "Rounding changes the third digit, not the pattern."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-8",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the program find the two coefficients?",
+   "stimulus": "logistic-regression-idea-s2",
+   "options": [
+    "It makes the sum of squared residuals as small as possible",
+    "It draws a line through the first and the last group",
+    "It makes the observed sores as probable as it can",
+    "It calculates them with an exact formula from the means"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why the output has <i>z</i> and not <i>t</i>, and a log-likelihood in place of a sum of squares.",
+    "options": [
+     "That is least squares, the method for a numerical response.",
+     "All patients are used.",
+     "Right: this is maximum likelihood.",
+     "There is no such formula here. The program improves its guess step by step."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-9",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what temperature, in °C, are half of the young expected to be female?",
+   "stimulus": "logistic-regression-idea-s3",
+   "why": {
+    "correct": "Read 0.5 on the vertical axis, or set the log odds to zero: $\\frac{58}{2.0} = 29$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      58,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "At 28 °C the probability is about 0.12."
+     },
+     {
+      "value": 30,
+      "why": "At 30 °C the probability is about 0.88."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-10",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that an egg kept at 28 °C becomes a female?",
+   "stimulus": "logistic-regression-idea-s3",
+   "why": {
+    "correct": "Log odds: $-58 + 56 = -2$. Odds: $e^{-2} = 0.135$. Probability: $\\frac{0.135}{1.135} = 0.12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expit",
+     "args": [
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        -2
+       ]
+      },
+      "why": "Those are the odds. Divide by 1 + odds."
+     },
+     {
+      "from": {
+       "fn": "expit",
+       "args": [
+        2
+       ]
+      },
+      "why": "That is the probability at 30 °C, or of a male at 28 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-11",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what temperature, in °C, is the probability of a female 0.90? The log odds of 0.90 are 2.20.",
+   "stimulus": "logistic-regression-idea-s3",
+   "why": {
+    "correct": "Solve $2.20 = -58 + 2.0 \\times T$. So $T = \\frac{58 + 2.20}{2.0} = 30.1$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        58,
+        {
+         "fn": "logit",
+         "args": [
+          0.9
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          58,
+          {
+           "fn": "logit",
+           "args": [
+            0.9
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the temperature for a probability of 0.10. Add 2.20 to 58."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58.9,
+        2
+       ]
+      },
+      "why": "Set the line equal to the log odds, 2.20, not to the probability."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-12",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another population the slope is 0.8, with the same temperature for one half. How does its curve differ?",
+   "stimulus": "logistic-regression-idea-s3",
+   "options": [
+    "It lies farther to the right",
+    "It rises more gently",
+    "It ends below a probability of 1",
+    "It turns into a straight line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The intercept and the slope together set the place. The slope alone sets the steepness.",
+    "options": [
+     "The place of the curve is set by the temperature for one half, which is the same.",
+     "Right: the slope sets how quickly the change comes. Both sexes hatch over a wider range.",
+     "Each logistic curve comes close to 1 in the end.",
+     "A smaller slope stretches the S. It is still an S."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-13",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For which question is logistic regression the natural choice?",
+   "options": [
+    "How does the length of a fish depend on its age?",
+    "How many eggs does a hen lay in a month?",
+    "Does the chance that a wound gets infected depend on its depth?",
+    "Is the mean pulse the same in three groups?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The type of the response decides, not the type of the explanatory variables. These can be numerical, categories or both.",
+    "options": [
+     "Length is numerical. Use ordinary regression.",
+     "That is a count.",
+     "Right: infected or not is a binary response.",
+     "A mean in several groups calls for ANOVA."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-14",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A model gives log odds of 0 for one patient. What is the probability of the outcome?",
+   "why": {
+    "correct": "Log odds of 0 mean odds of $e^0 = 1$, one to one. So $p = \\frac{1}{2} = 0.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expit",
+     "args": [
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A probability of 0 would need log odds of minus infinity."
+     },
+     {
+      "value": 1,
+      "why": "Those are the odds. The probability is 1/(1 + 1)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-15",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about probability, odds and log odds are right? Select all that apply.",
+   "options": [
+    "A probability below 0.5 has negative log odds",
+    "Odds can be negative if the event is rare",
+    "Log odds can be any number, positive or negative",
+    "Log odds of 2 mean a probability twice as high as log odds of 1"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The three scales carry the same information. A line fits best on the log odds.",
+    "options": [
+     "Right: the odds are below 1, and the logarithm of such a number is negative.",
+     "Odds run from 0 upward. The log odds can be negative.",
+     "Right: this is what makes a straight line possible.",
+     "They mean 0.88 and 0.73."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-16",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a study of 24 patients, all of the 9 with a certain mutation relapse and none of the 15 others do. The program reports a coefficient of 21 with a standard error of 9,800. What happened?",
+   "options": [
+    "The mutation separates the two outcomes perfectly, so the estimate runs off",
+    "The mutation has no link with relapse, as the large standard error shows",
+    "The patients with the mutation were entered twice by mistake, so the slope is too large",
+    "The response should have been coded 2 for yes and 1 for no"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fisher's exact test works here, and so do special versions of logistic regression.",
+    "options": [
+     "Right: a steeper curve fits better and better, without end.",
+     "The link in the data could not be stronger.",
+     "Nothing suggests this.",
+     "The usual code is 1 and 0, and another code would not cure this."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-regression-idea-17",
+   "unit": "many-variables",
+   "topic": "logistic-regression-idea",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Model for hikers: log odds of a headache = −6.02 + 1.60 × altitude in km. Complete the sentence for a night at 4 km.",
+   "why": {
+    "correct": "Line, then e, then odds divided by 1 + odds."
+   },
+   "specific": {
+    "frame": "The log odds are ___, so the odds are about ___ and the probability of a headache is about ___.",
+    "slots": {
+     "a": {
+      "label": "Log odds",
+      "options": [
+       "0.38",
+       "6.40",
+       "−4.42"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Add the intercept, −6.02, to 1.60 × 4.",
+       "2": "That is the value at 1 km."
+      }
+     },
+     "b": {
+      "label": "Odds",
+      "options": [
+       "1.46",
+       "0.38"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Raise e to the log odds."
+      }
+     },
+     "c": {
+      "label": "Probability",
+      "options": [
+       "0.59",
+       "1.46",
+       "0.41"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A probability cannot be above 1. Divide the odds by 1 + odds.",
+       "2": "That is the probability of no headache."
+      }
+     }
+    },
+    "model": "The log odds are 0.38, so the odds are about 1.46 and the probability of a headache is about 0.59."
+   }
+  }
+ ]
+}
