@@ -21,10 +21,11 @@ Written problems: `frq-fluids-travel-diarrhea` (9 points), `frq-fluids-water-pil
 - CDC, Chronic Kidney Disease: about 14% of adults, about 87% unaware, data August 2021 to August 2023.
 - Merck Manual table of compensation rules (Winters, 0.6 to 0.75, 1 to 2 and 3 to 4, 1 to 2 and 4 to 5).
 - PMC4670772 (acid-base review): 4500 mEq bicarbonate filtered a day, 70 to 80% and 15%, net acid 70 mEq, ammonium 40 to 50 mmol, pH 4.5.
+- PMC5763530 (thirst review, 2018): ADH threshold about 284 and thirst about 285 mOsm/kg, so the notes give this and the gap that many books teach.
 - PMC4455213 (potassium review): under 10% reaches the distal nephron, shifts, flow, two roles of aldosterone.
 
 ## From memory, please check
-- ADH threshold 280 to 285 mOsm/kg; insensible loss near 0.9 L; US sodium intake about 3400 mg a day; 90 to 95% of hypertension primary; the most
+- Insensible loss near 0.9 L; US sodium intake about 3400 mg a day; 90 to 95% of hypertension primary; the most
   sodium each diuretic can let go; 98% of potassium in cells; potassium in a banana (10 mmol) and a baked potato (about 24 mmol).
 
 ## Originality searches
