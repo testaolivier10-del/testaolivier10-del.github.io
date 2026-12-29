@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "pregnancy-birth-control-s1": {
+   "kind": "quantitative",
+   "title": "A hormone that doubles",
+   "text": "In early pregnancy the level of hCG in the blood doubles about every 2 days. The table shows one person (invented).",
+   "invented": true,
+   "table": {
+    "caption": "hCG in the blood (invented data for practice)",
+    "cols": [
+     "Days after ovulation",
+     "hCG (units/L)"
+    ],
+    "rows": [
+     [
+      "10",
+      "10"
+     ],
+     [
+      "12",
+      "20"
+     ],
+     [
+      "14",
+      "40"
+     ],
+     [
+      "16",
+      "80"
+     ]
+    ]
+   }
+  },
+  "pregnancy-birth-control-s2": {
+   "kind": "quantitative",
+   "title": "First year of use",
+   "text": "The table shows pregnancies per 100 women in the first year of typical use.",
+   "source": "US Centers for Disease Control and Prevention, Contraception and Birth Control Methods, page of August 2024",
+   "table": {
+    "caption": "Typical use",
+    "cols": [
+     "Method",
+     "Pregnancies per 100 women"
+    ],
+    "rows": [
+     [
+      "Implant in the arm",
+      "0.1"
+     ],
+     [
+      "Vasectomy of the partner",
+      "0.15"
+     ],
+     [
+      "Copper IUD",
+      "0.8"
+     ],
+     [
+      "Pill",
+      "7"
+     ],
+     [
+      "Male condom",
+      "13"
+     ]
+    ]
+   }
+  },
+  "pregnancy-birth-control-s3": {
+   "kind": "quantitative",
+   "title": "Labor hour by hour",
+   "text": "During a birth (invented numbers), oxytocin, the strength of the contractions and the width of the cervix are recorded.",
+   "invented": true,
+   "table": {
+    "caption": "A birth (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Contractions in 10 minutes",
+     "Oxytocin (relative)",
+     "Cervix open (cm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1",
+      "1",
+      "2"
+     ],
+     [
+      "4",
+      "2",
+      "2",
+      "4"
+     ],
+     [
+      "7",
+      "4",
+      "4",
+      "7"
+     ],
+     [
+      "9",
+      "5",
+      "7",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-pregnancy-birth-control-1",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If this goes on, on which day after ovulation will hCG reach 1,280 units/L?",
+   "stimulus": "pregnancy-birth-control-s1",
+   "why": {
+    "correct": "$\\frac{1280}{10} = 128 = 2^7$, so 7 doublings, or 14 days: $10 + 14 = 24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "log10",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1280,
+              10
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "log10",
+           "args": [
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the time from day 10. Add the 10 days before."
+     },
+     {
+      "value": 17,
+      "why": "Seven doublings take 14 days, not 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-2",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A home test turns positive at 25 units/L. She tests on day 11 and it is negative. What is the best reading?",
+   "stimulus": "pregnancy-birth-control-s1",
+   "options": [
+    "She is not pregnant",
+    "The test is broken",
+    "It was too early to tell",
+    "She has ovulated twice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A negative test means that the level is below the limit of the test.",
+    "options": [
+     "The table shows that hCG is present and rising.",
+     "It is working as it should at this level.",
+     "Right: the level is about 14 on day 11 and passes 25 between days 12 and 14.",
+     "Nothing points to that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-3",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does hCG do for the embryo?",
+   "stimulus": "pregnancy-birth-control-s1",
+   "options": [
+    "It keeps the corpus luteum alive",
+    "It feeds the embryo with sugar",
+    "It sets off ovulation of a second egg",
+    "It starts the contractions of birth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "hCG acts on the same receptor as LH. It says: “I am here, keep the lining.”",
+    "options": [
+     "Right: so progesterone stays high, and the lining is not shed.",
+     "It is a signal, not a food.",
+     "High progesterone prevents that.",
+     "Those come nine months later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-4",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 1,500 women who use the pill for a year, about how many become pregnant with typical use?",
+   "stimulus": "pregnancy-birth-control-s2",
+   "why": {
+    "correct": "$1{,}500 \\times 0.07 = 105$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        100
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        13
+       ]
+      },
+      "why": "That is the rate for the condom. The pill has 7 per 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-5",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Assume that the risk with the condom stays at 13% each year. What is the chance of at least one pregnancy within 4 years?",
+   "stimulus": "pregnancy-birth-control-s2",
+   "why": {
+    "correct": "No pregnancy in 4 years: $0.87^4 = 0.573$. At least one: $1 - 0.573 = 0.43$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.13,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.52,
+      "why": "Do not add the yearly risks. Multiply the chances of no pregnancy and subtract from 1."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.87,
+        4
+       ]
+      },
+      "why": "That is the chance of no pregnancy at all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-6",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three methods with the lowest numbers have in common?",
+   "stimulus": "pregnancy-birth-control-s2",
+   "options": [
+    "They contain hormones",
+    "They block sperm at the cervix",
+    "They are used by men",
+    "They work without daily action"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Much of the gap between methods is about people, not chemistry.",
+    "options": [
+     "A copper IUD and a vasectomy have none.",
+     "None of the three works there.",
+     "The vasectomy is the one that men have.",
+     "Right: nothing can be forgotten. The pill works very well too when no pill is missed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-7",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple relies on the pill. They also want to lower the risk of HIV and other infections. What fits best?",
+   "stimulus": "pregnancy-birth-control-s2",
+   "options": [
+    "Taking two pills a day in place of one pill",
+    "Using condoms as well",
+    "Changing from the pill to a copper IUD instead",
+    "Having a vasectomy in addition to the pill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions, two answers: pregnancy and infection are separate risks.",
+    "options": [
+     "More hormone does not stop a virus or a bacterium.",
+     "Right: condoms lower the risk of many sexually transmitted infections.",
+     "An IUD does not protect against infections.",
+     "It keeps sperm out of semen, but viruses can still be in it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-8",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast did the cervix open from hour 4 to hour 9, on average, in cm per hour?",
+   "stimulus": "pregnancy-birth-control-s3",
+   "why": {
+    "correct": "$\\frac{10 - 4}{9 - 4} = 1.2$ cm per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/h",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        9
+       ]
+      },
+      "why": "Use the changes: from 4 to 10 cm, in 5 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-9",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of control do the rising numbers show?",
+   "stimulus": "pregnancy-birth-control-s3",
+   "options": [
+    "Negative feedback, since each rise is countered",
+    "Positive feedback, since each rise causes more",
+    "No feedback, since the clock sets the times",
+    "Negative feedback, since the cervix gets wider"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such a loop needs an end from outside.",
+    "options": [
+     "Nothing is brought back to a set point here.",
+     "Right: the baby’s head presses on the cervix, nerves report it, more oxytocin is released, and contractions grow.",
+     "The values push one another up.",
+     "That is a result of the contractions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-10",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What ends the loop?",
+   "stimulus": "pregnancy-birth-control-s3",
+   "options": [
+    "Oxytocin is used up by the baby",
+    "The cervix closes against the pressure",
+    "The baby is born, and the pressure is gone",
+    "Progesterone rises again to its old level"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Birth, blood clotting and the LH surge share this pattern: a run toward an end point.",
+    "options": [
+     "The level drops because the signal stops.",
+     "It stays open until after the birth.",
+     "Right: without the pressure the nerves fall silent, and oxytocin drops.",
+     "Progesterone falls after the placenta has left."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-11",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the exchange of oxygen between mother and fetus take place?",
+   "options": [
+    "In the placenta",
+    "In the lungs of the fetus",
+    "In the uterine tube",
+    "In the cervix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The placenta does the work of lungs, gut and kidneys for the fetus.",
+    "options": [
+     "Right: gases pass across thin cell layers from one blood to the other.",
+     "They are filled with fluid until birth.",
+     "The embryo leaves the tube within days.",
+     "That is the way out of the uterus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-12",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of the placenta? Select all that apply.",
+   "options": [
+    "The blood of mother and fetus mixes there",
+    "It makes hormones, such as progesterone",
+    "Alcohol passes through it",
+    "It is made by the mother alone"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Close enough for exchange, but still two bodies.",
+    "options": [
+     "Not right: thin cell layers keep them apart.",
+     "Right: from about the third month it makes enough to replace the corpus luteum.",
+     "Right: so do many drugs and some viruses.",
+     "Not right: much of it grows from the outer cells of the embryo."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-13",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each method with the step it blocks.",
+   "why": {
+    "correct": "Ask which step of the chain is missing."
+   },
+   "specific": {
+    "frame": "A pill with an estrogen and a progesterone-like hormone stops ___. A vasectomy keeps ___. A condom keeps ___.",
+    "slots": {
+     "a": {
+      "label": "Pill",
+      "options": [
+       "ovulation",
+       "implantation alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The main effect comes earlier: no LH surge, no ovulation."
+      }
+     },
+     "b": {
+      "label": "Vasectomy",
+      "options": [
+       "sperm out of the semen",
+       "the testes from making testosterone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hormone travels in blood, not in the vas deferens."
+      }
+     },
+     "c": {
+      "label": "Condom",
+      "options": [
+       "semen out of the vagina",
+       "eggs in the ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It acts as a barrier outside the body’s hormone system."
+      }
+     }
+    },
+    "model": "The pill stops ovulation, a vasectomy keeps sperm out of the semen, and a condom keeps semen out of the vagina."
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-14",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At week 5 of a pregnancy a drug blocks the receptors for progesterone. What happens to the lining of the uterus?",
+   "options": [
+    "It grows thicker without a limit",
+    "It turns into a placenta by itself",
+    "It stays as it is, thanks to hCG",
+    "It breaks down and is shed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal counts when it is received.",
+    "options": [
+     "Growth depends on estrogen, and upkeep on progesterone.",
+     "The embryo’s cells are needed for that.",
+     "hCG raises progesterone, but the receptors are blocked.",
+     "Right: to the lining, a blocked receptor looks like no progesterone at all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-15",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman’s uterine tubes are blocked, but her ovaries and uterus work. How can in vitro fertilization help?",
+   "options": [
+    "Egg and sperm meet in a dish instead of a tube",
+    "The tubes are opened by the hormones that are given",
+    "The embryo grows in the dish for nine months",
+    "Sperm are placed in the uterus to swim to the ovary"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first child conceived this way was born in England in 1978.",
+    "options": [
+     "Right: an embryo is then placed directly in the uterus.",
+     "The method goes around the tubes.",
+     "It is moved to the uterus after about three to five days.",
+     "That still needs open tubes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-16",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these vessels carries the blood with the most oxygen?",
+   "options": [
+    "An umbilical artery",
+    "A vein that drains the uterus",
+    "The pulmonary artery of the mother",
+    "The umbilical vein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Arteries lead away from a heart and veins lead back. The oxygen depends on where the blood has been.",
+    "options": [
+     "It brings blood from the fetus, which has used up oxygen.",
+     "That blood has given oxygen to the placenta.",
+     "It carries blood to her lungs to pick up oxygen.",
+     "Right: it comes straight from the placenta, where oxygen is taken in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pregnancy-birth-control-17",
+   "unit": "reproduction-development",
+   "topic": "pregnancy-birth-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A doctor says: “You are in week 10 of the pregnancy, exactly 10 weeks after your last period began.” Fertilization took place 14 days after that day. How many days old is the embryo?",
+   "why": {
+    "correct": "$10 \\times 7 = 70$ days since the last period began, minus 14: 56 days, or 8 weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        7
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That counts from the last period. Fertilization came 14 days later."
+     }
+    ]
+   }
+  }
+ ]
+}
