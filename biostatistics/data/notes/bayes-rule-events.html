@@ -1,0 +1,57 @@
+<p>You stand in a wood with an app that knows bird calls. It flags 95% of the calls of a rare warbler, and just 4% of the calls of other birds. Now it flags one. Did you hear the warbler? Most people say, "almost surely." In this wood, where 2% of the calls are of that warbler, the answer is about one in three.</p>
+
+<h2>Count it out</h2>
+<p>Take 1,000 recordings. 20 are of the rare warbler, and the app flags 19 of them. 980 are of other birds, and it flags 4% of those, which is 39. So there are 58 flagged recordings, and 19 of them are the warbler: $\frac{19}{58} = 0.33$.</p>
+<figure id="fig-dots" data-fig="warbler-app-dots"><figcaption>The gray crowd is so large that a small share of it outnumbers the warblers.</figcaption></figure>
+<p>Whole counts like these are called <b>natural frequencies</b>. They carry the same information as the probabilities, and people make far fewer errors with them.</p>
+
+<h2>Bayes' theorem</h2>
+<p>What you knew was P(flag | rare). What you wanted was P(rare | flag). <b>Bayes' theorem</b> turns the condition around:</p>
+<p>$$P(\text{A} \mid \text{B}) = \frac{P(\text{A}) \times P(\text{B} \mid \text{A})}{P(\text{B})}$$</p>
+<p>The top is one path of a probability tree: A and then B. The bottom is the sum of all paths that end in B. So the rule contains nothing new. It says: of all the ways to get this evidence, what share runs through A? If there are just two possibilities, A and not A, the bottom is written out like this:</p>
+<p>$$P(\text{B}) = P(\text{A}) \times P(\text{B} \mid \text{A}) + P(\text{not A}) \times P(\text{B} \mid \text{not A})$$</p>
+<div class="worked">
+<p><b>Worked problem: the formula and the count.</b> 5% of the apples in a store room have a rotten core. A sniffing sensor beeps for 80% of those and for 10% of the sound ones. It beeps. What is the chance of a rotten core?</p>
+<p><b>1. Top:</b> $0.05 \times 0.80 = 0.040$.</p>
+<p><b>2. Other path:</b> $0.95 \times 0.10 = 0.095$.</p>
+<p><b>3. Divide:</b> $\frac{0.040}{0.040 + 0.095} = \frac{0.040}{0.135} = 0.30$.</p>
+<p><b>4. Check with 1,000 apples:</b> 50 are rotten and 40 of them beep. 950 are sound and 95 of them beep. $\frac{40}{135} = 0.30$.</p>
+<p><b>5. And if it stays silent?</b> 10 rotten and 855 sound apples are silent: $\frac{10}{865} = 0.012$. Silence is good news, more so than a beep is bad news.</p>
+</div>
+
+<h2>Before and after</h2>
+<p>The <b>prior probability</b> is how likely something is before the evidence. The <b>posterior probability</b> is how likely it is after. For the apples, the beep moved it from 0.05 to 0.30. That is a big step, and it is still well below one half.</p>
+<p>The next piece of evidence starts where the last one ended. The posterior of today is the prior of tomorrow.</p>
+<figure id="fig-rivers" data-fig="trout-river-update"><figcaption>A trout from a bay with fish of three rivers. The marker is common in the Ash and rare in the others.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three possible sources.</b> A pollen grain on a coat comes from pine (0.5 of the grains in the air), birch (0.4) or yew (0.1). A quick stain turns 10% of pine, 20% of birch and 90% of yew grains blue. This grain turns blue. Where is it from?</p>
+<p><b>1. Paths:</b> pine $0.5 \times 0.1 = 0.05$, birch $0.4 \times 0.2 = 0.08$, yew $0.1 \times 0.9 = 0.09$.</p>
+<p><b>2. Sum:</b> 0.22 of all grains turn blue.</p>
+<p><b>3. Divide each:</b> pine 0.23, birch 0.36, yew 0.41.</p>
+<p><b>4. Check:</b> they add to 1. Yew went from last to first, and still more likely than not the grain is <i>not</i> yew.</p>
+</div>
+
+<h2>The base rate</h2>
+<p>How common a thing is to begin with is its <b>base rate</b>. It is the prior for a case about which you know nothing else. Leaving it out is one of the most common errors in reasoning, among experts too.</p>
+<table class="compare">
+<thead><tr><th>Share of diseased oaks in the wood</th><th>Diseased, given a positive test</th></tr></thead>
+<tbody>
+<tr><th>1 in 100</th><td>0.15</td></tr>
+<tr><th>10 in 100</th><td>0.67</td></tr>
+<tr><th>50 in 100</th><td>0.95</td></tr>
+</tbody>
+</table>
+<p>The test is the same in all three rows: positive in 90% of diseased and 5% of healthy trees. The next chapter applies this to medical tests, where it matters a great deal.</p>
+<p>The same error turns up in court. If a DNA profile fits 1 person in 10,000, then P(fit | innocent) is 1 in 10,000. That is not P(innocent | fit). In a city of 500,000, about 50 people fit by chance. The profile alone does not tell you which of them was there.</p>
+
+<h2>How strong is the evidence?</h2>
+<p>Compare how likely the evidence is if A is true with how likely it is if A is false. For the bird app that is 0.95 against 0.04, so a flag is strong evidence. If the two numbers are equal, the evidence is worth nothing, however impressive it sounds. "Nine in ten sick trees have green leaves" says little when nine in ten healthy trees do as well.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking P(evidence | cause) for the answer.</b> Say the group: "among all flagged calls", not "among all warblers".</li>
+<li><b>Leaving the false alarms out of the bottom.</b> The bottom is everything that shows the evidence.</li>
+<li><b>Using a base rate from another place.</b> The share in this wood counts, not the share in the country.</li>
+<li><b>Stopping at "unlikely, so forget it".</b> From 0.02 to 0.33 is a good reason to listen again.</li>
+<li><b>Multiplying linked evidence.</b> Two apps built from the same recordings make the same mistakes. Their second opinion is not a new one.</li>
+</ul>

@@ -1,0 +1,814 @@
+{
+ "stimuli": {
+  "bayes-rule-events-s1": {
+   "kind": "quantitative",
+   "title": "An app that knows bird calls",
+   "text": "An app listens to bird calls and flags those of a rare warbler. In one wood, 2% of all recordings are of the rare warbler. The app flags 95% of its calls. It also flags 4% of the calls of other birds by mistake. Imagine 10,000 recordings.",
+   "invented": true,
+   "table": {
+    "caption": "10,000 imagined recordings (invented data for practice)",
+    "cols": [
+     "Recording",
+     "Number",
+     "Flagged as rare"
+    ],
+    "rows": [
+     [
+      "Rare warbler",
+      "200",
+      "190"
+     ],
+     [
+      "Other birds",
+      "9,800",
+      "?"
+     ]
+    ]
+   }
+  },
+  "bayes-rule-events-s2": {
+   "kind": "quantitative",
+   "title": "Which river is the trout from?",
+   "text": "Trout from three rivers mix in one bay. A gene marker is common in one river and rare in the others. A trout is caught in the bay, and it has the marker.",
+   "invented": true,
+   "table": {
+    "caption": "Three rivers and one marker (invented data for practice)",
+    "cols": [
+     "River",
+     "Share of the trout in the bay",
+     "Has the marker, given the river"
+    ],
+    "rows": [
+     [
+      "Ash",
+      "0.20",
+      "0.60"
+     ],
+     [
+      "Birch",
+      "0.30",
+      "0.20"
+     ],
+     [
+      "Cedar",
+      "0.50",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "bayes-rule-events-s3": {
+   "kind": "quantitative",
+   "title": "One test, three woods",
+   "text": "A quick test for a root disease of oaks is positive in 90% of diseased trees and in 5% of healthy ones. A ranger uses it in three woods.",
+   "invented": true,
+   "table": {
+    "caption": "The same test in three places (invented data for practice)",
+    "cols": [
+     "Wood",
+     "Share of oaks with the disease",
+     "Diseased, given a positive test"
+    ],
+    "rows": [
+     [
+      "North",
+      "0.01",
+      "?"
+     ],
+     [
+      "Middle",
+      "0.10",
+      "0.67"
+     ],
+     [
+      "South",
+      "0.50",
+      "0.95"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-bayes-rule-events-1",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Bayes' theorem let you do?",
+   "options": [
+    "Find the probability that two unlinked events both happen",
+    "Find the probability of an event from many repeated trials",
+    "Get P(cause | evidence) from P(evidence | cause)",
+    "Show that the evidence was produced by the cause"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You often know how a cause produces evidence. You want to go back from the evidence to the cause.",
+    "options": [
+     "That is the multiplication rule for independent events.",
+     "That is a relative frequency used as an estimate.",
+     "Right: it turns the condition around, with the help of the base rate.",
+     "It gives a probability, and not a proof."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-2",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many recordings of other birds are flagged by mistake?",
+   "stimulus": "bayes-rule-events-s1",
+   "why": {
+    "correct": "4% of 9,800 is 392. That is more than the 190 correct flags, since other birds are so much more common."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.04,
+      9800
+     ]
+    },
+    "prob": false,
+    "unit": "recordings",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.04,
+        10000
+       ]
+      },
+      "why": "The 4% applies to the other birds, and there are 9,800 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-3",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The app flags a recording. What is the probability that it is the rare warbler? Write the setup, then give the number.",
+   "stimulus": "bayes-rule-events-s1",
+   "why": {
+    "correct": "Of $190 + 392 = 582$ flagged recordings, 190 are the rare warbler: $\\frac{190}{582} = 0.326$. With probabilities: $\\frac{0.02 \\times 0.95}{0.02 \\times 0.95 + 0.98 \\times 0.04} = 0.326$."
+   },
+   "setup": {
+    "answer": "190 / (190 + 392)",
+    "mistakes": [
+     {
+      "expr": "190 / 200 * 1",
+      "why": "That is the share of rare warblers that get flagged. You want the share of flagged calls that are rare warblers."
+     },
+     {
+      "expr": "190 / (190 + 392 + 9418)",
+      "why": "You divided by all 10,000. You know that this one was flagged."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       190,
+       {
+        "fn": "add",
+        "args": [
+         190,
+         392
+        ]
+       }
+      ]
+     },
+     "prob": true,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-4",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The app does not flag a recording. What is the probability that it is the rare warbler after all?",
+   "stimulus": "bayes-rule-events-s1",
+   "why": {
+    "correct": "10 rare warblers are missed, and $9800 - 392 = 9408$ other birds are rightly not flagged. $\\frac{10}{9418} = 0.0011$, about 1 in 940."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        10,
+        9408
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        200
+       ]
+      },
+      "why": "That is the share of rare warblers that the app misses. Here the known part is \"not flagged\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-5",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same app is used in a marsh where 20% of the recordings are of this warbler. What happens to the 0.326?",
+   "stimulus": "bayes-rule-events-s1",
+   "options": [
+    "It stays, because the app is the same",
+    "It rises to about 0.86",
+    "It falls, because more calls get flagged",
+    "It becomes 0.95, the hit rate of the app"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same evidence means more where the thing is common. That is why bird guides show maps.",
+    "options": [
+     "The app is the same, but the mix of birds is not.",
+     "Right: $\\frac{0.20 \\times 0.95}{0.20 \\times 0.95 + 0.80 \\times 0.04} = \\frac{0.19}{0.222} = 0.856$.",
+     "More flags, but now most of them are right.",
+     "That is P(flag | rare warbler). It does not depend on the place."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-6",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of all the trout in the bay has the marker?",
+   "stimulus": "bayes-rule-events-s2",
+   "why": {
+    "correct": "Add the three paths: $0.12 + 0.06 + 0.05 = 0.23$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.6
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          0.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         0.6,
+         0.2,
+         0.1
+        ]
+       ]
+      },
+      "why": "That is the plain mean. Weight each river by its share of the trout."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-7",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that this trout comes from the Ash?",
+   "stimulus": "bayes-rule-events-s2",
+   "why": {
+    "correct": "$\\frac{0.20 \\times 0.60}{0.23} = \\frac{0.12}{0.23} = 0.522$. Before the marker was known it was 0.20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.23
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is P(marker | Ash). You want P(Ash | marker)."
+     },
+     {
+      "value": 0.12,
+      "why": "That is the share of all trout that are from the Ash and have the marker. Divide by all with the marker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-8",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second marker, independent of the first within each river, happens to have the same three figures. This trout has it as well. What is the probability now that it comes from the Ash?",
+   "stimulus": "bayes-rule-events-s2",
+   "why": {
+    "correct": "Both markers: Ash $0.20 \\times 0.6^2 = 0.072$, Birch $0.30 \\times 0.2^2 = 0.012$, Cedar $0.50 \\times 0.1^2 = 0.005$. So $\\frac{0.072}{0.089} = 0.809$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        {
+         "fn": "pow",
+         "args": [
+          0.6,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          {
+           "fn": "pow",
+           "args": [
+            0.6,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            {
+             "fn": "pow",
+             "args": [
+              0.2,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            {
+             "fn": "pow",
+             "args": [
+              0.1,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        0.23
+       ]
+      },
+      "why": "That is the figure after one marker. Bring in the second."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.12,
+          0.23
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Two pieces of evidence do not multiply like that. Go back to the three rivers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-9",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In this story, which number is the prior probability of the Ash, and which is the posterior probability after one marker?",
+   "stimulus": "bayes-rule-events-s2",
+   "options": [
+    "Prior 0.20, posterior 0.52",
+    "Prior 0.60, posterior 0.52",
+    "Prior 0.20, posterior 0.60",
+    "Prior 0.52, posterior 0.20"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After the second marker, 0.52 takes the part of the prior, and the new posterior is 0.81.",
+    "options": [
+     "Right: before and after the news about the marker.",
+     "0.60 is the chance of the marker, given the Ash.",
+     "0.60 was known beforehand and does not answer the question about this fish.",
+     "You have before and after the wrong way around."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-10",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing figure for the North wood?",
+   "stimulus": "bayes-rule-events-s3",
+   "why": {
+    "correct": "$\\frac{0.01 \\times 0.90}{0.01 \\times 0.90 + 0.99 \\times 0.05} = \\frac{0.009}{0.0585} = 0.154$. In 1,000 oaks: 9 true alarms and about 50 false ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.01,
+        0.9
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.01,
+          0.9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.99,
+          0.05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is P(positive | diseased). It is the same in all three woods."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.01,
+          0.9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.99,
+          0.05
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the false alarms alone. Divide by all the positives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-11",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a positive test mean so little in the North wood?",
+   "stimulus": "bayes-rule-events-s3",
+   "options": [
+    "The test works less well on trees in the north",
+    "Too few trees were tested in the North wood",
+    "The disease is milder in the North wood",
+    "Healthy oaks far outnumber diseased ones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When something is rare, most alarms are false, even with a good test.",
+    "options": [
+     "It is positive in 90% and 5% of the trees there too.",
+     "The figures are probabilities. The number of trees does not enter.",
+     "Nothing is said about how severe it is.",
+     "Right: 5% of 99 parts is more than 90% of one part."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-12",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In the North wood, what would raise the figure of 0.154 the most?",
+   "stimulus": "bayes-rule-events-s3",
+   "options": [
+    "A test that finds 100% of the diseased trees",
+    "Testing twice as many trees in the wood",
+    "A test that is positive in 0.5% of healthy trees",
+    "Testing in spring and not in the fall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a rare condition, the false alarm rate decides what a positive test is worth.",
+    "options": [
+     "That gives 0.010/0.0595 = 0.168. The false alarms remain.",
+     "Both kinds of alarm would double.",
+     "Right: 0.009/(0.009 + 0.00495) = 0.645.",
+     "Nothing suggests that the figures would change."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-13",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A partial DNA profile from a crime scene fits 1 person in 10,000. The city has 500,000 people. How many of them would you expect to fit by chance?",
+   "why": {
+    "correct": "$\\frac{500000}{10000} = 50$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500000,
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One in 10,000 is not one in the city. Divide 500,000 by 10,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-14",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A man fits that profile. There is no other evidence. A lawyer says, \"The chance that he is innocent is 1 in 10,000.\" What is wrong?",
+   "options": [
+    "The profile was measured with some error",
+    "1 in 10,000 is P(fit | innocent), not P(innocent | fit)",
+    "The city has more than 10,000 people who fit",
+    "The chance that he is innocent is 1 in 500,000"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This swap has misled juries. With other evidence pointing at him, the same profile would weigh a great deal.",
+    "options": [
+     "That may be, but the claim would be wrong even with a perfect profile.",
+     "Right: about 50 people in the city fit, and he is one of them.",
+     "About 50 fit.",
+     "That would make the case against him even stronger, which is wrong as well."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-15",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about updating with evidence are right? Select all that apply.",
+   "options": [
+    "Evidence that is equally likely either way changes nothing",
+    "A posterior probability is the same for everyone who sees the evidence",
+    "Yesterday's posterior can serve as today's prior",
+    "Strong evidence makes the prior irrelevant"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "What counts is how much more likely the evidence is if A is true than if it is not.",
+    "options": [
+     "Right: if P(E | A) = P(E | not A), the posterior equals the prior.",
+     "Not right: people who start from different priors end at different posteriors.",
+     "Right: evidence can be added one piece at a time.",
+     "Not right: strong evidence for something very rare can still leave it unlikely."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-16",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bird guide says, \"Before you name a rare bird, look at the map of where it lives.\" Which part of the calculation is the map?",
+   "options": [
+    "P(evidence | cause)",
+    "The base rate",
+    "The posterior probability",
+    "The false alarm rate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A perfect look at the feathers still has to be weighed against how rare the bird is in this place.",
+    "options": [
+     "That is how well the bird fits the description. It does not depend on the map.",
+     "Right: the map tells you how common the bird is here, before you look at the feathers.",
+     "That comes out at the end, once map and feathers are put together.",
+     "That is how often other birds look like this one."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayes-rule-events-17",
+   "unit": "probability-rules",
+   "topic": "bayes-rule-events",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "8% of the frogs in a region belong to a toxic species. 75% of toxic frogs and 10% of the others have a yellow belly. Complete the statement for 1,000 frogs.",
+   "why": {
+    "correct": "60/(60 + 92) = 0.39. The belly raises the probability from 0.08 to 0.39."
+   },
+   "specific": {
+    "frame": "There are 80 toxic frogs, and ___ of them have a yellow belly. So do ___ of the others. A frog with a yellow belly is toxic with probability ___.",
+    "slots": {
+     "a": {
+      "label": "Toxic and yellow",
+      "options": [
+       "60",
+       "75",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "75% of 80 is 60.",
+       "2": "That is 10% of 80. The toxic frogs have a yellow belly in 75% of cases."
+      }
+     },
+     "b": {
+      "label": "Not toxic and yellow",
+      "options": [
+       "92",
+       "100",
+       "10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 10% of all 1,000. Take 10% of the 920 others.",
+       "2": "That is a percentage. Apply it to 920 frogs."
+      }
+     },
+     "c": {
+      "label": "Toxic, given yellow",
+      "options": [
+       "0.39",
+       "0.75",
+       "0.06"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is yellow, given toxic.",
+       "2": "That is 60 of all 1,000 frogs. Divide by the 152 with a yellow belly."
+      }
+     }
+    },
+    "model": "There are 80 toxic frogs, and 60 of them have a yellow belly. So do 92 of the others. A frog with a yellow belly is toxic with probability 0.39."
+   }
+  }
+ ]
+}
