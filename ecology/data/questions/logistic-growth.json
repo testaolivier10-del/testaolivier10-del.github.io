@@ -1,0 +1,757 @@
+{
+ "stimuli": {
+  "logistic-growth-s1": {
+   "kind": "quantitative",
+   "title": "Limpets on a sea wall",
+   "text": "A new sea wall is colonized by limpets. A model with <i>r</i> = 0.60 per year and <i>K</i> = 900 limpets fits the counts well. Four moments are listed.",
+   "invented": true,
+   "table": {
+    "caption": "Limpet numbers (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Limpets on the wall, <i>N</i>"
+    ],
+    "rows": [
+     [
+      "Early",
+      "90"
+     ],
+     [
+      "Middle",
+      "450"
+     ],
+     [
+      "Late",
+      "810"
+     ],
+     [
+      "After a storm moved others in",
+      "1,080"
+     ]
+    ]
+   }
+  },
+  "logistic-growth-s2": {
+   "kind": "quantitative",
+   "title": "Snails in ditches",
+   "text": "Ecologists put different numbers of a pond snail in similar ditch sections with netted ends. After a month they work out the growth per snail.",
+   "invented": true,
+   "table": {
+    "caption": "Growth per snail (invented data for practice)",
+    "cols": [
+     "Snails per section, <i>N</i>",
+     "Growth per snail per month, (<i>dN/dt</i>)/<i>N</i>"
+    ],
+    "rows": [
+     [
+      "50",
+      "0.36"
+     ],
+     [
+      "100",
+      "0.32"
+     ],
+     [
+      "200",
+      "0.24"
+     ],
+     [
+      "400",
+      "0.08"
+     ]
+    ]
+   }
+  },
+  "logistic-growth-s3": {
+   "kind": "quantitative",
+   "title": "Beavers return to a valley",
+   "text": "Beavers are released in a valley. A model with <i>r</i> = 0.30 per year and <i>K</i> = 160 gives the numbers in the table.",
+   "invented": true,
+   "table": {
+    "caption": "Two forecasts (invented data for practice)",
+    "cols": [
+     "Year",
+     "Beavers (logistic model)",
+     "Beavers if growth were exponential"
+    ],
+    "rows": [
+     [
+      "0",
+      "10",
+      "10"
+     ],
+     [
+      "5",
+      "37",
+      "45"
+     ],
+     [
+      "10",
+      "92",
+      "201"
+     ],
+     [
+      "15",
+      "137",
+      "900"
+     ],
+     [
+      "20",
+      "154",
+      "4,034"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-logistic-growth-1",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the carrying capacity <i>K</i> of a habitat for a species?",
+   "options": [
+    "The largest number ever counted there in a single year",
+    "The number the habitat can support over a long time",
+    "The number at which the population grows fastest",
+    "The number of young the habitat produces each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i> belongs to a species in a place. It changes when food, space or weather changes.",
+    "options": [
+     "A population can pass <i>K</i> for a while and then fall back.",
+     "Right: at <i>K</i>, births and deaths balance.",
+     "In the logistic model that is <i>K</i>/2.",
+     "<i>K</i> counts the individuals living there, not births."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-2",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the growth rate <i>dN/dt</i> at the early moment, in limpets per year. Then give the number.",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right) = 0.60 \\times 90 \\times (1 - 0.10) = 54 \\times 0.90 = 48.6$ limpets per year."
+   },
+   "setup": {
+    "answer": "0.60*90*(1-90/900)",
+    "mistakes": [
+     {
+      "expr": "0.60*90",
+      "why": "That is exponential growth. Multiply by the share of <i>K</i> still unused, 0.90."
+     },
+     {
+      "expr": "0.60*(1-90/900)",
+      "why": "That is the growth per limpet. Multiply by <i>N</i> = 90."
+     },
+     {
+      "expr": "0.60*90*(90/900)",
+      "why": "You used the share of <i>K</i> that is filled. The brake is the share still free."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "logisticRate",
+      "args": [
+       0.6,
+       90,
+       900
+      ]
+     },
+     "prob": false,
+     "unit": "limpets/year",
+     "askUnit": false,
+     "tol": 0.6
+    },
+    "units": [
+     "limpets",
+     "year"
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-3",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>dN/dt</i> at the middle moment, in limpets per year?",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$0.60 \\times 450 \\times (1 - 0.5) = 270 \\times 0.5 = 135$ limpets per year. This is <i>K</i>/2, where growth is fastest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logisticRate",
+     "args": [
+      0.6,
+      450,
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "limpets/year",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "Multiply by (1 − 450/900) = 0.5 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-4",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>dN/dt</i> is the same at the late moment as at the early one. Why?",
+   "stimulus": "logistic-growth-s1",
+   "options": [
+    "Each limpet adds the same amount at both moments",
+    "The wall has the same free space at both moments",
+    "The births on the wall have stopped at both of these moments",
+    "Nine times as many limpets each add a ninth as much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growth is a product: how many there are times what each one adds.",
+    "options": [
+     "Each adds 0.54 a year early and 0.06 a year late.",
+     "90% is free early and 10% is free late.",
+     "Then growth would not be above 0.",
+     "Right: 90 × 0.54 and 810 × 0.06 are both 48.6."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-5",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>dN/dt</i> just after the storm, in limpets per year? Include the sign.",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$0.60 \\times 1080 \\times (1 - 1.2) = 648 \\times (-0.2) = -130$ limpets per year. Above <i>K</i> the number falls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logisticRate",
+     "args": [
+      0.6,
+      1080,
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "limpets/year",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 129.6,
+      "why": "The size is right. 1 − 1080/900 is negative, so the population shrinks."
+     },
+     {
+      "value": 648,
+      "why": "Multiply by (1 − 1080/900) = −0.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-6",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The points lie on a straight line. By how much does the growth per snail fall for each snail added?",
+   "stimulus": "logistic-growth-s2",
+   "why": {
+    "correct": "The slope is $\\frac{0.08 - 0.36}{400 - 50} = \\frac{-0.28}{350} = -0.0008$. Each added snail takes 0.0008 off the monthly rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.36,
+        0.08
+       ]
+      },
+      350
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.28,
+        400
+       ]
+      },
+      "why": "Divide by the change in <i>N</i>, 400 − 50 = 350."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        350,
+        0.28
+       ]
+      },
+      "why": "That is upside down. Divide the change in rate by the change in <i>N</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-7",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is <i>r</i>, the growth per snail when the ditch is almost empty, per month?",
+   "stimulus": "logistic-growth-s2",
+   "why": {
+    "correct": "Follow the line back to <i>N</i> = 0: $0.36 + 50 \\times 0.0008 = 0.40$ per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.36,
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        0.0008
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "per month",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "That is the rate with 50 snails already there. Go back to <i>N</i> = 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-8",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is <i>K</i> for one section, in snails?",
+   "stimulus": "logistic-growth-s2",
+   "why": {
+    "correct": "The line reaches 0 when $0.40 - 0.0008N = 0$, so $N = \\frac{0.40}{0.0008} = 500$ snails."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.4,
+      0.0008
+     ]
+    },
+    "prob": false,
+    "unit": "snails",
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "Each snail still adds 0.08 at 400. <i>K</i> is where the growth per snail is 0."
+     },
+     {
+      "value": 250,
+      "why": "That is <i>K</i>/2, where the whole population grows fastest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-9",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the team use separate sections and not follow one section as it filled up?",
+   "stimulus": "logistic-growth-s2",
+   "options": [
+    "Other things, such as temperature, also change as time passes",
+    "The logistic model does not apply to a population that is growing",
+    "One section would hold too few snails to be counted",
+    "The snails in separate sections breed faster than in one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To see the effect of numbers alone, change the numbers and hold the season the same.",
+    "options": [
+     "Right: started at the same time, the sections differ in <i>N</i> and little else.",
+     "It is a model of a growing population.",
+     "Up to 500 snails is plenty.",
+     "The sections do not change the biology of the snail."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-10",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use $N_t = \\frac{K}{1 + (K/N_0 - 1)e^{-rt}}$ to find the number in year 8. Give the nearest whole number.",
+   "stimulus": "logistic-growth-s3",
+   "why": {
+    "correct": "$\\frac{K}{N_0} - 1 = 15$ and $e^{-2.4} = 0.0907$. So $N = \\frac{160}{1 + 15 \\times 0.0907} = \\frac{160}{2.36} = 68$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logistic",
+     "args": [
+      10,
+      0.3,
+      160,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "beavers",
+    "askUnit": false,
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "expGrow",
+       "args": [
+        10,
+        0.3,
+        8
+       ]
+      },
+      "why": "That is the exponential forecast. It has no <i>K</i> in it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            16,
+            {
+             "fn": "exp",
+             "args": [
+              -2.4
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You used <i>K</i>/<i>N</i><sub>0</sub> = 16. Subtract 1 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-11",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which stretch does the logistic population add the most beavers?",
+   "stimulus": "logistic-growth-s3",
+   "options": [
+    "Years 0 to 5",
+    "Years 15 to 20",
+    "Years 5 to 10",
+    "Years 10 to 15"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The steepest part of an S-shaped curve is around <i>K</i>/2.",
+    "options": [
+     "It adds 27.",
+     "It adds 17.",
+     "Right: it adds 55 and passes 80, which is half of <i>K</i>.",
+     "It adds 45."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-12",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In year 20 a flood removes half of the willows that the beavers eat. What does the model predict?",
+   "stimulus": "logistic-growth-s3",
+   "options": [
+    "<i>r</i> doubles, so the beavers recover their number in a few years",
+    "<i>K</i> falls, the number is now above it, and the population shrinks",
+    "Nothing changes, because the beavers have already reached <i>K</i>",
+    "Exponential growth starts again, because space has been cleared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i> is not a fixed trait of a species. It follows the resources.",
+    "options": [
+     "Less food does not raise the growth of each beaver.",
+     "Right: with <i>K</i> near 80 and 154 beavers, <i>dN/dt</i> is negative.",
+     "<i>K</i> rests on the resources. Take some away and it moves.",
+     "There is less to live on, so growth per beaver falls."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-13",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the logistic equation.",
+   "why": {
+    "correct": "Read the bracket as the share of the habitat that is still free."
+   },
+   "specific": {
+    "frame": "When <i>N</i> is tiny, the term (1 − <i>N/K</i>) is close to ___, so growth is almost ___. When <i>N</i> equals <i>K</i>, the term is ___ and growth stops.",
+    "slots": {
+     "a": {
+      "label": "Term when N is tiny",
+      "options": [
+       "1",
+       "0",
+       "<i>K</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is its value at <i>K</i>.",
+       "2": "<i>N/K</i> is near 0, so the term is near 1 − 0."
+      }
+     },
+     "b": {
+      "label": "Kind of growth",
+      "options": [
+       "exponential",
+       "zero",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With the term near 1, <i>dN/dt</i> is almost <i>rN</i>.",
+       "2": "That happens above <i>K</i>."
+      }
+     },
+     "c": {
+      "label": "Term at K",
+      "options": [
+       "0",
+       "1",
+       "−1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is its value for an empty habitat.",
+       "2": "That would need <i>N</i> to be twice <i>K</i>."
+      }
+     }
+    },
+    "model": "When N is tiny, the term is close to 1, so growth is almost exponential. When N equals K, the term is 0 and growth stops."
+   }
+  },
+  {
+   "id": "eco-logistic-growth-14",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which assumptions does the simple logistic model make? Select all that apply.",
+   "options": [
+    "Each added individual lowers the per capita rate by the same amount",
+    "Births and deaths happen in one season of the year",
+    "Older animals have more young than younger ones",
+    "Crowding acts at once, with no delay"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Real populations bend these rules, which is why real curves are rarely such a neat S.",
+    "options": [
+     "Right: the per capita rate falls in a straight line.",
+     "Not assumed: growth is smooth, with births and deaths at any time.",
+     "Not assumed: all individuals are treated alike.",
+     "Right: the rate depends on <i>N</i> at that very moment."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-15",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Growth per head is plotted against <i>N</i> for two bird species on one island. Both lines start at 0.5 per year. Line X reaches 0 at 100 birds, line Y at 300. What differs?",
+   "options": [
+    "X has the higher <i>r</i>",
+    "Y has the higher <i>r</i>",
+    "Y has the higher <i>K</i>",
+    "Y gains nothing as it grows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On this graph the start of the line is <i>r</i> and the end is <i>K</i>.",
+    "options": [
+     "Both lines start at the same height, which is <i>r</i>.",
+     "Both lines start at the same height, which is <i>r</i>.",
+     "Right: <i>K</i> is where the line meets 0.",
+     "It gains until it holds 300 birds."
+    ]
+   }
+  },
+  {
+   "id": "eco-logistic-growth-16",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lagoon has 1,400 flamingos. Take <i>r</i> as 0.10 per year and <i>K</i> as 2,000 birds. Write the setup for what each flamingo adds per year. Then give the number.",
+   "why": {
+    "correct": "Growth per head is $r(1 - N/K) = 0.10 \\times 0.30 = 0.030$ per year."
+   },
+   "setup": {
+    "answer": "0.10*(1-1400/2000)",
+    "mistakes": [
+     {
+      "expr": "0.10*1400*(1-1400/2000)",
+      "why": "That is the growth of the whole flock, 42 birds a year. Leave out <i>N</i> to get one bird."
+     },
+     {
+      "expr": "0.10*(1400/2000)",
+      "why": "That uses the share of <i>K</i> already filled. The free share is 0.30."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.1,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "per year",
+     "askUnit": false,
+     "tol": 0.0005
+    }
+   }
+  },
+  {
+   "id": "eco-logistic-growth-17",
+   "unit": "population-growth",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fires cut a wallaby population from its <i>K</i> of 3,000 to 1,500, and the plants grow back at once. With <i>r</i> = 0.4 per year, how many wallabies per year is the population adding at that point?",
+   "why": {
+    "correct": "$0.4 \\times 1500 \\times 0.5 = 300$ wallabies per year. At <i>K</i>/2 recovery is as fast as it can be."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logisticRate",
+     "args": [
+      0.4,
+      1500,
+      3000
+     ]
+    },
+    "prob": false,
+    "unit": "wallabies/year",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "Multiply by the free share, 0.5, as well."
+     },
+     {
+      "value": 0,
+      "why": "That was the rate at <i>K</i>, before the fires."
+     }
+    ]
+   }
+  }
+ ]
+}

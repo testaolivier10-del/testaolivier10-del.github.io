@@ -1,0 +1,71 @@
+{
+ "topic": "logistic-growth",
+ "hook": "Washington State stopped paying hunters to kill harbor seals in 1960, and the seals came back. For years their number shot up. By the late 1990s the count on the outer coast had leveled off near 10,000. Nobody had started hunting again. The seals had begun to fill their home.",
+ "prereq": [
+  {
+   "q": "In <i>dN/dt</i> = <i>rN</i>, what happens to the growth rate if <i>N</i> doubles?",
+   "options": [
+    "It doubles",
+    "It stays the same",
+    "It halves"
+   ],
+   "correct": 0,
+   "why": "Twice as many individuals, each adding the same amount, add twice as much.",
+   "review": "exponential-growth"
+  },
+  {
+   "q": "What does a per capita growth rate of 0 mean?",
+   "options": [
+    "Births and deaths balance",
+    "Nobody is born",
+    "The population has died out"
+   ],
+   "correct": 0,
+   "why": "<i>r</i> = <i>b</i> − <i>d</i>, so 0 means that the two are equal.",
+   "review": "exponential-growth"
+  }
+ ],
+ "figure": {
+  "figure": "logistic-growth-three-graphs",
+  "caption": "The same population against time (top) and against its own size (bottom)."
+ },
+ "chain": [
+  {
+   "cause": "A few individuals live in a large habitat",
+   "effect": "each adds nearly <i>r</i>, and growth is almost exponential"
+  },
+  {
+   "cause": "The population fills up the habitat",
+   "effect": "each one gets less food and space, so it adds less"
+  },
+  {
+   "cause": "<i>N</i> passes <i>K</i>/2",
+   "effect": "the whole population now grows more slowly each year"
+  },
+  {
+   "cause": "<i>N</i> reaches <i>K</i>",
+   "effect": "births equal deaths, and growth stops"
+  }
+ ],
+ "ideas": [
+  "<i>dN/dt</i> = <i>rN</i>(1 − <i>N/K</i>). The bracket is the share of <i>K</i> still free.",
+  "Growth per head is highest when <i>N</i> is near 0. Growth of the whole population is highest at <i>K</i>/2.",
+  "Above <i>K</i> the bracket is negative and the population shrinks.",
+  "<i>K</i> is set by the place as well as the species, and it can change."
+ ],
+ "misconception": {
+  "wrong": "At the carrying capacity no animals are born and none die.",
+  "right": "Births and deaths go on. They are equal, so the number stays the same."
+ },
+ "check": [
+  "eco-logistic-growth-2",
+  "eco-logistic-growth-3",
+  "eco-logistic-growth-4",
+  "eco-logistic-growth-5",
+  "eco-logistic-growth-11",
+  "eco-logistic-growth-12",
+  "eco-logistic-growth-13",
+  "eco-logistic-growth-14"
+ ],
+ "summary": "No population can grow exponentially for long. In the logistic model each added individual lowers the per capita rate a little, until at the carrying capacity <i>K</i> it is zero. The number against time makes an S. Growth of the whole population peaks at <i>K</i>/2, and it is negative above <i>K</i>. Finding <i>r</i> and <i>K</i> takes one straight line: growth per head against <i>N</i>."
+}
