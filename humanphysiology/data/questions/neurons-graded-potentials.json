@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "neurons-graded-potentials-s1": {
+   "kind": "visual",
+   "title": "A neuron, numbered",
+   "text": "The numbers mark four parts of one neuron.",
+   "invented": true,
+   "figure": "neurons-graded-potentials-numbered"
+  },
+  "neurons-graded-potentials-s2": {
+   "kind": "quantitative",
+   "title": "How far does it reach?",
+   "text": "A small patch of a dendrite is stimulated with three strengths. The size of the depolarization is measured at three distances.",
+   "invented": true,
+   "table": {
+    "caption": "Depolarization along a dendrite (invented data for practice)",
+    "cols": [
+     "Strength of the stimulus",
+     "At 0 mm (mV)",
+     "At 0.5 mm (mV)",
+     "At 1.0 mm (mV)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4.0",
+      "2.4",
+      "1.44"
+     ],
+     [
+      "2",
+      "8.0",
+      "4.8",
+      "2.88"
+     ],
+     [
+      "3",
+      "12.0",
+      "7.2",
+      "4.32"
+     ]
+    ]
+   }
+  },
+  "neurons-graded-potentials-s3": {
+   "kind": "quantitative",
+   "title": "Traffic in an axon",
+   "text": "A nerve cell body in the lower back is given labeled building blocks. New proteins carry the label. Researchers follow how far the front of the label has moved along the axon to the foot, which is 900 mm long.",
+   "invented": true,
+   "table": {
+    "caption": "Distance moved by labeled proteins (invented data for practice)",
+    "cols": [
+     "Day",
+     "Vesicle proteins (mm)",
+     "Skeleton proteins (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "400",
+      "2"
+     ],
+     [
+      "2",
+      "800",
+      "4"
+     ],
+     [
+      "3",
+      "900 (the end)",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-neurons-graded-potentials-1",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which number marks the place where impulses normally start?",
+   "stimulus": "neurons-graded-potentials-s1",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first stretch of the axon has the most channels for starting an impulse, so it goes first.",
+    "options": [
+     "These are the dendrites, which receive signals.",
+     "Right: this is the start of the axon, next to the cell body.",
+     "This is the cell body, with the nucleus.",
+     "These are the axon terminals, where the message is passed on."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-2",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The axon is cut halfway along. Which part breaks down over the following days?",
+   "stimulus": "neurons-graded-potentials-s1",
+   "options": [
+    "Parts 1 and 2, since they lose their target",
+    "Both sides equally",
+    "Part 4 and the axon next to it",
+    "Part 3 alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An axon lives on supplies from the cell body. Cut the line and the far end starves.",
+    "options": [
+     "They still have the nucleus, so they usually survive.",
+     "One side is still joined to the cell body.",
+     "Right: they are cut off from the cell body, which makes nearly all their proteins.",
+     "It is still joined to the cell body."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-3",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Signals from other neurons arrive at part 1. In which order do they cross the neuron?",
+   "stimulus": "neurons-graded-potentials-s1",
+   "options": [
+    "1, 2, 3, 4",
+    "4, 3, 2, 1",
+    "1, 3, 2, 4",
+    "2, 1, 3, 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Receive, combine, decide, send.",
+    "options": [
+     "Right: dendrites, cell body, start of the axon, terminals.",
+     "That is backward.",
+     "The cell body lies between the dendrites and the axon.",
+     "The signals arrive at the dendrites first."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-4",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the signal is left after each 0.5 mm?",
+   "stimulus": "neurons-graded-potentials-s2",
+   "why": {
+    "correct": "2.4/4.0 = 0.60, and 1.44/2.4 = 0.60. The same fraction is left after each equal step."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.4,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That is how many mV were lost. Divide the new size by the old one."
+     },
+     {
+      "value": 0.4,
+      "why": "That is the fraction lost. The question asks what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-5",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect at 1.5 mm with strength 3, in mV?",
+   "stimulus": "neurons-graded-potentials-s2",
+   "why": {
+    "correct": "One more step of 0.5 mm leaves 60%: 4.32 × 0.60 = 2.6 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.32,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 1.44,
+      "why": "The loss is not a fixed number of mV. Take 60% of the last value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-6",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feature shows that this is a graded potential?",
+   "stimulus": "neurons-graded-potentials-s2",
+   "options": [
+    "It makes the inside of the dendrite less negative",
+    "It lasts for a short time",
+    "It is measured in millivolts",
+    "Its size follows the strength of the stimulus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Graded means that it comes in all sizes.",
+    "options": [
+     "Impulses do that too.",
+     "The table says nothing about time, and impulses are short too.",
+     "So is every membrane potential.",
+     "Right: strength 2 gives twice the depolarization of strength 1."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-7",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The start of the axon is 1.0 mm away and needs 6 mV of depolarization. What strength is just enough, if the pattern goes on? Give one decimal.",
+   "stimulus": "neurons-graded-potentials-s2",
+   "why": {
+    "correct": "Each unit of strength gives 1.44 mV at 1.0 mm. 6/1.44 = 4.2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      1.44
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That uses the size at 0 mm. The signal shrinks to 36% on the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-8",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days do the vesicle proteins need for the 900 mm? Give one or two decimals.",
+   "stimulus": "neurons-graded-potentials-s3",
+   "why": {
+    "correct": "900/400 = 2.25 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "They were already there when day 3 was checked. Use the speed: 400 mm per day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-9",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the speed in the table, how many days would skeleton proteins need?",
+   "stimulus": "neurons-graded-potentials-s3",
+   "why": {
+    "correct": "900/2 = 450 days, well over a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "6 mm is the distance after three days. The speed is 2 mm per day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-10",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug breaks down microtubules but leaves the membrane unharmed. What fails first?",
+   "stimulus": "neurons-graded-potentials-s3",
+   "options": [
+    "The resting potential of the axon",
+    "The arrival of signals at the dendrites",
+    "Vesicle supply to the terminals",
+    "The making of proteins in the cell body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some cancer drugs act on microtubules. Numb feet are a common side effect, since the longest axons suffer first.",
+    "options": [
+     "Ion pumps and channels in the membrane set that.",
+     "They act on the membrane.",
+     "Right: motor proteins carry them along microtubules.",
+     "Ribosomes do that. The products just pile up there."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-11",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Diffusion moves a small protein 1 mm in about an hour and a half. Why does an axon not rely on it?",
+   "stimulus": "neurons-graded-potentials-s3",
+   "options": [
+    "Time grows with the square of the distance",
+    "Diffusion needs more ATP than the motors use",
+    "Proteins do not diffuse inside a cell",
+    "Diffusion would carry the proteins back to the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"Diffusion and Fick's law\": fine over micrometers, hopeless over a meter.",
+    "options": [
+     "Right: 900 mm would take 810,000 times as long as 1 mm, more than a century.",
+     "Diffusion uses no ATP.",
+     "They can, over short distances.",
+     "It spreads them both ways, and the trouble is the time it takes."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-12",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells wrap axons in the brain and spinal cord?",
+   "options": [
+    "Schwann cells",
+    "Oligodendrocytes",
+    "Astrocytes",
+    "Microglia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same job, two cell types: oligodendrocytes inside, Schwann cells outside.",
+    "options": [
+     "They do this job in nerves outside the brain and spinal cord.",
+     "Right: one of them can wrap pieces of many axons.",
+     "They look after the fluid and the blood vessels.",
+     "They clean up and defend."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-13",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A busy patch of brain raises K<sup>+</sup> outside its neurons from 3 to 6 mM. Astrocytes then take up the extra K<sup>+</sup>. What would happen without them?",
+   "options": [
+    "The neurons would hyperpolarize",
+    "The neurons would lose their Na<sup>+</sup> gradient",
+    "Nothing, because neurons ignore outside K<sup>+</sup>",
+    "The neurons would depolarize"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Quiet cells keep the busy ones working. This is one of the main tasks of astrocytes.",
+    "options": [
+     "More K<sup>+</sup> outside makes <i>E</i><sub>K</sub> less negative, so they depolarize.",
+     "The change is in K<sup>+</sup>.",
+     "The resting potential follows K<sup>+</sup> outside closely.",
+     "Right: <i>E</i><sub>K</sub> moves up by 61.5 × log 2, about 19 mV."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-14",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements describe graded potentials? Select all that apply.",
+   "options": [
+    "They can depolarize or hyperpolarize the membrane",
+    "Two of them can add up",
+    "They travel a meter along an axon without loss",
+    "They have the same size for any stimulus"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Local, sized to the signal, fading, and able to add up.",
+    "options": [
+     "Right: it depends on which channels open.",
+     "Right: that is how a neuron combines its inputs.",
+     "They fade within a few millimeters.",
+     "A stronger stimulus makes a larger one."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-15",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You touch a hot pan and pull back your hand. Which neurons in this path are efferent? Select all that apply.",
+   "options": [
+    "Neurons from the skin to the spinal cord",
+    "Short neurons that connect others inside the spinal cord",
+    "Neurons from the spinal cord to the arm muscles",
+    "Neurons that carry the feeling of heat up to the brain"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Afferent arrives. Efferent exits.",
+    "options": [
+     "They carry signals in, so they are afferent.",
+     "They are interneurons.",
+     "Right: they carry signals out to an effector.",
+     "They run inside the brain and spinal cord."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-16",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A signal of 10 mV starts on a dendrite, and 45% of it reaches the start of the axon. A second signal of −6 mV starts closer, and 75% of it arrives. What is their sum at the start of the axon, in mV?",
+   "why": {
+    "correct": "10 × 0.45 = +4.5 mV and −6 × 0.75 = −4.5 mV. They cancel: 0 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        0.45
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        -6,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That adds the sizes where they start. Each fades on the way, by a different amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurons-graded-potentials-17",
+   "unit": "electrical-signals",
+   "topic": "neurons-graded-potentials",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for a signal that opens a few Na⁺ channels on a dendrite.",
+   "why": {
+    "correct": "A graded potential is a local vote. The start of the axon counts the votes."
+   },
+   "specific": {
+    "frame": "Na⁺ enters, so the patch ___. Charge spreads to the membrane next to it, and the change gets ___ with distance. If enough of it reaches the ___, an impulse starts.",
+    "slots": {
+     "a": {
+      "label": "Change at the patch",
+      "options": [
+       "depolarizes",
+       "hyperpolarizes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive charge comes in, so the inside is less negative."
+      }
+     },
+     "b": {
+      "label": "With distance",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Charge leaks out on the way, so less is left."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "start of the axon",
+       "axon terminal",
+       "nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The impulse arrives there at the end. It starts next to the cell body.",
+       "2": "The nucleus holds the genes. It plays no part in the quick signal."
+      }
+     }
+    },
+    "model": "Na⁺ enters, so the patch depolarizes. Charge spreads to the membrane next to it, and the change gets smaller with distance. If enough of it reaches the start of the axon, an impulse starts."
+   }
+  }
+ ]
+}

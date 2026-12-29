@@ -1,0 +1,68 @@
+<p>A cell body in your lower back sends one thin arm all the way to your foot. The arm is about a meter long and a few thousandths of a millimeter wide. Everything about this cell follows from its job: collect signals at one end, decide, and pass a message on at the other.</p>
+
+<h2>The parts and their jobs</h2>
+<figure id="fig-neuron" data-fig="neurons-graded-potentials-neuron"><figcaption>The common shape. Some neurons have no branches on one side, or one arm that splits in two.</figcaption></figure>
+<ul>
+<li><b>Dendrites</b> are branched and receive signals. A neuron can have thousands of contacts on them.</li>
+<li><b>The cell body</b> holds the nucleus and makes nearly all the proteins.</li>
+<li><b>The axon</b> leaves at the <b>axon hillock</b>. Its first stretch, the initial segment, is where impulses normally start. Many books simply call this region the axon hillock or trigger zone.</li>
+<li><b>The axon terminals</b> pass the message to another neuron, a muscle or a gland.</li>
+</ul>
+<p>Neurons are also named by direction. <b>Afferent</b> neurons carry signals in, toward the brain and spinal cord. <b>Efferent</b> neurons carry them out. <b>Interneurons</b> lie between, and they are by far the most common.</p>
+<p>Since the axon has almost no protein factories of its own, it needs deliveries. In <b>axonal transport</b>, motor proteins walk along microtubules. Kinesin carries vesicles toward the terminals at up to about 400 mm per day. Dynein brings worn parts back. Skeleton proteins creep along at a few millimeters per day, which is also about how fast a cut nerve regrows.</p>
+
+<h2>Glia: the other half</h2>
+<p>The human brain has roughly as many <b>glial cells</b> as neurons, about 85 billion of each by one careful count (2009).</p>
+<table class="compare">
+<thead><tr><th>Cell</th><th>Where</th><th>Main jobs</th></tr></thead>
+<tbody>
+<tr><th>Astrocyte</th><td>Brain and spinal cord</td><td>Takes up extra K<sup>+</sup> and transmitter, feeds neurons, helps to control the blood vessels</td></tr>
+<tr><th>Oligodendrocyte</th><td>Brain and spinal cord</td><td>Wraps axons in an insulating layer</td></tr>
+<tr><th>Schwann cell</th><td>Nerves of the body</td><td>Wraps axons and helps cut ones regrow</td></tr>
+<tr><th>Microglia</th><td>Brain and spinal cord</td><td>Eat debris and microbes, and prune contacts</td></tr>
+<tr><th>Ependymal cell</th><td>Lining of the brain's fluid spaces</td><td>Helps make and move the fluid</td></tr>
+</tbody>
+</table>
+
+<h2>Graded potentials</h2>
+<p>A signal arrives and opens a few channels on a dendrite. If Na<sup>+</sup> enters, that patch depolarizes. If K<sup>+</sup> leaves or Cl<sup>−</sup> enters, it usually hyperpolarizes. The change is a <b>graded potential</b>, and it has four features:</p>
+<ol>
+<li><b>Size follows strength.</b> A stronger signal opens more channels and makes a larger change.</li>
+<li><b>It can go either way.</b></li>
+<li><b>It fades with distance.</b> Charge leaks out through the membrane as it spreads.</li>
+<li><b>It adds up.</b> Two at the same time give a larger change, and opposite ones cancel.</li>
+</ol>
+<figure id="fig-fading" data-fig="neurons-graded-potentials-fading"><figcaption>Both signals lose the same <i>fraction</i> in each step. The next topic gives the equation.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: does it arrive?</b> A graded potential of 15 mV starts on a dendrite. In each 0.2 mm it keeps 80% of its size. The start of the axon is 0.6 mm away and needs a depolarization of 7 mV. Is this signal enough?</p>
+<p><b>1. Count the steps.</b> 0.6/0.2 = 3.</p>
+<p><b>2. Multiply once for each step.</b> 15 × 0.8 × 0.8 × 0.8 = 15 × 0.512 = 7.7 mV.</p>
+<p><b>3. Compare.</b> 7.7 is more than 7, so it is just enough.</p>
+<p><b>4. Avoid the shortcut.</b> Taking off 20% three times is not 60% off. That would give 6 mV and the wrong conclusion.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: adding votes.</b> At the start of the axon, these changes arrive together: +5 mV, +4 mV, −3 mV and +2 mV. The cell rests at −70 mV and fires at −60 mV. Does it fire?</p>
+<p><b>1. Add with signs.</b> 5 + 4 − 3 + 2 = +8 mV.</p>
+<p><b>2. New voltage.</b> −70 + 8 = −62 mV.</p>
+<p><b>3. Compare.</b> −62 is still below −60, so it stays silent. Without the −3 it would have reached −59 and fired. One small inhibiting signal can decide the matter.</p>
+</div>
+
+<h2>Two kinds of signal, two jobs</h2>
+<table class="compare">
+<thead><tr><th></th><th>Graded potential</th><th>Impulse (coming soon)</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>Mostly dendrites and cell body</td><td>Axon</td></tr>
+<tr><th>Size</th><td>Any size, follows the signal</td><td>The same each time</td></tr>
+<tr><th>Distance</th><td>Fades within a few millimeters</td><td>Goes the whole length</td></tr>
+<tr><th>Adds up?</th><td>Yes</td><td>No</td></tr>
+<tr><th>Good for</th><td>Weighing inputs</td><td>Sending a decision far away</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up afferent and efferent.</b> <b>A</b>fferent <b>a</b>rrives, <b>e</b>fferent <b>e</b>xits.</li>
+<li><b>Calling each graded potential a depolarization.</b> It can be a hyperpolarization too.</li>
+<li><b>Swapping Schwann cells and oligodendrocytes.</b> Schwann cells work in the body, oligodendrocytes in the brain and spinal cord.</li>
+<li><b>Subtracting a fixed number of millivolts per step.</b> A fixed <i>fraction</i> is lost.</li>
+</ul>
