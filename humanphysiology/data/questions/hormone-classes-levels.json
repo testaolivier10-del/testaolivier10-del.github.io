@@ -1,0 +1,729 @@
+{
+ "stimuli": {
+  "hormone-classes-levels-s1": {
+   "kind": "quantitative",
+   "title": "Turning off two glands",
+   "text": "In an animal, the glands that make hormone P and hormone S are clamped at time 0, so that no more is released. The levels in the blood are followed. One is a small protein. The other is a steroid.",
+   "invented": true,
+   "table": {
+    "caption": "Two hormones after their glands are clamped (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Hormone P (pM)",
+     "Hormone S (nM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "800",
+      "300"
+     ],
+     [
+      "10",
+      "400",
+      "267"
+     ],
+     [
+      "20",
+      "200",
+      "238"
+     ],
+     [
+      "30",
+      "100",
+      "212"
+     ],
+     [
+      "60",
+      "12.5",
+      "150"
+     ]
+    ]
+   }
+  },
+  "hormone-classes-levels-s2": {
+   "kind": "quantitative",
+   "title": "Bound and free",
+   "text": "Many hormones travel bound to proteins. The table shows typical values for adults.",
+   "source": "Typical adult values from textbooks and laboratory references, rounded",
+   "table": {
+    "caption": "Three hormones in blood",
+    "cols": [
+     "Hormone",
+     "Total level",
+     "Free share",
+     "Half-life"
+    ],
+    "rows": [
+     [
+      "Thyroxine",
+      "80 nM",
+      "0.025%",
+      "About 7 days"
+     ],
+     [
+      "Cortisol (morning)",
+      "400 nM",
+      "5%",
+      "About 1 hour or a little more"
+     ],
+     [
+      "Insulin (fasting)",
+      "0.06 nM",
+      "Nearly 100%",
+      "About 5 minutes"
+     ]
+    ]
+   }
+  },
+  "hormone-classes-levels-s3": {
+   "kind": "quantitative",
+   "title": "Two pairs of hormones",
+   "text": "Fat cells in a dish release fatty acids. The rate is measured with single hormones and with pairs. Without any hormone it is 1.0.",
+   "invented": true,
+   "table": {
+    "caption": "Release of fatty acids (no hormone = 1.0) (invented data for practice)",
+    "cols": [
+     "Added",
+     "Pair 1",
+     "Pair 2"
+    ],
+    "rows": [
+     [
+      "First hormone alone",
+      "4.0",
+      "4.0"
+     ],
+     [
+      "Second hormone alone",
+      "1.0",
+      "3.0"
+     ],
+     [
+      "Both together",
+      "12.0",
+      "11.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-hormone-classes-levels-1",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of hormone S, in minutes?",
+   "stimulus": "hormone-classes-levels-s1",
+   "why": {
+    "correct": "The level falls from 300 to 150 nM, which is half, in 60 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      {
+       "fn": "generations",
+       "args": [
+        150,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "In 30 minutes it falls to 212 nM, which is still far above half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-2",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the level of hormone P after 45 minutes, in pM. Then give the number.",
+   "stimulus": "hormone-classes-levels-s1",
+   "why": {
+    "correct": "Its half-life is 10 minutes, so 45 minutes are 4.5 half-lives. 800 × 0.5<sup>4.5</sup> = 35 pM."
+   },
+   "setup": {
+    "answer": "800 * 0.5^(45/10)",
+    "mistakes": [
+     {
+      "expr": "800 * 0.5 * 45/10",
+      "why": "Halving is repeated, so 4.5 is an exponent and not a factor."
+     },
+     {
+      "expr": "800 * 0.5^(45/60)",
+      "why": "The half-life of 60 minutes belongs to hormone S."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       800,
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         4.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "pM",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-3",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which hormone is the steroid, and what in the data supports it?",
+   "stimulus": "hormone-classes-levels-s1",
+   "options": [
+    "S, because its level is lower",
+    "S, because it leaves the blood slowly",
+    "P, because it leaves the blood quickly",
+    "P, because its level is measured in pM"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bound hormone is protected from the liver and the kidneys.",
+    "options": [
+     "300 nM is far more than 800 pM.",
+     "Right: most of a steroid is bound to proteins in plasma, and that protects it from breakdown.",
+     "Small free proteins are the ones that leave quickly.",
+     "Very low levels are typical of peptide hormones."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-4",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team wants to keep the level of hormone P steady in a patient who makes none. What is the best way?",
+   "stimulus": "hormone-classes-levels-s1",
+   "options": [
+    "One large dose each morning",
+    "A tablet that is swallowed",
+    "One dose each week, larger than the daily one",
+    "A pump that gives it without a break"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Removal never stops. To hold a level, the supply has to match it.",
+    "options": [
+     "After an hour less than 2% would be left.",
+     "A protein would be digested like food.",
+     "Between the doses there would be none in the blood.",
+     "Right: with a half-life of 10 minutes, any single dose is nearly gone after an hour."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-5",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the level of free thyroxine, in pM?",
+   "stimulus": "hormone-classes-levels-s2",
+   "why": {
+    "correct": "0.025% of 80 nM is 80 × 0.00025 = 0.020 nM, which is 20 pM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "div",
+         "args": [
+          0.025,
+          100
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "0.025% is 0.00025 as a fraction. Divide the percent by 100."
+     },
+     {
+      "value": 0.02,
+      "why": "That is in nM. Multiply by 1000 for pM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-6",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The total levels of cortisol and thyroxine differ by a factor of 5. By what factor do their free levels differ?",
+   "stimulus": "hormone-classes-levels-s2",
+   "why": {
+    "correct": "Free cortisol: 400 × 0.05 = 20 nM. Free thyroxine: 0.020 nM. The ratio is 1000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        400,
+        0.05
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        0.00025
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the ratio of the totals. Cells meet the free hormone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-7",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern links the free share and the half-life in this table?",
+   "stimulus": "hormone-classes-levels-s2",
+   "options": [
+    "The smaller the free share, the longer the hormone stays",
+    "The smaller the free share, the faster the hormone is lost",
+    "The higher the total level, the longer the hormone stays",
+    "The half-life is the same if the free level is the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The liver and the kidneys work on the free part. The bound part waits.",
+    "options": [
+     "Right: the bound part is out of reach of the enzymes and the kidney filter.",
+     "Thyroxine has the smallest free share and stays for days.",
+     "Cortisol has the highest total and leaves far sooner than thyroxine.",
+     "No two free levels in the table are the same, so this was not tested."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-8",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug pushes some thyroxine off its binding proteins. What happens to free thyroxine at first, and then after some weeks, if the gland is healthy?",
+   "stimulus": "hormone-classes-levels-s2",
+   "options": [
+    "It rises and stays high for as long as the drug is taken",
+    "It falls at first and then returns to its old value",
+    "It rises at first and then returns to its old value",
+    "It does not change at any time, since the total is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The free level is what feedback defends. The total settles at a new, lower value.",
+    "options": [
+     "Feedback answers to the free level and corrects it.",
+     "Hormone that leaves its protein becomes free, so the first change is a rise.",
+     "Right: the gland is told to make less, and the extra free hormone is removed faster.",
+     "The free part changes as soon as hormone lets go of the protein."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-9",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the two hormones of pair 2 simply added their extra release, what rate would you expect with both?",
+   "stimulus": "hormone-classes-levels-s3",
+   "why": {
+    "correct": "The first adds 3.0 to the resting 1.0, the second adds 2.0. The sum is 1.0 + 3.0 + 2.0 = 6.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That counts the resting rate twice. Add only what each hormone adds to 1.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-10",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair shows a permissive effect?",
+   "stimulus": "hormone-classes-levels-s3",
+   "options": [
+    "Pair 2: the second hormone does nothing alone",
+    "Both pairs, since both results are larger than the sum",
+    "Pair 1: the second hormone does nothing alone but lets the first work fully",
+    "Neither, since the first hormone works alone in both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Permissive: no effect alone, but needed for the full effect of the other.",
+    "options": [
+     "It raises the rate from 1.0 to 3.0 on its own.",
+     "Pair 2 is larger than the sum too, but each of its hormones works alone. That is synergy.",
+     "Right: 1.0 alone, yet it lifts the first from 4.0 to 12.0.",
+     "In a permissive effect the first hormone may well work a little alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-11",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could the second hormone of pair 1 make the cells more sensitive to the first over a day?",
+   "stimulus": "hormone-classes-levels-s3",
+   "options": [
+    "It makes the cells build more receptors for the first hormone",
+    "It binds to the receptors of the first hormone and turns them on",
+    "It is changed into the first hormone inside the cells",
+    "It blocks the receptors of the first hormone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Thyroid hormone does this for epinephrine in several tissues.",
+    "options": [
+     "Right: a hormone that acts on genes can change the equipment of the cell.",
+     "Then it would have an effect alone.",
+     "Then too it would work alone.",
+     "That would make the response smaller."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-12",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are steroid hormones not stored in vesicles?",
+   "options": [
+    "They are too large to fit into a vesicle",
+    "They are used up in the gland that makes them within minutes",
+    "They would be digested by enzymes in the vesicle",
+    "They would leak out through the membrane of the vesicle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What passes through membranes cannot be locked into a bag made of membrane.",
+    "options": [
+     "They are small, far smaller than a protein.",
+     "They act on distant cells.",
+     "Leaking is the problem. Many vesicles hold no such enzymes.",
+     "Right: they dissolve in lipid, so the cell makes them when they are needed."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-13",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps in the life of a protein hormone in order.",
+   "options": [
+    "The gene is copied into RNA",
+    "A long chain is made at the endoplasmic reticulum",
+    "Enzymes cut the chain to its active form in the Golgi and in vesicles",
+    "Vesicles wait near the membrane",
+    "A rise in Ca<sup>2+</sup> makes the vesicles fuse and release the hormone"
+   ],
+   "why": {
+    "correct": "The long chain is the prohormone. (With its short address label at the front, it is called a preprohormone.)"
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-14",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "The body clears 240 L of plasma of cortisol per day, and the average level over the day is 180 nM. At steady state, production equals removal. How much cortisol is made in a day, in mg? (1 mol = 362 g)",
+   "why": {
+    "correct": "240 L × 180 nmol/L = 43,200 nmol = 4.32 × 10<sup>−5</sup> mol. Times 362 g/mol = 0.0156 g, or 15.6 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        240,
+        1.8e-07
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        362,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        0.18
+       ]
+      },
+      "why": "That is the amount in micromoles. Multiply by 362 g/mol and change to mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-15",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hormone is released in a burst every 90 minutes or so. A single blood sample shows twice the usual average. What can you conclude?",
+   "options": [
+    "The gland releases twice as much hormone as it should",
+    "Not much: the sample may have been taken just after a burst",
+    "The hormone has a very long half-life",
+    "The target cells have lost their receptors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For such hormones, take several samples or a sample over a longer time.",
+    "options": [
+     "One moment does not tell the average.",
+     "Right: at such a moment a healthy person can be far above the average.",
+     "With a long half-life the level would hardly swing.",
+     "The level alone does not show this."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-16",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which facts fit thyroid hormone, although it is made from an amino acid? Select all that apply.",
+   "options": [
+    "It travels bound to proteins in plasma",
+    "Its receptors are inside the cell",
+    "It acts through cAMP within seconds",
+    "It has a half-life of a few minutes"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "By origin it is an amine. By behavior it resembles the steroids.",
+    "options": [
+     "Right: it dissolves poorly in water, like a steroid.",
+     "Right: they sit in the nucleus and change gene activity.",
+     "Not so: that fits epinephrine, the other kind of amine hormone.",
+     "Not so: its half-life is days."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-17",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gland cell is filled with rough endoplasmic reticulum, a large Golgi apparatus and many vesicles. What does it most likely release? Select all that apply.",
+   "options": [
+    "Cortisol",
+    "Testosterone",
+    "Insulin",
+    "Estrogen"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The machinery of a cell tells what it makes.",
+    "options": [
+     "Not so: cells that make steroids are rich in smooth ER, mitochondria and drops of lipid.",
+     "Not so: it is a steroid too.",
+     "Right: a protein needs ribosomes, Golgi and vesicles.",
+     "Not so: it is a steroid too."
+    ]
+   }
+  },
+  {
+   "id": "hph-hormone-classes-levels-18",
+   "unit": "endocrine-control",
+   "topic": "hormone-classes-levels",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "One property, solubility, explains storage, transport, receptor and speed."
+   },
+   "specific": {
+    "frame": "A peptide hormone dissolves well in ___, travels mostly ___ and binds a receptor ___. Its effect usually starts within seconds to minutes.",
+    "slots": {
+     "a": {
+      "label": "Dissolves in",
+      "options": [
+       "water",
+       "lipid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true of the steroids."
+      }
+     },
+     "b": {
+      "label": "In plasma",
+      "options": [
+       "free",
+       "bound to proteins"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is typical of steroids and thyroid hormone. A few peptide hormones have carriers too."
+      }
+     },
+     "c": {
+      "label": "Receptor",
+      "options": [
+       "on the surface of the cell",
+       "in the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A peptide does not pass the membrane."
+      }
+     }
+    },
+    "model": "A peptide hormone dissolves well in water, travels mostly free and binds a receptor on the surface of the cell. Its effect usually starts within seconds to minutes."
+   }
+  }
+ ]
+}
