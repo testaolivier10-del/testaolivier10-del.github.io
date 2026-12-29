@@ -1784,6 +1784,106 @@
    ]
   },
   {
+   "id": "observational-unit",
+   "term": "observational unit",
+   "aliases": [
+    "sampling unit",
+    "unit of observation"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "sample"
+   ]
+  },
+  {
+   "id": "categorical-variable",
+   "term": "categorical variable",
+   "aliases": [
+    "qualitative variable"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "observational-unit"
+   ]
+  },
+  {
+   "id": "nominal-variable",
+   "term": "nominal variable",
+   "aliases": [
+    "nominal"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "categorical-variable"
+   ]
+  },
+  {
+   "id": "ordinal-variable",
+   "term": "ordinal variable",
+   "aliases": [
+    "ordinal"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "categorical-variable"
+   ]
+  },
+  {
+   "id": "numerical-variable",
+   "term": "numerical variable",
+   "aliases": [
+    "quantitative variable"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "observational-unit"
+   ]
+  },
+  {
+   "id": "discrete-variable",
+   "term": "discrete variable",
+   "aliases": [
+    "discrete"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "numerical-variable"
+   ]
+  },
+  {
+   "id": "continuous-variable",
+   "term": "continuous variable",
+   "aliases": [
+    "continuous"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "numerical-variable"
+   ]
+  },
+  {
+   "id": "explanatory-variable",
+   "term": "explanatory variable",
+   "aliases": [
+    "predictor variable"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "observational-unit"
+   ]
+  },
+  {
+   "id": "response-variable",
+   "term": "response variable",
+   "aliases": [
+    "outcome variable"
+   ],
+   "taughtIn": "variable-types",
+   "dependsOn": [
+    "explanatory-variable"
+   ]
+  },
+  {
    "id": "hypothesis-test",
    "term": "hypothesis test",
    "aliases": [
@@ -1846,6 +1946,38 @@
    "taughtIn": "null-alternative",
    "dependsOn": [
     "alternative-hypothesis"
+   ]
+  },
+  {
+   "id": "p-value",
+   "term": "p-value",
+   "aliases": [
+    "P value",
+    "p value"
+   ],
+   "taughtIn": "p-value-meaning",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "null-distribution",
+   "term": "null distribution",
+   "aliases": [],
+   "taughtIn": "p-value-meaning",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "as-extreme",
+   "term": "at least as extreme",
+   "aliases": [
+    "as extreme or more extreme"
+   ],
+   "taughtIn": "p-value-meaning",
+   "dependsOn": [
+    "p-value"
    ]
   }
  ],

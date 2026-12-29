@@ -1,0 +1,777 @@
+{
+ "stimuli": {
+  "p-value-meaning-s1": {
+   "kind": "quantitative",
+   "title": "Nine newts in a forked tank",
+   "text": "Each of 9 newts swims once into a tank with two arms. Water in one arm carries the smell of a fish that eats newts. If the smell makes no difference, each newt picks the clean arm with probability 1/2, and all 512 patterns of choices are equally likely. In the study, 8 of the 9 newts pick the clean arm.",
+   "invented": true,
+   "table": {
+    "caption": "What chance alone would give (invented data for practice)",
+    "cols": [
+     "Newts picking the clean arm",
+     "Patterns out of 512"
+    ],
+    "rows": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "9"
+     ],
+     [
+      "2",
+      "36"
+     ],
+     [
+      "3",
+      "84"
+     ],
+     [
+      "4",
+      "126"
+     ],
+     [
+      "5",
+      "126"
+     ],
+     [
+      "6",
+      "84"
+     ],
+     [
+      "7",
+      "36"
+     ],
+     [
+      "8",
+      "9"
+     ],
+     [
+      "9",
+      "1"
+     ]
+    ]
+   }
+  },
+  "p-value-meaning-s2": {
+   "kind": "quantitative",
+   "title": "Parasites in a trout stream",
+   "text": "Upstream of a fish farm, 25% of trout carry a gill parasite. Downstream, 17 of 40 sampled trout carry it. To see what chance alone does, a computer draws 2,000 samples of 40 fish from a population in which exactly 25% carry the parasite and counts the carriers in each.",
+   "invented": true,
+   "table": {
+    "caption": "Results of 2,000 simulated samples (invented data for practice)",
+    "cols": [
+     "Carriers in a simulated sample of 40",
+     "Number of simulated samples"
+    ],
+    "rows": [
+     [
+      "3 or fewer",
+      "11"
+     ],
+     [
+      "4 to 6",
+      "204"
+     ],
+     [
+      "7 to 9",
+      "677"
+     ],
+     [
+      "10 to 12",
+      "766"
+     ],
+     [
+      "13 or 14",
+      "229"
+     ],
+     [
+      "15 or 16",
+      "86"
+     ],
+     [
+      "17 or more",
+      "27"
+     ]
+    ]
+   }
+  },
+  "p-value-meaning-s3": {
+   "kind": "quantitative",
+   "title": "Mulch and soil moisture",
+   "text": "Four teams ask whether a layer of bark mulch changes soil moisture. Each compares pairs of plots. The null value for the mean difference is 0. All tests are two-sided, and the standard deviation of the differences is 7 points in every study.",
+   "invented": true,
+   "table": {
+    "caption": "Four studies of one question (invented data for practice)",
+    "cols": [
+     "Team",
+     "Pairs of plots",
+     "Mean difference (points)",
+     "p-value"
+    ],
+    "rows": [
+     [
+      "Oak",
+      "10",
+      "2.0",
+      "0.39"
+     ],
+     [
+      "Birch",
+      "40",
+      "2.0",
+      "0.08"
+     ],
+     [
+      "Cedar",
+      "160",
+      "2.0",
+      "0.0004"
+     ],
+     [
+      "Maple",
+      "40",
+      "0.5",
+      "0.65"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-p-value-meaning-1",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a p-value?",
+   "options": [
+    "The chance that the null hypothesis is true, given the data",
+    "The chance that the researchers made a mistake somewhere in the study or the analysis",
+    "The chance, if the null hypothesis is true, of a result at least this extreme",
+    "The share of the population in which the effect can be seen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every p-value has a condition in front of it: if the null hypothesis is true.",
+    "options": [
+     "A p-value is worked out by taking the null hypothesis as true. It cannot also be the chance of that.",
+     "Mistakes in a study are not part of the calculation.",
+     "Right: it starts from the null hypothesis and asks how unusual the data are.",
+     "A p-value says nothing about how many individuals respond."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-2",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The question was whether newts <i>avoid</i> the smell, a one-sided test. What is the p-value? Give at least three decimal places.",
+   "stimulus": "p-value-meaning-s1",
+   "why": {
+    "correct": "\"At least as extreme\" means 8 or 9 clean choices: $\\frac{9 + 1}{512} = 0.0195$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        9,
+        1
+       ]
+      },
+      512
+     ]
+    },
+    "prob": true,
+    "tol": 0.0007,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        512
+       ]
+      },
+      "why": "That counts just the patterns with exactly 8. Add the 1 pattern with 9, which is more extreme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-3",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the question had been whether the smell <i>changes</i> the choice, a two-sided test. What is the p-value now? Give at least three decimal places.",
+   "stimulus": "p-value-meaning-s1",
+   "why": {
+    "correct": "Results of 0 and 1 are just as far from 4.5 as 9 and 8 are, so add both ends: $\\frac{10 + 10}{512} = 0.0391$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        9,
+        1,
+        9,
+        1
+       ]
+      },
+      512
+     ]
+    },
+    "prob": true,
+    "tol": 0.0007,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        512
+       ]
+      },
+      "why": "That is one end. \"Changes\" also covers newts that prefer the smell, so add 0 and 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-4",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "If 7 of the 9 newts had picked the clean arm, what would the one-sided p-value be? Give at least three decimal places.",
+   "stimulus": "p-value-meaning-s1",
+   "why": {
+    "correct": "Now 7, 8 and 9 count: $\\frac{36 + 9 + 1}{512} = 0.0898$. A less extreme result has a larger p-value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        36,
+        9,
+        1
+       ]
+      },
+      512
+     ]
+    },
+    "prob": true,
+    "tol": 0.0007,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        512
+       ]
+      },
+      "why": "That is the chance of exactly 7. Add the results of 8 and 9."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        512
+       ]
+      },
+      "why": "That is the p-value for 8. A result of 7 lets one more bar in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-5",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence reads the two-sided p-value of 0.039 correctly?",
+   "stimulus": "p-value-meaning-s1",
+   "options": [
+    "If the smell made no difference, a split at least as uneven as 8 to 1 would come up about 4% of the time",
+    "There is about a 4% chance that the smell of the fish makes no difference to where newts swim",
+    "About 4% of newts swim toward the smell, and the other 96% swim away from it when they can",
+    "There is about a 96% chance that newts avoid the smell of the fish in any tank"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start with \"if the null hypothesis were true\", then name the result, then the chance.",
+    "options": [
+     "Right: it states the condition, the result and the chance.",
+     "That turns the condition around. The 4% is worked out by taking \"no difference\" as true.",
+     "A p-value is not a share of newts.",
+     "No chance for the alternative comes out of this calculation."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-6",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Around what number of carriers should the simulated counts be centered?",
+   "stimulus": "p-value-meaning-s2",
+   "why": {
+    "correct": "The simulation takes the null hypothesis as true, so the center is $0.25 \\times 40 = 10$ carriers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "17 is the real sample. The simulation is built from the null value, 25%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-7",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The question is whether the parasite is <i>more</i> common downstream. Estimate the p-value from the simulation.",
+   "stimulus": "p-value-meaning-s2",
+   "why": {
+    "correct": "27 of the 2,000 simulated samples had 17 or more carriers: $\\frac{27}{2000} = 0.0135$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      2000
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          27,
+          86
+         ]
+        },
+        2000
+       ]
+      },
+      "why": "You also counted 15 and 16. Those are less extreme than the real result of 17."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        40
+       ]
+      },
+      "why": "That is the sample proportion. The p-value is a share of the simulated samples."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-8",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the population behind one simulated sample?",
+   "stimulus": "p-value-meaning-s2",
+   "options": [
+    "The trout caught downstream of the farm",
+    "Trout in which 42.5% carry the parasite",
+    "A mix of the upstream and downstream trout",
+    "Imaginary trout of which 25% are carriers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A null distribution shows what samples do when the null hypothesis is true.",
+    "options": [
+     "The simulation never uses the downstream fish. They are compared with it afterward.",
+     "42.5% is the real sample, 17 of 40. The simulation uses the null value.",
+     "The computer draws from one made-up population with a fixed share of carriers.",
+     "Right: it is the world in which the null hypothesis is true."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-9",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The computer now draws 20,000 samples instead of 2,000. What happens to the estimated p-value?",
+   "stimulus": "p-value-meaning-s2",
+   "options": [
+    "It becomes about ten times smaller, so it ends up near 0.00135",
+    "It stays near 0.0135 and is estimated more precisely",
+    "It becomes 0, because chance averages out",
+    "It grows, because more extreme samples appear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More simulation makes the estimate of the p-value steadier. More <i>fish</i> would change the p-value itself.",
+    "options": [
+     "Ten times more samples give ten times more extreme ones too, so the share stays about the same.",
+     "Right: more simulated samples steady the estimate. The study itself has not changed.",
+     "Extreme samples keep turning up at the same rate.",
+     "More appear, but among more samples. The share is what counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-10",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which team has the strongest evidence against \"mulch makes no difference\"?",
+   "stimulus": "p-value-meaning-s3",
+   "options": [
+    "Oak",
+    "Birch",
+    "Cedar",
+    "Maple"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The smaller the p-value, the harder it is to square the data with the null hypothesis.",
+    "options": [
+     "A result like this would turn up in 39% of studies even if mulch did nothing.",
+     "A p-value of 0.08 is some evidence, but another team has a much smaller one.",
+     "Right: a result like this would be very rare, about 4 in 10,000, if mulch did nothing.",
+     "This is the largest of the four p-values, so it is the weakest evidence."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-11",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oak and Cedar found the same mean difference. Why are their p-values so far apart?",
+   "stimulus": "p-value-meaning-s3",
+   "options": [
+    "Cedar used more pairs, so its mean varies less by chance",
+    "Cedar measured moisture on a wetter day than Oak did",
+    "Mulch works better on the plots that Cedar chose",
+    "Oak probably made a mistake somewhere in its long calculation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A p-value depends on the size of the difference and on how much data there is.",
+    "options": [
+     "Right: with a smaller standard error, 2.0 points is farther out in the null distribution.",
+     "Nothing in the table says so, and both found the same difference.",
+     "Both estimates of the effect are 2.0 points.",
+     "A small study often gives a large p-value, even with a real effect."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-12",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare Birch and Maple. What explains the difference in their p-values?",
+   "stimulus": "p-value-meaning-s3",
+   "options": [
+    "The number of pairs of plots",
+    "The spread of the differences",
+    "The null value that each team tested",
+    "The size of the mean difference"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With the same amount of data and the same spread, a result farther from the null value has a smaller p-value.",
+    "options": [
+     "Both used 40 pairs.",
+     "The standard deviation is 7 points in every study.",
+     "It is 0 for all four teams.",
+     "Right: 2.0 points is farther from 0 than 0.5 points is."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-13",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements about Maple's result are right? Select all that apply.",
+   "stimulus": "p-value-meaning-s3",
+   "options": [
+    "It shows that mulch has no effect on moisture",
+    "The data fit well with \"mulch makes no difference\"",
+    "The data would also fit a small real effect of mulch",
+    "There is a 65% chance that mulch has no effect"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A large p-value says that the data do not speak against the null hypothesis. It does not show that the null hypothesis is true.",
+    "options": [
+     "A large p-value means that the data fit \"no effect\". They fit small effects as well.",
+     "Right: a result this far from 0 would be common if mulch did nothing.",
+     "Right: a true difference of 1 point could easily give a sample mean of 0.5.",
+     "The 65% is a chance for data like these, worked out as if there were no effect."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-14",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sample mean lies 1.6 standard errors above the null value, and its null distribution is normal. The alternative says \"greater\". What is the p-value?",
+   "why": {
+    "correct": "The area to the right of $z = 1.6$ under the normal curve is $1 - 0.9452 = 0.0548$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      1.6,
+      "greater"
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        1.6,
+        "less"
+       ]
+      },
+      "why": "That is the area to the left. \"Greater\" points to the right tail."
+     },
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        1.6,
+        "two"
+       ]
+      },
+      "why": "That adds both tails. The alternative here names one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-15",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample mean lies 2.3 standard errors <i>below</i> the null value, and its null distribution is normal. The test is two-sided. What is the p-value?",
+   "why": {
+    "correct": "The area below $z = -2.3$ is 0.0107. Double it for the two tails: 0.0214."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      -2.3,
+      "two"
+     ]
+    },
+    "prob": true,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        -2.3,
+        "less"
+       ]
+      },
+      "why": "That is one tail. A two-sided test also counts results 2.3 standard errors above."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-16",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A study of a hand cream reports a p-value of 0.30 for \"the cream makes no difference\". Complete the reading.",
+   "why": {
+    "correct": "Condition, chance, meaning: keep that order."
+   },
+   "specific": {
+    "frame": "If the cream ___, a difference at least this large would appear in about ___ of such studies. So the data ___.",
+    "slots": {
+     "a": {
+      "label": "Condition",
+      "options": [
+       "made no difference",
+       "worked well"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The p-value is worked out from the null hypothesis, not from the alternative."
+      }
+     },
+     "b": {
+      "label": "How often",
+      "options": [
+       "30%",
+       "70%",
+       "3%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 minus the p-value. It has no use here.",
+       "2": "0.30 is 30 in 100."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "are not unusual under the null hypothesis",
+       "show that the cream has no effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fitting the null hypothesis does not show that it is true."
+      }
+     }
+    },
+    "model": "If the cream made no difference, a difference at least this large would appear in about 30% of such studies. So the data are not unusual under the null hypothesis."
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-17",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A program prints \"p = 0.000\" for a study. What does this mean?",
+   "options": [
+    "The null hypothesis has been shown to be false",
+    "The p-value is below 0.0005 and was rounded",
+    "The program could not work out an answer",
+    "The sample result matched the null value exactly or very nearly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With tests like these a p-value is small but not zero. Write p < 0.001.",
+    "options": [
+     "No p-value does that. Very rare results do happen.",
+     "Right: report it as p < 0.001. It is small, but it is not zero.",
+     "It did. The answer is just too small for three decimal places.",
+     "Then the two-sided p-value would be 1, the largest there is."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-value-meaning-18",
+   "unit": "hypothesis-tests",
+   "topic": "p-value-meaning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a p-value count results that are <i>more</i> extreme than the one observed?",
+   "options": [
+    "One exact result can be rare even when nothing is going on",
+    "More extreme results are the ones the researchers hoped to see",
+    "The observed result might have been copied down wrongly by someone",
+    "Adding them makes the p-value small enough to publish"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In 1,000 coin tosses even exactly 500 heads has a chance of just 2.5%, though nothing could be less surprising.",
+    "options": [
+     "Right: with many possible outcomes, each single one has a small chance, so we ask about \"this far or farther\".",
+     "Hopes play no part in the calculation.",
+     "Errors in recording are not what this is about.",
+     "Adding outcomes makes the p-value larger, not smaller."
+    ]
+   }
+  }
+ ]
+}
