@@ -43,27 +43,31 @@
   },
   "menstrual-cycle-hormones-s2": {
    "kind": "quantitative",
-   "title": "Three calendars",
-   "text": "Three invented women have regular cycles. In each, the luteal phase lasts 14 days, and ovulation is counted as the last day of the follicular phase.",
+   "title": "Test strips and calendars",
+   "text": "Three invented patients tested their urine for LH each day. Take ovulation as the day after the test turned positive. The luteal phase is the cycle length minus the day of ovulation.",
    "invented": true,
    "table": {
-    "caption": "Cycle lengths (invented data for practice)",
+    "caption": "LH tests (invented data for practice)",
     "cols": [
-     "Woman",
+     "Patient",
+     "LH test positive on day",
      "Cycle length (days)"
     ],
     "rows": [
      [
-      "1",
+      "P",
+      "10",
       "25"
      ],
      [
-      "2",
-      "28"
+      "Q",
+      "17",
+      "32"
      ],
      [
-      "3",
-      "35"
+      "R",
+      "15",
+      "25"
      ]
     ]
    }
@@ -305,31 +309,38 @@
    "type": "numeric",
    "practice": "3",
    "level": "apply",
-   "diff": 1,
-   "q": "On which day of her cycle does woman 3 ovulate?",
+   "diff": 2,
+   "q": "How long is the luteal phase of patient R, in days?",
    "stimulus": "menstrual-cycle-hormones-s2",
    "why": {
-    "correct": "35 − 14 = day 21. Count back from the next period, not forward from the last."
+    "correct": "Ovulation on day 16. 25 − 16 = 9 days."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      35,
-      14
+      25,
+      {
+       "fn": "add",
+       "args": [
+        15,
+        1
+       ]
+      }
      ]
     },
     "prob": false,
+    "unit": "days",
     "askUnit": false,
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 14,
-      "why": "Day 14 fits a 28-day cycle. Here the follicular phase is longer."
+      "value": 10,
+      "why": "That counts from the positive test. Ovulation comes a day later."
      },
      {
-      "value": 17.5,
-      "why": "The middle of the cycle is the time of ovulation in a 28-day cycle, not in this one."
+      "value": 14,
+      "why": "That is the usual length. Work it out from the dates of this patient."
      }
     ]
    }
@@ -339,25 +350,25 @@
    "unit": "reproductive-physiology",
    "topic": "menstrual-cycle-hormones",
    "type": "single",
-   "practice": "1",
+   "practice": "5",
    "level": "analyze",
-   "diff": 2,
-   "q": "What differs between these women?",
+   "diff": 3,
+   "q": "P and R have cycles of the same length. What is different in R?",
    "stimulus": "menstrual-cycle-hormones-s2",
    "options": [
-    "How long a follicle takes to ripen",
-    "How long the corpus luteum lives",
-    "How long the LH surge goes on",
-    "How long the endometrium bleeds"
+    "The follicle ripens later, and the corpus luteum fails sooner",
+    "The follicle ripens sooner, and the corpus luteum lasts longer",
+    "The surge comes twice, once in each half of the cycle",
+    "The period starts before the corpus luteum has formed"
    ],
    "correct": 0,
    "why": {
-    "correct": "The life of the corpus luteum is fairly fixed. The time to grow a follicle is not.",
+    "correct": "A luteal phase of 9 days leaves little time for an embryo to settle before progesterone falls.",
     "options": [
-     "Right: the follicular phase lasts 11, 14 and 21 days here.",
-     "It is given as 14 days in all three.",
-     "It lasts one to two days in any cycle.",
-     "This does not set the length of the cycle."
+     "Right: 16 days before ovulation and 9 after, against 11 and 14 in P.",
+     "It is the other way round. The LH test turns positive 5 days later in R.",
+     "Each patient has one positive day.",
+     "It forms at ovulation, 9 days before the period."
     ]
    }
   },
@@ -367,34 +378,33 @@
    "topic": "menstrual-cycle-hormones",
    "type": "numeric",
    "practice": "6",
-   "level": "analyze",
-   "diff": 3,
-   "q": "A blood test for ovulation measures progesterone at its peak, a week after ovulation. Often it is called the day 21 test. On which day should woman 3 have it?",
+   "level": "apply",
+   "diff": 2,
+   "q": "Progesterone peaks about a week after ovulation. On which cycle day should Q have a blood test that looks for this peak?",
    "stimulus": "menstrual-cycle-hormones-s2",
    "why": {
-    "correct": "She ovulates on day 21, so the peak is near day 28. On day 21 the test would be low and could mislead."
+    "correct": "Ovulation on day 18, plus 7 days: day 25. The usual advice of day 21 fits only a 28-day cycle."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        35,
-        14
-       ]
-      },
+      17,
+      1,
       7
      ]
     },
     "prob": false,
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.2,
     "mistakes": [
      {
       "value": 21,
-      "why": "That fits a 28-day cycle. Woman 3 has only just ovulated on day 21."
+      "why": "Day 21 fits a cycle of 28 days. Q ovulates later."
+     },
+     {
+      "value": 24,
+      "why": "That adds the week to the day of the LH test. Ovulation comes a day after it."
      }
     ]
    }
