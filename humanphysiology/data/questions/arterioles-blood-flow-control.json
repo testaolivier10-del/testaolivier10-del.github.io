@@ -1,0 +1,770 @@
+{
+ "stimuli": {
+  "arterioles-blood-flow-control-s1": {
+   "kind": "quantitative",
+   "title": "A blocked arm",
+   "text": "A cuff on the upper arm stops all blood flow in a volunteer's forearm for 1, 3 or 5 minutes. Then the cuff is opened. At rest the flow is 3.0 mL per minute for each 100 mL of forearm.",
+   "invented": true,
+   "table": {
+    "caption": "Blood flow for each 100 mL of forearm (invented data for practice)",
+    "cols": [
+     "Time without flow (min)",
+     "Highest flow after release (mL/min)",
+     "Extra blood after release, above rest (mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "2.4"
+     ],
+     [
+      "3",
+      "18",
+      "7.9"
+     ],
+     [
+      "5",
+      "25",
+      "14.4"
+     ]
+    ]
+   }
+  },
+  "arterioles-blood-flow-control-s2": {
+   "kind": "quantitative",
+   "title": "A kidney without nerves",
+   "text": "An animal kidney is kept alive outside the body and supplied by a pump. Flow was measured at five pressures, before and after a drug that stops all smooth muscle from contracting. The venous pressure is zero.",
+   "invented": true,
+   "table": {
+    "caption": "Flow at five pressures (invented data for practice)",
+    "cols": [
+     "Perfusion pressure (mmHg)",
+     "Flow before the drug (mL/min)",
+     "Flow after the drug (mL/min)"
+    ],
+    "rows": [
+     [
+      "50",
+      "62",
+      "170"
+     ],
+     [
+      "80",
+      "100",
+      "272"
+     ],
+     [
+      "110",
+      "104",
+      "374"
+     ],
+     [
+      "140",
+      "108",
+      "476"
+     ],
+     [
+      "170",
+      "150",
+      "578"
+     ]
+    ]
+   }
+  },
+  "arterioles-blood-flow-control-s3": {
+   "kind": "quantitative",
+   "title": "Rings of artery in a bath",
+   "text": "Two rings cut from the same artery hang in warm saline. The lining cells have been rubbed off one of them. Norepinephrine makes both contract, and then other substances are added.",
+   "invented": true,
+   "table": {
+    "caption": "Tension as a percent of the norepinephrine value (invented data for practice)",
+    "cols": [
+     "Added to norepinephrine",
+     "Ring with its lining: tension (%)",
+     "Ring without lining: tension (%)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "100",
+      "100"
+     ],
+     [
+      "Acetylcholine",
+      "38",
+      "103"
+     ],
+     [
+      "Acetylcholine and a blocker of nitric oxide production",
+      "95",
+      "102"
+     ],
+     [
+      "A drug that releases nitric oxide",
+      "20",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-arterioles-blood-flow-control-1",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that arterioles have tone at rest?",
+   "options": [
+    "Their walls are stiff, so that their width is fixed",
+    "Their smooth muscle is partly contracted",
+    "Their smooth muscle is relaxed until a nerve fires",
+    "Their walls pulse in time with each beat of the heart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tone is a middle setting. It makes control possible in both directions.",
+    "options": [
+     "They can change width at any moment.",
+     "Right: from there it can contract more or let go.",
+     "Then flow could be cut but never raised.",
+     "Tone is a steady pull, not a pulse."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-2",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much blood did 100 mL of forearm miss during the 3 minute block, in mL?",
+   "stimulus": "arterioles-blood-flow-control-s1",
+   "why": {
+    "correct": "3.0 mL each minute for 3 minutes: 9.0 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7.9,
+      "why": "That is what came back afterward. The question asks what was missed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-3",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the missed blood was repaid after the 5 minute block?",
+   "stimulus": "arterioles-blood-flow-control-s1",
+   "why": {
+    "correct": "It missed 3.0 × 5 = 15 mL and got 14.4 mL extra: 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14.4,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14.4,
+        25
+       ]
+      },
+      "why": "Compare it with the blood that was missed, 3.0 × 5, not with the highest flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-4",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nerves to the arm were numbed in a repeat, and the result was the same. What caused the burst of flow?",
+   "stimulus": "arterioles-blood-flow-control-s1",
+   "options": [
+    "A rise in arterial pressure that built up while the cuff was closed",
+    "A signal that the brain sent when it felt the pain in the arm",
+    "Chemicals that piled up in the tissue and relaxed its arterioles",
+    "Blood that was trapped under the cuff and rushed into the forearm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is reactive hyperemia. The longer the block, the more builds up and the larger the response.",
+    "options": [
+     "One forearm holds a small share of the flow, so the pressure hardly changes.",
+     "The nerves were numbed.",
+     "Right: with no blood to wash them away, they build up, and oxygen runs low.",
+     "Blood trapped under a cuff is far less than 14 mL, and flow stayed high for minutes."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-5",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cuff is only half closed instead, so flow drops to 1.5 mL/min at first. Which course is most likely over the next minutes, with the cuff unchanged?",
+   "stimulus": "arterioles-blood-flow-control-s1",
+   "options": [
+    "The flow creeps back up part of the way",
+    "The flow drifts down to zero",
+    "The flow stays at 1.5 mL/min",
+    "The flow jumps to 18 mL/min"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same thing happens beyond a narrowed artery in disease. The arterioles open up and hide the problem at rest.",
+    "options": [
+     "Right: the arterioles beyond the cuff widen and make up for part of the added resistance.",
+     "Wider arterioles push it the other way.",
+     "It would if the arterioles could not respond.",
+     "The narrow stretch under the cuff still limits it."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-6",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the resistance rise between 80 and 140 mmHg before the drug?",
+   "stimulus": "arterioles-blood-flow-control-s2",
+   "why": {
+    "correct": "At 80 mmHg: 80/100 = 0.80. At 140 mmHg: 140/108 = 1.30. The ratio is 1.62."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        140,
+        108
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        80,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        80
+       ]
+      },
+      "why": "That is the rise in pressure. The flow rose a little too, so divide each pressure by its own flow."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        108,
+        100
+       ]
+      },
+      "why": "That is the rise in flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-7",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of their radius did the resistance vessels lose between 80 and 140 mmHg before the drug?",
+   "stimulus": "arterioles-blood-flow-control-s2",
+   "why": {
+    "correct": "The resistance rose 1.62 times, so the radius fell to (1/1.62) to the power 1/4 = 0.886. That is a loss of about 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              80,
+              100
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              140,
+              108
+             ]
+            }
+           ]
+          },
+          0.25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              80,
+              100
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              140,
+              108
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the fall if the radius counted once. Take the fourth root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-8",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "arterioles-blood-flow-control-s2",
+   "options": [
+    "The drug makes the kidney use more oxygen, so it needs more flow",
+    "The drug narrows the vessels, so the flow depends on the pump",
+    "The vessels still control the flow, but at a higher level than before",
+    "Without active muscle the flow just follows the pressure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fixed resistance gives a straight line through zero. The flat stretch before the drug was the work of smooth muscle.",
+    "options": [
+     "Flow follows the pressure exactly, which has nothing to do with need.",
+     "Flow went up at each pressure, so the vessels widened.",
+     "Then the flow would level off somewhere. It keeps rising in step.",
+     "Right: 3.4 mL/min for each mmHg at every step, so the resistance is fixed."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-9",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does control fail at 50 mmHg before the drug?",
+   "stimulus": "arterioles-blood-flow-control-s2",
+   "options": [
+    "The muscle is squeezed as hard as it can be, and it tires",
+    "The arterioles are already open as far as they can go",
+    "The nerves no longer send a signal to widen the vessels",
+    "The pump sends too little blood to fill the arterioles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Autoregulation has a range. Below it the vessels are fully open, and above it they cannot hold against the pressure.",
+    "options": [
+     "At low pressure the arterioles open up. They do not squeeze.",
+     "Right: with no room left to widen, flow falls with the pressure.",
+     "This kidney has no working nerves at any pressure.",
+     "Low flow is the result here. The question is why the vessels do not make up for it."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-10",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which cells does acetylcholine act to relax the ring?",
+   "stimulus": "arterioles-blood-flow-control-s3",
+   "options": [
+    "The lining cells, which then signal to the muscle",
+    "The muscle cells, which have their own receptors for it",
+    "The nerve endings, which stop releasing norepinephrine",
+    "The elastic fibers, which get softer when it binds to them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remove a part and see what is lost. The relaxation went away with the lining.",
+    "options": [
+     "Right: without the lining there is no relaxation at all.",
+     "Then the ring without a lining would relax too.",
+     "Norepinephrine comes from the bath here, and both rings would respond the same.",
+     "The fibers are present in both rings."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-11",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows add?",
+   "stimulus": "arterioles-blood-flow-control-s3",
+   "options": [
+    "Nitric oxide keeps the lining alive, and this relaxes the ring",
+    "Nitric oxide is made by the muscle, and it acts on the lining",
+    "Nitric oxide is the messenger, and the muscle can respond to it",
+    "Nitric oxide blocks norepinephrine from reaching the bare ring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One row shows that the messenger is needed, the other that it is enough.",
+    "options": [
+     "The muscle relaxes with nitric oxide even where there is no lining.",
+     "The ring without lining responds to nitric oxide, so the muscle is the target.",
+     "Right: blocking its production stops the effect, and supplying it works without a lining.",
+     "Both rings contracted to 100% first, so norepinephrine reached them."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-12",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a living artery the lining is damaged by years of smoking. Blood flow through the artery suddenly doubles. What do you expect?",
+   "stimulus": "arterioles-blood-flow-control-s3",
+   "options": [
+    "It widens more than usual, as the flow drags harder on it",
+    "It narrows to half its width to bring the flow back down",
+    "It keeps its usual response, as the nerves do this work",
+    "It widens less than usual, as less nitric oxide is made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This response, flow-mediated dilation, is used in research as a test of the health of the lining.",
+    "options": [
+     "The drag is the signal, but damaged cells answer it with less nitric oxide.",
+     "No such response is built into a large artery.",
+     "This response is local. It comes from the lining.",
+     "Right: fast flow drags on the lining, and healthy lining cells answer with nitric oxide."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-13",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest a calf receives 0.05 L/min at a perfusion pressure of 90 mmHg. While its owner climbs stairs, it receives 0.60 L/min at 99 mmHg. Write the setup for the new resistance as a fraction of the old one. Then give the number.",
+   "why": {
+    "correct": "Old: 90/0.05 = 1800. New: 99/0.60 = 165 mmHg per L/min. The ratio is 0.092, so the resistance fell to about 9%."
+   },
+   "setup": {
+    "answer": "(99/0.60) / (90/0.05)",
+    "mistakes": [
+     {
+      "expr": "(90/0.05) / (99/0.60)",
+      "why": "That is old over new. The question asks for the new one as a fraction of the old one."
+     },
+     {
+      "expr": "(0.60/0.05) / (99/90)",
+      "why": "Resistance is pressure over flow, not flow over pressure."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         99,
+         0.6
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         90,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-14",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "All the arterioles of the gut narrow. What happens to the pressure in the arteries just before them and in the capillaries just after them?",
+   "options": [
+    "It rises in both places",
+    "It rises before them and falls after them",
+    "It falls before them and rises after them",
+    "It falls in both places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a foot on a garden hose. This matters for the next topic, where capillary pressure sets the leak of fluid.",
+    "options": [
+     "Less pressure is left after a larger drop.",
+     "Right: blood backs up in front of the resistance, and more pressure is lost across it.",
+     "That is what happens when arterioles open.",
+     "Less blood runs off, so the arteries in front stay fuller."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-15",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "During a run, epinephrine in the blood narrows arterioles in the skin and gut and widens many in skeletal muscle. How can one hormone do both?",
+   "options": [
+    "The arterioles carry different receptors for it",
+    "It changes into two forms, one for each organ",
+    "It reaches the organs at quite different levels",
+    "The arterioles are of a very different width"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"Autonomic neurotransmitters\": the receptor decides the response. Skeletal muscle arterioles have many β2 receptors.",
+    "options": [
+     "Right: α1 receptors contract the muscle, and β2 receptors relax it.",
+     "The same molecule reaches every organ.",
+     "They all receive the same arterial blood.",
+     "Width does not decide whether muscle contracts or relaxes."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-16",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which changes in the fluid around an arteriole make it widen? Select all that apply.",
+   "options": [
+    "Less oxygen",
+    "Less carbon dioxide",
+    "More potassium and adenosine",
+    "More endothelin"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask what a working cell uses up and what it gives off. Those changes open the vessels that feed it.",
+    "options": [
+     "Right: a busy tissue uses it up. (In the lungs the response is the opposite.)",
+     "Not right: working cells make more of it, and more of it widens the vessel.",
+     "Right: both leak out of working cells.",
+     "Not right: endothelin is a strong constrictor from the lining."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-17",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the nerves of the arterioles is right? Select all that apply.",
+   "options": [
+    "Most arterioles get both sympathetic and parasympathetic nerves",
+    "They widen when the sympathetic nerves fire faster",
+    "Their tone is gone once the sympathetic nerves are cut",
+    "They widen when the sympathetic nerves fire more slowly"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "One nerve supply can work both ways, because it is never silent.",
+    "options": [
+     "Not right: most get sympathetic nerves alone.",
+     "Not right: norepinephrine acts on α1 receptors and narrows most of them.",
+     "Not right: tone falls, and the part that the muscle makes by itself remains.",
+     "Right: the nerves fire all the time, so less firing means less squeeze."
+    ]
+   }
+  },
+  {
+   "id": "hph-arterioles-blood-flow-control-18",
+   "unit": "blood-vessels",
+   "topic": "arterioles-blood-flow-control",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two kinds of extra flow.",
+   "why": {
+    "correct": "Active: more work. Reactive: a debt from lost flow. The mechanism is largely shared."
+   },
+   "specific": {
+    "frame": "After your leg has been held in a tight cuff, the burst of flow is ___ hyperemia. While you pedal, the high flow in the leg is ___ hyperemia. In both, the signals are mostly ___.",
+    "slots": {
+     "a": {
+      "label": "After the cuff",
+      "options": [
+       "reactive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That name is for extra flow during extra work."
+      }
+     },
+     "b": {
+      "label": "While pedaling",
+      "options": [
+       "active",
+       "reactive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That name is for the payback after a block."
+      }
+     },
+     "c": {
+      "label": "Signals",
+      "options": [
+       "chemicals from the tissue",
+       "nerves from the spinal cord",
+       "hormones from the kidney"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both still happen when the nerves are blocked.",
+       "2": "A hormone would reach all organs, not just the one leg."
+      }
+     }
+    },
+    "model": "After your leg has been held in a tight cuff, the burst of flow is reactive hyperemia. While you pedal, the high flow in the leg is active hyperemia. In both, the signals are mostly chemicals from the tissue."
+   }
+  }
+ ]
+}
