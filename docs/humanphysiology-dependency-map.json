@@ -2710,6 +2710,102 @@
    ]
   },
   {
+   "id": "active-transport",
+   "term": "active transport",
+   "aliases": [
+    "actively transported"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "carrier-protein"
+   ]
+  },
+  {
+   "id": "primary-active-transport",
+   "term": "primary active transport",
+   "aliases": [
+    "ion pump"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "active-transport"
+   ]
+  },
+  {
+   "id": "sodium-potassium-pump",
+   "term": "sodium-potassium pump",
+   "aliases": [
+    "Na+/K+ pump",
+    "Na+/K+-ATPase",
+    "Na/K pump",
+    "sodium pump"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "primary-active-transport"
+   ]
+  },
+  {
+   "id": "electrogenic-transport",
+   "term": "electrogenic",
+   "aliases": [
+    "electrogenic pump"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "sodium-potassium-pump"
+   ]
+  },
+  {
+   "id": "secondary-active-transport",
+   "term": "secondary active transport",
+   "aliases": [
+    "coupled transport"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "active-transport",
+    "sodium-potassium-pump"
+   ]
+  },
+  {
+   "id": "symporter",
+   "term": "symporter",
+   "aliases": [
+    "symport",
+    "cotransporter",
+    "cotransport"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "secondary-active-transport"
+   ]
+  },
+  {
+   "id": "antiporter",
+   "term": "antiporter",
+   "aliases": [
+    "antiport",
+    "exchanger",
+    "countertransport"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "secondary-active-transport"
+   ]
+  },
+  {
+   "id": "pump-leak-balance",
+   "term": "pump-leak balance",
+   "aliases": [
+    "pump-leak steady state"
+   ],
+   "taughtIn": "active-transport",
+   "dependsOn": [
+    "sodium-potassium-pump"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -2837,6 +2933,92 @@
    "taughtIn": "cardiac-action-potentials",
    "dependsOn": [
     "cardiac-plateau"
+   ]
+  },
+  {
+   "id": "electrocardiogram",
+   "term": "electrocardiogram",
+   "aliases": [
+    "ECG",
+    "EKG"
+   ],
+   "taughtIn": "ecg",
+   "dependsOn": []
+  },
+  {
+   "id": "av-node",
+   "term": "atrioventricular node",
+   "aliases": [
+    "AV node"
+   ],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "sinoatrial-node"
+   ]
+  },
+  {
+   "id": "his-purkinje",
+   "term": "Purkinje fiber",
+   "aliases": [
+    "bundle of His",
+    "bundle branch"
+   ],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "av-node"
+   ]
+  },
+  {
+   "id": "p-wave",
+   "term": "P wave",
+   "aliases": [],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "qrs-complex",
+   "term": "QRS complex",
+   "aliases": [
+    "QRS"
+   ],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "t-wave",
+   "term": "T wave",
+   "aliases": [],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "electrocardiogram"
+   ]
+  },
+  {
+   "id": "pr-interval",
+   "term": "PR interval",
+   "aliases": [],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "p-wave",
+    "qrs-complex",
+    "av-node"
+   ]
+  },
+  {
+   "id": "arrhythmia",
+   "term": "arrhythmia",
+   "aliases": [
+    "atrial fibrillation",
+    "ventricular fibrillation",
+    "heart block"
+   ],
+   "taughtIn": "ecg",
+   "dependsOn": [
+    "electrocardiogram"
    ]
   }
  ],
