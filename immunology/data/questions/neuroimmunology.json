@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "neuroimmunology-s1": {
+   "kind": "quantitative",
+   "title": "A cytokine in the brain",
+   "text": "Invented data in the style of animal studies. Rats are given one of four treatments, and food eaten and movement are measured over 12 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Rats over 12 hours (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Food eaten (% of usual)",
+     "Movement (% of usual)",
+     "IL-1β in blood"
+    ],
+    "rows": [
+     [
+      "salt solution",
+      "100",
+      "100",
+      "not detected"
+     ],
+     [
+      "killed bacteria into the body",
+      "38",
+      "44",
+      "high"
+     ],
+     [
+      "IL-1β alone, a small dose into the body",
+      "42",
+      "50",
+      "high"
+     ],
+     [
+      "IL-1β with a blocker of its receptor given first",
+      "94",
+      "91",
+      "high"
+     ]
+    ]
+   }
+  },
+  "neuroimmunology-s2": {
+   "kind": "quantitative",
+   "title": "Cutting and stimulating a nerve",
+   "text": "Invented data in the style of published work. Mice are given a dose of bacterial LPS, and TNF in the blood is measured after 90 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "TNF 90 minutes after LPS (invented data for practice)",
+    "cols": [
+     "Group",
+     "TNF (ng/mL)"
+    ],
+    "rows": [
+     [
+      "LPS alone",
+      "4.8"
+     ],
+     [
+      "LPS, vagus nerve stimulated",
+      "1.6"
+     ],
+     [
+      "LPS, vagus nerve cut",
+      "7.9"
+     ],
+     [
+      "LPS, vagus stimulated, spleen removed",
+      "4.6"
+     ],
+     [
+      "LPS, vagus stimulated, with a blocker of the α7 receptor",
+      "4.4"
+     ]
+    ]
+   }
+  },
+  "neuroimmunology-s3": {
+   "kind": "quantitative",
+   "title": "Stress, hormones and a vaccine",
+   "text": "Invented data in the style of published studies. Adults get the same vaccine. Blood is taken before the vaccine and antibody is measured four weeks later.",
+   "invented": true,
+   "table": {
+    "caption": "Three groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Cortisol in the morning (nmol/L)",
+     "Antibody at 4 weeks (units)",
+     "Lymphocytes in blood (cells per µL)"
+    ],
+    "rows": [
+     [
+      "low reported stress",
+      "360",
+      "1,500",
+      "2,100"
+     ],
+     [
+      "high reported stress for months",
+      "520",
+      "780",
+      "1,650"
+     ],
+     [
+      "one hour of hard exercise before the blood draw",
+      "540",
+      "not measured",
+      "3,400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-neuroimmunology-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "neuroimmunology-s1",
+   "options": [
+    "IL-1β is made by the brain",
+    "The rats were poisoned by the dose",
+    "One cytokine is enough",
+    "Killed bacteria act through movement"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sickness behavior is a response the body produces, not simply damage done by a microbe.",
+    "options": [
+     "The table does not say where it comes from.",
+     "A blocker of the receptor prevents the effect, so it works through the receptor.",
+     "Right: with no microbe at all, IL-1β lowers eating and movement as much as killed bacteria do.",
+     "Movement is a result here, not a cause."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the last row matter?",
+   "stimulus": "neuroimmunology-s1",
+   "options": [
+    "It shows that movement causes eating",
+    "It shows that IL-1β was cleared from the blood",
+    "It shows that the blocker gives the rats an appetite",
+    "The effect runs through the IL-1 receptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High cytokine, no effect: the receptor is the step that matters.",
+    "options": [
+     "Neither causes the other here.",
+     "The last column says it is still high.",
+     "They return to 94% of usual, not above it.",
+     "Right: the cytokine is still high, and blocking its receptor removes the effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does movement fall after killed bacteria?",
+   "stimulus": "neuroimmunology-s1",
+   "why": {
+    "correct": "$100 - 44 = 56$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      44
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2.3,
+      "why": "That is the ratio 100/44, not a difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why would sickness behavior have been favored by natural selection?",
+   "stimulus": "neuroimmunology-s1",
+   "options": [
+    "It saves energy and keeps it for the response",
+    "It makes the microbe grow more slowly in the gut",
+    "It raises the number of naive T cells",
+    "It passes the infection to fewer other animals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Explanations of this kind are plausible stories until they are tested. Say which evidence would test them.",
+    "options": [
+     "Right: fever and an immune response are costly, and resting cuts other costs.",
+     "The behavior is in the animal, not in the microbe.",
+     "Nothing here changes T cell numbers.",
+     "Possible in some settings, but the first reason is the one the data support."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage does stimulating the vagus nerve lower TNF?",
+   "stimulus": "neuroimmunology-s2",
+   "why": {
+    "correct": "$\\frac{4.8 - 1.6}{4.8} \\times 100 = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          4.8,
+          1.6
+         ]
+        },
+        4.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the share that remains, not the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows show about where the effect acts?",
+   "stimulus": "neuroimmunology-s2",
+   "options": [
+    "The α7 receptor is on the vagus nerve itself",
+    "The spleen makes the vagus nerve work",
+    "It needs the spleen and the α7 receptor",
+    "It needs neither, since TNF is high anyway"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A route is shown by removing each step in turn.",
+    "options": [
+     "It sits on macrophages, the cells that release TNF.",
+     "The nerve works without the spleen. Its effect on TNF does not.",
+     "Right: removing either one leaves TNF near the level with LPS alone.",
+     "TNF is high because the effect has been blocked."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add?",
+   "stimulus": "neuroimmunology-s2",
+   "options": [
+    "The vagus nerve carries TNF to the blood",
+    "Cutting a nerve causes an infection",
+    "The nerve damps TNF at rest too",
+    "TNF is made in the nerve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A brake shows itself when you remove it.",
+    "options": [
+     "Nerves carry signals, not cytokines, and cutting it raised TNF.",
+     "The group has the same LPS as the others.",
+     "Right: with the nerve cut, TNF goes above the level with LPS alone.",
+     "TNF here comes from macrophages, mostly in the spleen."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Devices that stimulate the vagus nerve are being tried in rheumatoid arthritis, and one was approved in the United States in 2025. Which result would best support a wider use?",
+   "stimulus": "neuroimmunology-s2",
+   "options": [
+    "Patients saying they feel better after a week",
+    "Lower TNF in blood two hours after switching it on",
+    "Lower TNF in mice given LPS",
+    "Less joint damage over a year, against a sham"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask for the outcome that matters, over a time that matters, against the right control.",
+    "options": [
+     "Without a sham control this is hard to read.",
+     "It is a step on the route, not an outcome for the patient.",
+     "Mouse data cannot settle the use in people.",
+     "Right: a long outcome that matters, with a control for the device itself."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the antibody response lower in the high stress group?",
+   "stimulus": "neuroimmunology-s3",
+   "why": {
+    "correct": "$\\frac{1{,}500}{780} = 1.9$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1500,
+      780
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 720,
+      "why": "That is the difference in units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The third group has high cortisol and more lymphocytes in blood, not fewer. How can both be true?",
+   "stimulus": "neuroimmunology-s3",
+   "options": [
+    "Cortisol raises lymphocyte numbers everywhere",
+    "Exercise makes new lymphocytes within an hour",
+    "Cells move in and out of the blood fast",
+    "The measurement in the third group is a mistake"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adrenaline pushes cells into the blood within minutes, and cortisol moves them out over hours. A single blood count can mislead.",
+    "options": [
+     "In the long stress group the count is lower.",
+     "New lymphocytes take days to be made.",
+     "Right: a blood count is a snapshot of where cells are, not how many the body holds.",
+     "Rises in blood lymphocytes right after exercise are well described."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the main weakness of comparing the first two groups?",
+   "stimulus": "neuroimmunology-s3",
+   "options": [
+    "Antibody was measured four weeks after the vaccine",
+    "The groups had different numbers of people",
+    "Cortisol was measured in the morning",
+    "People were not assigned to the groups by chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With people, the difference you are interested in is rarely the only difference.",
+    "options": [
+     "That is a reasonable time to measure.",
+     "Group size is not given, and unequal groups can still be compared.",
+     "Morning is the usual time, because the level follows a daily rhythm.",
+     "Right: long stress goes with sleep, smoking, age and illness, any of which could lower the response."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which design would come closest to testing whether cortisol itself lowers the response?",
+   "stimulus": "neuroimmunology-s3",
+   "options": [
+    "Compare people with naturally high and low cortisol",
+    "Ask the groups about their sleep as well",
+    "Give the drug or a placebo by chance, then vaccinate",
+    "Measure cortisol more often in the same two groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Assignment by chance is what turns a comparison into a test of a cause.",
+    "options": [
+     "That is the same weakness again.",
+     "Useful, but it still leaves other differences.",
+     "Right: assignment by chance separates the hormone from everything that travels with stress.",
+     "Better measurement of the same comparison does not fix it."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cytokines mainly produce sickness behavior?",
+   "options": [
+    "IL-4, IL-5 and IL-13",
+    "IL-1β, IL-6 and TNF",
+    "Type I interferons alone",
+    "IL-2 and IL-15"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a vaccine can give you a day of feeling flat: the same signals, at a smaller scale.",
+    "options": [
+     "Those drive type 2 responses against worms.",
+     "Right: the same cytokines that drive fever and the acute phase response.",
+     "They add to the feeling, and they are not the main drivers.",
+     "Those keep T cells growing and alive."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations show that the nervous system reaches immune organs? Select all that apply.",
+   "options": [
+    "Lymphocytes carry receptors for noradrenaline",
+    "T cells send axons to the spinal cord",
+    "Lymph nodes contain their own small brains",
+    "Nerve fibers run into the spleen along its vessels",
+    "Cutting the vagus nerve raises TNF after LPS"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Fibers in the tissue, receptors on the cells, and an effect when the nerve is cut: that is the usual evidence that a connection is real.",
+    "options": [
+     "So they can read the signal.",
+     "T cells are not nerve cells.",
+     "Nodes hold lymphocytes and supporting cells, not nerve centers.",
+     "They release noradrenaline into the tissue.",
+     "A nerve route damps the response."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a doctor giving a high dose of a cortisol-like drug expect fewer symptoms and a higher risk of infection?",
+   "options": [
+    "It damps cytokines and immune cells",
+    "It kills the microbe directly",
+    "It replaces antibody while the body makes its own",
+    "It raises the number of T cells in tissues"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Damping the response is the point and the price.",
+    "options": [
+     "Right: the symptoms come from the response, and so does much of the defense.",
+     "These drugs have no action on microbes.",
+     "It is a hormone-like drug, not an antibody.",
+     "It moves lymphocytes out of the blood and damps them."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Vaccine trials have reported slightly higher antibody levels after a morning dose than an afternoon dose in some settings. What should a reader conclude?",
+   "options": [
+    "Afternoon vaccination should be stopped",
+    "The daily rhythm has no effect on immunity",
+    "Timing may matter a little, and more trials are needed",
+    "Antibody levels resist comparison between times of day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The honest answer to a small, mixed set of results is that it is unsettled.",
+    "options": [
+     "A small difference in some trials does not support that.",
+     "Rhythms in cell numbers and responses are well described.",
+     "Right: the effects reported are small, and they differ between vaccines and groups.",
+     "They can be compared, if the groups are otherwise alike."
+    ]
+   }
+  },
+  {
+   "id": "imm-neuroimmunology-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "neuroimmunology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the inflammatory reflex.",
+   "why": {
+    "correct": "The acetylcholine in the spleen comes from T cells that make it, not from the vagus nerve itself."
+   },
+   "specific": {
+    "frame": "Signals in the vagus nerve lead, through the spleen, to acetylcholine acting on the ___ receptor of macrophages, which ___ their release of TNF.",
+    "slots": {
+     "a": {
+      "label": "Receptor",
+      "options": [
+       "α7 nicotinic",
+       "IL-1",
+       "β2 adrenergic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a cytokine receptor, not one for acetylcholine.",
+       "2": "That one binds noradrenaline, a step earlier in this route."
+      }
+     },
+     "b": {
+      "label": "Effect",
+      "options": [
+       "lowers",
+       "raises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The route damps inflammation."
+      }
+     }
+    },
+    "model": "Signals in the vagus nerve lead, through the spleen, to acetylcholine acting on the α7 nicotinic receptor of macrophages, which lowers their release of TNF."
+   }
+  }
+ ]
+}
