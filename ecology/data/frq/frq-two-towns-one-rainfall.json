@@ -1,0 +1,161 @@
+{
+ "id": "frq-two-towns-one-rainfall",
+ "type": "problem",
+ "title": "Two towns with the same rainfall",
+ "units": [
+  "biomes-waters"
+ ],
+ "topics": [
+  "climate-diagrams",
+  "dry-biomes",
+  "tropical-biomes"
+ ],
+ "practices": [
+  "3",
+  "1",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Calder and Oriva",
+  "invented": true,
+  "text": "Both towns get 480 mm of rain a year. A month is dry when its rain in mm is less than twice its temperature in °C.",
+  "table": {
+   "caption": "Average climate, every second month (invented data for practice)",
+   "cols": [
+    "Month",
+    "Calder (°C)",
+    "Calder (mm)",
+    "Oriva (°C)",
+    "Oriva (mm)"
+   ],
+   "rows": [
+    [
+     "January",
+     "−8",
+     "10",
+     "10",
+     "85"
+    ],
+    [
+     "March",
+     "2",
+     "25",
+     "13",
+     "55"
+    ],
+    [
+     "May",
+     "13",
+     "70",
+     "18",
+     "25"
+    ],
+    [
+     "July",
+     "21",
+     "75",
+     "25",
+     "2"
+    ],
+    [
+     "September",
+     "14",
+     "40",
+     "22",
+     "15"
+    ],
+    [
+     "November",
+     "0",
+     "20",
+     "14",
+     "60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which of the six months are dry in Oriva? Show the comparison for one of them.",
+   "rubric": [
+    {
+     "point": "May, July and September.",
+     "accept": [
+      "all three and no others"
+     ]
+    },
+    {
+     "point": "For example, in May 2 × 18 = 36, and 25 mm is less than 36.",
+     "accept": [
+      "a right comparison for July or September"
+     ]
+    }
+   ],
+   "sample": "May, July and September are dry. In May, twice the temperature is 36, and only 25 mm of rain falls. In March, twice the temperature is 26 and 55 mm falls, so March is not dry."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the most likely biome of each town and give one reason for each.",
+   "rubric": [
+    {
+     "point": "Calder: temperate grassland, with cold winters, most rain in the warm season, and too little rain for closed forest.",
+     "accept": [
+      "prairie or steppe with a reason"
+     ]
+    },
+    {
+     "point": "Oriva: Mediterranean shrubland, with mild wet winters and dry summers.",
+     "accept": [
+      "chaparral with a reason"
+     ]
+    }
+   ],
+   "sample": "Calder is most likely temperate grassland. Its winters are cold, its rain comes mainly in summer, and the total is low for a forest. Oriva is most likely Mediterranean shrubland, because its winters are mild and wet and its summers are dry."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The hills of Oriva burned in 2010 and again in 2013. Before 2010 half of the shrub cover was a species that grows back only from seed. Today it is nearly gone, while a shrub that sprouts from its base is still common. Explain the difference.",
+   "rubric": [
+    {
+     "point": "Young plants of the first species were killed in 2013 before they had made seeds, so the seed bank was empty.",
+     "accept": [
+      "three years was too short to refill the seed store"
+     ]
+    },
+    {
+     "point": "The other shrub survived both fires below the ground and grew new shoots.",
+     "accept": [
+      "its roots or stem base lived"
+     ]
+    }
+   ],
+   "sample": "The first fire killed the adult seeders, and their seeds sprouted. Three years later the second fire killed the young plants before they had set seed, so no seeds were left in the soil. The resprouter lost its shoots each time, but its living base grew new ones."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student claims that grazing, not climate, keeps trees out of the land around Calder. Describe a test, with a control and replicates, and say what result would support the claim.",
+   "rubric": [
+    {
+     "point": "Fence grazers out of several plots, and compare with similar plots left open.",
+     "accept": [
+      "fenced and open plots chosen by chance, several of each"
+     ]
+    },
+    {
+     "point": "The claim is supported if trees establish inside the fences and not outside. If they fail in both, climate or fire is the more likely cause.",
+     "accept": [
+      "a clear link between the result and the claim"
+     ]
+    }
+   ],
+   "sample": "Choose twenty similar plots, pick ten by lot, and fence them against grazers. Leave the other ten open. Count tree seedlings and saplings for ten years or more. If trees grow up inside the fences and not outside, grazing was holding them back. If they fail in both, climate or another factor such as fire is more likely."
+  }
+ ],
+ "points": 8
+}
