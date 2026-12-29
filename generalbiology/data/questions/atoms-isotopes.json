@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "atoms-isotopes-s1": {
+   "kind": "quantitative",
+   "title": "Four atoms",
+   "text": "Each row is one atom.",
+   "source": "Counts for phosphorus-31, phosphorus-32, sulfur-32 and chlorine-35",
+   "table": {
+    "caption": "Particles in four atoms",
+    "cols": [
+     "Atom",
+     "Protons",
+     "Neutrons",
+     "Electrons"
+    ],
+    "rows": [
+     [
+      "1",
+      "15",
+      "16",
+      "15"
+     ],
+     [
+      "2",
+      "15",
+      "17",
+      "15"
+     ],
+     [
+      "3",
+      "16",
+      "16",
+      "16"
+     ],
+     [
+      "4",
+      "17",
+      "18",
+      "17"
+     ]
+    ]
+   }
+  },
+  "atoms-isotopes-s2": {
+   "kind": "quantitative",
+   "title": "A tracer that fades",
+   "text": "For a heart scan, a patient is given a small amount of technetium-99m, a radioactive isotope. The hospital works out how much is left through the day. (This counts breakdown only. The body also removes some in urine.)",
+   "invented": true,
+   "table": {
+    "caption": "Activity left (invented data for practice)",
+    "cols": [
+     "Time",
+     "Activity (units)"
+    ],
+    "rows": [
+     [
+      "8:00",
+      "800"
+     ],
+     [
+      "14:00",
+      "400"
+     ],
+     [
+      "20:00",
+      "200"
+     ]
+    ]
+   }
+  },
+  "atoms-isotopes-s3": {
+   "kind": "quantitative",
+   "title": "What a body is made of",
+   "text": "Shares of the main elements in the human body.",
+   "source": "Common textbook values, rounded",
+   "table": {
+    "caption": "Elements in the human body, by mass",
+    "cols": [
+     "Element",
+     "Share of body mass (%)"
+    ],
+    "rows": [
+     [
+      "Oxygen",
+      "65"
+     ],
+     [
+      "Carbon",
+      "18"
+     ],
+     [
+      "Hydrogen",
+      "10"
+     ],
+     [
+      "Nitrogen",
+      "3"
+     ],
+     [
+      "Calcium",
+      "1.5"
+     ],
+     [
+      "Phosphorus",
+      "1"
+     ],
+     [
+      "All others together",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-atoms-isotopes-1",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is found in the center of an atom, the atomic nucleus?",
+   "options": [
+    "Protons and electrons",
+    "Electrons and neutrons",
+    "Protons and neutrons",
+    "Protons, neutrons and electrons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Heavy particles in the center, light electrons around them.",
+    "options": [
+     "Electrons move around the outside, in a space far larger than the center.",
+     "Neutrons are in the center, but electrons are not.",
+     "Right: these two heavy particles hold nearly all of the mass.",
+     "The first two are there. Electrons are outside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-2",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mass number of atom 2?",
+   "stimulus": "atoms-isotopes-s1",
+   "why": {
+    "correct": "Mass number = protons + neutrons = 15 + 17 = 32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15,
+      17
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 47,
+      "why": "That adds the electrons as well. They are so light that they are left out."
+     },
+     {
+      "value": 15,
+      "why": "That is the atomic number, the count of protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-3",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two atoms are isotopes of the same element?",
+   "stimulus": "atoms-isotopes-s1",
+   "options": [
+    "Atoms 1 and 2",
+    "Atoms 1 and 3",
+    "Atoms 2 and 3",
+    "Atoms 3 and 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same protons, same element. Different neutrons, different isotopes.",
+    "options": [
+     "Right: both have 15 protons, so both are phosphorus. They differ in neutrons.",
+     "They have the same number of neutrons, 16, but different numbers of protons.",
+     "They have the same mass number, 32, but different numbers of protons.",
+     "They differ in both protons and neutrons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-4",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Atoms 2 and 3 both have a mass number of 32. Are they the same element?",
+   "stimulus": "atoms-isotopes-s1",
+   "options": [
+    "Yes, because atoms of equal mass are the same element",
+    "Yes, because each one has equal protons and electrons",
+    "No, because they have different numbers of neutrons",
+    "No, because they have different numbers of protons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The atomic number is the name tag of an element.",
+    "options": [
+     "Mass does not set the element. The number of protons does.",
+     "Every neutral atom has that. It says nothing about which element it is.",
+     "Isotopes of one element also differ in neutrons. Look at another column.",
+     "Right: 15 protons is phosphorus and 16 protons is sulfur."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-5",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of technetium-99m, in hours?",
+   "stimulus": "atoms-isotopes-s2",
+   "why": {
+    "correct": "The activity falls from 800 to 400, which is half, between 8:00 and 14:00. That is 6 hours. The next 6 hours halve it again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "In 12 hours it falls to a quarter. The half-life is the time to fall to a half."
+     },
+     {
+      "value": 3,
+      "why": "Half of 800 is 400, and that is reached at 14:00, not at 11:00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-6",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will the activity be at 2:00 the next morning?",
+   "stimulus": "atoms-isotopes-s2",
+   "why": {
+    "correct": "From 8:00 to 2:00 is 18 hours, or 3 half-lives: 800 → 400 → 200 → 100 units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      800,
+      6,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "It does not reach zero in equal steps. Each 6 hours removes half of what is left, not 400 units."
+     },
+     {
+      "value": 200,
+      "why": "That is the value at 20:00. One more half-life has passed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-7",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fraction of the starting activity is left after 24 hours?",
+   "stimulus": "atoms-isotopes-s2",
+   "why": {
+    "correct": "24 ÷ 6 = 4 half-lives. ½ × ½ × ½ × ½ = 1/16, or about 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      4
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is after 2 half-lives, 12 hours. There are 4 in 24 hours."
+     },
+     {
+      "value": 0.125,
+      "why": "That is after 3 half-lives, 18 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-8",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a half-life of a few hours useful for this scan?",
+   "stimulus": "atoms-isotopes-s2",
+   "options": [
+    "The tracer stays in the body for years and can be used again",
+    "There is time to take pictures, and little is left the next day",
+    "A short half-life means that the atoms give off no energy",
+    "The atoms turn into heart muscle when they break down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A half-life of seconds would be gone before the picture. One of years would leave the patient exposed for years.",
+    "options": [
+     "With a half-life of hours, nearly nothing is left after a few days.",
+     "Right: it lasts long enough to be useful and fades soon after.",
+     "They do give off energy. That is how the camera sees them.",
+     "Breaking down changes the atomic nucleus. It does not build tissue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-9",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of body mass do the four most common elements make up together?",
+   "stimulus": "atoms-isotopes-s3",
+   "why": {
+    "correct": "Oxygen, carbon, hydrogen and nitrogen: 65 + 18 + 10 + 3 = 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      65,
+      18,
+      10,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 93,
+      "why": "Nitrogen is missing. It is the fourth, with 3%."
+     },
+     {
+      "value": 97.5,
+      "why": "Calcium was added as well. It is the fifth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-10",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilograms of oxygen are in a 60 kg person?",
+   "stimulus": "atoms-isotopes-s3",
+   "why": {
+    "correct": "65% of 60 kg is 0.65 × 60 = 39 kg. Most of it is in water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.65,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the percent. Take 65% of 60 kg."
+     },
+     {
+      "value": 21,
+      "why": "That is everything except oxygen: 60 − 39."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-11",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrogen is 10% of the body by mass, yet more than half of all the atoms in the body are hydrogen. How can both be true?",
+   "stimulus": "atoms-isotopes-s3",
+   "options": [
+    "A hydrogen atom has far less mass than the other atoms",
+    "Hydrogen atoms are gas and do not count toward body mass",
+    "Hydrogen atoms in the body have lost their protons",
+    "The percent by mass was measured in people with little water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Counting atoms and weighing them give different shares. A bag of feathers and stones works in the same way.",
+    "options": [
+     "Right: its mass is about 1 dalton. Carbon has 12 and oxygen has 16.",
+     "Hydrogen in the body is bound in water and other molecules, and it has mass.",
+     "Without its proton it would not be hydrogen.",
+     "The gap comes from the mass of one atom, not from the choice of people."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-12",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body needs about 0.15 mg of iodine a day, and too little makes the thyroid gland in the neck swell. What does this show?",
+   "stimulus": "atoms-isotopes-s3",
+   "options": [
+    "Iodine is one of the four elements that make up most of the body",
+    "An element that is needed in small amounts is not important",
+    "Iodine should be eaten in the same amounts as calcium",
+    "An element can be needed even in a very small amount"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trace elements are needed in tiny amounts. Tiny does not mean optional.",
+    "options": [
+     "Those are oxygen, carbon, hydrogen and nitrogen.",
+     "Lack of it causes illness, so it is important.",
+     "Calcium is needed in thousands of times larger amounts.",
+     "Right: such elements are called trace elements. Iron and zinc are others."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-13",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sodium atom has the atomic number 11 and the mass number 23. How many neutrons does it have?",
+   "why": {
+    "correct": "Neutrons = mass number − atomic number = 23 − 11 = 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      23,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the number of protons."
+     },
+     {
+      "value": 34,
+      "why": "That adds the two numbers. The mass number already includes the protons, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-14",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In nature about 75% of chlorine atoms have a mass of 35 daltons and 25% have a mass of 37. What is the average mass of a chlorine atom, in daltons?",
+   "why": {
+    "correct": "0.75 × 35 + 0.25 × 37 = 26.25 + 9.25 = 35.5. That is why the periodic table lists 35.45 for chlorine and not a whole number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        35
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        37
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "daltons",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the plain average of 35 and 37. The lighter isotope is three times as common, so it counts more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-15",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grass basket from a dry cave has 1/8 of the carbon-14 that living grass has. The half-life of carbon-14 is 5,730 years. How old is the basket? Write the setup, then the number.",
+   "why": {
+    "correct": "1/8 = ½ × ½ × ½, so 3 half-lives have passed: 3 × 5,730 = 17,190 years, or about 17,000."
+   },
+   "setup": {
+    "answer": "3 * 5730",
+    "mistakes": [
+     {
+      "expr": "(1/8) * 5730",
+      "why": "The 1/8 is the share that is left. Count how many halvings lead to it."
+     },
+     {
+      "expr": "8 * 5730",
+      "why": "It takes 3 halvings, not 8, to get down to 1/8."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       5730
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "units": [
+     "years",
+     "year",
+     "yr"
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-16",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant is given water that contains radioactive phosphorus-32. It takes this up just as it takes up ordinary phosphorus-31. Why?",
+   "options": [
+    "The two isotopes have the same number of neutrons",
+    "The two isotopes have the same protons and electrons",
+    "The two isotopes have exactly the same mass",
+    "The plant can tell which isotope is safer to use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Isotopes behave alike in chemistry. That is why a radioactive one can stand in for the ordinary one and be followed.",
+    "options": [
+     "They differ in neutrons: 17 and 16.",
+     "Right: how an atom behaves in chemistry depends on its electrons, and those are the same.",
+     "Their mass numbers are 32 and 31.",
+     "Plants cannot tell isotopes apart in this way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-17",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A carbon-14 atom breaks down and becomes a nitrogen-14 atom. Which statements are right? Select all that apply.",
+   "options": [
+    "Its mass number changed",
+    "Its number of protons changed from 6 to 7",
+    "It is now a different element",
+    "It became a different isotope of carbon"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Change the protons and you change the element. That happens in radioactive breakdown, not in ordinary chemistry.",
+    "options": [
+     "Not right: it is 14 before and after.",
+     "Right: a neutron turned into a proton, and an electron shot out.",
+     "Right: 7 protons is nitrogen.",
+     "Not right: isotopes of carbon all have 6 protons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-atoms-isotopes-18",
+   "unit": "atoms-water",
+   "topic": "atoms-isotopes",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about electrons is right? Select all that apply.",
+   "options": [
+    "Each one has a charge of −1",
+    "They make up most of the mass of an atom",
+    "They are packed into the center of the atom",
+    "Their number tells you which element it is"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Electrons are light, negative and on the outside. That makes them the part that meets other atoms.",
+    "options": [
+     "Right: it balances the +1 of one proton.",
+     "Not right: it takes about 1,800 electrons to equal the mass of one proton.",
+     "Not right: they move around the center.",
+     "Not right: atoms can gain or lose electrons and stay the same element."
+    ]
+   }
+  }
+ ]
+}
