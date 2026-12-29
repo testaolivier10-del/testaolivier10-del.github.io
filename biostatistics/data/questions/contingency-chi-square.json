@@ -1,0 +1,836 @@
+{
+ "stimuli": {
+  "contingency-chi-square-s1": {
+   "kind": "quantitative",
+   "title": "Where salamanders shelter",
+   "text": "Ecologists turn over cover in a random set of forest plots. They find 200 salamanders and write down the age and the shelter of each one.",
+   "invented": true,
+   "table": {
+    "caption": "Age and shelter of 200 salamanders (invented data for practice)",
+    "cols": [
+     "Age",
+     "Under a log",
+     "Under a rock",
+     "In leaves",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Young",
+      "22",
+      "18",
+      "40",
+      "80"
+     ],
+     [
+      "Adult",
+      "48",
+      "32",
+      "40",
+      "120"
+     ],
+     [
+      "Total",
+      "70",
+      "50",
+      "80",
+      "200"
+     ]
+    ]
+   }
+  },
+  "contingency-chi-square-s2": {
+   "kind": "quantitative",
+   "title": "Which arm gets the shot?",
+   "text": "In a vaccine trial, 300 people are randomly assigned to have the shot in the arm that they use most or in the other arm. The next day they rate how sore the arm is. The output gives observed counts, with expected counts in brackets.",
+   "invented": true,
+   "table": {
+    "caption": "Soreness by arm: chi-square = 8.00, df = 2, p = 0.018 (invented data for practice)",
+    "cols": [
+     "Arm",
+     "Not sore",
+     "A little sore",
+     "Very sore"
+    ],
+    "rows": [
+     [
+      "Used most",
+      "60 (72)",
+      "66 (58.5)",
+      "24 (19.5)"
+     ],
+     [
+      "Other arm",
+      "84 (72)",
+      "51 (58.5)",
+      "15 (19.5)"
+     ]
+    ]
+   }
+  },
+  "contingency-chi-square-s3": {
+   "kind": "quantitative",
+   "title": "Cuckoo eggs in two kinds of nest",
+   "text": "Birdwatchers check 90 open nests and 90 domed nests of one songbird for the egg of a cuckoo.",
+   "invented": true,
+   "table": {
+    "caption": "Cuckoo eggs by type of nest (invented data for practice)",
+    "cols": [
+     "Nest",
+     "Cuckoo egg",
+     "No cuckoo egg",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Open",
+      "30",
+      "60",
+      "90"
+     ],
+     [
+      "Domed",
+      "15",
+      "75",
+      "90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-contingency-chi-square-1",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the expected number of young salamanders in leaves. Then give its value.",
+   "stimulus": "contingency-chi-square-s1",
+   "why": {
+    "correct": "Row total times column total, divided by the grand total: $\\frac{80 \\times 80}{200} = 32$."
+   },
+   "setup": {
+    "answer": "80 * 80 / 200",
+    "mistakes": [
+     {
+      "expr": "200 / (2 * 3)",
+      "why": "The cells are not expected to be equal. Use the row and the column total of this cell."
+     },
+     {
+      "expr": "80 * 40 / 200",
+      "why": "The 40 is the observed count. Use the column total, 80."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "chi2table",
+      "args": [
+       [
+        [
+         22,
+         18,
+         40
+        ],
+        [
+         48,
+         32,
+         40
+        ]
+       ]
+      ],
+      "pick": "expected.0.2"
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-2",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom does the test have?",
+   "stimulus": "contingency-chi-square-s1",
+   "why": {
+    "correct": "(rows − 1)(columns − 1) = $(2 - 1)(3 - 1) = 2$. The row and column of totals are not counted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chi2table",
+     "args": [
+      [
+       [
+        22,
+        18,
+        40
+       ],
+       [
+        48,
+        32,
+        40
+       ]
+      ]
+     ],
+     "pick": "df"
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "6 is the number of cells. Subtract 1 from the rows and 1 from the columns, then multiply."
+     },
+     {
+      "value": 5,
+      "why": "That is the rule for one row of categories. A table loses more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-3",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The expected counts are 28, 20 and 32 for young animals, and 42, 30 and 48 for adults. Find the chi-square statistic.",
+   "stimulus": "contingency-chi-square-s1",
+   "why": {
+    "correct": "$\\frac{36}{28} + \\frac{4}{20} + \\frac{64}{32} + \\frac{36}{42} + \\frac{4}{30} + \\frac{64}{48} = 1.29 + 0.20 + 2.00 + 0.86 + 0.13 + 1.33 = 5.81$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chi2table",
+     "args": [
+      [
+       [
+        22,
+        18,
+        40
+       ],
+       [
+        48,
+        32,
+        40
+       ]
+      ]
+     ],
+     "pick": "chi2"
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          36,
+          28
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          4,
+          20
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the row of young animals only. Add the three cells of the adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-4",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The p-value is 0.055. Which sentence is the best summary?",
+   "stimulus": "contingency-chi-square-s1",
+   "options": [
+    "Age and shelter are independent in these salamanders",
+    "The evidence for a link between age and shelter falls just short of 0.05",
+    "Young salamanders prefer leaves, since 40 is the largest count",
+    "There is a 5.5% chance that age and shelter are linked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "50% of the young animals but 33% of the adults were in leaves. A larger sample could settle it.",
+    "options": [
+     "That claims the null hypothesis. With p = 0.055 it is hardly well supported.",
+     "Right: fail to reject, but the data lean toward a link.",
+     "Adults are found in leaves just as often: 40 times.",
+     "The p-value is worked out as if there were no link."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-5",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right name for this test, and why?",
+   "stimulus": "contingency-chi-square-s2",
+   "options": [
+    "Independence, because one sample was sorted by two variables",
+    "Goodness of fit, because expected counts are used",
+    "A paired test, because each person has two arms",
+    "Homogeneity, because two groups were set up and compared"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The arithmetic is the same for independence and homogeneity. The design decides on the wording.",
+    "options": [
+     "The researchers formed two groups of 150 themselves.",
+     "Each chi-square test uses expected counts. Goodness of fit has one variable.",
+     "Each person was given one shot and rated one arm.",
+     "Right: the question is whether both groups have the same spread of ratings."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-6",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the counts in brackets show about people who got the shot in the arm they use most?",
+   "stimulus": "contingency-chi-square-s2",
+   "options": [
+    "Fewer than expected had no soreness",
+    "Most of them were very sore",
+    "They were less sore than the other group",
+    "Their expected counts differ from those of the other group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare observed with expected, cell by cell, to describe the pattern.",
+    "options": [
+     "Right: 60 against 72. And more than expected were sore.",
+     "24 of 150 were very sore, which is 16%.",
+     "They have fewer in \"not sore\" and more in the two sore columns.",
+     "Both groups have 150 people, so the expected counts are the same."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-7",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find Cramér's V. For this table it is the square root of chi-square divided by the number of people.",
+   "stimulus": "contingency-chi-square-s2",
+   "why": {
+    "correct": "$\\sqrt{\\frac{8.00}{300}} = 0.16$. The link is clear but weak."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "chi2table",
+         "args": [
+          [
+           [
+            60,
+            66,
+            24
+           ],
+           [
+            84,
+            51,
+            15
+           ]
+          ]
+         ],
+         "pick": "chi2"
+        },
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        300
+       ]
+      },
+      "why": "Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          8,
+          600
+         ]
+        }
+       ]
+      },
+      "why": "Divide by n times the smaller of (rows − 1) and (columns − 1), which is 300 × 1 here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-8",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The article ends: \"Use your other arm. It leads to less soreness.\" Is the word \"leads\" justified?",
+   "stimulus": "contingency-chi-square-s2",
+   "options": [
+    "No, because soreness was rated and not measured",
+    "No, because a chi-square test shows just a link",
+    "Yes, because chance decided who got the shot in which arm",
+    "Yes, because the p-value is below 0.05"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same test can come from a survey or from an experiment. Look at the design before you use causal words.",
+    "options": [
+     "Ratings are valid data if both groups rate in the same way.",
+     "The test weighs chance in any design. It is the design that allows a cause.",
+     "Right: with random assignment the arm is a fair explanation.",
+     "A small p-value in an observational study would not be enough."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-9",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the chi-square statistic, without any correction.",
+   "stimulus": "contingency-chi-square-s3",
+   "why": {
+    "correct": "The expected counts are 22.5 and 67.5 in both rows, and each gap is 7.5. So $\\chi^2 = 2 \\times \\frac{7.5^2}{22.5} + 2 \\times \\frac{7.5^2}{67.5} = 5.00 + 1.67 = 6.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chi2table",
+     "args": [
+      [
+       [
+        30,
+        60
+       ],
+       [
+        15,
+        75
+       ]
+      ]
+     ],
+     "pick": "chi2"
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        56.25,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            30
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            60
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            75
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the expected counts, 22.5 and 67.5, not by the observed ones."
+     },
+     {
+      "value": 5,
+      "why": "That counts just the cells with a cuckoo egg. Add the two cells without."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-10",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A two-proportion z-test on the same data would give which value of <i>z</i> (without its sign)?",
+   "stimulus": "contingency-chi-square-s3",
+   "why": {
+    "correct": "For a two-by-two table $\\chi^2 = z^2$, so $z = \\sqrt{6.67} = 2.58$. Both give p = 0.010."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "chi2table",
+       "args": [
+        [
+         [
+          30,
+          60
+         ],
+         [
+          15,
+          75
+         ]
+        ]
+       ],
+       "pick": "chi2"
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "chi2table",
+         "args": [
+          [
+           [
+            30,
+            60
+           ],
+           [
+            15,
+            75
+           ]
+          ]
+         ],
+         "pick": "chi2"
+        },
+        2
+       ]
+      },
+      "why": "Take the square root, not the square."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "chi2table",
+         "args": [
+          [
+           [
+            30,
+            60
+           ],
+           [
+            15,
+            75
+           ]
+          ]
+         ],
+         "pick": "chi2"
+        },
+        2
+       ]
+      },
+      "why": "The link is a square: chi-square is z times z."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-11",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The program also prints a chi-square of 5.81 with Yates's correction, p = 0.016. Why is it smaller?",
+   "stimulus": "contingency-chi-square-s3",
+   "options": [
+    "It leaves out the cells with small counts",
+    "It makes each gap 0.5 smaller at first",
+    "It divides by the observed counts",
+    "It has more degrees of freedom"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The correction is cautious: it gives a larger p-value. State which version you report.",
+    "options": [
+     "All four cells are used.",
+     "Right: 7 in place of 7.5, which gives 5.81.",
+     "The expected counts stay below the line.",
+     "A two-by-two table has 1 degree of freedom either way."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-12",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the null hypothesis of independence say about a table?",
+   "options": [
+    "The counts in the cells are equal, whatever the row or the column",
+    "The row variable causes the column variable",
+    "The row totals equal the column totals",
+    "Knowing the row does not help to predict the column"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No association in the population. The sample will still show small differences.",
+    "options": [
+     "Rows and columns can have very different totals.",
+     "That is a claim about cause, and it is not a null hypothesis.",
+     "The totals have no part in the hypothesis.",
+     "Right: each row has the same proportions across the columns."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-13",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these problems makes a chi-square test of a contingency table wrong? Select all that apply.",
+   "options": [
+    "Some cells have an observed count of 0",
+    "Each patient appears in the table once for each visit",
+    "The table holds the mean weight in each group",
+    "One variable has three categories and the other has four"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The cells must hold counts of independent units, each in exactly one cell.",
+    "options": [
+     "That is allowed if the expected counts are large enough.",
+     "Right: several visits of one patient are not independent.",
+     "Right: chi-square needs counts, not means.",
+     "Any number of rows and columns will do."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-14",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A table has 3 rows and 4 columns. Which critical value does it need at α = 0.05? (For 6, 7, 11 and 12 degrees of freedom the critical values are 12.592, 14.067, 19.675 and 21.026.)",
+   "why": {
+    "correct": "$(3 - 1)(4 - 1) = 6$ degrees of freedom, so 12.592."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiCrit",
+     "args": [
+      0.05,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 19.675,
+      "why": "11 is the number of cells minus 1. Use (rows − 1)(columns − 1)."
+     },
+     {
+      "value": 21.026,
+      "why": "12 is the number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-15",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A survey of 50,000 adults finds chi-square = 25 with 1 degree of freedom, p below 0.001. How strong is the link?",
+   "options": [
+    "Very weak: V is about 0.02",
+    "Very strong: p is below 0.001",
+    "Of medium strength: 25 is about 6 times 3.841",
+    "It has no strength, since a survey shows no cause"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Report percents or Cramér's V beside the p-value.",
+    "options": [
+     "Right: the square root of 25/50,000 is 0.022. The sample is huge.",
+     "The p-value mixes the strength of a link with the size of the sample.",
+     "Chi-square grows with the sample, so it does not measure strength.",
+     "Strength and cause are two different questions."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-16",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial gives three doses of a cream (low, medium, high) and rates itching as none, some or strong. Chi-square is 7.1 with 4 degrees of freedom, p = 0.13. A test for trend on the same data gives p = 0.01. How can that be?",
+   "options": [
+    "One of the two programs made an error",
+    "The test for trend uses a larger sample",
+    "The test for trend uses the order of the doses",
+    "Chi-square needs doses that are equally far apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Choose the test before you see the data. If the categories have an order and you expect a steady change, plan a test for trend.",
+    "options": [
+     "Both can be right. They ask different questions.",
+     "Both use the same table.",
+     "Right: a steady rise with the dose is a narrower question, so the evidence is not spread over 4 degrees of freedom.",
+     "Chi-square ignores the order and the size of the doses."
+    ]
+   }
+  },
+  {
+   "id": "bst-contingency-chi-square-17",
+   "unit": "categorical-tests",
+   "topic": "contingency-chi-square",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic asks 400 patients about smoking and gum disease. Gum disease: 45 of 100 smokers and 75 of 300 nonsmokers. Chi-square is 14.3 with p below 0.001. Complete the report.",
+   "why": {
+    "correct": "Report percents within the groups of the explanatory variable, then the result of the test."
+   },
+   "specific": {
+    "frame": "Gum disease was found in ___ of smokers and ___ of nonsmokers. The two variables are ___.",
+    "slots": {
+     "a": {
+      "label": "Smokers",
+      "options": [
+       "45%",
+       "37.5%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "45 of 120 is the share of smokers among those with gum disease. Divide by the 100 smokers."
+      }
+     },
+     "b": {
+      "label": "Nonsmokers",
+      "options": [
+       "25%",
+       "75%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "75 is the count. Divide it by the 300 nonsmokers."
+      }
+     },
+     "c": {
+      "label": "Conclusion",
+      "options": [
+       "associated in these patients",
+       "not shown to be associated",
+       "cause and effect, by this test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p is below 0.05, so the null hypothesis is rejected.",
+       "2": "The clinic asked patients. It did not assign smoking."
+      }
+     }
+    },
+    "model": "Gum disease was found in 45% of smokers and 25% of nonsmokers. The two variables are associated in these patients."
+   }
+  }
+ ]
+}

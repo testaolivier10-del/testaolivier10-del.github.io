@@ -1,0 +1,66 @@
+<p>After an operation, 240 patients are randomly assigned to one of three painkillers, 80 to each. The next morning a nurse writes down whether they had no nausea, mild nausea or severe nausea (invented data).</p>
+<table class="compare">
+<thead><tr><th>Drug</th><th>None</th><th>Mild</th><th>Severe</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>48</td><td>22</td><td>10</td><td>80</td></tr>
+<tr><th>B</th><td>36</td><td>28</td><td>16</td><td>80</td></tr>
+<tr><th>C</th><td>30</td><td>26</td><td>24</td><td>80</td></tr>
+<tr><th>Total</th><td>114</td><td>76</td><td>50</td><td>240</td></tr>
+</tbody>
+</table>
+<p>Does nausea depend on the drug? A z-test compares two proportions. Here are three groups and three outcomes, so we need a test for the whole table.</p>
+
+<h2>What would the table look like with no link?</h2>
+<p>Over all drugs, 114 of 240 patients (47.5%) had no nausea. If the drug made no difference, 47.5% of each group would have none: $80 \times \frac{114}{240} = 38$ patients. The same reasoning works for each cell:</p>
+<p>$$E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}$$</p>
+<p>This is the multiplication rule for independent events. Multiply the proportion in the row by the proportion in the column, then by the number of units.</p>
+<figure id="fig-expected" data-fig="contingency-expected-counts"><figcaption>Observed counts with expected counts in brackets. The groups have the same size, so each row expects the same counts.</figcaption></figure>
+<p>From here on you know the way: add $\frac{(O - E)^2}{E}$ over all cells. The degrees of freedom are $(\text{rows} - 1)(\text{columns} - 1)$. Once the totals are fixed, that many cells can be filled in freely, and the rest follow.</p>
+<div class="worked">
+<p><b>Worked problem: painkillers.</b> Test at α = 0.05 whether the spread of nausea is the same for the three drugs.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the three drugs have the same proportions of none, mild and severe. <i>H</i><sub>A</sub>: at least one drug differs.</p>
+<p><b>2. Conditions.</b> Random assignment, each patient in one cell, and all expected counts at least 5 (38, 25.3 and 16.7).</p>
+<p><b>3. Statistic.</b> Column "none": $\frac{10^2 + (-2)^2 + (-8)^2}{38} = 4.42$. Column "mild": 0.74. Column "severe": 5.92. Together $\chi^2 = 11.08$.</p>
+<p><b>4. Decision.</b> df = $(3 - 1)(3 - 1) = 4$, the critical value is 9.488, and p = 0.026. Reject.</p>
+<p><b>5. Describe.</b> Severe nausea: 13% with A, 20% with B, 30% with C. No nausea: 60%, 45% and 38%.</p>
+<p><b>6. Conclusion.</b> The drugs differ in the nausea that they go with, and lots assigned them, so the drug is a fair explanation. The largest gaps are in drug A and drug C. The test does not say which pairs of drugs differ.</p>
+</div>
+<figure id="fig-mosaic" data-fig="contingency-painkillers"><figcaption>A mosaic plot shows the pattern that the p-value hides.</figcaption></figure>
+
+<h2>Two names, one calculation</h2>
+<table class="compare">
+<thead><tr><th></th><th>Test of independence</th><th>Test of homogeneity</th></tr></thead>
+<tbody>
+<tr><th>Data</th><td>one sample, two variables noted for each unit</td><td>separate samples or treatment groups, one outcome</td></tr>
+<tr><th>Null hypothesis</th><td>the variables are not associated</td><td>all groups have the same proportions</td></tr>
+<tr><th>Example</th><td>200 salamanders, sorted by age and shelter</td><td>80 patients on each of three drugs</td></tr>
+</tbody>
+</table>
+<p>The numbers come out the same. Many classes use the word "independence" for both, or say "contingency test".</p>
+
+<h2>Two-by-two tables</h2>
+<div class="worked">
+<p><b>Worked problem: turtles.</b> Of 80 turtles with algae on the shell, 36 carry leeches. Of 100 turtles without algae, 30 do. Are algae and leeches associated?</p>
+<p><b>1. Totals.</b> 66 with leeches, 114 without, 180 turtles.</p>
+<p><b>2. Expected.</b> $\frac{80 \times 66}{180} = 29.3$. The others follow from the totals: 50.7, 36.7 and 63.3. Each gap is 6.67.</p>
+<p><b>3. Statistic.</b> $6.67^2 \left(\frac{1}{29.3} + \frac{1}{50.7} + \frac{1}{36.7} + \frac{1}{63.3}\right) = 4.31$ with 1 degree of freedom.</p>
+<p><b>4. Decision.</b> The critical value is 3.841, and p = 0.038. Reject.</p>
+<p><b>5. Conclusion.</b> Leeches are more common on turtles with algae, 45% against 30%. Nobody assigned algae to turtles. Perhaps slow, old turtles gather both.</p>
+</div>
+<p>With 1 degree of freedom, chi-square is the square of the <i>z</i> from the two-proportion test: here $z = 2.08$ and $2.08^2 = 4.31$. The p-values are the same. The z-test can also be one-sided. Chi-square cannot.</p>
+<p><b>Yates's correction</b> is a continuity correction for two-by-two tables. It makes each gap 0.5 smaller before squaring. For the turtles it gives $\chi^2 = 3.69$ and p = 0.055, now above 0.05. Some programs use it by default, and some classes teach it. Many statisticians find it too cautious. If two programs disagree about a two-by-two table, look for this first, and report which version you used.</p>
+
+<h2>How strong is the link?</h2>
+<p>Chi-square doubles if all counts double, so it cannot measure strength. <b>Cramér's V</b> takes the sample size out:</p>
+<p>$$V = \sqrt{\frac{\chi^2}{n \times m}}$$</p>
+<p>where <i>m</i> is the smaller of (rows − 1) and (columns − 1). It runs from 0 to 1. For the drugs $V = \sqrt{\frac{11.08}{240 \times 2}} = 0.15$, a weak link. In a two-by-two table V is called phi, and a risk ratio or an odds ratio usually says more.</p>
+<p>Chi-square also ignores order. It treats none, mild and severe as three names. When the categories have an order, a test for trend, such as the Cochran-Armitage test, can use it and may find a steady rise that chi-square misses.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Testing a table of percents or means.</b> The cells must hold counts.</li>
+<li><b>Counting the totals as a row or a column.</b> They add no degrees of freedom.</li>
+<li><b>Checking observed counts for the rule of 5.</b> Check the expected counts.</li>
+<li><b>Counting a unit twice.</b> Each unit belongs in one cell.</li>
+<li><b>Stopping at "they are associated".</b> Give the percents and the direction.</li>
+</ul>
