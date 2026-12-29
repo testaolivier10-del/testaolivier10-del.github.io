@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "digestive-systems-s1": {
+   "kind": "quantitative",
+   "title": "From tadpole to young frog",
+   "text": "Tadpoles of one species scrape algae from stones. Young frogs of the species eat insects. A class measures body and digestive tube at three stages.",
+   "invented": true,
+   "table": {
+    "caption": "Body and digestive tube (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Body length without tail (mm)",
+     "Length of digestive tube (mm)"
+    ],
+    "rows": [
+     [
+      "Tadpole",
+      "15",
+      "150"
+     ],
+     [
+      "All four legs out",
+      "16",
+      "72"
+     ],
+     [
+      "Young frog",
+      "18",
+      "36"
+     ]
+    ]
+   }
+  },
+  "digestive-systems-s2": {
+   "kind": "quantitative",
+   "title": "Do quails need grit?",
+   "text": "Quails swallow small stones, called grit. A farm feeds four groups of birds the same seeds, whole or ground, with or without grit. The table shows how much of the energy in the seeds the birds take up.",
+   "invented": true,
+   "table": {
+    "caption": "Share of the energy taken up (invented data for practice)",
+    "cols": [
+     "Seeds",
+     "Without grit (%)",
+     "With grit (%)"
+    ],
+    "rows": [
+     [
+      "Whole",
+      "51",
+      "77"
+     ],
+     [
+      "Ground",
+      "79",
+      "80"
+     ]
+    ]
+   }
+  },
+  "digestive-systems-s3": {
+   "kind": "quantitative",
+   "title": "Cow and horse on the same meadow",
+   "text": "A cow and a horse of 500 kg eat the same grass. Half of the dry mass of the grass is fiber.",
+   "invented": true,
+   "table": {
+    "caption": "Two grazers (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Cow",
+     "Horse"
+    ],
+    "rows": [
+     [
+      "Dry grass eaten per day (kg)",
+      "10",
+      "16"
+     ],
+     [
+      "Hours that food stays in the tract",
+      "70",
+      "35"
+     ],
+     [
+      "Share of the fiber that is digested (%)",
+      "60",
+      "45"
+     ]
+    ]
+   },
+   "figure": "digestive-systems-microbes"
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-digestive-systems-1",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times its body length is the digestive tube of the tadpole?",
+   "stimulus": "digestive-systems-s1",
+   "why": {
+    "correct": "$\\frac{150}{15} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 135,
+      "why": "That is the difference in mm. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-2",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the digestive tube shorten from tadpole to young frog?",
+   "stimulus": "digestive-systems-s1",
+   "why": {
+    "correct": "It loses $150 - 36 = 114$ mm. $\\frac{114}{150} = 0.76$, or 76%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        150,
+        36
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        150
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "value": 114,
+      "why": "That is the loss in mm. Divide it by the starting length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-3",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the change?",
+   "stimulus": "digestive-systems-s1",
+   "options": [
+    "A larger body has less room for a long tube",
+    "The frog digests its own intestine because it finds no food",
+    "Insects have less energy than algae, so a short tube is enough",
+    "Animal food is digested faster than algae"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long tube, more time and more surface: useful for plant food and a burden for a hunter.",
+    "options": [
+     "The frog has more room than the tadpole, not less.",
+     "The change happens in well fed animals too. It is part of their development.",
+     "Insects are rich in protein and fat.",
+     "Right: plant cell walls need time and surface. Meat does not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-4",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A related species has tadpoles that eat other tadpoles. What tube would you expect at the tadpole stage?",
+   "stimulus": "digestive-systems-s1",
+   "options": [
+    "One clearly shorter than 10 body lengths",
+    "One about 20 body lengths long",
+    "A sac with a single opening",
+    "The same tube, since both are tadpoles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structure follows food.",
+    "options": [
+     "Right: the length goes with the food, not with being a tadpole.",
+     "That would fit even tougher plant food.",
+     "Frogs are vertebrates and have a tube with two openings at each stage.",
+     "Close relatives with different food often differ in the tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-5",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does grit raise the energy that birds get from whole seeds?",
+   "stimulus": "digestive-systems-s2",
+   "why": {
+    "correct": "$77 - 51 = 26$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      77,
+      51
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the effect for ground seeds."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        26,
+        51
+       ]
+      },
+      "why": "That is the change relative to 51%. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-6",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for ground seeds add to the story?",
+   "stimulus": "digestive-systems-s2",
+   "options": [
+    "Grit is a food that gives energy",
+    "Ground seeds are bad for quails",
+    "Grit helps by grinding",
+    "Grit harms birds that eat ground seeds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If two treatments do the same job, doing both brings no more.",
+    "options": [
+     "Then ground seeds with grit would also give much more.",
+     "They give the highest values in the table.",
+     "Right: when the seeds are already ground, grit adds almost nothing.",
+     "80% is as good as 79%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-7",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of your own body does the job of the gizzard?",
+   "stimulus": "digestive-systems-s2",
+   "options": [
+    "The esophagus",
+    "The teeth",
+    "The liver",
+    "The large intestine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mechanical breakdown gives enzymes more surface to work on.",
+    "options": [
+     "It moves food and does not grind it.",
+     "Right: birds have none, so grinding happens further down.",
+     "The liver works on absorbed nutrients and makes bile.",
+     "It takes up water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-8",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms of fiber does the cow digest per day?",
+   "stimulus": "digestive-systems-s3",
+   "why": {
+    "correct": "$10 \\times 0.5 = 5$ kg of fiber are eaten, and 60% of this is digested: $5 \\times 0.60 = 3.0$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      0.5,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You took 60% of all the grass. Only half of the grass is fiber."
+     },
+     {
+      "value": 5,
+      "why": "That is the fiber eaten. Multiply by the share that is digested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-9",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms of fiber does the horse digest per day?",
+   "stimulus": "digestive-systems-s3",
+   "why": {
+    "correct": "$16 \\times 0.5 = 8$ kg are eaten. $8 \\times 0.45 = 3.6$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16,
+      0.5,
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16,
+        0.45
+       ]
+      },
+      "why": "You took 45% of all the grass. Half of it is fiber."
+     },
+     {
+      "value": 8,
+      "why": "That is the fiber eaten, not the fiber digested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-10",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The horse digests a smaller share and still gets more out of the grass per day. How?",
+   "stimulus": "digestive-systems-s3",
+   "options": [
+    "Its microbes come before the stomach",
+    "Food moves through faster, so it eats more",
+    "Its own cells make enzymes that cut cellulose",
+    "It needs less energy than a cow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two plans: use each mouthful well, or push more through.",
+    "options": [
+     "That is the cow. The horse’s microbes work in the cecum and large intestine.",
+     "Right: a lower share of a much larger amount.",
+     "No mammal is known to live by its own enzymes for cellulose. Microbes do it.",
+     "The table shows uptake, not need."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-11",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animal gets more protein from the bodies of its own microbes, and why?",
+   "stimulus": "digestive-systems-s3",
+   "options": [
+    "The horse, since its food moves faster",
+    "Both the same, since both have microbes",
+    "The cow, since its microbes get digested too",
+    "The horse, since its cecum lies near the end of the tract"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Order of the chambers decides. A rabbit solves this by eating soft droppings from its cecum.",
+    "options": [
+     "Speed does not help if the microbes leave with the dung.",
+     "The place matters: digestion must come after the microbes.",
+     "Right: microbes from the rumen are digested like food.",
+     "That is the reason why it loses most of them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-12",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a digestive tube with two openings allow that a sac does not? Select all that apply.",
+   "options": [
+    "An animal can eat while it is still digesting an earlier meal",
+    "Digestion without enzymes",
+    "Regions with different pH values",
+    "Uptake of food without any cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One-way traffic makes a production line possible.",
+    "options": [
+     "Right: new food does not meet old waste.",
+     "Not right: both rely on enzymes.",
+     "Right: an acid stomach can be followed by a neutral intestine.",
+     "Not right: nutrients still have to cross a layer of cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-13",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A hydra catches a water flea. Where does digestion happen?",
+   "options": [
+    "In the tentacles alone",
+    "Outside the body, before the prey is swallowed",
+    "In a gizzard behind the mouth",
+    "First in the cavity, then inside cells of its lining"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Extracellular digestion lets it eat prey far larger than a cell.",
+    "options": [
+     "Tentacles catch the prey and bring it to the mouth.",
+     "Spiders do this. A hydra swallows its prey whole.",
+     "A hydra has no gizzard.",
+     "Right: enzymes break the prey into bits, and cells take up the bits and finish."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-14",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The space inside your stomach counts as outside your body. Why does this make sense?",
+   "options": [
+    "Nothing there has crossed a cell layer yet",
+    "The stomach lies in front of the other organs",
+    "Food in it is digested by bacteria from the air",
+    "The stomach is emptied each night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The tube runs through you like the hole through a bead.",
+    "options": [
+     "Right: food enters the body when it is absorbed.",
+     "Its position in the belly does not matter here.",
+     "Your own enzymes and acid do the work there.",
+     "It empties within hours, and that is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-15",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rabbit gets an antibiotic that kills most bacteria in its cecum. It eats as before. What is the likely result?",
+   "options": [
+    "It gains mass, since it no longer feeds the bacteria",
+    "Nothing changes, since the rabbit has its own enzyme for cellulose",
+    "It loses mass, since the fiber leaves undigested",
+    "It has to breathe faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Microbes are part of a plant eater’s digestive system.",
+    "options": [
+     "The bacteria give more than they take.",
+     "Rabbits, like other mammals, rely on microbes for this.",
+     "Right: the products of the microbes are an important fuel for the rabbit.",
+     "Nothing links breathing directly to this loss."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-16",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blackbird swallows a berry. Which way does it take?",
+   "options": [
+    "Mouth, gizzard, crop, intestine, anus",
+    "Mouth, crop, gizzard, intestine, anus",
+    "Mouth, crop, intestine, gizzard, anus",
+    "Mouth, crop, gizzard, and out by the mouth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each region prepares the food for the next one.",
+    "options": [
+     "The crop comes first: it stores food before it is ground.",
+     "Right: store, grind, then digest and absorb.",
+     "Grinding after the intestine would come too late to help the enzymes.",
+     "Birds have a tube with two openings. Some do spit up seeds or bones, but the food goes on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-digestive-systems-17",
+   "unit": "digestion-excretion",
+   "topic": "digestive-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these animals is a suspension feeder? Select all that apply.",
+   "options": [
+    "A tick on a dog",
+    "A blue whale that sieves krill from the sea",
+    "A python that swallows a rat",
+    "A caterpillar that lives in the leaf it eats"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Clams, many worms and the largest whales feed in the same way: by catching small particles from water.",
+    "options": [
+     "Not right: it feeds on a fluid, blood.",
+     "Right: it strains small animals from huge mouthfuls of water.",
+     "Not right: it eats large pieces, or whole prey.",
+     "Not right: it lives in or on its food."
+    ]
+   }
+  }
+ ]
+}
