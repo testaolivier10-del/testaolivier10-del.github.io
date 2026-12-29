@@ -1,0 +1,180 @@
+{
+ "id": "frq-weasels-on-a-farm-island",
+ "type": "problem",
+ "points": 10,
+ "title": "Weasels and voles on a farm island",
+ "units": [
+  "predation-herbivory"
+ ],
+ "topics": [
+  "functional-response",
+  "predator-prey-populations",
+  "predator-prey-stability"
+ ],
+ "practices": [
+  "3",
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "How many voles a weasel kills",
+  "invented": true,
+  "text": "Weasels hunt voles in the hay fields of an island. Biologists follow weasels with radio collars and count voles in the same fields. In fields without weasels, voles increase by 12% a month at each of these densities.",
+  "table": {
+   "caption": "Voles and weasels (invented data for practice)",
+   "cols": [
+    "Voles per hectare",
+    "Voles killed per weasel per month",
+    "Weasels per hectare"
+   ],
+   "rows": [
+    [
+     "10",
+     "12",
+     "0.20"
+    ],
+    [
+     "40",
+     "30",
+     "0.20"
+    ],
+    [
+     "160",
+     "48",
+     "0.30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which type of functional response do the weasels show? Support your answer with numbers from the table.",
+   "rubric": [
+    {
+     "point": "Type II.",
+     "accept": [
+      "a curve that rises and levels off from the start"
+     ]
+    },
+    {
+     "point": "The gain gets smaller although density rises fourfold each time (12, 30, 48), and the share of voles killed per weasel falls from the lowest density on.",
+     "accept": [
+      "kills per vole present fall: 1.2, 0.75, 0.30",
+      "4 times the voles give 2.5 times and then 1.6 times the kills"
+     ]
+    }
+   ],
+   "sample": "It is Type II. Kills per weasel rise from 12 to 30 to 48 while voles go up 4 times at each step. Divided by the voles present, that is 1.2, 0.75 and 0.30. The value falls from the start. In a Type III response it would rise first."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the voles do all weasels together kill per month at 40 and at 160 voles per hectare?",
+   "rubric": [
+    {
+     "point": "At 40: 30 × 0.20 = 6 voles, which is 15%.",
+     "accept": [
+      "15%"
+     ]
+    },
+    {
+     "point": "At 160: 48 × 0.30 = 14.4 voles, which is 9%.",
+     "accept": [
+      "9%"
+     ]
+    }
+   ],
+   "sample": "At 40 voles per hectare: 30 × 0.20 = 6, and 6/40 = 15%. At 160: 48 × 0.30 = 14.4, and 14.4/160 = 9%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         48,
+         0.3
+        ]
+       },
+       160
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That is the share for one weasel per hectare. There are 0.30."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the growth of 12% a month to predict what happens to the voles from each of these two densities.",
+   "rubric": [
+    {
+     "point": "From 40 per hectare the voles decline, because 15% killed is more than 12% growth.",
+     "accept": [
+      "net change about −3% a month"
+     ]
+    },
+    {
+     "point": "From 160 per hectare they increase, because 9% killed is less than 12%.",
+     "accept": [
+      "net change about +3% a month",
+      "voles have escaped control by weasels"
+     ]
+    }
+   ],
+   "sample": "At 40 voles per hectare weasels take 15% a month, more than the 12% that voles add, so numbers fall. At 160 they take 9%, less than 12%, so numbers rise. The same predator can hold voles down when they are few and fail when they are many."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The farmers want to know whether weasels lower the number of voles. Design a field test. Name the treatment, the control and one step that makes the result trustworthy.",
+   "rubric": [
+    {
+     "point": "Compare several fields where weasels are kept out by a fence with several similar fields that weasels can enter.",
+     "accept": [
+      "removing weasels from some fields and not from others"
+     ]
+    },
+    {
+     "point": "A sound design step: fields assigned by chance, several fields of each kind, or a fence with gaps to test the effect of the fence itself.",
+     "accept": [
+      "counting voles before and after in both groups"
+     ]
+    }
+   ],
+   "sample": "Choose ten similar fields. Pick five by lot and fence them so that weasels stay out. Put the same fence with weasel-sized gaps around the other five. Count voles in all fields before and for a year after. If voles rise more in the closed fields, the weasels were holding them down."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Old stone walls in some fields give shelter that weasels cannot enter. Predict how the walls change the lowest number of voles and the risk that the weasels die out. Explain.",
+   "rubric": [
+    {
+     "point": "The lowest number of voles is higher, since the voles in the walls survive.",
+     "accept": [
+      "the walls are a refuge"
+     ]
+    },
+    {
+     "point": "The weasels are less likely to die out, because the sheltered voles go on breeding and supply food.",
+     "accept": [
+      "the swings of both populations become smaller"
+     ]
+    }
+   ],
+   "sample": "The walls are a refuge. Some voles live even when weasels are many, so the low point is higher. These voles breed, and their young feed the weasels. So the weasels are less likely to run out of food completely."
+  }
+ ]
+}
