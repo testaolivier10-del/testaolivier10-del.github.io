@@ -2191,7 +2191,9 @@
    "salivary gland",
    "chewing",
    "bile",
-   "gallbladder"
+   "gallbladder",
+   "colon",
+   "gut bacteria"
   ]
  },
  "concepts": [
@@ -11802,6 +11804,100 @@
    "dependsOn": [
     "hepcidin",
     "enterocyte"
+   ]
+  },
+  {
+   "id": "colon",
+   "term": "colon",
+   "aliases": [
+    "large intestine",
+    "cecum",
+    "haustra"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "gi-tract-wall"
+   ]
+  },
+  {
+   "id": "colonic-water-absorption",
+   "term": "colonic water absorption",
+   "aliases": [],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "epithelial-sodium-channel",
+    "enterocyte"
+   ]
+  },
+  {
+   "id": "gut-microbiota",
+   "term": "gut microbiota",
+   "aliases": [
+    "gut flora"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "colon"
+   ]
+  },
+  {
+   "id": "short-chain-fatty-acid",
+   "term": "short-chain fatty acid",
+   "aliases": [
+    "short-chain fatty acids",
+    "butyrate"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "gut-microbiota",
+    "dietary-fiber"
+   ]
+  },
+  {
+   "id": "dietary-fiber",
+   "term": "dietary fiber",
+   "aliases": [
+    "soluble fiber",
+    "insoluble fiber"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "brush-border-enzyme"
+   ]
+  },
+  {
+   "id": "mass-movement",
+   "term": "mass movement",
+   "aliases": [
+    "mass movements",
+    "gastrocolic reflex"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "peristalsis"
+   ]
+  },
+  {
+   "id": "defecation-reflex",
+   "term": "defecation reflex",
+   "aliases": [
+    "defecation"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "mass-movement",
+    "micturition-reflex"
+   ]
+  },
+  {
+   "id": "secretory-diarrhea",
+   "term": "secretory diarrhea",
+   "aliases": [
+    "osmotic diarrhea"
+   ],
+   "taughtIn": "colon-water-microbes",
+   "dependsOn": [
+    "colonic-water-absorption"
    ]
   },
   {

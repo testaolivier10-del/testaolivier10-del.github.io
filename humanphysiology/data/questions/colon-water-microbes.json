@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "colon-water-microbes-s1": {
+   "kind": "quantitative",
+   "title": "Where the water goes",
+   "text": "All of the fluid that enters the gut of an invented adult in one day was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Fluid in one day (invented data for practice)",
+    "cols": [
+     "Place",
+     "Fluid entering (mL/day)"
+    ],
+    "rows": [
+     [
+      "Drinks and food",
+      "2000"
+     ],
+     [
+      "Saliva",
+      "1500"
+     ],
+     [
+      "Stomach juice",
+      "2000"
+     ],
+     [
+      "Pancreatic juice",
+      "1500"
+     ],
+     [
+      "Bile",
+      "500"
+     ],
+     [
+      "Juice of the small intestine",
+      "1500"
+     ],
+     [
+      "Reaching the colon",
+      "1500"
+     ],
+     [
+      "Leaving in the stool",
+      "150"
+     ]
+    ]
+   }
+  },
+  "colon-water-microbes-s2": {
+   "kind": "quantitative",
+   "title": "A tube of colon in a bath",
+   "text": "A piece of colon is kept alive, with fluid like the gut content on the inside. The flow of water from inside to outside is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Water flow across a piece of colon (invented data for practice)",
+    "cols": [
+     "What is added inside",
+     "Water taken up (mL/h)"
+    ],
+    "rows": [
+     [
+      "Nothing (salt solution)",
+      "14"
+     ],
+     [
+      "A drug that blocks sodium channels",
+      "2"
+     ],
+     [
+      "Short-chain fatty acids",
+      "22"
+     ],
+     [
+      "A drug that keeps chloride channels open",
+      "−9"
+     ]
+    ]
+   }
+  },
+  "colon-water-microbes-s3": {
+   "kind": "quantitative",
+   "title": "Four days of fiber",
+   "text": "An invented volunteer eats the same food for four weeks, with different amounts of fiber each week.",
+   "invented": true,
+   "table": {
+    "caption": "Fiber, stool and transit (invented data for practice)",
+    "cols": [
+     "Fiber (g/day)",
+     "Stool weight (g/day)",
+     "Time from meal to stool (h)",
+     "Breath hydrogen (ppm)"
+    ],
+    "rows": [
+     [
+      "10",
+      "90",
+      "62",
+      "9"
+     ],
+     [
+      "20",
+      "130",
+      "48",
+      "21"
+     ],
+     [
+      "30",
+      "180",
+      "38",
+      "34"
+     ],
+     [
+      "40",
+      "215",
+      "34",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-colon-water-microbes-1",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does water get out of the colon?",
+   "options": [
+    "It is pumped out by its own transporter",
+    "It passes through tight junctions between the cells",
+    "It follows the salt that is taken up",
+    "It is carried out inside vesicles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Salt first, water second: the rule from every epithelium of this course.",
+    "options": [
+     "No pump for water is known.",
+     "They are the tightest in the gut here.",
+     "Right: sodium goes first, through channels, and water follows by osmosis.",
+     "This moves far too little for liters a day."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-2",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much fluid does the small intestine take back, in mL a day?",
+   "stimulus": "colon-water-microbes-s1",
+   "why": {
+    "correct": "In: 9000 mL. What reaches the colon is 1500 mL, so the small intestine takes back 7500."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2000,
+        1500,
+        2000,
+        1500,
+        500,
+        1500
+       ]
+      },
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "mL/day",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2000,
+        1500
+       ]
+      },
+      "why": "Count all that enters, not just the drinks."
+     },
+     {
+      "value": 1500,
+      "why": "That is what passes on to the colon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-3",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the fluid that reaches the colon leaves in the stool?",
+   "stimulus": "colon-water-microbes-s1",
+   "why": {
+    "correct": "150/1500 = 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        150,
+        1500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          150,
+          9000
+         ]
+        }
+       ]
+      },
+      "why": "The question asks about the fluid that reaches the colon, which is 1500 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-4",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The colon can take back about 4 L a day at most. What happens if the small intestine passes on 5 L instead of 1.5?",
+   "stimulus": "colon-water-microbes-s1",
+   "options": [
+    "Nothing, since the colon takes more time",
+    "The stool stays as it is, and the rest goes to the kidneys",
+    "The colon stretches and stores the extra fluid",
+    "About 1 L a day leaves in the stool as diarrhea"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a problem of the small intestine shows up as watery stools.",
+    "options": [
+     "The limit is the rate of transport, not the time.",
+     "Fluid in the gut does not go to the kidneys.",
+     "It can hold only a few hundred mL for a short time.",
+     "Right: 5 − 4 = 1 L. A small change upstream becomes a large change at the end."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-5",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the cholera toxin, which makes the small intestine pour out Cl<sup>−</sup> and water, cause such dangerous diarrhea?",
+   "stimulus": "colon-water-microbes-s1",
+   "options": [
+    "It stops the colon from taking back any water",
+    "The load goes far beyond what the colon can take",
+    "It makes the stool thick and hard to pass",
+    "The water that is lost is taken from the cells of the gut wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oral rehydration works because SGLT1 still pulls sodium and water in when glucose is there.",
+    "options": [
+     "The colon still works, but what arrives is far beyond its limit.",
+     "Right: the loss can be a liter an hour, and that empties the extracellular fluid fast.",
+     "The stools are watery.",
+     "It comes from the plasma and the interstitial fluid."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-6",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "colon-water-microbes-s2",
+   "options": [
+    "Most of the water uptake follows sodium through channels",
+    "Water has a channel of its own that the drug blocks",
+    "Sodium is pumped into the gut and pulls water with it",
+    "The piece of colon has died"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sodium channel here is the one aldosterone acts on.",
+    "options": [
+     "Right: block them, and the water follows no more.",
+     "The drug acts on sodium channels.",
+     "Then blocking it would raise the uptake of water.",
+     "The next row shows 22 mL/h, so it works."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-7",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row mean?",
+   "stimulus": "colon-water-microbes-s2",
+   "options": [
+    "Water has stopped moving",
+    "The drug has closed the tight junctions",
+    "Water now flows into the gut",
+    "Water is taken up at 9 mL/h"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what the cholera toxin does, further up the gut.",
+    "options": [
+     "A negative value means that it moves the other way.",
+     "That would slow water, not turn it around.",
+     "Right: chloride goes out, sodium and water follow, and the net flow turns around.",
+     "The minus sign points the other way."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-8",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The gut has 60 cm of such tube. By how many mL a day does the uptake rise with short-chain fatty acids, compared with the salt solution?",
+   "stimulus": "colon-water-microbes-s2",
+   "why": {
+    "correct": "22 − 14 = 8 mL/h, and over 24 hours that is 192 mL a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/day",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is per hour. A day has 24 of them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24,
+        22
+       ]
+      },
+      "why": "Compare with the 14 mL/h of the plain salt solution."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-9",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many grams does stool weight rise for each extra gram of fiber, between 10 and 40 g a day?",
+   "stimulus": "colon-water-microbes-s3",
+   "why": {
+    "correct": "(215 − 90)/(40 − 10) = 125/30 = 4.2 g for each gram of fiber."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        215,
+        90
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        125,
+        40
+       ]
+      },
+      "why": "Use the change in fiber, which is 40 − 10 = 30 g."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        125
+       ]
+      },
+      "why": "That is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-10",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the stool get heavier?",
+   "stimulus": "colon-water-microbes-s3",
+   "options": [
+    "Because the fiber itself adds weight",
+    "Because the colon takes up less sodium",
+    "Because fiber is absorbed and then released again",
+    "Fiber holds water, and more bacteria grow on it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bacteria are a large part of the dry weight of stool.",
+    "options": [
+     "30 g more fiber gives 125 g more stool, so something else comes with it.",
+     "Nothing here changes the sodium channels.",
+     "Fiber is not absorbed at all.",
+     "Right: water and bacteria make up most of the extra weight."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-11",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the rise in breath hydrogen tell you?",
+   "stimulus": "colon-water-microbes-s3",
+   "options": [
+    "That the fiber is digested by our own enzymes",
+    "That bacteria ferment more of it",
+    "That the stomach makes more acid",
+    "That the small intestine is inflamed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same test that showed lactose reaching the colon.",
+    "options": [
+     "Then nothing would be left for bacteria to ferment.",
+     "Right: hydrogen comes from fermentation and leaves through the lungs.",
+     "The stomach makes no hydrogen gas.",
+     "Nothing here points to that."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-12",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the path of a piece of fiber in order.",
+   "options": [
+    "It passes the small intestine, since we have no enzyme for it",
+    "Bacteria in the colon ferment part of it",
+    "Short-chain fatty acids are absorbed and feed the lining",
+    "The rest holds water and leaves with the stool"
+   ],
+   "why": {
+    "correct": "What our enzymes cannot cut is not wasted. It is handed to the bacteria."
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-13",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has watery stools. During two days without food the stools stop. What does that point to?",
+   "options": [
+    "Solute from food that stayed in the gut and held water",
+    "A toxin that makes the lining pour out chloride",
+    "A colon that takes up too little sodium",
+    "Too little aldosterone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fasting is the simplest test to tell the two kinds apart.",
+    "options": [
+     "Right: no food, no solute, no pull. That is osmotic diarrhea.",
+     "That goes on while fasting.",
+     "That would not depend on food either.",
+     "Its effect does not stop with fasting."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-14",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bacteria make 300 mmol of short-chain fatty acids a day. If 95% is taken up by the colon, how many mmol reach the stool?",
+   "why": {
+    "correct": "0.05 × 300 = 15 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 285,
+      "why": "That is what is taken up."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        0.5
+       ]
+      },
+      "why": "5% is 0.05 as a fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-15",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the bacteria of the colon do for us? Select all that apply.",
+   "options": [
+    "They ferment fiber into acids that the lining uses as fuel",
+    "They make some vitamin K and some B vitamins",
+    "They digest the protein of a steak for us",
+    "They take up most of the water of the colon"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "They also take up space and make it harder for harmful microbes to settle.",
+    "options": [
+     "Right: butyrate is the main fuel of colon cells.",
+     "Right, though food supplies most of what we need.",
+     "Not right: that is done in the stomach and small intestine.",
+     "Not right: the cells of the lining do that."
+    ]
+   }
+  },
+  {
+   "id": "hph-colon-water-microbes-16",
+   "unit": "digestive-physiology",
+   "topic": "colon-water-microbes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person can keep the rectum closed although it is full. Which statements about the two rings of muscle are right? Select all that apply.",
+   "options": [
+    "The inner ring opens by itself when the rectum is stretched",
+    "The outer ring is smooth muscle too",
+    "Holding the outer ring shut sends the stretch away for a while",
+    "Both rings need a signal from the brain to open"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The same two-ring plan as the bladder.",
+    "options": [
+     "Right: it is smooth muscle and not under the will.",
+     "Not right: it is skeletal muscle, with motor neurons from the spinal cord.",
+     "Right: the rectum relaxes, and the urge passes until the next wave.",
+     "Not right: only the outer one does."
+    ]
+   }
+  }
+ ]
+}
