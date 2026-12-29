@@ -64,41 +64,36 @@
   },
   "diffusion-channels-s3": {
    "kind": "quantitative",
-   "title": "Two ways into a cell",
-   "text": "A lab measures how fast two substances enter the same kind of cell at different outside concentrations. Inside the cell, both are used up at once, so the inside concentration stays near zero.",
+   "title": "A crowd at the door",
+   "text": "A lab measures how fast 5 mM fructose and 5 mM of substance N enter the same kind of cell. (mM is millimolar, a thousandth of a mole per liter.) Then something else is added to the fluid. Inside the cell both are used up at once, so the inside concentration stays near zero.",
    "invented": true,
    "table": {
-    "caption": "Uptake of two substances (mM is millimolar, a thousandth of a mole per liter) (invented data for practice)",
+    "caption": "Uptake of two substances (invented data for practice)",
     "cols": [
-     "Outside concentration (mM)",
+     "Added to the fluid",
      "Fructose uptake (units)",
      "Substance N uptake (units)"
     ],
     "rows": [
      [
-      "5",
-      "20",
-      "3"
-     ],
-     [
-      "10",
-      "30",
-      "6"
-     ],
-     [
-      "20",
+      "Nothing",
       "40",
-      "12"
+      "25"
      ],
      [
-      "40",
-      "48",
+      "50 mM of a sugar shaped much like fructose",
+      "8",
+      "25"
+     ],
+     [
+      "50 mM of a sugar with a very different shape",
+      "39",
+      "25"
+     ],
+     [
+      "A chemical that locks up proteins on the cell surface",
+      "2",
       "24"
-     ],
-     [
-      "80",
-      "53",
-      "48"
      ]
     ]
    }
@@ -432,19 +427,19 @@
    "q": "Which substance crosses by way of a carrier protein, and how can you tell?",
    "stimulus": "diffusion-channels-s3",
    "options": [
-    "Substance N, because its uptake doubles each time the concentration doubles",
-    "Fructose, because its uptake levels off at high concentrations",
-    "Substance N, because its uptake is slower than fructose at the start",
-    "Fructose, because its uptake falls at high concentrations"
+    "Substance N, because nothing that is added changes its uptake",
+    "Fructose, because a sugar of similar shape gets in its way",
+    "Substance N, because its uptake is the slower one at the start",
+    "Fructose, because its uptake is the faster one at the start"
    ],
    "correct": 1,
    "why": {
-    "correct": "Leveling off is called saturation. It is the mark of a limited number of proteins.",
+    "correct": "A carrier fits a shape. A similar passenger takes up some of its trips. The chemical that locks up proteins points the same way.",
     "options": [
-     "That steady rise is what you see when there is no protein to fill up.",
-     "Right: once nearly all carriers are busy, more fructose cannot go faster.",
+     "That is what you expect when there is no protein to share or to block.",
+     "Right: the two sugars share the same carriers, and the look-alike is far more plentiful.",
      "Speed at one concentration does not tell you the route.",
-     "It does not fall. It rises by less and less."
+     "It is faster here, but speed does not tell you the route."
     ]
    }
   },
@@ -456,37 +451,42 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "If the pattern continues, what is the uptake of substance N at 100 mM?",
+   "q": "By what percentage does the sugar shaped like fructose lower the uptake of fructose?",
    "stimulus": "diffusion-channels-s3",
    "why": {
-    "correct": "Uptake is 0.6 units for each mM: $\\frac{48}{80} = 0.6$. At 100 mM that is 60 units."
+    "correct": "$\\frac{40 - 8}{40} = 80\\%$. The very different sugar lowers it by just 2.5%."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
-      100,
       {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        48,
-        80
+        40,
+        8
        ]
-      }
+      },
+      40
      ]
     },
     "prob": false,
+    "unit": "%",
     "tol": 0.5,
     "mistakes": [
      {
       "from": {
-       "fn": "add",
+       "fn": "pct",
        "args": [
-        48,
-        20
+        8,
+        40
        ]
       },
-      "why": "Add 0.6 units, not 1 unit, for each extra mM."
+      "why": "That is the share that is left. The question asks how much is lost."
+     },
+     {
+      "value": 32,
+      "why": "That is the loss in units. Divide it by the 40 units at the start."
      }
     ]
    }
@@ -499,22 +499,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The cell makes twice as many fructose carriers. What happens at 80 mM?",
+   "q": "Now nothing is added, and fructose outside is raised step by step from 5 mM to 500 mM. What does its uptake do?",
    "stimulus": "diffusion-channels-s3",
    "options": [
-    "Fructose uptake stays near 53, because the outside concentration has not changed",
-    "Both uptakes double, because the membrane now has more ways through",
-    "Fructose uptake halves, because the carriers share the same fructose",
-    "Fructose uptake roughly doubles, and substance N stays near 48"
+    "It rises in a straight line, because each step makes the gradient steeper",
+    "It stays at 40 units, because the number of carriers has not changed",
+    "It falls, because so much sugar clogs the space between the lipids",
+    "It rises at first, then levels off when nearly all carriers are busy"
    ],
    "correct": 3,
    "why": {
-    "correct": "Muscle and fat cells do something similar with glucose: insulin makes them put more glucose carriers in the membrane.",
+    "correct": "Leveling off is called saturation. It is the mark of a limited number of proteins. More carriers would raise the ceiling: insulin makes muscle and fat cells do that for glucose.",
     "options": [
-     "At 80 mM the carriers are the limit, and there are now more of them.",
-     "Substance N does not use the carrier.",
-     "There is plenty of fructose. Each carrier stays busy.",
-     "Right: more carriers raise the ceiling, for their own passenger."
+     "That fits simple diffusion. A carrier needs time for each passenger, however steep the gradient.",
+     "At 5 mM many carriers are still empty part of the time, so there is room to go faster.",
+     "Sugar is polar and stays out of the oily middle.",
+     "Right: there is a limited number of carriers, and each can move just so many a second."
     ]
    }
   },
@@ -536,11 +536,11 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "Straight line: no limit on the number of ways through, so it crosses the lipid itself.",
+    "correct": "Nothing that is added touches its uptake, so it crosses the lipid itself.",
     "options": [
-     "Right: it needs no protein, so its uptake follows the gradient in a straight line.",
+     "Right: it needs no protein, so there is nothing to compete for and nothing to lock up.",
      "An ion is held back by the oily middle and needs a protein.",
-     "A sugar like fructose needs a carrier, and its uptake would level off.",
+     "A sugar like fructose needs a carrier, and locking up proteins would stop it.",
      "A protein is far too large to slip through the bilayer."
     ]
    }

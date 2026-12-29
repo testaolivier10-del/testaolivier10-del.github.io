@@ -6,6 +6,8 @@ again by hand or in plain Python, and the written problem was solved. **Wrong ke
 ## Changed
 - 5.1, set 1 (items 2 to 4): the red blood cell set was Gorter and Grendel's 1925 calculation, a standard textbook problem. Replaced by a set on how
   much of a patch is protein and how many lipids fill the rest (24%; 3,040,000; why a quarter of the area is half of the mass).
+- 5.2, set 3 (items 9 to 12): same design and nearly the same questions as an AP Biology set (one uptake curve that levels off, one straight line).
+  Now a competition test: a look-alike sugar and a protein blocker. Leveling off is still asked in item 11. **New number: item 10 is 80%.**
 - 5.3, item 14: asked the same as an AP Biology item on a pond cell in salt. It now asks where squirting stops if the pattern goes on.
 - 5.2, item 17: near copy of two AP Biology items. It now asks what could still cross with no transport proteins. **Key changed with it: O₂ and CO₂.**
 - 5.1, item 16: same first line as an A&P item. Reworded, same key.
