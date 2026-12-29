@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "neuromuscular-junction-s1": {
+   "kind": "quantitative",
+   "title": "How much can be spared?",
+   "text": "In an isolated muscle fiber the resting potential is −85 mV and threshold at the end plate is −65 mV. More and more receptors are blocked with a drug like curare. The end-plate potential is taken to be proportional to the receptors that are left.",
+   "invented": true,
+   "table": {
+    "caption": "Blocking receptors step by step (invented data for practice)",
+    "cols": [
+     "Receptors blocked",
+     "End-plate potential (mV)",
+     "Does the fiber contract?"
+    ],
+    "rows": [
+     [
+      "0%",
+      "44",
+      "Yes"
+     ],
+     [
+      "25%",
+      "33",
+      "Yes"
+     ],
+     [
+      "50%",
+      "22",
+      "Yes"
+     ],
+     [
+      "75%",
+      "11",
+      "No"
+     ]
+    ]
+   }
+  },
+  "neuromuscular-junction-s2": {
+   "kind": "quantitative",
+   "title": "Three muscles, repeated stimulation",
+   "text": "A nerve is stimulated 3 times a second, and electrodes on the skin record the size of the muscle’s response. Then the person pushes as hard as possible for 10 seconds, and a single response is recorded right afterward.",
+   "invented": true,
+   "table": {
+    "caption": "Size of the muscle response (invented data for practice)",
+    "cols": [
+     "Person",
+     "1st response (mV)",
+     "4th response (mV)",
+     "After 10 s of effort (mV)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "10.0",
+      "10.0",
+      "10.2"
+     ],
+     [
+      "Patient A",
+      "8.0",
+      "5.4",
+      "7.8"
+     ],
+     [
+      "Patient B",
+      "1.2",
+      "1.0",
+      "4.8"
+     ]
+    ]
+   }
+  },
+  "neuromuscular-junction-s3": {
+   "kind": "quantitative",
+   "title": "Clearing the cleft",
+   "text": "One nerve impulse is given, and the end-plate potential is recorded under three conditions. In each case the resting potential is −85 mV, and 20 mV are needed for threshold.",
+   "invented": true,
+   "table": {
+    "caption": "End-plate potentials (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Peak (mV)",
+     "Time above half of the peak (ms)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "44",
+      "3"
+     ],
+     [
+      "Enzyme in the cleft blocked",
+      "49",
+      "18"
+     ],
+     [
+      "Curare",
+      "14",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-neuromuscular-junction-1",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large must the end-plate potential be to reach threshold, in mV?",
+   "stimulus": "neuromuscular-junction-s1",
+   "why": {
+    "correct": "−65 − (−85) = 20 mV of depolarization."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -65,
+      -85
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the threshold voltage itself. Find the distance from rest to threshold."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-2",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the safety factor of the unblocked fiber?",
+   "stimulus": "neuromuscular-junction-s1",
+   "why": {
+    "correct": "44 mV are made and 20 mV are needed: 44/20 = 2.2 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      44,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the difference in mV. The safety factor is the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-3",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of the receptors can be blocked before the fiber just fails to fire?",
+   "stimulus": "neuromuscular-junction-s1",
+   "why": {
+    "correct": "20/44 = 0.45 of the receptors are needed, so 55% can be blocked."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          44
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          44
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is needed. The question asks for the share that can be lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-4",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 50% block the end-plate potential is half as large. What about the contraction of this fiber after one nerve impulse?",
+   "stimulus": "neuromuscular-junction-s1",
+   "options": [
+    "It is half as strong",
+    "It is as strong as before",
+    "It is missing",
+    "It is stronger, as the remaining receptors work harder"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A person feels nothing until the margin is used up. Then fibers drop out one by one.",
+    "options": [
+     "The muscle action potential is all-or-none. It does not carry the size of the end-plate potential.",
+     "Right: 22 mV still reaches threshold, and then a full action potential follows.",
+     "That happens at 75%, where 11 mV falls short of 20 mV.",
+     "A receptor channel opens or it does not."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-5",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the response of patient A fall from the 1st to the 4th stimulus?",
+   "stimulus": "neuromuscular-junction-s2",
+   "why": {
+    "correct": "(8.0 − 5.4)/8.0 = 0.325, or about 33%. A fall of more than 10% is considered abnormal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2.6,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          5.4,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-6",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Release of transmitter falls a little with each of the first impulses in everyone. Why does it show in patient A but not in the healthy person?",
+   "stimulus": "neuromuscular-junction-s2",
+   "options": [
+    "The healthy person releases the same amount each time",
+    "Patient A has a slower nerve",
+    "Patient A has weaker muscle fibers",
+    "In patient A more fibers sit close to threshold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the pattern of myasthenia gravis: strength fades with use.",
+    "options": [
+     "The text says that release falls in everyone.",
+     "The size of the response is measured, not the delay.",
+     "A single first response of 8.0 mV is close to normal.",
+     "Right: with few receptors the margin is thin. A small drop in release then puts some fibers below threshold."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-7",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the large rise in patient B after the effort?",
+   "stimulus": "neuromuscular-junction-s2",
+   "options": [
+    "Effort makes new receptors on the muscle",
+    "Effort raises the temperature of the nerve",
+    "Ca<sup>2+</sup> builds up in the nerve terminals",
+    "Effort destroys the enzyme in the cleft"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fault lies in the release: Lambert-Eaton syndrome. Its strength improves for a while with use.",
+    "options": [
+     "Making receptors takes hours to days.",
+     "A few tenths of a degree cannot make the response 4 times larger.",
+     "Right: many impulses in a row let in more Ca<sup>2+</sup> than the terminal can clear. Release, which was too low, gets a lift.",
+     "Nothing destroys it. More transmitter comes from the nerve."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-8",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug would help patient A by using the receptors that are left?",
+   "stimulus": "neuromuscular-junction-s2",
+   "options": [
+    "One that slows the breakdown of acetylcholine",
+    "One that competes with acetylcholine for its receptors",
+    "One that closes Ca<sup>2+</sup> channels in the nerve terminal",
+    "One that stops vesicles from fusing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such drugs are called cholinesterase inhibitors. They treat the symptom and not the attack on the receptors.",
+    "options": [
+     "Right: transmitter stays longer and finds the few receptors again and again.",
+     "That is curare, which makes things worse.",
+     "Less transmitter would be released.",
+     "That is what botulinum toxin does."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-9",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the enzyme acetylcholinesterase mainly limit?",
+   "stimulus": "neuromuscular-junction-s3",
+   "options": [
+    "How large the end-plate potential gets",
+    "How long the end-plate potential lasts",
+    "How much transmitter the nerve releases",
+    "How negative the resting potential is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One impulse should give one muscle action potential. For that, the signal has to end quickly.",
+    "options": [
+     "Its peak hardly changes: 44 and 49 mV.",
+     "Right: without the enzyme it lasts 6 times longer.",
+     "The enzyme works in the cleft, after the release.",
+     "It is the same in each case."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-10",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug that blocks the enzyme is added to the fiber with curare. What do you expect?",
+   "stimulus": "neuromuscular-junction-s3",
+   "options": [
+    "No change, since curare blocks each receptor for good",
+    "The potential gets even smaller",
+    "The receptors open without any acetylcholine",
+    "The potential grows and may reach threshold again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doctors use this after surgery to end the effect of a curare-like drug.",
+    "options": [
+     "Curare binds and lets go again. It competes.",
+     "More acetylcholine cannot make it smaller.",
+     "They need their ligand.",
+     "Right: acetylcholine stays longer, reaches more receptors and wins more of the competition."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-11",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A large dose of a drug that blocks the enzyme can paralyze. How can too <i>much</i> acetylcholine make a muscle weak?",
+   "stimulus": "neuromuscular-junction-s3",
+   "options": [
+    "It uses up the ATP of the muscle",
+    "It makes the resting potential more negative",
+    "The end plate stays depolarized, and Na<sup>+</sup> channels nearby stay inactivated",
+    "It binds to the thick filaments"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is how some insect poisons and nerve gases kill: the muscles for breathing stop.",
+    "options": [
+     "A muscle that is not contracting uses little.",
+     "The receptor channels depolarize the membrane.",
+     "Right: they need a return to rest before they can open again.",
+     "Acetylcholine stays outside the muscle fiber."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-12",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which receptor sits on the motor end plate?",
+   "options": [
+    "A nicotinic receptor, which is itself a cation channel",
+    "A muscarinic receptor, which acts through a G protein",
+    "An AMPA receptor, which binds glutamate",
+    "A voltage-gated Ca<sup>2+</sup> channel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A channel that is opened directly makes this one of the fastest synapses.",
+    "options": [
+     "Right: acetylcholine opens it, and mostly Na<sup>+</sup> enters.",
+     "That type is found in the heart and in smooth muscle, among others.",
+     "Glutamate is the main transmitter in the brain and spinal cord.",
+     "That lies in the nerve terminal."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-13",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The open receptor lets both Na<sup>+</sup> and K<sup>+</sup> through. Take <i>E</i><sub>Na</sub> = +60 mV, <i>E</i><sub>K</sub> = −90 mV, and a conductance for Na<sup>+</sup> that is 1.4 times that for K<sup>+</sup>. Toward which voltage does the end plate move, in mV?",
+   "why": {
+    "correct": "$\\frac{1.4 \\times 60 + 1 \\times (-90)}{1.4 + 1} = \\frac{84 - 90}{2.4} = -2.5$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chord",
+     "args": [
+      [
+       1.4,
+       1
+      ],
+      [
+       60,
+       -90
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chord",
+       "args": [
+        [
+         1,
+         1
+        ],
+        [
+         60,
+         -90
+        ]
+       ]
+      },
+      "why": "That gives both ions the same weight. Na<sup>+</sup> has 1.4 times the conductance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-14",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One impulse releases 60 vesicles with 10,000 molecules of acetylcholine each. Suppose that 30% of the molecules find a receptor, and that two are needed to open one channel. How many channels open?",
+   "why": {
+    "correct": "60 × 10,000 = 600,000 molecules. 30% is 180,000, and in pairs they open 90,000 channels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        10000,
+        0.3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 180000,
+      "why": "Each channel needs two molecules. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-15",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this synapse differ from a typical excitatory synapse between neurons in the brain? Select all that apply.",
+   "options": [
+    "One impulse is normally enough to fire the next cell",
+    "Its vesicles fuse without Ca<sup>2+</sup>",
+    "Its transmitter crosses the cleft in the other direction",
+    "It has no inhibitory inputs"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The junction passes on orders. Decisions are made in the spinal cord and brain.",
+    "options": [
+     "Right: a single EPSP in the brain is often below 1 mV.",
+     "Ca<sup>2+</sup> triggers fusion at both.",
+     "At both, transmitter goes from the axon terminal to the next cell.",
+     "Right: in humans a skeletal muscle fiber gets one excitatory input. Inhibition happens earlier, at the motor neuron."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-16",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has been given a large dose of curare. Which statement is right? Select all that apply.",
+   "options": [
+    "The person falls asleep",
+    "The muscles for breathing stop, so air must be supplied by a machine",
+    "The heart stops, as it depends on the same receptors",
+    "An electric shock applied straight to a muscle has no effect"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A paralyzed person is not an unconscious one.",
+    "options": [
+     "Curare hardly enters the brain. Without an anesthetic the person would be awake.",
+     "Right: the diaphragm is a skeletal muscle.",
+     "Its receptors are muscarinic, and it beats without nerves.",
+     "The muscle fibers can still fire. Just the handover is blocked."
+    ]
+   }
+  },
+  {
+   "id": "hph-neuromuscular-junction-17",
+   "unit": "muscle-physiology",
+   "topic": "neuromuscular-junction",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "A graded potential first and an all-or-none one after it, as in a sensory receptor."
+   },
+   "specific": {
+    "frame": "Acetylcholine opens channels in the end plate, and ___ enters. The end-plate potential is ___. It opens ___ channels beside the end plate, and an action potential runs along the fiber.",
+    "slots": {
+     "a": {
+      "label": "Ion",
+      "options": [
+       "mostly Na⁺",
+       "mostly Cl⁻",
+       "mostly Ca²⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nicotinic receptor lets cations through.",
+       "2": "A little enters, but Na⁺ carries most of the current."
+      }
+     },
+     "b": {
+      "label": "Kind of change",
+      "options": [
+       "graded",
+       "all-or-none"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It depends on the amount of transmitter and of receptors."
+      }
+     },
+     "c": {
+      "label": "Next channels",
+      "options": [
+       "voltage-gated Na⁺",
+       "more acetylcholine-gated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These sit in the end plate. The rest of the fiber has few of them."
+      }
+     }
+    },
+    "model": "Acetylcholine opens channels in the end plate, and mostly Na⁺ enters. The end-plate potential is graded. It opens voltage-gated Na⁺ channels beside the end plate, and an action potential runs along the fiber."
+   }
+  }
+ ]
+}
