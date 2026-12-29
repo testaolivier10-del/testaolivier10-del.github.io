@@ -93,12 +93,12 @@
      [
       "A: farm children",
       "in the barn before age 1",
-      "11%"
+      "8%"
      ],
      [
       "A: farm children",
       "village, no barn",
-      "26%"
+      "22%"
      ],
      [
       "B: school children",
@@ -113,12 +113,12 @@
      [
       "C: infants",
       "antibiotics in the first year",
-      "24%"
+      "26%"
      ],
      [
       "C: infants",
       "no antibiotics in the first year",
-      "16%"
+      "20%"
      ]
     ]
    }
@@ -169,8 +169,8 @@
     "from": {
      "fn": "fold",
      "args": [
-      7,
-      33
+      33,
+      7
      ]
     },
     "prob": false,
@@ -184,8 +184,8 @@
       "from": {
        "fn": "fold",
        "args": [
-        33,
-        7
+        7,
+        33
        ]
       },
       "why": "You divided the other way round, which gives the Amish share of the Hutterite rate."
@@ -401,14 +401,14 @@
    "q": "In study C, by what percentage is sensitization higher in the children who had antibiotics?",
    "stimulus": "hygiene-hypothesis-s3",
    "why": {
-    "correct": "$24\\% - 16\\% = 8$ percentage points, and $\\frac{8}{16} = 50\\%$ higher."
+    "correct": "$26\\% - 20\\% = 6$ percentage points, and $\\frac{6}{20} = 30\\%$ higher."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      8,
-      16
+      6,
+      20
      ]
     },
     "prob": false,
@@ -417,18 +417,18 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 8,
+      "value": 6,
       "why": "That is the difference in percentage points. The question asks by what percentage."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        8,
-        24
+        6,
+        26
        ]
       },
-      "why": "Compare the difference with the group without antibiotics, the 16%."
+      "why": "Compare the difference with the group without antibiotics, the 20%."
      }
     ]
    }

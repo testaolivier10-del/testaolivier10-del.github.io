@@ -13,3 +13,7 @@
 - 14.2 quoted WHO as "about 12 times more likely" for tuberculosis with HIV; recent WHO sheets I remember say a higher figure (around 16). The reviewer replaced it with "many times more likely": put the number back with its date once a page can be opened.
 - 14.2 and 14.5 keep WHO counts that could not be checked tonight (10.6 million ill and 1.13 million deaths; 287 million malaria cases and 634,000 deaths, both cited to 2026 fact sheets). Confirm them or restate with the year they belong to.
 - 14.4 claims about 3.8 million deaths a year with fungal disease (Lancet Infectious Diseases, 2024, through a university news page). Confirm against the paper itself.
+
+## Immunology chapters 15 and 16 (reviewer, 2026-12-29)
+- Chapter 15 gives no real vaccine figure or date anywhere, as the author chose; if the owner wants the measles numbers (R₀ 12 to 18, one and two dose effectiveness) they need one dated CDC or WHO pass.
+- Chapter 16 leans on the Amish and Hutterite percentages, the 2024 anti-IgE approval for food allergy and "near 8% of children" for food allergy; all three are from memory and none was opened tonight.
