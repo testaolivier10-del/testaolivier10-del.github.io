@@ -52,7 +52,7 @@ export const FRQ_TYPES = ['problem'], FRQ_POINTS = [6, 10];
 export const MCQ_OPTIONS = 4;
 // Words that belong to the AP® courses this engine was forked from.
 export function apWords(t) {
-  const m = String(t ?? '').match(/\bAP(?:®|\b)(?! ?site)|College Board|free[- ]response|\bUnit \d+\b/);
+  const m = String(t ?? '').match(/\bAP(?:®|\b)(?! ?site|-1\b)|College Board|free[- ]response|\bUnit \d+\b/);
   return m ? [`"${m[0]}" is an AP® course's word; this is a college course (chapter, written problem)`] : [];
 }
 /* Every $...$ in a piece of text renders in the course's TeX subset. */
