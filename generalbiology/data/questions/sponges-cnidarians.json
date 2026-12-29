@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "sponges-cnidarians-s1": {
+   "kind": "quantitative",
+   "title": "A sponge at work",
+   "text": "A sponge with a volume of 0.10 L pumps 4.0 L of seawater per hour. Bacteria are counted in the water that goes in and in the water that comes out.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria in the water (invented data for practice)",
+    "cols": [
+     "Water",
+     "Bacteria per mL"
+    ],
+    "rows": [
+     [
+      "Going in",
+      "1.2 × 10<sup>6</sup>"
+     ],
+     [
+      "Coming out of the osculum",
+      "0.18 × 10<sup>6</sup>"
+     ]
+    ]
+   }
+  },
+  "sponges-cnidarians-s2": {
+   "kind": "visual",
+   "title": "A year of a jellyfish",
+   "text": "Letters mark six stages of the moon jellyfish. The arrows show which stage leads to the next.",
+   "invented": true,
+   "figure": "sponges-cnidarians-cycle"
+  },
+  "sponges-cnidarians-s3": {
+   "kind": "quantitative",
+   "title": "What makes a hydra fire?",
+   "text": "A hydra is a small freshwater cnidarian. Tentacles are treated in four ways, 50 trials each, and it is noted whether stinging cells fire.",
+   "invented": true,
+   "table": {
+    "caption": "Firing of stinging cells (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Trials with firing"
+    ],
+    "rows": [
+     [
+      "Touched with a clean glass thread",
+      "4"
+     ],
+     [
+      "Water with food juice, no touch",
+      "3"
+     ],
+     [
+      "Water with food juice, then touched",
+      "42"
+     ],
+     [
+      "The same, but the tentacle had been cut off the body",
+      "40"
+     ]
+    ]
+   }
+  },
+  "sponges-cnidarians-s4": {
+   "kind": "quantitative",
+   "title": "Three warm weeks",
+   "text": "Pieces of one coral are kept for three weeks at three temperatures. The algae in their cells are counted, and the growth of the skeleton is measured.",
+   "invented": true,
+   "table": {
+    "caption": "A coral at three temperatures (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Algae (millions per cm²)",
+     "New skeleton (mg per cm² per day)"
+    ],
+    "rows": [
+     [
+      "27",
+      "2.0",
+      "1.5"
+     ],
+     [
+      "29",
+      "1.6",
+      "1.2"
+     ],
+     [
+      "31",
+      "0.3",
+      "0.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sponges-cnidarians-1",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bacteria does the sponge remove?",
+   "stimulus": "sponges-cnidarians-s1",
+   "why": {
+    "correct": "$\\frac{1.2 - 0.18}{1.2} = 0.85$, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.18
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the share that comes out again: 0.18 of 1.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-2",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times its own volume does the sponge pump in a day?",
+   "stimulus": "sponges-cnidarians-s1",
+   "why": {
+    "correct": "In a day it pumps $4.0 \\times 24 = 96$ L. Its volume is 0.10 L: $\\frac{96}{0.10} = 960$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        24
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the number of liters. Divide by the 0.10 L of the sponge."
+     },
+     {
+      "value": 40,
+      "why": "That is for one hour. A day has 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-3",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many bacteria does it catch per hour? You may type 4e9 for 4 × 10<sup>9</sup>.",
+   "stimulus": "sponges-cnidarians-s1",
+   "why": {
+    "correct": "Each mL loses $1.02 \\times 10^6$ bacteria, and 4.0 L are 4,000 mL: $1.02 \\times 10^6 \\times 4000 = 4.1 \\times 10^9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1200000.0,
+        180000.0
+       ]
+      },
+      4000
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1200000.0,
+          180000.0
+         ]
+        },
+        4
+       ]
+      },
+      "why": "You used liters. The counts are per mL, so take 4,000 mL."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1200000.0,
+        4000
+       ]
+      },
+      "why": "Those are all that go in. Take away the ones that come out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-4",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug stops the flagella of the collar cells. What happens?",
+   "stimulus": "sponges-cnidarians-s1",
+   "options": [
+    "The sponge closes its pores and waits",
+    "Water and food stop coming in",
+    "The muscles of the sponge take over the pumping",
+    "Food comes in, but it is no longer digested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pump and net sit in the same cell.",
+    "options": [
+     "The pores would not matter. Nothing moves the water.",
+     "Right: the flagella are the pump, and the collars next to them are the net.",
+     "Sponges have no muscle cells.",
+     "Food arrives with the current, and there is none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-5",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between which stages does asexual reproduction take place?",
+   "stimulus": "sponges-cnidarians-s2",
+   "options": [
+    "From A to B, in open water",
+    "From B to C",
+    "From C to D",
+    "From D to F"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One polyp can give many young jellyfish, all with its genotype.",
+    "options": [
+     "A medusa makes eggs or sperm there, which is the start of sexual reproduction.",
+     "The fertilized egg grows into a larva. One becomes one.",
+     "The larva settles and turns into one polyp.",
+     "Right: one polyp splits into a stack of discs, and each swims off."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-6",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are haploid?",
+   "stimulus": "sponges-cnidarians-s2",
+   "options": [
+    "Egg and sperm at B",
+    "The polyp at D",
+    "The adult medusa at A",
+    "The larva at C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Unlike in plants, both bodies here, polyp and medusa, are diploid.",
+    "options": [
+     "Right: they are gametes. All the other stages are diploid.",
+     "It grew from a zygote by mitosis, so it is diploid.",
+     "It is diploid and makes haploid gametes by meiosis.",
+     "It comes from a zygote and is diploid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-7",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A port builds long concrete piers. Some years later there are many more jellyfish. Which explanation fits the cycle?",
+   "stimulus": "sponges-cnidarians-s2",
+   "options": [
+    "Concrete feeds the medusae",
+    "The piers keep out the sperm",
+    "The polyps found more places to settle",
+    "Medusae rest on the piers at night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To understand the swimmers, look at the stage that sits.",
+    "options": [
+     "They eat small animals.",
+     "Sperm swim in open water, and fewer matings would mean fewer jellyfish.",
+     "Right: each polyp can release many young medusae.",
+     "Adult medusae live in open water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-8",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the cells fire?",
+   "stimulus": "sponges-cnidarians-s3",
+   "options": [
+    "Any touch",
+    "The smell of food",
+    "Touch and food juice together",
+    "Injury to the tentacle, as in a fight"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two signals must agree. That saves threads, since each cell fires just once.",
+    "options": [
+     "A clean thread worked in 4 of 50 trials.",
+     "Food juice alone worked in 3 of 50.",
+     "Right: 42 of 50 against 4 and 3.",
+     "The third group was not cut and fired as often as the fourth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-9",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show?",
+   "stimulus": "sponges-cnidarians-s3",
+   "options": [
+    "The tentacle has a small brain",
+    "The cells fire without a command from the body",
+    "Cutting makes the cells more sensitive",
+    "The body normally stops most of the cells from firing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trigger and weapon are in the same cell. That is also why a dead jellyfish on the beach can still sting.",
+    "options": [
+     "A brain is not needed to explain this. The cells may respond by themselves.",
+     "Right: a tentacle without a body did almost as well.",
+     "40 is no more than 42.",
+     "Then the cut tentacles would have fired more often."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-10",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the trials did touch and food juice together work on the intact animal?",
+   "stimulus": "sponges-cnidarians-s3",
+   "why": {
+    "correct": "$\\frac{42}{50} = 0.84$, or 84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      42,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the cut tentacle, 40 of 50."
+     },
+     {
+      "value": 42,
+      "why": "That is the number of trials. Divide by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-11",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What color are the pieces kept at 31 °C most likely, and why?",
+   "stimulus": "sponges-cnidarians-s4",
+   "options": [
+    "White, since few algae are left",
+    "Dark brown, since algae grow faster in warm water",
+    "Green, since the coral makes its own chlorophyll",
+    "Black, since the coral has died and rotted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is bleaching. A bleached coral is hungry, but not yet dead.",
+    "options": [
+     "Right: the tissue is clear, and the skeleton shows through.",
+     "The count fell to 0.3 million.",
+     "Corals are animals. The color comes from the algae.",
+     "It still grows a little, so it is alive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-12",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the growth of the skeleton at 31 °C lower than at 27 °C?",
+   "stimulus": "sponges-cnidarians-s4",
+   "why": {
+    "correct": "$\\frac{1.5 - 0.2}{1.5} = 0.87$, or 87%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.5,
+        0.2
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.2,
+        1.5
+       ]
+      },
+      "why": "That is what is left. The question asks for the drop."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.0,
+          0.3
+         ]
+        },
+        2.0
+       ]
+      },
+      "why": "That is the drop in algae, the other column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-13",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does growth of the skeleton fall together with the algae?",
+   "stimulus": "sponges-cnidarians-s4",
+   "options": [
+    "The algae build the skeleton",
+    "Limestone melts in warm water",
+    "The coral eats its skeleton",
+    "The algae feed the coral"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Corals also catch small animals with their tentacles, but in clear tropical water that is not enough.",
+    "options": [
+     "The coral animal builds it.",
+     "31 °C is far from melting limestone.",
+     "A coral does not digest limestone.",
+     "Right: they supply most of its sugar. With less food, there is less energy for building."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-14",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusions do the data allow? Select all that apply.",
+   "stimulus": "sponges-cnidarians-s4",
+   "options": [
+    "Corals die at 31 °C",
+    "For this coral, 31 °C for three weeks does more harm than 29 °C",
+    "Light plays no part in bleaching",
+    "The algae will not come back"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Say what was measured, for which coral, and for how long.",
+    "options": [
+     "Not right: these pieces were alive after three weeks, and other corals were not tested.",
+     "Right: both measures fall far more.",
+     "Not right: light was not varied.",
+     "Not right: nobody looked at what happens after cooling."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-15",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A white crust grows on a rock in a tide pool. Which findings would tell you that it is a sponge? Select all that apply.",
+   "options": [
+    "Collar cells with flagella line its inner spaces",
+    "It does not move from its place",
+    "It has many small pores and a few larger holes for the water",
+    "It has tentacles around a mouth"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look at how it feeds. That separates animals that sit.",
+    "options": [
+     "Right: they are the pump and net of sponges.",
+     "Not right: corals, algae and many other things sit still too.",
+     "Right: in through the pores, out through an osculum.",
+     "Not right: that would be a cnidarian polyp."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-16",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do a sea anemone and a jellyfish have in common?",
+   "options": [
+    "A gut with a mouth and an anus",
+    "Stinging cells and one gut opening",
+    "A shell and a muscular foot",
+    "A body with three germ layers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Turn a polyp upside down, flatten it, and you have a medusa.",
+    "options": [
+     "There is one opening for both jobs.",
+     "Right: these are the marks of the cnidarians.",
+     "That describes snails and clams.",
+     "They have two, with a jelly in between."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sponges-cnidarians-17",
+   "unit": "invertebrates",
+   "topic": "sponges-cnidarians",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare a sponge with a sea anemone.",
+   "why": {
+    "correct": "Both sit still. One filters, the other hunts."
+   },
+   "specific": {
+    "frame": "The sponge has no true ___. It catches food in its ___. The anemone catches larger food with its ___ and digests it in a gut.",
+    "slots": {
+     "a": {
+      "label": "Missing in sponges",
+      "options": [
+       "tissues",
+       "cells",
+       "collagen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sponge has several kinds of cells.",
+       "2": "Sponges do have collagen between their cells."
+      }
+     },
+     "b": {
+      "label": "Food catcher",
+      "options": [
+       "collar cells",
+       "osculum",
+       "spicules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where the water leaves.",
+       "2": "They stiffen the body."
+      }
+     },
+     "c": {
+      "label": "Weapon",
+      "options": [
+       "stinging cells",
+       "spicules",
+       "jaws"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those belong to sponges.",
+       "2": "Cnidarians have no jaws."
+      }
+     }
+    },
+    "model": "The sponge has no true tissues. It catches food in its collar cells. The anemone uses its stinging cells and digests the food in a gut."
+   }
+  }
+ ]
+}
