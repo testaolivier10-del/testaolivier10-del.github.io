@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "muscle-energy-fiber-types-s1": {
+   "kind": "quantitative",
+   "title": "Thirty seconds flat out",
+   "text": "Small samples were taken from the thigh muscle of volunteers before, during and after a 30 s sprint on a bicycle. Values are in mmol per kg of muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Muscle samples (invented data for practice)",
+    "cols": [
+     "Moment",
+     "ATP",
+     "Phosphocreatine",
+     "Lactate"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "8.0",
+      "26",
+      "1"
+     ],
+     [
+      "After 10 s",
+      "6.8",
+      "10",
+      "9"
+     ],
+     [
+      "After 30 s",
+      "6.0",
+      "5",
+      "23"
+     ],
+     [
+      "4 min of rest later",
+      "7.6",
+      "21",
+      "16"
+     ]
+    ]
+   }
+  },
+  "muscle-energy-fiber-types-s2": {
+   "kind": "quantitative",
+   "title": "Who pays for the sprint?",
+   "text": "Estimates of where the ATP comes from in two all-out efforts.",
+   "source": "K. A. van Someren (2006), as quoted in J. S. Baker and others, Journal of Nutrition and Metabolism, 2010",
+   "table": {
+    "caption": "Share of the ATP",
+    "cols": [
+     "Source of ATP",
+     "10 s sprint",
+     "30 s sprint"
+    ],
+    "rows": [
+     [
+      "ATP store and phosphocreatine",
+      "53%",
+      "23%"
+     ],
+     [
+      "Glycolysis to lactate",
+      "44%",
+      "49%"
+     ],
+     [
+      "Aerobic metabolism",
+      "3%",
+      "28%"
+     ]
+    ]
+   }
+  },
+  "muscle-energy-fiber-types-s3": {
+   "kind": "quantitative",
+   "title": "Three fibers",
+   "text": "Single motor units of three kinds were stimulated in short bursts for 5 minutes. Force was measured at the start and at the end.",
+   "invented": true,
+   "table": {
+    "caption": "Speed, force and endurance (invented data for practice)",
+    "cols": [
+     "Unit",
+     "Time to peak of a twitch (ms)",
+     "Force at the start (mN)",
+     "Force after 5 min (mN)",
+     "Color of the fibers"
+    ],
+    "rows": [
+     [
+      "Unit X",
+      "95",
+      "40",
+      "39",
+      "Red"
+     ],
+     [
+      "Unit Y",
+      "45",
+      "130",
+      "96",
+      "Red to pink"
+     ],
+     [
+      "Unit Z",
+      "35",
+      "420",
+      "42",
+      "Pale"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-muscle-energy-fiber-types-1",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the phosphocreatine is used in the first 10 s?",
+   "stimulus": "muscle-energy-fiber-types-s1",
+   "why": {
+    "correct": "26 − 10 = 16 is gone. 16/26 = 0.62, or 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        16,
+        26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the share that was used."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-2",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At full power this muscle uses 2.5 mmol of ATP per kg each second. How long would the ATP of rest last if none were made?",
+   "stimulus": "muscle-energy-fiber-types-s1",
+   "why": {
+    "correct": "8.0/2.5 = 3.2 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          8,
+          26
+         ]
+        },
+        2.5
+       ]
+      },
+      "why": "That adds phosphocreatine. The question is about ATP alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-3",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "ATP falls by just a quarter in the sprint, although it would last about 3 s. What does this mean?",
+   "stimulus": "muscle-energy-fiber-types-s1",
+   "options": [
+    "The muscle uses very little ATP in a sprint",
+    "ATP is remade almost as fast as it is used",
+    "The blood brings fresh ATP to the muscle",
+    "ATP is stored in the sarcoplasmic reticulum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A concentration that hardly changes can hide a huge flow. Think of mass balance.",
+    "options": [
+     "A sprint uses it over a hundred times faster than rest.",
+     "Right: from phosphocreatine and glycolysis at first, and more and more by aerobic metabolism.",
+     "ATP does not enter cells from the blood.",
+     "The store there is Ca<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-4",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The volunteers sprint again after 4 minutes of rest. What do you expect?",
+   "stimulus": "muscle-energy-fiber-types-s1",
+   "options": [
+    "The same power from start to end, since ATP is back to nearly 8",
+    "Almost no power, since lactate is still high and blocks the fibers",
+    "A little less power, as phosphocreatine is not full yet",
+    "More power, since the muscle is warm and its stores are larger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Phosphocreatine is refilled within minutes, using ATP from aerobic metabolism.",
+    "options": [
+     "The next sprint also needs the other stores.",
+     "Lactate is not a poison. People can sprint again at this value.",
+     "Right: 21 of 26 are back. The first seconds draw on it.",
+     "The stores are smaller than at first."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-5",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glycolysis from glycogen makes 3 ATP for each 2 lactate. Assume that no lactate leaves the muscle. How much ATP did glycolysis to lactate make in the 30 s, in mmol/kg?",
+   "stimulus": "muscle-energy-fiber-types-s1",
+   "why": {
+    "correct": "Lactate rose by 23 − 1 = 22 mmol/kg. Each lactate stands for 1.5 ATP: 22 × 1.5 = 33 mmol/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        23,
+        1
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/kg",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the lactate. Each 2 lactate stand for 3 ATP."
+     },
+     {
+      "value": 66,
+      "why": "3 ATP belong to two lactate, not to one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-6",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the ATP in the 30 s sprint is made without oxygen?",
+   "stimulus": "muscle-energy-fiber-types-s2",
+   "why": {
+    "correct": "23 + 49 = 72%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      23,
+      49
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 49,
+      "why": "Phosphocreatine works without oxygen too. Add its share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-7",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the share of aerobic metabolism grow with time?",
+   "stimulus": "muscle-energy-fiber-types-s2",
+   "options": [
+    "Oxygen is stored in the lungs at the start and released later",
+    "Mitochondria are made during the sprint",
+    "Glycolysis stops when lactate appears",
+    "Breathing, heart and blood flow need time to speed up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fastest sources are the smallest, and the largest source is the slowest.",
+    "options": [
+     "The lungs hold little, and it is used within seconds.",
+     "Building them takes days to weeks.",
+     "It supplies half of the ATP over the 30 s.",
+     "Right: oxygen delivery and the enzymes of the mitochondria reach a high level after a minute or two."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-8",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which guess about an all-out run of 3 minutes fits the trend best?",
+   "stimulus": "muscle-energy-fiber-types-s2",
+   "options": [
+    "More than half of its ATP is made by aerobic metabolism",
+    "Most of its ATP comes from phosphocreatine and the ATP store",
+    "Glycolysis supplies nearly the whole amount",
+    "The shares are the same as in the 30 s sprint"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Events that last longer than about 2 minutes are mostly aerobic.",
+    "options": [
+     "Right: the share went from 3% to 28% within 30 s, and it passes half after about 1 to 2 minutes.",
+     "This store is nearly empty after 30 s.",
+     "Its share already levels off at about half.",
+     "They changed a lot between 10 and 30 s."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-9",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of its force does unit Z have left after 5 minutes?",
+   "stimulus": "muscle-energy-fiber-types-s3",
+   "why": {
+    "correct": "42/420 = 0.10, or 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        42,
+        420
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          378,
+          420
+         ]
+        }
+       ]
+      },
+      "why": "That is the loss. The question asks for what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-10",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of fiber is in unit X?",
+   "stimulus": "muscle-energy-fiber-types-s3",
+   "options": [
+    "Type IIx, fast and glycolytic",
+    "Type IIa, fast and oxidative",
+    "Type I, slow and oxidative",
+    "A mixture of the three types"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Red comes from myoglobin and from many capillaries.",
+    "options": [
+     "That fits unit Z: fast, strong, pale and soon tired.",
+     "That fits unit Y, which is fast and keeps most of its force.",
+     "Right: the twitch is slow, the force small, and it hardly tires.",
+     "The fibers of one motor unit are all of one type."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-11",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the fibers of unit X so hard to tire?",
+   "stimulus": "muscle-energy-fiber-types-s3",
+   "options": [
+    "They store more ATP than the others",
+    "Their mitochondria make ATP as fast as their slow myosin uses it",
+    "They get no lactate, because they lack glycolysis",
+    "Their motor neuron is larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Endurance is a balance between use and supply.",
+    "options": [
+     "ATP stores are small in each fiber type.",
+     "Right: slow use and a high aerobic supply match, so nothing runs down.",
+     "They have glycolysis too. It just is not their main source.",
+     "It is the smallest of the three."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-12",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which source of ATP is the fastest to start?",
+   "options": [
+    "Phosphocreatine",
+    "Glycolysis",
+    "Aerobic use of glucose",
+    "Aerobic use of fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speed and size of the four sources run in opposite directions.",
+    "options": [
+     "Right: one enzyme moves one phosphate, and the ATP is there.",
+     "It has ten steps and needs some seconds to reach full speed.",
+     "It depends on the delivery of oxygen.",
+     "It is the slowest source, and the largest."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-13",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a sprint, phosphocreatine is 20 mmol/kg below its resting value. The gap closes with a half-life of 60 s. How large is the gap after 3 minutes, in mmol/kg?",
+   "why": {
+    "correct": "Three half-lives: 20 → 10 → 5 → 2.5 mmol/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      20,
+      180,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 17.5,
+      "why": "That is how much has been refilled. The question asks for the gap that is left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        3
+       ]
+      },
+      "why": "Halve the gap for each half-life: three times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-14",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an animal the nerve of a slow muscle is joined to a fast muscle. Months later the fast muscle is slower and tires less. What does this show?",
+   "options": [
+    "Fibers of the fast muscle died and slow ones moved in",
+    "The type of a fiber is fixed at birth",
+    "Slow nerves release another transmitter",
+    "The pattern of activity shapes the fiber"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nerve and use decide much of what a fiber becomes.",
+    "options": [
+     "Fibers do not move from one muscle to another.",
+     "The muscle has changed its type in an adult animal.",
+     "Both release acetylcholine.",
+     "Right: steady, slow firing turns on genes for slow myosin and mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-15",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes in the fiber lower its force in a hard effort of a few minutes? Select all that apply.",
+   "options": [
+    "Phosphate from broken phosphocreatine builds up",
+    "ATP falls to zero",
+    "The thick filaments shorten",
+    "Less Ca<sup>2+</sup> is released with each action potential"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In long efforts, low glycogen and signals in the brain matter more.",
+    "options": [
+     "Right: it makes the pull of cross-bridges weaker and can bind Ca<sup>2+</sup> in the store.",
+     "Then the muscle would go into rigor. ATP stays above half of its resting value.",
+     "They keep their length.",
+     "Right: K<sup>+</sup> outside the fiber and changes in the store weaken the release."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-16",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone lifts heavy weights three times a week for four months. What changes in the trained muscles? Select all that apply.",
+   "options": [
+    "The number of fibers doubles",
+    "The fibers get thicker, with more myofibrils",
+    "Most type I fibers turn into type IIx fibers",
+    "The muscles make more force without any help from the nervous system"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Endurance training has other effects: more mitochondria and capillaries, with little growth.",
+    "options": [
+     "In humans the number hardly changes.",
+     "Right: this is hypertrophy. More filaments side by side give more force.",
+     "The type depends mostly on the nerve and on genes. Training mainly shifts IIx toward IIa.",
+     "In the first weeks better recruitment brings most of the gain."
+    ]
+   }
+  },
+  {
+   "id": "hph-muscle-energy-fiber-types-17",
+   "unit": "muscle-physiology",
+   "topic": "muscle-energy-fiber-types",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A leg is in a cast for six weeks. Complete the statement.",
+   "why": {
+    "correct": "Fibers adapt to what is asked of them, in both directions."
+   },
+   "specific": {
+    "frame": "The fibers ___, because protein is broken down faster than it is made. This is called ___. With training the change is mostly ___.",
+    "slots": {
+     "a": {
+      "label": "Fibers",
+      "options": [
+       "get thinner",
+       "die and disappear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most fibers survive. They lose myofibrils."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "atrophy",
+       "hypertrophy",
+       "fatigue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is growth.",
+       "2": "Fatigue goes away with rest. This came from too much rest."
+      }
+     },
+     "c": {
+      "label": "Outlook",
+      "options": [
+       "reversible",
+       "permanent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nuclei and the nerve are still there, and the fibers can grow again."
+      }
+     }
+    },
+    "model": "The fibers get thinner, because protein is broken down faster than it is made. This is called atrophy. With training the change is mostly reversible."
+   }
+  }
+ ]
+}
