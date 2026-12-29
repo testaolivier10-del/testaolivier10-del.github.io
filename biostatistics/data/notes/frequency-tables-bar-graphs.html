@@ -1,0 +1,63 @@
+<p>A lab grows bacteria from 250 urine samples and writes down the kind each time: <i>Escherichia coli</i>, <i>E. coli</i>, <i>Klebsiella</i>, <i>E. coli</i>, and so on. A list of 250 words tells you nothing. The first step with a categorical variable is nearly always the same: count.</p>
+
+<h2>Frequency and relative frequency</h2>
+<p>The <b>frequency</b> of a group is the number of observations in it. The <b>relative frequency</b> is the frequency divided by the total.</p>
+<table class="compare">
+<thead><tr><th>Bacteria</th><th>Frequency</th><th>Relative frequency</th></tr></thead>
+<tbody>
+<tr><th><i>E. coli</i></th><td>138</td><td>138/250 = 0.552</td></tr>
+<tr><th><i>Klebsiella</i></th><td>31</td><td>0.124</td></tr>
+<tr><th><i>Enterococcus</i></th><td>27</td><td>0.108</td></tr>
+<tr><th><i>Proteus</i></th><td>19</td><td>0.076</td></tr>
+<tr><th>Other kinds</th><td>35</td><td>0.140</td></tr>
+<tr><th>Total</th><td>250</td><td>1.000</td></tr>
+</tbody>
+</table>
+<p>This is a <b>frequency table</b>. It shows the <b>distribution</b> of the variable: which values it takes, and how often. Check two things each time. The counts must add up to the number of observations, and the relative frequencies must add to 1. After rounding, a total such as 0.999 is fine.</p>
+<p>Always give the total along with percents. "50% of patients recovered" means something else for 2 of 4 than for 500 of 1,000.</p>
+
+<h2>Comparing groups of different size</h2>
+<div class="worked">
+<p><b>Worked problem: count or percent?</b> In one summer, a northern park tests 480 ticks and finds that 60 carry a certain bacterium. A southern park tests 150 ticks, and 30 carry it. In which park are infected ticks more common?</p>
+<p><b>1. Counts:</b> 60 against 30. This looks worse for the north.</p>
+<p><b>2. But the totals differ,</b> 480 against 150, so divide.</p>
+<p><b>3. North:</b> $\frac{60}{480} = 0.125$. <b>South:</b> $\frac{30}{150} = 0.20$.</p>
+<p><b>4. Answer:</b> infected ticks are more common in the southern park, 20% against 12.5%. The north found more of them because it tested more.</p>
+</div>
+
+<h2>Cumulative frequency</h2>
+<p>When groups have an order, you can add as you go down. The <b>cumulative frequency</b> of a group counts that group and everything before it.</p>
+<div class="worked">
+<p><b>Worked problem: build the cumulative columns.</b> A clinic grades 80 foot ulcers from 1 (mild) to 4 (severe): 32, 24, 16 and 8 patients. What proportion are grade 2 or lower? What proportion are grade 3 or higher?</p>
+<p><b>1. Cumulative counts:</b> 32, then $32 + 24 = 56$, then $56 + 16 = 72$, then $72 + 8 = 80$. The last one must equal the total.</p>
+<p><b>2. Divide by 80:</b> 0.40, 0.70, 0.90 and 1.00.</p>
+<p><b>3. Grade 2 or lower:</b> read it off, 0.70.</p>
+<p><b>4. Grade 3 or higher:</b> everything else, $1 - 0.70 = 0.30$. Check: $\frac{16 + 8}{80} = 0.30$.</p>
+</div>
+<p>For kinds of bacteria a cumulative column would be nonsense. "Up to <i>Proteus</i>" has no meaning.</p>
+
+<h2>Bar graphs</h2>
+<p>A <b>bar graph</b> has one bar for each group, and its height (or length) shows the count or the percent. A few rules keep it honest and easy to read.</p>
+<ul>
+<li><b>Start the axis at zero.</b> The reader compares lengths, so the full length has to be there.</li>
+<li><b>Leave gaps.</b> The groups are separate things.</li>
+<li><b>Choose the order.</b> Sort nominal groups from most to least common. Keep ordinal groups in their own order.</li>
+<li><b>Label the axis</b> with what was counted, and say how many observations there are.</li>
+</ul>
+<p>Bars sorted from the most to the least common make a <b>Pareto chart</b>. Hospitals use it to find the few causes behind most of a problem.</p>
+
+<h2>Pie charts</h2>
+<p>A <b>pie chart</b> shows each group as a slice of a circle. It works for a few parts of one whole. For anything finer it fails, because people judge lengths well and angles badly.</p>
+<figure id="fig-pie" data-fig="bar-graph-and-pie-chart"><figcaption>Which is larger, <i>Klebsiella</i> or <i>Enterococcus</i>? The bars answer at once.</figcaption></figure>
+<p>A pie is also wrong when a person can be in more than one group. If 60% of patients report fatigue and 55% report headache, the two shares add to more than 100%, and no pie can hold them. Bars can.</p>
+
+<h2>Tables for numerical data</h2>
+<p>Numerical values can be counted in classes as well, such as ages 0 to 19, 20 to 39 and 40 to 59. Every value needs exactly one class: no gaps, no overlaps. Classes of equal width are easiest to read. The result is called a grouped frequency table. The next topic turns such a table into a histogram.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Comparing counts from groups of different size.</b> Divide first.</li>
+<li><b>Dividing by the wrong total.</b> "What percent of the inland animals" means divide by the inland total, not by all animals.</li>
+<li><b>Reading a change in percent as a change in number.</b> A share can grow because another group shrank.</li>
+<li><b>Adding percents that overlap.</b> Groups add up when each observation is in just one.</li>
+</ul>

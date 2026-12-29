@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "frequency-tables-bar-graphs-s1": {
+   "kind": "quantitative",
+   "title": "What grew in 250 cultures",
+   "text": "A hospital lab looks at 250 urine cultures in which one kind of bacteria grew. It records which kind.",
+   "invented": true,
+   "table": {
+    "caption": "Kinds of bacteria found (invented data for practice)",
+    "cols": [
+     "Bacteria",
+     "Cultures"
+    ],
+    "rows": [
+     [
+      "<i>Escherichia coli</i>",
+      "138"
+     ],
+     [
+      "<i>Klebsiella</i>",
+      "31"
+     ],
+     [
+      "<i>Enterococcus</i>",
+      "27"
+     ],
+     [
+      "<i>Proteus</i>",
+      "19"
+     ],
+     [
+      "Other kinds",
+      "35"
+     ]
+    ]
+   }
+  },
+  "frequency-tables-bar-graphs-s2": {
+   "kind": "quantitative",
+   "title": "Bleaching on a reef",
+   "text": "Divers score 200 coral colonies after a hot summer.",
+   "invented": true,
+   "table": {
+    "caption": "Bleaching of 200 colonies (invented data for practice)",
+    "cols": [
+     "Bleaching",
+     "Colonies",
+     "Cumulative frequency"
+    ],
+    "rows": [
+     [
+      "None",
+      "90",
+      "90"
+     ],
+     [
+      "Mild",
+      "54",
+      "?"
+     ],
+     [
+      "Moderate",
+      "36",
+      "180"
+     ],
+     [
+      "Severe",
+      "20",
+      "200"
+     ]
+    ]
+   }
+  },
+  "frequency-tables-bar-graphs-s3": {
+   "kind": "quantitative",
+   "title": "Two wildlife hospitals",
+   "text": "Two hospitals record why injured animals were brought in last year.",
+   "invented": true,
+   "table": {
+    "caption": "Animals brought in, by cause (invented data for practice)",
+    "cols": [
+     "Cause",
+     "Coast",
+     "Inland"
+    ],
+    "rows": [
+     [
+      "Fishing line or hook",
+      "140",
+      "5"
+     ],
+     [
+      "Hit by a vehicle",
+      "96",
+      "45"
+     ],
+     [
+      "Cat or dog",
+      "84",
+      "50"
+     ],
+     [
+      "Other",
+      "80",
+      "25"
+     ],
+     [
+      "Total",
+      "400",
+      "125"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-frequency-tables-bar-graphs-1",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a relative frequency tell you?",
+   "options": [
+    "How many observations are in a group",
+    "What part of all the observations is in a group",
+    "How many times larger one group is than another",
+    "How often the study was repeated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Relative frequencies add to 1, or to 100%, apart from rounding.",
+    "options": [
+     "That is the frequency, a plain count.",
+     "Right: it is the count divided by the total.",
+     "That compares two groups. A relative frequency compares a group with the whole.",
+     "It describes one set of data."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-2",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the relative frequency of <i>E. coli</i>?",
+   "stimulus": "frequency-tables-bar-graphs-s1",
+   "why": {
+    "correct": "$\\frac{138}{250} = 0.552$, or 55.2% of the cultures."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      138,
+      250
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        138,
+        112
+       ]
+      },
+      "why": "You divided by the other cultures. Divide by all 250."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-3",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cultures grew <i>Klebsiella</i> or <i>Proteus</i>?",
+   "stimulus": "frequency-tables-bar-graphs-s1",
+   "why": {
+    "correct": "Each culture has one kind, so add the counts: $31 + 19 = 50$, and $\\frac{50}{250} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      50,
+      250
+     ]
+    },
+    "prob": true,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the number of cultures. Divide by 250 and turn it into a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-4",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab wants a bar graph that shows at a glance which bacteria are common. How should the bars be arranged?",
+   "stimulus": "frequency-tables-bar-graphs-s1",
+   "options": [
+    "From the most common to the least common, with \"Other kinds\" last",
+    "From A to Z, since the kinds of bacteria have no natural order of their own",
+    "In the order in which the samples reached the lab",
+    "Touching each other, to show that they form one whole"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For nominal groups, sort by count. Bars sorted from high to low are called a Pareto chart.",
+    "options": [
+     "Right: the groups have no order of their own, so the counts can set it.",
+     "A to Z helps to find a name in a long list. It hides which are common.",
+     "That order means nothing to the reader.",
+     "Bars for separate groups stand apart."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-5",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second lab has 90 cultures of <i>E. coli</i> out of 120. Where is <i>E. coli</i> a larger part of what is found?",
+   "stimulus": "frequency-tables-bar-graphs-s1",
+   "options": [
+    "In the first lab, since 138 is more than 90",
+    "In both labs equally, since it comes first in each",
+    "In the second lab, 75% against 55%",
+    "Nobody can say, since the labs differ in size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counts answer \"how many?\" Relative frequencies answer \"how common?\"",
+    "options": [
+     "The first lab looked at more than twice as many cultures.",
+     "Being first is not the same as having the same share.",
+     "Right: 90/120 = 0.75 and 138/250 = 0.552.",
+     "Relative frequency is made for groups of different size."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-6",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the missing cumulative frequency?",
+   "stimulus": "frequency-tables-bar-graphs-s2",
+   "why": {
+    "correct": "Add each group to those before it: $90 + 54 = 144$ colonies with mild bleaching or none."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      90,
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "colonies",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the count for mild alone. Cumulative adds the groups before it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-7",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the proportion of colonies with moderate or severe bleaching. Then give the number.",
+   "stimulus": "frequency-tables-bar-graphs-s2",
+   "why": {
+    "correct": "$\\frac{36 + 20}{200} = 0.28$. The cumulative column gives it too: $1 - \\frac{144}{200} = 0.28$."
+   },
+   "setup": {
+    "answer": "(36 + 20) / 200",
+    "mistakes": [
+     {
+      "expr": "(90 + 54 + 36) / 200",
+      "why": "That counts everything up to moderate, 180 colonies. You need moderate and severe."
+     },
+     {
+      "expr": "(36 + 20) / (90 + 54)",
+      "why": "That compares bleached with less bleached colonies. Divide by all 200."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       56,
+       200
+      ]
+     },
+     "prob": true
+    }
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-8",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A classmate sorts the bars of this variable from the most common to the least common. Here that gives the same picture. Why is it still a poor rule for a variable like this?",
+   "stimulus": "frequency-tables-bar-graphs-s2",
+   "options": [
+    "Bars of a graph should be sorted by name, from A to Z",
+    "The order of bars does not matter in any graph",
+    "Sorted bars would have to touch each other, like one block",
+    "On another reef it could put severe between mild and none"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ordinal groups keep their own order. Nominal groups can be sorted by count.",
+    "options": [
+     "Mild, moderate, none, severe would be hard to read.",
+     "It matters a lot for how fast a reader sees the point.",
+     "Sorting and gaps have nothing to do with each other.",
+     "Right: bleaching is ordinal, so its own order should set the bars."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-9",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a cumulative frequency make sense here, but not for the kinds of bacteria in a lab?",
+   "stimulus": "frequency-tables-bar-graphs-s2",
+   "options": [
+    "There are more colonies than there are cultures",
+    "The groups here have an order, so \"mild or less\" means something",
+    "A coral colony can have two kinds of bleaching at the same time",
+    "Bleaching is a number, and bacteria are names"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cumulative means \"this much or less\". That needs an order.",
+    "options": [
+     "The number of observations does not matter.",
+     "Right: \"up to <i>Proteus</i>\" means nothing, because kinds of bacteria have no order.",
+     "Each colony has one score.",
+     "None, mild, moderate and severe are groups too. They just have an order."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-10",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the animals at Inland were hit by a vehicle?",
+   "stimulus": "frequency-tables-bar-graphs-s3",
+   "why": {
+    "correct": "$\\frac{45}{125} = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      125
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        141
+       ]
+      },
+      "why": "You divided by all vehicle cases at both hospitals. The question is about animals at Inland, 125."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-11",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about vehicle injuries fits the data?",
+   "stimulus": "frequency-tables-bar-graphs-s3",
+   "options": [
+    "Coast has fewer of them, and they are a larger share",
+    "Inland has more of them, because its share is larger",
+    "Coast has more of them, but they are a larger share at Inland",
+    "The two hospitals are alike, once size is taken into account"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"More\" can mean a count or a share. Say which one you mean.",
+    "options": [
+     "Coast has 96, more than 45. Its share is 24%.",
+     "36% of 125 is 45 animals, fewer than 96.",
+     "Right: 96 against 45 animals, and 24% against 36%.",
+     "The shares are 24% and 36%."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-12",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which graph compares the causes at the two hospitals fairly?",
+   "stimulus": "frequency-tables-bar-graphs-s3",
+   "options": [
+    "Pairs of bars for each cause, with percents of each hospital",
+    "Pairs of bars for each cause, with numbers of animals",
+    "One pie with eight slices, four for each hospital",
+    "One bar for each hospital, showing its total"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two groups of different size: turn counts into percents within each group first.",
+    "options": [
+     "Right: percents remove the difference in size, and each pair stands side by side.",
+     "Coast would tower over Inland almost everywhere, just because it is larger.",
+     "The slices would show counts, and it is hard to compare slices far apart.",
+     "That shows the size of the hospitals and says nothing about causes."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-13",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Next year Inland gets 45 vehicle cases again, but 25 fewer animals hurt by cats or dogs. What happens to the vehicle share?",
+   "stimulus": "frequency-tables-bar-graphs-s3",
+   "options": [
+    "It stays at 36%, because the number of cases is the same",
+    "It falls, because fewer animals come in",
+    "It rises to 61%, because 36 + 25 is 61",
+    "It rises to 45%, although no more animals were hit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A share can change because another group changed. Look at the counts before telling a story about a percent.",
+    "options": [
+     "The total falls from 125 to 100, so the share changes.",
+     "A smaller total makes each remaining part a larger share.",
+     "Animals and percentage points cannot be added.",
+     "Right: 45 of 100."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-14",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does a pie chart make sense? Select all that apply.",
+   "options": [
+    "To follow the number of flu cases from week to week",
+    "To show how one whole is split among a few groups",
+    "To compare 11 groups of nearly the same size",
+    "To show the share of patients with each of several symptoms, when many have two or more"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A bar graph works in each case where a pie works, and it is easier to read.",
+    "options": [
+     "Weeks are not slices of a whole. Use a line or bars.",
+     "Right: the slices add up to 100%.",
+     "The eye judges angles badly. Bars would show small differences.",
+     "Then the shares add to more than 100%, and no circle can show that."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-15",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report on 2,400 births says that the relative frequency of births before 37 weeks was 0.085. How many births was that?",
+   "why": {
+    "correct": "$0.085 \\times 2400 = 204$ births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.085,
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "births",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        85
+       ]
+      },
+      "why": "Multiply the total by the proportion. Dividing goes the other way."
+     },
+     {
+      "value": 20.4,
+      "why": "0.085 is 8.5%, not 0.85%. Check the decimal point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-16",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A table sorts patients by age into the groups 0 to 20, 20 to 40, 40 to 60, and 60 and over. What is wrong with it?",
+   "options": [
+    "Age is numerical, so it does not belong in a table",
+    "A patient aged 20 or 40 fits into two groups",
+    "The last group has no upper end",
+    "The groups should hold the same number of patients"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Classes should cover each value once: no gaps and no overlaps.",
+    "options": [
+     "Numerical values can be sorted into classes. That is often done.",
+     "Right: each value needs exactly one place, such as 0 to 19, 20 to 39 and 40 to 59.",
+     "An open last group is common, although it hides how old the oldest are.",
+     "They should have the same width where possible. The counts are what the table shows."
+    ]
+   }
+  },
+  {
+   "id": "bst-frequency-tables-bar-graphs-17",
+   "unit": "graphs-summaries",
+   "topic": "frequency-tables-bar-graphs",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 160 owls in a study, 40 nested in barns, 100 in trees and 20 on cliffs. Complete the statement.",
+   "why": {
+    "correct": "First the type of variable, then the table, then the graph."
+   },
+   "specific": {
+    "frame": "Nest site is a ___ variable. The relative frequency of trees is ___. A good graph is a bar graph with bars ordered ___.",
+    "slots": {
+     "a": {
+      "label": "Type",
+      "options": [
+       "nominal",
+       "ordinal",
+       "discrete"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Barn, tree and cliff have no natural order.",
+       "2": "The counts are numbers, but the variable itself is a place."
+      }
+     },
+     "b": {
+      "label": "Trees",
+      "options": [
+       "0.625",
+       "0.40",
+       "100"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "40 is the number of barns. For trees use 100 of 160.",
+       "2": "That is the frequency. Divide by 160."
+      }
+     },
+     "c": {
+      "label": "Order",
+      "options": [
+       "by count",
+       "by severity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Places have no severity."
+      }
+     }
+    },
+    "model": "Nest site is a nominal variable. The relative frequency of trees is 0.625. A good graph is a bar graph with bars ordered by count."
+   }
+  }
+ ]
+}
