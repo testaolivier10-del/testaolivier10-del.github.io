@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "greenhouse-climate-change-s1": {
+   "kind": "quantitative",
+   "title": "What pushes the climate",
+   "text": "Effective radiative forcing between 1750 and 2025. A positive value means that more energy stays on Earth. Aerosols are tiny particles, many of them sulfate from burning coal and oil.",
+   "source": "Forster and colleagues (2026); \"other\" is worked out from the total",
+   "table": {
+    "caption": "Forcing by human activity, 1750 to 2025",
+    "cols": [
+     "Factor",
+     "W per m²"
+    ],
+    "rows": [
+     [
+      "CO₂",
+      "+2.37"
+     ],
+     [
+      "Methane",
+      "+0.57"
+     ],
+     [
+      "Nitrous oxide",
+      "+0.23"
+     ],
+     [
+      "Aerosols",
+      "−0.96"
+     ],
+     [
+      "Other human factors together",
+      "+0.89"
+     ],
+     [
+      "Total",
+      "+3.10"
+     ]
+    ]
+   }
+  },
+  "greenhouse-climate-change-s2": {
+   "kind": "quantitative",
+   "title": "Whose carbon is it?",
+   "text": "Carbon has a light form, ¹²C, and a rare heavy one, ¹³C. The value δ¹³C is lower when there is less ¹³C. Oxygen in the air is measured as well.",
+   "source": "Air: Graven and colleagues (2020). Other values are typical ranges, rounded",
+   "table": {
+    "caption": "Carbon isotopes",
+    "cols": [
+     "Sample",
+     "δ¹³C (‰)"
+    ],
+    "rows": [
+     [
+      "CO₂ in the air, 1850",
+      "about −6.6"
+     ],
+     [
+      "CO₂ in the air, 2015",
+      "about −8.4"
+     ],
+     [
+      "Fossil fuel, average",
+      "about −28"
+     ],
+     [
+      "CO₂ from volcanoes",
+      "about −5"
+     ],
+     [
+      "Dissolved carbon in the sea",
+      "about 0 to +2"
+     ]
+    ]
+   }
+  },
+  "greenhouse-climate-change-s3": {
+   "kind": "quantitative",
+   "title": "Trend and wiggle",
+   "text": "All temperatures are °C above the average of 1850 to 1900. The error of a single year is about ±0.13.",
+   "source": "Single years: World Meteorological Organization (2026). Others: Forster and colleagues (2026)",
+   "table": {
+    "caption": "Global temperature",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Average of the year 2024, with an El Niño at its start",
+      "1.55"
+     ],
+     [
+      "Average of the year 2025",
+      "1.43"
+     ],
+     [
+      "Average of the years 2016 to 2025",
+      "1.26"
+     ],
+     [
+      "Warming caused by people, year 2025",
+      "1.37"
+     ],
+     [
+      "Rate of the warming caused by people",
+      "0.27 per decade"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-greenhouse-climate-change-1",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does CO₂ warm the ground?",
+   "options": [
+    "It lets in more sunlight",
+    "It absorbs infrared from the ground and sends part back",
+    "It gives off heat when it is made by burning",
+    "It destroys ozone high in the air, which lets more heat in"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without greenhouse gases the average surface would be about 33 °C colder, well below freezing.",
+    "options": [
+     "Sunlight passes through CO₂ almost unchanged, before and after.",
+     "Right: the ground gets sunlight plus infrared from the air.",
+     "That heat is tiny. The effect of the gas goes on for centuries.",
+     "Ozone loss is a different problem with other causes."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-2",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much larger would the total be without aerosols, in W per m²?",
+   "stimulus": "greenhouse-climate-change-s1",
+   "why": {
+    "correct": "$3.10 + 0.96 = 4.06$ W per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3.1,
+      0.96
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.1,
+        0.96
+       ]
+      },
+      "why": "Aerosols are already subtracted in the total. Add them back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-3",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the forcing by CO₂ as that by methane?",
+   "stimulus": "greenhouse-climate-change-s1",
+   "why": {
+    "correct": "$\\frac{2.37}{0.57} = 4.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.37,
+      0.57
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That is the difference. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-4",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clean air laws cut sulfate particles within a few years. CO₂ stays the same for now. What does the table suggest for the climate?",
+   "stimulus": "greenhouse-climate-change-s1",
+   "options": [
+    "A little less warming, since the air is cleaner",
+    "No effect, since particles in the air are not gases",
+    "More warming, since a cooling factor is removed",
+    "A lasting ice age, since particles drive the climate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Particles are washed out in days to weeks. A large part of the CO₂ stays for centuries. Cleaner air still saves many lives.",
+    "options": [
+     "The particles cool. With fewer of them the cooling shrinks.",
+     "Forcing counts both.",
+     "Right: aerosols have hidden a part of the warming by greenhouse gases.",
+     "Their forcing is smaller than that of CO₂, and it has the other sign."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-5",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A common approximation for the forcing by CO₂ is $5.35 \\ln(C/C_0)$ W per m². Write the setup for a rise from 278 ppm (year 1750) to 426 ppm (2025). Then give the number.",
+   "stimulus": "greenhouse-climate-change-s1",
+   "why": {
+    "correct": "$5.35 \\times \\ln(426/278) = 5.35 \\times 0.427 = 2.28$ W per m². The newer method in the table gives 2.37."
+   },
+   "setup": {
+    "answer": "5.35 * ln(426/278)",
+    "mistakes": [
+     {
+      "expr": "5.35 * (426/278)",
+      "why": "Take the logarithm of the ratio."
+     },
+     {
+      "expr": "5.35 * ln(278/426)",
+      "why": "The later concentration goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5.35,
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           426,
+           278
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-6",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many ‰ did δ¹³C of the CO₂ in the air change from 1850 to 2015?",
+   "stimulus": "greenhouse-climate-change-s2",
+   "why": {
+    "correct": "$-8.4 - (-6.6) = -1.8$‰."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.6,
+      8.4
+     ]
+    },
+    "prob": false,
+    "unit": "‰",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "The value went down, so the change is negative."
+     },
+     {
+      "value": -15,
+      "why": "Subtract the values. Do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-7",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which source of the added CO₂ fits this change?",
+   "stimulus": "greenhouse-climate-change-s2",
+   "options": [
+    "Fossil fuel and cleared plants",
+    "Volcanoes on land and below the sea",
+    "The deep ocean, giving off old carbon",
+    "Limestone that dissolves in rain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Volcanoes also give off just about 1% as much CO₂ as people do.",
+    "options": [
+     "Right: their carbon is poor in ¹³C and pulls the value of the air down.",
+     "Their value lies above that of the air. It would go up.",
+     "This would also raise the value or leave it nearly as it is.",
+     "Limestone is near 0, so the value would rise."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-8",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oxygen in the air falls a little each year. What does this add to the case?",
+   "stimulus": "greenhouse-climate-change-s2",
+   "options": [
+    "It shows that forests make too little oxygen for us",
+    "It shows that the sea gives off CO₂, which pushes oxygen out",
+    "It shows that oxygen turns into ozone high in the air",
+    "It shows that the CO₂ comes from burning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two independent clues point to the same source. Fuel use statistics are a third.",
+    "options": [
+     "The loss is a few molecules per million a year. There is plenty left.",
+     "CO₂ from the sea would not use up oxygen.",
+     "Ozone makes up a tiny amount.",
+     "Right: burning uses oxygen. CO₂ from volcanoes or the sea does not."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-9",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At this rate, in how many years after 2025 would the warming caused by people reach 1.5 °C?",
+   "stimulus": "greenhouse-climate-change-s3",
+   "why": {
+    "correct": "Missing: $1.5 - 1.37 = 0.13$ °C. Per year: 0.027 °C. $\\frac{0.13}{0.027} = 4.8$ years, so about 2030."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.13,
+      0.027
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.48,
+      "why": "That is in decades. Multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-10",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The year 2025 was cooler than 2024. Did global warming stop?",
+   "stimulus": "greenhouse-climate-change-s3",
+   "options": [
+    "Yes, since the later year is the cooler one",
+    "No, since El Niño and La Niña shift single years",
+    "Yes, since less CO₂ was in the air in 2025",
+    "No, since 2025 was in fact warmer once rounded"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Climate is an average over decades. That is why the decade average and the trend are listed as well.",
+    "options": [
+     "Two years say little about a trend.",
+     "Right: 2024 began with an El Niño, which adds a little warmth to one year.",
+     "CO₂ rose again in 2025.",
+     "1.43 is below 1.55, rounded or not."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-11",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Paris Agreement speaks of holding warming \"well below 2 °C\" and of efforts to limit it to 1.5 °C. Why did 2024, at 1.55 °C, not settle the matter?",
+   "stimulus": "greenhouse-climate-change-s3",
+   "options": [
+    "The number was measured over land and left out the sea",
+    "The error is so large that the year may have been colder than 1900",
+    "The goals refer to long-term averages, not to single years",
+    "The goals apply from the year 2100 on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single year above 1.5 °C is still a sign that the long-term average is getting close.",
+    "options": [
+     "Global averages include both.",
+     "The error is about 0.13 °C.",
+     "Right: scientists usually average over 20 years.",
+     "The text sets no such start date."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-12",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "CO₂ stood at 426 ppm in 2025. If it rose by 2.5 ppm each year, how many years would it take to reach 556 ppm, twice the level of 1750?",
+   "why": {
+    "correct": "$\\frac{556 - 426}{2.5} = \\frac{130}{2.5} = 52$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      130,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        278,
+        2.5
+       ]
+      },
+      "why": "That is the time for the whole doubling from 278 ppm. More than half of it has happened."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-13",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There is no second Earth to use as a control. How do scientists still test what part of the warming people have caused?",
+   "options": [
+    "They compare the climate of cities with that of villages",
+    "They count how many people live in warm and in cold years",
+    "They ask whether the warmest years came after the richest years",
+    "They run climate models with and without human factors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The method is called attribution. The models are also tested against past changes, such as the cooling after large volcanic eruptions.",
+    "options": [
+     "This shows the effect of buildings, not of greenhouse gases.",
+     "That has no link with a cause.",
+     "Two lines that rise together prove little.",
+     "Right: the run without them serves as a control, and just the run with them matches the measurements."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-14",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are positive feedbacks on warming? Select all that apply.",
+   "options": [
+    "Sea ice melts, and dark water absorbs more sunlight",
+    "A warmer Earth sends more infrared to space",
+    "Warmer air holds more water vapor",
+    "Plants grow faster with more CO₂ and take up more of it"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "\"Positive\" means that the change is made larger, not that it is good.",
+    "options": [
+     "Right: the albedo falls and warming grows.",
+     "Not right: this is a negative feedback, and it keeps the climate stable.",
+     "Right: water vapor is a greenhouse gas too.",
+     "Not right: this works against the rise."
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-15",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two parts of the warming pattern.",
+   "why": {
+    "correct": "Each cause leaves its own pattern. Comparing patterns is called attribution."
+   },
+   "specific": {
+    "frame": "If a brighter sun were the cause, the upper air (stratosphere) would ___. In fact it has ___ while the air near the ground has warmed. This fits ___ as the cause.",
+    "slots": {
+     "a": {
+      "label": "With a brighter sun",
+      "options": [
+       "warm as well",
+       "cool"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More sunlight would heat all layers."
+      }
+     },
+     "b": {
+      "label": "Measured",
+      "options": [
+       "cooled",
+       "warmed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Balloons and satellites show the opposite for the upper air."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "greenhouse gases",
+       "the sun"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sun has shown no upward trend since the 1970s."
+      }
+     }
+    },
+    "model": "A brighter sun would warm the upper air as well. In fact it has cooled, which fits greenhouse gases."
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-16",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the climate settles 3.0 °C warmer for each doubling of CO₂. How much warmer is it in the long run at 556 ppm than at 278 ppm, if nothing else changes?",
+   "why": {
+    "correct": "$\\frac{556}{278} = 2$: one doubling, so 3.0 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "556 is twice 278, which is one doubling and not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-greenhouse-climate-change-17",
+   "unit": "global-change",
+   "topic": "greenhouse-climate-change",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose CO₂ stopped rising tomorrow and stayed at its present level. What would happen to the temperature?",
+   "options": [
+    "It would go on rising for a while",
+    "It would drop back to the level of 1900 within a few years",
+    "It would stay as it is from that day on",
+    "It would rise faster than before the stop"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a case of constant concentration. If <i>emissions</i> went to zero, CO₂ would fall slowly, and models find little further warming.",
+    "options": [
+     "Right: the ocean warms slowly, and Earth still takes in more energy than it sends out.",
+     "CO₂ would still be far above that of 1900.",
+     "The energy balance is not even yet.",
+     "The push would no longer grow."
+    ]
+   }
+  }
+ ]
+}
