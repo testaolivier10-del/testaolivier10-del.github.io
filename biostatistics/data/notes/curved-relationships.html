@@ -1,4 +1,4 @@
-<p>A student floats a few duckweed plants on a bowl of water and counts the leaflets every two days: 12, 19, 31, 47, 78 (invented data). A straight line has <i>R</i>² = 0.93. But its residuals are +6.6, −2.4, −6.4, −6.4 and +8.6. That is a bend. Plants that grow make more plants, so growth speeds up. What do you do when the pattern is real, but not a line?</p>
+<p>A student feeds a few hydras, tiny freshwater animals, in a dish of pond water and counts them every two days: 12, 19, 31, 47, 78 (invented data). A straight line has <i>R</i>² = 0.93. But its residuals are +6.6, −2.4, −6.4, −6.4 and +8.6. That is a bend. Each hydra can grow buds that become new hydras, so the count climbs faster and faster. What do you do when the pattern is real, but not a line?</p>
 
 <h2>First, name the shape</h2>
 <figure id="fig-shapes" data-fig="curved-four-shapes"><figcaption>Match the shape to a method before you touch the software.</figcaption></figure>
@@ -7,14 +7,14 @@
 <h2>Constant factor: take the log of <i>y</i></h2>
 <p>In an <b>exponential model</b>, <i>y</i> changes by the same factor for each step of <i>x</i>. From Transforming data you know that logs turn equal factors into equal steps. So fit a line to ln(<i>y</i>):</p>
 <p>$$\ln \hat{y} = a + bx \qquad \hat{y} = e^{a} \times e^{bx}$$</p>
-<figure id="fig-duckweed" data-fig="curved-duckweed"><figcaption>On the log scale the bend is gone.</figcaption></figure>
+<figure id="fig-hydras" data-fig="curved-duckweed"><figcaption>On the log scale the bend is gone.</figcaption></figure>
 <div class="worked">
-<p><b>Worked problem: duckweed.</b> The fit is ln(leaflets) = 2.48 + 0.232 × day. How fast does the plant grow, and what is expected on day 5?</p>
+<p><b>Worked problem: hydras.</b> The fit is ln(hydras) = 2.48 + 0.232 × day. How fast does the number grow, and what is expected on day 5?</p>
 <p><b>1. Factor for one day.</b> $e^{0.232} = 1.26$. The number grows by about 26% a day.</p>
 <p><b>2. Doubling time.</b> $\frac{\ln 2}{0.232} = \frac{0.693}{0.232} = 3.0$ days.</p>
 <p><b>3. Day 5 on the log scale.</b> $2.48 + 0.232 \times 5 = 3.64$.</p>
-<p><b>4. Go back.</b> $e^{3.64} = 38$ leaflets.</p>
-<p><b>5. Limits.</b> Do not use it for day 60. The bowl will be full long before.</p>
+<p><b>4. Go back.</b> $e^{3.64} = 38$ hydras.</p>
+<p><b>5. Limits.</b> Do not use it for day 60. Food and space in the dish run out long before.</p>
 </div>
 <p>If your class uses log base 10, go back with a power of 10. The predictions are the same. For the spread, the log often helps too: a funnel may turn into an even band. Note that going back from a mean of logs gives a typical value (the geometric mean), not the plain mean.</p>
 
@@ -51,7 +51,7 @@
 
 <h2>Slips to watch for</h2>
 <ul>
-<li><b>Stopping on the log scale.</b> Report leaflets, not logs of leaflets.</li>
+<li><b>Stopping on the log scale.</b> Report hydras, not logs of hydras.</li>
 <li><b>Reading 0.232 as 23% a day.</b> For small slopes it is close. The exact factor is $e^{0.232} = 1.26$.</li>
 <li><b>Taking the log of 0.</b> It does not exist. Ask why there are zeros before you add a constant.</li>
 <li><b>Calling a bend "no relationship"</b> because <i>r</i> is small.</li>
