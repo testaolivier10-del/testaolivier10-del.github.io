@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "c3-c4-cam-s1": {
+   "kind": "visual",
+   "title": "One tree, two leaves",
+   "text": "The curves show the net carbon dioxide uptake of two leaves of the same tree. One grew at the sunny top, the other deep in the shade. Uptake and light are both in µmol per m² per second. Full sun is about 2,000.",
+   "invented": true,
+   "figure": "light-response-sun-shade"
+  },
+  "c3-c4-cam-s2": {
+   "kind": "visual",
+   "title": "Two grasses in the heat",
+   "text": "Net uptake of carbon dioxide in full sun is measured in a C3 grass and a C4 grass at five leaf temperatures.",
+   "invented": true,
+   "figure": "c3-c4-temperature"
+  },
+  "c3-c4-cam-s3": {
+   "kind": "quantitative",
+   "title": "Three crops and their water",
+   "text": "On a sunny day the uptake of carbon dioxide and the loss of water are measured for one leaf of each crop, added up over 24 hours.",
+   "invented": true,
+   "table": {
+    "caption": "A day in the life of three leaves (invented data for practice)",
+    "cols": [
+     "Crop",
+     "CO<sub>2</sub> taken up (g per m²)",
+     "Water lost (g per m²)"
+    ],
+    "rows": [
+     [
+      "Wheat (C3)",
+      "36",
+      "4,500"
+     ],
+     [
+      "Maize (C4)",
+      "60",
+      "3,600"
+     ],
+     [
+      "Agave (CAM)",
+      "14",
+      "420"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-c3-c4-cam-1",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When do CAM plants open their stomata?",
+   "options": [
+    "At noon, when the light is strongest",
+    "Whenever the air is hot and dry",
+    "Mostly at night, when it is cool",
+    "Once a year, after the first rain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many cacti and agaves and the pineapple do this.",
+    "options": [
+     "That is when water loss would be greatest. They are closed then.",
+     "Hot, dry air makes them stay closed.",
+     "Right: cool, moister air pulls less water out of the leaf.",
+     "They open on most nights while they have water."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-2",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which leaf gains more carbon at a light level of 50?",
+   "stimulus": "c3-c4-cam-s1",
+   "options": [
+    "The sun leaf, because it has the higher maximum",
+    "The shade leaf, because its respiration is low",
+    "Both gain the same at this light level",
+    "Neither, because 50 is too dark for both"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cheap leaf wins in dim light, an expensive one in bright light.",
+    "options": [
+     "Its maximum counts in bright light. At 50 it gains less than 1.",
+     "Right: it needs little for itself, so even weak light leaves a gain of about 2.4.",
+     "The curves cross at a higher level, near 135.",
+     "Both lines are above zero at 50."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-3",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sun leaf follows $A = \\frac{24 I}{400 + I} - 2$, where $I$ is the light. What is its net uptake at $I$ = 800?",
+   "stimulus": "c3-c4-cam-s1",
+   "why": {
+    "correct": "$\\frac{24 \\times 800}{400 + 800} - 2 = 16 - 2 = 14$ µmol per m² per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          24,
+          800
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          400,
+          800
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is before respiration. Subtract 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-4",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The shade leaf follows $A = \\frac{7 I}{80 + I} - 0.3$. At what light level is its net uptake zero?",
+   "stimulus": "c3-c4-cam-s1",
+   "why": {
+    "correct": "Set $\\frac{7I}{80 + I} = 0.3$. Then $7I = 24 + 0.3I$, so $I = \\frac{24}{6.7} = 3.6$. This is its light compensation point."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        80
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          400
+         ]
+        },
+        22
+       ]
+      },
+      "why": "That is the sun leaf."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          80
+         ]
+        },
+        7
+       ]
+      },
+      "why": "You lost the term $0.3I$ on the right side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-5",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A storm removes the top of the tree, and the old shade leaves now sit in full sun. What is likely in the first days?",
+   "stimulus": "c3-c4-cam-s1",
+   "options": [
+    "They work as fast as the sun leaves did",
+    "They close down, because light has no effect on them",
+    "They grow thicker within a day and become sun leaves",
+    "They take in too much light and may be damaged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gardeners see this when they carry a house plant into full sun: the leaves bleach.",
+    "options": [
+     "Their curve levels off at about 7, far below that of a sun leaf.",
+     "Their uptake rises until it levels off.",
+     "A finished leaf can change a little. New leaves are built for the new light.",
+     "Right: beyond saturation the extra energy can harm the leaf."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-6",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which temperature does the C4 grass have the largest lead?",
+   "stimulus": "c3-c4-cam-s2",
+   "options": [
+    "15 °C",
+    "20 °C",
+    "25 °C",
+    "40 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The hotter the leaf, the more the C4 way pays.",
+    "options": [
+     "The C3 grass is ahead there.",
+     "The C3 grass is slightly ahead.",
+     "The two are close together.",
+     "Right: 38 against 11, a lead of 27."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-7",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the C3 grass fall off above 25 to 30 °C?",
+   "stimulus": "c3-c4-cam-s2",
+   "options": [
+    "Its rubisco picks up more oxygen by mistake",
+    "Its leaves get too little light for so much heat",
+    "Its rubisco works at night and rests in the heat",
+    "Its stomata open too wide and flood the leaf with CO<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This waste is photorespiration. C4 plants avoid most of it by crowding CO<sub>2</sub> around the enzyme.",
+    "options": [
+     "Right: heat favors the oxygen reaction, and less CO<sub>2</sub> stays dissolved in the leaf.",
+     "The light is full sun at all temperatures.",
+     "Rubisco works in the light in both grasses.",
+     "More CO<sub>2</sub> would help. In heat stomata tend to close."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-8",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the plains of North America, some grasses grow mainly in spring and others in midsummer. Which guess fits the graph?",
+   "stimulus": "c3-c4-cam-s2",
+   "options": [
+    "Spring grasses are mostly C4, since spring days are cool",
+    "Both groups are C4, since plains are open and sunny",
+    "Spring grasses are mostly C3, summer grasses C4",
+    "Summer grasses are mostly C3, since summer is dry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Farmers call them cool-season and warm-season grasses.",
+    "options": [
+     "At 15 °C the C4 grass takes up less.",
+     "Light alone does not decide. Spring is too cool for a C4 lead.",
+     "Right: C3 grasses use the cool weeks and C4 grasses the heat.",
+     "Dry, hot weather makes stomata close, and that hurts C3 plants most."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-9",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of water does maize lose for each gram of CO<sub>2</sub>?",
+   "stimulus": "c3-c4-cam-s3",
+   "why": {
+    "correct": "$\\frac{3600}{60} = 60$ g of water per g of CO<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3600,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4500,
+        36
+       ]
+      },
+      "why": "That is wheat. Use the row for maize."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-10",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for how many times as much water wheat loses per gram of CO<sub>2</sub> as agave. Then give the number.",
+   "stimulus": "c3-c4-cam-s3",
+   "why": {
+    "correct": "Wheat: $\\frac{4500}{36} = 125$. Agave: $\\frac{420}{14} = 30$. The ratio is $\\frac{125}{30} = 4.2$."
+   },
+   "setup": {
+    "answer": "(4500 / 36) / (420 / 14)",
+    "mistakes": [
+     {
+      "expr": "(420 / 14) / (4500 / 36)",
+      "why": "That is agave over wheat. Turn it over."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         4500,
+         36
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         420,
+         14
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-11",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Agave uses water best. Why does it not replace wheat and maize on moist fields?",
+   "stimulus": "c3-c4-cam-s3",
+   "options": [
+    "It needs cold nights and dies in mild weather",
+    "It takes up little CO<sub>2</sub> in a day",
+    "It loses more water in total than the other two",
+    "It has no rubisco and so makes little sugar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Being thrifty and being fast are two different strengths.",
+    "options": [
+     "Cool nights help, but they are not the point here.",
+     "Right: 14 g against 36 and 60. Where water is plentiful, speed wins.",
+     "It loses the least.",
+     "All three use rubisco in the end."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-12",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about C4 and CAM plants are right? Select all that apply.",
+   "options": [
+    "Both first bind CO<sub>2</sub> with an enzyme that ignores oxygen",
+    "Both open their stomata at night and close them by day",
+    "Both do the two steps in two different kinds of cells",
+    "Both spend extra energy to deliver CO<sub>2</sub> to rubisco"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "C4 separates the steps in space, CAM in time.",
+    "options": [
+     "Right: this enzyme (PEP carboxylase) does not mistake oxygen for CO<sub>2</sub>.",
+     "CAM plants do. C4 plants open by day.",
+     "C4 plants do. CAM plants use the same cells at different times.",
+     "Right: that is why C3 plants win in cool, moist or shady places."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-13",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plant would you expect to do best in cool, moist shade under trees? Select all that apply.",
+   "options": [
+    "A C4 grass",
+    "A CAM succulent",
+    "A C3 herb with thin leaves",
+    "A C3 shrub with thick sun leaves"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Most plant species, around 90%, are C3. The other ways pay in heat, drought and strong light.",
+    "options": [
+     "Its extra step costs energy, and light is scarce here.",
+     "It saves water, which is not short here, and it grows slowly.",
+     "Right: photorespiration is low in the cool, and thin leaves are cheap to run.",
+     "Thick leaves use up much of what weak light brings in."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-14",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two kinds of plants leave different marks of heavy carbon (δ<sup>13</sup>C): about −27‰ in C3 and −13‰ in C4 plants. After taking off the shift between food and hair, the food of a zebra comes out at −15‰. What percent of its food was C4 grass?",
+   "why": {
+    "correct": "The food lies $-15 - (-27) = 12$ units from C3, out of $-13 - (-27) = 14$ units between the two: $\\frac{12}{14} = 86$%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          -15,
+          -27
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          -13,
+          -27
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          14
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of C3 plants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-15",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Direct, two places, two times."
+   },
+   "specific": {
+    "frame": "A ___ plant lets rubisco work straight on CO<sub>2</sub> from the leaf's air spaces. A ___ plant collects CO<sub>2</sub> in outer cells and passes it to inner cells. A ___ plant collects it by night and uses it by day.",
+    "slots": {
+     "a": {
+      "label": "Direct",
+      "options": [
+       "C3",
+       "C4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "C4 plants put a collecting step first."
+      }
+     },
+     "b": {
+      "label": "Two kinds of cells",
+      "options": [
+       "C4",
+       "CAM"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CAM plants do both steps in the same cells."
+      }
+     },
+     "c": {
+      "label": "Night and day",
+      "options": [
+       "CAM",
+       "C3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "C3 plants take up CO<sub>2</sub> by day, when they use it."
+      }
+     }
+    },
+    "model": "A C3 plant lets rubisco work straight on CO<sub>2</sub> from the leaf's air spaces. A C4 plant collects CO<sub>2</sub> in outer cells and passes it to inner cells. A CAM plant collects it by night and uses it by day."
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-16",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A CAM leaf stores 0.14 mol of acid per m² during a night, one CO<sub>2</sub> for each acid. CO<sub>2</sub> has 44 g per mol. How many grams of CO<sub>2</sub> per m² can it use the next day?",
+   "why": {
+    "correct": "$0.14 \\times 44 = 6.2$ g per m². Once this is used up, the leaf can do no more until the next night."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.14,
+      44
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        44,
+        0.14
+       ]
+      },
+      "why": "Moles times grams per mole gives grams. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-17",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A C3 crop is grown in a greenhouse at 32 °C. The grower doubles the CO<sub>2</sub> in the air. What should happen, if water and nutrients are plentiful?",
+   "options": [
+    "Uptake rises, since rubisco meets less oxygen for each CO<sub>2</sub>",
+    "Uptake falls, since the leaves get too much CO<sub>2</sub> to use in the light",
+    "Uptake stays the same, since C3 plants take CO<sub>2</sub> from the soil",
+    "Uptake rises at night, since the stomata open in the dark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many growers of tomatoes add CO<sub>2</sub> to greenhouse air for this reason.",
+    "options": [
+     "Right: photorespiration goes down. A C4 crop would gain far less.",
+     "At this level CO<sub>2</sub> does not harm the leaf.",
+     "They take it from the air through their stomata.",
+     "C3 plants need light to use CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "eco-c3-c4-cam-18",
+   "unit": "coping-environment",
+   "topic": "c3-c4-cam",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A leaf has a net uptake of 0 at a light level of 12, and of 5 at all levels above 300. Which statement is right? Select all that apply.",
+   "options": [
+    "It carries out no photosynthesis at a light level of 12",
+    "Its light compensation point is 12",
+    "It would gain more at 900 than at 400",
+    "It is a typical sun leaf from the top of a tree"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Zero net uptake is a balance, not a standstill.",
+    "options": [
+     "It does, and it respires just as fast.",
+     "Right: gain and loss are equal there.",
+     "It has leveled off, so both give 5.",
+     "A low compensation point and a low maximum fit a shade leaf."
+    ]
+   }
+  }
+ ]
+}
