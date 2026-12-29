@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "vision-eyes-s1": {
+   "kind": "quantitative",
+   "title": "Three animals watch a leaf",
+   "text": "A lab tests how many flashes per second an animal can still tell apart, and how small a detail it can see at 1 m. Below that size, details blur.",
+   "invented": true,
+   "table": {
+    "caption": "What the eyes can do (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Kind of eye",
+     "Flashes told apart (per second)",
+     "Smallest detail at 1 m (mm)"
+    ],
+    "rows": [
+     [
+      "Flatworm",
+      "eye cup",
+      "not tested",
+      "no image"
+     ],
+     [
+      "Bee",
+      "compound",
+      "200",
+      "17"
+     ],
+     [
+      "Toad",
+      "single-lens",
+      "12",
+      "1.4"
+     ],
+     [
+      "Hawk",
+      "single-lens",
+      "100",
+      "0.1"
+     ]
+    ]
+   },
+   "figure": "vision-eyes-designs"
+  },
+  "vision-eyes-s2": {
+   "kind": "quantitative",
+   "title": "One rod, dark and light",
+   "text": "A lab measures a rod from the eye of a gecko. In a rod, a small molecule called cyclic GMP holds Na<sup>+</sup> channels open.",
+   "invented": true,
+   "table": {
+    "caption": "State of one rod (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Cyclic GMP",
+     "Open Na<sup>+</sup> channels",
+     "Membrane potential (mV)",
+     "Glutamate released"
+    ],
+    "rows": [
+     [
+      "Dark",
+      "high",
+      "many",
+      "−40",
+      "much"
+     ],
+     [
+      "Dim light",
+      "lower",
+      "fewer",
+      "−54",
+      "less"
+     ],
+     [
+      "Bright light",
+      "very low",
+      "almost none",
+      "−70",
+      "almost none"
+     ]
+    ]
+   }
+  },
+  "vision-eyes-s3": {
+   "kind": "quantitative",
+   "title": "Three cones, four lights",
+   "text": "Three kinds of cones absorb light of each color to a different degree. The brain compares them. 100 means the most that a cone can absorb.",
+   "invented": true,
+   "table": {
+    "caption": "Light absorbed (relative) (invented data for practice)",
+    "cols": [
+     "Wavelength of light (nm)",
+     "S cones",
+     "M cones",
+     "L cones"
+    ],
+    "rows": [
+     [
+      "440",
+      "95",
+      "8",
+      "6"
+     ],
+     [
+      "530",
+      "2",
+      "100",
+      "78"
+     ],
+     [
+      "550",
+      "0",
+      "90",
+      "90"
+     ],
+     [
+      "620",
+      "0",
+      "14",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-vision-eyes-1",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the human eye bends incoming light the most?",
+   "options": [
+    "The lens",
+    "The cornea",
+    "The iris",
+    "The retina"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cornea bends most. The lens adjusts.",
+    "options": [
+     "It does the fine focus. The larger step comes earlier.",
+     "Right: light bends most where it passes from air into the eye.",
+     "It sets how much light gets in. It does not bend light.",
+     "It detects light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-2",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The flatworm has no lens. What can it still do with its eye cups?",
+   "stimulus": "vision-eyes-s1",
+   "options": [
+    "Read the shape of an approaching fish",
+    "Tell red from green",
+    "Turn away from light",
+    "See in complete darkness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Knowing the direction of light is enough to find shade.",
+    "options": [
+     "Without a lens or many receptors, it forms no image.",
+     "One kind of photoreceptor cannot tell colors apart.",
+     "Right: the dark cup blocks light from one side, so the animal can tell where it comes from.",
+     "No eye works without light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-3",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times finer is the detail that the hawk sees, compared with the bee?",
+   "stimulus": "vision-eyes-s1",
+   "why": {
+    "correct": "$\\frac{17}{0.1} = 170$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      17,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        17
+       ]
+      },
+      "why": "That is upside down. The hawk sees the smaller detail, so its vision is finer."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17,
+        0.1
+       ]
+      },
+      "why": "That is the difference in mm. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-4",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lamp flickers 60 times per second. Which animal sees a steady light?",
+   "stimulus": "vision-eyes-s1",
+   "options": [
+    "The toad",
+    "The bee",
+    "The hawk",
+    "Both the bee and the hawk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fast eyes suit fast fliers.",
+    "options": [
+     "Right: it tells apart just 12 flashes per second, so 60 run together.",
+     "It can follow up to 200 flashes per second.",
+     "It can follow up to 100 per second.",
+     "Their limits lie above 60 per second, so they see it flicker."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-5",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which condition is the rod most depolarized?",
+   "stimulus": "vision-eyes-s2",
+   "options": [
+    "In bright light, because light excites it",
+    "In dim light, because rods like dim light",
+    "In no condition, since rods fire no action potentials",
+    "In the dark, since Na<sup>+</sup> flows in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vertebrate photoreceptors are turned “off” by light. Most receptors work the other way.",
+    "options": [
+     "At −70 mV the inside is most negative.",
+     "At −54 mV it lies in between.",
+     "A cell can be depolarized without firing.",
+     "Right: at −40 mV its inside is least negative."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-6",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Put the steps after a photon hits the rod in order.",
+   "stimulus": "vision-eyes-s2",
+   "options": [
+    "Na<sup>+</sup> channels close, retinal changes shape, cyclic GMP falls",
+    "Retinal changes shape, cyclic GMP falls, Na<sup>+</sup> channels close",
+    "Cyclic GMP falls, retinal changes shape, Na<sup>+</sup> channels close",
+    "Retinal changes shape, Na<sup>+</sup> channels close, cyclic GMP falls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Light, pigment, G protein, second messenger, channels: a signal pathway like those in Signal transduction.",
+    "options": [
+     "The change of shape comes first. It starts all the rest.",
+     "Right: then the inside becomes more negative, and less glutamate is released.",
+     "Cyclic GMP falls because the pigment has been activated.",
+     "The channels close because cyclic GMP is gone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-7",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mV does the potential change from dark to bright light? Give the size of the change.",
+   "stimulus": "vision-eyes-s2",
+   "why": {
+    "correct": "From −40 to −70 mV is 30 mV, a hyperpolarization."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      70,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 110,
+      "why": "You added the two numbers. Both are negative, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-8",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What tells the brain that a light has a wavelength of 620 nm and not 530 nm?",
+   "stimulus": "vision-eyes-s3",
+   "options": [
+    "The L cones respond, and at 530 nm they do not",
+    "The S cones respond more",
+    "L cones respond more than M cones",
+    "The total response is higher"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Color comes from comparing cones, not from any one of them.",
+    "options": [
+     "They respond even more at 530 nm (78 against 52).",
+     "They do not respond at 620 nm at all.",
+     "Right: 52 against 14. At 530 nm, M cones respond more.",
+     "It is lower, and that could also come from a weaker light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-9",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has no working M cones. Which two lights could be made to look the same by changing their brightness?",
+   "stimulus": "vision-eyes-s3",
+   "options": [
+    "440 nm and 620 nm",
+    "550 nm and 620 nm",
+    "440 nm and 530 nm",
+    "440 nm and 550 nm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With one kind of cone at work, a dim light it absorbs well and a bright one it absorbs badly look alike.",
+    "options": [
+     "S cones respond to the first and not to the second, so they differ.",
+     "Right: without M cones, just the L cones respond to both. A brighter 620 nm light gives the same signal.",
+     "S cones respond strongly to the first, so they differ.",
+     "S and L cones respond in very different ratios."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-10",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The genes for the M and L pigments lie on the X chromosome. What follows?",
+   "stimulus": "vision-eyes-s3",
+   "options": [
+    "Red-green color blindness passes from father to son",
+    "Women are safe from red-green color blindness",
+    "S cones are missing in men with the change",
+    "Red-green color blindness is more common in men"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It affects about 8% of men and 0.5% of women with roots in northern Europe.",
+    "options": [
+     "A son gets his X chromosome from his mother.",
+     "They can have it, if both of their X chromosomes carry the change.",
+     "The gene for the S pigment lies on another chromosome.",
+     "Right: one changed X chromosome is enough in a person with a single X."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-11",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human retina has about 92 million rods and 4.6 million cones. The optic nerve has about 1.1 million axons. How many photoreceptors share one axon on average?",
+   "why": {
+    "correct": "$92 + 4.6 = 96.6$ million. $\\frac{96.6}{1.1} = 88$ photoreceptors per axon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        92,
+        4.6
+       ]
+      },
+      1.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        92,
+        1.1
+       ]
+      },
+      "why": "Add the cones as well. The question asks for all photoreceptors."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.1,
+        96.6
+       ]
+      },
+      "why": "That is upside down: axons per photoreceptor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-12",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To see a faint star, astronomers look slightly past it. Why does this work?",
+   "options": [
+    "The star’s light then falls on rods",
+    "The star’s light then falls on the blind spot",
+    "The lens becomes thicker",
+    "More cones are found away from the fovea"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Straight ahead: sharp and in color. A little to the side: more sensitive to dim light.",
+    "options": [
+     "Right: the fovea has none, and rods respond to much dimmer light.",
+     "Then you would not see it at all.",
+     "For a far object the lens is flat, wherever you look.",
+     "They are packed most densely in the fovea."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-13",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reader looks up from a book to a far hill. What happens in the eye?",
+   "options": [
+    "The ring of muscle contracts, and the lens gets rounder",
+    "The ring of muscle relaxes, and the lens gets rounder",
+    "The whole lens slides toward the retina",
+    "The ring of muscle relaxes, and the lens gets flatter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why reading for hours can tire the eyes, and a look out of the window rests them.",
+    "options": [
+     "That is what happens for near objects.",
+     "When the ring relaxes, it gets wider and pulls the lens flat.",
+     "Fishes and octopuses move the lens. Mammals change its shape.",
+     "Right: light from far away needs less bending."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-14",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vitamin A runs short in a child’s diet. Which change in vision comes first, and why?",
+   "options": [
+    "Loss of color, because cones are made of vitamin A",
+    "Blurred print, because the lens needs vitamin A to bend",
+    "Poor sight at dusk, because rhodopsin is missing",
+    "Double images, because the two optic nerves shrink"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Night blindness is an early warning. If the lack goes on, it can damage the cornea too.",
+    "options": [
+     "Cones need some too, but they are not made of it. Dim light is where the lack shows first.",
+     "The lens is moved by muscle.",
+     "Right: retinal is made from vitamin A, and rods need a lot of rhodopsin in dim light.",
+     "A lack of vitamin A does not act on the nerves first."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-15",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person’s glasses are checked with a simple rule: the focusing power of a lens in diopters is 1 divided by the distance in meters at which it brings far light together. The cornea and lens of one eye bring far light together at 0.0170 m. Set up their total power in diopters.",
+   "why": {
+    "correct": "$\\frac{1}{0.0170} = 58.8$ diopters. The cornea supplies about two thirds of it."
+   },
+   "setup": {
+    "answer": "1/0.0170",
+    "mistakes": [
+     {
+      "expr": "1*0.0170",
+      "why": "Divide 1 by the distance. A shorter distance means a stronger lens."
+     },
+     {
+      "expr": "1/(0.0170*100)",
+      "why": "Leave the distance in meters. Do not turn it into centimeters."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       0.017
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-16",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab finds that 120 rods feed one ganglion cell in the outer retina, and one cone feeds one ganglion cell in the fovea. Each needs a total of 6 photons to fire. What follows?",
+   "options": [
+    "The outer retina is better at detecting faint light",
+    "The outer retina gives the sharper image",
+    "The fovea detects fainter light than the outer retina",
+    "Both parts are equally good at both tasks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sharing a line adds up light but loses the address.",
+    "options": [
+     "Right: 6 photons spread over 120 rods are enough, since their signals add up.",
+     "It cannot say which of the 120 rods was hit, so detail is lost.",
+     "There, the 6 photons must all hit a single cone.",
+     "Sharing a line helps with faint light and costs detail."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-17",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the blind spot are right? Select all that apply.",
+   "options": [
+    "It is the darkest part of the pupil",
+    "Axons of ganglion cells leave the eye there",
+    "Octopuses have one that is even larger",
+    "You notice it as a dark hole in the view of each eye"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The vertebrate retina seems to be built inside out, with its wires in front.",
+    "options": [
+     "Not right: the pupil is an opening at the front of the eye.",
+     "Right: they fill the place, so it has no photoreceptors.",
+     "Not right: their axons leave at the back of the retina, so they have none.",
+     "Not right: the brain fills it in, and the other eye covers it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vision-eyes-18",
+   "unit": "senses-movement",
+   "topic": "vision-eyes",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the signal from eye to brain.",
+   "why": {
+    "correct": "So each side of the brain gets the opposite half of the scene from both eyes."
+   },
+   "specific": {
+    "frame": "Photoreceptors pass their signal to bipolar cells and then to ___ cells, whose axons form the optic nerve. At the optic chiasm, ___ of the axons from each eye cross to the other side. The signals pass the ___ and end in the occipital lobe.",
+    "slots": {
+     "a": {
+      "label": "Cells",
+      "options": [
+       "ganglion",
+       "hair",
+       "rod"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hair cells are found in the ear.",
+       "2": "Rods are photoreceptors, the first step."
+      }
+     },
+     "b": {
+      "label": "How many",
+      "options": [
+       "about half",
+       "all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then each side of the brain would see through one eye."
+      }
+     },
+     "c": {
+      "label": "Relay",
+      "options": [
+       "thalamus",
+       "cerebellum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It times movements."
+      }
+     }
+    },
+    "model": "Photoreceptors pass the signal to bipolar cells and ganglion cells. At the optic chiasm about half of the axons cross. The signals pass the thalamus and end in the occipital lobe."
+   }
+  }
+ ]
+}
