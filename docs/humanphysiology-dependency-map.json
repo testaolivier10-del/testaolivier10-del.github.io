@@ -3069,6 +3069,89 @@
    "dependsOn": [
     "electrocardiogram"
    ]
+  },
+  {
+   "id": "systole",
+   "term": "systole",
+   "aliases": [],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": []
+  },
+  {
+   "id": "diastole",
+   "term": "diastole",
+   "aliases": [],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": []
+  },
+  {
+   "id": "isovolumetric-contraction",
+   "term": "isovolumetric contraction",
+   "aliases": [
+    "isovolumic contraction"
+   ],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "systole",
+    "atrioventricular-valve",
+    "semilunar-valve"
+   ]
+  },
+  {
+   "id": "isovolumetric-relaxation",
+   "term": "isovolumetric relaxation",
+   "aliases": [
+    "isovolumic relaxation"
+   ],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "diastole",
+    "atrioventricular-valve",
+    "semilunar-valve"
+   ]
+  },
+  {
+   "id": "end-diastolic-volume",
+   "term": "end-diastolic volume",
+   "aliases": [
+    "EDV"
+   ],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "diastole"
+   ]
+  },
+  {
+   "id": "end-systolic-volume",
+   "term": "end-systolic volume",
+   "aliases": [
+    "ESV"
+   ],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "systole"
+   ]
+  },
+  {
+   "id": "heart-sound",
+   "term": "heart sound",
+   "aliases": [],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "atrioventricular-valve",
+    "semilunar-valve"
+   ]
+  },
+  {
+   "id": "heart-murmur",
+   "term": "heart murmur",
+   "aliases": [
+    "murmur"
+   ],
+   "taughtIn": "cardiac-cycle",
+   "dependsOn": [
+    "heart-sound"
+   ]
   }
  ],
  "circularDependencies": []
