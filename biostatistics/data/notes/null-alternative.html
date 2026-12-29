@@ -1,0 +1,67 @@
+<p>A clinic changes its booking system. Last year the mean wait was 42 minutes. In a sample of this month's visits, the mean is 39 minutes. Did the new system change anything, or did this sample just happen to come out low? Samples vary, as you saw in Sampling distributions, so both are possible. A <b>hypothesis test</b> is a method for weighing them.</p>
+<p>A test does not begin with the data. It begins with two claims about the population.</p>
+
+<h2>The null hypothesis: nothing is going on</h2>
+<p>The <b>null hypothesis</b>, written <i>H</i><sub>0</sub> ("H naught" or "H zero"), says that the parameter has one exact value. That value usually means no change, no difference or no effect. For the clinic, it says that the mean wait of <i>all</i> visits under the new system is still 42 minutes:</p>
+<p>$$H_0: \mu = 42$$</p>
+<p>The number in it, 42, is the <b>null value</b>. It comes from outside the new sample: from past records, a legal limit, a theory, or plain chance.</p>
+<p>Why start from "nothing is going on"? Because it is exact. If the mean is still 42, you can work out what samples should look like. "The wait has changed" does not say by how much, so it makes no single prediction that you could compare with your data.</p>
+
+<h2>The alternative hypothesis: something is</h2>
+<p>The <b>alternative hypothesis</b>, <i>H</i><sub>A</sub>, says that the null hypothesis is wrong. Some books write <i>H</i><sub>a</sub> or <i>H</i><sub>1</sub>. They mean the same. There are three forms:</p>
+<table class="compare">
+<thead><tr><th>The question says</th><th>Alternative</th><th>Name</th></tr></thead>
+<tbody>
+<tr><th>changed, different, affected</th><td>$\mu \ne 42$</td><td>two-sided (two-tailed)</td></tr>
+<tr><th>longer, more, above</th><td>$\mu > 42$</td><td>one-sided (one-tailed)</td></tr>
+<tr><th>shorter, less, below</th><td>$\mu < 42$</td><td>one-sided (one-tailed)</td></tr>
+</tbody>
+</table>
+<figure id="fig-dir" data-fig="null-alternative-directions"><figcaption>In a two-sided test, results on both sides of the null value count as evidence. In a one-sided test, one side does.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: from a question to two hypotheses.</b> Usually 30% of a hospital's patients need help with their insulin pen after one lesson. A nurse writes a new leaflet and asks whether the share is now lower. Write the hypotheses.</p>
+<p><b>1. Name the parameter.</b> Let <i>p</i> be the proportion of all patients taught with the new leaflet who need help.</p>
+<p><b>2. Find the null value.</b> No change means that <i>p</i> is still 0.30.</p>
+<p><b>3. Look for a direction.</b> "Lower" names one.</p>
+<p><b>4. Write both.</b> $H_0: p = 0.30$ and $H_A: p < 0.30$. This is a one-sided test.</p>
+<p><b>5. Check.</b> Both are about <i>p</i>, the population. Neither mentions a sample result.</p>
+</div>
+
+<h2>Comparing two groups</h2>
+<p>Many studies compare groups and have no past value. The null value then comes from the way you compare. If the groups are the same, their difference is 0 and their ratio is 1.</p>
+<table class="compare">
+<thead><tr><th>Comparison</th><th>Null value</th></tr></thead>
+<tbody>
+<tr><th>Difference of two means</th><td>0</td></tr>
+<tr><th>Risk difference</th><td>0</td></tr>
+<tr><th>Risk ratio</th><td>1</td></tr>
+<tr><th>Odds ratio</th><td>1</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: two groups.</b> Tadpoles grow in warm or in cool tanks. Does temperature affect their mean length at 30 days?</p>
+<p><b>1. Parameters.</b> $\mu_W$ and $\mu_C$ are the mean lengths of all such tadpoles in warm and in cool water.</p>
+<p><b>2. Null hypothesis.</b> Temperature makes no difference: $H_0: \mu_W - \mu_C = 0$. You may also write $\mu_W = \mu_C$.</p>
+<p><b>3. Direction.</b> "Affect" has none, so $H_A: \mu_W - \mu_C \ne 0$. This is a two-sided test.</p>
+</div>
+
+<h2>One side or two?</h2>
+<p>Use a two-sided test unless you have a good reason not to. That is what most research papers in biology and health do. A one-sided test is fair when both of these hold:</p>
+<ul>
+<li>The question has one direction. "Is the lake over the limit?" is such a question, because a lake far below the limit leads to the same action as one just at the limit.</li>
+<li>You chose the direction before you saw any data.</li>
+</ul>
+<p>The second point matters most. Suppose that you look at the results, see that they are high, and then write "more than". Had they been low, you would have written "less than". You were really looking both ways, so the test should too. The next topic shows what this does to the numbers.</p>
+
+<h2>Neither hypothesis is what you saw</h2>
+<p>Hypotheses are about the population. "The sample mean was 39" is not a hypothesis, because you already know it. That is why they use population symbols such as $\mu$ and $p$, not $\bar{x}$ and $\hat{p}$.</p>
+<p>It also helps to know what a test cannot do. It never proves the null hypothesis. It only asks whether the data are hard to square with it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the researcher's hope in the null hypothesis.</b> The null hypothesis has the equals sign. What the study hopes to show usually goes in the alternative.</li>
+<li><b>Using a sample value as the null value.</b> The null value was there before the sample.</li>
+<li><b>Using 0 for a ratio.</b> Equal risks give a ratio of 1.</li>
+<li><b>Worrying about ≤.</b> Some classes write $H_0: \mu \le 42$ beside $H_A: \mu > 42$. The calculation uses 42 either way, so follow your own class.</li>
+</ul>

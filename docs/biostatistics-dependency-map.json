@@ -1702,6 +1702,152 @@
    "experiment"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "population",
+   "term": "population",
+   "aliases": [],
+   "taughtIn": "populations-parameters",
+   "dependsOn": []
+  },
+  {
+   "id": "sample",
+   "term": "sample",
+   "aliases": [],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "census",
+   "term": "census",
+   "aliases": [
+    "censuses"
+   ],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "parameter",
+   "term": "parameter",
+   "aliases": [
+    "population parameter"
+   ],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "statistic",
+   "term": "statistic (a number from a sample)",
+   "aliases": [
+    "sample statistic"
+   ],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "sample"
+   ]
+  },
+  {
+   "id": "estimate",
+   "term": "estimate",
+   "aliases": [],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "parameter",
+    "statistic"
+   ]
+  },
+  {
+   "id": "descriptive-statistics",
+   "term": "descriptive statistics",
+   "aliases": [],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "sample"
+   ]
+  },
+  {
+   "id": "statistical-inference",
+   "term": "statistical inference",
+   "aliases": [
+    "inferential statistics"
+   ],
+   "taughtIn": "populations-parameters",
+   "dependsOn": [
+    "sample",
+    "population"
+   ]
+  },
+  {
+   "id": "hypothesis-test",
+   "term": "hypothesis test",
+   "aliases": [
+    "hypothesis testing",
+    "significance test"
+   ],
+   "taughtIn": "null-alternative",
+   "dependsOn": []
+  },
+  {
+   "id": "null-hypothesis",
+   "term": "null hypothesis",
+   "aliases": [
+    "null hypotheses"
+   ],
+   "taughtIn": "null-alternative",
+   "dependsOn": [
+    "hypothesis-test"
+   ]
+  },
+  {
+   "id": "alternative-hypothesis",
+   "term": "alternative hypothesis",
+   "aliases": [
+    "alternative hypotheses"
+   ],
+   "taughtIn": "null-alternative",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "null-value",
+   "term": "null value",
+   "aliases": [],
+   "taughtIn": "null-alternative",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "two-sided-test",
+   "term": "two-sided test",
+   "aliases": [
+    "two-tailed test",
+    "two-sided alternative"
+   ],
+   "taughtIn": "null-alternative",
+   "dependsOn": [
+    "alternative-hypothesis"
+   ]
+  },
+  {
+   "id": "one-sided-test",
+   "term": "one-sided test",
+   "aliases": [
+    "one-tailed test",
+    "one-sided alternative"
+   ],
+   "taughtIn": "null-alternative",
+   "dependsOn": [
+    "alternative-hypothesis"
+   ]
+  }
+ ],
  "circularDependencies": []
 }
