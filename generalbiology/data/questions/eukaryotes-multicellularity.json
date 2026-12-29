@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "eukaryotes-multicellularity-s1": {
+   "kind": "quantitative",
+   "title": "Two drugs and three protein factories",
+   "text": "Drug 1 blocks the ribosomes of bacteria. Drug 2 blocks the ribosomes in the cytoplasm of eukaryotes. A lab measured how much protein each of three samples still made. Without a drug the value is 100.",
+   "invented": true,
+   "table": {
+    "caption": "Protein made with each drug (percent) (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Drug 1",
+     "Drug 2"
+    ],
+    "rows": [
+     [
+      "Free-living bacteria",
+      "3",
+      "98"
+     ],
+     [
+      "Cytoplasm of liver cells",
+      "97",
+      "2"
+     ],
+     [
+      "Mitochondria taken from liver cells",
+      "6",
+      "95"
+     ]
+    ]
+   }
+  },
+  "eukaryotes-multicellularity-s2": {
+   "kind": "quantitative",
+   "title": "Green cells and a hungry neighbor",
+   "text": "A single-celled green alga is grown in eight flasks. In four of them lives a small swimmer that eats single cells but not clumps. After many generations, all swimmers are removed and the algae are grown on for ten more generations. The table shows the percent of cells that live in clumps.",
+   "invented": true,
+   "table": {
+    "caption": "Cells in clumps (percent) (invented data for practice)",
+    "cols": [
+     "Flasks",
+     "Start",
+     "After 300 generations",
+     "Ten generations after the swimmers were removed"
+    ],
+    "rows": [
+     [
+      "Without swimmers",
+      "1",
+      "2",
+      "2"
+     ],
+     [
+      "With swimmers",
+      "1",
+      "74",
+      "71"
+     ]
+    ]
+   }
+  },
+  "eukaryotes-multicellularity-s3": {
+   "kind": "quantitative",
+   "title": "Rust in old rocks",
+   "text": "Iron dissolves in water that has no oxygen. With oxygen it turns to rust and sinks. A team looked at old river pebbles. Pyrite is an iron mineral that breaks down fast in air with oxygen.",
+   "invented": true,
+   "table": {
+    "caption": "River beds of four ages (invented data for practice)",
+    "cols": [
+     "Age of the river bed (billion years)",
+     "Pebbles with fresh pyrite",
+     "Red, rusty river beds"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "common",
+      "none"
+     ],
+     [
+      "2.7",
+      "common",
+      "none"
+     ],
+     [
+      "2.2",
+      "none",
+      "some"
+     ],
+     [
+      "1.8",
+      "none",
+      "common"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-eukaryotes-multicellularity-1",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose ribosomes do those in the mitochondria behave like?",
+   "stimulus": "eukaryotes-multicellularity-s1",
+   "options": [
+    "Like those in the cytoplasm of the same cells",
+    "Like those of bacteria",
+    "Like neither of the two",
+    "Like both, half and half"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the rows: 3 and 98 against 6 and 95.",
+    "options": [
+     "Those are stopped by drug 2. The mitochondria are not.",
+     "Right: drug 1 stops them, and drug 2 does not.",
+     "The match with bacteria is close for both drugs.",
+     "Then both drugs would have cut protein by a good part."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-2",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this result fit the idea of endosymbiosis?",
+   "stimulus": "eukaryotes-multicellularity-s1",
+   "options": [
+    "Liver cells were infected with bacteria in the lab",
+    "Mitochondria make their own ribosomes in order to resist drugs",
+    "Mitochondria descend from bacteria",
+    "Bacteria descend from mitochondria that left their cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cytoplasm and the mitochondria of one cell have ribosomes with different histories.",
+    "options": [
+     "Healthy liver cells have mitochondria. No infection is needed.",
+     "They are not resistant to drug 1.",
+     "Right: they kept the bacterial kind of ribosome, a likeness inherited from a bacterial ancestor.",
+     "Bacteria are far older than cells with mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-3",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drugs of type 1 are used as antibiotics. Which side effect would you check for first?",
+   "stimulus": "eukaryotes-multicellularity-s1",
+   "options": [
+    "Less ATP in cells over a long treatment",
+    "A complete stop of protein synthesis in the cytoplasm",
+    "Loss of DNA from the nucleus",
+    "Faster growth of the patient’s cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The bacterial past of mitochondria matters in medicine.",
+    "options": [
+     "Right: mitochondria make some proteins of the electron transport chain on their own ribosomes.",
+     "In the test the cytoplasm kept 97%.",
+     "The drug blocks ribosomes, not DNA.",
+     "Blocking a part of the mitochondria would hardly speed up growth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-4",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was selected in the flasks with swimmers?",
+   "stimulus": "eukaryotes-multicellularity-s2",
+   "options": [
+    "Algae that move faster than their hunters do",
+    "Algae that need less light",
+    "Swimmers that eat clumps",
+    "Algae whose cells stay together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being eaten is the selection pressure, and size is the escape.",
+    "options": [
+     "Speed was not measured, and clumps do not swim faster.",
+     "Light was the same in all flasks.",
+     "Then clumps would have become rarer.",
+     "Right: clumps are too large to be eaten."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-5",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the last column matter?",
+   "stimulus": "eukaryotes-multicellularity-s2",
+   "options": [
+    "It shows that the clumping is inherited",
+    "It shows that clumps grow faster than single cells",
+    "It shows that the swimmers come back",
+    "It shows that the flasks were contaminated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A direct reaction to a smell of danger would fade once the danger is gone.",
+    "options": [
+     "Right: it stays when the swimmers are gone, so it is no short-term reaction.",
+     "Growth rates are not in the table.",
+     "They were removed for good.",
+     "Nothing in the numbers points to that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-6",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is still missing before you would call a clump a multicellular organism?",
+   "stimulus": "eukaryotes-multicellularity-s2",
+   "options": [
+    "It would need a nucleus in each cell",
+    "It would need cells with different jobs",
+    "It would need to be larger than one centimeter across",
+    "It would need to live on land"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clumping is a first step. Division of labor is the next one.",
+    "options": [
+     "Green algae have nuclei already.",
+     "Right: jobs that depend on each other. In a simple clump the cells are alike and can live alone.",
+     "Size is not the point. Some animals are smaller than large single cells.",
+     "Many multicellular organisms live in water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-7",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The swimmer eats cells up to 12 µm wide. A round clump holds 27 cells packed like a cube of 3 × 3 × 3, and each cell is 7 µm wide. How wide is the clump, in µm?",
+   "stimulus": "eukaryotes-multicellularity-s2",
+   "why": {
+    "correct": "Three cells side by side: $3 \\times 7 = 21$ µm, too wide for the swimmer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        27,
+        7
+       ]
+      },
+      "why": "The 27 cells do not lie in one row. There are three along each side."
+     },
+     {
+      "value": 7,
+      "why": "That is the width of a single cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-8",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between which two ages did oxygen build up in the air?",
+   "stimulus": "eukaryotes-multicellularity-s3",
+   "options": [
+    "Between 3.0 and 2.7 billion years ago",
+    "Between 2.7 and 2.2 billion years ago",
+    "Between 2.2 and 1.8 billion years ago",
+    "After 1.8 billion years ago"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two signs change in the same interval. That makes the case stronger.",
+    "options": [
+     "Nothing changes between these two rows.",
+     "Right: the pyrite is gone, and red beds appear.",
+     "By 2.2 billion years ago pyrite was gone already.",
+     "Rusty beds were common by then."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-9",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyanobacteria may have made oxygen for some 300 million years before it stayed in the air. Where did the first oxygen go?",
+   "stimulus": "eukaryotes-multicellularity-s3",
+   "options": [
+    "Into the first animals, which breathed it",
+    "Into space, because oxygen is so light",
+    "Into reactions with iron and gases",
+    "Into the ozone layer, which formed first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Like a sponge, sea and rock took up oxygen until they were full. The layered iron ores of today are a result.",
+    "options": [
+     "Animals came well over a billion years later.",
+     "Oxygen gas is too heavy to escape like hydrogen does.",
+     "Right: these had to be used up before oxygen could pile up.",
+     "Ozone is made from oxygen in the air, so it came later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-10",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the rise of oxygen mean for the living things of that time?",
+   "stimulus": "eukaryotes-multicellularity-s3",
+   "options": [
+    "Danger for many, and more energy for some",
+    "Nothing, because they used oxygen for respiration already",
+    "An end of life on Earth apart from the cyanobacteria",
+    "More food, because oxygen contains energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Waste of one organism can change the world for the rest.",
+    "options": [
+     "Right: oxygen damages cells without protection, but it lets respiration get far more ATP from food.",
+     "There had been almost none to use.",
+     "Many lines survived in places without oxygen, such as deep mud. Their descendants still live there.",
+     "Oxygen is no fuel. It takes up the electrons at the end of the chain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-11",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which facts are evidence that mitochondria and chloroplasts descend from bacteria? Select all that apply.",
+   "options": [
+    "They have their own circular DNA",
+    "They are found in the cytoplasm",
+    "They arise only when an existing one divides in two",
+    "They contain enzymes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The two membranes and the bacterial type of ribosome are two more.",
+    "options": [
+     "Right: like most bacteria.",
+     "Not right: so are ribosomes and vesicles. The place proves nothing.",
+     "Right: like bacteria. A cell that has lost them cannot build new ones.",
+     "Not right: every part of a cell does."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-12",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "All eukaryotes have mitochondria or traces of them. Only some have chloroplasts. What does this say about the order?",
+   "options": [
+    "Chloroplasts came first and were lost by animals",
+    "Both came at the same time in one cell",
+    "Mitochondria developed out of chloroplasts",
+    "Mitochondria came first, chloroplasts later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the reasoning from Building phylogenetic trees, used on organelles.",
+    "options": [
+     "Then animals should carry traces of them. They do not.",
+     "Then all eukaryotes would have had both.",
+     "They are related to different groups of bacteria.",
+     "Right: what all branches share is older. One line gained chloroplasts after that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-13",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mitochondria can no longer live on their own. Which facts explain that? Select all that apply.",
+   "options": [
+    "They have lost their DNA",
+    "Most of the genes they need now sit in the nucleus",
+    "They are too large to live outside a cell",
+    "They have lost their membranes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A guest that has given away its genes has become an organelle.",
+    "options": [
+     "Not right: they still have a small genome.",
+     "Right: over time these genes moved there, and the proteins are sent back.",
+     "Not right: they are about as large as many bacteria.",
+     "Not right: they have two."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-14",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mitochondrion has a genome of 37 genes. A free-living bacterium related to its ancestor has about 3,000. Suppose the ancestor was like that bacterium. What percent of its genes are no longer in the mitochondrion?",
+   "why": {
+    "correct": "$\\frac{3000 - 37}{3000} = 0.988$, or about 98.8%. They were lost or moved to the nucleus."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3000,
+        37
+       ]
+      },
+      3000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        37,
+        3000
+       ]
+      },
+      "why": "That is the share that is still there. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-15",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the Cambrian explosion?",
+   "options": [
+    "The appearance of most large animal groups in the fossil record",
+    "A volcanic event that killed most of the animals in the sea",
+    "The time in which the first eukaryotic cells came into being",
+    "The time in which plants, insects and four-limbed animals moved to land"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a burst in the rocks. Many of the lines had split before.",
+    "options": [
+     "Right: it began about 539 million years ago and took some 20 million years.",
+     "That describes a mass extinction. Here new groups appear.",
+     "That was more than a billion years earlier.",
+     "That came later, from about 470 million years ago."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-16",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an alga colony, a few cells reproduce and hundreds just swim and feed. A mutation makes some swimming cells divide on their own account. What is the most likely result for the colony?",
+   "options": [
+    "It gains, because more cells means more swimming",
+    "It splits into two species of algae",
+    "It does worse, because the shared work is no longer done",
+    "It turns back into a prokaryote"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Division of labor works as long as the cells hold to it.",
+    "options": [
+     "These cells divide in place of swimming.",
+     "A change inside one colony does not make a species.",
+     "Right: bodies need control over which cells divide. Cancer is the same problem in animals.",
+     "Its cells keep their nuclei."
+    ]
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-17",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each partner with what it became.",
+   "why": {
+    "correct": "Two mergers explain most of the plant cell."
+   },
+   "specific": {
+    "frame": "A bacterium that used oxygen became the ___. A cyanobacterium became the ___. The host was related to today’s ___.",
+    "slots": {
+     "a": {
+      "label": "Used oxygen",
+      "options": [
+       "mitochondrion",
+       "chloroplast"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one makes oxygen in photosynthesis."
+      }
+     },
+     "b": {
+      "label": "Cyanobacterium",
+      "options": [
+       "chloroplast",
+       "mitochondrion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one uses oxygen."
+      }
+     },
+     "c": {
+      "label": "Host",
+      "options": [
+       "archaea",
+       "animals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Animals are eukaryotes and came much later."
+      }
+     }
+    },
+    "model": "The oxygen user became the mitochondrion, the cyanobacterium the chloroplast. The host was related to archaea."
+   }
+  },
+  {
+   "id": "gbi-eukaryotes-multicellularity-18",
+   "unit": "history-of-life",
+   "topic": "eukaryotes-multicellularity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clear eukaryote fossils go back about 1,650 million years, and animals large enough to see about 575 million years. For how many percent of the history of eukaryotes were there no such animals?",
+   "why": {
+    "correct": "$\\frac{1650 - 575}{1650} = 0.65$, or about 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1650,
+        575
+       ]
+      },
+      1650
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        575,
+        1650
+       ]
+      },
+      "why": "That is the share with animals."
+     },
+     {
+      "value": 1075,
+      "why": "That is the number of million years. Divide it by 1,650."
+     }
+    ]
+   }
+  }
+ ]
+}
