@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "fat-vitamin-mineral-absorption-s1": {
+   "kind": "quantitative",
+   "title": "How small should a drop be?",
+   "text": "A cook shakes 3.0 mL of oil in water. The total surface of the drops is 3 × volume/radius. Then the same amount of lipase is added to each mixture.",
+   "invented": true,
+   "table": {
+    "caption": "Oil, drops and lipase (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Radius of the drops (mm)",
+     "Total surface (cm²)",
+     "Fat cut in 10 minutes (%)"
+    ],
+    "rows": [
+     [
+      "Barely shaken",
+      "1.0",
+      "90",
+      "2"
+     ],
+     [
+      "Shaken hard",
+      "0.10",
+      "900",
+      "17"
+     ],
+     [
+      "Shaken hard with bile acids and colipase",
+      "0.0010",
+      "?",
+      "96"
+     ]
+    ]
+   }
+  },
+  "fat-vitamin-mineral-absorption-s2": {
+   "kind": "quantitative",
+   "title": "Fat that is not absorbed",
+   "text": "Three invented adults eat 90 g of fat a day for three days. Then the test is repeated with capsules that hold pancreatic enzymes.",
+   "invented": true,
+   "table": {
+    "caption": "A fat balance test (invented data for practice)",
+    "cols": [
+     "Person",
+     "Fat in stool (g/day)",
+     "Fat in stool with capsules (g/day)",
+     "Bile acids in the gut after a meal"
+    ],
+    "rows": [
+     [
+      "Lars",
+      "5",
+      "5",
+      "Usual"
+     ],
+     [
+      "Mei",
+      "40",
+      "13",
+      "Usual"
+     ],
+     [
+      "Nils",
+      "31",
+      "30",
+      "Very low"
+     ]
+    ]
+   }
+  },
+  "fat-vitamin-mineral-absorption-s3": {
+   "kind": "quantitative",
+   "title": "Who takes up the iron?",
+   "text": "Four invented adults eat the same meal with 6.0 mg of iron, most of it from beans and grain.",
+   "invented": true,
+   "table": {
+    "caption": "Iron from one meal (invented data for practice)",
+    "cols": [
+     "Person",
+     "Ferritin in blood (µg/L)",
+     "Drink with the meal",
+     "Iron absorbed (mg)"
+    ],
+    "rows": [
+     [
+      "Ola",
+      "90",
+      "Water",
+      "0.30"
+     ],
+     [
+      "Pia",
+      "9",
+      "Water",
+      "1.2"
+     ],
+     [
+      "Quin",
+      "9",
+      "Orange juice",
+      "2.1"
+     ],
+     [
+      "Rui",
+      "9",
+      "Black tea",
+      "0.50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-1",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does most of the fat of a meal leave the gut?",
+   "options": [
+    "As fatty acids in the portal vein",
+    "As drops of fat that slip between the cells",
+    "As micelles that pass through the cells",
+    "As chylomicrons in the lymph"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sugars and amino acids go to the liver first. Most fat takes the back road.",
+    "options": [
+     "Only fatty acids with short or middle-length chains take this way.",
+     "The cells are sealed to each other by tight junctions.",
+     "Micelles stay outside and deliver their load to the membrane.",
+     "Right: they bypass the liver at first and reach the blood near the heart."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-2",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the fat of an olive. Put the steps in order.",
+   "options": [
+    "Bile acids coat small drops and keep them apart",
+    "Lipase cuts triglycerides into fatty acids and monoglycerides",
+    "Micelles carry these to the brush border",
+    "The enterocyte builds triglycerides again",
+    "Chylomicrons leave by exocytosis and enter the lacteal"
+   ],
+   "why": {
+    "correct": "It is taken apart to get in and put together again to travel."
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-3",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total surface of the third mixture, in cm²? (1 mL is 1 cm³, and 1 mm is 0.1 cm.)",
+   "stimulus": "fat-vitamin-mineral-absorption-s1",
+   "why": {
+    "correct": "The radius is 0.0010 mm = 0.00010 cm. 3 × 3.0/0.00010 = 90,000 cm², which is 9 m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "cm²",
+    "askUnit": false,
+    "tol": 500,
+    "mistakes": [
+     {
+      "value": 9000,
+      "why": "Turn millimeters into centimeters: 0.0010 mm is 0.00010 cm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.0001
+       ]
+      },
+      "why": "The formula has a 3 in front of the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-4",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the drop size matter to lipase?",
+   "stimulus": "fat-vitamin-mineral-absorption-s1",
+   "options": [
+    "Small drops are warmer, so the enzyme works faster",
+    "Lipase works on the surface of a drop",
+    "Small drops hold less fat, so less has to be cut",
+    "Lipase enters the drops, and small ones are easier to fill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Emulsification changes the surface and not the fat itself.",
+    "options": [
+     "The mixtures are at the same temperature.",
+     "Right: more surface means more places to work.",
+     "The total amount of fat is the same.",
+     "It stays at the edge, held there by colipase."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-5",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion goes beyond these data?",
+   "stimulus": "fat-vitamin-mineral-absorption-s1",
+   "options": [
+    "Bile acids cut fat by themselves",
+    "Fat is cut faster when drops are smaller",
+    "Shaking alone raises the total surface",
+    "Most fat can be cut in 10 minutes under the best conditions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To test the idea, one would add bile acids and leave out the lipase.",
+    "options": [
+     "Right: no mixture had bile acids without lipase. In fact they have no such effect.",
+     "The rows support this.",
+     "It went from 90 to 900 cm².",
+     "96% was, in the third mixture."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-6",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the fat does Mei absorb without capsules?",
+   "stimulus": "fat-vitamin-mineral-absorption-s2",
+   "why": {
+    "correct": "90 − 40 = 50 g absorbed, and 50/90 = 56%. A healthy gut absorbs about 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          40
+         ]
+        },
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          40,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "That is the part lost. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-7",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is most likely wrong in Mei and in Nils?",
+   "stimulus": "fat-vitamin-mineral-absorption-s2",
+   "options": [
+    "Mei lacks bile, and Nils lacks lipase",
+    "Both lack lipase, but Nils lacks more of it",
+    "Mei lacks lipase, and Nils bile acids",
+    "Both have flat villi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Give back what might be missing and see who gets better.",
+    "options": [
+     "Bile acids are usual in Mei, and capsules with lipase do not help Nils.",
+     "Then the capsules would help Nils at least a little.",
+     "Right: capsules help Mei. In Nils a blocked bile duct would fit.",
+     "Then capsules would not help Mei this much."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-8",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nils bruises easily. Which link fits best?",
+   "stimulus": "fat-vitamin-mineral-absorption-s2",
+   "options": [
+    "Lost fat makes the skin thinner",
+    "Bile acids are clotting factors",
+    "Too much iron is lost in the stool",
+    "Vitamin K is absorbed poorly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vitamins A, D, E and K travel in micelles with the fat.",
+    "options": [
+     "Bruises here come from slow clotting.",
+     "They are not. Clotting factors are proteins from the liver.",
+     "A lack of iron causes anemia and not bruises.",
+     "Right: it is fat-soluble, and the liver needs it to finish several clotting factors."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-9",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the iron does Pia absorb?",
+   "stimulus": "fat-vitamin-mineral-absorption-s3",
+   "why": {
+    "correct": "1.2/6.0 = 20%. Ola absorbs 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "That is Ola. Pia absorbed 1.2 mg."
+     },
+     {
+      "value": 0.2,
+      "why": "That is a fraction. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-10",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the difference between Ola and Pia?",
+   "stimulus": "fat-vitamin-mineral-absorption-s3",
+   "options": [
+    "The iron in the meal was of another kind",
+    "Low stores mean little hepcidin, so more gets in",
+    "High stores mean little hepcidin, so more iron gets in",
+    "Ola loses more iron with the urine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Iron is controlled at the entrance, because there is no exit to control.",
+    "options": [
+     "Both ate the same meal.",
+     "Right: ferritin shows the stores. Pia has little iron, and ferroportin stays open.",
+     "High stores raise hepcidin, and less gets in.",
+     "The body has no real way to excrete iron in the urine."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-11",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the drinks do?",
+   "stimulus": "fat-vitamin-mineral-absorption-s3",
+   "options": [
+    "Orange juice raises uptake, and tea lowers it",
+    "Both drinks raise uptake compared with water",
+    "Orange juice adds a lot of iron of its own",
+    "Tea opens ferroportin, and juice closes it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "All three have the same ferritin, so the drink is the only difference shown.",
+    "options": [
+     "Right: vitamin C keeps iron as Fe<sup>2+</sup>. Substances in tea bind iron and hold it in the gut.",
+     "Rui took up less than Pia.",
+     "It has almost none, and the table says 6.0 mg in the meal.",
+     "Hepcidin does that, not a drink."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-12",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person had the stomach removed and can no longer absorb vitamin B<sub>12</sub>. The body holds 3.2 mg, and half of what is there is lost every 1.5 years. How much is left after 6 years, in mg?",
+   "why": {
+    "correct": "6 years are 4 half-lives: 3.2 → 1.6 → 0.8 → 0.4 → 0.2 mg. Trouble tends to start a few years after the supply ends."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      3.2,
+      6,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "6/1.5 is 4 half-lives. Halve four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-13",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these go to the liver first, by the portal vein? Select all that apply.",
+   "options": [
+    "Glucose from rice",
+    "Vitamin A from liver paste",
+    "Amino acids from fish",
+    "Cholesterol from eggs"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Water-soluble goes by blood. Fat-soluble goes by lymph.",
+    "options": [
+     "Right: it enters blood capillaries.",
+     "Not right: it travels in chylomicrons with the fat.",
+     "Right: they enter blood capillaries.",
+     "Not right: it is packed into chylomicrons and goes into the lymph."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-14",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does vitamin B<sub>12</sub> need in order to be absorbed in the ileum? Select all that apply.",
+   "options": [
+    "Bile acids and a micelle",
+    "An open ferroportin",
+    "Lactase from the brush border",
+    "Intrinsic factor from the stomach"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Lose the stomach or the end of the ileum, and this vitamin runs out over years.",
+    "options": [
+     "Not right: it is water-soluble.",
+     "Not right: that is the door for iron.",
+     "Not right: that enzyme cuts milk sugar.",
+     "Right: receptors in the last part of the ileum take in the two together."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-15",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child has trouble with fat because the lymph vessels of the gut are blocked. Which fat would still be absorbed well?",
+   "options": [
+    "Fat with long chains, as in olive oil",
+    "Cholesterol from eggs",
+    "Fat with middle-length chains",
+    "Vitamin D in fish oil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Special foods with such fats are made for this reason.",
+    "options": [
+     "It needs chylomicrons and lymph.",
+     "It leaves in chylomicrons too.",
+     "Right: its fatty acids go straight into the portal vein.",
+     "It travels with the long chains."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-16",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the bile acids of a micelle once it has unloaded at the brush border?",
+   "options": [
+    "They enter the enterocyte and become part of a chylomicron",
+    "They stay in the gut and are taken back in the ileum",
+    "They are cut up by lipase together with the fat",
+    "They are lost with the stool after each meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The truck goes back for another load. It is not part of the delivery.",
+    "options": [
+     "A chylomicron has a coat of protein and phospholipid, and no bile acids.",
+     "Right: they can load again many times on the way down.",
+     "Lipase cuts triglycerides.",
+     "More than 95% come back on each trip."
+    ]
+   }
+  },
+  {
+   "id": "hph-fat-vitamin-mineral-absorption-17",
+   "unit": "digestive-physiology",
+   "topic": "fat-vitamin-mineral-absorption",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person eats 85 g of fat a day and loses 4.0 g in the stool. Fat gives 9 kcal per gram. Write the setup for the energy absorbed from fat in a day, in kcal. Then give the number.",
+   "why": {
+    "correct": "81 g are absorbed, and 81 × 9 = 729 kcal."
+   },
+   "setup": {
+    "answer": "(85 - 4.0)*9",
+    "mistakes": [
+     {
+      "expr": "85*9",
+      "why": "Part of the fat leaves with the stool. Subtract the 4.0 g first."
+     },
+     {
+      "expr": "4.0*9",
+      "why": "That is the energy lost."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         85,
+         4
+        ]
+       },
+       9
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "tol": 5
+    }
+   }
+  }
+ ]
+}
