@@ -1,0 +1,756 @@
+{
+ "stimuli": {
+  "t-cell-receptor-structure-s1": {
+   "kind": "quantitative",
+   "title": "How tightly do they hold?",
+   "text": "A lab measures how fast two purified receptors bind their target and let go. The binding constant is $K_d = \\frac{k_{off}}{k_{on}}$, where a smaller value means tighter binding.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of two receptors (invented data for practice)",
+    "cols": [
+     "Receptor",
+     "k<sub>on</sub> (per M per s)",
+     "k<sub>off</sub> (per s)"
+    ],
+    "rows": [
+     [
+      "Antibody arm",
+      "2.0 × 10<sup>5</sup>",
+      "4.0 × 10<sup>−4</sup>"
+     ],
+     [
+      "T cell receptor",
+      "2.5 × 10<sup>3</sup>",
+      "0.050"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-structure-s2": {
+   "kind": "quantitative",
+   "title": "Which part does what?",
+   "text": "Cell lines are made from one T cell clone, each with one change. The lab measures how much receptor reaches the surface and whether the cells respond to two triggers: the right peptide-MHC complex, or an antibody that pulls the CD3 proteins together.",
+   "invented": true,
+   "table": {
+    "caption": "Changed T cell lines (invented data for practice)",
+    "cols": [
+     "Change",
+     "Receptor on surface (%)",
+     "Responds to peptide-MHC?",
+     "Responds to antibody against CD3?"
+    ],
+    "rows": [
+     [
+      "none",
+      "100",
+      "yes",
+      "yes"
+     ],
+     [
+      "no beta chain",
+      "1",
+      "no",
+      "no"
+     ],
+     [
+      "no CD3 epsilon",
+      "1",
+      "no",
+      "no"
+     ],
+     [
+      "zeta and CD3 tails cut short",
+      "93",
+      "no",
+      "no"
+     ],
+     [
+      "alpha chain CDR3 replaced",
+      "96",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-structure-s3": {
+   "kind": "quantitative",
+   "title": "The T cell receptor kit",
+   "text": "One person's working gene segments are counted. In the beta locus, the segments lie in this order: D1, then six J segments, then D2, then seven more J segments. A D can join a J that lies after it. The counts are invented, within the human range.",
+   "invented": true,
+   "table": {
+    "caption": "Segments for alpha and beta chains (invented data for practice)",
+    "cols": [
+     "Locus",
+     "V",
+     "D",
+     "J"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "44",
+      "0",
+      "50"
+     ],
+     [
+      "Beta",
+      "45",
+      "2",
+      "6 after D1, and 7 more after D2"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-structure-s4": {
+   "kind": "quantitative",
+   "title": "One locus inside another",
+   "text": "The delta segments lie in the middle of the alpha locus, between the alpha V segments and the alpha J segments. Three T cell clones are examined.",
+   "invented": true,
+   "table": {
+    "caption": "Receptor genes in three T cell clones (invented data for practice)",
+    "cols": [
+     "Clone",
+     "Alpha locus",
+     "Gamma locus",
+     "Delta segments"
+    ],
+    "rows": [
+     [
+      "1",
+      "V joined to J on both chromosomes",
+      "joined, out of frame",
+      "gone"
+     ],
+     [
+      "2",
+      "not joined",
+      "joined, productive",
+      "joined, productive"
+     ],
+     [
+      "3",
+      "V joined to J on one chromosome",
+      "not joined",
+      "present on one chromosome"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-cell-receptor-structure-1",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the receptor of a typical alpha beta T cell bind?",
+   "options": [
+    "A whole virus particle floating in the blood plasma",
+    "A peptide that drifts freely in the lymph fluid",
+    "A peptide held by an MHC molecule on another cell",
+    "The constant region of an antibody on a microbe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "T cells inspect cells, not fluids.",
+    "options": [
+     "That is what an antibody can do. A T cell receptor needs a cell that displays a peptide.",
+     "A free peptide does not stick to the receptor. It must be held in an MHC molecule.",
+     "Right: the receptor touches the peptide and the MHC molecule at once.",
+     "That is the job of Fc receptors, on other cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-2",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the K<sub>d</sub> of the T cell receptor, in micromolar (µM)?",
+   "stimulus": "t-cell-receptor-structure-s1",
+   "why": {
+    "correct": "$K_d = \\frac{0.050}{2.5 \\times 10^3} = 2.0 \\times 10^{-5}$ M, which is 20 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "kdFromRates",
+       "args": [
+        0.05,
+        2500
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2500,
+          0.05
+         ]
+        },
+        0.001
+       ]
+      },
+      "why": "You divided on by off. That gives the association constant, not K<sub>d</sub>."
+     },
+     {
+      "value": 2e-05,
+      "why": "That is in M. Multiply by a million for µM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-3",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The K<sub>d</sub> of the T cell receptor is how many times larger than that of the antibody arm?",
+   "stimulus": "t-cell-receptor-structure-s1",
+   "why": {
+    "correct": "The antibody arm has $\\frac{4.0 \\times 10^{-4}}{2.0 \\times 10^5} = 2.0 \\times 10^{-9}$ M, or 2 nM. The ratio is $\\frac{2.0 \\times 10^{-5}}{2.0 \\times 10^{-9}} = 10{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "kdFromRates",
+       "args": [
+        0.05,
+        2500
+       ]
+      },
+      {
+       "fn": "kdFromRates",
+       "args": [
+        0.0004,
+        200000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "20 and 2 have different units here, µM and nM. Convert before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-4",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A single T cell receptor lets go within seconds. How can a T cell still hold on to a cell that shows its peptide?",
+   "stimulus": "t-cell-receptor-structure-s1",
+   "options": [
+    "It secretes its receptors, which coat the other cell",
+    "Its receptor mutates until it binds as well as antibody",
+    "Its receptor closes over the peptide after a few seconds",
+    "Many receptors and other surface proteins bind at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met this idea as avidity. A weak grip also lets one T cell test many cells quickly.",
+    "options": [
+     "T cell receptors stay in the membrane. T cells do not secrete them as B cells secrete antibody.",
+     "T cells do not mutate their receptor genes after meeting antigen.",
+     "The table shows a fast release. Nothing locks.",
+     "Right: weak bonds add up across the area where the two cells touch."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-5",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the rows without beta or without CD3 epsilon show?",
+   "stimulus": "t-cell-receptor-structure-s2",
+   "options": [
+    "The cell replaces a missing beta with a zeta chain",
+    "The chains reach the surface together or not at all",
+    "The CD3 proteins bind the peptide with the beta chain",
+    "The beta chain carries the signal into the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors use this fact: an antibody against CD3 marks T cells, because every T cell receptor travels with CD3.",
+    "options": [
+     "Then the receptor would be found on the surface.",
+     "Right: losing one part keeps the whole complex inside the cell.",
+     "Neither row tells about peptide binding, because hardly any receptor is on the surface.",
+     "Nothing was tested in the nucleus, and the tails of alpha and beta are very short."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-6",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the row with shortened tails show?",
+   "stimulus": "t-cell-receptor-structure-s2",
+   "options": [
+    "The tails hold the complex together on its way out",
+    "The tails are needed to signal, not to reach the surface",
+    "The tails are needed to grip the peptide from outside",
+    "The tails bind the antibody that was used as a trigger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Alpha and beta see. CD3 and zeta tell.",
+    "options": [
+     "The complex got to the surface without them.",
+     "Right: 93% of the receptor is on the surface, and neither trigger works.",
+     "The tails are inside the cell. They never touch the peptide.",
+     "The antibody stays outside, and it binds the outer part of CD3."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-7",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Replacing the CDR3 of the alpha chain stopped the response to the peptide but not to the CD3 antibody. Why?",
+   "stimulus": "t-cell-receptor-structure-s2",
+   "options": [
+    "The CD3 proteins took over the binding of the peptide",
+    "The antibody binds to CDR3 better than the peptide does",
+    "The new CDR3 kept the receptor from reaching the surface",
+    "Recognition was changed, and signaling still works"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two triggers for one machine let you find which half is broken.",
+    "options": [
+     "Then the response to peptide-MHC would have remained.",
+     "The antibody binds CD3, a different protein.",
+     "The table shows 96% on the surface.",
+     "Right: the antibody skips the binding site and pulls directly on the signaling part."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-8",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug pulls CD3 proteins together on all T cells. What would you expect?",
+   "stimulus": "t-cell-receptor-structure-s2",
+   "options": [
+    "T cells of many specificities are stimulated",
+    "B cells are stimulated through their receptors",
+    "T cells swap their receptors for antibodies",
+    "T cells for one peptide alone are stimulated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first drug antibody approved for people, in 1986, bound CD3. It could cause a strong burst of cytokines.",
+    "options": [
+     "Right: CD3 is the same on each clone, so the peptide no longer matters.",
+     "B cell receptors work with other signaling proteins, not with CD3.",
+     "T cells do not make antibody.",
+     "CD3 does not vary with specificity."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-9",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many alpha chain combinations are possible?",
+   "stimulus": "t-cell-receptor-structure-s3",
+   "why": {
+    "correct": "V times J: $44 \\times 50 = 2200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "vj",
+     "args": [
+      44,
+      50
+     ]
+    },
+    "prob": false,
+    "rel": 0.005,
+    "mistakes": [
+     {
+      "value": 94,
+      "why": "You added. Each V can join each J, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-10",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many different D to J joints can the beta locus make?",
+   "stimulus": "t-cell-receptor-structure-s3",
+   "why": {
+    "correct": "D1 can reach the 6 J segments after it and the 7 after D2, 13 in all. D2 can reach 7. Total: $13 + 7 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        6,
+        7
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That lets D2 join the six J segments that lie before it. D2 can reach only 7."
+     },
+     {
+      "value": 13,
+      "why": "That is D1 alone. Add the joints that D2 can make."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-11",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many different alpha beta pairs are possible from choosing segments? You may type it as 1.5e6.",
+   "stimulus": "t-cell-receptor-structure-s3",
+   "why": {
+    "correct": "Beta: $45 \\times 20 = 900$. Pairs: $2200 \\times 900 = 1.98 \\times 10^6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "vj",
+       "args": [
+        44,
+        50
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        45,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2200,
+        900
+       ]
+      },
+      "why": "Any alpha can pair with any beta, so multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2200,
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That counts 26 D to J joints. The order of the segments allows 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-12",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The alpha locus has about 50 J segments, while the heavy chain locus has 6. Which part of the receptor does this make more varied?",
+   "stimulus": "t-cell-receptor-structure-s3",
+   "options": [
+    "CDR3, in the middle of the binding site",
+    "CDR1, at the edge of the binding site",
+    "The constant region near the membrane",
+    "The tail that reaches into the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CDR3 is the part that looks most closely at the peptide.",
+    "options": [
+     "Right: J codes for part of CDR3, so more J segments mean more CDR3 loops.",
+     "CDR1 is inside the V segment.",
+     "The constant region has its own exon.",
+     "Alpha has a very short tail, and J does not code for it."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-13",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which receptor does clone 2 carry?",
+   "stimulus": "t-cell-receptor-structure-s4",
+   "options": [
+    "Both kinds of receptor",
+    "A gamma delta receptor",
+    "An alpha gamma receptor",
+    "An alpha beta receptor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read which pair of genes is complete.",
+    "options": [
+     "Without an alpha chain there is no alpha beta receptor.",
+     "Right: both of its genes are productive, and alpha is not joined.",
+     "Alpha pairs with beta, and gamma pairs with delta.",
+     "Its alpha locus is not joined, so it has no alpha chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-14",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are the delta segments gone from clone 1?",
+   "stimulus": "t-cell-receptor-structure-s4",
+   "options": [
+    "Gamma was out of frame, and that removed delta",
+    "The RAG enzymes destroy the genes that are not used",
+    "Joining V to J alpha cuts out what lies between",
+    "The clone needed the space for its beta chain gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So a cell that commits to alpha on both chromosomes can no longer make a delta chain.",
+    "options": [
+     "A frame error does not remove DNA, and gamma is on another chromosome.",
+     "RAG cuts at signals. Unused genes elsewhere stay in place.",
+     "Right: delta sits between the two, so it leaves on the circle.",
+     "The beta locus is on another chromosome."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-15",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Could clone 3 still make a gamma delta receptor, judging by its genes alone?",
+   "stimulus": "t-cell-receptor-structure-s4",
+   "options": [
+    "No, since the first alpha joint removed delta",
+    "Yes, one chromosome has kept its delta segments",
+    "Yes, since alpha and delta chains are the same",
+    "No, since gamma is out of frame in this clone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask about both chromosomes.",
+    "options": [
+     "It removed delta from one chromosome. The other copy is whole.",
+     "Right: it would still have to join gamma and delta, but the parts are there.",
+     "They are different chains with their own J and C parts.",
+     "Gamma is not joined yet in clone 3. It is out of frame in clone 1."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-16",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of antibodies but not of alpha beta T cell receptors? Select all that apply.",
+   "options": [
+    "They have three CDR loops in each variable region",
+    "They can be released into the blood",
+    "They are built from joined V, D and J segments",
+    "They have two or more binding sites per molecule"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The binding ends are close relatives. The rest of the molecules differ.",
+    "options": [
+     "Both kinds of receptor do.",
+     "T cell receptors stay in the membrane.",
+     "Both kinds of receptor are.",
+     "A T cell receptor has one."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-17",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A viral protein is heated until it unfolds, and is then fed to cells that can display peptides. Antibodies that bind the folded protein no longer bind it, but the T cells respond as before. Why?",
+   "options": [
+    "T cells use antibodies to find the heated protein",
+    "T cells read peptides, which survive the unfolding",
+    "T cell receptors fold the protein back into shape",
+    "Heating turns the protein into free amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antibodies often need the folded shape. T cells need a stretch of sequence.",
+    "options": [
+     "T cells do not make antibodies, and the antibodies here no longer bind.",
+     "Right: the displaying cells cut the protein up anyway, so its folded shape does not matter.",
+     "A receptor binds what is shown. It does not refold proteins.",
+     "Heating unfolds a protein. It does not cut the chain into single amino acids."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-structure-18",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "t-cell-receptor-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe how the receptor sits on its target.",
+   "why": {
+    "correct": "The most variable loop meets the most variable part of the target."
+   },
+   "specific": {
+    "frame": "In most structures the ___ loops lie over the middle of the peptide, while ___ mostly touch the MHC molecule. The signal is passed on by ___.",
+    "slots": {
+     "a": {
+      "label": "Over the peptide",
+      "options": [
+       "CDR3",
+       "constant region",
+       "hinge"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The constant region is near the T cell membrane, far from the peptide.",
+       "2": "A T cell receptor has a short connecting stretch near its own membrane, not over the peptide."
+      }
+     },
+     "b": {
+      "label": "On the MHC molecule",
+      "options": [
+       "CDR1 and CDR2",
+       "CD3 epsilon and zeta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These sit beside the receptor in the T cell membrane."
+      }
+     },
+     "c": {
+      "label": "Signal",
+      "options": [
+       "CD3 and zeta",
+       "alpha and beta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their tails are only a few amino acids long."
+      }
+     }
+    },
+    "model": "CDR3 lies over the peptide, CDR1 and CDR2 mostly touch the MHC molecule, and CD3 and zeta pass on the signal."
+   }
+  }
+ ]
+}
