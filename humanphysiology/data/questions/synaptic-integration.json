@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "synaptic-integration-s1": {
+   "kind": "visual",
+   "title": "Four tests on one neuron",
+   "text": "Neuron N has two excitatory inputs, E1 and E2, and one inhibitory input, I. The marks below the trace show when each input fires. The dashed line is the threshold.",
+   "invented": true,
+   "figure": "synaptic-integration-tests"
+  },
+  "synaptic-integration-s2": {
+   "kind": "quantitative",
+   "title": "Counting votes",
+   "text": "A neuron rests at −68 mV and fires at −54 mV at the start of its axon. The table gives the change that each kind of input causes <i>there</i>. Inputs that fire together simply add in this model.",
+   "invented": true,
+   "table": {
+    "caption": "Size of each input (invented data for practice)",
+    "cols": [
+     "Input",
+     "Change at the start of the axon (mV)"
+    ],
+    "rows": [
+     [
+      "One synapse near the cell body, excitatory",
+      "+1.2"
+     ],
+     [
+      "One synapse far out on a dendrite, excitatory",
+      "+0.4"
+     ],
+     [
+      "One inhibitory synapse on the cell body",
+      "−2.0"
+     ]
+    ]
+   }
+  },
+  "synaptic-integration-s3": {
+   "kind": "quantitative",
+   "title": "Inhibition without a voltage change",
+   "text": "A neuron rests at −70 mV with a total resting conductance of 10 nS. An excitatory synapse opens 2.5 nS of channels with a reversal potential of 0 mV. An inhibitory synapse opens 7.5 nS of Cl<sup>−</sup> channels. In this cell <i>E</i><sub>Cl</sub> is −70 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Steady membrane potential (invented data for practice)",
+    "cols": [
+     "Synapses active",
+     "Membrane potential (mV)"
+    ],
+    "rows": [
+     [
+      "None",
+      "−70"
+     ],
+     [
+      "Inhibitory alone",
+      "−70"
+     ],
+     [
+      "Excitatory alone",
+      "?"
+     ],
+     [
+      "Both",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-synaptic-integration-1",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does test 2 show?",
+   "stimulus": "synaptic-integration-s1",
+   "options": [
+    "Spatial summation",
+    "Temporal summation",
+    "An action potential",
+    "Inhibition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One synapse, two moments: temporal. Two synapses, one moment: spatial.",
+    "options": [
+     "Then two different inputs would fire. Here E1 fires twice.",
+     "Right: the second EPSP starts before the first has faded, so it builds on it.",
+     "The voltage stays below the dashed line.",
+     "The change is a depolarization."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-2",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which test does neuron N fire, and why?",
+   "stimulus": "synaptic-integration-s1",
+   "options": [
+    "Test 1, because E1 is excitatory",
+    "Test 2, because E1 fires twice",
+    "Test 3, as E1 and E2 add up",
+    "Test 4, because three inputs fire"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neither input alone is enough. This neuron asks for both at once.",
+    "options": [
+     "One EPSP is a few millivolts and stays under the line.",
+     "The sum of these two is still under the line.",
+     "Right: two EPSPs at the same moment just reach the line.",
+     "One of the three is inhibitory, and it holds the voltage down."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-3",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In test 2 the two EPSPs are moved farther apart in time. What happens to the highest voltage?",
+   "stimulus": "synaptic-integration-s1",
+   "options": [
+    "It falls toward the height of one EPSP",
+    "It rises, because N has more time to add them",
+    "It stays the same, since both still arrive",
+    "It drops below the resting potential"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"Cable properties\": the membrane forgets with its time constant.",
+    "options": [
+     "Right: more of the first one has faded when the second arrives.",
+     "Time lets the first one fade.",
+     "They still arrive, but they overlap less.",
+     "Two EPSPs do not hyperpolarize the cell."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-4",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Read the graph. How many mV of depolarization are needed to reach threshold from rest?",
+   "stimulus": "synaptic-integration-s1",
+   "why": {
+    "correct": "Rest is −70 mV and the dashed line is at −55 mV: 15 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -55,
+      -70
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the threshold itself, without its sign. Subtract the resting value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-5",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of far synapses that can fire the neuron if they act together?",
+   "stimulus": "synaptic-integration-s2",
+   "why": {
+    "correct": "It needs −54 − (−68) = 14 mV. 14/0.4 = 35."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      0.4
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is for synapses near the cell body, at 1.2 mV each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-6",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "10 near synapses, 15 far synapses and 1 inhibitory synapse fire together. What voltage would the start of the axon reach, in mV, if it did not fire?",
+   "stimulus": "synaptic-integration-s2",
+   "why": {
+    "correct": "+12 + 6 − 2 = +16 mV. −68 + 16 = −52 mV. This is past −54 mV, so the neuron fires."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -68,
+      12,
+      6,
+      -2
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the change. Add it to the resting value of −68 mV."
+     },
+     {
+      "value": -48,
+      "why": "The inhibitory input takes 2 mV away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-7",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With the same 25 excitatory synapses, how many inhibitory synapses in total are needed to keep the neuron silent?",
+   "stimulus": "synaptic-integration-s2",
+   "why": {
+    "correct": "Excitation gives +18 mV, and the neuron fires at +14 mV. Two inhibitory synapses bring it to exactly +14, still enough. The third brings it to +12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          18,
+          14
+         ]
+        },
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two bring the voltage exactly to threshold, −54 mV. One more is needed to keep it below."
+     },
+     {
+      "value": 9,
+      "why": "You canceled all the excitation. It is enough to stay below threshold."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-8",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does one synapse near the cell body count three times as much as one far out here?",
+   "stimulus": "synaptic-integration-s2",
+   "options": [
+    "Its transmitter crosses a wider cleft",
+    "It lies past the start of the axon",
+    "Its EPSP has a fixed size, like an action potential",
+    "Its EPSP fades less on the way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the length constant at work. Place matters.",
+    "options": [
+     "The cleft is alike in both, and width would not help.",
+     "Both lie before it.",
+     "EPSPs are graded.",
+     "Right: the far one loses more charge before it arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-9",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the membrane potential with the excitatory synapse alone, in mV?",
+   "stimulus": "synaptic-integration-s3",
+   "why": {
+    "correct": "$\\frac{10(-70) + 2.5(0)}{12.5} = -56$ mV. The EPSP is 14 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chord",
+     "args": [
+      [
+       10,
+       2.5
+      ],
+      [
+       -70,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": -35,
+      "why": "That is the plain average. Weight each value by its conductance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-10",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is it with both synapses active, in mV?",
+   "stimulus": "synaptic-integration-s3",
+   "why": {
+    "correct": "$\\frac{-700 + 0 - 525}{20} = -61$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chord",
+     "args": [
+      [
+       10,
+       2.5,
+       7.5
+      ],
+      [
+       -70,
+       0,
+       -70
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": -56,
+      "why": "That leaves out the chloride channels. They add conductance, also at −70 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-11",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The inhibitory synapse alone does not move the voltage. How can it cut the EPSP from 14 to about 9 mV?",
+   "stimulus": "synaptic-integration-s3",
+   "options": [
+    "It blocks the receptors of the excitatory synapse",
+    "Its open channels let the excitatory current leak away",
+    "It lowers the amount of transmitter at the excitatory synapse",
+    "It raises the threshold at the start of the axon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is shunting inhibition. A cell can be inhibited with no hyperpolarization at all.",
+    "options": [
+     "Its transmitter acts on its own channels.",
+     "Right: as soon as the cell depolarizes, Cl<sup>−</sup> has a driving force and works against the change.",
+     "That would be presynaptic inhibition.",
+     "The EPSP itself gets smaller, wherever the threshold is."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-12",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a synapse inhibitory?",
+   "options": [
+    "It makes no change of any kind in the receiving cell",
+    "It releases less transmitter than others do",
+    "It makes the receiving cell less likely to fire",
+    "It sends its signal back to the cell it came from"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge a synapse by its effect on firing.",
+    "options": [
+     "An inhibitory synapse does open channels or change them.",
+     "A small excitatory synapse is still excitatory.",
+     "Right: most often by letting Cl<sup>−</sup> in or K<sup>+</sup> out.",
+     "Direction does not decide the sign."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-13",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Axon P excites neuron N and gives an EPSP of 6 mV. When axon Q fires just before P, the EPSP is 2 mV. EPSPs from other axons on N keep their full size. What does Q do?",
+   "options": [
+    "It makes P release less transmitter",
+    "It hyperpolarizes N",
+    "It opens many Cl<sup>−</sup> channels in N",
+    "It raises the threshold of N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Presynaptic inhibition is choosy. It turns down one line and leaves the rest open.",
+    "options": [
+     "Right: one input is turned down and the others are not, so the change is in the terminal of P.",
+     "Then the EPSPs from the other axons would be affected as well.",
+     "That would shrink the other EPSPs too.",
+     "The size of an EPSP does not depend on threshold."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-14",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One neuron gets input from 200 others, and each EPSP is 0.5 mV. It needs 15 mV to fire. What does this design achieve?",
+   "options": [
+    "Any single input can make it fire at once",
+    "It fires when many inputs agree",
+    "It relays the signal of each input unchanged",
+    "It fires at a constant rate, whatever the inputs do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is convergence. It turns many weak and noisy signals into one decision.",
+    "options": [
+     "One EPSP gives 0.5 mV of the 15 mV.",
+     "Right: about 30 of the 200 have to act at nearly the same time.",
+     "It adds them up and gives one common answer.",
+     "Its firing depends on their sum."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-15",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would cause an EPSP? Select all that apply.",
+   "options": [
+    "Opening Cl<sup>−</sup> channels in a cell where <i>E</i><sub>Cl</sub> is −75 mV and rest is −70 mV",
+    "Opening channels that pass both Na<sup>+</sup> and K<sup>+</sup>, at rest",
+    "Closing K<sup>+</sup> channels that are open at rest",
+    "Opening more K<sup>+</sup> channels"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask which way the voltage moves. EPSPs can come from closing channels as well.",
+    "options": [
+     "Cl<sup>−</sup> enters and hyperpolarizes the cell.",
+     "Right: near rest far more Na<sup>+</sup> enters than K<sup>+</sup> leaves.",
+     "Right: less K<sup>+</sup> leaves, so the cell depolarizes.",
+     "K<sup>+</sup> leaves and hyperpolarizes the cell."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-16",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug shortens the time constant of a neuron and changes nothing else. What follows? Select all that apply.",
+   "options": [
+    "Threshold moves closer to rest",
+    "Each vesicle holds less transmitter",
+    "Two inputs that arrive together no longer add up",
+    "Inputs that arrive 10 ms apart add up less"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A short time constant leaves the neuron looking for inputs that arrive together.",
+    "options": [
+     "Threshold depends on the Na<sup>+</sup> and K<sup>+</sup> channels.",
+     "The drug acts on the receiving membrane.",
+     "They still overlap completely.",
+     "Right: the first one fades sooner."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-integration-17",
+   "unit": "synapses-brain",
+   "topic": "synaptic-integration",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for a typical inhibitory synapse.",
+   "why": {
+    "correct": "Inhibition pushes the voltage away from threshold or ties it down."
+   },
+   "specific": {
+    "frame": "The transmitter opens ___ channels. The inside becomes ___ or is held near rest. The start of the axon is then ___ to reach threshold.",
+    "slots": {
+     "a": {
+      "label": "Channel",
+      "options": [
+       "Cl⁻",
+       "Na⁺",
+       "Ca²⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Na⁺ would enter and excite the cell.",
+       "2": "Ca²⁺ would enter and depolarize the cell."
+      }
+     },
+     "b": {
+      "label": "Voltage",
+      "options": [
+       "more negative",
+       "less negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cl⁻ that enters brings in negative charge."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "less likely",
+       "more likely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The voltage has moved away from threshold."
+      }
+     }
+    },
+    "model": "The transmitter opens Cl⁻ channels. The inside becomes more negative or is held near rest. The start of the axon is then less likely to reach threshold."
+   }
+  }
+ ]
+}

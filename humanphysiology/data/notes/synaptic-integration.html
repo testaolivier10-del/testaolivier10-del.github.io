@@ -1,0 +1,53 @@
+<p>Picture a committee that votes many times a second. Some members can only say yes, others can only say no, and those who sit closest to the chair are heard best. The chair is the start of the axon. If the count passes a fixed line, the whole neuron fires. If it falls short by a hair, nothing leaves the room.</p>
+
+<h2>Two kinds of vote</h2>
+<p>Transmitter opens (or closes) channels in the receiving cell, and a small graded potential follows.</p>
+<table class="compare">
+<thead><tr><th></th><th>EPSP</th><th>IPSP</th></tr></thead>
+<tbody>
+<tr><th>Full name</th><td>Excitatory postsynaptic potential</td><td>Inhibitory postsynaptic potential</td></tr>
+<tr><th>Usual channels</th><td>Pass Na<sup>+</sup> and K<sup>+</sup> together</td><td>Pass Cl<sup>−</sup>, or K<sup>+</sup></td></tr>
+<tr><th>Voltage moves</th><td>Toward 0 mV: a depolarization</td><td>Toward <i>E</i><sub>Cl</sub> or <i>E</i><sub>K</sub>: often a hyperpolarization</td></tr>
+<tr><th>Firing</th><td>More likely</td><td>Less likely</td></tr>
+</tbody>
+</table>
+<p>Why does a channel that passes both Na<sup>+</sup> and K<sup>+</sup> excite? Near rest, K<sup>+</sup> is almost balanced, and Na<sup>+</sup> has a huge driving force. So much more Na<sup>+</sup> enters than K<sup>+</sup> leaves.</p>
+<p>In most neurons a single EPSP is less than 1 mV. To get from rest to threshold takes about 10 to 20 mV.</p>
+
+<h2>Adding up</h2>
+<figure id="fig-neuron" data-fig="synaptic-integration-neuron"><figcaption>One neuron with a few of its synapses. Many inhibitory synapses sit on or near the cell body.</figcaption></figure>
+<ul>
+<li><b>Temporal summation.</b> One synapse fires again before its last EPSP has faded. A long time constant helps.</li>
+<li><b>Spatial summation.</b> Different synapses fire at about the same time. A long length constant helps, because more of each signal arrives.</li>
+</ul>
+<figure id="fig-tests" data-fig="synaptic-integration-tests"><figcaption>Computed traces. Tests 1 and 2: one EPSP, then two close together. Test 3: two inputs at once. Test 4: the same with inhibition.</figcaption></figure>
+<p>The sum is read at the start of the axon, which has the lowest threshold in the cell. A strong input that keeps the cell above threshold makes it fire again and again. So the size of the sum becomes the <i>rate</i> of firing.</p>
+<div class="worked">
+<p><b>Worked problem: does the timing matter?</b> A synapse gives an EPSP of 9.0 mV at the start of the axon. Threshold is 12 mV above rest, and the time constant is 10 ms. The synapse fires twice. Does the neuron fire if the gap is (a) 5 ms, (b) 20 ms? Treat each EPSP as a jump that then decays.</p>
+<p><b>(a)</b> Left of the first: 9.0 × e<sup>−5/10</sup> = 9.0 × 0.607 = 5.5 mV. Add 9.0: 14.5 mV. It fires.</p>
+<p><b>(b)</b> Left of the first: 9.0 × e<sup>−2</sup> = 1.2 mV. Add 9.0: 10.2 mV. It stays silent.</p>
+<p>The same two signals give two different answers. The gap decides.</p>
+</div>
+
+<h2>Inhibition that you cannot see</h2>
+<p>In many neurons <i>E</i><sub>Cl</sub> is close to rest. Opening Cl<sup>−</sup> channels then hardly changes the voltage. It still inhibits. When an EPSP begins to depolarize the cell, Cl<sup>−</sup> flows in and cancels part of it. The excitatory current is <i>shunted</i> away through the open channels, so this is called <b>shunting inhibition</b>.</p>
+<div class="worked">
+<p><b>Worked problem: a shunt.</b> A cell has 8 nS of resting conductance at −72 mV. An excitatory synapse adds 4 nS with a reversal potential of 0 mV. How large is the EPSP, and how large is it if 12 nS of Cl<sup>−</sup> channels are open too, with <i>E</i><sub>Cl</sub> = −72 mV?</p>
+<p><b>1. Excitation alone.</b> (8 × (−72) + 4 × 0)/12 = −48 mV. The EPSP is 24 mV.</p>
+<p><b>2. With the shunt.</b> (8 × (−72) + 0 + 12 × (−72))/24 = −60 mV. The EPSP is 12 mV.</p>
+<p><b>3. Compare.</b> The Cl<sup>−</sup> channels alone would not have moved the voltage at all, and they cut the EPSP in half.</p>
+</div>
+
+<h2>Turning down one line</h2>
+<p>All of this acts on the receiving cell, so it affects every input. In <b>presynaptic inhibition</b>, one axon ends on the <i>terminal</i> of another. It lowers Ca<sup>2+</sup> entry there, so that terminal releases less transmitter. One input gets quieter and the rest are untouched. The opposite, presynaptic facilitation, turns one input up.</p>
+
+<h2>Wiring: many to one, one to many</h2>
+<p>In <b>convergence</b>, many neurons end on one, so that it can weigh many sources. In <b>divergence</b>, one neuron ends on many, so that one signal can spread. The nervous system uses both nearly everywhere.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up temporal and spatial.</b> Temporal: one synapse again and again. Spatial: several synapses at once.</li>
+<li><b>"An IPSP is always a hyperpolarization."</b> A shunt inhibits with no hyperpolarization.</li>
+<li><b>Treating EPSPs as small action potentials.</b> They are graded, they fade, and they have no threshold.</li>
+<li><b>Adding EPSPs at the synapse.</b> What counts is what is left at the start of the axon.</li>
+</ul>
