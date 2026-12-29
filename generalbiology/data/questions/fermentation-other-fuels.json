@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "fermentation-other-fuels-s1": {
+   "kind": "quantitative",
+   "title": "Winter under the ice",
+   "text": "Two animals can live for weeks in cold ponds with no oxygen. The table compares them after ten days without O₂ at 4 °C. In the carp, muscle turns pyruvate into ethanol, which leaves through the gills.",
+   "invented": true,
+   "table": {
+    "caption": "Blood after ten days without oxygen (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Lactate in blood (mmol/L)",
+     "Ethanol in blood (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Painted turtle",
+      "60",
+      "0"
+     ],
+     [
+      "Crucian carp",
+      "9",
+      "5"
+     ]
+    ]
+   }
+  },
+  "fermentation-other-fuels-s2": {
+   "kind": "quantitative",
+   "title": "Gas in a loaf",
+   "text": "A ball of bread dough rises because yeast makes gas in it. Inside the dough there is hardly any oxygen. The dough gains 480 mL of CO<sub>2</sub>. In a warm kitchen, 1 mmol of gas takes up about 24 mL.",
+   "invented": true,
+   "table": {
+    "caption": "Molar masses (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Mass of 1 mmol (mg)"
+    ],
+    "rows": [
+     [
+      "Glucose, C₆H₁₂O₆",
+      "180"
+     ],
+     [
+      "Ethanol, C₂H₆O",
+      "46"
+     ],
+     [
+      "Carbon dioxide, CO₂",
+      "44"
+     ]
+    ]
+   }
+  },
+  "fermentation-other-fuels-s3": {
+   "kind": "quantitative",
+   "title": "What is the goose burning?",
+   "text": "The ratio of CO₂ breathed out to O₂ taken in hints at the fuel. For glucose it is 6/6 = 1.0. For a fatty acid with 16 carbons the equation is C<sub>16</sub>H<sub>32</sub>O<sub>2</sub> + 23 O<sub>2</sub> → 16 CO<sub>2</sub> + 16 H<sub>2</sub>O. A trained goose flies in a wind tunnel.",
+   "invented": true,
+   "table": {
+    "caption": "Gas ratio of one goose (invented data for practice)",
+    "cols": [
+     "Time in flight",
+     "CO₂ out ÷ O₂ in"
+    ],
+    "rows": [
+     [
+      "5 minutes",
+      "0.95"
+     ],
+     [
+      "1 hour",
+      "0.82"
+     ],
+     [
+      "6 hours",
+      "0.71"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fermentation-other-fuels-1",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does fermentation do for a cell that has run out of oxygen?",
+   "options": [
+    "It makes extra ATP in the steps after pyruvate",
+    "It turns NADH back into NAD<sup>+</sup>, so glycolysis can go on",
+    "It makes oxygen, so the citric acid cycle can go on",
+    "It breaks pyruvate down to six CO<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The ATP comes from glycolysis. Fermentation keeps glycolysis supplied.",
+    "options": [
+     "The steps after pyruvate make no ATP at all.",
+     "Right: glycolysis needs NAD<sup>+</sup>, and a cell has only a little.",
+     "No fermentation makes O<sub>2</sub>.",
+     "Most of the carbon stays in lactate or ethanol."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-2",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature separates anaerobic respiration from fermentation?",
+   "options": [
+    "It takes place without oxygen",
+    "It begins with the splitting of glucose",
+    "It makes at least two ATP from a glucose",
+    "It uses an electron transport chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The word respiration in biology points to an electron transport chain.",
+    "options": [
+     "Neither one uses oxygen, so this does not separate them.",
+     "Both can begin that way.",
+     "Fermentation gives two as well.",
+     "Right: the chain ends on nitrate, sulfate or something else in place of O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-3",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there so much less lactate in the carp?",
+   "stimulus": "fermentation-other-fuels-s1",
+   "options": [
+    "Its muscles turn pyruvate into ethanol, which leaves the body",
+    "Its cells stop making any ATP until the oxygen returns in spring",
+    "Its gills take up oxygen from the ice above the pond",
+    "Its cells send pyruvate on through the citric acid cycle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The carp gets rid of its waste. The turtle keeps it and uses minerals from its shell to buffer the acid.",
+    "options": [
+     "Right: the end product does not build up inside.",
+     "Cells without any ATP die. The carp keeps glycolysis going slowly.",
+     "There is no O<sub>2</sub> to take up in this setting.",
+     "That needs NAD<sup>+</sup> from a working transport chain, and so O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-4",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A carp muscle ferments 25 µmol of glucose to ethanol. How many µmol of ATP does it gain?",
+   "stimulus": "fermentation-other-fuels-s1",
+   "why": {
+    "correct": "The gain is the 2 ATP of glycolysis for each glucose: 25 × 2 = 50 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Four ATP are made for each glucose, but two were spent."
+     },
+     {
+      "value": 750,
+      "why": "About 30 for each glucose needs oxygen and the transport chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-5",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ethanol that drifts away still holds a lot of energy. What does this mean for the carp?",
+   "stimulus": "fermentation-other-fuels-s1",
+   "options": [
+    "It gains more ATP from each glucose than the turtle does",
+    "It can take the ethanol back up through its gills in spring and use it",
+    "It loses fuel, so it needs a large store of glycogen before winter",
+    "It makes no NAD<sup>+</sup> on the way, so its glycolysis stops after a day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every solution has a price: the turtle deals with acid, the carp with lost fuel.",
+    "options": [
+     "Both get two ATP from glycolysis.",
+     "The ethanol is in the pond water, far too thin to collect.",
+     "Right: carbon that leaves as ethanol cannot be used later.",
+     "Making ethanol does free NAD<sup>+</sup>. That is the point."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-6",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When oxygen returns, what can the turtle do with its lactate?",
+   "stimulus": "fermentation-other-fuels-s1",
+   "options": [
+    "Turn it into ethanol and lose it slowly through the skin and the shell",
+    "Turn it back into pyruvate and use it as fuel or to rebuild glucose",
+    "Turn it straight into oxygen for its muscles",
+    "Store it in its bones for the following winter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lactate is a fuel put on hold. Your heart and liver use it all the time.",
+    "options": [
+     "Turtles do not make ethanol.",
+     "Right: the reaction runs both ways, and the pyruvate can now go on.",
+     "No animal makes O<sub>2</sub> from its food.",
+     "It is used up once there is oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-7",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many mmol of CO<sub>2</sub> did the yeast make?",
+   "stimulus": "fermentation-other-fuels-s2",
+   "why": {
+    "correct": "$\\frac{480}{24} = 20$ mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      480,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 11520,
+      "why": "Divide the volume by the volume of 1 mmol. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-8",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of glucose did the yeast ferment?",
+   "stimulus": "fermentation-other-fuels-s2",
+   "why": {
+    "correct": "Each glucose gives 2 CO<sub>2</sub>, so 20 mmol of CO<sub>2</sub> came from 10 mmol of glucose. That is 10 × 180 = 1,800 mg, or 1.8 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        20,
+        2
+       ]
+      },
+      0.18
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "One glucose gives two CO<sub>2</sub>, so there is half as much glucose as CO<sub>2</sub>."
+     },
+     {
+      "value": 0.6,
+      "why": "Six CO<sub>2</sub> for each glucose is respiration. Fermentation gives two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-9",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many mg of ethanol formed in the dough?",
+   "stimulus": "fermentation-other-fuels-s2",
+   "why": {
+    "correct": "One ethanol forms with each CO<sub>2</sub>: 20 mmol × 46 = 920 mg. Most of it leaves in the oven."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      46
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 460,
+      "why": "Each glucose gives two ethanol, one for each pyruvate."
+     },
+     {
+      "value": 880,
+      "why": "That is the mass of the CO<sub>2</sub>. Ethanol has a mass of 46 mg for each mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-10",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of CO<sub>2</sub> to O<sub>2</sub> for the fatty acid?",
+   "stimulus": "fermentation-other-fuels-s3",
+   "why": {
+    "correct": "$\\frac{16}{23} = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        16
+       ]
+      },
+      "why": "That is upside down. CO<sub>2</sub> goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-11",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits the three readings?",
+   "stimulus": "fermentation-other-fuels-s3",
+   "options": [
+    "The goose burns mostly fat at first and mostly glucose by the end",
+    "The goose burns mostly glucose for the whole flight",
+    "The goose stops using oxygen in the last hours of the flight",
+    "The goose burns mostly glucose at first and mostly fat by the end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glycogen runs out early. Fat lasts for the long haul.",
+    "options": [
+     "A ratio near 1.0 means glucose, and that is the first reading.",
+     "Then the ratio would stay close to 1.0.",
+     "With no O<sub>2</sub> used there would be no ratio to report.",
+     "Right: the ratio falls from near 1.0 to near 0.70."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-12",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many acetyl CoA does one fatty acid with 16 carbons give?",
+   "stimulus": "fermentation-other-fuels-s3",
+   "why": {
+    "correct": "Each acetyl group has two carbons: $\\frac{16}{2} = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Each piece has two carbons, not one."
+     },
+     {
+      "value": 7,
+      "why": "Seven is the number of cuts. Seven cuts leave eight pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-13",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fat needs more O<sub>2</sub> for each CO<sub>2</sub> it releases than glucose does. What is the reason?",
+   "stimulus": "fermentation-other-fuels-s3",
+   "options": [
+    "Its carbons hold more hydrogen, so there are more electrons for O<sub>2</sub> to take",
+    "Its carbons hold more oxygen, so they need less from the air to form CO<sub>2</sub>",
+    "Its long chains do not dissolve in water, so extra O<sub>2</sub> is needed to melt them",
+    "Its breakdown skips the electron transport chain, so most of the O<sub>2</sub> goes to waste"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More C–H bonds, more electrons, more oxygen used, more ATP.",
+    "options": [
+     "Right: that is also why fat gives more ATP for each gram.",
+     "Fat has very little oxygen, and less from the air would mean less O<sub>2</sub>.",
+     "O<sub>2</sub> is used as an electron acceptor, not to dissolve fuel.",
+     "Most of its energy comes through that chain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-14",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A yeast strain cannot make the last enzyme of alcohol fermentation, the one that uses NADH. What happens when its flask loses all oxygen?",
+   "options": [
+    "It grows faster, because it no longer wastes sugar on ethanol",
+    "It makes lactate at once, as muscle cells do",
+    "Its glycolysis stops, because NAD<sup>+</sup> runs out",
+    "Its citric acid cycle speeds up to make the missing ATP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Making ethanol is not the goal. Getting NAD<sup>+</sup> back is.",
+    "options": [
+     "Without that step, NAD<sup>+</sup> is not returned.",
+     "Yeast does not have that enzyme in useful amounts.",
+     "Right: all of the carrier is stuck as NADH.",
+     "The cycle needs NAD<sup>+</sup> too, and it stops without O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-15",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these release CO<sub>2</sub>? Select all that apply.",
+   "options": [
+    "Glycolysis",
+    "Alcohol fermentation",
+    "Lactic acid fermentation",
+    "Pyruvate oxidation"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Compare the carbons before and after. A missing carbon is a CO<sub>2</sub>.",
+    "options": [
+     "Not this one. Its six carbons stay in two pyruvates.",
+     "Right: each pyruvate loses one carbon before it becomes ethanol.",
+     "Not this one. Lactate has three carbons, just like pyruvate.",
+     "Right: one CO<sub>2</sub> leaves as acetyl CoA forms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-16",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A microbe grows well in air. In a sealed jar without oxygen it still grows, but slowly. What kind of organism is it? Select all that apply.",
+   "options": [
+    "An obligate anaerobe",
+    "An organism that has to have oxygen",
+    "A facultative anaerobe",
+    "A plant that makes its own oxygen"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Slower growth without oxygen fits: two ATP for each glucose in place of about thirty. Baker's yeast is one example.",
+    "options": [
+     "Not this one. That kind does not use oxygen, and many are harmed by it.",
+     "Not this one. It could not grow in the sealed jar.",
+     "Right: it uses oxygen when there is some and gets by without it.",
+     "Not this one. The jar would then not stay without oxygen in the light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fermentation-other-fuels-17",
+   "unit": "cellular-respiration",
+   "topic": "fermentation-other-fuels",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two fermentations.",
+   "why": {
+    "correct": "The end products differ. The reason is the same."
+   },
+   "specific": {
+    "frame": "Yogurt bacteria turn pyruvate into ___. Brewer's yeast turns pyruvate into ___ and ___. In both, NADH becomes ___.",
+    "slots": {
+     "a": {
+      "label": "Yogurt bacteria",
+      "options": [
+       "lactate",
+       "acetyl CoA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acetyl CoA is made when there is oxygen to use."
+      }
+     },
+     "b": {
+      "label": "Yeast, first product",
+      "options": [
+       "ethanol",
+       "lactate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lactate is the product in muscle and in yogurt bacteria."
+      }
+     },
+     "c": {
+      "label": "Yeast, second product",
+      "options": [
+       "carbon dioxide",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No fermentation makes oxygen."
+      }
+     },
+     "d": {
+      "label": "NADH becomes",
+      "options": [
+       "NAD⁺",
+       "ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "NADH gives away electrons. It is not turned into ATP."
+      }
+     }
+    },
+    "model": "Yogurt bacteria turn pyruvate into lactate. Brewer's yeast turns pyruvate into ethanol and carbon dioxide. In both, NADH becomes NAD⁺."
+   }
+  }
+ ]
+}
