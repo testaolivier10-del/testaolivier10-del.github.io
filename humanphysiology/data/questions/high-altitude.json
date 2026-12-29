@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "high-altitude-s1": {
+   "kind": "quantitative",
+   "title": "The top of Everest",
+   "text": "In 1981 climbers of a research expedition took samples of their own alveolar gas on the summit at 8,848 m. Arterial values were worked out from these samples.",
+   "source": "J. B. West, American Medical Research Expedition to Everest (1981), summary table in \"Extreme altitude\", University of California San Diego",
+   "table": {
+    "caption": "Gases on the highest point on Earth",
+    "cols": [
+     "",
+     "Sea level",
+     "Summit"
+    ],
+    "rows": [
+     [
+      "Barometric pressure (mmHg)",
+      "760",
+      "253"
+     ],
+     [
+      "Alveolar P<sub>CO2</sub> (mmHg)",
+      "40",
+      "7.5"
+     ],
+     [
+      "Alveolar P<sub>O2</sub> (mmHg)",
+      "100",
+      "35"
+     ],
+     [
+      "Arterial P<sub>O2</sub> (mmHg)",
+      "95",
+      "28"
+     ],
+     [
+      "Arterial pH",
+      "7.40",
+      "above 7.7"
+     ]
+    ]
+   }
+  },
+  "high-altitude-s2": {
+   "kind": "quantitative",
+   "title": "Three weeks at 3,800 m",
+   "text": "An invented field worker flies from sea level to a station at 3,800 m, where barometric pressure is 475 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "The same person over three weeks (invented data for practice)",
+    "cols": [
+     "Day",
+     "Ventilation at rest (L/min)",
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "Bicarbonate (mmol/L)",
+     "Saturation (%)",
+     "Hemoglobin (g/dL)"
+    ],
+    "rows": [
+     [
+      "Sea level",
+      "6.0",
+      "40",
+      "24",
+      "97",
+      "14.6"
+     ],
+     [
+      "1",
+      "7.1",
+      "34",
+      "23",
+      "82",
+      "14.8"
+     ],
+     [
+      "5",
+      "8.3",
+      "29",
+      "20",
+      "86",
+      "16.1"
+     ],
+     [
+      "21",
+      "8.9",
+      "27",
+      "18",
+      "88",
+      "17.0"
+     ]
+    ]
+   }
+  },
+  "high-altitude-s3": {
+   "kind": "quantitative",
+   "title": "Four ways to run short of oxygen",
+   "text": "Arterial and mixed venous blood of four invented patients at rest.",
+   "invented": true,
+   "table": {
+    "caption": "Same problem, four causes (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Arterial P<sub>O2</sub> (mmHg)",
+     "Saturation (%)",
+     "Hemoglobin (g/dL)",
+     "Venous oxygen content (mL/dL)"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "44",
+      "79",
+      "15.0",
+      "11.0"
+     ],
+     [
+      "Bo",
+      "95",
+      "97",
+      "7.0",
+      "4.6"
+     ],
+     [
+      "Cy",
+      "94",
+      "97",
+      "15.0",
+      "8.5"
+     ],
+     [
+      "Di",
+      "96",
+      "97",
+      "15.0",
+      "18.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-high-altitude-1",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is there less oxygen in each breath on a high mountain?",
+   "options": [
+    "The air pressure is lower, while the share of oxygen stays at 21%",
+    "The air holds a smaller share of oxygen than at sea level",
+    "The cold air holds oxygen back from the lungs",
+    "The thin air holds more carbon dioxide, which takes the place of oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mixture is the same. The pressure is not.",
+    "options": [
+     "Right: oxygen pressure is 21% of a smaller total.",
+     "The share is 21% at any height a person can climb to.",
+     "Air is warmed on the way in. Cold does not take oxygen away.",
+     "Carbon dioxide is a trace gas at each height."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-2",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the P<sub>O2</sub> of inspired, moist air on the summit, in mmHg? Take 21% oxygen and 47 mmHg of water vapor.",
+   "stimulus": "high-altitude-s1",
+   "why": {
+    "correct": "0.21 × (253 − 47) = 43 mmHg. At sea level it is 150."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partial",
+     "args": [
+      0.21,
+      253,
+      47
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "partial",
+       "args": [
+        0.21,
+        253
+       ]
+      },
+      "why": "Take off the 47 mmHg of water vapor first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-3",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose a climber on the summit breathed no more than at sea level, so that alveolar P<sub>CO2</sub> stayed at 40 mmHg. What alveolar P<sub>O2</sub> does the alveolar gas equation give, in mmHg? Take 0.8 for the respiratory quotient. (The answer can be a number that is impossible in life.)",
+   "stimulus": "high-altitude-s1",
+   "why": {
+    "correct": "43.3 − 40/0.8 = −6.7 mmHg. A negative pressure cannot exist, so nobody could stay alive up there without breathing far more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alveolarO2",
+     "args": [
+      0.21,
+      253,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "alveolarO2",
+       "args": [
+        0.21,
+        253,
+        7.5
+       ]
+      },
+      "why": "That uses the measured value of 7.5. The question asks about 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-4",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How did the climbers keep an alveolar P<sub>O2</sub> of 35 mmHg?",
+   "stimulus": "high-altitude-s1",
+   "options": [
+    "They had made more red cells, which raise alveolar pressure",
+    "They used less oxygen than people at sea level do",
+    "They breathed so much that carbon dioxide fell to 7.5 mmHg",
+    "They held their breath to give oxygen time to cross"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each mmHg of carbon dioxide washed out makes room for about 1.25 mmHg of oxygen.",
+    "options": [
+     "Red cells raise the oxygen content of blood. They do not change alveolar gas.",
+     "Climbing takes a lot of oxygen.",
+     "Right: alveolar ventilation was about five times what the same carbon dioxide output needs at sea level. That leaves room for oxygen.",
+     "Holding the breath raises carbon dioxide and lowers oxygen."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-5",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With the very high pH, the hemoglobin curve on the summit lies far to the left. Is that a help or a harm?",
+   "stimulus": "high-altitude-s1",
+   "options": [
+    "A harm, because hemoglobin then holds on to its oxygen in the tissues",
+    "A help on balance, because loading in the lungs is the harder step there",
+    "Neither, because the curve is flat at these pressures",
+    "A help, because a left shift raises the arterial oxygen pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At moderate altitude a right shift helps a little. At extreme altitude loading comes first.",
+    "options": [
+     "Unloading is a bit harder, but there is much more on board to unload.",
+     "Right: at 28 mmHg blood is on the steep part. A left shift adds a lot of saturation.",
+     "It is flat above about 60 mmHg. Here it is steep.",
+     "It raises the content at a given pressure, not the pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-6",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the oxygen bound to hemoglobin on day 21, in mL per dL (1.34 mL for each gram). Then give the number.",
+   "stimulus": "high-altitude-s2",
+   "why": {
+    "correct": "1.34 × 17.0 × 0.88 = 20.0 mL/dL. At sea level it was 19.0, and on day 1 only 16.3."
+   },
+   "setup": {
+    "answer": "1.34 * 17.0 * 0.88",
+    "mistakes": [
+     {
+      "expr": "1.34 * 14.8 * 0.82",
+      "why": "That is day 1. Use the hemoglobin and saturation of day 21."
+     },
+     {
+      "expr": "1.34 * 17.0",
+      "why": "That is a full load. Only 88% of the sites are taken."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.34,
+       17,
+       0.88
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "hph-high-altitude-7",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the arterial pH on day 5? Use pH = 6.1 + log(bicarbonate / (0.03 × P<sub>CO2</sub>)).",
+   "stimulus": "high-altitude-s2",
+   "why": {
+    "correct": "0.03 × 29 = 0.87. 20/0.87 = 23.0, log 23.0 = 1.36, so pH = 7.46."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      20,
+      29
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        24,
+        29
+       ]
+      },
+      "why": "That uses the bicarbonate of sea level. The kidneys have lowered it to 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-8",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does ventilation go on rising from day 1 to day 5 although there is more oxygen in the blood by then?",
+   "stimulus": "high-altitude-s2",
+   "options": [
+    "The barometric pressure falls further during the week",
+    "The central chemoreceptors have learned to sense low oxygen",
+    "More red cells have to be loaded in the lungs, which takes more air",
+    "Bicarbonate leaves blood and brain fluid, so the brake lets go"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On day 1 low oxygen pushes and low carbon dioxide holds back. The kidneys and the brain remove the second.",
+    "options": [
+     "The station stays at the same height.",
+     "They answer to H<sup>+</sup> from carbon dioxide, at altitude too.",
+     "Air in the alveoli does not depend on the number of red cells.",
+     "Right: with less bicarbonate the low P<sub>CO2</sub> no longer makes the brain fluid too alkaline. The carotid bodies also become more sensitive."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-9",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hemoglobin rises 9% from day 1 to day 5. What explains most of this early rise?",
+   "stimulus": "high-altitude-s2",
+   "options": [
+    "Plasma volume shrinks, so the same red cells are packed closer",
+    "Erythropoietin brings out a wave of finished red cells within a day",
+    "Each red cell makes more hemoglobin once it is in the blood",
+    "The spleen makes new red cells in adults"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same numbers, two mechanisms: first less plasma, later more cells.",
+    "options": [
+     "Right: people pass more urine and lose water in dry air. New red cells take weeks to add up.",
+     "It rises within hours, but a new cell needs about a week to mature.",
+     "A mature red cell has no nucleus and makes no protein.",
+     "In adults red cells are made in the bone marrow."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-10",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Bo's arterial oxygen content, in mL/dL? Use 1.34 mL per gram and 0.003 mL/dL dissolved for each mmHg.",
+   "stimulus": "high-altitude-s3",
+   "why": {
+    "correct": "1.34 × 7.0 × 0.97 + 0.003 × 95 = 9.1 + 0.3 = 9.4 mL/dL, half of the usual value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "o2content",
+     "args": [
+      7,
+      0.97,
+      95
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "o2content",
+       "args": [
+        15,
+        0.97,
+        95
+       ]
+      },
+      "why": "That is with a normal hemoglobin of 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-11",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose cells most likely cannot use the oxygen they are given?",
+   "stimulus": "high-altitude-s3",
+   "options": [
+    "Ada",
+    "Bo",
+    "Cy",
+    "Di"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High venous oxygen with a tissue in trouble means that oxygen came and was not taken.",
+    "options": [
+     "Her arterial oxygen pressure is low. That is a problem of loading.",
+     "He has too little hemoglobin. The tissues take what they can get.",
+     "The arterial blood is fine, and venous blood is low. That fits a low blood flow.",
+     "Right: arterial blood is normal, and nearly all of the oxygen comes back. Cyanide does this by blocking the electron transport chain."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-12",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who would breathe much more because of the carotid bodies?",
+   "stimulus": "high-altitude-s3",
+   "options": [
+    "Ada",
+    "Bo",
+    "Di and Bo in equal measure",
+    "Cy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They measure pressure. Three of these four patients have a normal one.",
+    "options": [
+     "Right: they answer to a low arterial oxygen pressure.",
+     "The pressure is normal in anemia. The content is low, and the carotid bodies hardly notice.",
+     "Both have a normal arterial pressure.",
+     "The arterial pressure is normal, although flow is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-13",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person travels to 4,000 m and stays. Put these responses in the order in which they become important.",
+   "options": [
+    "Breathing and heart rate go up",
+    "The kidneys excrete more bicarbonate",
+    "The total number of red cells is clearly higher"
+   ],
+   "why": {
+    "correct": "Minutes, then one to several days, then weeks."
+   }
+  },
+  {
+   "id": "hph-high-altitude-14",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about high-altitude pulmonary edema fit its mechanism? Select all that apply.",
+   "options": [
+    "It starts with a failing left ventricle",
+    "Lung arteries narrow unevenly, and some capillaries get too much pressure",
+    "It is caused by drinking too much water during the climb",
+    "Extra oxygen lowers the pressure in the lung arteries"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It can come on in healthy young people after a fast climb.",
+    "options": [
+     "Not right: left atrial pressure is normal.",
+     "Right: hypoxic vasoconstriction is useful in one bad spot and harmful in the whole lung.",
+     "Not right: it is a matter of pressure in the lung vessels.",
+     "Right: it takes away the reason for the narrowing. Going down does the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-15",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many people whose ancestors lived on the Tibetan plateau for thousands of years have a hemoglobin level close to sea level values at 4,000 m. Which conclusion is sound? Select all that apply.",
+   "options": [
+    "They do poorly at altitude",
+    "They moved up a few days before the test",
+    "A strong rise in red cells is not the best answer over generations",
+    "Low oxygen has no effect on red cell production in humans"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Highland people of the Andes mostly have higher hemoglobin. Different populations have adapted in different ways.",
+    "options": [
+     "Not right: they do very well there, with fewer cases of long-term mountain sickness.",
+     "Not right: the finding is in people born and raised there.",
+     "Right: thick blood is hard to pump. Variants in genes of the oxygen sensing pathway, such as <i>EPAS1</i>, are common there.",
+     "Not right: in most newcomers it does."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-16",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug makes the kidneys lose bicarbonate. Why can it speed up the first days at altitude?",
+   "options": [
+    "It makes new red cells appear within hours",
+    "The blood gets more acid, which lets breathing rise sooner",
+    "It raises the barometric pressure in the alveoli",
+    "It narrows the arteries of the lung"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acetazolamide blocks carbonic anhydrase in the proximal tubule. This is an example of a mechanism, not advice.",
+    "options": [
+     "It does not act on the marrow.",
+     "Right: it does in a day what the kidneys would do in several.",
+     "No drug changes the pressure of the air.",
+     "That would raise the risk of fluid in the lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-17",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cabin of a plane is kept at 565 mmHg. What share of oxygen would the cabin air need to give the same inspired P<sub>O2</sub> as at sea level (150 mmHg)? Give a percentage.",
+   "why": {
+    "correct": "150/(565 − 47) = 0.29, or 29%. With the usual 21% it is 109 mmHg, as on a mountain of about 2,400 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      150,
+      {
+       "fn": "sub",
+       "args": [
+        565,
+        47
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        565
+       ]
+      },
+      "why": "Take off 47 mmHg of water vapor before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-high-altitude-18",
+   "unit": "integrative-physiology",
+   "topic": "high-altitude",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the enzymes that mark HIF for destruction. What would you expect in a person at sea level?",
+   "options": [
+    "Less erythropoietin, since oxygen is normal",
+    "More breathing within seconds, as at altitude",
+    "More erythropoietin, although oxygen is normal",
+    "A lower hemoglobin level after some weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The drug fools the gauge. The oxygen itself has not changed.",
+    "options": [
+     "The cell now acts as if oxygen were low.",
+     "That is a nerve reflex of the carotid bodies. Switching on genes takes hours.",
+     "Right: HIF builds up as it does in low oxygen. Such drugs are used to treat anemia in kidney disease.",
+     "With more erythropoietin the marrow makes more red cells."
+    ]
+   }
+  }
+ ]
+}
