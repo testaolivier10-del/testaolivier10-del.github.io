@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "learning-memory-emotion-s1": {
+   "kind": "quantitative",
+   "title": "A synapse that remembers",
+   "text": "Slices of hippocampus are kept alive in a dish. The size of an EPSP is measured (start = 100%). Then the input axons get a strong burst of pulses, and the EPSP is followed for 5 hours. In three groups a drug is present during the burst.",
+   "invented": true,
+   "table": {
+    "caption": "EPSP, percent of the start (invented data for practice)",
+    "cols": [
+     "Group",
+     "10 minutes after",
+     "1 hour after",
+     "5 hours after"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "185",
+      "160",
+      "158"
+     ],
+     [
+      "NMDA receptors blocked",
+      "108",
+      "101",
+      "100"
+     ],
+     [
+      "Ca<sup>2+</sup> trapped inside the receiving cell",
+      "112",
+      "102",
+      "100"
+     ],
+     [
+      "Making of new proteins blocked",
+      "183",
+      "155",
+      "104"
+     ]
+    ]
+   }
+  },
+  "learning-memory-emotion-s2": {
+   "kind": "quantitative",
+   "title": "Two kinds of memory",
+   "text": "Two people practice typing a hidden number pattern on four keys. Person A has no brain injury. Person B has lost most of the hippocampus on both sides. The time for one round is measured each day.",
+   "invented": true,
+   "table": {
+    "caption": "Learning a pattern (invented data for practice)",
+    "cols": [
+     "",
+     "Day 1 (s)",
+     "Day 4 (s)",
+     "Day 4: \"Have you done this before?\""
+    ],
+    "rows": [
+     [
+      "Person A",
+      "60",
+      "36",
+      "Yes, for three days"
+     ],
+     [
+      "Person B",
+      "65",
+      "39",
+      "No, never"
+     ]
+    ]
+   }
+  },
+  "learning-memory-emotion-s3": {
+   "kind": "quantitative",
+   "title": "Better than expected",
+   "text": "Dopamine neurons in the midbrain fire about 5 times per second at rest. The table shows their firing right after a light and right after a drop of juice. The numbers are a model of published findings in monkeys.",
+   "invented": true,
+   "table": {
+    "caption": "Firing of dopamine neurons (invented data for practice)",
+    "cols": [
+     "Situation",
+     "After the light (per second)",
+     "After the juice, or when it is due (per second)"
+    ],
+    "rows": [
+     [
+      "Juice comes without warning",
+      "no light",
+      "20"
+     ],
+     [
+      "Light, then juice: first day",
+      "5",
+      "19"
+     ],
+     [
+      "Light, then juice: after weeks",
+      "20",
+      "5"
+     ],
+     [
+      "Light, then no juice: after weeks",
+      "20",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-learning-memory-emotion-1",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the first row show?",
+   "stimulus": "learning-memory-emotion-s1",
+   "options": [
+    "A form of LTP",
+    "Long-term depression",
+    "Temporal summation",
+    "Habituation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same input now has a larger effect. The synapse has kept a trace of what happened.",
+    "options": [
+     "Right: a short burst leaves the synapse stronger for hours.",
+     "The EPSP is larger, not smaller.",
+     "That lasts for milliseconds, not for hours.",
+     "The response grows here."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-2",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain fits rows two and three?",
+   "stimulus": "learning-memory-emotion-s1",
+   "options": [
+    "Ca<sup>2+</sup> enters the sending cell and lowers release",
+    "Mg<sup>2+</sup> enters through NMDA receptors and strengthens it",
+    "Ca<sup>2+</sup> enters the receiving cell through NMDA receptors",
+    "Na<sup>+</sup> enters through AMPA receptors, and that is enough"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two different ways to break the same chain give the same result. That is strong evidence for the chain.",
+    "options": [
+     "The Ca<sup>2+</sup> was trapped in the receiving cell.",
+     "Mg<sup>2+</sup> blocks the pore. It does not pass through.",
+     "Right: block the door or catch the Ca<sup>2+</sup>, and LTP fails in both cases.",
+     "AMPA receptors work in both of these groups, and LTP still fails."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-3",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "learning-memory-emotion-s1",
+   "options": [
+    "LTP does not depend on proteins",
+    "LTP can start without new proteins but fades",
+    "New proteins are needed for the cell to sense glutamate",
+    "The drug blocks NMDA receptors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Quick changes use what is already there. Lasting ones need the cell to build.",
+    "options": [
+     "At 5 hours it clearly does.",
+     "Right: 155% after an hour, and almost nothing left after five.",
+     "The first hour is normal, so the receptors work.",
+     "Then the first hour would look like row two."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-4",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the extra strength at 10 minutes is still there after 5 hours with no drug?",
+   "stimulus": "learning-memory-emotion-s1",
+   "why": {
+    "correct": "The extra strength is 185 − 100 = 85 and then 158 − 100 = 58. 58/85 = 68%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          158,
+          100
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          185,
+          100
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        158,
+        185
+       ]
+      },
+      "why": "Take off the starting 100 from both values first. The question is about the extra part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-5",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the time of person B fall from day 1 to day 4?",
+   "stimulus": "learning-memory-emotion-s2",
+   "why": {
+    "correct": "(65 − 39)/65 = 26/65 = 40%. Person A improved by 40% as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        65,
+        39
+       ]
+      },
+      65
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the fall in seconds. Divide it by the starting time of 65 s."
+     },
+     {
+      "value": 60,
+      "why": "That is what is left of the time. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-6",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of memory is intact in person B?",
+   "stimulus": "learning-memory-emotion-s2",
+   "options": [
+    "Memory for events",
+    "Memory for new facts",
+    "Memory for words",
+    "Memory for skills"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Skills are procedural memory. They rely on the basal ganglia, cerebellum and motor cortex.",
+    "options": [
+     "Person B does not recall the practice.",
+     "This is not tested, and it usually fails after such damage.",
+     "The task has no words in it.",
+     "Right: the hands got faster just as they did in person A."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-7",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the strongest conclusion from these data?",
+   "stimulus": "learning-memory-emotion-s2",
+   "options": [
+    "The hippocampus stores both kinds of memory",
+    "Skills and events use different systems",
+    "Person B did not try hard on day 4",
+    "Practice restores the hippocampus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The famous patient H.M., studied from the 1950s on, showed the same split.",
+    "options": [
+     "The skill was stored without it.",
+     "Right: one can be lost while the other works normally.",
+     "The times show that the practice paid off.",
+     "Person B still could not recall the sessions."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-8",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After weeks of training, the juice itself no longer raises the firing. Why?",
+   "stimulus": "learning-memory-emotion-s3",
+   "options": [
+    "The monkey no longer likes the juice",
+    "The neurons have run out of dopamine",
+    "The juice is now fully expected",
+    "The juice arrives too late to matter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What counts is the difference between what comes and what was expected.",
+    "options": [
+     "The light that promises juice still makes the neurons fire.",
+     "They fire strongly just before, at the light.",
+     "Right: the neurons respond to surprise, and there is none left.",
+     "The timing is the same as on the first day."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-9",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the zero in the last row mean?",
+   "stimulus": "learning-memory-emotion-s3",
+   "options": [
+    "The outcome was worse than expected",
+    "The neurons were not recorded then",
+    "The result was as good as expected",
+    "The light had no effect on the neurons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Up for better, flat for as expected, down for worse. This is a teaching signal.",
+    "options": [
+     "Right: firing falls below its resting rate at the moment when the juice should have come.",
+     "A value of zero is a recording.",
+     "Then firing would stay at 5.",
+     "They fired 20 times per second at the light."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-10",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some addictive drugs raise dopamine directly each time they are taken. In terms of this table, what message do they send?",
+   "stimulus": "learning-memory-emotion-s3",
+   "options": [
+    "\"This was worse than expected\"",
+    "\"This was just what was expected\"",
+    "\"Stop paying attention to this\"",
+    "\"This was better than expected\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A natural reward stops teaching once it is expected. This signal does not. Addiction involves more than dopamine, but this is one part of it.",
+    "options": [
+     "That is a fall below the resting rate.",
+     "That is no change from the resting rate.",
+     "A dopamine rise makes the cues more important.",
+     "Right: so the brain goes on learning to seek the drug and its cues."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-11",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which structure is needed to form new memories of events?",
+   "options": [
+    "The cerebellum",
+    "The hippocampus",
+    "The thalamus",
+    "The medulla"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It lies deep in the temporal lobe, one on each side.",
+    "options": [
+     "It helps with skills and timing.",
+     "Right: damage on both sides leaves a person unable to form new ones.",
+     "It relays signals. Some of its parts do help memory.",
+     "It controls breathing and the heart."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-12",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steady, slow input gives a small, long rise in Ca<sup>2+</sup> in the receiving cell instead of a large, brief one. What usually follows?",
+   "options": [
+    "The synapse gains AMPA receptors",
+    "The synapse is not affected at all",
+    "The synapse loses AMPA receptors",
+    "The receiving cell dies at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same ion, same door, opposite result. The size and timing of the Ca<sup>2+</sup> signal decide.",
+    "options": [
+     "That follows a large, brief rise.",
+     "Ca<sup>2+</sup> acts here as well, through other enzymes.",
+     "Right: this is long-term depression, LTD.",
+     "A small rise in Ca<sup>2+</sup> is a normal signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-13",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One vesicle gives 0.20 mV before LTP and 0.35 mV after it. In each case an action potential releases 12 vesicles. By how many mV does the EPSP grow?",
+   "why": {
+    "correct": "12 × 0.20 = 2.4 mV and 12 × 0.35 = 4.2 mV. The EPSP grows by 1.8 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "sub",
+       "args": [
+        0.35,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "That is the change for one vesicle. Multiply by 12."
+     },
+     {
+      "value": 4.2,
+      "why": "That is the new size. Subtract the old one, 2.4 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-14",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sea slug pulls in its gill when touched. In a model of habituation, each touch gives 75% of the response to the one before. The first response is 8.0 mm. How large is the fifth, in mm?",
+   "why": {
+    "correct": "From the first to the fifth there are four steps: 8.0 × 0.75<sup>4</sup> = 8.0 × 0.316 = 2.5 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "pow",
+       "args": [
+        0.75,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        {
+         "fn": "pow",
+         "args": [
+          0.75,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "Four steps lead from the first touch to the fifth, not five."
+     },
+     {
+      "value": 0,
+      "why": "It shrinks by a fraction each time, not by a fixed 2 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-15",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has lost the amygdala on both sides, and nothing else. Which would you expect? Select all that apply.",
+   "options": [
+    "Weak fear responses to danger",
+    "No memory of what happened yesterday",
+    "Loss of vision",
+    "Trouble producing speech"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Such a person can describe a danger in words and still feel little fear of it.",
+    "options": [
+     "Right: the amygdala links what you sense to the body's alarm.",
+     "That needs the hippocampus.",
+     "That needs the occipital lobe.",
+     "That needs Broca's area."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-16",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An NMDA receptor lets in Ca<sup>2+</sup> when two things happen together. Which two? Select all that apply.",
+   "options": [
+    "GABA binds to the receptor",
+    "Glutamate binds to the receptor",
+    "The sending cell runs out of vesicles",
+    "The receiving cell is depolarized"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Both sides active at once: this makes the receptor a detector of \"together\".",
+    "options": [
+     "GABA has receptors of its own.",
+     "Right: this reports that the sending cell is active.",
+     "Then no signal would arrive.",
+     "Right: this clears the Mg<sup>2+</sup> plug and reports that the receiving cell is active."
+    ]
+   }
+  },
+  {
+   "id": "hph-learning-memory-emotion-17",
+   "unit": "synapses-brain",
+   "topic": "learning-memory-emotion",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the steps of LTP.",
+   "why": {
+    "correct": "The NMDA receptor detects. The AMPA receptors carry the change."
+   },
+   "specific": {
+    "frame": "Strong input depolarizes the receiving cell, so ___ leaves the NMDA receptor. ___ enters and switches on protein kinases. More ___ receptors are put into the membrane, so the next EPSP is larger.",
+    "slots": {
+     "a": {
+      "label": "Plug",
+      "options": [
+       "Mg²⁺",
+       "K⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "K⁺ passes through many channels. The plug of this one is Mg²⁺."
+      }
+     },
+     "b": {
+      "label": "Trigger",
+      "options": [
+       "Ca²⁺",
+       "Cl⁻"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cl⁻ would inhibit the cell."
+      }
+     },
+     "c": {
+      "label": "Receptor added",
+      "options": [
+       "AMPA",
+       "GABA-A"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More of these would weaken the response."
+      }
+     }
+    },
+    "model": "Strong input depolarizes the receiving cell, so Mg²⁺ leaves the NMDA receptor. Ca²⁺ enters and switches on protein kinases. More AMPA receptors are put into the membrane, so the next EPSP is larger."
+   }
+  }
+ ]
+}

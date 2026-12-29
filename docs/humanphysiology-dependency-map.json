@@ -4920,6 +4920,103 @@
    ]
   },
   {
+   "id": "synaptic-plasticity",
+   "term": "synaptic plasticity",
+   "aliases": [
+    "plasticity"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "long-term-potentiation",
+   "term": "long-term potentiation",
+   "aliases": [
+    "LTP",
+    "long-term depression",
+    "LTD"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "synaptic-plasticity",
+    "glutamate-receptors"
+   ]
+  },
+  {
+   "id": "hippocampus",
+   "term": "hippocampus",
+   "aliases": [
+    "hippocampal"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "cerebral-cortex"
+   ]
+  },
+  {
+   "id": "declarative-memory",
+   "term": "declarative memory",
+   "aliases": [
+    "explicit memory",
+    "procedural memory",
+    "implicit memory",
+    "working memory"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "hippocampus"
+   ]
+  },
+  {
+   "id": "memory-consolidation",
+   "term": "memory consolidation",
+   "aliases": [
+    "consolidation"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "declarative-memory"
+   ]
+  },
+  {
+   "id": "habituation-sensitization",
+   "term": "habituation and sensitization",
+   "aliases": [
+    "habituation",
+    "habituate"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "synaptic-plasticity"
+   ]
+  },
+  {
+   "id": "amygdala",
+   "term": "amygdala",
+   "aliases": [
+    "limbic system"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "cerebral-cortex"
+   ]
+  },
+  {
+   "id": "reward-pathway",
+   "term": "reward pathway",
+   "aliases": [
+    "reward system",
+    "reward prediction error",
+    "nucleus accumbens"
+   ],
+   "taughtIn": "learning-memory-emotion",
+   "dependsOn": [
+    "monoamine"
+   ]
+  },
+  {
    "id": "sensory-transduction",
    "term": "sensory transduction",
    "aliases": [],
@@ -5507,6 +5604,98 @@
    "taughtIn": "phototransduction-visual-pathways",
    "dependsOn": [
     "retinal-ganglion-cell"
+   ]
+  },
+  {
+   "id": "myofibril",
+   "term": "myofibril",
+   "aliases": [],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": []
+  },
+  {
+   "id": "sarcomere",
+   "term": "sarcomere",
+   "aliases": [
+    "Z disc",
+    "A band",
+    "I band",
+    "H zone",
+    "M line"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "myofibril"
+   ]
+  },
+  {
+   "id": "thick-filament",
+   "term": "thick filament",
+   "aliases": [
+    "myosin",
+    "myosin head"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "sarcomere"
+   ]
+  },
+  {
+   "id": "thin-filament",
+   "term": "thin filament",
+   "aliases": [
+    "actin"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "sarcomere"
+   ]
+  },
+  {
+   "id": "sliding-filament-model",
+   "term": "sliding filament model",
+   "aliases": [
+    "sliding filament",
+    "sliding filament theory"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "thick-filament",
+    "thin-filament"
+   ]
+  },
+  {
+   "id": "cross-bridge",
+   "term": "cross-bridge",
+   "aliases": [
+    "crossbridge",
+    "cross-bridge cycle",
+    "cross-bridge cycling"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "sliding-filament-model",
+    "atp-hydrolysis"
+   ]
+  },
+  {
+   "id": "power-stroke",
+   "term": "power stroke",
+   "aliases": [],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "cross-bridge"
+   ]
+  },
+  {
+   "id": "rigor",
+   "term": "rigor",
+   "aliases": [
+    "rigor mortis"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "cross-bridge"
    ]
   },
   {
@@ -6484,6 +6673,84 @@
    ]
   },
   {
+   "id": "arterial-baroreceptor",
+   "term": "baroreceptor",
+   "aliases": [
+    "baroreceptors"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "mean-arterial-pressure"
+   ]
+  },
+  {
+   "id": "carotid-sinus",
+   "term": "carotid sinus",
+   "aliases": [
+    "carotid sinuses"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "arterial-baroreceptor"
+   ]
+  },
+  {
+   "id": "cardiovascular-center",
+   "term": "cardiovascular center",
+   "aliases": [
+    "vasomotor center"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": []
+  },
+  {
+   "id": "baroreceptor-reflex",
+   "term": "baroreceptor reflex",
+   "aliases": [
+    "baroreflex"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "arterial-baroreceptor",
+    "cardiovascular-center",
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "baroreceptor-resetting",
+   "term": "baroreceptor resetting",
+   "aliases": [
+    "reset baroreceptors"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "baroreceptor-reflex"
+   ]
+  },
+  {
+   "id": "cardiopulmonary-receptors",
+   "term": "low-pressure receptors",
+   "aliases": [
+    "cardiopulmonary receptors",
+    "low-pressure baroreceptors"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "arterial-baroreceptor"
+   ]
+  },
+  {
+   "id": "orthostatic-hypotension",
+   "term": "orthostatic hypotension",
+   "aliases": [
+    "postural hypotension"
+   ],
+   "taughtIn": "baroreceptor-reflex",
+   "dependsOn": [
+    "baroreceptor-reflex"
+   ]
+  },
+  {
    "id": "conducting-zone",
    "term": "conducting zone",
    "aliases": [],
@@ -6642,6 +6909,96 @@
    "taughtIn": "lung-compliance-surfactant",
    "dependsOn": [
     "pulmonary-surfactant"
+   ]
+  },
+  {
+   "id": "tidal-volume",
+   "term": "tidal volume",
+   "aliases": [],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": []
+  },
+  {
+   "id": "residual-volume",
+   "term": "residual volume",
+   "aliases": [],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": []
+  },
+  {
+   "id": "vital-capacity",
+   "term": "vital capacity",
+   "aliases": [
+    "forced vital capacity",
+    "FVC"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "tidal-volume"
+   ]
+  },
+  {
+   "id": "functional-residual-capacity",
+   "term": "functional residual capacity",
+   "aliases": [
+    "FRC"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "residual-volume",
+    "elastic-recoil"
+   ]
+  },
+  {
+   "id": "total-lung-capacity",
+   "term": "total lung capacity",
+   "aliases": [
+    "TLC"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "vital-capacity",
+    "residual-volume"
+   ]
+  },
+  {
+   "id": "fev1",
+   "term": "FEV1",
+   "aliases": [
+    "forced expiratory volume in 1 second",
+    "FEV1/FVC"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "vital-capacity"
+   ]
+  },
+  {
+   "id": "obstructive-restrictive",
+   "term": "obstructive lung disease",
+   "aliases": [
+    "obstructive disease",
+    "restrictive disease",
+    "restrictive lung disease",
+    "obstructive pattern",
+    "restrictive pattern"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "fev1",
+    "total-lung-capacity"
+   ]
+  },
+  {
+   "id": "dynamic-airway-compression",
+   "term": "dynamic airway compression",
+   "aliases": [
+    "dynamic compression"
+   ],
+   "taughtIn": "spirometry-airway-resistance",
+   "dependsOn": [
+    "pleural-pressure",
+    "elastic-recoil"
    ]
   },
   {
