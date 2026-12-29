@@ -79,34 +79,38 @@
   },
   "gut-microbiota-immunity-s3": {
    "kind": "quantitative",
-   "title": "A trial with donor microbes",
-   "text": "People with repeated infection by <i>Clostridioides difficile</i> were given one of three treatments by lot. The table gives how many had no return of the illness after the first treatment.",
-   "source": "van Nood and colleagues, New England Journal of Medicine, 2013",
+   "title": "Capsules of donor microbes",
+   "text": "People whose infection by <i>Clostridioides difficile</i> had come back twice were given, by lot, one of three treatments after the same short course of an antibiotic. The lab also counted how many kinds of bacteria were found in the stool four weeks later.",
    "table": {
-    "caption": "Results of the trial",
+    "caption": "Eight weeks after the treatment (invented data for practice)",
     "cols": [
      "Treatment",
      "People",
-     "Cured without a relapse"
+     "No return of the illness in 8 weeks",
+     "Kinds of bacteria at week 4"
     ],
     "rows": [
      [
-      "donor microbes (after a short course of vancomycin and a bowel wash)",
-      "16",
-      "13"
+      "capsules of donor microbes",
+      "45",
+      "38",
+      "92"
      ],
      [
-      "vancomycin, an antibiotic",
-      "13",
-      "4"
+      "capsules without microbes",
+      "44",
+      "18",
+      "41"
      ],
      [
-      "vancomycin and a bowel wash",
-      "13",
-      "3"
+      "a longer course of the same antibiotic",
+      "43",
+      "17",
+      "35"
      ]
     ]
-   }
+   },
+   "invented": true
   }
  },
  "items": [
@@ -321,17 +325,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percentage was cured by the first treatment with donor microbes?",
+   "q": "What percentage of the people given donor microbes had no return of the illness?",
    "stimulus": "gut-microbiota-immunity-s3",
    "why": {
-    "correct": "$\\frac{13}{16} = 0.81$, so 81%."
+    "correct": "$\\frac{38}{45} = 0.844$, so about 84%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      13,
-      16
+      38,
+      45
      ]
     },
     "prob": false,
@@ -343,18 +347,18 @@
       "from": {
        "fn": "pct",
        "args": [
-        3,
-        16
+        7,
+        45
        ]
       },
-      "why": "That is the share with a relapse."
+      "why": "That is the share whose illness came back."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        13,
-        42
+        38,
+        132
        ]
       },
       "why": "You divided by all people in the trial."
@@ -370,7 +374,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Why does an antibiotic that kills <i>C. difficile</i> cure so few of these people for good?",
+   "q": "Why does a longer course of the antibiotic help so few of these people for good?",
    "stimulus": "gut-microbiota-immunity-s3",
    "options": [
     "It turns friendly bacteria into <i>C. difficile</i>",
@@ -397,22 +401,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the third group there for?",
+   "q": "What are the capsules without microbes there for?",
    "stimulus": "gut-microbiota-immunity-s3",
    "options": [
     "To check that donor microbes are alive",
-    "To check that the bowel wash alone is not the cure",
-    "To check that vancomycin alone is not harmful",
-    "To check whether the illness goes away by itself in some people"
+    "To check that the capsule and the antibiotic course before it are not the cure",
+    "To check that the antibiotic alone is not harmful",
+    "To check whether the illness goes away by itself in everyone"
    ],
    "correct": 1,
    "why": {
-    "correct": "The first group got two things. This group gets one of them.",
+    "correct": "The first group got two things: a capsule, and microbes inside it. This group gets the capsule alone.",
     "options": [
      "That needs a laboratory test, not a group of patients.",
-     "Right: with a wash and no donor microbes, 3 of 13 were cured.",
-     "The second group would serve for that.",
-     "For that a group without treatment would be needed."
+     "Right: with an empty capsule, 18 of 44 stayed well, so most of the benefit comes from the microbes.",
+     "The third group serves for that.",
+     "For that a group with no treatment at all would be needed."
     ]
    }
   },
@@ -428,18 +432,18 @@
    "stimulus": "gut-microbiota-immunity-s3",
    "options": [
     "Donor microbes would cure other gut illnesses too",
-    "A bowel wash adds little to vancomycin here",
+    "More kinds of bacteria came back with the donor capsules",
     "The groups were small",
-    "Donor microbes did better than vancomycin in this illness"
+    "Donor microbes did better than a longer antibiotic course in this illness"
    ],
    "correct": 0,
    "why": {
     "correct": "For inflammatory bowel disease, results have been mixed.",
     "options": [
      "Right, this goes too far: the trial tested one illness.",
-     "3 of 13 and 4 of 13 are close.",
-     "They had 13 to 16 people. The difference was still large enough to stop the trial early.",
-     "The trial shows this: 81% against 31%."
+     "The last column shows it: 92 kinds against 41 and 35.",
+     "Each group had fewer than 50 people.",
+     "The trial shows this: 84% against 40%."
     ]
    }
   },
@@ -571,34 +575,44 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By a 2016 estimate, a person of 70 kg has about 38 trillion bacteria and 30 trillion human cells. How many bacteria are there for each human cell?",
+   "q": "In a mouse gut wall with 600,000 helper T cells, Th17 cells rise from 1% of them to 12% after one kind of bacterium arrives. How many more Th17 cells is that?",
    "why": {
-    "correct": "$\\frac{38}{30} = 1.27$, so roughly 1.3 to 1."
+    "correct": "$0.12 \\times 600{,}000 = 72{,}000$ and $0.01 \\times 600{,}000 = 6{,}000$. The difference is 66,000 cells."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
-      38,
-      30
+      {
+       "fn": "cellCount",
+       "args": [
+        600000,
+        [
+         12
+        ]
+       ]
+      },
+      {
+       "fn": "cellCount",
+       "args": [
+        600000,
+        [
+         1
+        ]
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.04,
+    "tol": 200,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        30,
-        38
-       ]
-      },
-      "why": "You turned the ratio around."
+      "value": 72000,
+      "why": "That is the number after the bacterium arrives. The question asks how many more."
      },
      {
-      "value": 10,
-      "why": "That is the old textbook ratio. The 2016 estimate is far lower."
+      "value": 11,
+      "why": "That is the rise in percentage points. The question asks for cells."
      }
     ]
    }
