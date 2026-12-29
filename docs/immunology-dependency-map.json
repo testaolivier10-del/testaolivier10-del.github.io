@@ -5304,6 +5304,65 @@
    "dependsOn": []
   },
   {
+   "id": "negative-selection",
+   "term": "negative selection",
+   "aliases": [
+    "negatively selected"
+   ],
+   "taughtIn": "negative-selection-aire",
+   "dependsOn": [
+    "positive-selection",
+    "clonal-deletion"
+   ]
+  },
+  {
+   "id": "affinity-model",
+   "term": "affinity model of selection",
+   "aliases": [
+    "affinity model"
+   ],
+   "taughtIn": "negative-selection-aire",
+   "dependsOn": [
+    "negative-selection"
+   ]
+  },
+  {
+   "id": "tissue-restricted-antigen",
+   "term": "tissue-restricted antigen",
+   "aliases": [
+    "tissue-restricted antigens",
+    "tissue-restricted",
+    "tissue-specific antigen"
+   ],
+   "taughtIn": "negative-selection-aire",
+   "dependsOn": [
+    "thymic-epithelial-cell"
+   ]
+  },
+  {
+   "id": "aire",
+   "term": "AIRE",
+   "aliases": [
+    "autoimmune regulator"
+   ],
+   "taughtIn": "negative-selection-aire",
+   "dependsOn": [
+    "tissue-restricted-antigen"
+   ]
+  },
+  {
+   "id": "aps-1",
+   "term": "APS-1",
+   "aliases": [
+    "APECED",
+    "autoimmune polyendocrine syndrome type 1"
+   ],
+   "taughtIn": "negative-selection-aire",
+   "dependsOn": [
+    "aire"
+   ]
+  },
+  {
    "id": "th1-cell",
    "term": "Th1 cell",
    "aliases": [
@@ -5630,6 +5689,153 @@
    "taughtIn": "cytotoxic-t-cells",
    "dependsOn": [
     "perforin"
+   ]
+  },
+  {
+   "id": "missing-self",
+   "term": "missing self",
+   "aliases": [
+    "missing-self"
+   ],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "natural-killer-cell",
+    "mhc-class-i"
+   ]
+  },
+  {
+   "id": "killer-cell-immunoglobulin-like-receptor",
+   "term": "killer cell immunoglobulin-like receptor",
+   "aliases": [
+    "KIR",
+    "KIRs",
+    "killer-cell immunoglobulin-like receptor"
+   ],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "missing-self"
+   ]
+  },
+  {
+   "id": "nkg2a",
+   "term": "NKG2A",
+   "aliases": [
+    "CD94/NKG2A",
+    "CD94-NKG2A"
+   ],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "missing-self"
+   ]
+  },
+  {
+   "id": "hla-e",
+   "term": "HLA-E",
+   "aliases": [],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "nkg2a"
+   ]
+  },
+  {
+   "id": "nkg2d",
+   "term": "NKG2D",
+   "aliases": [],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "natural-killer-cell"
+   ]
+  },
+  {
+   "id": "stress-ligand",
+   "term": "stress ligand",
+   "aliases": [
+    "stress-induced ligand",
+    "MICA",
+    "MICB",
+    "ULBP",
+    "induced self"
+   ],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "nkg2d"
+   ]
+  },
+  {
+   "id": "nk-cell-education",
+   "term": "NK cell education",
+   "aliases": [
+    "NK cell licensing",
+    "NK education"
+   ],
+   "taughtIn": "natural-killer-missing-self",
+   "dependsOn": [
+    "killer-cell-immunoglobulin-like-receptor"
+   ]
+  },
+  {
+   "id": "ig-alpha-beta",
+   "term": "Igα/Igβ",
+   "aliases": [
+    "Igα",
+    "Igβ",
+    "CD79"
+   ],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "b-cell-receptor"
+   ]
+  },
+  {
+   "id": "receptor-cross-linking",
+   "term": "receptor cross-linking",
+   "aliases": [
+    "cross-linked receptors",
+    "cross-links receptors"
+   ],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "b-cell-receptor"
+   ]
+  },
+  {
+   "id": "lyn-kinase",
+   "term": "Lyn",
+   "aliases": [],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "ig-alpha-beta"
+   ]
+  },
+  {
+   "id": "syk-kinase",
+   "term": "Syk",
+   "aliases": [],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "lyn-kinase"
+   ]
+  },
+  {
+   "id": "b-cell-coreceptor-complex",
+   "term": "B cell coreceptor complex",
+   "aliases": [
+    "CD19"
+   ],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "complement-receptor",
+    "b-cell-receptor"
+   ]
+  },
+  {
+   "id": "b-cell-antigen-uptake",
+   "term": "antigen uptake through the B cell receptor",
+   "aliases": [],
+   "taughtIn": "b-cell-receptor-signaling",
+   "dependsOn": [
+    "b-cell-receptor",
+    "antigen-presentation"
    ]
   }
  ],

@@ -1,0 +1,72 @@
+{
+ "topic": "natural-killer-missing-self",
+ "hook": "A virus finds a clever way to hide from cytotoxic T cells: it keeps MHC class I off the surface. No peptides, no T cells. But the infected cell now looks odd in a new way. Something that nearly all healthy cells show is gone, and one kind of cell notices.",
+ "prereq": [
+  {
+   "q": "What do CD8 T cells need to see on a target?",
+   "options": [
+    "A peptide on MHC class I",
+    "A peptide on MHC class II",
+    "Free virus nearby"
+   ],
+   "correct": 0,
+   "why": "No class I means no recognition by CD8 T cells.",
+   "review": "cytotoxic-t-cells"
+  },
+  {
+   "q": "What happens to class I if TAP is missing?",
+   "options": [
+    "Little of it reaches the surface",
+    "It moves to the nucleus",
+    "It shows more peptides"
+   ],
+   "correct": 0,
+   "why": "Class I without a peptide mostly stays in the ER.",
+   "review": "class-i-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "natural-killer-missing-self-balance",
+  "caption": "The same NK cell meets three cells and weighs what it finds."
+ },
+ "chain": [
+  {
+   "cause": "A healthy cell shows class I",
+   "effect": "inhibitory receptors hold the NK cell back"
+  },
+  {
+   "cause": "A virus or a mutation removes class I",
+   "effect": "the brake signal is gone"
+  },
+  {
+   "cause": "Stress puts MICA and similar proteins on the surface",
+   "effect": "NKG2D gives an activating signal"
+  },
+  {
+   "cause": "Activating signals outweigh inhibitory ones",
+   "effect": "the NK cell releases perforin and granzymes"
+  }
+ ],
+ "ideas": [
+  "NK cells add up signals from many fixed receptors.",
+  "Brakes: KIR for HLA-A, -B and -C, and NKG2A for HLA-E.",
+  "Gas pedals: NKG2D for stress ligands, and CD16 for antibody.",
+  "Missing self helps a kill. An activating signal is still needed.",
+  "A virus that hides from T cells risks showing itself to NK cells."
+ ],
+ "misconception": {
+  "wrong": "NK cells kill whatever lacks MHC class I.",
+  "right": "They need activating signals too. Red blood cells have hardly any class I and are spared."
+ },
+ "check": [
+  "imm-natural-killer-missing-self-1",
+  "imm-natural-killer-missing-self-2",
+  "imm-natural-killer-missing-self-3",
+  "imm-natural-killer-missing-self-5",
+  "imm-natural-killer-missing-self-8",
+  "imm-natural-killer-missing-self-10",
+  "imm-natural-killer-missing-self-12",
+  "imm-natural-killer-missing-self-15"
+ ],
+ "summary": "Each NK cell carries a mixture of fixed inhibitory and activating receptors. KIR and NKG2A read class I and hold the cell back. NKG2D reads stress ligands, and CD16 reads antibody. If class I is lost, or activating signals are strong, the balance tips and the target is killed with perforin and granzymes. So NK cells cover a gap that CD8 T cells leave."
+}
