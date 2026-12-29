@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "sexual-life-cycles-variation-s1": {
+   "kind": "quantitative",
+   "title": "Four beetles and their gametes",
+   "text": "Four species of beetle have different numbers of chromosomes. In this set, ignore crossing over.",
+   "invented": true,
+   "table": {
+    "caption": "Chromosome numbers (invented data for practice)",
+    "cols": [
+     "Species",
+     "Haploid number (<i>n</i>)"
+    ],
+    "rows": [
+     [
+      "Bark beetle",
+      "3"
+     ],
+     [
+      "Leaf beetle",
+      "5"
+     ],
+     [
+      "Water beetle",
+      "9"
+     ],
+     [
+      "Ground beetle",
+      "10"
+     ]
+    ]
+   }
+  },
+  "sexual-life-cycles-variation-s2": {
+   "kind": "quantitative",
+   "title": "Three bodies, three plans",
+   "text": "Biologists counted chromosomes at different points in the lives of three organisms.",
+   "invented": true,
+   "table": {
+    "caption": "Chromosomes per cell (invented data for practice)",
+    "cols": [
+     "Organism",
+     "Large body",
+     "Cells made by meiosis",
+     "Zygote"
+    ],
+    "rows": [
+     [
+      "A sea star",
+      "44",
+      "22",
+      "44"
+     ],
+     [
+      "A mold",
+      "7",
+      "7",
+      "14"
+     ],
+     [
+      "A fern",
+      "60 (the leafy plant)",
+      "30",
+      "60"
+     ]
+    ]
+   }
+  },
+  "sexual-life-cycles-variation-s3": {
+   "kind": "quantitative",
+   "title": "Water fleas and a parasite",
+   "text": "Water fleas can reproduce without sex, by eggs that grow with no sperm, or with sex. A lab filled one tank with asexual offspring of a single mother and another with offspring of many mating pairs. Samples of each group then met one of two strains of a parasite.",
+   "invented": true,
+   "table": {
+    "caption": "Share alive after three weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "No parasite",
+     "Parasite strain 1",
+     "Parasite strain 2"
+    ],
+    "rows": [
+     [
+      "Asexual offspring of one mother",
+      "95%",
+      "90%",
+      "5%"
+     ],
+     [
+      "Sexual offspring",
+      "94%",
+      "62%",
+      "58%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sexual-life-cycles-variation-1",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does fertilization do to the number of chromosome sets?",
+   "options": [
+    "It brings the number from one set to two",
+    "It takes the number from two sets down to one set",
+    "It keeps two sets in both of the cells that join",
+    "It takes the number from two sets up to four sets"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Meiosis halves and fertilization doubles, so the number stays the same over the generations.",
+    "options": [
+     "Right: two haploid gametes make one diploid zygote.",
+     "Meiosis does that.",
+     "The cells that join are haploid. They have one set each.",
+     "That would happen if the gametes were diploid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-2",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different sets of chromosomes can the gametes of one leaf beetle have?",
+   "stimulus": "sexual-life-cycles-variation-s1",
+   "why": {
+    "correct": "Each of the 5 pairs can go either way: $2^5 = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is 2 × 5, the diploid number. The choices multiply, so use 2 to the power 5."
+     },
+     {
+      "value": 25,
+      "why": "That is 5 × 5. There are 2 choices for each of 5 pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-3",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One male and one female bark beetle mate. How many different zygotes are possible?",
+   "stimulus": "sexual-life-cycles-variation-s1",
+   "why": {
+    "correct": "Each parent can make $2^3 = 8$ kinds of gametes, and any sperm can meet any egg: $8 \\times 8 = 64$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        3
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number for one parent. Multiply by the number for the other parent."
+     },
+     {
+      "value": 16,
+      "why": "You added 8 and 8. Each of 8 eggs could meet any of 8 kinds of sperm, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-4",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as many kinds of gametes can a ground beetle make as a water beetle?",
+   "stimulus": "sexual-life-cycles-variation-s1",
+   "why": {
+    "correct": "$\\frac{2^{10}}{2^9} = 2$. One extra pair doubles the number of mixes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        10
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        9
+       ]
+      },
+      "why": "You compared the numbers of pairs. Compare 2 to the power 10 with 2 to the power 9."
+     },
+     {
+      "value": 512,
+      "why": "That is the number for the water beetle, not the comparison."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-5",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After many generations of mating close relatives, a line of water beetles has two identical homologs in every pair. How many kinds of gametes can one of these beetles make?",
+   "stimulus": "sexual-life-cycles-variation-s1",
+   "options": [
+    "Still 512, since it has 9 pairs of homologs",
+    "Exactly 9, since each pair makes one kind",
+    "Just 1, since swapping identical homologs changes nothing",
+    "Zero, since identical homologs do not pair"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Meiosis shuffles differences that are already there. It does not make new alleles.",
+    "options": [
+     "Nine pairs can face 512 ways, but here every way gives the same alleles.",
+     "The pairs go into a gamete together, one member of each.",
+     "Right: shuffling makes variety only when the homologs carry different alleles.",
+     "Matching homologs pair well. That is what they normally do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-6",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the mold, what must the zygote do before the next large body can form?",
+   "stimulus": "sexual-life-cycles-variation-s2",
+   "options": [
+    "Divide by mitosis, so that the body has 14",
+    "Divide by meiosis, so that the number falls to 7",
+    "Join another zygote, so that the number rises",
+    "Lose 7 chromosomes in one go during mitosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In many fungi the zygote goes straight into meiosis.",
+    "options": [
+     "The table shows 7 chromosomes in the body cells.",
+     "Right: the body is haploid, so the zygote is the only diploid cell.",
+     "Then the number would be 28.",
+     "Mitosis keeps the number the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-7",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mold’s body makes gametes too. By which process, and why?",
+   "stimulus": "sexual-life-cycles-variation-s2",
+   "options": [
+    "Meiosis, because gametes are the products of meiosis",
+    "Meiosis, because the gametes have to have 7 chromosomes",
+    "Fertilization, because two bodies have to join",
+    "Mitosis, because the body cells are already haploid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask first how many sets the starting cell has.",
+    "options": [
+     "That is so in animals. A haploid body has no pairs of homologs to separate.",
+     "They do have 7, and so do the body cells already. Nothing is left to halve.",
+     "Fertilization uses gametes. It does not make them.",
+     "Right: a haploid cell makes haploid gametes by an ordinary division."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-8",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the fern, a cell made by meiosis lands on wet soil and grows by mitosis into a tiny green plant. How many chromosomes are in each cell of this tiny plant?",
+   "stimulus": "sexual-life-cycles-variation-s2",
+   "why": {
+    "correct": "The starting cell has 30 chromosomes, and mitosis keeps the number: 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the leafy fern. The tiny plant grew from a haploid cell."
+     },
+     {
+      "value": 15,
+      "why": "Mitosis does not halve the number again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-9",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature sets the fern apart from both the sea star and the mold?",
+   "stimulus": "sexual-life-cycles-variation-s2",
+   "options": [
+    "It has a haploid body as well as a diploid one",
+    "It has a zygote with twice as many chromosomes as a gamete",
+    "It uses meiosis at one point in its life and mitosis at others",
+    "It has a large body whose cells have two sets of chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Animals are many-celled when diploid, this mold when haploid, and plants in both stages.",
+    "options": [
+     "Right: the leafy plant is diploid and the tiny plant is haploid.",
+     "That is true of every organism in the table.",
+     "So do the sea star and the mold.",
+     "The sea star has that as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-10",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 400 asexual offspring that met strain 2, how many were alive after three weeks?",
+   "stimulus": "sexual-life-cycles-variation-s3",
+   "why": {
+    "correct": "$400 \\times 0.05 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 380,
+      "why": "That is the number that died."
+     },
+     {
+      "value": 5,
+      "why": "That is the percent. Take 5% of 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-11",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the asexual group do very well with one strain and very badly with the other?",
+   "stimulus": "sexual-life-cycles-variation-s3",
+   "options": [
+    "Asexual animals are weaker than sexual animals",
+    "Its members carry nearly the same alleles",
+    "Its members changed their alleles after they met strain 1",
+    "Strain 2 was the more harmful strain for both of the groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Little variation means that the whole group wins or loses together.",
+    "options": [
+     "Without a parasite, 95% survived, as many as in the other group.",
+     "Right: what one can resist they all can, and what kills one kills nearly all.",
+     "Each strain was given to a separate sample.",
+     "The sexual group did about equally well with both strains."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-12",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes beyond these data?",
+   "stimulus": "sexual-life-cycles-variation-s3",
+   "options": [
+    "The sexual group varied more in how it met the parasite",
+    "Asexual offspring can do better when conditions suit them",
+    "Sexual offspring will do better than asexual ones in any pond",
+    "With no parasite, the two groups survived about equally well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sex does not make each child better. It makes the children different, which helps when conditions change.",
+    "options": [
+     "It is a fair reading: some animals died and others lived with each strain.",
+     "They did: 90% against 62% with strain 1.",
+     "Right, this goes too far: with strain 1 they did worse, and ponds were not tested.",
+     "The table shows 95% and 94%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-13",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fruit-eating fly has 2<i>n</i> = 14 in both sexes. Ignore crossing over. Write the setup for the number of different zygotes one pair could make. Then give the number.",
+   "why": {
+    "correct": "There are 7 pairs, so $2^7 = 128$ kinds of gametes from each parent, and $128 \\times 128 = 16{,}384$ zygotes."
+   },
+   "setup": {
+    "answer": "2^7 * 2^7",
+    "mistakes": [
+     {
+      "expr": "2^7 + 2^7",
+      "why": "Any egg can meet any sperm, so multiply the two numbers. Do not add them."
+     },
+     {
+      "expr": "2^14 * 2^14",
+      "why": "Use the number of pairs, 7, not the number of chromosomes, 14."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         7
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-14",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each source of variation with its moment.",
+   "why": {
+    "correct": "Two shuffles happen inside a parent’s cell. The third happens between two parents."
+   },
+   "specific": {
+    "frame": "Pieces are swapped between homologs in ___. Tetrads face either way in ___. Any sperm can meet any egg in ___.",
+    "slots": {
+     "a": {
+      "label": "Crossing over",
+      "options": [
+       "prophase I",
+       "metaphase II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then the homologs are in different cells."
+      }
+     },
+     "b": {
+      "label": "Independent assortment",
+      "options": [
+       "metaphase I",
+       "prophase II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pairs line up on the plate in the first division."
+      }
+     },
+     "c": {
+      "label": "Last shuffle",
+      "options": [
+       "fertilization",
+       "cytokinesis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cytokinesis splits a cell. It does not join gametes."
+      }
+     }
+    },
+    "model": "Pieces are swapped between homologs in prophase I. Tetrads face either way in metaphase I. Any sperm can meet any egg in fertilization."
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-15",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these make sexual offspring of the same parents differ from one another? Select all that apply.",
+   "options": [
+    "Homologs line up either way round in metaphase I",
+    "Sister chromatids are copied in S phase",
+    "Chromatids of homologs exchange pieces",
+    "The zygote divides by mitosis as it grows"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Differences come from shuffling, not from copying.",
+    "options": [
+     "Right: this mixes maternal and paternal chromosomes in the gametes.",
+     "Not right: copying makes matching chromatids.",
+     "Right: this puts alleles from two grandparents on one chromosome.",
+     "Not right: mitosis gives every cell of one child the same alleles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-16",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell with 2<i>n</i> = 2 has alleles <i>D</i> and <i>E</i> on one homolog and <i>d</i> and <i>e</i> on the other. One crossover falls between the two genes. Which statement about the four gametes is right? Select all that apply.",
+   "options": [
+    "Each of the four carries a new mix of alleles",
+    "Two carry <i>D</i> with <i>d</i>",
+    "One carries three chromosomes",
+    "Two carry a new mix: <i>De</i> and <i>dE</i>"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "One crossover gives two recombinant chromosomes and two that match the originals.",
+    "options": [
+     "Not right: one crossover joins two of the four chromatids. The other two are unchanged.",
+     "Not right: these are alleles of one gene, so a gamete gets one of them.",
+     "Not right: exchange does not change the number of chromosomes.",
+     "Right: the two chromatids that swapped pieces are recombinant."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-life-cycles-variation-17",
+   "unit": "meiosis-mendel",
+   "topic": "sexual-life-cycles-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strawberry plant sends out a runner, and a new plant grows at its tip. A seed from the same plant also grows into a new plant. How do the two young plants compare with the parent?",
+   "options": [
+    "The runner plant has the same alleles, and the seed plant has a new mix",
+    "The runner plant has a new mix, and the seed plant has the same alleles",
+    "Both have the same alleles, because they came from the same parent plant",
+    "Both have a new mix of alleles, because each of them is a new plant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how the first cells were made: by mitosis, or by meiosis and fertilization.",
+    "options": [
+     "Right: the runner grew by mitosis. The seed came from meiosis and fertilization.",
+     "It is the other way round. A runner is a piece of the parent.",
+     "A seed starts from an egg and a sperm, and each of those is one of many possible mixes.",
+     "Growing by mitosis passes on the same alleles, even in a new plant."
+    ]
+   }
+  }
+ ]
+}
