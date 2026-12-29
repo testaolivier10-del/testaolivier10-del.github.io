@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "biodiversity-threats-s1": {
+   "kind": "visual",
+   "title": "A road and its edges",
+   "text": "A road is to be built through a square forest. Along each edge, a zone 0.2 km wide becomes lighter and drier. A forest thrush breeds just in the interior. Ignore the width of the road.",
+   "invented": true,
+   "figure": "biodiversity-threats-road"
+  },
+  "biodiversity-threats-s2": {
+   "kind": "quantitative",
+   "title": "A pretty water plant",
+   "text": "A floating plant from another continent is thrown out of an aquarium into a lake. Its mats shade the water. Students visit the lake every four years.",
+   "invented": true,
+   "table": {
+    "caption": "A lake and its new plant (invented data for practice)",
+    "cols": [
+     "Year",
+     "Lake covered by the plant (%)",
+     "Native water plant species",
+     "Oxygen in the water below (mg/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "14",
+      "8.4"
+     ],
+     [
+      "5",
+      "6",
+      "14",
+      "8.1"
+     ],
+     [
+      "9",
+      "45",
+      "9",
+      "4.0"
+     ],
+     [
+      "13",
+      "80",
+      "4",
+      "1.1"
+     ]
+    ]
+   }
+  },
+  "biodiversity-threats-s3": {
+   "kind": "quantitative",
+   "title": "Vultures and dead cattle",
+   "text": "In a farming region, dead cattle are left in the open. Vultures used to eat them. Most vultures died after eating cattle that had been given a painkiller that poisons birds. Two districts are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Two districts (invented data for practice)",
+    "cols": [
+     "",
+     "Vultures present",
+     "Vultures gone"
+    ],
+    "rows": [
+     [
+      "Days until a carcass is eaten",
+      "4",
+      "13"
+     ],
+     [
+      "Stray dogs at a carcass",
+      "2",
+      "11"
+     ],
+     [
+      "Dog bites per 10,000 people in a year",
+      "15",
+      "48"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-biodiversity-threats-1",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the interior before the road is built, in km²?",
+   "stimulus": "biodiversity-threats-s1",
+   "why": {
+    "correct": "The edge takes 0.2 km on each side: $2 - 0.4 = 1.6$ km. $1.6 \\times 1.6 = 2.56$ km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.6,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "km^2",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8,
+        1.8
+       ]
+      },
+      "why": "You took off the edge on one side. There is one on each side."
+     },
+     {
+      "value": 4,
+      "why": "That is the whole forest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-2",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what percent does the road shrink the interior?",
+   "stimulus": "biodiversity-threats-s1",
+   "why": {
+    "correct": "After: each strip has $0.6 \\times 1.6 = 0.96$ km², together 1.92 km². Loss: $\\frac{2.56 - 1.92}{2.56} = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.56,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            0.6,
+            1.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      2.56
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the part that is left."
+     },
+     {
+      "value": 62.5,
+      "why": "You counted one strip. There are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-3",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The road itself takes less than 1% of the forest. Why does the thrush lose so much more?",
+   "stimulus": "biodiversity-threats-s1",
+   "options": [
+    "It cannot breed in the new edge zones along the road",
+    "It is hit by cars on most of the nights in the breeding season",
+    "It leaves each forest that has any road in it",
+    "It eats plants that grow on roads"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fragmentation does harm beyond the area that is cleared.",
+    "options": [
+     "Right: the road makes edge deep into the forest on both sides.",
+     "Cars kill some birds, but the drawing shows a loss of living space.",
+     "The interior on both sides is still used.",
+     "A road takes plants away. It does not explain the loss of interior."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-4",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes this plant an invasive species, and not just a newcomer?",
+   "stimulus": "biodiversity-threats-s2",
+   "options": [
+    "It came from another continent",
+    "It is the largest plant in the lake",
+    "It can live without soil at the bottom",
+    "It spreads and does harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most species that people move do not spread. The few that do can change whole ecosystems.",
+    "options": [
+     "So do many garden plants that never spread.",
+     "Size does not decide.",
+     "Many native floating plants can too.",
+     "Right: it covers 80% of the lake, and ten native species are gone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-5",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the mats lower the oxygen in the water?",
+   "stimulus": "biodiversity-threats-s2",
+   "options": [
+    "They take oxygen out of the water for photosynthesis",
+    "They shade the plants below, and dead leaves decay",
+    "They heat the water until it boils off its oxygen",
+    "They produce salt, which drives out oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mats also slow the exchange of gas between water and air.",
+    "options": [
+     "Photosynthesis gives off oxygen.",
+     "Right: less oxygen is made in the water, and decomposers use more.",
+     "Shade cools the water.",
+     "Floating plants do not make salt."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-6",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When would it have been cheapest to remove the plant?",
+   "stimulus": "biodiversity-threats-s2",
+   "options": [
+    "In year 13, since most of it could be taken at once",
+    "In year 9, when the damage could be proved",
+    "Before year 5, when it was found in a few spots",
+    "It makes no difference, since the plant is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Early search and quick removal is the best defense after keeping such species out.",
+    "options": [
+     "By then it covers 80% of the lake and drops plants everywhere.",
+     "It covered 45%. This is late.",
+     "Right: early on, a few people with rakes can still get all of it.",
+     "The amount to remove is very different."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-7",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more dog bites a year would you expect in a district of 200,000 people without vultures?",
+   "stimulus": "biodiversity-threats-s3",
+   "why": {
+    "correct": "The difference is $48 - 15 = 33$ per 10,000 people. There are 20 such groups: $33 \\times 20 = 660$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        48,
+        15
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "bites",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        20
+       ]
+      },
+      "why": "That is all bites. Subtract those that happen with vultures too."
+     },
+     {
+      "value": 33,
+      "why": "That is for 10,000 people. The district has 20 times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-8",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the vultures provide for people here?",
+   "stimulus": "biodiversity-threats-s3",
+   "options": [
+    "Genetic diversity",
+    "An ecosystem service",
+    "A limiting nutrient",
+    "A keystone predator’s control of cattle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People often notice such a service when it is gone.",
+    "options": [
+     "That is the variety of genes within a species.",
+     "Right: they clear away carcasses at no cost and keep dogs few.",
+     "They take up food. They are not a nutrient.",
+     "Vultures eat dead animals. They do not control the herds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-9",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two districts differ in vultures. What else would you want to know before blaming the bites on their loss?",
+   "stimulus": "biodiversity-threats-s3",
+   "options": [
+    "If the two had the same number of bites when both had vultures",
+    "If vultures have ever been seen to bite people",
+    "If cattle are larger in one of the districts of the country",
+    "If dogs like the taste of beef better than other food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Comparing places is weaker than comparing one place before and after with a second as a control.",
+    "options": [
+     "Right: they might have differed from the start. A record from before is the best check.",
+     "That is not what is claimed.",
+     "A slightly larger carcass would hardly explain three times the bites.",
+     "They are at the carcasses in both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-10",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list names the three levels of biodiversity?",
+   "options": [
+    "Plants, animals and microbes",
+    "Cells, organs and organisms",
+    "Genes, species and ecosystems",
+    "Land, fresh water and ocean"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A species with few genetic differences is at risk even when it is still common.",
+    "options": [
+     "These are groups of species, all on one level.",
+     "These are levels of a body.",
+     "Right: variety exists at each of them.",
+     "These are places."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-11",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the fossil record, about 1 species dies out per million species in a year. Mammals have about 6,000 species. At this rate, how many would have died out in the last 500 years?",
+   "why": {
+    "correct": "$6{,}000 \\times 500 = 3$ million species-years, so about 3. More than 80 mammal species are known to have died out since 1500."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6000,
+        500
+       ]
+      },
+      1e-06
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6000,
+        1e-06
+       ]
+      },
+      "why": "That is for one year. Multiply by 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-12",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All banana plants of the main export kind are copies of one plant. A fungus that kills one of them appears. What does this show?",
+   "options": [
+    "That bananas are an invasive species",
+    "That a crop is safe if it is planted widely enough",
+    "That species diversity is too high on farms",
+    "That low genetic diversity is a danger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is happening: a soil fungus is spreading through the banana farms of several continents.",
+    "options": [
+     "They are a crop that people plant.",
+     "The disease can follow it everywhere.",
+     "A field of one crop has very low diversity.",
+     "Right: what kills one can kill them all, since none carries a different allele."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-13",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bay holds 8,000 sharks. In a normal year births exceed natural deaths by 6% of the number. Boats catch 700. By how many does the number of sharks fall in the year?",
+   "why": {
+    "correct": "The sharks add $8{,}000 \\times 0.06 = 480$. The boats take 700, so the number falls by $700 - 480 = 220$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      700,
+      {
+       "fn": "mul",
+       "args": [
+        8000,
+        0.06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "sharks",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "You left out the 480 that the sharks add in a year."
+     },
+     {
+      "value": 480,
+      "why": "That is the yearly gain. Compare it with the catch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-14",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ten years ago nine tenths of a forest were cleared. All 30 kinds of forest birds are still seen in what is left. Are they safe?",
+   "options": [
+    "Yes, since those that could not stand it are gone by now",
+    "No, since a small forest will lose species over time",
+    "Yes, since birds can fly to another forest",
+    "No, since birds need at least ten years to notice a change"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Losses that are already on the way are called an extinction debt. There is still time to plant and connect forest.",
+    "options": [
+     "Nothing is gone yet. Small populations can take decades to die out.",
+     "Right: it holds more species than its area can support in the long run. Birds also live for many years after the last good breeding season.",
+     "Many forest birds will not cross open land, and there may be no other forest.",
+     "What counts is births and deaths, not noticing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-15",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two valleys each have 40 kinds of plants. Valley 1 has woods, a marsh and dry meadows. Valley 2 is one large wood. Which statement is right?",
+   "options": [
+    "Valley 1 is richer in ecosystems",
+    "Valley 1 is richer in species of plants",
+    "Valley 2 is richer in genes, since it is one wood",
+    "The two have the same biodiversity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name the level whenever you compare biodiversity.",
+    "options": [
+     "Right: both have the same species richness, but valley 1 has three kinds of ecosystems.",
+     "Each has 40.",
+     "Nothing was said about genes, and they cannot be seen from the size of the wood.",
+     "They match at the level of species. Biodiversity has more levels."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-16",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small island has a frog that lives nowhere else. Which facts put it at higher risk than a frog that lives on a whole continent? Select all that apply.",
+   "options": [
+    "One hurricane or one new disease can reach all of its members",
+    "It eats insects, as other frogs do",
+    "It evolved without rats and cats, which now arrive with ships",
+    "It has a scientific name of its own"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Endemic species of islands make up a large share of all known extinctions.",
+    "options": [
+     "Right: there is no second population far away.",
+     "Not right: this does not set it apart.",
+     "Right: many island animals have no defenses against them.",
+     "Not right: a name changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biodiversity-threats-17",
+   "unit": "ecosystems-global-change",
+   "topic": "biodiversity-threats",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the cause to the case.",
+   "why": {
+    "correct": "Often several causes act together, which makes each of them worse."
+   },
+   "specific": {
+    "frame": "Forest is turned into palm oil farms: ___. Sharks are caught for their fins faster than they breed: ___. A fungus from Asia kills chestnut trees in America: ___.",
+    "slots": {
+     "a": {
+      "label": "First case",
+      "options": [
+       "habitat loss",
+       "overharvesting"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The trees are not collected for use. Their place is taken."
+      }
+     },
+     "b": {
+      "label": "Second case",
+      "options": [
+       "overharvesting",
+       "pollution"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing harmful is added to the water here."
+      }
+     },
+     "c": {
+      "label": "Third case",
+      "options": [
+       "an invasive species",
+       "climate change"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fungus was brought in by people with infected plants."
+      }
+     }
+    },
+    "model": "Forest is turned into palm oil farms: habitat loss. Sharks are caught for their fins faster than they breed: overharvesting. A fungus from Asia kills chestnut trees in America: an invasive species."
+   }
+  }
+ ]
+}
