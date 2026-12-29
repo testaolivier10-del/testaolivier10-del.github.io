@@ -2,38 +2,38 @@
  "stimuli": {
   "succession-island-biogeography-s1": {
    "kind": "quantitative",
-   "title": "Birds come back to Krakatau",
-   "text": "In August 1883 a volcano between Java and Sumatra blew up and buried what was left of the island in hot ash. No bird survived. Land birds were counted on later visits.",
-   "source": "Counts on Krakatau, as summarized by Ehrlich, Dobkin and Wheye 1988",
+   "title": "Birds return to a burnt island",
+   "text": "In 1931 a small volcanic island in a warm sea erupted, and no land bird survived. Bird watchers have listed the land birds that nest there on five later visits.",
    "table": {
-    "caption": "Birds after the eruption",
+    "caption": "Land birds after the eruption (invented data for practice)",
     "cols": [
-     "Years of the count",
+     "Year of the visit",
      "Species of land birds"
     ],
     "rows": [
      [
-      "1908",
-      "13"
+      "1945",
+      "7"
      ],
      [
-      "1919 to 1921",
-      "28"
+      "1958",
+      "18"
      ],
      [
-      "1932 to 1934",
-      "29"
+      "1970",
+      "22"
      ],
      [
-      "1951 to 1952",
-      "33"
+      "1988",
+      "21"
      ],
      [
-      "1984 to 1985",
-      "35"
+      "2006",
+      "23"
      ]
     ]
-   }
+   },
+   "invented": true
   },
   "succession-island-biogeography-s2": {
    "kind": "quantitative",
@@ -72,46 +72,46 @@
   },
   "succession-island-biogeography-s3": {
    "kind": "quantitative",
-   "title": "Terraces without grapes",
-   "text": "On a hillside in southern Europe, vineyards were given up at different times. A student compares four terraces in one summer.",
+   "title": "One camera, one scar",
+   "text": "A rockfall scours a mountain slope down to bare granite. A camera on the other side of the valley takes a picture of the same scar each summer. Researchers measure the plant cover in the pictures.",
    "invented": true,
    "table": {
-    "caption": "Four abandoned terraces (invented data for practice)",
+    "caption": "The same scar over 45 years (invented data for practice)",
     "cols": [
-     "Years since the last harvest",
-     "Ground covered by annual herbs (%)",
-     "Shrubs (%)",
-     "Trees (%)",
-     "Species of plants"
+     "Years since the rockfall",
+     "Bare rock (%)",
+     "Mosses and herbs (%)",
+     "Alder shrubs (%)",
+     "Trees (%)"
     ],
     "rows": [
      [
+      "1",
+      "98",
       "2",
-      "70",
-      "3",
       "0",
-      "31"
+      "0"
      ],
      [
-      "12",
-      "25",
+      "6",
+      "60",
+      "30",
+      "10",
+      "0"
+     ],
+     [
+      "20",
+      "15",
+      "20",
       "55",
-      "4",
-      "44"
+      "10"
      ],
      [
-      "35",
-      "5",
-      "48",
-      "40",
-      "38"
-     ],
-     [
-      "90",
+      "45",
       "2",
-      "8",
-      "86",
-      "27"
+      "5",
+      "13",
+      "80"
      ]
     ]
    }
@@ -126,10 +126,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By 1934, 34 species had settled at some time, and 29 were there. Between 1934 and 1985, 14 more settled. How many species were lost between 1934 and 1985?",
+   "q": "By 1970, 27 species had settled at some time, and 22 were there. Between 1970 and 2006, 12 more settled. How many species were lost between 1970 and 2006?",
    "stimulus": "succession-island-biogeography-s1",
    "why": {
-    "correct": "$29 + 14 = 43$, and 35 were counted, so $43 - 35 = 8$ were lost."
+    "correct": "$22 + 12 = 34$, and 23 were counted, so $34 - 23 = 11$ were lost."
    },
    "numeric": {
     "from": {
@@ -138,11 +138,11 @@
       {
        "fn": "add",
        "args": [
-        29,
-        14
+        22,
+        12
        ]
       },
-      35
+      23
      ]
     },
     "prob": false,
@@ -152,11 +152,11 @@
     "mistakes": [
      {
       "value": 5,
-      "why": "That is the number lost before 1934."
+      "why": "That is the number lost before 1970."
      },
      {
-      "value": 6,
-      "why": "That is the change in the count, 35 − 29. New arrivals hide some of the losses."
+      "value": 1,
+      "why": "That is the change in the count, 23 − 22. New arrivals hide the losses."
      }
     ]
    }
@@ -169,19 +169,19 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "The count changed little after 1920. What does the island equilibrium model say about that?",
+   "q": "The count changed little after 1970. What does the island equilibrium model say about that?",
    "stimulus": "succession-island-biogeography-s1",
    "options": [
     "Species had stopped arriving",
     "Arrivals and losses nearly balanced",
     "The birds had filled the last free place",
-    "The same 28 birds lived there for 60 years"
+    "The same 22 birds lived there for 36 years"
    ],
    "correct": 1,
    "why": {
     "correct": "This is like a bathtub with the tap and the drain both open.",
     "options": [
-     "Fourteen more settled after 1934.",
+     "Twelve more settled after 1970.",
      "Right: the number holds still while the list of species goes on changing.",
      "There is no fixed number of places. Species still came and went.",
      "Species were lost and others came in."
@@ -196,10 +196,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "On average, how many years passed between one new settler and the next from 1934 to 1985? Use the 14 new species named above.",
+   "q": "On average, how many years passed between one new settler and the next from 1970 to 2006? Use the 12 new species named above.",
    "stimulus": "succession-island-biogeography-s1",
    "why": {
-    "correct": "$\\frac{1985 - 1934}{14} = \\frac{51}{14} = 3.6$ years."
+    "correct": "$\\frac{2006 - 1970}{12} = \\frac{36}{12} = 3$ years."
    },
    "numeric": {
     "from": {
@@ -208,11 +208,11 @@
       {
        "fn": "sub",
        "args": [
-        1985,
-        1934
+        2006,
+        1970
        ]
       },
-      14
+      12
      ]
     },
     "prob": false,
@@ -224,8 +224,8 @@
       "from": {
        "fn": "div",
        "args": [
-        14,
-        51
+        12,
+        36
        ]
       },
       "why": "That is species per year. Turn it around for years per species."
@@ -241,13 +241,13 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Between 1920 and 1930 the grass on the island gave way to forest. Which birds were most likely to be lost?",
+   "q": "Between 1958 and 1970 the grass on the island gave way to forest. Which birds were most likely to be lost?",
    "stimulus": "succession-island-biogeography-s1",
    "options": [
     "Birds that nest in tree holes",
     "Birds that eat figs and other fruits",
     "Birds of open grassland",
-    "Birds that arrived from Java by flying"
+    "Birds that had come to the island by flying"
    ],
    "correct": 2,
    "why": {
@@ -352,19 +352,19 @@
    "q": "What kind of succession is this, and why?",
    "stimulus": "succession-island-biogeography-s3",
    "options": [
-    "Primary, because the hillside has no crops any more",
-    "Primary, because annual herbs come first",
-    "Secondary, because the soil was still there",
-    "Secondary, because it is the second crop on the land"
+    "Secondary, because a forest stood there before",
+    "Secondary, because mosses and herbs come first",
+    "Primary, because no soil was left",
+    "Primary, because the trees come last"
    ],
    "correct": 2,
    "why": {
-    "correct": "With soil in place it goes much faster than on bare rock.",
+    "correct": "What counts is what is left at the start. Without soil it goes much more slowly.",
     "options": [
-     "Primary succession starts without soil.",
-     "Herbs can be first in both kinds.",
-     "Right: soil, seeds and roots were left when farming stopped.",
-     "The name does not come from counting crops."
+     "The soil went down the slope with the forest.",
+     "Small plants can be first in both kinds.",
+     "Right: it starts on bare granite, without soil, seeds or roots.",
+     "Trees come late in both kinds."
     ]
    }
   },
@@ -376,22 +376,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why do the annual herbs fade after 12 years?",
+   "q": "Why do the mosses and herbs lose ground after year 6?",
    "stimulus": "succession-island-biogeography-s3",
    "options": [
     "Shrubs and trees shade them",
-    "They have used up their seeds in the soil",
+    "They have run out of seeds and spores",
     "The soil has become too deep for their roots",
-    "Grapes come back and push them out"
+    "The bare rock spreads again and pushes them out"
    ],
    "correct": 0,
    "why": {
     "correct": "Pioneers are good at arriving, not at staying.",
     "options": [
-     "Right: they need full sun, and taller plants take the light.",
-     "Annual herbs make many new seeds each year.",
+     "Right: most of them need full sun, and taller plants take the light.",
+     "They make new ones each year.",
      "Deeper soil does not harm them.",
-     "There are no grapes in the table."
+     "Bare rock shrinks from 60% to 2%."
     ]
    }
   },
@@ -403,22 +403,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The student did not wait for 90 years. She compared places of different ages. What does this method take for granted?",
+   "q": "Another team visits four rockfall scars of different ages in one summer. What can the camera show that this visit cannot?",
    "stimulus": "succession-island-biogeography-s3",
    "options": [
-    "That the four terraces have the same plants today",
-    "That succession goes at the same speed everywhere on Earth",
-    "That no seeds came in from outside",
-    "That the terraces were alike at the start"
+    "Which plants grow on a young scar",
+    "Which of the scars has the most trees",
+    "Whether shrubs can live on granite",
+    "How one and the same place has changed"
    ],
    "correct": 3,
    "why": {
-    "correct": "Comparing places instead of years is quick, but it swaps space for time.",
+    "correct": "Comparing places of different ages is quick, but it puts places in the place of time. The four scars may have differed from the start.",
     "options": [
-     "They do not, and that is the result.",
-     "She compares terraces on just one hillside.",
-     "Seeds may come in on every terrace.",
-     "Right: if the oldest one had better soil or more rain, age would not be the only difference."
+     "The visitors can see that on their youngest scar.",
+     "The visitors can count that.",
+     "The visitors would see shrubs on one of the scars.",
+     "Right: the visitors have to assume that the scars were alike at the start."
     ]
    }
   },
@@ -479,15 +479,15 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "On another group of islands, $S = cA^{0.25}$ as well. Island 1 has 81 times the area of island 2. How many times as many species should it have?",
+   "q": "On another group of islands, $S = cA^{0.25}$ as well. Island 1 has 256 times the area of island 2. How many times as many species should it have?",
    "why": {
-    "correct": "The <i>c</i> cancels: $\\frac{S_1}{S_2} = 81^{0.25} = 3$, since $3^4 = 81$."
+    "correct": "The <i>c</i> cancels: $\\frac{S_1}{S_2} = 256^{0.25} = 4$, since $4^4 = 256$."
    },
    "numeric": {
     "from": {
      "fn": "pow",
      "args": [
-      81,
+      256,
       0.25
      ]
     },
@@ -495,14 +495,14 @@
     "tol": 0.03,
     "mistakes": [
      {
-      "value": 81,
+      "value": 256,
       "why": "Species rise much more slowly than area."
      },
      {
       "from": {
        "fn": "mul",
        "args": [
-        81,
+        256,
         0.25
        ]
       },
@@ -545,21 +545,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "Which place would start with primary succession?",
+   "q": "Which place would start with secondary succession?",
    "options": [
-    "A forest after a fire",
-    "A gravel plain where a glacier has melted",
+    "An island of new lava",
     "A field that is no longer plowed",
-    "A meadow after a flood"
+    "A gravel plain where a glacier has melted",
+    "A sandbar that a river has just built"
    ],
    "correct": 1,
    "why": {
-    "correct": "Ask one question: is there soil?",
+    "correct": "Ask one question: is there soil, with seeds and roots in it?",
     "options": [
-     "The soil and many roots and seeds are left.",
-     "Right: there is rock and gravel, but no soil and no seeds.",
-     "The soil is there.",
-     "A flood kills plants but usually leaves soil."
+     "New lava is bare rock.",
+     "Right: soil and many seeds are already there.",
+     "There is rock and gravel, but no soil.",
+     "Fresh sand holds no soil and hardly any seeds."
     ]
    }
   },

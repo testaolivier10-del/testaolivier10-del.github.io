@@ -577,36 +577,40 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Young birds in a valley kill 40 bitter butterflies of each color pattern before they have learned to avoid it. Species A has 900 members and species B has 300. If they share one pattern, birds take A and B in proportion to their numbers. How many of B are killed then?",
+   "q": "Swallows hunt over a river. On an evening when 2,000 mayflies are in the air they eat 300. On an evening with 40,000 mayflies they are soon full and eat 1,500. How many times as high is the risk for one mayfly on the evening with few?",
    "why": {
-    "correct": "B is $\\frac{300}{900 + 300} = \\frac{1}{4}$ of the butterflies, so it loses $\\frac{1}{4} \\times 40 = 10$. With a pattern of its own it would lose 40."
+    "correct": "The risk is $\\frac{300}{2{,}000} = 0.15$ on the evening with few and $\\frac{1{,}500}{40{,}000} = 0.0375$ on the other. $\\frac{0.15}{0.0375} = 4$ times as high. Coming out all at once is a defense too: the hunters cannot eat them all."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      40,
       {
        "fn": "div",
        "args": [
         300,
-        1200
+        2000
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        40000
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "butterflies",
-    "askUnit": false,
-    "tol": 0.1,
+    "tol": 0.08,
     "mistakes": [
      {
-      "value": 40,
-      "why": "That is the loss with a pattern of its own."
+      "value": 0.25,
+      "why": "You divided the risk on the big evening by the risk on the small one. Turn it around."
      },
      {
-      "value": 20,
-      "why": "Half would be right for equal numbers. Species A is three times as common."
+      "value": 5,
+      "why": "That compares the numbers eaten. Divide each by the mayflies in the air first."
      }
     ]
    }

@@ -2,7 +2,7 @@
  "stimuli": {
   "food-webs-keystone-species-s1": {
    "kind": "quantitative",
-   "title": "Frogs calling at two ponds",
+   "title": "A night of frog voices",
    "text": "Volunteers record frog calls at two ponds and count 50 males at each. Both ponds have the same four species.",
    "invented": true,
    "table": {
@@ -16,22 +16,22 @@
      [
       "green frog",
       "14",
-      "44"
+      "36"
      ],
      [
       "tree frog",
       "13",
-      "3"
+      "8"
      ],
      [
       "peeper",
       "12",
-      "2"
+      "4"
      ],
      [
       "bullfrog",
       "11",
-      "1"
+      "2"
      ]
     ]
    }
@@ -92,13 +92,13 @@
    "q": "What is the relative abundance of the green frog at pond 2, in percent?",
    "stimulus": "food-webs-keystone-species-s1",
    "why": {
-    "correct": "$\\frac{44}{50} = 0.88$, or 88%."
+    "correct": "$\\frac{36}{50} = 0.72$, or 72%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      44,
+      36,
       50
      ]
     },
@@ -112,7 +112,7 @@
       "why": "That is the green frog at pond 1."
      },
      {
-      "value": 44,
+      "value": 36,
       "why": "That is the count. Divide by the 50 frogs."
      }
     ]
@@ -129,17 +129,17 @@
    "q": "Calculate the Shannon index of pond 2, <i>H</i> = −Σ <i>p</i> ln <i>p</i>.",
    "stimulus": "food-webs-keystone-species-s1",
    "why": {
-    "correct": "The shares are 0.88, 0.06, 0.04 and 0.02. $H = -(0.88 \\ln 0.88 + 0.06 \\ln 0.06 + 0.04 \\ln 0.04 + 0.02 \\ln 0.02)$ $= 0.112 + 0.169 + 0.129 + 0.078 = 0.49$."
+    "correct": "The shares are 0.72, 0.16, 0.08 and 0.04. $H = -(0.72 \\ln 0.72 + 0.16 \\ln 0.16 + 0.08 \\ln 0.08 + 0.04 \\ln 0.04)$ $= 0.237 + 0.293 + 0.202 + 0.129 = 0.86$."
    },
    "numeric": {
     "from": {
      "fn": "shannon",
      "args": [
       [
-       44,
-       3,
-       2,
-       1
+       36,
+       8,
+       4,
+       2
       ]
      ]
     },
@@ -154,10 +154,10 @@
          "fn": "shannon",
          "args": [
           [
-           44,
-           3,
-           2,
-           1
+           36,
+           8,
+           4,
+           2
           ]
          ]
         },
@@ -204,7 +204,7 @@
     "correct": "For four species the index is highest when each has 25%: $\\ln 4 = 1.39$. Pond 1 is almost there.",
     "options": [
      "Each pond has four species.",
-     "Right: the richness is the same, but 88% of the frogs at pond 2 are green frogs.",
+     "Right: the richness is the same, but 72% of the frogs at pond 2 are green frogs.",
      "Fifty frogs were counted at each pond.",
      "Size plays no part in this index."
     ]
@@ -245,7 +245,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "How many trophic levels are there in the chain that ends algae → mussel → eider → eagle?",
+   "q": "How many trophic levels are there in the chain algae → mussel → eider → eagle?",
    "stimulus": "food-webs-keystone-species-s2",
    "why": {
     "correct": "Producer, primary, secondary and tertiary consumer: 4 levels. There are 3 arrows between them."
@@ -415,7 +415,7 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "What makes a species a keystone species?",
+   "q": "Which feature do all keystone species share?",
    "options": [
     "It has the largest mass in its community",
     "It stands at the top of the food web",
@@ -441,19 +441,19 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Ecologists clear one species at a time from plots of a shore with 20 species. Without the mussel, which makes up 60% of the mass, 9 species are left. Without a snail, 0.5% of the mass, 8 are left. Without a crab, 1%, 19 are left. Which is a keystone species?",
+   "q": "In fenced plots of a grassland with 30 species, one species is kept out for five years. Without the bunchgrass, 45% of the mass, 16 species are left. Without a small vole, 0.2% of the mass, 14 are left. Without a rare thistle, 0.1%, 29 are left. Which is a keystone species?",
    "options": [
-    "The mussel, since 11 species vanish without it",
-    "The snail",
-    "The crab, since it is rare",
-    "Both the mussel and the snail, since both have a large effect"
+    "The bunchgrass, since 14 species vanish without it",
+    "The vole",
+    "The thistle, since it is rare",
+    "Both the bunchgrass and the vole, since both have a large effect"
    ],
    "correct": 1,
    "why": {
     "correct": "Compare the effect with the mass. You can see it only when the species is gone.",
     "options": [
      "Its effect is large, but so is its mass. It is a dominant or foundation species.",
-     "Right: with 0.5% of the mass, it holds 12 species in the community.",
+     "Right: it has 0.2% of the mass, and 15 other species vanish with it.",
      "Rare is not enough. The community hardly changes without it.",
      "For a keystone species the effect is out of proportion to its mass."
     ]
@@ -506,21 +506,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Heat kills most of the coral on a reef. The reef keeps its shape for a few years and then crumbles. Why do fish that never eat coral disappear as well?",
+   "q": "A disease kills nearly all the old oaks in a valley. A parrot that lives on grass seeds becomes rare, although there is as much grass as before. Why?",
    "options": [
-    "Their food chain began with the coral",
-    "The heat was too much for the fish in the first week",
-    "The coral was a predator that held down their rivals",
-    "They lose the holes and walls in which they hide"
+    "Its food chain began with the oaks",
+    "The disease of the oaks also infects the parrots",
+    "The oaks were predators that held down its rivals",
+    "It has lost the hollow trunks in which it nests"
    ],
    "correct": 3,
    "why": {
-    "correct": "When a foundation species goes, the frame of the community goes with it.",
+    "correct": "When a foundation species goes, the frame of the community goes with it. Even species that never eat it can depend on it.",
     "options": [
-     "Most of these fish depend on algae and plankton at the base.",
-     "They were still there while the reef kept its shape.",
-     "Corals catch tiny animals. They do not hunt fish.",
-     "Right: coral is a foundation species. It builds the place where the others live."
+     "It lives on grass seeds, and there is as much grass as before.",
+     "A disease of oaks does not spread to birds.",
+     "Trees do not hunt.",
+     "Right: the oaks are a foundation species. They build the place where others live."
     ]
    }
   },
@@ -587,22 +587,22 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "In lake 1, more fertilizer led to more algae, more water fleas and more fish. In lake 2, adding a large predatory fish led to fewer small fish, more water fleas and fewer algae. Name the kind of control.",
+   "q": "On prairie 1, two wet years led to more grass, more voles and more owls. On prairie 2, foxes came back. Voles became fewer, and the grass grew taller. Name the kind of control.",
    "why": {
     "correct": "Bottom-up: all levels tend to rise together. Top-down: the levels go up and down in turn."
    },
    "specific": {
-    "frame": "In lake 1 the change began at the ___ of the web, so this is ___ control. In lake 2 the change began at the ___.",
+    "frame": "On prairie 1 the change began at the ___ of the web, so this is ___ control. On prairie 2 the change began at the ___.",
     "slots": {
      "a": {
-      "label": "Start in lake 1",
+      "label": "Start on prairie 1",
       "options": [
        "base",
        "top"
       ],
       "correct": 0,
       "why": {
-       "1": "Fertilizer feeds the producers."
+       "1": "Rain feeds the producers."
       }
      },
      "b": {
@@ -613,11 +613,11 @@
       ],
       "correct": 0,
       "why": {
-       "1": "Top-down control starts with predators, as in lake 2."
+       "1": "Top-down control starts with predators, as on prairie 2."
       }
      },
      "c": {
-      "label": "Start in lake 2",
+      "label": "Start on prairie 2",
       "options": [
        "top",
        "base",
@@ -625,12 +625,12 @@
       ],
       "correct": 0,
       "why": {
-       "1": "A predator was added.",
-       "2": "The predatory fish eats the small fish, so it stands above them."
+       "1": "A predator came back.",
+       "2": "The fox eats the voles, so it stands above them."
       }
      }
     },
-    "model": "In lake 1 the change began at the base of the web, so this is bottom-up control. In lake 2 the change began at the top."
+    "model": "On prairie 1 the change began at the base of the web, so this is bottom-up control. On prairie 2 the change began at the top."
    }
   }
  ]
