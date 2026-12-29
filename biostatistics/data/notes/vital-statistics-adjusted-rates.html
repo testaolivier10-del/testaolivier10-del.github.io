@@ -1,0 +1,57 @@
+<p>In 2023, 228,940 people died in Florida, out of about 22.6 million. In Utah it was 21,275 out of 3.4 million. That is about 1,013 deaths per 100,000 people in Florida and 622 in Utah. A reader could think that Florida is a dangerous place. But Florida has many retired people, and Utah has many children. The rates are correct, and the conclusion is not.</p>
+
+<h2>Rates from official records</h2>
+<p><b>Vital statistics</b> are the counts and rates that come from records of births, deaths and similar events. Most rates have the same form: events, divided by the people who could have had them, times a round number such as 1,000.</p>
+<table class="compare">
+<thead><tr><th>Rate (for one year)</th><th>Top</th><th>Bottom</th><th>Usual unit</th></tr></thead>
+<tbody>
+<tr><th>Crude birth rate</th><td>live births</td><td>whole population</td><td>per 1,000</td></tr>
+<tr><th>General fertility rate</th><td>live births</td><td>women aged 15 to 44</td><td>per 1,000</td></tr>
+<tr><th>Crude death rate</th><td>all deaths</td><td>whole population</td><td>per 1,000 or 100,000</td></tr>
+<tr><th>Cause-specific death rate</th><td>deaths from one cause</td><td>whole population</td><td>per 100,000</td></tr>
+<tr><th>Infant mortality rate</th><td>deaths before the first birthday</td><td>live births</td><td>per 1,000</td></tr>
+<tr><th>Maternal mortality rate</th><td>deaths from causes tied to pregnancy, up to 42 days after it ends</td><td>live births</td><td>per 100,000</td></tr>
+<tr><th>Case fatality</th><td>deaths from a disease</td><td>people with that disease</td><td>percent</td></tr>
+</tbody>
+</table>
+<p>The population changes during a year, so the bottom is usually the number of people in the middle of it. The largest slip is to use the wrong bottom. An <b>infant mortality rate</b> divides by births, because only a baby can die as an infant. <b>Case fatality</b> divides by cases, because it asks how deadly the disease is once you have it.</p>
+<div class="worked">
+<p><b>Worked problem: one town, three rates.</b> A town of 25,000 people records 275 births, 300 deaths and 2 deaths of infants in a year. During the year 160 people had a certain pneumonia, and 12 of them died of it. Find the crude birth rate, the infant mortality rate and the case fatality.</p>
+<p><b>1. Crude birth rate:</b> $\frac{275}{25000} \times 1000 = 11$ per 1,000 people.</p>
+<p><b>2. Infant mortality rate:</b> $\frac{2}{275} \times 1000 = 7.3$ per 1,000 live births. With just 2 deaths this number will jump around from year to year.</p>
+<p><b>3. Case fatality:</b> $\frac{12}{160} = 0.075$, or 7.5%.</p>
+</div>
+
+<h2>Crude rates hide age</h2>
+<p>A <b>crude rate</b> uses everyone, whatever their age. That is the right number for planning: Florida really does need more funeral homes per person. It is the wrong number for judging how healthy a place is. Age is a confounder here (from Confounding and cause): it differs between the places, and it changes the chance of dying.</p>
+<p>An <b>age-specific rate</b> looks at one age group alone. Compare group by group, and age is out of the way.</p>
+<figure id="fig-islands" data-fig="adjusted-rates-islands"><figcaption>Two invented islands. The area of each bar stands for its deaths. South Island has the lower rate at both ages and still has more deaths.</figcaption></figure>
+
+<h2>One fair number: the age-adjusted rate</h2>
+<p>Many age groups make a long table. An <b>age-adjusted rate</b> sums it up. Choose one <b>standard population</b>, which is a fixed list of age shares. Then weight the age-specific rates of <i>every</i> place by those same shares.</p>
+<p>$$\text{adjusted rate} = \text{sum of (standard share} \times \text{age-specific rate)}$$</p>
+<div class="worked">
+<p><b>Worked problem: adjust the islands.</b> Each island has 10,000 people. The rates per 1,000 are 2 and 40 on North Island (under 65, then 65 and over), and 1.5 and 30 on South Island. South Island has 4,000 people under 65 and 6,000 older. Use a standard population with 70% under 65.</p>
+<p><b>1. Crude rate, South Island.</b> Deaths: 4 × 1.5 + 6 × 30 = 186. That is 18.6 per 1,000.</p>
+<p><b>2. Crude rate, North Island.</b> With 8,000 younger and 2,000 older people: 8 × 2 + 2 × 40 = 96 deaths, or 9.6 per 1,000. North Island looks healthier.</p>
+<p><b>3. Adjust North:</b> 0.70 × 2 + 0.30 × 40 = 13.4 per 1,000.</p>
+<p><b>4. Adjust South:</b> 0.70 × 1.5 + 0.30 × 30 = 10.05 per 1,000.</p>
+<p><b>5. Conclude.</b> At equal ages, South Island has the lower death rate. Its crude rate is high because its people are older.</p>
+</div>
+<p>This method is called direct standardization. In the United States the usual standard is the age mix of the year 2000. With it, the 2023 death rates are 675 per 100,000 in Florida and 732 in Utah (CDC). The order has flipped.</p>
+<figure id="fig-states" data-fig="adjusted-rates-florida-utah"><figcaption>Deaths and age-adjusted rates: CDC WONDER, as listed by KFF. Populations: U.S. Census Bureau estimates for July 2023.</figcaption></figure>
+<p>An adjusted rate is not the rate of any real place. Nobody can observe 675 deaths per 100,000 in Florida. It is a number for comparing, and only with rates that use the same standard.</p>
+
+<h2>When the group is small: observed over expected</h2>
+<p>Suppose you study 900 workers of one factory. Some age groups have two deaths or none, and their own age-specific rates would be shaky. So borrow the rates of a large population. Work out how many deaths the factory would <i>expect</i> at those rates, and compare.</p>
+<p>$$\text{SMR} = \frac{\text{observed deaths}}{\text{expected deaths}}$$</p>
+<p>The <b>standardized mortality ratio</b> is 1 when the group does just as expected. If 45 workers died and 30 deaths were expected, it is 1.5: half again as many as expected. Some reports multiply it by 100 and print 150. This method is called indirect standardization.</p>
+<p>Two SMRs with different age mixes should not be compared with each other. Each one is a comparison with the large population.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Weighting by the place's own ages.</b> That gives back the crude rate.</li>
+<li><b>Averaging the age-specific rates.</b> Age groups are not of equal size. Use the standard shares.</li>
+<li><b>Mixing "per 1,000" and "per 100,000".</b> Write the unit on every rate.</li>
+<li><b>Thinking that adjusting for age settles everything.</b> Places also differ in income, smoking and access to care.</li>
+</ul>
