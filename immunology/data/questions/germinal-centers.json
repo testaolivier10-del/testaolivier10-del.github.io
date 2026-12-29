@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "germinal-centers-s1": {
+   "kind": "quantitative",
+   "title": "A lymph node after a vaccine",
+   "text": "Mice get a protein vaccine in the paw on day 0. The lab looks at the nearest lymph node and at the bone marrow. Plasma cells are counted if their antibody binds the protein.",
+   "invented": true,
+   "table": {
+    "caption": "Lymph node and marrow after a vaccine (invented data for practice)",
+    "cols": [
+     "Day",
+     "Germinal centers per lymph node",
+     "Mass of the lymph node (mg)",
+     "Plasma cells in the lymph node",
+     "Plasma cells in the marrow"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "1.0",
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "2",
+      "3.5",
+      "900",
+      "20"
+     ],
+     [
+      "12",
+      "14",
+      "6.0",
+      "2,400",
+      "700"
+     ],
+     [
+      "28",
+      "4",
+      "2.5",
+      "500",
+      "3,600"
+     ],
+     [
+      "90",
+      "0",
+      "1.1",
+      "10",
+      "3,300"
+     ]
+    ]
+   }
+  },
+  "germinal-centers-s2": {
+   "kind": "quantitative",
+   "title": "Four strains, four problems",
+   "text": "Mice of four strains get a protein vaccine. Each strain has one fault.",
+   "invented": true,
+   "table": {
+    "caption": "Germinal centers in four strains (invented data for practice)",
+    "cols": [
+     "Fault",
+     "Germinal centers",
+     "Dark and light zone",
+     "Antibody after 6 months (% of ordinary mice)"
+    ],
+    "rows": [
+     [
+      "none",
+      "many",
+      "separate",
+      "100"
+     ],
+     [
+      "T cells without BCL6",
+      "none",
+      "",
+      "6"
+     ],
+     [
+      "CD40 ligand blocked from day 8 on",
+      "gone by day 11",
+      "",
+      "9"
+     ],
+     [
+      "B cells without CXCR4",
+      "smaller",
+      "mixed",
+      "55"
+     ],
+     [
+      "no follicular dendritic cells after day 8",
+      "gone by day 11",
+      "",
+      "12"
+     ]
+    ]
+   }
+  },
+  "germinal-centers-s3": {
+   "kind": "quantitative",
+   "title": "Antibody without B cells?",
+   "text": "Six people get a drug that removes B cells. It binds a protein that plasma cells do not carry. All had a tetanus vaccine years ago. In month 3 they get a vaccine that is new to them.",
+   "invented": true,
+   "table": {
+    "caption": "Averages of six people (invented data for practice)",
+    "cols": [
+     "Month",
+     "B cells in blood (per µL)",
+     "Antibody to tetanus (% of start)",
+     "Antibody to the new vaccine (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "210",
+      "100",
+      "0"
+     ],
+     [
+      "3, before the new vaccine",
+      "0",
+      "97",
+      "0"
+     ],
+     [
+      "4",
+      "0",
+      "96",
+      "1"
+     ],
+     [
+      "6",
+      "2",
+      "94",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-germinal-centers-1",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two columns show about plasma cells between day 12 and day 90?",
+   "stimulus": "germinal-centers-s1",
+   "options": [
+    "They move from the marrow to the lymph node",
+    "They build up in the marrow and stay",
+    "They build up in the lymph node and stay",
+    "They vanish from both places when the antigen is gone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The factory is in the lymph node. The long-term workplace is the marrow.",
+    "options": [
+     "The numbers go the other way.",
+     "Right: marrow numbers rise to 3,600 and hardly fall, while those in the lymph node nearly vanish.",
+     "Just 10 are left there on day 90.",
+     "The marrow still holds 3,300."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-2",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the marrow plasma cells of day 28 is still there on day 90?",
+   "stimulus": "germinal-centers-s1",
+   "why": {
+    "correct": "$\\frac{3{,}300}{3{,}600} = 0.917$, or about 92%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3300,
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        300,
+        3600
+       ]
+      },
+      "why": "That is the share that was lost."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        500
+       ]
+      },
+      "why": "Those are the numbers for the lymph node."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-3",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 5 there are 900 plasma cells in the lymph node, but few germinal centers. Where do these early cells come from?",
+   "stimulus": "germinal-centers-s1",
+   "options": [
+    "From germinal centers that have closed again",
+    "From the bone marrow, which sends them in",
+    "From the early burst outside follicles",
+    "From T cells that changed into plasma cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast first, better later.",
+    "options": [
+     "These are just starting. Their number peaks later.",
+     "The marrow holds 20 of them at this time.",
+     "Right: plasmablasts form there first, before germinal centers are in full swing.",
+     "T cells do not turn into plasma cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-4",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person notices a swollen lymph node in the armpit two weeks after a vaccine in the arm. How does the table explain this?",
+   "stimulus": "germinal-centers-s1",
+   "options": [
+    "Dividing lymphocytes make the node grow for weeks",
+    "Antibody from the marrow collects in the node and swells it",
+    "Plasma cells of the marrow return to the node",
+    "The vaccine itself fills the node for months"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Naive lymphocytes that are held in the node add to the swelling.",
+    "options": [
+     "Right: in the mice its mass was six times higher on day 12 and back to normal by day 90.",
+     "Antibody goes into the blood. It does not make a node swell.",
+     "Their number in the node falls while the marrow fills.",
+     "The amount of vaccine is tiny, and mass follows the germinal centers."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-5",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with CD40 ligand blocked on day 8 show?",
+   "stimulus": "germinal-centers-s2",
+   "options": [
+    "Germinal centers are killed by CD40 ligand",
+    "Germinal centers need T cell help all the time",
+    "Germinal centers need T cell help just to get started",
+    "Germinal centers run on antigen, without any T cell help"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blocking late, not from the start, is what makes this row so useful.",
+    "options": [
+     "They vanish when it is blocked, so it keeps them going.",
+     "Right: they had formed, and they fell apart once the signal stopped.",
+     "They were there on day 8 and vanished after the signal was blocked.",
+     "Then blocking a T cell signal would change nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-6",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a fault in T cells wipe out a structure made mostly of B cells?",
+   "stimulus": "germinal-centers-s2",
+   "options": [
+    "BCL6 is needed for B cells to leave the bone marrow",
+    "T cells carry the antigen on their surface for the B cells",
+    "T cells make up most of the cells of a germinal center",
+    "BCL6 is needed for Tfh cells, and B cells depend on these"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "B cells need BCL6 too, to become germinal center cells. The strain tests the T cell side.",
+    "options": [
+     "The fault is in the T cells. Their B cells develop normally.",
+     "Follicular dendritic cells do that.",
+     "Most are B cells. Tfh cells are a small part.",
+     "Right: without Tfh cells the B cells get no help in the follicle."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-7",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "B cells without CXCR4 cannot find the dark zone. What does the 55% tell you?",
+   "stimulus": "germinal-centers-s2",
+   "options": [
+    "Order in space does not matter for the result",
+    "Order in space matters for T cells and not for B cells",
+    "Order in space helps, but part of the work goes on without it",
+    "Order in space decides everything, since hardly any antibody is left"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cycle works better when its two steps are kept apart.",
+    "options": [
+     "45% of the antibody is lost.",
+     "The fault here is in the B cells.",
+     "Right: the zones are mixed, and still half of the antibody is made.",
+     "55% is far more than the 6% to 12% of the other strains."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-8",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tetanus antibody hardly falls although there are no B cells. What is the best explanation?",
+   "stimulus": "germinal-centers-s3",
+   "options": [
+    "Memory B cells in the blood release it",
+    "The IgG made years ago has not been broken down",
+    "T cells have taken over the making of antibody",
+    "Plasma cells in the marrow go on making it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A steady level means steady making. The makers are plasma cells.",
+    "options": [
+     "There are no B cells in the blood, and memory B cells release none until they are woken.",
+     "IgG has a half-life of about three weeks. Without new supply little would be left after six months.",
+     "T cells do not release antibody.",
+     "Right: the drug spares them, and they do not need new B cells for years."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-9",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Suppose all plasma cells had stopped at month 0. IgG has a half-life of 21 days. What percentage would be left after 84 days?",
+   "stimulus": "germinal-centers-s3",
+   "why": {
+    "correct": "$\\frac{84}{21} = 4$ half-lives. $100 \\times 0.5^4 = 6.25$%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      100,
+      84,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You divided by the number of half-lives. Halve four times instead."
+     },
+     {
+      "from": {
+       "fn": "halfLife",
+       "args": [
+        100,
+        42,
+        21
+       ]
+      },
+      "why": "You used two half-lives. 84 days are four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-10",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the new vaccine lead to almost no antibody?",
+   "stimulus": "germinal-centers-s3",
+   "options": [
+    "It needs naive B cells, and these are gone",
+    "It is removed by the drug before it can act",
+    "It needs plasma cells for tetanus to change their target",
+    "It is blocked by the tetanus antibody"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So vaccines are best given before such a treatment.",
+    "options": [
+     "Right: old antibody comes from cells that already exist. New antibody needs new plasma cells, made from B cells.",
+     "The drug binds a protein on B cells. It does not bind vaccines.",
+     "A plasma cell keeps its antibody. It does not switch targets.",
+     "That antibody binds another target."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-11",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of follicular dendritic cells?",
+   "options": [
+    "To show peptides on MHC class II to naive T cells",
+    "To hold whole antigen for B cells to test",
+    "To eat B cells that have died",
+    "To release antibody into the lymph"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The names are alike and the cells are not related. Both have long arms.",
+    "options": [
+     "That is the job of the other dendritic cells, which come from the bone marrow.",
+     "Right: they keep antigen, coated with complement or antibody, on their long arms.",
+     "Tingible body macrophages do that.",
+     "Plasma cells do that."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-12",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a B cell through one round in a germinal center, starting in the dark zone.",
+   "options": [
+    "It divides in the dark zone, and its receptor may change",
+    "It moves to the light zone",
+    "It picks up antigen from a follicular dendritic cell",
+    "It shows peptides to a Tfh cell and gets help",
+    "It returns to the dark zone or leaves as a plasma or memory cell"
+   ],
+   "why": {
+    "correct": "Divide, move, test, ask, then repeat or leave."
+   }
+  },
+  {
+   "id": "imm-germinal-centers-13",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feature does a plasma cell have more of than a naive B cell? Select all that apply.",
+   "options": [
+    "CXCR5",
+    "Division",
+    "Endoplasmic reticulum",
+    "MHC class II on the surface"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A plasma cell gives up most B cell skills for one task.",
+    "options": [
+     "It loses this receptor and leaves the follicle.",
+     "A mature plasma cell no longer divides.",
+     "It is packed with ER, where antibody is folded.",
+     "It loses most of it, since it no longer needs T cell help."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-14",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A B cell in the light zone competes for help. What raises its chance to live on? Select all that apply.",
+   "options": [
+    "A high rate of division in the light zone",
+    "A receptor that also grips one of the body's own proteins",
+    "A second antigen on the same follicular dendritic cell",
+    "A Tfh cell nearby that knows a peptide of the antigen",
+    "A receptor that grips the antigen firmly"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Grip decides how much peptide is shown, and peptide decides who gets help.",
+    "options": [
+     "Division takes place in the dark zone.",
+     "Tfh cells for that protein are rare, so this brings no help.",
+     "A B cell can use what its own receptor binds.",
+     "The help comes from this cell.",
+     "It pulls off more antigen and so shows more peptide."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-15",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mouse has germinal centers in which no B cell dies. What would you expect?",
+   "options": [
+    "No division in the dark zone",
+    "Many B cells with a poor receptor among those that leave",
+    "Better receptors than usual, since more cells take part",
+    "Smaller germinal centers than usual"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Death on a large scale is part of how a germinal center works.",
+    "options": [
+     "Division does not depend on the death of other cells.",
+     "Right: without loss of the weak ones there is no choice.",
+     "More cells help little if the poor ones are kept.",
+     "Division without death makes them larger."
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-16",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plasma cell releases 3,000 antibodies per second. How many million does it release in one hour?",
+   "why": {
+    "correct": "$3{,}000 \\times 3{,}600 = 10{,}800{,}000$, which is 10.8 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000,
+        3600
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.18,
+      "why": "You used 60 seconds. An hour has 3,600."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3000,
+          86400
+         ]
+        },
+        1000000
+       ]
+      },
+      "why": "That is the number for a whole day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-germinal-centers-17",
+   "unit": "b-cell-responses",
+   "topic": "germinal-centers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In one round 500 B cells enter the dark zone and divide twice. In the light zone 30% of the daughters are picked to go back. How many cells start the next round?",
+   "why": {
+    "correct": "$500 \\times 2^2 = 2{,}000$ daughters, and $2{,}000 \\times 0.30 = 600$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      4,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        2,
+        0.3
+       ]
+      },
+      "why": "You counted one division. Two divisions give four cells from each one."
+     },
+     {
+      "value": 1400,
+      "why": "These are the cells that are not picked."
+     }
+    ]
+   }
+  }
+ ]
+}
