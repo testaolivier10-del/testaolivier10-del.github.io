@@ -1,0 +1,51 @@
+<p>Two growth chambers, one at 20 °C and one at 25 °C, with thirty bean plants in each. After a month the warm plants are taller. Sixty plants sounds like a solid study. But suppose the lamps in the warm chamber are a little brighter. Then all thirty plants got more warmth <i>and</i> more light, and no number of extra plants in those two boxes could tell you which one mattered.</p>
+
+<h2>Let chance decide who gets what</h2>
+<p><b>Random assignment</b> uses a chance device to decide which unit gets which treatment. You can number the units and let a computer shuffle the list, or draw slips from a box. When all units go into one draw, the plan is a <b>completely randomized design</b>.</p>
+<p>Why chance? Any other rule could be linked to something that affects the response. If the healthiest seedlings catch your eye first, they end up in one group. A coin does not see health, age or genes. So it spreads all of them over the groups, including the ones that nobody thought of. No other method does that.</p>
+<div class="worked">
+<p><b>Worked problem: assign by lot.</b> Ten tanks, numbered 1 to 10, are to get food A or food B, five each. A computer shuffles the numbers and gives 7, 2, 10, 5, 1, 9, 4, 8, 3, 6. Who gets what?</p>
+<p><b>1. Rule set before the shuffle:</b> the first five numbers get food A.</p>
+<p><b>2. Food A:</b> tanks 7, 2, 10, 5 and 1. <b>Food B:</b> tanks 9, 4, 8, 3 and 6.</p>
+<p><b>3. Keep it.</b> If you reshuffle until the list "looks random", you are choosing again.</p>
+</div>
+<p>Chance does not promise equal groups. By luck, one may hold more heavy animals. Such luck shrinks as groups grow, and later chapters show how to allow for it.</p>
+
+<h2>Two kinds of chance</h2>
+<p>Random assignment sounds like the random sampling of Chapter 1. They do different jobs.</p>
+<table class="compare">
+<thead><tr><th></th><th>Random sampling</th><th>Random assignment</th></tr></thead>
+<tbody>
+<tr><th>Chance decides</th><td>who gets into the study</td><td>who gets which treatment</td></tr>
+<tr><th>Protects against</th><td>sampling bias</td><td>confounding</td></tr>
+<tr><th>Supports</th><td>carrying the result to the population</td><td>naming the treatment as the cause</td></tr>
+<tr><th>Typical use</th><td>surveys, field counts</td><td>lab experiments, trials of drugs</td></tr>
+</tbody>
+</table>
+<p>Few experiments on people have both. Most take volunteers and assign them by lot. Their conclusion about cause is sound for people like those volunteers. How far it reaches beyond them is a matter of judgment.</p>
+
+<h2>Replication: count the right thing</h2>
+<p><b>Replication</b> means giving each treatment to several experimental units. Units differ even when they are treated alike. You need to see how much, before you can call a gap between treatments large.</p>
+<figure id="fig-chambers" data-fig="chambers-units"><figcaption>Both plans measure sixty plants. Just one of them can tell a warm chamber from an odd one.</figcaption></figure>
+<p>The unit is the smallest thing that gets a treatment on its own. A chamber gets a temperature. A pond gets a dye. A classroom gets a teaching method. Plants, snails and students inside are measured, but they share one treatment and one set of mishaps.</p>
+<p><b>Pseudoreplication</b> is counting such things as if they were independent. Stuart Hurlbert made the word known in 1984, when he found it in about half of the ecology experiments that had used statistical tests. It has not gone away. Stanley Lazic looked through one 2008 issue of a leading neuroscience journal and found signs of it in 12% of the papers, and too little detail to tell in another 36%.</p>
+
+<h2>Biological and technical replicates</h2>
+<p>In the lab, a <b>biological replicate</b> is a separate animal, plant or independently grown culture. A <b>technical replicate</b> is a repeated measurement of the same sample. Both are useful. The technical ones show how exact the method is. The biological ones show how much living things differ, and they are what n counts.</p>
+<figure id="fig-fish" data-fig="fish-readings-replicates"><figcaption>The nine readings form three tight clusters. There are three pieces of news here, not nine.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from readings to units.</b> Two fields get compost and two do not, by lot. In each field three soil samples are taken. Worms per sample: compost 14, 16, 18 and 22, 24, 26; no compost 9, 10, 11 and 15, 17, 19. Compare the treatments.</p>
+<p><b>1. What got the treatment?</b> A field. So there are 2 units for each treatment, not 6.</p>
+<p><b>2. Average within each field:</b> 16 and 24 with compost, 10 and 17 without.</p>
+<p><b>3. Compare the field means:</b> $\frac{16 + 24}{2} - \frac{10 + 17}{2} = 20 - 13.5 = 6.5$ worms.</p>
+<p><b>4. How sure?</b> Two fields with the same treatment differ by 7 or 8 worms. A gap of 6.5 between treatments is no surprise next to that. More fields are needed, and more samples in these four would not replace them.</p>
+</div>
+<p>Averaging first is the simple cure, and it is always allowed. There are also methods that keep all the readings and tell the program which ones belong together. They come later in the course.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Random" for "in no special order".</b> Taking whichever mouse comes to hand picks the slow ones first. Use numbers and a chance device.</li>
+<li><b>Randomizing the wrong thing.</b> If chambers get the treatment, draw lots for chambers.</li>
+<li><b>Thinking that random assignment makes the sample representative.</b> It balances the groups. It does not change who volunteered.</li>
+<li><b>Raising n by measuring again.</b> Ask what new unit got the treatment.</li>
+</ul>

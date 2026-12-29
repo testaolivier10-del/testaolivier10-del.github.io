@@ -1,0 +1,71 @@
+{
+ "topic": "randomization-replication",
+ "hook": "A team measures 60 bean plants and still has a sample size of one for each temperature. Nothing is wrong with the plants. The trouble is that they all stand in two boxes.",
+ "prereq": [
+  {
+   "q": "A heater warms a whole tank with 50 eggs. What is the experimental unit?",
+   "options": [
+    "The tank",
+    "The egg",
+    "The heater"
+   ],
+   "correct": 0,
+   "why": "The unit is the smallest thing that gets the treatment on its own.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "What two links make a variable a confounder?",
+   "options": [
+    "To the groups and to the response",
+    "To the groups and to the sample size",
+    "To the response and to the units of measurement"
+   ],
+   "correct": 0,
+   "why": "Random assignment cuts the link to the groups.",
+   "review": "confounding-cause"
+  }
+ ],
+ "figure": {
+  "figure": "chambers-units",
+  "caption": "Count the boxes, not the plants. Then think about what happens if one box misbehaves."
+ },
+ "chain": [
+  {
+   "cause": "Chance decides which unit gets which treatment",
+   "effect": "no other difference can line up with the treatment, apart from luck"
+  },
+  {
+   "cause": "Each treatment goes to several units",
+   "effect": "you see how much units differ on their own"
+  },
+  {
+   "cause": "The gap between treatments is large against that",
+   "effect": "luck becomes a poor explanation"
+  },
+  {
+   "cause": "Measurements of one unit are counted as units",
+   "effect": "the study looks larger and surer than it is"
+  }
+ ],
+ "ideas": [
+  "<b>Random assignment</b> decides who gets what. It supports a claim about cause.",
+  "<b>Random sampling</b> decides who gets into the study. It supports carrying the result to the population.",
+  "<b>Replication</b> means more experimental units. More measurements of one unit do not count.",
+  "To avoid <b>pseudoreplication</b>, average within each unit first."
+ ],
+ "misconception": {
+  "wrong": "We took 25 snails in each of 4 ponds, so n is 100.",
+  "right": "The ponds got the treatment. So n is 4. Average the snails of each pond."
+ },
+ "check": [
+  "bst-randomization-replication-1",
+  "bst-randomization-replication-2",
+  "bst-randomization-replication-3",
+  "bst-randomization-replication-5",
+  "bst-randomization-replication-7",
+  "bst-randomization-replication-9",
+  "bst-randomization-replication-14",
+  "bst-randomization-replication-16"
+ ],
+ "summary": "Random assignment lets chance decide who gets which treatment, so confounders known and unknown are balanced apart from luck. Replication gives each treatment to several experimental units. Pseudoreplication counts readings, cells or animals that share one treatment as if they were independent. Find the thing that got the treatment on its own, and count that."
+}
