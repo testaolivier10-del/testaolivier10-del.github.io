@@ -1,0 +1,20 @@
+{
+ "indicator-variable": {
+  "def": "A variable that is 1 for units in one category and 0 for all others. It lets a regression use categories."
+ },
+ "reference-level": {
+  "def": "The category that has no indicator variable. The intercept describes it, and the other categories are compared with it."
+ },
+ "covariate": {
+  "def": "A numerical variable put into a model to account for differences between units, such as the size or the score at the start."
+ },
+ "analysis-of-covariance": {
+  "def": "A comparison of group means that also uses a numerical covariate. The same as a regression with indicator variables and a covariate."
+ },
+ "adjusted-mean": {
+  "def": "The mean predicted for a group at one common value of the covariate, usually the overall mean."
+ },
+ "equal-slopes-assumption": {
+  "def": "The assumption that the line of the response against the covariate has the same slope in each group."
+ }
+}

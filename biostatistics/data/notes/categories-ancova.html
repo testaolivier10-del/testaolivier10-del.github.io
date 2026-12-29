@@ -1,0 +1,55 @@
+<p>A biologist measures 8 geckos on an island and 8 on the mainland (invented data). The island jaws are longer: 15.61 mm against 12.48 mm, a gap of 3.14 mm. But the island geckos are also bigger, 66 mm long against 58 mm. A big gecko has a big jaw anywhere. To compare fairly, compare geckos of equal length.</p>
+
+<h2>Turning a category into a number</h2>
+<p>A regression needs numbers, and "island" is not a number. An <b>indicator variable</b>, also called a dummy variable, solves this. It is 1 for units in the category and 0 for the others. The category without an indicator is the <b>reference level</b>.</p>
+<p>Take one variable with two levels and nothing else. Then the intercept is the mean of the reference group, and the coefficient of the indicator is the difference between the two means. Testing this coefficient gives the same result as the pooled two-sample <i>t</i>-test.</p>
+<p>A category with three levels needs two indicators. In general, <i>c</i> levels need $c - 1$. The last level is known when all the others are 0, so a further indicator would add nothing.</p>
+<figure id="fig-coding" data-fig="ancova-indicator-coding"><figcaption>Each coefficient is a step from the reference level, here sand.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three soils.</b> Seeds take 10 days on average to germinate in sand, 7 in loam and 13 in clay, with 6 pots of each. Sand is the reference level. Write the equation, and find the mean for clay from it.</p>
+<p><b>1. Intercept.</b> The mean of the reference level: 10.</p>
+<p><b>2. Coefficients.</b> Loam: $7 - 10 = -3$. Clay: $13 - 10 = 3$.</p>
+<p><b>3. Equation.</b> $\widehat{\text{days}} = 10 - 3 \times \text{loam} + 3 \times \text{clay}$.</p>
+<p><b>4. Clay.</b> Loam is 0 and clay is 1: $10 - 0 + 3 = 13$ days.</p>
+<p><b>5. What is not in the output.</b> Loam against clay. Subtract the coefficients, $3 - (-3) = 6$ days, or make one of them the reference level.</p>
+</div>
+<p>The overall F-test of this regression, 22.5 with 2 and 15 degrees of freedom, is exactly the F of a one-way ANOVA. ANOVA <i>is</i> a regression with indicators.</p>
+
+<h2>Groups plus a covariate: ANCOVA</h2>
+<p>A <b>covariate</b> is a numerical variable that goes into the model to account for differences between units. A model with groups and a covariate is an <b>analysis of covariance</b>, or ANCOVA. For the geckos:</p>
+<p>$$\widehat{\text{jaw}} = 0.91 + 0.199 \times \text{length} + 1.54 \times \text{island}$$</p>
+<p>For the mainland, island = 0, and the line is $0.91 + 0.199 \times \text{length}$. For the island, the whole line is 1.54 higher. The two lines are parallel.</p>
+<figure id="fig-jaws" data-fig="ancova-gecko-jaws"><figcaption>The raw gap between the group means is 3.14 mm. For geckos of equal length it is 1.54 mm.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: adjusted means.</b> Compare the jaws at the mean length of all 16 geckos, 62 mm. The coefficient of island has a standard error of 0.248.</p>
+<p><b>1. Mainland.</b> $0.91 + 0.199 \times 62 = 13.25$ mm.</p>
+<p><b>2. Island.</b> $13.25 + 1.54 = 14.79$ mm. These two are the <b>adjusted means</b>.</p>
+<p><b>3. Where did the rest go?</b> The island geckos are 8 mm longer, and $0.199 \times 8 = 1.59$. So $3.14 = 1.54 + 1.59$, apart from rounding: one part is special to the island, the other is body size.</p>
+<p><b>4. Test.</b> $t = \frac{1.54}{0.248} = 6.2$ with $16 - 2 - 1 = 13$ degrees of freedom, p below 0.001.</p>
+<p><b>5. Conclusion.</b> For the same body length, island geckos have jaws about 1.5 mm longer. The study does not say why. Food, ancestry and age could all differ.</p>
+</div>
+
+<h2>Two reasons to use a covariate</h2>
+<table class="compare">
+<thead><tr><th></th><th>Observational study</th><th>Randomized experiment</th></tr></thead>
+<tbody>
+<tr><th>Groups at the start</th><td>may differ in the covariate</td><td>differ by chance alone</td></tr>
+<tr><th>Main gain</th><td>compares like with like</td><td>removes scatter, so the standard error shrinks</td></tr>
+<tr><th>Estimate</th><td>can change a lot</td><td>changes little</td></tr>
+<tr><th>Caution</th><td>other differences remain</td><td>choose the covariate before you see the results</td></tr>
+</tbody>
+</table>
+<p>In a trial, do not adjust for something that the treatment itself may have changed. Use values from before the treatment.</p>
+
+<h2>Are the lines parallel?</h2>
+<p>ANCOVA rests on the <b>equal slopes assumption</b>. If the slopes differ, the gap between the groups depends on the covariate, and one number cannot describe it. That is an interaction between a group and a numerical variable.</p>
+<p>To check, plot the groups with separate lines. Then add the product, length × island, to the model. Its coefficient is the difference between the slopes. For the geckos it is 0.023 with p = 0.52, so there is no clear sign of different slopes, and the simpler model stands. If the slopes do differ, keep the product, and report the slope of each group or the gap at a few chosen values.</p>
+<p>The other conditions are those of regression: independent units, straight lines, equal scatter, and roughly normal residuals. The groups should also overlap in the covariate. If all island geckos were longer than all mainland geckos, the comparison would rest on lines drawn beyond the data.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Coding three categories as 1, 2, 3.</b> The model would treat them as amounts.</li>
+<li><b>Reading a coefficient as a group mean.</b> It is a difference from the reference level.</li>
+<li><b>Forgetting which level is the reference.</b> Programs often take the first in the alphabet.</li>
+<li><b>Reading the indicator alone when a product is in the model.</b> Then it is the gap at a covariate value of 0.</li>
+</ul>

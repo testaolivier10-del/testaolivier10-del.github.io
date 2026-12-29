@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "categories-ancova-s1": {
+   "kind": "quantitative",
+   "title": "Pulse and sport",
+   "text": "A sports clinic records the resting pulse of 80 students: 20 rowers, 20 runners, 20 climbers and 20 who play no sport. A regression uses three indicator variables. Students with no sport are the reference level.",
+   "invented": true,
+   "table": {
+    "caption": "Resting pulse (beats per minute) by sport, residual df = 76 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "t",
+     "p"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "71.2",
+      "1.48",
+      "48.1",
+      "below 0.001"
+     ],
+     [
+      "Rower",
+      "−14.5",
+      "2.10",
+      "−6.90",
+      "below 0.001"
+     ],
+     [
+      "Runner",
+      "−12.3",
+      "2.10",
+      "−5.86",
+      "below 0.001"
+     ],
+     [
+      "Climber",
+      "−6.8",
+      "2.10",
+      "−3.24",
+      "0.002"
+     ]
+    ]
+   }
+  },
+  "categories-ancova-s2": {
+   "kind": "quantitative",
+   "title": "Two programs after a knee operation",
+   "text": "Sixty patients are randomly assigned to the usual exercises or to a new program, 30 to each. Knee function is scored from 0 to 100 (higher is better) before the program and 12 weeks later. The response is the later score. The mean score at the start was 41.8 in the usual group and 41.7 in the new group.",
+   "invented": true,
+   "table": {
+    "caption": "Two models for the score after 12 weeks, n = 60 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Without the starting score: coefficient (SE)",
+     "With the starting score: coefficient (SE)"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "51.4 (2.09)",
+      "10.7 (3.68)"
+     ],
+     [
+      "New program (1 = yes)",
+      "5.53 (2.95)",
+      "5.60 (1.62)"
+     ],
+     [
+      "Starting score",
+      "not in the model",
+      "0.976 (0.084)"
+     ],
+     [
+      "Residual standard deviation",
+      "11.4",
+      "6.3"
+     ]
+    ]
+   }
+  },
+  "categories-ancova-s3": {
+   "kind": "quantitative",
+   "title": "Claws of males and females",
+   "text": "Fifty crabs of one species, 25 of each sex, are measured. The response is claw length (mm). The model has shell width (mm), an indicator for males, and their product.",
+   "invented": true,
+   "table": {
+    "caption": "Claw length against shell width and sex, n = 50 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "p"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "0.29",
+      "1.15",
+      "0.80"
+     ],
+     [
+      "Width",
+      "0.551",
+      "0.054",
+      "below 0.001"
+     ],
+     [
+      "Male",
+      "−5.00",
+      "1.82",
+      "0.008"
+     ],
+     [
+      "Male × width",
+      "0.685",
+      "0.083",
+      "below 0.001"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-categories-ancova-1",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean pulse of the climbers, in beats per minute?",
+   "stimulus": "categories-ancova-s1",
+   "why": {
+    "correct": "$71.2 - 6.8 = 64.4$. The intercept is the mean of the reference group, and the coefficient is the difference from it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      71.2,
+      6.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -6.8,
+      "why": "That is the difference from students with no sport. Add it to the intercept."
+     },
+     {
+      "value": 71.2,
+      "why": "That is the mean of the reference group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-2",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many beats per minute is the mean of the climbers higher than the mean of the rowers?",
+   "stimulus": "categories-ancova-s1",
+   "why": {
+    "correct": "$-6.8 - (-14.5) = 7.7$. Both are measured from the same reference, so the intercept cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -6.8,
+      -14.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6.8,
+        14.5
+       ]
+      },
+      "why": "Both groups are below the reference. Subtract one difference from the other."
+     },
+     {
+      "value": 14.5,
+      "why": "That compares rowers with students who play no sport."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-3",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the p-value of 0.002 for climbers test?",
+   "stimulus": "categories-ancova-s1",
+   "options": [
+    "Whether climbers and runners have the same mean pulse",
+    "Whether the mean pulse of climbers is zero",
+    "Whether climbers and students with no sport have the same mean",
+    "Whether the four groups in the study share one mean pulse, whatever the sport"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tests in the output depend on which group is the reference.",
+    "options": [
+     "Neither of these is the reference level.",
+     "A coefficient here is a difference, not a mean.",
+     "Right: each indicator is compared with the reference level.",
+     "That is the job of the overall F-test."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-4",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second student makes rowers the reference level. What changes?",
+   "stimulus": "categories-ancova-s1",
+   "options": [
+    "The predicted mean of each group",
+    "The coefficients and what they are compared with",
+    "The residuals and R² of the model",
+    "The number of indicator variables that are needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The choice of reference is about convenience. Pick the group that makes the comparisons you want.",
+    "options": [
+     "The four group means are the same whatever the coding.",
+     "Right: the intercept becomes 56.7, and the others are differences from rowers.",
+     "The predictions are the same, so the residuals are too.",
+     "Four groups need three indicators with any reference."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-5",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find <i>t</i> for the new program in the model with the starting score.",
+   "stimulus": "categories-ancova-s2",
+   "why": {
+    "correct": "$t = \\frac{5.60}{1.62} = 3.46$ with $60 - 2 - 1 = 57$ degrees of freedom, p = 0.001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.6,
+      1.62
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.53,
+        2.95
+       ]
+      },
+      "why": "That is the model without the starting score."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.976,
+        0.084
+       ]
+      },
+      "why": "That is the test of the starting score."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-6",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The estimate hardly changes, but its standard error falls from 2.95 to 1.62. Why?",
+   "stimulus": "categories-ancova-s2",
+   "options": [
+    "The second model has more patients in each group",
+    "The groups had very different scores at the start",
+    "A second variable adds information, and more information makes a standard error shrink",
+    "The starting score explains much of the scatter in the later score"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a randomized trial, a covariate is there mainly for precision. Chance has already balanced the groups on average.",
+    "options": [
+     "Both models use the same 60 patients.",
+     "The means at the start were 41.8 and 41.7, so nearly equal.",
+     "Extra variables can also make a standard error larger.",
+     "Right: less unexplained scatter makes the comparison sharper."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-7",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the predicted later score of a patient who starts at 50 and gets the new program. Then give its value.",
+   "stimulus": "categories-ancova-s2",
+   "why": {
+    "correct": "$10.7 + 5.60 + 48.8 = 65.1$ points."
+   },
+   "setup": {
+    "answer": "10.7 + 5.60*1 + 0.976*50",
+    "mistakes": [
+     {
+      "expr": "10.7 + 0.976*50",
+      "why": "The indicator is 1 for the new program, so add 5.60."
+     },
+     {
+      "expr": "51.4 + 5.60 + 0.976*50",
+      "why": "The intercept 51.4 belongs to the other model."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       10.7,
+       5.6,
+       {
+        "fn": "mul",
+        "args": [
+         0.976,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bst-categories-ancova-8",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When should the team decide to put the starting score in the model?",
+   "stimulus": "categories-ancova-s2",
+   "options": [
+    "Before the results are seen, in the plan of the trial",
+    "After comparing the p-values of both models",
+    "When the groups differ significantly at the start",
+    "When the first model has not reached a p-value below 0.05"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name the covariates in advance, and pick those that are known to predict the outcome.",
+    "options": [
+     "Right: then nobody can pick the model with the nicer p-value.",
+     "That is choosing the result. One p-value is 0.066 and the other 0.001.",
+     "With random assignment such differences are chance, and this test is a poor guide.",
+     "Trying models until one is significant inflates the Type I error rate."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-9",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of claw length against shell width for males.",
+   "stimulus": "categories-ancova-s3",
+   "why": {
+    "correct": "$0.551 + 0.685 = 1.236$ mm of claw for each mm of shell. For females the product term is zero, so their slope is 0.551."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.551,
+      0.685
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.685,
+      "why": "That is how much steeper the line of the males is. Add the slope of the females."
+     },
+     {
+      "value": 0.551,
+      "why": "That is the slope for females, where the indicator is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-10",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much longer is the predicted claw of a male than of a female, if both shells are 20 mm wide?",
+   "stimulus": "categories-ancova-s3",
+   "why": {
+    "correct": "$-5.00 + 0.685 \\times 20 = 8.70$ mm. The width term itself is the same for both and cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -5,
+      {
+       "fn": "mul",
+       "args": [
+        0.685,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -5,
+      "why": "That is the difference at a width of 0 mm, which no crab has."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.685,
+        20
+       ]
+      },
+      "why": "Add the coefficient of the indicator, −5.00, as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-11",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the coefficient −5.00 of \"Male\" describe in this model?",
+   "stimulus": "categories-ancova-s3",
+   "options": [
+    "The mean claw of males, compared with a reference value of zero",
+    "The gap between the sexes for a crab of average width",
+    "The change in claw length for each mm of shell in males",
+    "The gap between the two lines at a shell width of 0 mm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With a product in the model, the coefficient of the indicator is the gap where the covariate is 0.",
+    "options": [
+     "A mean claw length cannot be negative.",
+     "At an average width near 20 mm, males have the longer claws.",
+     "That is a slope. This term does not contain the width.",
+     "Right: the product term is zero there. No crab is that small."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-12",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would an ANCOVA without the product term mislead here?",
+   "stimulus": "categories-ancova-s3",
+   "options": [
+    "Claw length is not a categorical variable",
+    "The groups have the same number of crabs",
+    "It assumes one slope for both sexes, and the slopes differ",
+    "It has no indicator for sex, since sex has two levels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single \"adjusted difference\" makes sense when the lines are about parallel.",
+    "options": [
+     "The response in ANCOVA is numerical, as it should be.",
+     "Equal groups are fine for each of these models.",
+     "Right: the gap between the lines depends on the width.",
+     "Two levels need one indicator. That is the simplest case."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-13",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A variable for blood group has four categories: A, B, AB and O. How many indicator variables does a regression with an intercept need for it?",
+   "why": {
+    "correct": "One less than the number of categories: 3. The fourth category is the reference level, where all three are 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "With an intercept, a fourth indicator repeats what the other three already say."
+     },
+     {
+      "value": 1,
+      "why": "One indicator can separate two categories, not four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-14",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trout from two lakes differ in mass by 90 g on average. The heavier group is also 20 mm longer. Within each lake, mass rises by 3.2 g for each mm of length. What is the difference in mass at equal length, in g?",
+   "why": {
+    "correct": "Length accounts for $3.2 \\times 20 = 64$ g. The rest is $90 - 64 = 26$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      {
+       "fn": "mul",
+       "args": [
+        3.2,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.2,
+        20
+       ]
+      },
+      "why": "That is the part that length accounts for. Subtract it from the raw difference."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        90,
+        {
+         "fn": "mul",
+         "args": [
+          3.2,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "The heavier group is the longer one, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-15",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student codes three habitats as 1 = forest, 2 = meadow, 3 = marsh and puts this number into a regression. What is wrong?",
+   "options": [
+    "Categories should be coded from 0, so that forest is 0",
+    "It forces equal steps from forest to meadow to marsh",
+    "A regression needs at least four categories",
+    "The three habitats need three separate studies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give each category but one its own indicator.",
+    "options": [
+     "Starting at 0 does not cure the problem.",
+     "Right: the codes are names, but the model treats them as amounts.",
+     "Two are enough.",
+     "One model with two indicators compares them."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-16",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about ANCOVA and ANOVA are right? Select all that apply.",
+   "options": [
+    "ANCOVA is used when the response is categorical",
+    "One-way ANOVA is a regression with indicator variables and nothing else",
+    "ANCOVA repairs a badly designed study by making the groups equal",
+    "ANCOVA adds a numerical covariate to a comparison of groups"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "All these methods belong to one family, often called the general linear model.",
+    "options": [
+     "The response is numerical in both.",
+     "Right: the F-test and the p-value are the same.",
+     "It adjusts for the covariates that were measured, if the model is right.",
+     "Right: this is where the name comes from."
+    ]
+   }
+  },
+  {
+   "id": "bst-categories-ancova-17",
+   "unit": "many-variables",
+   "topic": "categories-ancova",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lizards from two valleys differ in tail length by 6.0 mm on average. In an ANCOVA with body length as covariate, the difference is 1.1 mm (95% interval −0.8 to 3.0). Complete the report.",
+   "why": {
+    "correct": "Compare like with like, and report the adjusted difference with its interval."
+   },
+   "specific": {
+    "frame": "Most of the raw difference reflects ___. For equal body length, the difference is ___, and the data ___ a difference of zero.",
+    "slots": {
+     "a": {
+      "label": "Reason",
+      "options": [
+       "a difference in body length",
+       "a difference in tail measurement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing suggests that the tails were measured differently."
+      }
+     },
+     "b": {
+      "label": "Adjusted difference",
+      "options": [
+       "1.1 mm",
+       "6.0 mm",
+       "4.9 mm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the difference without the covariate.",
+       "2": "That is the part that body length accounts for."
+      }
+     },
+     "c": {
+      "label": "Evidence",
+      "options": [
+       "are compatible with",
+       "rule out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Zero lies inside the interval from −0.8 to 3.0."
+      }
+     }
+    },
+    "model": "Most of the raw difference reflects a difference in body length. For equal body length, the difference is 1.1 mm, and the data are compatible with a difference of zero."
+   }
+  }
+ ]
+}
