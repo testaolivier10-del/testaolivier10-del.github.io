@@ -1,0 +1,198 @@
+{
+ "id": "frq-two-vaccines-one-virus",
+ "type": "problem",
+ "points": 9,
+ "title": "Two vaccines against one gut virus",
+ "units": [
+  "mucosal-immunity"
+ ],
+ "topics": [
+  "secretory-iga",
+  "mucosal-lymphoid-tissue",
+  "gut-microbiota-immunity"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Drops or a shot",
+  "invented": true,
+  "text": "A virus multiplies in the lining of the small intestine and causes diarrhea. In a few people it reaches the blood and harms the liver. Two test vaccines are compared in adults: drops by mouth with live, weakened virus, and a shot with killed virus. Each person later swallows a harmless test dose of the weakened virus, and the lab checks how many days virus can be found in the stool.",
+  "table": {
+   "caption": "One month after the vaccine (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "IgG in blood (units)",
+    "IgA in gut fluid (units)",
+    "People with virus in stool after the test dose",
+    "Days of shedding (mean)"
+   ],
+   "rows": [
+    [
+     "drops",
+     "120",
+     "60",
+     "75",
+     "18",
+     "1.5"
+    ],
+    [
+     "shot",
+     "120",
+     "110",
+     "5",
+     "92",
+     "6.2"
+    ],
+    [
+     "no vaccine",
+     "120",
+     "2",
+     "1",
+     "104",
+     "7.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why the drops raise IgA in the gut and the shot does not. Name the tissue where the response to the drops starts.",
+   "rubric": [
+    {
+     "point": "The drops reach the gut, where M cells pass the virus to a Peyer's patch and B cells are activated there.",
+     "accept": [
+      "gut-associated lymphoid tissue"
+     ]
+    },
+    {
+     "point": "Activated cells return to the gut wall and become plasma cells that make IgA, while a shot starts a response in a lymph node that drains the arm.",
+     "accept": [
+      "local start, local antibody"
+     ]
+    }
+   ],
+   "sample": "The drops hold live virus that reaches the small intestine. M cells pass it to a Peyer's patch, where B cells and T cells are activated. These cells travel by lymph and blood and come back to the gut wall, where plasma cells make IgA. A shot starts a response in a lymph node that drains the arm, and those cells carry a different address, so little IgA reaches the gut."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Work out how much each vaccine lowers the risk of shedding virus, compared with no vaccine. Show the steps.",
+   "rubric": [
+    {
+     "point": "Risks: 18/120 = 15%, 92/120 = 77%, 104/120 = 87%.",
+     "accept": [
+      "the three risks"
+     ]
+    },
+    {
+     "point": "Drops: 1 − 0.15/0.867 = 83%. Shot: 1 − 0.767/0.867 = 12%.",
+     "accept": [
+      "about 83% and about 12%"
+     ]
+    }
+   ],
+   "sample": "Shedding: 18/120 = 0.150 with drops, 92/120 = 0.767 with the shot, 104/120 = 0.867 without a vaccine. Drops lower the risk by 1 − 0.150/0.867 = 0.83, so 83%. The shot lowers it by 1 − 0.767/0.867 = 0.12, so about 12%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "efficacy",
+        "args": [
+         18,
+         120,
+         104,
+         120
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 85,
+       "why": "That is the difference in percentage points of the risks. Divide the difference by the risk without a vaccine."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "efficacy",
+          "args": [
+           92,
+           120,
+           104,
+           120
+          ]
+         }
+        ]
+       },
+       "why": "That is the result for the shot. Part b asks for both, and this one is the drops."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Health officials have to choose one vaccine for a region where the virus spreads from person to person through poor sanitation. Give one argument for each vaccine from the table, and say which protection a person who got the shot still has.",
+   "rubric": [
+    {
+     "point": "For the drops: they cut shedding by 83% and shorten it, so fewer people pass the virus on.",
+     "accept": [
+      "less spread"
+     ]
+    },
+    {
+     "point": "For the shot: it gives the highest IgG in blood, and it holds no live virus that could spread or cause illness.",
+     "accept": [
+      "higher IgG, no live virus"
+     ]
+    },
+    {
+     "point": "A person with the shot is protected against the severe form, because IgG in the blood stops the virus from reaching the liver.",
+     "accept": [
+      "IgG protects the inside of the body"
+     ]
+    }
+   ],
+   "sample": "For the drops: people who had them shed virus much less often (15% against 87%) and for a shorter time, so the virus spreads less in the region. For the shot: it gives the most IgG in the blood (110 units) and holds no live virus, which cannot then spread or cause illness. A person who had the shot is still well protected against the severe form of the disease, because IgG in blood and tissue keeps the virus from reaching the liver. What the shot hardly does is stop the virus from multiplying in the gut."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In a trial of the drops in another region, far fewer people responded. One idea is that their gut microbiota differs. Describe an experiment in mice that could test this idea, and say what result would support it.",
+   "rubric": [
+    {
+     "point": "Give germ-free mice the microbiota of one region or the other, then the drops, and measure IgA against the virus in the gut.",
+     "accept": [
+      "germ-free mice colonized with each microbiota"
+     ]
+    },
+    {
+     "point": "Support: the group with the microbiota from the region with weak responses makes less IgA, with everything else the same.",
+     "accept": [
+      "a difference between the two groups"
+     ]
+    }
+   ],
+   "sample": "Take germ-free mice of one strain. Give one group the gut microbiota of people from the region where the drops worked and another group the microbiota of people from the region where they worked poorly. Feed both the same drops, and measure IgA against the virus in the gut and virus in the stool. If the second group makes less IgA and sheds more, that supports the idea, because the mice, the vaccine and the food were the same and the microbiota was not."
+  }
+ ]
+}
