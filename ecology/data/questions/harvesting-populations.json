@@ -285,31 +285,43 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What is the yearly catch per boat with 20 boats, in tonnes?",
+   "q": "At what stock does the ground settle with 25 boats, in tonnes?",
    "stimulus": "harvesting-populations-s2",
    "why": {
-    "correct": "$120/20 = 6$ tonnes per boat."
+    "correct": "25 boats take $25 \\times 0.02 = 0.50$ of the stock a year. At balance $0.80(1 - N/600) = 0.50$, so $1 - N/600 = 0.625$ and $N = 225$ tonnes. That is halfway between the rows for 20 and 30 boats."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      120,
-      20
+      600,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          0.8
+         ]
+        }
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "tonnes/boat",
+    "unit": "tonnes",
     "askUnit": false,
-    "tol": 0.05,
+    "tol": 2,
     "mistakes": [
      {
-      "value": 9,
-      "why": "That is with 10 boats."
+      "value": 300,
+      "why": "That is with 20 boats. More boats leave a smaller stock."
      },
      {
-      "value": 120,
-      "why": "That is the catch of all boats together."
+      "value": 375,
+      "why": "That is the part of <i>K</i> that is gone. The stock is what is left, 600 − 375."
      }
     ]
    }

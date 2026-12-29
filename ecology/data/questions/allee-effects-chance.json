@@ -232,22 +232,17 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Managers start a new colony with young terns on a like sandbar. One in four leaves in the first week. What is the smallest number to release so that more than 20 stay?",
+   "q": "Managers start a new colony with young terns on a like sandbar. One in four leaves in the first week. How many must they release so that 24 stay, a few more than the 20 needed?",
    "stimulus": "allee-effects-chance-s1",
    "why": {
-    "correct": "$20/0.75 = 26.7$, so release at least 27 birds. Then $27 \\times 0.75 = 20.25$, just over 20. Any careful plan would add a wide margin."
+    "correct": "Three in four stay: $\\frac{24}{0.75} = 32$ birds. Any careful plan would add a wider margin."
    },
    "numeric": {
     "from": {
-     "fn": "round",
+     "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        20,
-        0.75
-       ]
-      }
+      24,
+      0.75
      ]
     },
     "prob": false,
@@ -256,12 +251,12 @@
     "tol": 0.4,
     "mistakes": [
      {
-      "value": 20,
-      "why": "Five of the 20 would leave. Then 15 are left, too few."
+      "value": 24,
+      "why": "Six of the 24 would leave. Then 18 are left, too few."
      },
      {
-      "value": 25,
-      "why": "Adding a quarter of 20 is not enough: 25 × 0.75 = 18.75."
+      "value": 30,
+      "why": "Adding a quarter of 24 is not enough: 30 × 0.75 = 22.5."
      }
     ]
    }

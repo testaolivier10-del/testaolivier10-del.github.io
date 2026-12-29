@@ -43,29 +43,32 @@
   },
   "human-population-ecology-s2": {
    "kind": "quantitative",
-   "title": "Two age structures",
-   "text": "In two countries nobody moves in or out. The table gives ages per 100 people.",
+   "title": "Two countries, step by step",
+   "text": "To keep the sums simple, count females in four age classes of 15 years. In each step of 15 years, all move up one class, and those in the last class die. Each female who is 15 to 29 at the start of a step has one daughter during it. Nobody moves in or out.",
    "invented": true,
    "table": {
-    "caption": "People by age (invented data for practice)",
+    "caption": "Females now, in millions (invented data for practice)",
     "cols": [
      "Country",
-     "Under 15",
-     "15 to 64",
-     "65 and over"
+     "0 to 14",
+     "15 to 29",
+     "30 to 44",
+     "45 to 59"
     ],
     "rows": [
      [
       "Dovia",
-      "45",
-      "52",
+      "8",
+      "6",
+      "4",
       "3"
      ],
      [
       "Marnland",
-      "13",
-      "60",
-      "27"
+      "2",
+      "3",
+      "4",
+      "4"
      ]
     ]
    }
@@ -137,37 +140,43 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "By what percent did births and deaths change the population in 1950?",
+   "q": "Use the rates in the table. By how many people did births exceed deaths in 2024?",
    "stimulus": "human-population-ecology-s1",
    "why": {
-    "correct": "$49.4 - 13.8 = 35.6$ per 1,000, which is 3.56% in a year."
+    "correct": "$10.3 - 10.0 = 0.3$ per 1,000, and $\\frac{0.3}{1000} \\times 1{,}245{,}449 = 374$ people. Growth from births has nearly stopped. (The rates are rounded, so the true number can be a hundred or so higher or lower.)"
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
       {
-       "fn": "sub",
+       "fn": "div",
        "args": [
-        49.4,
-        13.8
+        {
+         "fn": "sub",
+         "args": [
+          10.3,
+          10.0
+         ]
+        },
+        1000
        ]
       },
-      10
+      1245449
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "people",
     "askUnit": false,
-    "tol": 0.03,
+    "tol": 8,
     "mistakes": [
      {
-      "value": 35.6,
-      "why": "That is per 1,000. Divide by 10 to get percent."
+      "value": 3736,
+      "why": "0.3 per 1,000 is 0.0003, not 0.003."
      },
      {
-      "value": 6.32,
-      "why": "Births add and deaths take away. Subtract them."
+      "value": 12828,
+      "why": "Those are the births. Take the deaths away."
      }
     ]
    }
@@ -303,47 +312,43 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the dependency ratio of Dovia, per 100 people aged 15 to 64?",
+   "q": "How many females does Dovia have after one step, in millions?",
    "stimulus": "human-population-ecology-s2",
    "why": {
-    "correct": "$\\frac{45 + 3}{52} \\times 100 = 92$."
+    "correct": "The 6 million aged 15 to 29 have 6 million daughters. The classes are then 6, 8, 6 and 4: $6 + 8 + 6 + 4 = 24$ million. Before the step there were 21 million."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
-      100,
       {
-       "fn": "div",
+       "fn": "add",
        "args": [
-        48,
-        52
+        6,
+        8
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        6,
+        4
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 0.6,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.2,
     "mistakes": [
      {
-      "value": 48,
-      "why": "That is per 100 people of all ages. Divide by the 52 aged 15 to 64."
+      "value": 21,
+      "why": "That is the number now. 6 million are born in the step and 3 million die."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "div",
-         "args": [
-          45,
-          52
-         ]
-        }
-       ]
-      },
-      "why": "Add the 3 older people as well."
+      "value": 27,
+      "why": "Take away the 3 million in the last class. They die in this step."
      }
     ]
    }
@@ -356,22 +361,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Fertility in Dovia drops to replacement this year and stays there. What happens to the population?",
+   "q": "One daughter for each woman is replacement fertility here. What happens to Dovia in the steps after the first?",
    "stimulus": "human-population-ecology-s2",
    "options": [
-    "It stops growing at once",
-    "It grows for decades, then levels off",
-    "It shrinks from the first year onward, and by more each year",
-    "It goes on growing at the same rate"
+    "It holds at 24 million, since each woman is just replaced",
+    "It grows to 28 million and then stops growing",
+    "It falls back to the 21 million it started with",
+    "It goes on growing by 3 million in each step"
    ],
    "correct": 1,
    "why": {
-    "correct": "Today's children are the parents of the next decades.",
+    "correct": "Growth goes on until the large young classes have had their daughters.",
     "options": [
-     "That would need an age structure in which births equal deaths.",
-     "Right: many young people have yet to have children, and few are old. This is momentum.",
-     "Replacement does not mean fewer births than deaths. Here births stay higher for long.",
-     "Fewer births per woman slow the growth."
+     "The large class of 8 million has yet to have its daughters.",
+     "Right: the second step gives 8 + 6 + 8 + 6 = 28 million, and so does each later one. This is momentum.",
+     "Births are 8 million in the second step and deaths are 4 million.",
+     "Births and deaths come into balance after the second step."
     ]
    }
   },
@@ -383,22 +388,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Marnland has a total fertility rate of 1.4. Why do deaths exceed births there?",
+   "q": "By the same rule, Marnland shrinks from 13 to 12 million in the first step. Why?",
    "stimulus": "human-population-ecology-s2",
    "options": [
-    "Its health care is poor, so people die young",
-    "Its women have children at a young age",
-    "Its people aged 15 to 64 are leaving",
-    "It has few young adults and many old"
+    "One daughter for each woman is below replacement in Marnland",
+    "Its women have their daughters later in life than those of Dovia",
+    "Its young women leave to look for work in other countries",
+    "It has more people in the oldest class than of the age to have children"
    ],
    "correct": 3,
    "why": {
-    "correct": "A high crude death rate can come from an old population, not from bad health.",
+    "correct": "Ages can make deaths exceed births, even at replacement fertility.",
     "options": [
-     "Many live past 65, which points to long lives.",
-     "The table says nothing about this, and early births would raise growth.",
+     "The rule is the same for both, and it just replaces each woman.",
+     "The rule puts births at 15 to 29 in both countries.",
      "Nobody moves in or out.",
-     "Right: low fertility for decades made both."
+     "Right: 4 million die and 3 million are born."
     ]
    }
   },
@@ -453,22 +458,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Which country has the largest total footprint, and which the smallest?",
+   "q": "Ostland lowers its footprint per person to 4.0 gha, while its population grows by a quarter. What happens to its total footprint?",
    "stimulus": "human-population-ecology-s3",
    "options": [
-    "Ostland the largest, Pell the smallest",
-    "Quarra the largest, Pell the smallest",
-    "Pell the largest, Ostland the smallest",
-    "Pell the largest, Quarra the smallest"
+    "It falls by a fifth, since each person uses a fifth less",
+    "It rises by a quarter, since there are a quarter more people",
+    "It stays the same, since the two changes cancel out",
+    "It falls a little, since the saving is larger than the growth"
    ],
    "correct": 2,
    "why": {
-    "correct": "Both the number of people and the use per person count.",
+    "correct": "Both the number of people and the use per person count, so multiply.",
     "options": [
-     "That is the order per person, not in total.",
-     "Pell has 360 million gha, more than the other two.",
-     "Right: 360 against 200 million gha, with Quarra at 250.",
-     "Quarra has 250 million gha and Ostland 200."
+     "That leaves out the 10 million people who were added.",
+     "That leaves out the saving of each person.",
+     "Right: 40 × 5.0 and 50 × 4.0 are both 200 million gha.",
+     "A fifth less and a quarter more: 0.80 × 1.25 = 1."
     ]
    }
   },
@@ -579,9 +584,9 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "In 2025 about 132 million people were born and 63 million died (Our World in Data, from UN figures). The world had about 8.2 billion people. By what percent did it grow?",
+   "q": "A country has 60 million people. Of these, 21 million are under 15 and 3 million are 65 or older. What is its dependency ratio, per 100 people aged 15 to 64?",
    "why": {
-    "correct": "$132 - 63 = 69$ million. $69/8{,}200 = 0.84\\%$."
+    "correct": "$60 - 21 - 3 = 36$ million are 15 to 64. $\\frac{21 + 3}{36} \\times 100 = 67$."
    },
    "numeric": {
     "from": {
@@ -591,17 +596,19 @@
       {
        "fn": "div",
        "args": [
-        69,
-        8200
+        24,
+        36
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.02,
+    "tol": 0.7,
     "mistakes": [
+     {
+      "value": 40,
+      "why": "That is per 100 people of all ages. Divide by the 36 million aged 15 to 64."
+     },
      {
       "from": {
        "fn": "mul",
@@ -610,17 +617,13 @@
         {
          "fn": "div",
          "args": [
-          132,
-          8200
+          21,
+          36
          ]
         }
        ]
       },
-      "why": "Take the deaths away first."
-     },
-     {
-      "value": 8.4,
-      "why": "Check the units: 69 million out of 8,200 million."
+      "why": "Add the 3 million older people as well."
      }
     ]
    }
