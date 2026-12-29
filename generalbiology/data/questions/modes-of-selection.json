@@ -1,0 +1,633 @@
+{
+ "stimuli": {
+  "modes-of-selection-s1": {
+   "kind": "quantitative",
+   "title": "Swallows that nest under a bridge",
+   "text": "Cliff swallows nest on highway bridges and feed on insects over the road. Researchers collected birds killed by traffic over nearly 30 years and compared them with birds from the same colonies caught in nets. Road-killed birds had longer wings than the population at large. Over the years, the wings of the population grew shorter, and the number of road-killed birds fell although the colonies grew.",
+   "source": "Brown and Brown, Current Biology, 2013",
+   "table": {
+    "caption": "Thirty years at one set of colonies",
+    "cols": [
+     "Finding",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Mean wing length, road-killed birds (n = 104)",
+      "longer than the population"
+     ],
+     [
+      "Mean wing length, population (n = 134)",
+      "shorter, and falling over the years"
+     ],
+     [
+      "Road kills per year",
+      "falling"
+     ],
+     [
+      "Colony size near the roads",
+      "rising"
+     ]
+    ]
+   }
+  },
+  "modes-of-selection-s2": {
+   "kind": "quantitative",
+   "title": "Clutch size in a lizard",
+   "text": "A lizard lays one clutch a year. Researchers marked females, counted their eggs, and returned a year later to see which females were alive and which clutches had produced young. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "One population, one season (invented data for practice)",
+    "cols": [
+     "Eggs in the clutch",
+     "Females",
+     "Young alive after one year, per female"
+    ],
+    "rows": [
+     [
+      "2",
+      "40",
+      "1.1"
+     ],
+     [
+      "3",
+      "95",
+      "1.8"
+     ],
+     [
+      "4",
+      "150",
+      "2.4"
+     ],
+     [
+      "5",
+      "88",
+      "1.7"
+     ],
+     [
+      "6",
+      "35",
+      "0.9"
+     ]
+    ]
+   }
+  },
+  "modes-of-selection-s3": {
+   "kind": "quantitative",
+   "title": "A moth with two kinds of jaw",
+   "text": "On one island, caterpillars of a moth feed either on tough old leaves or on soft new shoots. Researchers measured jaw width in 400 caterpillars and followed how many of each reached adulthood. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Four classes of jaw width (invented data for practice)",
+    "cols": [
+     "Jaw width (mm)",
+     "Caterpillars",
+     "Reached adulthood (%)"
+    ],
+    "rows": [
+     [
+      "0.6 to 0.8",
+      "96",
+      "42"
+     ],
+     [
+      "0.9 to 1.1",
+      "128",
+      "17"
+     ],
+     [
+      "1.2 to 1.4",
+      "126",
+      "44"
+     ],
+     [
+      "1.5 to 1.7",
+      "50",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-modes-of-selection-1",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which mode of selection narrows the spread of a trait without moving its mean?",
+   "options": [
+    "Directional selection",
+    "Stabilizing selection",
+    "Disruptive selection",
+    "No selection at all"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions of any curve: did the mean move, and did the spread change?",
+    "options": [
+     "That moves the mean toward one end.",
+     "Right: both extremes do worse, and the middle stays.",
+     "That removes the middle and widens the spread.",
+     "Then the spread would stay as it is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-2",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which mode of selection do these findings describe?",
+   "stimulus": "modes-of-selection-s1",
+   "options": [
+    "Stabilizing selection",
+    "Disruptive selection",
+    "Directional, toward shorter wings",
+    "No selection, only chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Short wings let a bird take off steeply and turn sharply, which helps when a truck is coming.",
+    "options": [
+     "The mean moved, so it is not stabilizing.",
+     "That would leave two groups, and the trait moved one way.",
+     "Right: the long-winged end was removed, and the mean fell.",
+     "Chance would not favor the short end year after year."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-3",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does comparing road-killed birds with netted birds matter?",
+   "stimulus": "modes-of-selection-s1",
+   "options": [
+    "The birds that died were not a random sample",
+    "It shows how many birds the colony holds",
+    "It proves that traffic is the only cause of death",
+    "It shows that wing length is inherited"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection means that who dies depends on the trait.",
+    "options": [
+     "Right: without the comparison, a pile of dead birds says nothing about selection.",
+     "Colony size was counted separately.",
+     "Many other causes act too.",
+     "That needs a separate study."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-4",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What else could explain shorter wings in the population over 30 years, and what would you measure to test it?",
+   "stimulus": "modes-of-selection-s1",
+   "options": [
+    "The birds got older; measure their ages",
+    "Another cause favored short wings; measure colonies far from roads",
+    "Wing length is not heritable; measure the wings of road-killed birds only",
+    "The nets caught small birds more easily; measure the length of the road"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Finding a plausible alternative, and naming the measurement that would decide, is most of what careful work is.",
+    "options": [
+     "Older birds do not grow shorter wings.",
+     "Right: a colony with no traffic is the comparison that separates the two.",
+     "That measures the same group again.",
+     "The road’s length does not test the nets."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-5",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which clutch size has the highest fitness?",
+   "stimulus": "modes-of-selection-s2",
+   "options": [
+    "2 eggs",
+    "4 eggs",
+    "6 eggs",
+    "All sizes do equally well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More eggs is not more offspring once each egg gets less yolk and the mother is more exposed.",
+    "options": [
+     "It gives 1.1 surviving young.",
+     "Right: 2.4 surviving young, the highest in the table.",
+     "Laying the most eggs gives the fewest survivors here, 0.9.",
+     "They range from 0.9 to 2.4."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-6",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the relative fitness of a female that lays 6 eggs, with the best clutch size set to 1?",
+   "stimulus": "modes-of-selection-s2",
+   "why": {
+    "correct": "$\\frac{0.9}{2.4} = 0.38$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.9,
+      2.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the count of surviving young, not a relative fitness."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.4,
+        0.9
+       ]
+      },
+      "why": "That compares the best with this one. Divide by the best."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-7",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mode of selection is acting on clutch size here?",
+   "stimulus": "modes-of-selection-s2",
+   "options": [
+    "Directional, toward more eggs",
+    "Directional, toward fewer eggs",
+    "Disruptive, favoring 2 and 6 eggs",
+    "Stabilizing, favoring 4 eggs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stabilizing selection is common for traits that have been under the same conditions for a long time.",
+    "options": [
+     "The largest clutches do worst.",
+     "The smallest clutches do badly too.",
+     "Those two are the worst.",
+     "Right: both extremes do worse than the middle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-8",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new predator arrives that takes mostly adult females, so few survive to a second year. What would you expect?",
+   "stimulus": "modes-of-selection-s2",
+   "options": [
+    "Selection may favor larger clutches",
+    "Selection would shift toward 2 eggs",
+    "Clutch size would stop being heritable",
+    "Selection would stop acting on clutch size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best value of a trait is set by the conditions, so a change in conditions can move it.",
+    "options": [
+     "Right: when a female is unlikely to breed again, the cost of a large clutch matters less.",
+     "Fewer eggs would leave even fewer young in one shot.",
+     "A predator does not change how a trait is inherited.",
+     "It would act differently, not stop."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-9",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which mode of selection do these numbers show?",
+   "stimulus": "modes-of-selection-s3",
+   "options": [
+    "Stabilizing",
+    "Directional",
+    "Disruptive",
+    "None of the three"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The outside classes here are two ways of feeding, not one trait pushed in one direction.",
+    "options": [
+     "The middle class does worst, not best.",
+     "Both ends of the range do well, so the mean does not move one way.",
+     "Right: survival is highest in the two outer classes and lowest in between.",
+     "Survival differs between classes by a factor of more than two."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-10",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many caterpillars with jaws of 1.2 to 1.4 mm reached adulthood?",
+   "stimulus": "modes-of-selection-s3",
+   "why": {
+    "correct": "$126 \\times 0.44 = 55$ caterpillars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      126,
+      0.44
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 126,
+      "why": "That is the number measured, before survival."
+     },
+     {
+      "value": 44,
+      "why": "That is the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-11",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason that middle jaws do badly?",
+   "stimulus": "modes-of-selection-s3",
+   "options": [
+    "Middle-sized caterpillars are eaten more by birds",
+    "A middle jaw suits neither food",
+    "Middle jaws are a new mutation",
+    "Middle-sized caterpillars hatch later in the year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where two ways of life need different values, the in-between value can be worst.",
+    "options": [
+     "Nothing in the data links jaw width to being eaten.",
+     "Right: it is a compromise, and each food rewards a different size.",
+     "They are the most common class in the sample.",
+     "The data say nothing about timing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-12",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the two kinds of caterpillar came to mate only with their own kind, what could happen over a long time?",
+   "stimulus": "modes-of-selection-s3",
+   "options": [
+    "The jaw widths would merge into one middle value",
+    "Both kinds would die out",
+    "Jaw width would stop being heritable",
+    "The two groups could become separate species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chapter 17 follows that route in detail.",
+    "options": [
+     "Mating within each group keeps the two apart.",
+     "Both survive better than the middle.",
+     "Mating patterns do not change inheritance.",
+     "Right: disruptive selection plus mating within each group is one route to new species."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-13",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a beetle population the mean body length is 11.0 mm. Only beetles above 13.0 mm breed, and the beetles that breed have a mean of 14.0 mm. Write the setup for the difference between the breeders and the whole population. Then give the number.",
+   "why": {
+    "correct": "The breeders are $14.0 - 11.0 = 3.0$ mm above the population mean. That difference is what selection has to work with."
+   },
+   "setup": {
+    "answer": "14.0 - 11.0",
+    "mistakes": [
+     {
+      "expr": "13.0 - 11.0",
+      "why": "The cutoff is not the mean of the breeders. Use their mean, 14.0."
+     },
+     {
+      "expr": "14.0 - 13.0",
+      "why": "Compare the breeders with the whole population, not with the cutoff."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       14.0,
+       11.0
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-14",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In that beetle population, the offspring of the breeders have a mean of 11.9 mm. What does that tell you?",
+   "options": [
+    "Nothing was inherited",
+    "Part of the difference was inherited",
+    "The whole difference was inherited",
+    "Selection acted on the offspring"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How much of the difference carries over is a measure of how heritable the trait is.",
+    "options": [
+     "Then the offspring would have the mean of the whole population, 11.0 mm.",
+     "Right: the mean moved 0.9 mm of the 3.0 mm, so some variation is genetic.",
+     "Then the offspring mean would be 14.0 mm.",
+     "The offspring are measured before any selection on them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-15",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the three modes.",
+   "why": {
+    "correct": "Read the curve: where did the mean go, and did the spread get wider or narrower?"
+   },
+   "specific": {
+    "frame": "Favoring one end of the range is ___ selection. Favoring the middle is ___ selection. Favoring both ends is ___ selection.",
+    "slots": {
+     "a": {
+      "label": "One end",
+      "options": [
+       "directional",
+       "disruptive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That favors both ends at once."
+      }
+     },
+     "b": {
+      "label": "Middle",
+      "options": [
+       "stabilizing",
+       "directional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That moves the mean to one side."
+      }
+     },
+     "c": {
+      "label": "Both ends",
+      "options": [
+       "disruptive",
+       "stabilizing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That removes the ends and keeps the middle."
+      }
+     }
+    },
+    "model": "Favoring one end of the range is directional selection. Favoring the middle is stabilizing selection. Favoring both ends is disruptive selection."
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-16",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A population is under stabilizing selection for a trait. Which statements are right? Select all that apply.",
+   "options": [
+    "The mean of the trait changes little between generations",
+    "Variation in the trait disappears in one generation",
+    "The spread of the trait narrows",
+    "Evolution has stopped in this population"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Keeping a trait in place takes work.",
+    "options": [
+     "Right: both tails are removed, so the middle stays.",
+     "Not right: new variation keeps arising, and the trait stays variable.",
+     "Right: fewer individuals at the extremes survive to breed.",
+     "Not right: removing the extremes is evolution, and it keeps the trait where it is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-modes-of-selection-17",
+   "unit": "evolution-populations",
+   "topic": "modes-of-selection",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A trait is under strong directional selection but does not change over ten generations. Which explanations fit? Select all that apply.",
+   "options": [
+    "The trait is not heritable in this population",
+    "Natural selection does not act on quantitative traits",
+    "Selection in the other direction acts at another stage of life",
+    "The population is too large to evolve"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "“Selected and did not move” is a useful signal: something is missing from the picture.",
+    "options": [
+     "Right: without heritable variation, selection cannot move it.",
+     "Not right: many such traits respond readily.",
+     "Right: an advantage in the young can be cancelled by a cost later.",
+     "Not right: large populations respond to selection well, and better than small ones."
+    ]
+   }
+  }
+ ]
+}
