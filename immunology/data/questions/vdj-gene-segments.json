@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "vdj-gene-segments-s1": {
+   "kind": "quantitative",
+   "title": "One person's antibody segments",
+   "text": "The table counts the working gene segments that one person inherited on a single copy of each antibody locus. The counts are invented, within the ranges that the IMGT gene database lists for people.",
+   "invented": true,
+   "table": {
+    "caption": "Working segments per locus (invented data for practice)",
+    "cols": [
+     "Locus",
+     "V",
+     "D",
+     "J"
+    ],
+    "rows": [
+     [
+      "Heavy chain",
+      "42",
+      "23",
+      "6"
+     ],
+     [
+      "Kappa light chain",
+      "36",
+      "0",
+      "5"
+     ],
+     [
+      "Lambda light chain",
+      "30",
+      "0",
+      "4"
+     ]
+    ]
+   }
+  },
+  "vdj-gene-segments-s2": {
+   "kind": "quantitative",
+   "title": "Probing a light chain locus",
+   "text": "DNA from four samples is cut at fixed short sequences, the pieces are sorted by size on a gel, and a probe lights up any piece that holds the exon of the kappa constant region. Kilobases are written kb.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces that hold the kappa constant exon (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Pieces that light up (kb)"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "11.8"
+     ],
+     [
+      "T cell clone",
+      "11.8"
+     ],
+     [
+      "B cell clone 1",
+      "7.3"
+     ],
+     [
+      "B cell clone 2",
+      "4.9 and 11.8"
+     ],
+     [
+      "Millions of mixed B cells",
+      "a faint smear and a weak 11.8"
+     ]
+    ]
+   }
+  },
+  "vdj-gene-segments-s3": {
+   "kind": "quantitative",
+   "title": "A map of one locus",
+   "text": "A simplified kappa locus is drawn with positions in kilobases (kb) from its left end. The constant exon is at 640. When a V segment joins a J segment, the DNA between them is cut out.",
+   "invented": true,
+   "table": {
+    "caption": "A simplified light chain locus (invented data for practice)",
+    "cols": [
+     "Element",
+     "Position (kb)"
+    ],
+    "rows": [
+     [
+      "V1",
+      "20"
+     ],
+     [
+      "V2",
+      "155"
+     ],
+     [
+      "V3",
+      "410"
+     ],
+     [
+      "J1",
+      "618"
+     ],
+     [
+      "J2",
+      "622"
+     ],
+     [
+      "J3",
+      "626"
+     ],
+     [
+      "C exon",
+      "640"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-vdj-gene-segments-1",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which gene segments are joined to build the variable region of an antibody <b>light</b> chain?",
+   "options": [
+    "One V segment and one J segment",
+    "One V segment and one C segment",
+    "One V, one D and one J segment",
+    "One D segment and one J segment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Light chains are V to J. Heavy chains are V to D to J.",
+    "options": [
+     "Right: light chain loci have no D segments, so two pieces make the variable region.",
+     "The constant region is connected later, when the RNA is spliced. The DNA joint is between V and J.",
+     "That is the recipe for a heavy chain. Light chain loci have no D segments.",
+     "A light chain has no D segment, and it does need a V segment, which codes for most of the variable region."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-2",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different V, D and J combinations can the heavy chain locus make?",
+   "stimulus": "vdj-gene-segments-s1",
+   "why": {
+    "correct": "One choice of each kind: $42 \\times 23 \\times 6 = 5796$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "vdj",
+     "args": [
+      42,
+      23,
+      6
+     ]
+    },
+    "prob": false,
+    "rel": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        42,
+        23,
+        6
+       ]
+      },
+      "why": "You added the segments. Each V can go with each D and each J, so the choices multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42,
+        6
+       ]
+      },
+      "why": "You left out the D segments. A heavy chain uses one of the 23."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-3",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different light chain combinations are possible, counting kappa and lambda together?",
+   "stimulus": "vdj-gene-segments-s1",
+   "why": {
+    "correct": "Kappa gives $36 \\times 5 = 180$ and lambda gives $30 \\times 4 = 120$. A light chain is one or the other, so add: 300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "vj",
+       "args": [
+        36,
+        5
+       ]
+      },
+      {
+       "fn": "vj",
+       "args": [
+        30,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        120
+       ]
+      },
+      "why": "You multiplied the two loci. One light chain comes from kappa <i>or</i> lambda, so the two totals are added."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        66,
+        9
+       ]
+      },
+      "why": "You pooled the segments of two loci. A kappa V joins a kappa J, and a lambda V joins a lambda J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-4",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percentage of these light chain combinations use the kappa locus?",
+   "stimulus": "vdj-gene-segments-s1",
+   "why": {
+    "correct": "$\\frac{180}{300} = 60\\%$. This is a share of <i>combinations</i>. The share of B cells that use kappa is a different measurement."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      180,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        66
+       ]
+      },
+      "why": "That is the share of V segments. Count combinations, V times J, for each locus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-5",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation ruins 21 of the 42 heavy chain V segments in this person. What happens to the number of heavy chain combinations?",
+   "stimulus": "vdj-gene-segments-s1",
+   "options": [
+    "It falls by 21 combinations",
+    "It falls to one eighth",
+    "It falls to one half",
+    "It stays at its old value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a product, a change in one factor changes the total by the same factor.",
+    "options": [
+     "Each lost V takes 23 × 6 = 138 combinations with it, not one.",
+     "That would need all three factors to be halved. Here D and J are untouched.",
+     "Right: the total is a product, so halving one factor halves the total.",
+     "Each V segment is one of the choices, so fewer V segments means fewer combinations."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-6",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the liver give one piece of 11.8 kb?",
+   "stimulus": "vdj-gene-segments-s2",
+   "options": [
+    "Its kappa locus is still in the germline arrangement",
+    "It makes more light chain than a B cell does",
+    "It has joined the same V and J in each cell",
+    "It has lost one of its two copies of the locus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Germline DNA is the starting point that rearranged genes are compared with.",
+    "options": [
+     "Right: both copies of the locus look alike, so both give the same piece.",
+     "A DNA gel shows gene arrangement. It says nothing about how much protein a cell makes.",
+     "Liver cells do not rearrange receptor genes at all.",
+     "Two identical copies also give one band, because the pieces are the same size."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-7",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the two pieces in B cell clone 2?",
+   "stimulus": "vdj-gene-segments-s2",
+   "options": [
+    "The clone uses kappa and lambda chains together",
+    "One copy is rearranged and one is not",
+    "The clone is a mixture of B cells and liver cells",
+    "The DNA was cut twice in the same place"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell has two copies of each locus, one from each parent, and they can differ.",
+    "options": [
+     "The probe finds the kappa constant exon, so lambda genes would not light up.",
+     "Right: the 11.8 kb piece matches germline DNA, and the 4.9 kb piece is new.",
+     "A clone comes from one cell. Each cell carries both arrangements, one on each chromosome.",
+     "Cutting at the same place would not give a new size. Rearrangement moved a cutting site closer to the constant exon."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-8",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do millions of mixed B cells give a smear instead of a sharp new band?",
+   "stimulus": "vdj-gene-segments-s2",
+   "options": [
+    "Clones differ in the V and J they joined",
+    "Their DNA breaks down faster than liver DNA does",
+    "Mixed B cells have more copies of the kappa locus",
+    "The probe binds V segments from other chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sharp band means that many cells share one arrangement. Doctors use this idea to see whether a B cell tumor grew from a single cell.",
+    "options": [
+     "Right: each arrangement gives its own size, and thousands of sizes blur together.",
+     "Broken DNA would also blur the 11.8 kb piece, which is still visible.",
+     "Each cell has two copies, as liver cells do.",
+     "The probe matches the kappa constant exon. It sits at one place in the genome."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-9",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mixed B cells are replaced by B cells from a patient, and a strong new band appears at 6.2 kb. What does it suggest?",
+   "stimulus": "vdj-gene-segments-s2",
+   "options": [
+    "The cells switched from kappa to lambda",
+    "Many of them descend from one B cell",
+    "The patient inherited a shorter kappa locus",
+    "The patient has no working V segments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare with the patient's other tissues before drawing the conclusion.",
+    "options": [
+     "The probe reports kappa DNA, and the size change shows a kappa rearrangement.",
+     "Right: one shared arrangement means one shared ancestor, a clone.",
+     "Then the liver would show that size as well. The band must be compared with other tissue first, and a new size limited to B cells points to a clone.",
+     "A band at a new size shows that joining did happen."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-10",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A B cell joins V2 to J2. How many kb of DNA are cut out?",
+   "stimulus": "vdj-gene-segments-s3",
+   "why": {
+    "correct": "The DNA between them goes: $622 - 155 = 467$ kb. The short length of the segments themselves is ignored."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      622,
+      155
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        640,
+        155
+       ]
+      },
+      "why": "You measured to the constant exon. The cut is at J2. The DNA between J2 and C stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-11",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which elements of this chromosome are still present in the DNA of that B cell after V2 joins J2? Select all that apply.",
+   "stimulus": "vdj-gene-segments-s3",
+   "options": [
+    "V3",
+    "J1",
+    "J3",
+    "V1"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Order on the chromosome decides. What lies between the joined segments is lost, and what lies outside them stays.",
+    "options": [
+     "V3 lies between V2 and J2, so it leaves with the piece that was cut out.",
+     "J1 lies between V2 and J2, so it leaves as well.",
+     "J3 lies between J2 and the constant exon, so it stays and is removed later from the RNA.",
+     "V1 lies to the left of V2, outside the piece that was cut out."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-12",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After V2 joins J2, how many kb separate the joined VJ piece from the constant exon?",
+   "stimulus": "vdj-gene-segments-s3",
+   "why": {
+    "correct": "Nothing between J2 and C was removed, so the distance is still $640 - 622 = 18$ kb. Splicing removes it from the RNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      640,
+      622
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "DNA joining does not bring in the constant exon. The gap stays in the DNA and is cut from the RNA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-13",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The V2 to J2 joint turns out to be useless. Which second joint could the same chromosome still make?",
+   "stimulus": "vdj-gene-segments-s3",
+   "options": [
+    "V3 to J1",
+    "V1 to J1",
+    "V3 to J3",
+    "V1 to J3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A light chain locus can try again with a V farther out and a J farther in. The next topics use this fact.",
+    "options": [
+     "Both of these lay between V2 and J2, and both are gone.",
+     "J1 was cut out with the first joint.",
+     "V3 was cut out when V2 joined J2.",
+     "Right: V1 lies to the left of the first joint and J3 to the right of it, so both are still there."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-14",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two joining steps that make a heavy chain message.",
+   "why": {
+    "correct": "DNA first and for good, RNA later."
+   },
+   "specific": {
+    "frame": "The V, D and J segments are joined in the ___. The joined piece is connected to the constant region in the ___, by ___.",
+    "slots": {
+     "a": {
+      "label": "Where V, D and J join",
+      "options": [
+       "DNA",
+       "RNA",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Segments are joined by cutting the chromosome itself, so the change is permanent.",
+       "2": "The protein is made after the gene and its message are complete."
+      }
+     },
+     "b": {
+      "label": "Where the constant region joins",
+      "options": [
+       "RNA",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An intron stays between J and C in the DNA and is removed from the RNA."
+      }
+     },
+     "c": {
+      "label": "Process",
+      "options": [
+       "splicing",
+       "translation",
+       "DNA repair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Translation reads the finished message. It does not connect exons.",
+       "2": "Repair enzymes close the V(D)J joint. The constant region is connected later."
+      }
+     }
+    },
+    "model": "V, D and J are joined in the DNA. The constant region is connected in the RNA by splicing."
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-15",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a heavy chain, which part of the binding site is coded where V, D and J meet?",
+   "options": [
+    "The hinge between the arms",
+    "The first loop, CDR1",
+    "The second loop, CDR2",
+    "The third loop, CDR3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The V segment carries CDR1 and CDR2 ready made. CDR3 is created by the joining.",
+    "options": [
+     "The hinge belongs to the constant region.",
+     "CDR1 is coded inside the V segment.",
+     "CDR2 is coded inside the V segment.",
+     "Right: the joint falls inside the third loop, which is why it varies the most."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-16",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nucleus is taken from a mature B cell and used to clone a mouse. What is unusual about the skin cells of that mouse?",
+   "options": [
+    "They have lost the antibody genes altogether",
+    "They make antibody and place it on their surface",
+    "They carry an already joined antibody gene",
+    "They can still join any V segment to any J segment"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mice like this were made in 2002 from the nuclei of mature lymphocytes. They showed that the DNA change is permanent.",
+    "options": [
+     "The genes are there, and at least one copy is rearranged.",
+     "The joined gene is present, but skin cells do not switch on antibody genes.",
+     "Right: rearrangement changed the DNA of the donor cell, and each cell of the clone copied that DNA.",
+     "Segments between the joined ones are gone from the rearranged copies."
+    ]
+   }
+  },
+  {
+   "id": "imm-vdj-gene-segments-17",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "vdj-gene-segments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person inherits roughly 100 V segments for antibodies, and even fewer D and J segments. How can they code for millions of antibodies?",
+   "options": [
+    "Each segment codes for thousands of full chains",
+    "Cells copy in new segments from microbes they meet",
+    "Segments and chains are combined in many ways",
+    "Each antibody chain folds into many shapes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Few parts, many combinations. That is the answer to the old puzzle of too many antibodies for the number of genes.",
+    "options": [
+     "A segment codes for one stretch of amino acids. The variety comes from combining.",
+     "The segments are inherited. Joining happens before any microbe is met.",
+     "Right: choices multiply inside each chain, and again when two chains pair.",
+     "One sequence folds into about one shape. Different antibodies have different sequences."
+    ]
+   }
+  }
+ ]
+}

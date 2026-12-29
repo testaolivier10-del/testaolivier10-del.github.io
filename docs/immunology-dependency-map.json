@@ -1849,6 +1849,1030 @@
    "lipid"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "pathogen",
+   "term": "pathogen",
+   "aliases": [],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": []
+  },
+  {
+   "id": "leukocyte",
+   "term": "leukocyte",
+   "aliases": [
+    "white blood cell"
+   ],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": []
+  },
+  {
+   "id": "innate-immunity",
+   "term": "innate immunity",
+   "aliases": [
+    "innate immune system",
+    "innate response"
+   ],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": [
+    "pathogen",
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "adaptive-immunity",
+   "term": "adaptive immunity",
+   "aliases": [
+    "adaptive immune system",
+    "adaptive response",
+    "acquired immunity"
+   ],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": [
+    "pathogen",
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "immunological-memory",
+   "term": "immunological memory",
+   "aliases": [
+    "immune memory"
+   ],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": [
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "autoimmunity",
+   "term": "autoimmunity",
+   "aliases": [
+    "autoimmune disease"
+   ],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "immunodeficiency",
+   "term": "immunodeficiency",
+   "aliases": [],
+   "taughtIn": "immune-system-overview",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "variolation",
+   "term": "variolation",
+   "aliases": [],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "attenuation",
+   "term": "attenuation",
+   "aliases": [
+    "attenuated"
+   ],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "antitoxin",
+   "term": "antitoxin",
+   "aliases": [],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": []
+  },
+  {
+   "id": "phagocytosis",
+   "term": "phagocytosis",
+   "aliases": [
+    "phagocyte",
+    "phagocytic cell"
+   ],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "humoral-immunity",
+   "term": "humoral immunity",
+   "aliases": [
+    "humoral response"
+   ],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "antitoxin"
+   ]
+  },
+  {
+   "id": "cell-mediated-immunity",
+   "term": "cell-mediated immunity",
+   "aliases": [
+    "cellular immunity",
+    "cell-mediated response"
+   ],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "thymus",
+   "term": "thymus",
+   "aliases": [],
+   "taughtIn": "history-of-immunology",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "hematopoietic",
+   "term": "hematopoiesis",
+   "aliases": [
+    "haematopoiesis"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "hematopoietic-stem-cell",
+   "term": "hematopoietic stem cell",
+   "aliases": [
+    "HSC"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "hematopoietic"
+   ]
+  },
+  {
+   "id": "progenitor-cell",
+   "term": "progenitor cell",
+   "aliases": [
+    "progenitor"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "hematopoietic-stem-cell"
+   ]
+  },
+  {
+   "id": "myeloid-lineage",
+   "term": "myeloid lineage",
+   "aliases": [
+    "myeloid cell",
+    "myeloid progenitor"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "progenitor-cell"
+   ]
+  },
+  {
+   "id": "lymphoid-lineage",
+   "term": "lymphoid lineage",
+   "aliases": [
+    "lymphoid progenitor"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "progenitor-cell"
+   ]
+  },
+  {
+   "id": "lymphocyte",
+   "term": "lymphocyte",
+   "aliases": [],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "lymphoid-lineage"
+   ]
+  },
+  {
+   "id": "neutrophil",
+   "term": "neutrophil",
+   "aliases": [],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "myeloid-lineage"
+   ]
+  },
+  {
+   "id": "monocyte",
+   "term": "monocyte",
+   "aliases": [],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "myeloid-lineage"
+   ]
+  },
+  {
+   "id": "colony-stimulating-factor",
+   "term": "colony-stimulating factor",
+   "aliases": [
+    "CSF",
+    "G-CSF",
+    "GM-CSF"
+   ],
+   "taughtIn": "hematopoiesis",
+   "dependsOn": [
+    "progenitor-cell",
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "macrophage",
+   "term": "macrophage",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "monocyte",
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "dendritic-cell",
+   "term": "dendritic cell",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "granulocyte",
+   "term": "granulocyte",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "eosinophil",
+   "term": "eosinophil",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "granulocyte"
+   ]
+  },
+  {
+   "id": "basophil",
+   "term": "basophil",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "granulocyte"
+   ]
+  },
+  {
+   "id": "mast-cell",
+   "term": "mast cell",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "myeloid-lineage"
+   ]
+  },
+  {
+   "id": "histamine",
+   "term": "histamine",
+   "aliases": [],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "mast-cell"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "term": "inflammation",
+   "aliases": [
+    "inflammatory"
+   ],
+   "taughtIn": "myeloid-cells",
+   "dependsOn": [
+    "histamine"
+   ]
+  },
+  {
+   "id": "b-cell",
+   "term": "B cell",
+   "aliases": [
+    "B lymphocyte"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "lymphocyte"
+   ]
+  },
+  {
+   "id": "t-cell",
+   "term": "T cell",
+   "aliases": [
+    "T lymphocyte"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "lymphocyte",
+    "thymus"
+   ]
+  },
+  {
+   "id": "b-cell-receptor",
+   "term": "B cell receptor",
+   "aliases": [
+    "BCR"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "b-cell"
+   ]
+  },
+  {
+   "id": "t-cell-receptor",
+   "term": "T cell receptor",
+   "aliases": [
+    "TCR"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "t-cell"
+   ]
+  },
+  {
+   "id": "helper-t-cell",
+   "term": "helper T cell",
+   "aliases": [
+    "T helper cell",
+    "CD4 T cell"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "t-cell",
+    "cd-marker"
+   ]
+  },
+  {
+   "id": "cytotoxic-t-cell",
+   "term": "cytotoxic T cell",
+   "aliases": [
+    "CD8 T cell",
+    "cytotoxic T lymphocyte",
+    "killer T cell"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "t-cell",
+    "cd-marker"
+   ]
+  },
+  {
+   "id": "natural-killer-cell",
+   "term": "natural killer cell",
+   "aliases": [
+    "NK cell"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "lymphocyte"
+   ]
+  },
+  {
+   "id": "cd-marker",
+   "term": "CD marker",
+   "aliases": [
+    "cluster of differentiation"
+   ],
+   "taughtIn": "lymphocyte-types",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "primary-lymphoid-organ",
+   "term": "primary lymphoid organ",
+   "aliases": [
+    "central lymphoid organ"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "lymphocyte",
+    "thymus"
+   ]
+  },
+  {
+   "id": "secondary-lymphoid-organ",
+   "term": "secondary lymphoid organ",
+   "aliases": [
+    "peripheral lymphoid organ"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "lymphocyte"
+   ]
+  },
+  {
+   "id": "naive-lymphocyte",
+   "term": "naive lymphocyte",
+   "aliases": [
+    "naive T cell",
+    "naive B cell"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "b-cell",
+    "t-cell"
+   ]
+  },
+  {
+   "id": "lymph",
+   "term": "lymph",
+   "aliases": [],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": []
+  },
+  {
+   "id": "lymph-node",
+   "term": "lymph node",
+   "aliases": [],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "lymph",
+    "secondary-lymphoid-organ"
+   ]
+  },
+  {
+   "id": "lymphoid-follicle",
+   "term": "follicle",
+   "aliases": [
+    "B cell zone"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "lymph-node"
+   ]
+  },
+  {
+   "id": "spleen",
+   "term": "spleen",
+   "aliases": [
+    "white pulp",
+    "red pulp"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "secondary-lymphoid-organ"
+   ]
+  },
+  {
+   "id": "malt",
+   "term": "mucosa-associated lymphoid tissue",
+   "aliases": [
+    "MALT"
+   ],
+   "taughtIn": "lymphoid-organs",
+   "dependsOn": [
+    "secondary-lymphoid-organ"
+   ]
+  },
+  {
+   "id": "antigen",
+   "term": "antigen",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "b-cell-receptor",
+    "t-cell-receptor"
+   ]
+  },
+  {
+   "id": "antibody",
+   "term": "antibody",
+   "aliases": [
+    "immunoglobulin"
+   ],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "b-cell-receptor",
+    "antigen"
+   ]
+  },
+  {
+   "id": "clonal-selection-theory",
+   "term": "clonal selection",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "antigen",
+    "naive-lymphocyte"
+   ]
+  },
+  {
+   "id": "clonal-expansion",
+   "term": "clonal expansion",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "clonal-selection-theory"
+   ]
+  },
+  {
+   "id": "effector-cell",
+   "term": "effector cell",
+   "aliases": [
+    "effector"
+   ],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "clonal-expansion"
+   ]
+  },
+  {
+   "id": "plasma-cell",
+   "term": "plasma cell",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "antibody",
+    "effector-cell"
+   ]
+  },
+  {
+   "id": "memory-cell",
+   "term": "memory cell",
+   "aliases": [
+    "memory B cell",
+    "memory T cell"
+   ],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "clonal-expansion",
+    "immunological-memory"
+   ]
+  },
+  {
+   "id": "primary-response",
+   "term": "primary response",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "clonal-expansion"
+   ]
+  },
+  {
+   "id": "secondary-response",
+   "term": "secondary response",
+   "aliases": [],
+   "taughtIn": "clonal-selection",
+   "dependsOn": [
+    "memory-cell"
+   ]
+  },
+  {
+   "id": "epithelial-barrier",
+   "term": "epithelial barrier",
+   "aliases": [],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "mucociliary-clearance",
+   "term": "mucociliary clearance",
+   "aliases": [
+    "mucociliary escalator"
+   ],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "epithelial-barrier"
+   ]
+  },
+  {
+   "id": "antimicrobial-peptide",
+   "term": "antimicrobial peptide",
+   "aliases": [],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "epithelial-barrier"
+   ]
+  },
+  {
+   "id": "defensin",
+   "term": "defensin",
+   "aliases": [],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "antimicrobial-peptide"
+   ]
+  },
+  {
+   "id": "cathelicidin",
+   "term": "cathelicidin",
+   "aliases": [
+    "LL-37"
+   ],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "antimicrobial-peptide"
+   ]
+  },
+  {
+   "id": "lysozyme",
+   "term": "lysozyme",
+   "aliases": [],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": []
+  },
+  {
+   "id": "microbiota",
+   "term": "microbiota",
+   "aliases": [
+    "commensal"
+   ],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "epithelial-barrier"
+   ]
+  },
+  {
+   "id": "pattern-recognition-receptor",
+   "term": "pattern recognition receptor",
+   "aliases": [
+    "PRR"
+   ],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "pamp",
+   "term": "PAMP",
+   "aliases": [
+    "pathogen-associated molecular pattern",
+    "microbe-associated molecular pattern",
+    "MAMP"
+   ],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "damp",
+   "term": "DAMP",
+   "aliases": [
+    "damage-associated molecular pattern"
+   ],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "lipopolysaccharide",
+   "term": "lipopolysaccharide",
+   "aliases": [
+    "LPS"
+   ],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "pamp"
+   ]
+  },
+  {
+   "id": "peptidoglycan",
+   "term": "peptidoglycan",
+   "aliases": [],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "pamp"
+   ]
+  },
+  {
+   "id": "c-type-lectin-receptor",
+   "term": "C-type lectin receptor",
+   "aliases": [
+    "dectin-1",
+    "mannose receptor"
+   ],
+   "taughtIn": "pattern-recognition-receptors",
+   "dependsOn": [
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "toll-like-receptor",
+   "term": "Toll-like receptor",
+   "aliases": [
+    "TLR"
+   ],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "tlr4",
+   "term": "TLR4",
+   "aliases": [],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "toll-like-receptor",
+    "lipopolysaccharide"
+   ]
+  },
+  {
+   "id": "myd88",
+   "term": "MyD88",
+   "aliases": [],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "toll-like-receptor"
+   ]
+  },
+  {
+   "id": "trif",
+   "term": "TRIF",
+   "aliases": [],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "toll-like-receptor"
+   ]
+  },
+  {
+   "id": "nf-kb",
+   "term": "NF-κB",
+   "aliases": [
+    "NF-kB"
+   ],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "myd88"
+   ]
+  },
+  {
+   "id": "irf3",
+   "term": "IRF3",
+   "aliases": [
+    "interferon regulatory factor"
+   ],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "trif"
+   ]
+  },
+  {
+   "id": "cytokine",
+   "term": "cytokine",
+   "aliases": [],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "leukocyte"
+   ]
+  },
+  {
+   "id": "type-i-interferon",
+   "term": "type I interferon",
+   "aliases": [],
+   "taughtIn": "toll-like-receptors",
+   "dependsOn": [
+    "cytokine",
+    "irf3"
+   ]
+  },
+  {
+   "id": "nod-like-receptor",
+   "term": "NOD-like receptor",
+   "aliases": [
+    "NLR"
+   ],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "inflammasome",
+   "term": "inflammasome",
+   "aliases": [
+    "NLRP3"
+   ],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "nod-like-receptor"
+   ]
+  },
+  {
+   "id": "caspase-1",
+   "term": "caspase-1",
+   "aliases": [],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "inflammasome"
+   ]
+  },
+  {
+   "id": "interleukin-1-beta",
+   "term": "IL-1β",
+   "aliases": [
+    "interleukin-1β"
+   ],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "caspase-1",
+    "cytokine"
+   ]
+  },
+  {
+   "id": "gasdermin-d",
+   "term": "gasdermin D",
+   "aliases": [],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "caspase-1"
+   ]
+  },
+  {
+   "id": "pyroptosis",
+   "term": "pyroptosis",
+   "aliases": [],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "gasdermin-d"
+   ]
+  },
+  {
+   "id": "rig-i",
+   "term": "RIG-I",
+   "aliases": [
+    "RIG-I-like receptor",
+    "MDA5"
+   ],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "type-i-interferon"
+   ]
+  },
+  {
+   "id": "cgas-sting",
+   "term": "cGAS-STING",
+   "aliases": [
+    "cGAS",
+    "STING",
+    "cGAMP"
+   ],
+   "taughtIn": "inflammasomes-cytosolic-sensors",
+   "dependsOn": [
+    "type-i-interferon"
+   ]
+  },
+  {
+   "id": "phagosome",
+   "term": "phagosome",
+   "aliases": [],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "phagolysosome",
+   "term": "phagolysosome",
+   "aliases": [],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "phagosome"
+   ]
+  },
+  {
+   "id": "opsonin",
+   "term": "opsonin",
+   "aliases": [
+    "opsonization"
+   ],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "respiratory-burst",
+   "term": "respiratory burst",
+   "aliases": [
+    "oxidative burst"
+   ],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "phagosome"
+   ]
+  },
+  {
+   "id": "nadph-oxidase",
+   "term": "NADPH oxidase",
+   "aliases": [],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "respiratory-burst"
+   ]
+  },
+  {
+   "id": "reactive-oxygen-species",
+   "term": "reactive oxygen species",
+   "aliases": [
+    "ROS"
+   ],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "nadph-oxidase"
+   ]
+  },
+  {
+   "id": "neutrophil-extracellular-trap",
+   "term": "neutrophil extracellular trap",
+   "aliases": [
+    "NET"
+   ],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "chronic-granulomatous-disease",
+   "term": "chronic granulomatous disease",
+   "aliases": [
+    "CGD"
+   ],
+   "taughtIn": "phagocytosis-killing",
+   "dependsOn": [
+    "nadph-oxidase"
+   ]
+  },
+  {
+   "id": "gene-segment",
+   "term": "gene segment",
+   "aliases": [
+    "V segment",
+    "J segment",
+    "D segment",
+    "V gene segment",
+    "D gene segment",
+    "J gene segment"
+   ],
+   "taughtIn": "vdj-gene-segments",
+   "dependsOn": []
+  },
+  {
+   "id": "germline-dna",
+   "term": "germline DNA",
+   "aliases": [
+    "germline arrangement"
+   ],
+   "taughtIn": "vdj-gene-segments",
+   "dependsOn": [
+    "gene-segment"
+   ]
+  },
+  {
+   "id": "gene-rearrangement",
+   "term": "gene rearrangement",
+   "aliases": [
+    "rearranged gene",
+    "rearranged genes"
+   ],
+   "taughtIn": "vdj-gene-segments",
+   "dependsOn": [
+    "gene-segment",
+    "germline-dna"
+   ]
+  },
+  {
+   "id": "constant-region-exon",
+   "term": "constant region exon",
+   "aliases": [
+    "constant region exons",
+    "C exon"
+   ],
+   "taughtIn": "vdj-gene-segments",
+   "dependsOn": [
+    "gene-segment"
+   ]
+  }
+ ],
  "circularDependencies": []
 }

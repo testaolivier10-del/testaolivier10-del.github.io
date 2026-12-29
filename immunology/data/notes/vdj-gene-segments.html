@@ -1,0 +1,59 @@
+<p>For most of the 1900s, antibodies were a puzzle about numbers. A person can make millions of different ones, and each is a protein, so each needs a gene. But the whole human genome holds only about 20,000 protein-coding genes. How can so few genes make so many antibodies?</p>
+<p>The answer is that you do not inherit antibody genes. You inherit the parts, and each B cell puts its own gene together.</p>
+
+<h2>A gene in pieces</h2>
+<p>From Antibody structure you know that each chain has a variable region, which meets the antigen, and a constant region. In the DNA you were born with, the code for a variable region is split into short stretches called <b>gene segments</b>. There are three kinds.</p>
+<ul>
+<li><b>V</b> (variable) segments code for most of the variable region, including the first two binding loops, CDR1 and CDR2.</li>
+<li><b>D</b> (diversity) segments are very short. Only heavy chains have them.</li>
+<li><b>J</b> (joining) segments code for the end of the variable region.</li>
+</ul>
+<p>The <b>constant region exons</b> lie farther along the same chromosome. This inherited layout, with everything still apart, is called <b>germline DNA</b>. A liver cell keeps it all its life.</p>
+
+<h2>Three loci for antibodies</h2>
+<table class="compare">
+<thead><tr><th>Locus</th><th>Chromosome (human)</th><th>Working V</th><th>D</th><th>Working J</th></tr></thead>
+<tbody>
+<tr><th>Heavy chain</th><td>14</td><td>38 to 46</td><td>23</td><td>6</td></tr>
+<tr><th>Kappa light chain</th><td>2</td><td>34 to 38</td><td>none</td><td>5</td></tr>
+<tr><th>Lambda light chain</th><td>22</td><td>29 to 33</td><td>none</td><td>4 or 5</td></tr>
+</tbody>
+</table>
+<p>The counts come from the IMGT gene database. They are ranges because people differ, and textbooks round them in different ways. Use the numbers your question gives you.</p>
+
+<h2>Joining the pieces</h2>
+<p>While a B cell develops, it cuts its own DNA and joins one segment of each kind. This is <b>gene rearrangement</b>. In a heavy chain gene, a D joins a J first, and then a V joins the DJ piece. In a light chain gene, a V joins a J directly.</p>
+<figure id="fig-heavy" data-fig="vdj-gene-segments-heavy"><figcaption>A small model of the heavy chain locus. The DNA between joined segments is lost. The DNA outside them stays.</figcaption></figure>
+<p>Look at what changes and where. The V, D and J segments are joined in the <b>DNA</b>, and the change is permanent. When that B cell divides, both daughters inherit the same joined gene. The constant region is not joined in the DNA. A stretch of intron still lies between J and C. It is copied into RNA and removed by splicing, as in any other gene.</p>
+<p>The place where the segments meet codes for the third binding loop, <b>CDR3</b>. So the loop at the center of the binding site is the one part that no inherited segment spells out alone.</p>
+
+<h2>Counting combinations</h2>
+<div class="worked">
+<p><b>Worked problem: how many antibodies from one small kit?</b> An imaginary animal has 12 V, 5 D and 4 J segments for its heavy chain, 10 V and 3 J for kappa, and 6 V and 2 J for lambda. How many antibodies can it make by choosing segments?</p>
+<p><b>1. Heavy chains.</b> One of each, so multiply: 12 × 5 × 4 = 240.</p>
+<p><b>2. Light chains.</b> Kappa: 10 × 3 = 30. Lambda: 6 × 2 = 12. A light chain is kappa <i>or</i> lambda, so add: 42.</p>
+<p><b>3. Whole antibodies.</b> Any heavy chain can meet any light chain, so multiply: 240 × 42 = 10,080.</p>
+<p><b>4. Compare.</b> The kit holds 42 segments in total. Combining them gives over 10,000 receptors.</p>
+</div>
+<p>The rule is the one from genetics. "And" means multiply. "Or" means add. In real cells a few pairs fit together badly or are used rarely, so this count is an upper limit for choosing segments.</p>
+
+<h2>What is left on the chromosome</h2>
+<div class="worked">
+<p><b>Worked problem: which segments remain?</b> A light chain locus reads V1, V2, V3, V4, then J1, J2, J3, then C. A B cell joins V3 to J2. Can the same chromosome later join V2 to J3?</p>
+<p><b>1. Find the piece that is removed.</b> It runs from just after V3 to just before J2. It holds V4 and J1.</p>
+<p><b>2. List what stays.</b> V1, V2, the joined V3J2, then J3 and C.</p>
+<p><b>3. Answer.</b> V2 and J3 are both still there, and they lie on either side of the first joint. So yes, a second joint is possible, and it removes V3J2. V4 to J3 is impossible, because V4 has gone.</p>
+</div>
+<p>In some parts of the kappa locus the V segments point the other way. There the DNA between V and J is flipped over instead of being removed. For most problems, "what lies between is lost" is the right model.</p>
+
+<h2>How we know</h2>
+<p>In 1976 Nobumichi Hozumi and Susumu Tonegawa compared the DNA of mouse embryos with the DNA of a tumor of antibody-making cells. The V and C regions of a light chain gene lay on separate pieces of DNA in the embryo and on one piece in the tumor. The genes had moved. Tonegawa received the 1987 Nobel Prize for this work.</p>
+<p>The same kind of test is still useful. If one arrangement stands out in a blood sample, many of the B cells there come from a single cell. That is a clue to a B cell cancer.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving light chains a D segment.</b> D is for heavy chains.</li>
+<li><b>Multiplying kappa by lambda.</b> One light chain is either kappa or lambda, so add.</li>
+<li><b>Saying that splicing joins V to J.</b> V, D and J are joined in the DNA. Splicing connects J to C in the RNA.</li>
+<li><b>Thinking that antigen chooses the segments.</b> Joining happens before the cell meets any antigen, as clonal selection requires.</li>
+</ul>
