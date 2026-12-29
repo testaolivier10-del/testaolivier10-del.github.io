@@ -1,0 +1,743 @@
+{
+ "stimuli": {
+  "group-living-kin-s1": {
+   "kind": "quantitative",
+   "title": "Rafts of water striders",
+   "text": "Sea-going water striders float in groups on a quiet bay. Young fish snap at them from below. Each attack that succeeds takes one insect. Observers count attacks for five minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Attacks on groups of three sizes (invented data for practice)",
+    "cols": [
+     "Insects in the group",
+     "Attacks on the group in 5 min"
+    ],
+    "rows": [
+     [
+      "5",
+      "6.0"
+     ],
+     [
+      "25",
+      "6.5"
+     ],
+     [
+      "120",
+      "6.0"
+     ]
+    ]
+   }
+  },
+  "group-living-kin-s2": {
+   "kind": "quantitative",
+   "title": "Geese on a winter field",
+   "text": "Geese in flocks of different size share their day between looking out for eagles, fighting with neighbors and feeding.",
+   "invented": true,
+   "table": {
+    "caption": "How geese spend the day (invented data for practice)",
+    "cols": [
+     "Flock size",
+     "Looking out (% of time)",
+     "Fighting (% of time)",
+     "Feeding (% of time)"
+    ],
+    "rows": [
+     [
+      "1",
+      "60",
+      "0",
+      "40"
+     ],
+     [
+      "10",
+      "35",
+      "3",
+      "62"
+     ],
+     [
+      "40",
+      "15",
+      "9",
+      "76"
+     ],
+     [
+      "100",
+      "8",
+      "26",
+      "66"
+     ]
+    ]
+   }
+  },
+  "group-living-kin-s3": {
+   "kind": "quantitative",
+   "title": "Eat your brother?",
+   "text": "Large salamander larvae sometimes eat smaller ones. The eater grows faster, which is worth 0.20 extra offspring to it. The victim loses 0.60 expected offspring. The cost to the eater's relatives counts for it as <i>r</i> times the loss.",
+   "invented": true,
+   "table": {
+    "caption": "Possible victims (invented data for practice)",
+    "cols": [
+     "Victim",
+     "Relatedness <i>r</i>"
+    ],
+    "rows": [
+     [
+      "Full sibling",
+      "0.5"
+     ],
+     [
+      "Half-sibling",
+      "0.25"
+     ],
+     [
+      "Cousin",
+      "0.125"
+     ],
+     [
+      "Unrelated larva",
+      "0"
+     ]
+    ]
+   }
+  },
+  "group-living-kin-s4": {
+   "kind": "quantitative",
+   "title": "Helpers at the nest",
+   "text": "In long-tailed tits, adults whose own nest has failed late in the season often help to feed the chicks of another pair. A 14-year study in Sheffield, England, looked at whom they help.",
+   "source": "Nam, Simeoni, Sharp and Hatchwell, Proceedings of the Royal Society B 277 (2010)",
+   "table": {
+    "caption": "Whom helpers help: 88 cases, 1994 to 2007",
+    "cols": [
+     "Relationship of the helper to the breeding pair",
+     "Number of cases"
+    ],
+    "rows": [
+     [
+      "Parent, offspring or full sibling of at least one of them",
+      "64"
+     ],
+     [
+      "Half-sibling, grandparent or aunt",
+      "4"
+     ],
+     [
+      "No known relationship",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-group-living-kin-1",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the letters in Hamilton's rule, <i>rB</i> > <i>C</i>, stand for?",
+   "options": [
+    "<i>r</i> growth rate, <i>B</i> births, <i>C</i> crowding",
+    "<i>r</i> risk, <i>B</i> body size, <i>C</i> competition",
+    "<i>r</i> relatedness, <i>B</i> benefit, <i>C</i> cost",
+    "<i>r</i> reward to the helper, <i>B</i> behavior, <i>C</i> chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same small <i>r</i> is used for growth rates in population ecology. The context tells them apart.",
+    "options": [
+     "Those belong to population growth. Here the rule is about help.",
+     "None of these is in the rule.",
+     "Right: benefit to the receiver and cost to the helper, both in offspring.",
+     "The rule compares a weighted benefit with a cost."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-2",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many attacks per insect are there in the group of 5?",
+   "stimulus": "group-living-kin-s1",
+   "why": {
+    "correct": "$\\frac{6.0}{5} = 1.2$ attacks per insect in five minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        6
+       ]
+      },
+      "why": "Divide attacks by insects."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-3",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times lower is the risk for one insect in the group of 120 than in the group of 5?",
+   "stimulus": "group-living-kin-s1",
+   "why": {
+    "correct": "In the large group it is $\\frac{6.0}{120} = 0.05$ per insect. $\\frac{1.2}{0.05} = 24$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The number of attacks on the group is the same, but it is shared by more insects."
+     },
+     {
+      "value": 115,
+      "why": "That is the difference in group size. Compare the risks by dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-4",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of the data makes large groups safer here?",
+   "stimulus": "group-living-kin-s1",
+   "options": [
+    "Large groups see the fish earlier",
+    "Large groups are attacked no more often than small ones",
+    "Fish prefer small groups",
+    "Insects in large groups are harder to swallow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is dilution. It needs no signal, no alarm and no cooperation.",
+    "options": [
+     "Then there would be fewer attacks on them. There were as many.",
+     "Right: the same number of attacks is spread over more insects.",
+     "The number of attacks is about equal for all three sizes.",
+     "Nothing in the data says so."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-5",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another bay fish gather below large groups: a group of 120 is attacked 60 times in five minutes, a group of 5 is attacked 6 times. Where is an insect safer?",
+   "stimulus": "group-living-kin-s1",
+   "options": [
+    "In the large group, by 0.5 to 1.2 attacks per insect",
+    "In the small group, with 6 against 60 attacks",
+    "The risk is equal, since attacks go up with size",
+    "In the small group, since the fish gather below the large group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dilution fails when attacks rise as fast as group size or faster.",
+    "options": [
+     "Right: more attacks, but not 24 times as many.",
+     "Those are attacks on the whole group. Divide by its size.",
+     "They go up 10 times while the size goes up 24 times.",
+     "They do, but the insects share the danger."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-6",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these flock sizes is best for a goose that needs feeding time?",
+   "stimulus": "group-living-kin-s2",
+   "options": [
+    "1",
+    "10",
+    "40",
+    "100"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Company saves time on lookout and costs time in fights. In between lies the optimal group size.",
+    "options": [
+     "A lone goose spends most of its day looking out.",
+     "62% feeding is good, but not the most.",
+     "Right: 76% of the day is left for feeding.",
+     "Fights take more time here than looking out saves."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-7",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lone goose flies by a flock of 40. What will it do, and what follows?",
+   "stimulus": "group-living-kin-s2",
+   "options": [
+    "It stays alone, since the flock is already at its best size",
+    "It joins, and the flock splits in two",
+    "It joins, and each goose in the flock gains by that",
+    "It joins, and flocks tend to grow past the best size"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is best for the members is not always stable. Real groups are often larger than the best size.",
+    "options": [
+     "Alone it feeds 40% of the time. It has much to gain.",
+     "A split could happen, but a goose more or less changes little at first.",
+     "The flock is at its best size, so members lose a little.",
+     "Right: newcomers gain by joining as long as the flock beats being alone."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-8",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eagles leave the area, and each goose cuts its lookout time by half. Fighting stays the same. What percent of the time does a goose in a flock of 10 now feed?",
+   "stimulus": "group-living-kin-s2",
+   "why": {
+    "correct": "Lookout is 17.5% and fights 3%: $100 - 17.5 - 3 = 79.5\\%$. In a flock of 40 it would be 83.5%, and alone 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        17.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62,
+        1.5
+       ]
+      },
+      "why": "Halve the lookout time and add what is saved to the feeding time."
+     },
+     {
+      "value": 62,
+      "why": "That is with eagles about."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-9",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the loss, as the eater's genes \"see\" it, when the victim is a full sibling. Then give the number of offspring.",
+   "stimulus": "group-living-kin-s3",
+   "why": {
+    "correct": "$r \\times$ loss $= 0.5 \\times 0.60 = 0.30$ offspring."
+   },
+   "setup": {
+    "answer": "0.5*0.60",
+    "mistakes": [
+     {
+      "expr": "0.5*0.20",
+      "why": "0.20 is the gain of the eater. Weight the loss of the victim."
+     },
+     {
+      "expr": "0.60*1.0",
+      "why": "A sibling shares a given gene copy by descent with a chance of one half, so weight by 0.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-group-living-kin-10",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which victims should a larva spare, if selection has shaped its choice?",
+   "stimulus": "group-living-kin-s3",
+   "options": [
+    "Full siblings",
+    "Full and half-siblings",
+    "Siblings and cousins",
+    "Unrelated larvae"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the gain of 0.20 with <i>r</i> times 0.60 in each case.",
+    "options": [
+     "Right: 0.30 lost against 0.20 gained.",
+     "For half-siblings $0.25 \\times 0.60 = 0.15$, less than the gain of 0.20.",
+     "For cousins the weighted loss is 0.075.",
+     "They carry no shared copies by descent, so nothing is lost."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-11",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what relatedness would the gain and the weighted loss be equal?",
+   "stimulus": "group-living-kin-s3",
+   "why": {
+    "correct": "$r \\times 0.60 = 0.20$ gives $r = 0.33$. Larvae closer than that should be spared, and less related ones should not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is loss divided by gain. Solve $r \\times 0.60 = 0.20$ for <i>r</i>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.6
+       ]
+      },
+      "why": "Divide the gain by the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-12",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the 88 cases did the helper have a parent, offspring or full sibling in the pair?",
+   "stimulus": "group-living-kin-s4",
+   "why": {
+    "correct": "$\\frac{64}{88} = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      64,
+      88
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        68,
+        88
+       ]
+      },
+      "why": "That counts half-siblings, grandparents and aunts as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-13",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is late in the season, after failing, the time when helping is most likely to be favored?",
+   "stimulus": "group-living-kin-s4",
+   "options": [
+    "Their relatedness to the chicks is highest then",
+    "It costs them little, as it is too late to breed",
+    "The chicks need no food from their parents then",
+    "They have learned from their failure how to feed chicks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Do not look at <i>r</i> alone. Cost and benefit decide as well.",
+    "options": [
+     "Relatedness does not change with the date.",
+     "Right: with a small <i>C</i>, even a modest <i>rB</i> is enough.",
+     "Then help would bring no benefit.",
+     "Skill may matter, but it does not explain why they feed the chicks of others."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-14",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Averaged over all helpers, relatedness to the chicks they fed was 0.15. How many extra surviving chicks would a helper have to add, at that value, to make up for a cost of 0.12 offspring?",
+   "stimulus": "group-living-kin-s4",
+   "why": {
+    "correct": "$rB = C$ gives $B = \\frac{0.12}{0.15} = 0.80$ chicks. (The cost is invented for this question.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        0.15
+       ]
+      },
+      "why": "Solve $rB = C$ for <i>B</i>: divide by <i>r</i>."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        0.5
+       ]
+      },
+      "why": "Use the measured 0.15. Many helpers feed the chicks of a brother, or birds less related."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-15",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 20 cases the helper had no known relative in the pair, and DNA tests agreed. What is a careful reading?",
+   "stimulus": "group-living-kin-s4",
+   "options": [
+    "Kin selection has been shown to be false in this bird",
+    "These helpers are confused and gain nothing",
+    "They may misjudge who is kin, or gain in other ways",
+    "They help the whole species to survive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An exception is a reason to look closer. It does not cancel the main pattern.",
+    "options": [
+     "Most helpers did help close kin, more than chance would give.",
+     "Nobody measured that. Other gains are possible.",
+     "Right: a simple rule for finding kin can misfire, and help may have other uses.",
+     "Selection does not work that way: help must reach copies of the helper's genes or pay back."
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-16",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two foxes have the same mother and different fathers. What is their relatedness?",
+   "why": {
+    "correct": "One path, from one fox up to the mother and down to the other: two steps, $\\frac{1}{2} \\times \\frac{1}{2} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is for full siblings, who are linked through two parents."
+     },
+     {
+      "value": 0.125,
+      "why": "That is for full cousins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-group-living-kin-17",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A young termite can work in its parents' nest and add 4 full siblings a year. Or it can leave: 1 in 10 of those that leave found a nest, and these raise 6 offspring a year. Write the setup for the advantage of staying, with siblings and offspring each weighted by relatedness. Then give the number.",
+   "why": {
+    "correct": "Staying is worth $0.5 \\times 4 = 2.0$. Leaving is worth $0.5 \\times 0.10 \\times 6 = 0.3$. The advantage is 1.7."
+   },
+   "setup": {
+    "answer": "0.5*4 - 0.5*0.10*6",
+    "mistakes": [
+     {
+      "expr": "0.5*4 - 0.5*6",
+      "why": "Few that leave succeed. Multiply by the chance of 0.10."
+     },
+     {
+      "expr": "0.5*4 - 0.10*6",
+      "why": "Offspring are related by 0.5 as well. Weight both sides."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         0.1,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-group-living-kin-18",
+   "unit": "evolution-behavior",
+   "topic": "group-living-kin",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are altruistic in the sense of biology? Select all that apply.",
+   "options": [
+    "A cleaner fish eats parasites off a larger fish",
+    "A lioness joins a hunt and gets a share of the meat",
+    "A sterile termite soldier dies in defense of the nest",
+    "A mother duck leads her ducklings to water"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look at offspring numbers: lower for the one who acts, higher for another.",
+    "options": [
+     "Both gain: one a meal, the other clean skin.",
+     "She gains from it herself.",
+     "Right: it gives up everything, and others gain.",
+     "She raises her own offspring, which is part of her own success."
+    ]
+   }
+  }
+ ]
+}
