@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "alveolar-gas-equation-s1": {
+   "kind": "quantitative",
+   "title": "Three people, three blood samples",
+   "text": "Three invented adults breathe room air (21% O<sub>2</sub>) at sea level (760 mmHg). Take 0.8 for the respiratory quotient.",
+   "invented": true,
+   "table": {
+    "caption": "Arterial blood gases (invented data for practice)",
+    "cols": [
+     "Person",
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "Arterial P<sub>O2</sub> (mmHg)"
+    ],
+    "rows": [
+     [
+      "Gus, 24, very sleepy after a sedative",
+      "72",
+      "52"
+     ],
+     [
+      "Hana, 31, with pneumonia",
+      "30",
+      "62"
+     ],
+     [
+      "Ivo, 22, in a panic, breathing hard",
+      "24",
+      "112"
+     ]
+    ]
+   }
+  },
+  "alveolar-gas-equation-s2": {
+   "kind": "quantitative",
+   "title": "Blood samples from 8,400 m",
+   "text": "In 2007 climbers took arterial samples from each other at 8,400 m, on the way down from the top of Mount Everest, while breathing the outside air. The values are means of four people. Take 0.8 for the respiratory quotient.",
+   "source": "Grocott and others, New England Journal of Medicine, 2009",
+   "table": {
+    "caption": "Four climbers at 8,400 m",
+    "cols": [
+     "Barometric pressure (mmHg)",
+     "Arterial P<sub>O2</sub> (mmHg)",
+     "Arterial P<sub>CO2</sub> (mmHg)"
+    ],
+    "rows": [
+     [
+      "272",
+      "24.6",
+      "13.3"
+     ]
+    ]
+   }
+  },
+  "alveolar-gas-equation-s3": {
+   "kind": "visual",
+   "title": "One curve up, one curve down",
+   "text": "The graph shows alveolar gas pressures at different alveolar ventilations, for a person at rest at sea level on room air who makes 200 mL of CO<sub>2</sub> a minute.",
+   "invented": true,
+   "figure": "alveolar-gas-equation-curves"
+  },
+  "alveolar-gas-equation-s4": {
+   "kind": "quantitative",
+   "title": "What the cells burn",
+   "text": "An invented volunteer rests for an hour on two days, first after a meal of rice and then after a day and a half without food.",
+   "invented": true,
+   "table": {
+    "caption": "Gas exchange at rest (invented data for practice)",
+    "cols": [
+     "Day",
+     "O<sub>2</sub> used (mL/min)",
+     "CO<sub>2</sub> made (mL/min)"
+    ],
+    "rows": [
+     [
+      "After rice",
+      "250",
+      "245"
+     ],
+     [
+      "After a day and a half without food",
+      "256",
+      "187"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-alveolar-gas-equation-1",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which value in the alveolar gas equation usually comes from a sample of arterial blood?",
+   "options": [
+    "The P<sub>CO2</sub> in the alveoli",
+    "The P<sub>O2</sub> in the alveoli",
+    "The water vapor pressure",
+    "The barometric pressure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Arterial P<sub>CO2</sub> goes in. Alveolar P<sub>O2</sub> comes out.",
+    "options": [
+     "Right: CO<sub>2</sub> levels out so well across the lung that the arterial value can stand in for it.",
+     "That is what you are working out. Arterial P<sub>O2</sub> is a little lower.",
+     "It is 47 mmHg at 37 °C and needs no sample.",
+     "That comes from a weather station or a barometer."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-2",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the alveolar P<sub>O2</sub> of Gus. Then give the number, in mmHg.",
+   "stimulus": "alveolar-gas-equation-s1",
+   "why": {
+    "correct": "0.21 × 713 = 150, and 72/0.8 = 90. So 150 − 90 = 60 mmHg."
+   },
+   "setup": {
+    "answer": "0.21 * (760 - 47) - 72 / 0.8",
+    "mistakes": [
+     {
+      "expr": "0.21 * 760 - 72 / 0.8",
+      "why": "Take 47 mmHg of water vapor off the barometric pressure first."
+     },
+     {
+      "expr": "0.21 * (760 - 47) - 72 * 0.8",
+      "why": "Divide the carbon dioxide pressure by 0.8. More oxygen leaves than carbon dioxide comes in."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "alveolarO2",
+      "args": [
+       0.21,
+       760,
+       72
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 1
+    },
+    "units": [
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-3",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the A–a difference of Hana, in mmHg?",
+   "stimulus": "alveolar-gas-equation-s1",
+   "why": {
+    "correct": "Alveolar P<sub>O2</sub>: 150 − 30/0.8 = 112. The difference is 112 − 62 = 50 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "alveolarO2",
+       "args": [
+        0.21,
+        760,
+        30
+       ]
+      },
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "alveolarO2",
+       "args": [
+        0.21,
+        760,
+        30
+       ]
+      },
+      "why": "That is the alveolar pressure. Subtract the arterial value, 62."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "alveolarO2",
+         "args": [
+          0.21,
+          760,
+          40
+         ]
+        },
+        62
+       ]
+      },
+      "why": "Use her own carbon dioxide pressure, 30. It is not always 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-4",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gus and Hana both have a low arterial P<sub>O2</sub>. In whom do the lungs themselves pass oxygen poorly?",
+   "stimulus": "alveolar-gas-equation-s1",
+   "options": [
+    "Gus, because his arterial P<sub>O2</sub> is the lower of the two",
+    "Hana, because oxygen fails to reach her arteries",
+    "Both, because a low arterial P<sub>O2</sub> is a sign of lung damage",
+    "Neither, because both breathe room air at sea level"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work out what the alveoli hold before you blame the lungs. For Gus the difference is about 8 mmHg, for Hana 50.",
+    "options": [
+     "His alveoli hold only 60 mmHg, and 52 of it gets into the blood.",
+     "Right: 112 mmHg in the alveoli and 62 in the blood.",
+     "Too little fresh air lowers it as well, with healthy lungs.",
+     "The air is the same. What happens to it is not."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-5",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ivo has an arterial P<sub>O2</sub> of 112 mmHg, higher than most people ever have. Where does the extra oxygen pressure come from?",
+   "stimulus": "alveolar-gas-equation-s1",
+   "options": [
+    "His lungs pass oxygen better than those of other people",
+    "His fast breathing raises the share of oxygen in the air",
+    "His alveoli hold less CO<sub>2</sub>, so oxygen has more room",
+    "His cells have stopped using oxygen and sent it back"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Alveolar P<sub>O2</sub> and P<sub>CO2</sub> move in opposite directions when only ventilation changes.",
+    "options": [
+     "His difference is about 8 mmHg, an ordinary value.",
+     "The air he breathes in is still 21% oxygen.",
+     "Right: with a P<sub>CO2</sub> of 24 in place of 40, alveolar P<sub>O2</sub> rises by 16/0.8 = 20 mmHg.",
+     "Resting use goes on. A drop in use would not show in this way."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-6",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gus is given 30% oxygen to breathe and his P<sub>CO2</sub> stays at 72. What will his alveolar P<sub>O2</sub> be, in mmHg?",
+   "stimulus": "alveolar-gas-equation-s1",
+   "why": {
+    "correct": "0.30 × 713 − 72/0.8 = 214 − 90 = 124 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alveolarO2",
+     "args": [
+      0.3,
+      760,
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "alveolarO2",
+       "args": [
+        0.21,
+        760,
+        72
+       ]
+      },
+      "why": "That is on room air. Put 0.30 in place of 0.21."
+     },
+     {
+      "from": {
+       "fn": "partial",
+       "args": [
+        0.3,
+        760,
+        47
+       ]
+      },
+      "why": "That is the moist gas he breathes in. Subtract 72/0.8 for what happens in the alveoli."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-7",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the mean alveolar P<sub>O2</sub>, in mmHg?",
+   "stimulus": "alveolar-gas-equation-s2",
+   "why": {
+    "correct": "0.21 × (272 − 47) = 47.3. Then 47.3 − 13.3/0.8 = 47.3 − 16.6 = 31 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alveolarO2",
+     "args": [
+      0.21,
+      272,
+      13.3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "partial",
+       "args": [
+        0.21,
+        272,
+        47
+       ]
+      },
+      "why": "That is the moist air in the trachea. Subtract 13.3/0.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-8",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would the equation give if their P<sub>CO2</sub> had been 40 mmHg?",
+   "stimulus": "alveolar-gas-equation-s2",
+   "options": [
+    "About 31 mmHg, because the air breathed in is the same",
+    "About 47 mmHg, the value of the moist inspired air",
+    "About 25 mmHg, the value measured in their arteries",
+    "A number below zero, which cannot happen in life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Very strong hyperventilation is what makes the summit possible without a tank. It cut P<sub>CO2</sub> to a third.",
+    "options": [
+     "The air is the same, but more CO<sub>2</sub> means that more oxygen has been taken out of it.",
+     "That would need a P<sub>CO2</sub> of zero.",
+     "Subtracting 40/0.8 takes away 50, far more than that.",
+     "Right: 47 − 50 is negative. Nobody could live there while breathing at the usual level."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-9",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Work out their A–a difference. What does it say about these lungs?",
+   "stimulus": "alveolar-gas-equation-s2",
+   "options": [
+    "It is about 6 mmHg, so the lungs passed oxygen well",
+    "It is about 23 mmHg, so the lungs passed oxygen badly",
+    "It is about 135 mmHg, so the lungs hardly worked",
+    "It is about zero, so oxygen crossed without any loss"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The report gives a mean of 5.4 mmHg, worked out person by person.",
+    "options": [
+     "Right: 31 − 25. The arterial value was low because the alveolar value was low.",
+     "That subtracts from the inspired value. Use the alveolar one, 31.",
+     "That compares with the inspired value at sea level.",
+     "There is always some difference, and here it is about 6."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-10",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens if alveolar ventilation falls from 4.3 to 2.5 L/min?",
+   "stimulus": "alveolar-gas-equation-s3",
+   "options": [
+    "P<sub>CO2</sub> rises to about 55 and P<sub>O2</sub> falls to about 90",
+    "P<sub>CO2</sub> rises to about 69 and P<sub>O2</sub> falls to about 64",
+    "P<sub>CO2</sub> falls to about 25 and P<sub>O2</sub> rises to about 120",
+    "P<sub>CO2</sub> rises to about 69 and P<sub>O2</sub> stays about 100"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Too little ventilation shows in both gases at once.",
+    "options": [
+     "At 2.5 L/min the curves are further out than that.",
+     "Right: read both curves at 2.5.",
+     "That is the other direction, near 7 L/min.",
+     "The two are tied together by the gas equation."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-11",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What alveolar ventilation gives a P<sub>CO2</sub> of 32 mmHg, in L/min?",
+   "stimulus": "alveolar-gas-equation-s3",
+   "why": {
+    "correct": "Ventilation = 863 × 200/32 = 5390 mL/min = 5.4 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        863,
+        200
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        32,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          863,
+          200
+         ]
+        },
+        40000
+       ]
+      },
+      "why": "That gives 40 mmHg. Put 32 below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-12",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Doubling ventilation from 4.3 to 8.6 L/min raises alveolar P<sub>O2</sub> by only about 25 mmHg. Why is there a ceiling?",
+   "stimulus": "alveolar-gas-equation-s3",
+   "options": [
+    "The body starts to use oxygen twice as fast",
+    "The alveoli are full and have no room for more air",
+    "The CO<sub>2</sub> level climbs and takes up the space",
+    "The air brought in has just 150 mmHg to offer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Breathing harder brings the alveoli closer to inspired air. To go beyond, change the fraction or the barometric pressure.",
+    "options": [
+     "Use at rest is fixed in this graph.",
+     "More air is passing through, not staying in.",
+     "It falls when ventilation goes up.",
+     "Right: fresh air can bring the alveoli close to that value and never above it."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-13",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the respiratory quotient on the day without food?",
+   "stimulus": "alveolar-gas-equation-s4",
+   "why": {
+    "correct": "187/256 = 0.73, close to the value for fat, 0.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rq",
+     "args": [
+      187,
+      256
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        256,
+        187
+       ]
+      },
+      "why": "Upside down. Carbon dioxide made goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-14",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two days say about the fuel?",
+   "stimulus": "alveolar-gas-equation-s4",
+   "options": [
+    "The body burned fat after rice and sugar when it had no food",
+    "The body burned protein on both days in equal amounts",
+    "The body burned mostly sugar after rice and later mostly fat",
+    "The body burned less fuel after rice, as less gas was used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fat holds less oxygen of its own than sugar, so burning it takes more from the air for the same CO<sub>2</sub>.",
+    "options": [
+     "It is the other way round.",
+     "Protein gives about 0.8, and the two days differ.",
+     "Right: 0.98 is near 1.0 for carbohydrate and 0.73 near 0.7 for fat.",
+     "Oxygen use is almost the same on both days."
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-15",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With an arterial P<sub>CO2</sub> of 40 mmHg both times, by how many mmHg is alveolar P<sub>O2</sub> lower at a quotient of 0.7 than at 1.0?",
+   "stimulus": "alveolar-gas-equation-s4",
+   "why": {
+    "correct": "40/0.7 = 57 against 40/1.0 = 40. The alveolar P<sub>O2</sub> is 17 mmHg lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        40,
+        0.7
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That multiplies 40 by 0.3. Divide by each quotient, then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-16",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A healthy 72-year-old at sea level breathes room air. Arterial P<sub>CO2</sub> is 38 mmHg and arterial P<sub>O2</sub> 85 mmHg. What is the A–a difference, in mmHg? (R = 0.8)",
+   "why": {
+    "correct": "Alveolar P<sub>O2</sub>: 150 − 38/0.8 = 102. The difference is 102 − 85 = 17 mmHg. The usual limit at this age is 72/4 + 4 = 22, so this is ordinary."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "alveolarO2",
+       "args": [
+        0.21,
+        760,
+        38
+       ]
+      },
+      85
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "partial",
+         "args": [
+          0.21,
+          760,
+          47
+         ]
+        },
+        85
+       ]
+      },
+      "why": "That starts from the inspired pressure. Subtract 38/0.8 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-alveolar-gas-equation-17",
+   "unit": "gas-exchange-transport",
+   "topic": "alveolar-gas-equation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes, each on its own, lower the alveolar P<sub>O2</sub>? Select all that apply.",
+   "options": [
+    "Driving from the coast to a high plateau",
+    "A thicker wall between alveoli and capillaries",
+    "Slower breathing with the same metabolism",
+    "Less hemoglobin in the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The equation has four inputs: oxygen fraction, barometric pressure, P<sub>CO2</sub> and the quotient.",
+    "options": [
+     "Right: the barometric pressure drops.",
+     "Not right: this lowers arterial P<sub>O2</sub>, and the A–a difference grows.",
+     "Right: P<sub>CO2</sub> rises, and P<sub>O2</sub> falls.",
+     "Not right: hemoglobin is not in the equation."
+    ]
+   }
+  }
+ ]
+}

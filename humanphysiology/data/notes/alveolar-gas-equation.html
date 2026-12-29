@@ -1,0 +1,57 @@
+<p>You can sample blood from an artery. You cannot put a probe into 480 million alveoli. But you can work out the oxygen pressure there with four numbers, and the answer tells you whether a lung is failing or is just short of air.</p>
+
+<h2>Ventilation sets carbon dioxide</h2>
+<p>In "Dead space and alveolar ventilation" you found that alveolar CO<sub>2</sub> equals CO<sub>2</sub> made divided by alveolar ventilation. As a pressure it becomes the <b>alveolar ventilation equation</b>:</p>
+<p>$$P_A\text{CO}_2 = \frac{863 \times \text{CO}_2 \text{ made per minute}}{V_A}$$</p>
+<p>The 863 changes a fraction into mmHg and allows for the fact that the two volumes are measured under different conditions. With 200 mL made a minute and 4300 mL of alveolar ventilation, the answer is 40 mmHg.</p>
+<p>A word on letters: capital A means alveolar and small a means arterial. CO<sub>2</sub> crosses so easily that the two are nearly equal, so an arterial sample gives the alveolar value.</p>
+
+<h2>Carbon dioxide then sets oxygen</h2>
+<p>Moist air arrives with 150 mmHg of oxygen. In the alveoli, blood takes oxygen out and puts CO<sub>2</sub> in. If the swap were one for one, P<sub>O2</sub> would drop by exactly the P<sub>CO2</sub>. In fact the body makes about 0.8 CO<sub>2</sub> for each O<sub>2</sub> it uses. This ratio is the <b>respiratory quotient</b>, R. So oxygen drops by a bit more:</p>
+<p>$$P_A\text{O}_2 = F_I\text{O}_2 \times (P_B - 47) - \frac{P_a\text{CO}_2}{R}$$</p>
+<p>This is the <b>alveolar gas equation</b>. F<sub>I</sub>O<sub>2</sub> is the oxygen fraction of the gas breathed in and P<sub>B</sub> the barometric pressure.</p>
+<div class="worked">
+<p><b>Worked problem: a healthy person at sea level.</b> Room air, P<sub>a</sub>CO<sub>2</sub> 40 mmHg, R 0.8.</p>
+<p><b>1. Moist inspired oxygen.</b> 0.21 × (760 − 47) = 150 mmHg.</p>
+<p><b>2. The part swapped for CO<sub>2</sub>.</b> 40/0.8 = 50 mmHg.</p>
+<p><b>3. Subtract.</b> 150 − 50 = 100 mmHg in the alveoli.</p>
+</div>
+<figure id="fig-steps" data-fig="alveolar-gas-equation-steps"><figcaption>Typical values at sea level. Arterial blood is a little below the alveoli, even in healthy lungs.</figcaption></figure>
+<p>The form above is the short one that most classes use. A longer form adds a small correction, about 2 mmHg on room air. With pure oxygen there is no nitrogen left to make room, and the last term is simply P<sub>a</sub>CO<sub>2</sub>: 713 − 40 = 673 mmHg.</p>
+
+<h2>The two gases move in opposite directions</h2>
+<figure id="fig-curves" data-fig="alveolar-gas-equation-curves"><figcaption>Dots: ordinary breathing at rest. To the left is hypoventilation, to the right hyperventilation.</figcaption></figure>
+<ul>
+<li><b>Hypoventilation</b> raises CO<sub>2</sub> and lowers oxygen. Both changes are steep.</li>
+<li><b>Hyperventilation</b> lowers CO<sub>2</sub> and raises oxygen, but never above the inspired 150 mmHg.</li>
+<li>More oxygen in the inspired gas raises alveolar oxygen. It does nothing for CO<sub>2</sub>, which only ventilation removes.</li>
+</ul>
+
+<h2>The A–a difference finds the problem</h2>
+<p>Take alveolar P<sub>O2</sub> from the equation, arterial P<sub>O2</sub> from the sample, and subtract. A healthy young adult on room air has about 5 to 10 mmHg. It grows with age. A common estimate of the upper limit is age/4 + 4, so 14 mmHg at 40 years. It also grows when a person breathes extra oxygen, so this limit is for room air.</p>
+<table class="compare">
+<thead><tr><th>Arterial P<sub>O2</sub> is low and</th><th>A–a difference</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><th>P<sub>CO2</sub> is high</th><td>Normal</td><td>Too little ventilation</td></tr>
+<tr><th>P<sub>CO2</sub> is normal or low, thin air</th><td>Normal</td><td>Low inspired oxygen</td></tr>
+<tr><th>P<sub>CO2</sub> can be low, normal or high</th><td>Large</td><td>Exchange between air and blood</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which kind of trouble?</b> A 40-year-old on room air at sea level has P<sub>a</sub>CO<sub>2</sub> 56 and P<sub>a</sub>O<sub>2</sub> 48 mmHg.</p>
+<p><b>1. Alveolar oxygen.</b> 150 − 56/0.8 = 150 − 70 = 80 mmHg.</p>
+<p><b>2. Difference.</b> 80 − 48 = 32 mmHg.</p>
+<p><b>3. Compare.</b> The limit at 40 is about 14. The person breathes too little (high CO<sub>2</sub>), and the lungs also pass oxygen badly.</p>
+<p><b>4. Check.</b> With healthy lungs, the same breathing would give an arterial value of about 70.</p>
+</div>
+
+<h2>What R depends on</h2>
+<p>Cells that burn carbohydrate make one CO<sub>2</sub> for each O<sub>2</sub>, so R is 1.0. Fat gives about 0.7 and protein about 0.8. A mixed diet is near 0.8. Measured in the breath, the ratio is called the respiratory exchange ratio. For a short time it can go above 1.0, for example when a person hyperventilates and blows off CO<sub>2</sub> stored in the body.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying by R.</b> Divide. The oxygen drop is larger than the P<sub>CO2</sub>.</li>
+<li><b>Always putting in 40.</b> Use the P<sub>CO2</sub> of the person in the problem.</li>
+<li><b>Using 760 up a mountain.</b> Use the local barometric pressure.</li>
+<li><b>Mixing up A and a.</b> Alveolar is worked out. Arterial is measured.</li>
+</ul>
