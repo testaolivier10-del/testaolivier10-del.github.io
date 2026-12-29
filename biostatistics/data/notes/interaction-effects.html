@@ -1,0 +1,66 @@
+<p>Honey bee hives are kept warm or cold for a month, with or without mites, 9 hives for each combination. The response for a hive is the percentage of its bees that die (invented data; the standard deviation is 9 in every cell).</p>
+<table class="compare">
+<thead><tr><th></th><th>Warm</th><th>Cold</th><th>Effect of cold</th></tr></thead>
+<tbody>
+<tr><th>No mites</th><td>30</td><td>42</td><td>+12</td></tr>
+<tr><th>Mites</th><td>34</td><td>70</td><td>+36</td></tr>
+</tbody>
+</table>
+<p>How bad is cold for bees? There is no single answer. It costs 12 points without mites and 36 with them. The effect of one factor depends on the level of the other. That is an <b>interaction</b>, which you met as a line in the table of the two-way ANOVA. Now we look at what it means.</p>
+
+<h2>See it: the interaction plot</h2>
+<p>An <b>interaction plot</b> shows the cell means. Put one factor on the horizontal axis and draw one line for each level of the other.</p>
+<figure id="fig-three" data-fig="interaction-three-plots"><figcaption>Look at the gap between the lines. If it stays the same, there is no interaction.</figcaption></figure>
+<ul>
+<li><b>Parallel lines:</b> no interaction. The two factors have <b>additive effects</b>. The change from both together is the sum of the two separate changes.</li>
+<li><b>Lines that move apart or together:</b> an interaction in size. The effect points the same way everywhere, but it is stronger at one level.</li>
+<li><b>Lines that cross:</b> a <b>crossing interaction</b>. What is better at one level is worse at the other.</li>
+</ul>
+<p>In real data the lines are never exactly parallel, since sample means carry chance. The F-test for the interaction asks whether the tilt is more than chance would give.</p>
+
+<h2>Measure it: a difference of differences</h2>
+<p>The effect of one factor at one level of the other is a <b>simple effect</b>. In a two-by-two design the interaction is the difference between two simple effects.</p>
+<div class="worked">
+<p><b>Worked problem: cold and mites.</b> How large is the interaction, and is it more than chance?</p>
+<p><b>1. Simple effects of cold.</b> Without mites $42 - 30 = 12$. With mites $70 - 34 = 36$.</p>
+<p><b>2. Difference of differences.</b> $36 - 12 = 24$ points. (Start with mites and you get the same: $(70 - 42) - (34 - 30) = 24$.)</p>
+<p><b>3. Additive prediction.</b> Cold adds 12 and mites add 4, so both should give $30 + 12 + 4 = 46$. Observed: 70, which is 24 more.</p>
+<p><b>4. Standard error.</b> Four means are involved, each with variance $\frac{81}{9} = 9$. So $SE = \sqrt{4 \times 9} = 6$.</p>
+<p><b>5. Test.</b> $t = \frac{24}{6} = 4.0$ with 32 df, p = 0.0004. The two-way ANOVA gives the same answer as F = 16.0, which is $4.0^2$.</p>
+<p><b>6. Interval.</b> $24 \pm 2.04 \times 6$ gives 12 to 36 points.</p>
+<p><b>7. Conclude.</b> Cold raises deaths far more in hives with mites. Together the two do more harm than the sum of their separate effects.</p>
+</div>
+<figure id="fig-bees" data-fig="interaction-bees"><figcaption>The dashed line shows what additive effects would look like.</figcaption></figure>
+<p>When two factors together do more than the sum, people speak of <b>synergy</b>. When they do less, of antagonism. These words are common in work on drugs and poisons.</p>
+
+<h2>When a main effect hides everything</h2>
+<div class="worked">
+<p><b>Worked problem: home and away.</b> Seeds of one grass come from the coast and from the hills. Plants from both places are grown at both sites, 8 per cell, with a standard deviation of 8 g. Mean seed mass: coast plants give 60 g at the coast and 48 g in the hills. Hill plants give 50 g at the coast and 62 g in the hills. Read the results.</p>
+<p><b>1. Main effect of site.</b> Coast $\frac{60 + 50}{2} = 55$. Hills $\frac{48 + 62}{2} = 55$. The difference is 0.</p>
+<p><b>2. Main effect of origin.</b> Coast plants 54, hill plants 56. F = 0.5, p = 0.49.</p>
+<p><b>3. Interaction.</b> $(62 - 50) - (48 - 60) = 12 + 12 = 24$ g. F = 18, p = 0.0002.</p>
+<p><b>4. Simple effects.</b> At each site, the local plants beat the others: by 10 g at the coast and by 14 g in the hills. The standard error of such a gap is $\sqrt{64 \left(\frac{1}{8} + \frac{1}{8}\right)} = 4$ g, so <i>t</i> is 2.5 and 3.5.</p>
+<p><b>5. Conclude.</b> "Site has no effect" would be badly wrong. Each kind of plant does best at home.</p>
+</div>
+<p>So the order of work is this. Look at the plot. Test the interaction. If it is clear, describe the simple effects, with a correction if you test several. If there is no sign of it, report the main effects.</p>
+
+<h2>It depends on the scale</h2>
+<p>Suppose that a treatment doubles a count everywhere: from 10 to 20 in one place and from 30 to 60 in another. In differences, +10 and +30, there is an interaction. In ratios, 2 and 2, there is none. After a log transformation the lines would be parallel. Neither view is wrong. Say which scale you use, and choose the one that fits the question. A crossing interaction is different: no change of scale can uncross the lines.</p>
+
+<table class="compare">
+<thead><tr><th>You see</th><th>You report</th></tr></thead>
+<tbody>
+<tr><th>Lines about parallel, large p</th><td>main effects, and "no clear sign of an interaction"</td></tr>
+<tr><th>Same direction, different size, small p</th><td>simple effects. The main effect is still a fair average.</td></tr>
+<tr><th>Lines cross, small p</th><td>simple effects. The main effect may mean nothing.</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that the two factors have to be linked.</b> An interaction is about the response. The factors can be completely separate.</li>
+<li><b>Comparing p-values between groups.</b> "Significant in women, not significant in men" is no evidence of an interaction. Test the difference of differences.</li>
+<li><b>Reading "no main effect" as "no effect".</b> Check the cells first.</li>
+<li><b>Forgetting the size of the study.</b> The standard error of an interaction is twice that of a main effect in a two-by-two design, so it takes many more units to see one.</li>
+<li><b>Seeing an interaction in any tilt.</b> Two lines from real data are hardly ever parallel.</li>
+</ul>
