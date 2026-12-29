@@ -267,7 +267,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A newborn's cells clump with anti-A, but the serum clumps neither A nor B cells. What is the best explanation?",
+   "q": "A newborn's cells clump with anti-A and not with anti-B, but the serum clumps neither A nor B cells. What is the best explanation?",
    "stimulus": "agglutination-precipitation-s1",
    "options": [
     "The baby is type O, and the clumping is a mistake",
@@ -281,7 +281,7 @@
     "options": [
      "Type O cells do not clump with anti-A.",
      "Right: these antibodies appear over the first months of life.",
-     "The B antigen is not there. The cell test is the reliable one in a newborn.",
+     "Anti-B gave no clumping, and the baby's cells give no reason to doubt it. The cell test is the reliable one in a newborn.",
      "Lack of them is normal at this age."
     ]
    }
@@ -353,29 +353,41 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor did the titer rise?",
+   "q": "Reading a plate by eye can be off by one well. Suppose the first titer was really one well higher and the second really one well lower. By what factor did the antibody still rise?",
    "stimulus": "agglutination-precipitation-s2",
    "why": {
-    "correct": "From 20 to 160: $\\frac{160}{20} = 8$ times, or three doublings."
+    "correct": "The first becomes 40 and the second 80, so $\\frac{80}{40} = 2$. As read, the rise is 8 times. Even with both slips in the worst direction there is still a rise."
    },
    "numeric": {
     "from": {
      "fn": "foldRise",
      "args": [
-      20,
-      160
+      40,
+      80
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 3,
-      "why": "That is the number of doublings. Each doubles the titer, so 2 × 2 × 2."
+      "from": {
+       "fn": "foldRise",
+       "args": [
+        20,
+        160
+       ]
+      },
+      "why": "That is the rise as it was read, from 20 to 160. Move each titer by one well first."
      },
      {
-      "value": 140,
-      "why": "That is the difference. A rise in titer is given as a ratio."
+      "from": {
+       "fn": "foldRise",
+       "args": [
+        10,
+        320
+       ]
+      },
+      "why": "You moved the titers apart. The first goes up to 40, and the second goes down to 80."
      }
     ]
    }

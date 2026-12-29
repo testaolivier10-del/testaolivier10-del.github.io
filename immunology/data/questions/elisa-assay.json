@@ -99,7 +99,7 @@
       "0.36"
      ],
      [
-      "Saliva of a volunteer",
+      "Urine of a volunteer",
       "0.90"
      ]
     ]
@@ -107,8 +107,8 @@
   },
   "elisa-assay-s4": {
    "kind": "quantitative",
-   "title": "A test on ten thousand people",
-   "text": "A lab screens 10,000 people for an infection that 1% of them have. The table compares the ELISA with the truth, found later by slower methods.",
+   "title": "A test on twenty thousand people",
+   "text": "A lab screens 20,000 people for an infection that 0.5% of them have. The table compares the ELISA with the truth, found later by slower methods.",
    "invented": true,
    "table": {
     "caption": "Results of the screening (invented data for practice)",
@@ -120,13 +120,13 @@
     "rows": [
      [
       "ELISA positive",
-      "98",
-      "198"
+      "97",
+      "199"
      ],
      [
       "ELISA negative",
-      "2",
-      "9,702"
+      "3",
+      "19,701"
      ]
     ]
    }
@@ -454,7 +454,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "How much cortisol is in the saliva sample?",
+   "q": "How much cortisol is in the urine sample?",
    "stimulus": "elisa-assay-s3",
    "options": [
     "20 ng/mL",
@@ -511,18 +511,18 @@
    "q": "What is the sensitivity of the ELISA, as a percentage?",
    "stimulus": "elisa-assay-s4",
    "why": {
-    "correct": "Of 100 infected people, 98 test positive: 98%."
+    "correct": "Of 100 infected people, 97 test positive: 97%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      98,
+      97,
       {
        "fn": "add",
        "args": [
-        98,
-        2
+        97,
+        3
        ]
       }
      ]
@@ -536,12 +536,12 @@
       "from": {
        "fn": "pct",
        "args": [
-        98,
+        97,
         {
          "fn": "add",
          "args": [
-          98,
-          198
+          97,
+          199
          ]
         }
        ]
@@ -562,18 +562,18 @@
    "q": "A person tests positive. What is the chance, as a percentage, that this person is infected?",
    "stimulus": "elisa-assay-s4",
    "why": {
-    "correct": "There are 98 + 198 = 296 positive tests, and 98 are right: $\\frac{98}{296} = 33\\%$."
+    "correct": "There are 97 + 199 = 296 positive tests, and 97 are right: $\\frac{97}{296} = 33\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      98,
+      97,
       {
        "fn": "add",
        "args": [
-        98,
-        198
+        97,
+        199
        ]
       }
      ]
@@ -584,7 +584,7 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 98,
+      "value": 97,
       "why": "That is the sensitivity. Here the question starts from the positive tests."
      }
     ]
@@ -598,10 +598,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "The same test, 98% sensitive and 98% specific, is used in a clinic where 20% of the people are infected. Now what percentage of the positive tests is right?",
+   "q": "The same test, 97% sensitive and 99% specific, is used in a clinic where 20% of the people are infected. Now what percentage of the positive tests is right?",
    "stimulus": "elisa-assay-s4",
    "why": {
-    "correct": "Of 1,000 people, 200 are infected and 196 test positive. Of the 800 others, 16 test positive. $\\frac{196}{212} = 92\\%$."
+    "correct": "Of 1,000 people, 200 are infected and 194 test positive. Of the 800 others, 8 test positive. $\\frac{194}{202} = 96\\%$."
    },
    "numeric": {
     "from": {
@@ -611,7 +611,7 @@
        "fn": "mul",
        "args": [
         0.2,
-        0.98
+        0.97
        ]
       },
       {
@@ -621,14 +621,14 @@
          "fn": "mul",
          "args": [
           0.2,
-          0.98
+          0.97
          ]
         },
         {
          "fn": "mul",
          "args": [
           0.8,
-          0.02
+          0.01
          ]
         }
        ]
@@ -638,11 +638,15 @@
     "prob": false,
     "unit": "%",
     "askUnit": false,
-    "tol": 0.7,
+    "tol": 0.6,
     "mistakes": [
      {
-      "value": 98,
-      "why": "The share of right positives depends on how common the infection is, not on the test alone."
+      "value": 99,
+      "why": "That is the specificity. The share of right positives also depends on how common the infection is."
+     },
+     {
+      "value": 33.1,
+      "why": "That was in the screening, where 0.5% were infected. Here it is 20%."
      }
     ]
    }
@@ -658,7 +662,7 @@
    "q": "What is a good plan for the 296 people with a positive screening test?",
    "stimulus": "elisa-assay-s4",
    "options": [
-    "Give the same test to the 9,704 negative people",
+    "Give the same test to the 19,704 negative people",
     "Test them again with a different method",
     "Tell them that they are infected",
     "Tell them that the test is worthless"
@@ -667,10 +671,10 @@
    "why": {
     "correct": "Screen with a sensitive test, and confirm with a specific one.",
     "options": [
-     "Two infected people are among them. The larger problem is among the positives.",
-     "Right: a second test that makes other mistakes sorts out most of the 198 false positives.",
+     "Three infected people are among them. The larger problem is among the positives.",
+     "Right: a second test that makes other mistakes sorts out most of the 199 false positives.",
      "Two out of three are not.",
-     "The test found 98 of the 100 infected people and cleared 9,702 others."
+     "The test found 97 of the 100 infected people and cleared 19,701 others."
     ]
    }
   },
