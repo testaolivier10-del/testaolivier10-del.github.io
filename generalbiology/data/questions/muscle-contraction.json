@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "muscle-contraction-s1": {
+   "kind": "quantitative",
+   "title": "Leg muscle of a grasshopper",
+   "text": "Insect muscle has long sarcomeres. A lab measures the same one before and during a jump. The thin filaments are fixed to the Z lines. The stretch without thick filaments looks light under the microscope.",
+   "invented": true,
+   "table": {
+    "caption": "One sarcomere (invented data for practice)",
+    "cols": [
+     "Length (µm)",
+     "Relaxed",
+     "Contracted"
+    ],
+    "rows": [
+     [
+      "Sarcomere",
+      "5.4",
+      "4.2"
+     ],
+     [
+      "Thick filament",
+      "3.0",
+      "?"
+     ],
+     [
+      "Light stretch (sarcomere minus thick filament)",
+      "2.4",
+      "?"
+     ]
+    ]
+   },
+   "figure": "muscle-contraction-sarcomere"
+  },
+  "muscle-contraction-s2": {
+   "kind": "quantitative",
+   "title": "Three quail chicks that cannot hop",
+   "text": "A breeder finds three weak quail chicks. A lab tests a leg muscle of each in three ways and notes whether it contracts.",
+   "invented": true,
+   "table": {
+    "caption": "Does the muscle contract? (invented data for practice)",
+    "cols": [
+     "Test",
+     "Unaffected chick",
+     "Chick A",
+     "Chick B",
+     "Chick C"
+    ],
+    "rows": [
+     [
+      "Stimulate the motor neuron",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "Give an electric shock to the muscle itself",
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "Open the fibers and add Ca<sup>2+</sup> and ATP",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  },
+  "muscle-contraction-s3": {
+   "kind": "quantitative",
+   "title": "Dark meat and white meat",
+   "text": "The table compares muscles of two birds. Force is measured during steady stimulation.",
+   "invented": true,
+   "table": {
+    "caption": "Three flight and leg muscles (invented data for practice)",
+    "cols": [
+     "Muscle",
+     "Slow and other enduring fibers (%)",
+     "Myoglobin (mg per g)",
+     "Force after 5 minutes (% of start)"
+    ],
+    "rows": [
+     [
+      "Flight muscle of a pigeon",
+      "88",
+      "6.5",
+      "81"
+     ],
+     [
+      "Flight muscle of a chicken",
+      "4",
+      "0.3",
+      "17"
+     ],
+     [
+      "Leg muscle of a chicken",
+      "55",
+      "2.5",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-muscle-contraction-1",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What gets shorter when a skeletal muscle contracts?",
+   "options": [
+    "The thick filaments",
+    "The thin filaments",
+    "The myosin heads",
+    "The sarcomeres"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sliding, not shrinking.",
+    "options": [
+     "They keep their length.",
+     "They keep their length too.",
+     "They tilt. They do not shrink.",
+     "Right: the filaments slide past each other, so the Z lines move closer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-2",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the light stretch in the contracted sarcomere, in µm?",
+   "stimulus": "muscle-contraction-s1",
+   "why": {
+    "correct": "The thick filament keeps its 3.0 µm. $4.2 - 3.0 = 1.2$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4.2,
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the relaxed value. The sarcomere is shorter now, and the thick filament is not."
+     },
+     {
+      "value": 1.87,
+      "why": "You let the thick filament shrink with the sarcomere. It keeps its length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-3",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The muscle is 9.0 mm long at rest, and all of its sarcomeres shorten like this one. By how many mm does the muscle shorten?",
+   "stimulus": "muscle-contraction-s1",
+   "why": {
+    "correct": "Each sarcomere loses $\\frac{5.4 - 4.2}{5.4} = 22\\%$ of its length. So the muscle loses $9.0 \\times 0.222 = 2.0$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.4,
+          4.2
+         ]
+        },
+        5.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        {
+         "fn": "div",
+         "args": [
+          4.2,
+          5.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the length that is left. Subtract it from 9.0 mm."
+     },
+     {
+      "value": 1.2,
+      "why": "That is the change of one sarcomere in µm. Use its share of the length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-4",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The muscle is stretched until its sarcomeres are 9 µm long. The thin filaments no longer reach the thick ones. What happens when Ca<sup>2+</sup> is released?",
+   "stimulus": "muscle-contraction-s1",
+   "options": [
+    "No force, since no cross-bridges can form",
+    "More force, since there is more room to slide",
+    "The usual force, since Ca<sup>2+</sup> does the pulling",
+    "The usual force, since the filaments grow to meet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Overlap decides how many heads can pull.",
+    "options": [
+     "Right: a myosin head pulls just where it can touch actin.",
+     "Room to slide is of no use without contact.",
+     "Calcium gives the start signal. Myosin does the pulling.",
+     "The filaments keep their length."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-5",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the fault in chick A?",
+   "stimulus": "muscle-contraction-s2",
+   "options": [
+    "In the thick filaments",
+    "In the link from nerve to muscle",
+    "In the store of Ca<sup>2+</sup>",
+    "In the troponin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nerve or the neuromuscular junction is to blame.",
+    "options": [
+     "They work, as the third test shows.",
+     "Right: the muscle works when it is stimulated directly, but the message does not get across.",
+     "The shock makes the muscle contract, so Ca<sup>2+</sup> is released.",
+     "Added Ca<sup>2+</sup> works, so troponin responds to it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-6",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation for chick B?",
+   "stimulus": "muscle-contraction-s2",
+   "options": [
+    "Its motor neuron makes no acetylcholine",
+    "Its myosin heads are unable to split any ATP",
+    "Its sarcoplasmic reticulum does not release Ca<sup>2+</sup>",
+    "Its tendons have come loose from the bones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Everything after Ca<sup>2+</sup> works. Everything before it fails.",
+    "options": [
+     "Then the shock to the muscle would still work.",
+     "Then added Ca<sup>2+</sup> and ATP would not help.",
+     "Right: the shock starts an action potential in the fiber, but it takes added Ca<sup>2+</sup> to get a contraction.",
+     "The muscle itself was tested, and it did not contract."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-7",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change could explain chick C?",
+   "stimulus": "muscle-contraction-s2",
+   "options": [
+    "Too little acetylcholine in its nerve endings",
+    "Too few Na<sup>+</sup> channels in its muscle membrane",
+    "A blocked Ca<sup>2+</sup> pump",
+    "Tropomyosin that cannot move aside"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fault lies in the filaments themselves.",
+    "options": [
+     "The third test goes around the nerve and still fails.",
+     "The third test goes around the membrane as well.",
+     "Then the muscle would relax badly. It would still contract.",
+     "Right: the binding sites stay covered, whatever the amount of Ca<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-8",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the difference between the two flight muscles suggest about how the birds fly?",
+   "stimulus": "muscle-contraction-s3",
+   "options": [
+    "Chickens fly far, and pigeons fly just in short bursts",
+    "Both fly equally far",
+    "Pigeons fly far, and chickens in short bursts",
+    "Pigeons do not use their flight muscles much"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The kind of fiber fits the kind of work.",
+    "options": [
+     "The chicken’s muscle loses most of its force within 5 minutes.",
+     "81% against 17% after 5 minutes is a large difference.",
+     "Right: enduring fibers fit long flights. A chicken needs a short burst to reach a branch.",
+     "Muscles rich in myoglobin and enduring fibers are the busy ones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-9",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the pigeon’s flight muscle look dark red?",
+   "stimulus": "muscle-contraction-s3",
+   "options": [
+    "It is rich in myoglobin",
+    "It has more fat between its fibers",
+    "It holds more glycogen",
+    "It has thicker myosin filaments"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Red muscle: myoglobin, many capillaries, many mitochondria.",
+    "options": [
+     "Right: this red protein stores oxygen for respiration.",
+     "Fat is pale.",
+     "Glycogen has no color. Fast fibers often hold more of it.",
+     "Filaments do not give color to the meat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-10",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much force, as a share of the start, does the pigeon’s flight muscle keep, compared with the chicken’s?",
+   "stimulus": "muscle-contraction-s3",
+   "why": {
+    "correct": "$\\frac{81}{17} = 4.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      81,
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is the difference in percentage points. Divide the two."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        81
+       ]
+      },
+      "why": "Upside down: the pigeon’s value goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-11",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The motor neurons of an eye muscle control 24,000 fibers with 2,400 motor units. A leg muscle has 900,000 fibers in 600 motor units. How many times larger is an average motor unit in the leg?",
+   "why": {
+    "correct": "Leg: $\\frac{900{,}000}{600} = 1{,}500$ fibers per unit. Eye: $\\frac{24{,}000}{2{,}400} = 10$. The ratio is 150."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        900000,
+        600
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        24000,
+        2400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900000,
+        24000
+       ]
+      },
+      "why": "That compares whole muscles. Divide each by its number of motor units first."
+     },
+     {
+      "value": 1500,
+      "why": "That is the size of a leg unit. Compare it with the 10 fibers of an eye unit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-12",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You lift a feather and then a full bucket with the same arm. How does the muscle produce more force the second time?",
+   "options": [
+    "Each action potential gets larger",
+    "More motor units join in and fire faster",
+    "Each sarcomere grows new filaments on the spot",
+    "The nerve releases a much stronger neurotransmitter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Number of units and rate of firing.",
+    "options": [
+     "They are all or none, in muscle fibers too.",
+     "Right: these are the two ways to grade the force of a whole muscle.",
+     "That takes days to weeks of training.",
+     "It is acetylcholine every time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-13",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A few hours after death, an animal’s muscles become stiff. ATP has run out. Which step of the cross-bridge cycle is stuck?",
+   "options": [
+    "Myosin letting go",
+    "Myosin binding to actin once more",
+    "Ca<sup>2+</sup> binding to troponin",
+    "The power stroke"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The muscle softens again after a day or two, when the proteins break down.",
+    "options": [
+     "Right: a new ATP has to bind before the head can release.",
+     "The heads are bound. That is why the muscle is stiff.",
+     "Ca<sup>2+</sup> leaks out of its store and does bind.",
+     "It has taken place already and used the last ATP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-14",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which events need ATP directly? Select all that apply.",
+   "options": [
+    "Ca<sup>2+</sup> returning to the sarcoplasmic reticulum",
+    "Ca<sup>2+</sup> leaving the sarcoplasmic reticulum",
+    "A myosin head being loaded again",
+    "Acetylcholine crossing the synaptic cleft"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Relaxing costs energy too.",
+    "options": [
+     "Right: a pump moves it up its gradient.",
+     "Not right: it flows down its gradient through channels.",
+     "Right: splitting ATP brings the head back to its high-energy position.",
+     "Not right: it diffuses."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-15",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about smooth and cardiac muscle are right? Select all that apply.",
+   "options": [
+    "Smooth muscle has sarcomeres like skeletal muscle",
+    "Heart muscle needs a motor neuron to start each beat",
+    "Smooth muscle contracts without Ca<sup>2+</sup>",
+    "All types of muscle use actin and myosin"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Three types, one motor.",
+    "options": [
+     "Not right: its filaments are not lined up, so it shows no stripes.",
+     "Not right: pacemaker cells start it, and gap junctions spread it.",
+     "Not right: it needs Ca<sup>2+</sup> as well, but works without troponin.",
+     "Right: the filaments and the cross-bridge cycle are shared."
+    ]
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-16",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One myosin head pulls 10 nm per cycle and completes 5 cycles per second. Set up the distance in µm that it can move an actin filament in 0.4 s. (1 µm = 1,000 nm)",
+   "why": {
+    "correct": "$10 \\times 5 \\times 0.4 = 20$ nm, which is 0.020 µm."
+   },
+   "setup": {
+    "answer": "10*5*0.4/1000",
+    "mistakes": [
+     {
+      "expr": "10*5*0.4",
+      "why": "That is in nm. Divide by 1,000 to get µm."
+     },
+     {
+      "expr": "10*5/0.4/1000",
+      "why": "More time means more distance. Multiply by the time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         5,
+         0.4
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "µm",
+     "askUnit": false,
+     "tol": 0.0004
+    }
+   }
+  },
+  {
+   "id": "gbi-muscle-contraction-17",
+   "unit": "senses-movement",
+   "topic": "muscle-contraction",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the link between Ca<sup>2+</sup> and contraction.",
+   "why": {
+    "correct": "No Ca<sup>2+</sup>, no free sites, no contraction."
+   },
+   "specific": {
+    "frame": "Ca<sup>2+</sup> binds to ___ on the thin filament. This moves ___ away from the binding sites, so ___ heads can attach.",
+    "slots": {
+     "a": {
+      "label": "Binds Ca<sup>2+</sup>",
+      "options": [
+       "troponin",
+       "myosin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In skeletal muscle, the switch sits on the thin filament."
+      }
+     },
+     "b": {
+      "label": "Moves away",
+      "options": [
+       "tropomyosin",
+       "actin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Actin carries the binding sites. It stays where it is until it is pulled."
+      }
+     },
+     "c": {
+      "label": "Heads",
+      "options": [
+       "myosin",
+       "actin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Actin forms the thin filament. It has no heads."
+      }
+     }
+    },
+    "model": "Ca<sup>2+</sup> binds to troponin, tropomyosin moves away from the binding sites, and myosin heads can attach."
+   }
+  }
+ ]
+}
