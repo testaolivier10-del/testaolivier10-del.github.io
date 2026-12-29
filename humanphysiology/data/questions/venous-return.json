@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "venous-return-s1": {
+   "kind": "quantitative",
+   "title": "A circulation run by a pump",
+   "text": "In an experiment a pump takes the place of the heart. The flow is set to different values, and the pressure in the right atrium is read. Reflexes are blocked.",
+   "invented": true,
+   "table": {
+    "caption": "Venous return at seven pressures (invented data for practice)",
+    "cols": [
+     "Right atrial pressure (mmHg)",
+     "Venous return (L/min)"
+    ],
+    "rows": [
+     [
+      "−4",
+      "5.6"
+     ],
+     [
+      "−2",
+      "5.6"
+     ],
+     [
+      "0",
+      "5.0"
+     ],
+     [
+      "2",
+      "3.75"
+     ],
+     [
+      "4",
+      "2.5"
+     ],
+     [
+      "6",
+      "1.25"
+     ],
+     [
+      "8",
+      "0"
+     ]
+    ]
+   }
+  },
+  "venous-return-s2": {
+   "kind": "quantitative",
+   "title": "Where does added blood go?",
+   "text": "A lab model of the circulation has two elastic parts. With the pump off, both settle at the same pressure. Then 480 mL of blood is added.",
+   "invented": true,
+   "table": {
+    "caption": "Compliance of the two parts (invented data for practice)",
+    "cols": [
+     "Part",
+     "Compliance (mL/mmHg)"
+    ],
+    "rows": [
+     [
+      "Arteries",
+      "6"
+     ],
+     [
+      "Veins",
+      "114"
+     ]
+    ]
+   }
+  },
+  "venous-return-s3": {
+   "kind": "visual",
+   "title": "Four working points",
+   "text": "The graph shows how one person's heart and vessels work together. Point J is the resting state. K, L and M are new working points after one change each, with no reflexes. Solid lines are the usual curves.",
+   "invented": true,
+   "figure": "venous-return-shifts"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-venous-return-1",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of your blood at any one moment when you lie at rest?",
+   "options": [
+    "In the arteries, held there by the high pressure",
+    "In the systemic veins, which stretch easily",
+    "In the capillaries, which are the most numerous",
+    "In the heart and the lungs, on its way through"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Veins stretch easily, so they store blood at a low pressure. Small veins that narrow can send some of it to the heart.",
+    "options": [
+     "They are stiff and hold about 10 to 15% of the blood.",
+     "Right: about 60 to 70% of the blood.",
+     "They are many, but tiny. They hold about 5 to 7%.",
+     "Together they hold about 15 to 20%."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-2",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean circulatory filling pressure in this experiment, in mmHg?",
+   "stimulus": "venous-return-s1",
+   "why": {
+    "correct": "It is the pressure at which flow is zero, so there is no gradient left anywhere: 8 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the flow at a right atrial pressure of zero. Look for the pressure at zero flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-3",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the resistance to venous return between 0 and 8 mmHg, in mmHg per L/min. Then give the number.",
+   "stimulus": "venous-return-s1",
+   "why": {
+    "correct": "The gradient is the filling pressure minus the right atrial pressure: 8 − 0 = 8 mmHg for 5.0 L/min, so 1.6 mmHg per L/min."
+   },
+   "setup": {
+    "answer": "(8 - 0) / 5.0",
+    "mistakes": [
+     {
+      "expr": "5.0 / (8 - 0)",
+      "why": "That is the slope of the line. Resistance is pressure over flow."
+     },
+     {
+      "expr": "(8 - 0) / (5.0 - 3.75)",
+      "why": "The flow that goes with a gradient of 8 mmHg is 5.0 L/min."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       8,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    },
+    "units": [
+     "mmHg",
+     "L",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-4",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood is added until the filling pressure is 10 mmHg. The resistance stays at 1.6 mmHg per L/min. What is the venous return at a right atrial pressure of 2 mmHg, in L/min?",
+   "stimulus": "venous-return-s1",
+   "why": {
+    "correct": "The gradient is 10 − 2 = 8 mmHg, and 8/1.6 = 5.0 L/min. Before, it was 3.75 at this pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        2
+       ]
+      },
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        1.6
+       ]
+      },
+      "why": "Subtract the right atrial pressure. It pushes back."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        1.6
+       ]
+      },
+      "why": "Flow is the gradient divided by the resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-5",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Venous return does not rise any more when the right atrial pressure is pulled below zero. Why?",
+   "stimulus": "venous-return-s1",
+   "options": [
+    "The veins have run out of blood by then",
+    "The valves in the veins close and block it",
+    "The soft veins collapse where they enter the chest",
+    "The arterioles close when the pressure is too low"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Suck hard on a soft straw and it flattens. More suction then brings no more flow.",
+    "options": [
+     "They still hold more than half of all the blood.",
+     "Valves close against backflow, not against flow to the heart.",
+     "Right: the pressure around them is higher than the pressure inside, so they flatten.",
+     "Reflexes are blocked here, and arterioles sit on the other side of the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-6",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mmHg does the common pressure rise?",
+   "stimulus": "venous-return-s2",
+   "why": {
+    "correct": "Both parts fill at the same pressure, so their compliances add: 480/(6 + 114) = 4.0 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      480,
+      {
+       "fn": "add",
+       "args": [
+        6,
+        114
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        480,
+        6
+       ]
+      },
+      "why": "That puts all the blood into the arteries. It spreads over both parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-7",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much of the added blood ends up in the veins, in mL?",
+   "stimulus": "venous-return-s2",
+   "why": {
+    "correct": "114 mL/mmHg × 4.0 mmHg = 456 mL, or 95% of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      114,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "It does not split evenly. Each part takes its compliance times the rise in pressure."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        4
+       ]
+      },
+      "why": "That is the share of the arteries."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-8",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now the pump runs again. Smooth muscle in the vein part contracts and its compliance falls. What happens to the pressure at the inlet of the pump?",
+   "stimulus": "venous-return-s2",
+   "options": [
+    "It rises, because the veins hold less at each pressure",
+    "It falls, because narrow veins let less blood get through",
+    "It stays the same, because the total volume has not changed",
+    "It falls to zero, because the veins no longer hold any blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is venoconstriction. In arterioles, contraction changes the resistance. In veins, it mainly changes how much blood is stored.",
+    "options": [
+     "Right: stored blood is squeezed toward the pump, which then fills more.",
+     "Veins are so wide that some narrowing hardly adds resistance.",
+     "The volume is the same, but the vessels now hold it more tightly.",
+     "They still hold most of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-9",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which point is reached right after 700 mL of blood is lost?",
+   "stimulus": "venous-return-s3",
+   "options": [
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Less blood lowers the filling pressure. The heart itself has not changed, so the point slides down along the same heart curve.",
+    "options": [
+     "That is the resting state.",
+     "Output and right atrial pressure are both up there. That is what added blood does.",
+     "That point lies on a different heart curve, with a lower pressure and a higher output.",
+     "Right: the vascular curve moves left, and the heart works at a lower pressure and output."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-10",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What takes the person from J to L?",
+   "stimulus": "venous-return-s3",
+   "options": [
+    "A transfusion of blood",
+    "A stronger heartbeat",
+    "A stiffer set of veins",
+    "A weaker heartbeat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stronger heart pumps blood out of the veins faster, so the pressure in front of it falls.",
+    "options": [
+     "That moves the vascular curve, and point L lies on the usual one.",
+     "Right: the heart curve is steeper, output is higher, and right atrial pressure is lower.",
+     "That moves the vascular curve to the right.",
+     "Then output would be lower and right atrial pressure higher."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-11",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Read the graph. By how many mmHg does the filling pressure rise when the person goes from J to K?",
+   "stimulus": "venous-return-s3",
+   "why": {
+    "correct": "Read where each vascular curve meets zero flow: 7 mmHg for the usual one and 10 for the one through K. The rise is 3 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the new value. Subtract the usual one, 7 mmHg."
+     },
+     {
+      "value": 2,
+      "why": "That is about the change in right atrial pressure. Read the filling pressure at zero flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-12",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has a heart attack that weakens the left and right ventricles. Over days the kidneys hold back salt and water. How does the working point move, step by step?",
+   "stimulus": "venous-return-s3",
+   "options": [
+    "First to a higher output and pressure, then back to where it was",
+    "First to a lower output and pressure, then to a lower output still",
+    "First to a lower output and higher pressure, then to more of both",
+    "First to a higher pressure alone, then to a lower pressure alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Output can come back toward normal, at the price of a high venous pressure and swollen legs.",
+    "options": [
+     "A weaker heart lowers output.",
+     "Blood waits in front of a weak pump, so right atrial pressure rises.",
+     "Right: the weak heart curve comes first, and the extra volume then shifts the vascular curve right.",
+     "Both curves are sloped, so output changes along with pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-13",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A column of blood 13 cm high adds about 10 mmHg at its foot. A person stands still, with a right atrial pressure of 0 mmHg and the ankle 117 cm below the heart. What is the pressure in the ankle vein, in mmHg?",
+   "why": {
+    "correct": "117/13 = 9 steps of 10 mmHg: 90 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        117,
+        13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Each step of 13 cm is worth 10 mmHg."
+     },
+     {
+      "value": 117,
+      "why": "The pressure in mmHg is not the height in cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-14",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "That person starts to walk, and the pressure in the ankle vein drops to about 25 mmHg. What does this?",
+   "options": [
+    "Calf muscles empty the veins, and valves split the column of blood",
+    "The heart beats faster and pulls the blood up out of the legs",
+    "The arterioles of the calf close, so that no blood gets to the vein",
+    "The weight of the blood is less in a leg that swings than in one at rest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With damaged valves the drop is small. The veins stay under pressure and widen, which is how varicose veins develop.",
+    "options": [
+     "Right: each valve carries only the short column above it until the veins fill up again.",
+     "Faster beating lowers right atrial pressure by a few mmHg at most.",
+     "In walking they open.",
+     "The weight of blood does not change."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-15",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a slow, deep breath in do to venous return?",
+   "options": [
+    "It lowers it, since the lungs press on the great veins",
+    "It lowers it, since the belly draws blood out of the chest",
+    "It has no effect, since veins respond to the heart alone",
+    "It raises it, since pressure falls in the chest and rises in the belly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the respiratory pump. Straining with a closed throat does the opposite: chest pressure rises and return falls.",
+    "options": [
+     "The chest widens, so the pressure around the veins falls.",
+     "The diaphragm moves down and raises the pressure in the belly, which pushes blood up.",
+     "Veins are soft, and the pressure around them matters.",
+     "Right: the gradient toward the heart grows."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-16",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the mean circulatory filling pressure? Select all that apply.",
+   "options": [
+    "Standing up from a chair",
+    "A transfusion of two units",
+    "Sympathetic nerves that constrict veins",
+    "A stronger beat of the ventricle"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "It depends on two things: how much blood there is, and how tightly the vessels hold it.",
+    "options": [
+     "Not right: blood shifts to the legs, but the amount of blood and the vessels are the same.",
+     "Right: more blood in the same vessels.",
+     "Right: the same blood in vessels that hold less.",
+     "Not right: this pressure is the one that remains when the heart is stopped."
+    ]
+   }
+  },
+  {
+   "id": "hph-venous-return-17",
+   "unit": "blood-vessels",
+   "topic": "venous-return",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about venous return and cardiac output is right? Select all that apply.",
+   "options": [
+    "Over a minute at rest they are equal",
+    "Cardiac output is larger, because the ventricle is a stronger pump",
+    "Venous return is larger, because the veins hold more blood",
+    "A higher right atrial pressure raises both at once"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "For a few beats they can differ. Then the pressure in the right atrium shifts until they match.",
+    "options": [
+     "Right: the circulation is a closed loop, and no part can keep filling up.",
+     "Not right: the heart can only pump what comes back.",
+     "Not right: a large store does not mean a large flow.",
+     "Not right: it raises output by filling the heart, and it holds back return."
+    ]
+   }
+  }
+ ]
+}
