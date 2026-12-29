@@ -1,0 +1,760 @@
+{
+ "stimuli": {
+  "diving-spaceflight-s1": {
+   "kind": "quantitative",
+   "title": "One breath down",
+   "text": "An invented diver fills the lungs to 6.6 L at the surface and swims down without breathing. After breathing out as far as possible, 1.5 L stay in the lungs. Ignore the oxygen that is used up.",
+   "invented": true,
+   "table": {
+    "caption": "Lungs under pressure (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Total pressure (atm)",
+     "Lung volume (L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0",
+      "6.6"
+     ],
+     [
+      "10",
+      "2.0",
+      "3.3"
+     ],
+     [
+      "24",
+      "3.4",
+      "?"
+     ],
+     [
+      "40",
+      "5.0",
+      "1.32"
+     ]
+    ]
+   }
+  },
+  "diving-spaceflight-s2": {
+   "kind": "quantitative",
+   "title": "Two dives to 10 m",
+   "text": "An invented swimmer makes two dives to 10 m in a test pool with a rescue team. Before the second dive the swimmer breathes fast and deep for a minute. Gas pressures are in the alveoli.",
+   "invented": true,
+   "table": {
+    "caption": "Holding the breath under water (invented data for practice)",
+    "cols": [
+     "",
+     "Usual dive",
+     "After fast breathing"
+    ],
+    "rows": [
+     [
+      "P<sub>CO2</sub> before the dive (mmHg)",
+      "40",
+      "22"
+     ],
+     [
+      "Time until the urge to breathe was strong (s)",
+      "75",
+      "150"
+     ],
+     [
+      "P<sub>CO2</sub> at 10 m just before coming up (mmHg)",
+      "47",
+      "45"
+     ],
+     [
+      "P<sub>O2</sub> at 10 m just before coming up (mmHg)",
+      "96",
+      "54"
+     ]
+    ]
+   }
+  },
+  "diving-spaceflight-s3": {
+   "kind": "quantitative",
+   "title": "Nitrogen in three tissues",
+   "text": "A diver breathes compressed air at 30 m (4.0 atm) for 40 minutes. Nitrogen is 79% of the air. Every tissue starts at 0.79 atm. The half-time is the time in which a tissue closes half of the gap to the new level. Ignore water vapor.",
+   "invented": true,
+   "table": {
+    "caption": "A simple model of nitrogen uptake (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Half-time (min)",
+     "Nitrogen pressure after 40 min (atm)"
+    ],
+    "rows": [
+     [
+      "Fast (like blood and brain)",
+      "5",
+      "3.15"
+     ],
+     [
+      "Middle (like muscle)",
+      "20",
+      "?"
+     ],
+     [
+      "Slow (like some joint tissue)",
+      "120",
+      "1.28"
+     ]
+    ]
+   }
+  },
+  "diving-spaceflight-s4": {
+   "kind": "quantitative",
+   "title": "Five months in orbit",
+   "text": "Measurements of one invented astronaut. The person stood still for ten minutes for the last two rows.",
+   "invented": true,
+   "table": {
+    "caption": "Before, during and after a flight (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "Flight day 2",
+     "Day 150",
+     "2 h after landing"
+    ],
+    "rows": [
+     [
+      "Plasma volume (L)",
+      "3.2",
+      "2.7",
+      "2.8",
+      "2.7"
+     ],
+     [
+      "Red cell volume (L)",
+      "2.1",
+      "2.1",
+      "1.9",
+      "1.9"
+     ],
+     [
+      "Volume of one leg (L)",
+      "9.0",
+      "8.1",
+      "7.3",
+      "7.6"
+     ],
+     [
+      "Standing heart rate (beats/min)",
+      "82",
+      "",
+      "",
+      "118"
+     ],
+     [
+      "Standing systolic pressure (mmHg)",
+      "118",
+      "",
+      "",
+      "84"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-diving-spaceflight-1",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the total pressure on a diver at a depth of 20 m in the sea?",
+   "options": [
+    "About 1 atmosphere",
+    "About 2 atmospheres",
+    "About 3 atmospheres",
+    "About 20 atmospheres"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pressure in atmospheres = 1 + depth/10. In fresh water it is a little less.",
+    "options": [
+     "That is the pressure at the surface.",
+     "That is the pressure of the water alone. The air above it counts too.",
+     "Right: 1 from the air and 1 for each 10 m of water.",
+     "Water adds 1 atmosphere for each 10 m, not for each meter."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-2",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the lung volume at 24 m, in liters?",
+   "stimulus": "diving-spaceflight-s1",
+   "why": {
+    "correct": "Boyle: 6.6 × 1.0 = <i>V</i> × 3.4, so <i>V</i> = 1.94 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.6,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.6,
+        2.4
+       ]
+      },
+      "why": "Count the 1 atmosphere of air above the water as well: 3.4 in total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-3",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what depth do the lungs shrink to 1.5 L, in meters?",
+   "stimulus": "diving-spaceflight-s1",
+   "why": {
+    "correct": "The pressure must be 6.6/1.5 = 4.4 atm. That is 3.4 atm of water, or 34 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.6,
+          1.5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That treats all 4.4 atmospheres as water. One of them is the air above."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-4",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The chest wall cannot shrink much below 1.5 L, yet the diver reaches 40 m unhurt. What fills the gap?",
+   "stimulus": "diving-spaceflight-s1",
+   "options": [
+    "Water that seeps into the alveoli and back out",
+    "Blood that moves into the vessels of the chest",
+    "Nitrogen that comes out of the blood as a gas",
+    "Air from the gut that rises into the lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This blood shift is why the old limit of about 30 m, taken from lung volumes alone, was wrong.",
+    "options": [
+     "Healthy lungs stay dry in a dive like this.",
+     "Right: liquid does not shrink under pressure. About 0.2 L more blood in the chest is enough here.",
+     "Pressure drives gas into the blood, not out of it.",
+     "There is no way from the gut into the alveoli."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-5",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the alveolar P<sub>O2</sub> at the surface after the second dive, in mmHg? Assume a fast ascent, so that hardly any oxygen is used on the way.",
+   "stimulus": "diving-spaceflight-s2",
+   "why": {
+    "correct": "Total pressure goes from 2 atm to 1 atm, so each partial pressure halves: 27 mmHg. After the usual dive it is 48."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is at 10 m. On the way up the pressure falls by half."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        2
+       ]
+      },
+      "why": "That is the usual dive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-6",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the urge to breathe come so late in the second dive?",
+   "stimulus": "diving-spaceflight-s2",
+   "options": [
+    "Fast breathing stored a lot of extra oxygen in the blood and tissues",
+    "Fast breathing made the muscles need less oxygen",
+    "The water pressed on the carotid bodies and silenced them",
+    "It started with less carbon dioxide, which is the main alarm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The alarm was moved, not the danger.",
+    "options": [
+     "Arterial blood is nearly saturated already. It gains very little.",
+     "The muscles need as much as before.",
+     "Pressure of this size does not stop them.",
+     "Right: carbon dioxide had farther to climb, while oxygen went on falling."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-7",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a diver like this pass out on the way up and not at the bottom?",
+   "stimulus": "diving-spaceflight-s2",
+   "options": [
+    "The falling pressure takes the oxygen pressure down with it",
+    "Bubbles of nitrogen block the arteries of the brain",
+    "The heart stops beating as soon as the diver turns around",
+    "Carbon dioxide rises sharply when the diver comes up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is no warning. Swimmers have drowned in shallow pools in this way, and that is why fast breathing before a breath hold is so dangerous.",
+    "options": [
+     "Right: 54 mmHg at 10 m still keeps the brain going. The 27 mmHg at the surface does not.",
+     "One breath of air carries too little nitrogen for that after a single short dive.",
+     "The heart is slow, but it goes on beating.",
+     "Its pressure falls by half as well."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-8",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the nitrogen pressure of the air that the diver breathes at 30 m, in atm?",
+   "stimulus": "diving-spaceflight-s3",
+   "why": {
+    "correct": "0.79 × 4.0 = 3.16 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.79,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.79,
+        3
+       ]
+      },
+      "why": "Add the atmosphere of air above the sea: 4.0 in total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-9",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the nitrogen pressure in the middle tissue after 40 minutes, in atm?",
+   "stimulus": "diving-spaceflight-s3",
+   "why": {
+    "correct": "The gap at the start is 3.16 − 0.79 = 2.37 atm. After two half-times a quarter is left: 0.59. So 3.16 − 0.59 = 2.57 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.16,
+      {
+       "fn": "halfLife",
+       "args": [
+        2.37,
+        40,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "halfLife",
+       "args": [
+        2.37,
+        40,
+        20
+       ]
+      },
+      "why": "That is the gap that is still open. Take it from 3.16."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.16,
+        0.75
+       ]
+      },
+      "why": "Start from 0.79, not from 0. Only the gap of 2.37 closes by three quarters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-10",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The diver comes straight up to 1 atm. What happens in the fast and the middle tissue?",
+   "stimulus": "diving-spaceflight-s3",
+   "options": [
+    "Nitrogen flows into them from the lungs until both tissues are full of gas",
+    "They hold more gas than can stay dissolved, and bubbles can form",
+    "Nothing, because dissolved gas has no pressure",
+    "The nitrogen is used up by the cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A slow way up with stops lets the gas leave through the lungs while it is still dissolved.",
+    "options": [
+     "Tissue pressure is far above that of the air now breathed. Nitrogen flows out.",
+     "Right: a tissue at 2.6 to 3.2 atm in surroundings of 1 atm is like an opened soda bottle.",
+     "Dissolved gas has a partial pressure. That is what Henry’s law is about.",
+     "Cells do not use nitrogen gas. It has to leave through the lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-11",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two hours after surfacing, which tissue holds the most extra nitrogen in this model?",
+   "stimulus": "diving-spaceflight-s3",
+   "options": [
+    "The fast tissue, because it took up most",
+    "The middle tissue, because it lies between the two",
+    "The slow tissue, because it empties slowly as well",
+    "The three hold the same amount of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why a second dive the same day, or a flight soon after a dive, adds to the risk.",
+    "options": [
+     "After 24 half-times it is empty.",
+     "Six half-times have passed. 1.78 atm of excess is down to 0.03.",
+     "Right: one half-time has passed. Half of its 0.49 atm is still there.",
+     "They differ in how fast they fill and how fast they empty."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-12",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the hematocrit on flight day 2, in %?",
+   "stimulus": "diving-spaceflight-s4",
+   "why": {
+    "correct": "2.1/(2.1 + 2.7) = 44%. Before the flight it was 40%. No red cells have been added."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.1,
+      {
+       "fn": "add",
+       "args": [
+        2.1,
+        2.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.1,
+        2.7
+       ]
+      },
+      "why": "Divide by the whole blood volume, not by the plasma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-13",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage has total blood volume fallen by day 150?",
+   "stimulus": "diving-spaceflight-s4",
+   "why": {
+    "correct": "5.3 L before and 4.7 L on day 150: 0.6/5.3 = 11% less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2.8,
+          1.9
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          3.2,
+          2.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          2.8,
+          3.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the plasma alone. Add the red cells to both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-14",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blood volume fall in the first days in orbit?",
+   "stimulus": "diving-spaceflight-s4",
+   "options": [
+    "Fluid from the legs fills the chest and head, and the body reads it as too much",
+    "Astronauts sweat for hours in a warm cabin and do not replace the water that they lose",
+    "Red cells burst when nothing presses on them",
+    "The kidneys stop working when there is no weight"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The new volume suits life in orbit. It is too small for standing on Earth.",
+    "options": [
+     "Right: without weight, blood no longer sinks. Astronauts drink less, some plasma moves into tissue, and the body settles at a smaller volume.",
+     "The cabin is kept comfortable.",
+     "Red cell volume is unchanged on day 2.",
+     "They work well, and they defend the new, smaller volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-15",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the values two hours after landing?",
+   "stimulus": "diving-spaceflight-s4",
+   "options": [
+    "The heart has lost the ability to beat fast",
+    "The arteries have become stiff in orbit and now hold too much pressure",
+    "Gravity pushes blood from the legs up to the head",
+    "Less blood, weaker legs and a slower reflex meet full gravity again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After long flights many astronauts are at risk of fainting when they stand. In one report about one in four could not stand still for 10 minutes on landing day.",
+    "options": [
+     "It beats at 118.",
+     "The systolic pressure is low.",
+     "It pulls blood down.",
+     "Right: blood sinks into the legs, filling drops, and the fast heart cannot make up for it."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-16",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bone is lost in space although astronauts get enough calcium. Which statements fit? Select all that apply.",
+   "options": [
+    "Bones that carry weight on Earth lose the most",
+    "The loss comes from too little oxygen in the bone",
+    "Osteoblasts break bone down faster in space",
+    "More calcium in the urine raises the risk of kidney stones"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Bone cells sense load. No load reads as \"too much bone\". Hours of exercise each day slow the loss.",
+    "options": [
+     "Right: hips and lower spine lose 1 to 2% a month, the arms hardly any.",
+     "Not right: oxygen is normal in the cabin.",
+     "Not right: osteoclasts break bone down. Osteoblasts build it.",
+     "Right: calcium from the bone has to leave."
+    ]
+   }
+  },
+  {
+   "id": "hph-diving-spaceflight-17",
+   "unit": "integrative-physiology",
+   "topic": "diving-spaceflight",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these goes away as soon as a diver moves up by some 10 m? Select all that apply.",
+   "options": [
+    "A bubble in a joint",
+    "Nitrogen narcosis",
+    "A lung tear from holding the breath on the way up",
+    "The nitrogen stored in slow tissue"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Narcosis is an effect of pressure now. Decompression sickness is an effect of pressure that is gone.",
+    "options": [
+     "Not right: bubbles grow when the pressure falls. They shrink under pressure.",
+     "Right: it depends on the nitrogen pressure at that moment.",
+     "Not right: that is an injury, and it comes from going up.",
+     "Not right: it takes hours to leave."
+    ]
+   }
+  }
+ ]
+}

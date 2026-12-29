@@ -11245,6 +11245,103 @@
    ]
   },
   {
+   "id": "gi-tract-wall",
+   "term": "wall of the digestive tract",
+   "aliases": [
+    "mucosa",
+    "submucosa",
+    "muscularis externa"
+   ],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "tight-junction"
+   ]
+  },
+  {
+   "id": "enteric-nervous-system",
+   "term": "enteric nervous system",
+   "aliases": [
+    "enteric neurons",
+    "enteric neuron"
+   ],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "autonomic-nervous-system"
+   ]
+  },
+  {
+   "id": "myenteric-plexus",
+   "term": "myenteric plexus",
+   "aliases": [],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "enteric-nervous-system"
+   ]
+  },
+  {
+   "id": "submucosal-plexus",
+   "term": "submucosal plexus",
+   "aliases": [],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "enteric-nervous-system"
+   ]
+  },
+  {
+   "id": "short-and-long-reflexes",
+   "term": "short reflex",
+   "aliases": [
+    "short reflexes",
+    "long reflex",
+    "long reflexes"
+   ],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "enteric-nervous-system"
+   ]
+  },
+  {
+   "id": "gastrin",
+   "term": "gastrin",
+   "aliases": [],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "secretin",
+   "term": "secretin",
+   "aliases": [],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "cholecystokinin",
+   "term": "cholecystokinin",
+   "aliases": [
+    "CCK"
+   ],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "cephalic-phase",
+   "term": "cephalic phase",
+   "aliases": [
+    "gastric phase",
+    "intestinal phase"
+   ],
+   "taughtIn": "gut-regulation",
+   "dependsOn": [
+    "short-and-long-reflexes"
+   ]
+  },
+  {
    "id": "pancreatic-islet",
    "term": "pancreatic islet",
    "aliases": [
@@ -12354,6 +12451,79 @@
    ]
   },
   {
+   "id": "menstrual-cycle",
+   "term": "menstrual cycle",
+   "aliases": [
+    "menstrual cycles"
+   ],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "ovulation"
+   ]
+  },
+  {
+   "id": "follicular-phase",
+   "term": "follicular phase",
+   "aliases": [],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "menstrual-cycle",
+    "dominant-follicle"
+   ]
+  },
+  {
+   "id": "luteal-phase",
+   "term": "luteal phase",
+   "aliases": [],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "menstrual-cycle",
+    "corpus-luteum"
+   ]
+  },
+  {
+   "id": "lh-surge",
+   "term": "LH surge",
+   "aliases": [],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "gonadotropin",
+    "aromatase",
+    "positive-feedback"
+   ]
+  },
+  {
+   "id": "endometrium",
+   "term": "endometrium",
+   "aliases": [
+    "endometrial"
+   ],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "menstrual-cycle"
+   ]
+  },
+  {
+   "id": "proliferative-phase",
+   "term": "proliferative phase",
+   "aliases": [
+    "secretory phase"
+   ],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "endometrium"
+   ]
+  },
+  {
+   "id": "amenorrhea",
+   "term": "amenorrhea",
+   "aliases": [],
+   "taughtIn": "menstrual-cycle-hormones",
+   "dependsOn": [
+    "menstrual-cycle"
+   ]
+  },
+  {
    "id": "central-command",
    "term": "central command",
    "aliases": [],
@@ -12544,6 +12714,87 @@
    "taughtIn": "high-altitude",
    "dependsOn": [
     "acute-mountain-sickness"
+   ]
+  },
+  {
+   "id": "ambient-pressure",
+   "term": "ambient pressure",
+   "aliases": [],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "barometric-pressure"
+   ]
+  },
+  {
+   "id": "dive-response",
+   "term": "dive response",
+   "aliases": [
+    "diving reflex",
+    "diving response"
+   ],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "cardiovascular-center"
+   ]
+  },
+  {
+   "id": "blood-shift",
+   "term": "blood shift",
+   "aliases": [],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "residual-volume"
+   ]
+  },
+  {
+   "id": "nitrogen-narcosis",
+   "term": "nitrogen narcosis",
+   "aliases": [
+    "inert gas narcosis"
+   ],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "ambient-pressure",
+    "partial-pressure"
+   ]
+  },
+  {
+   "id": "decompression-sickness",
+   "term": "decompression sickness",
+   "aliases": [],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "ambient-pressure",
+    "henrys-law"
+   ]
+  },
+  {
+   "id": "barotrauma",
+   "term": "barotrauma",
+   "aliases": [],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "boyles-law",
+    "ambient-pressure"
+   ]
+  },
+  {
+   "id": "microgravity",
+   "term": "microgravity",
+   "aliases": [
+    "weightlessness"
+   ],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": []
+  },
+  {
+   "id": "cardiovascular-deconditioning",
+   "term": "cardiovascular deconditioning",
+   "aliases": [],
+   "taughtIn": "diving-spaceflight",
+   "dependsOn": [
+    "microgravity",
+    "orthostatic-hypotension"
    ]
   }
  ],
