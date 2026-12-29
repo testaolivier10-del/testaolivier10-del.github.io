@@ -1,0 +1,768 @@
+{
+ "stimuli": {
+  "heart-failure-s1": {
+   "kind": "quantitative",
+   "title": "Three hearts at rest",
+   "text": "Left ventricles of three invented people at rest, measured by ultrasound and a catheter.",
+   "invented": true,
+   "table": {
+    "caption": "Volumes and pressures (invented data for practice)",
+    "cols": [
+     "",
+     "Ivo",
+     "Jun",
+     "Kim"
+    ],
+    "rows": [
+     [
+      "End-diastolic volume (mL)",
+      "120",
+      "220",
+      "100"
+     ],
+     [
+      "End-systolic volume (mL)",
+      "50",
+      "160",
+      "38"
+     ],
+     [
+      "Heart rate (beats/min)",
+      "70",
+      "83",
+      "80"
+     ],
+     [
+      "Pressure at the end of filling (mmHg)",
+      "8",
+      "24",
+      "24"
+     ]
+    ]
+   }
+  },
+  "heart-failure-s2": {
+   "kind": "quantitative",
+   "title": "From heart attack to swollen legs",
+   "text": "An invented patient before, one hour after and six weeks after a large heart attack, without treatment. The resistance to venous return is 1.0 mmHg per L/min each time.",
+   "invented": true,
+   "table": {
+    "caption": "Two answers to a weak heart (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "1 hour",
+     "6 weeks"
+    ],
+    "rows": [
+     [
+      "Cardiac output (L/min)",
+      "5.0",
+      "3.6",
+      "4.5"
+     ],
+     [
+      "Right atrial pressure (mmHg)",
+      "2",
+      "6",
+      "10"
+     ],
+     [
+      "Renin in plasma (% of usual)",
+      "100",
+      "280",
+      "310"
+     ],
+     [
+      "Body mass (kg)",
+      "74",
+      "74",
+      "80"
+     ]
+    ]
+   }
+  },
+  "heart-failure-s3": {
+   "kind": "quantitative",
+   "title": "The load on the wall",
+   "text": "Wall stress is estimated as pressure × radius / (2 × wall thickness), here for the left ventricle in early ejection.",
+   "invented": true,
+   "table": {
+    "caption": "Three ventricles (invented data for practice)",
+    "cols": [
+     "Heart",
+     "Pressure (mmHg)",
+     "Radius (cm)",
+     "Wall (cm)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "120",
+      "2.5",
+      "1.0"
+     ],
+     [
+      "High blood pressure for ten years",
+      "170",
+      "2.4",
+      "1.5"
+     ],
+     [
+      "After a large heart attack",
+      "110",
+      "3.4",
+      "0.85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-heart-failure-1",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the term \"heart failure\" mean in medicine?",
+   "options": [
+    "The heart has stopped beating",
+    "A coronary artery is blocked, and part of the heart muscle is dying",
+    "The heart supplies the body poorly or at the cost of high filling pressures",
+    "The heart beats with an irregular rhythm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Symptoms such as breathlessness, tiredness and swelling belong to the definition.",
+    "options": [
+     "That is cardiac arrest.",
+     "That is a heart attack. It can lead to heart failure.",
+     "Right: the heart is beating, often for years, with too little reserve.",
+     "That is an arrhythmia. It may come along with heart failure."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-2",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Jun's ejection fraction, in %?",
+   "stimulus": "heart-failure-s1",
+   "why": {
+    "correct": "(220 − 160)/220 = 27%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "ejectionFraction",
+       "args": [
+        220,
+        160
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        160,
+        220
+       ]
+      },
+      "why": "That is the share that stays behind. Use the 60 mL that leave."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-3",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Kim's cardiac output, in L/min?",
+   "stimulus": "heart-failure-s1",
+   "why": {
+    "correct": "80 × 62 mL = 4960 mL/min, or 5.0 L/min. Ivo has 4.9 and Jun 5.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      80,
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cardiacOutput",
+       "args": [
+        80,
+        100
+       ]
+      },
+      "why": "Each beat ejects EDV minus ESV, not the whole EDV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-4",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kim has an ejection fraction of 62% and gets short of breath on stairs. What is the best explanation?",
+   "stimulus": "heart-failure-s1",
+   "options": [
+    "The left ventricle squeezes too weakly to empty itself as it should",
+    "The left ventricle is stiff and fills only at a high pressure",
+    "The heart rate is too low to supply the body",
+    "A healthy ejection fraction rules out a problem in the heart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The ejection fraction says how much of the filling leaves. It says nothing about what the filling costs.",
+    "options": [
+     "It ejects a normal share of what is in it.",
+     "Right: 24 mmHg backs up into the lungs. The volume is even a bit small.",
+     "80 beats/min is not low, and output is normal at rest.",
+     "About half of all people with heart failure have a preserved ejection fraction."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-5",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three hearts pump about 5 L/min. Why is Jun ill and Ivo well?",
+   "stimulus": "heart-failure-s1",
+   "options": [
+    "Jun has too little blood in the body, so the heart cannot fill properly",
+    "Jun's heart makes larger beats than Ivo's heart",
+    "Output at rest shows that both hearts are healthy",
+    "Jun needs a large volume, a high pressure and a faster rate for it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what a normal output costs, and how much is left for the stairs.",
+    "options": [
+     "Jun's ventricle is overfull, and patients like this hold extra fluid.",
+     "60 mL is less than 70 mL.",
+     "A resting output can be normal in a very sick heart.",
+     "Right: the reserve is used up at rest. In effort output hardly rises, and the lungs fill with fluid."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-6",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean circulatory filling pressure at six weeks, in mmHg?",
+   "stimulus": "heart-failure-s2",
+   "why": {
+    "correct": "Turn the equation for venous return around: 4.5 × 1.0 + 10 = 14.5 mmHg. Before the heart attack it was 7, and at one hour 9.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4.5,
+        1
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5,
+        2
+       ]
+      },
+      "why": "That is before the heart attack."
+     },
+     {
+      "value": 10,
+      "why": "That is the pressure in the right atrium. The filling pressure is higher by output times resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-7",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What raised the filling pressure within the first hour, before the kidneys could do much?",
+   "stimulus": "heart-failure-s2",
+   "options": [
+    "Sympathetic nerves tightened the veins",
+    "Plasma protein went up and drew in fluid",
+    "The patient drank and kept 6 L of fluid",
+    "The arteries widened and passed blood on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "First the veins, later the volume.",
+    "options": [
+     "Right: the same volume in smaller veins gives a higher pressure.",
+     "It does not change that fast.",
+     "Body mass is still 74 kg.",
+     "Resistance goes up, and that does not push up the filling pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-8",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the gain of 6 kg in six weeks consist of, most likely?",
+   "stimulus": "heart-failure-s2",
+   "options": [
+    "New muscle of a heart that grows",
+    "Fat, since the patient is moving much less than before",
+    "Salt water that the kidneys have held back",
+    "Blood cells, since oxygen delivery is low"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most of it lies between the cells: swollen ankles, fluid in the belly and in the lungs.",
+    "options": [
+     "The heart weighs about 300 g.",
+     "Six kilograms of fat tissue hold about 46,000 kcal. That is not likely in six weeks.",
+     "Right: low flow and high renin make the kidneys act as if volume were low.",
+     "Even a strong rise in red cells would weigh far less."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-9",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Output at six weeks is better than at one hour. What is the price?",
+   "stimulus": "heart-failure-s2",
+   "options": [
+    "Lower pressures in the veins, which leave the tissues short of fluid",
+    "Higher pressures behind the heart, which push fluid into tissues",
+    "A slower heart that saves oxygen",
+    "A thinner blood that carries more oxygen in each liter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compensation buys output with congestion.",
+    "options": [
+     "Pressures are higher.",
+     "Right: the extra volume moves the weak heart up its curve, and congestion comes with it.",
+     "Sympathetic activity keeps the rate up.",
+     "Thinner blood carries less."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-10",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the wall stress after the heart attack, in mmHg. Then give the number.",
+   "stimulus": "heart-failure-s3",
+   "why": {
+    "correct": "110 × 3.4/(2 × 0.85) = 220 mmHg. The healthy heart has 150."
+   },
+   "setup": {
+    "answer": "110 * 3.4 / (2 * 0.85)",
+    "mistakes": [
+     {
+      "expr": "120 * 2.5 / (2 * 1.0)",
+      "why": "That is the healthy heart."
+     },
+     {
+      "expr": "110 * 3.4 / 0.85",
+      "why": "The 2 is missing in the denominator."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         110,
+         3.4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "hph-heart-failure-11",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the wall stress in the heart with high blood pressure, in mmHg?",
+   "stimulus": "heart-failure-s3",
+   "why": {
+    "correct": "170 × 2.4/(2 × 1.5) = 136 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        170,
+        2.4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          170,
+          2.4
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You left out the wall thickness of 1.5 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-12",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the numbers say about the two kinds of remodeling?",
+   "stimulus": "heart-failure-s3",
+   "options": [
+    "A thicker wall raises stress, and a wider chamber lowers it",
+    "Both keep wall stress near the healthy value",
+    "A thicker wall holds stress down, a wide and thin one raises it",
+    "Neither has an effect on the amount of oxygen that the heart needs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The thick wall has its own price: it is stiffer and harder to fill.",
+    "options": [
+     "It is the other way around.",
+     "That is true of the thick wall. The wide heart is far above it.",
+     "Right: 136 against 220 mmHg. High stress costs oxygen and drives further stretching.",
+     "Stress is one of the main things that set oxygen need."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-13",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which signs come from failure of the left side more than of the right side? Select all that apply.",
+   "options": [
+    "Breathlessness when lying flat",
+    "Swollen veins in the neck",
+    "Crackling sounds of fluid in the lungs",
+    "Swollen ankles at the end of the day"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look at which veins lie behind the failing ventricle.",
+    "options": [
+     "Right: blood shifts from the legs to the lungs, whose vessels are already too full.",
+     "Not right: that shows a high right atrial pressure.",
+     "Right: a high left atrial pressure pushes fluid into the alveoli.",
+     "Not right: this comes from high pressure in the veins of the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-14",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Beta blockers weaken contraction, yet over months they help people with a reduced ejection fraction. Which reason fits? Select all that apply.",
+   "options": [
+    "They raise renin and so help the kidneys save salt",
+    "They shield the heart from constant sympathetic drive",
+    "They open calcium channels in the ventricle",
+    "They work best on the first day, before the heart gets used to them"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "What helps for an hour can harm for a year.",
+    "options": [
+     "Not right: they lower renin.",
+     "Right: that drive costs oxygen, causes arrhythmias and speeds harmful remodeling.",
+     "Not right: β1 receptors open them. The drug does the opposite.",
+     "Not right: at first they can make things worse. The gain comes over months."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-15",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug lowers angiotensin II and has no direct effect on contraction. Why does stroke volume of a weak, wide ventricle rise?",
+   "options": [
+    "Arterioles relax, so the ventricle ejects against less pressure",
+    "Veins tighten, so the ventricle fills to an even larger volume",
+    "Heart rate climbs, and a faster heart makes each beat larger",
+    "The kidneys save more salt, and blood pressure goes up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Unloading a weak heart helps it more than whipping it.",
+    "options": [
+     "Right: a weak ventricle is very sensitive to afterload. A small drop lets it empty further.",
+     "Less angiotensin II relaxes vessels. The volume tends to fall.",
+     "A faster heart has less time to fill.",
+     "With less aldosterone they save less."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-16",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone with heart failure needs three pillows at night and wakes up breathless when they slip away. What has moved?",
+   "options": [
+    "Air from the lungs into the space around them",
+    "Fluid from the lungs down into the swollen legs",
+    "Acid from the stomach into the airways of the lungs",
+    "Blood and tissue fluid from the legs to the chest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number of pillows is an old, simple measure of orthopnea.",
+    "options": [
+     "That would be a pneumothorax, and pillows would not help.",
+     "That is what sitting up does.",
+     "It can cause a cough, but it does not fit the diagnosis best.",
+     "Right: lying flat fills the vessels of the lungs, and the left ventricle cannot pump the extra volume on."
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-17",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest the output of a patient is 4.6 L/min, and the highest output is 8.3. A healthy person of the same size has 5.0 and 19. How many times larger is the healthy person's cardiac reserve?",
+   "why": {
+    "correct": "14.0 against 3.7 L/min: 3.8 times. At rest the two look alike."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        19,
+        5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        8.3,
+        4.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        19,
+        8.3
+       ]
+      },
+      "why": "That compares the highest outputs. Reserve is highest minus resting output."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heart-failure-18",
+   "unit": "integrative-physiology",
+   "topic": "heart-failure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about BNP.",
+   "why": {
+    "correct": "BNP is a useful marker because it shows how much the wall is stretched."
+   },
+   "specific": {
+    "frame": "When the ventricles are ___, they release BNP. It makes the kidneys ___ sodium, but in heart failure its effect is outweighed by ___.",
+    "slots": {
+     "a": {
+      "label": "Signal",
+      "options": [
+       "stretched",
+       "short of oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Stretch is the main signal, although a lack of oxygen may add to it."
+      }
+     },
+     "b": {
+      "label": "Kidney",
+      "options": [
+       "excrete more",
+       "hold back"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what aldosterone does. Natriuretic means that sodium goes into the urine."
+      }
+     },
+     "c": {
+      "label": "Opponent",
+      "options": [
+       "the renin system",
+       "the parasympathetic nerves",
+       "ANP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have little to do with sodium in the kidney.",
+       "2": "ANP acts in the same direction as BNP."
+      }
+     }
+    },
+    "model": "When the ventricles are stretched, they release BNP. It makes the kidneys excrete more sodium, but in heart failure its effect is outweighed by the renin system."
+   }
+  }
+ ]
+}
