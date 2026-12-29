@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "human-population-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Mauritius over 74 years",
+   "text": "Mauritius is an island country in the Indian Ocean. The table gives births and deaths per 1,000 people in four years.",
+   "source": "Wikipedia, \"Demographics of Mauritius\", tables of official statistics (read October 2026)",
+   "table": {
+    "caption": "Mauritius",
+    "cols": [
+     "Year",
+     "Population",
+     "Births per 1,000",
+     "Deaths per 1,000"
+    ],
+    "rows": [
+     [
+      "1950",
+      "479,000",
+      "49.4",
+      "13.8"
+     ],
+     [
+      "1970",
+      "828,000",
+      "27.5",
+      "7.9"
+     ],
+     [
+      "2000",
+      "1,186,873",
+      "17.0",
+      "6.7"
+     ],
+     [
+      "2024",
+      "1,245,449",
+      "10.3",
+      "10.0"
+     ]
+    ]
+   }
+  },
+  "human-population-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Two age structures",
+   "text": "In two countries nobody moves in or out. The table gives ages per 100 people.",
+   "invented": true,
+   "table": {
+    "caption": "People by age (invented data for practice)",
+    "cols": [
+     "Country",
+     "Under 15",
+     "15 to 64",
+     "65 and over"
+    ],
+    "rows": [
+     [
+      "Dovia",
+      "45",
+      "52",
+      "3"
+     ],
+     [
+      "Marnland",
+      "13",
+      "60",
+      "27"
+     ]
+    ]
+   }
+  },
+  "human-population-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Three ways of living",
+   "text": "The ecological footprint of a country is its footprint per person times its population. Suppose that Earth offers 1.5 global hectares (gha) per person.",
+   "invented": true,
+   "table": {
+    "caption": "Footprints of three countries (invented data for practice)",
+    "cols": [
+     "Country",
+     "People (millions)",
+     "Footprint per person (gha)"
+    ],
+    "rows": [
+     [
+      "Ostland",
+      "40",
+      "5.0"
+     ],
+     [
+      "Pell",
+      "300",
+      "1.2"
+     ],
+     [
+      "Quarra",
+      "100",
+      "2.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-human-population-ecology-1",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a total fertility rate of 3.0 in a country mean?",
+   "options": [
+    "A woman has 3 children at present rates",
+    "Three children are born per 100 people each year",
+    "Each family has 3 living children",
+    "The population grows by 3% per year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a rate per woman over a life, made from the data of one year.",
+    "options": [
+     "Right: it adds up the birth rates of all childbearing ages in one year.",
+     "That would be a crude birth rate of 30 per 1,000.",
+     "It counts births per woman, not living children per family.",
+     "Growth also depends on deaths, migration and ages."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-2",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did births and deaths change the population in 1950?",
+   "stimulus": "human-population-ecology-s1",
+   "why": {
+    "correct": "$49.4 - 13.8 = 35.6$ per 1,000, which is 3.56% in a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        49.4,
+        13.8
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 35.6,
+      "why": "That is per 1,000. Divide by 10 to get percent."
+     },
+     {
+      "value": 6.32,
+      "why": "Births add and deaths take away. Subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-3",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many babies were born in 2000?",
+   "stimulus": "human-population-ecology-s1",
+   "why": {
+    "correct": "$\\frac{17.0}{1000} \\times 1{,}186{,}873 = 20{,}200$ births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        17,
+        1000
+       ]
+      },
+      1186873
+     ]
+    },
+    "prob": false,
+    "unit": "births",
+    "askUnit": false,
+    "tol": 250,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.17,
+        1186873
+       ]
+      },
+      "why": "17 per 1,000 is 0.017, not 0.17."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0103,
+        1186873
+       ]
+      },
+      "why": "That is the gain after deaths. The question asks for births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-4",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the rates of 1950 had stayed the same, with no migration, how long would one doubling have taken, in years?",
+   "stimulus": "human-population-ecology-s1",
+   "why": {
+    "correct": "$t = \\frac{0.693}{0.0356} = 19.5$ years. In fact it took about 30 years to get from 479,000 to 958,000, because births fell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "doubling",
+     "args": [
+      0.0356
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 28.1,
+      "why": "That is 1/0.0356. Use ln 2 = 0.693 on top."
+     },
+     {
+      "from": {
+       "fn": "doubling",
+       "args": [
+        0.494
+       ]
+      },
+      "why": "Take away the deaths, and turn 35.6 per 1,000 into 0.0356."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-5",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description of the change fits the table?",
+   "stimulus": "human-population-ecology-s1",
+   "options": [
+    "Births fell first, and deaths followed later",
+    "Births and deaths fell together at one pace",
+    "Deaths were low early, then births fell",
+    "Deaths rose until they passed the births"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap between births and deaths is the growth. It closed from 35.6 to 0.3 per 1,000.",
+    "options": [
+     "By 1950 deaths were already far below births.",
+     "Births fell by 39 per 1,000 and deaths by 4.",
+     "Right: this is the later part of the demographic transition.",
+     "In 2024 births are still slightly higher."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-6",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the dependency ratio of Dovia, per 100 people aged 15 to 64?",
+   "stimulus": "human-population-ecology-s2",
+   "why": {
+    "correct": "$\\frac{45 + 3}{52} \\times 100 = 92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        48,
+        52
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is per 100 people of all ages. Divide by the 52 aged 15 to 64."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          45,
+          52
+         ]
+        }
+       ]
+      },
+      "why": "Add the 3 older people as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-7",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fertility in Dovia drops to replacement this year and stays there. What happens to the population?",
+   "stimulus": "human-population-ecology-s2",
+   "options": [
+    "It stops growing at once",
+    "It grows for decades, then levels off",
+    "It shrinks from the first year onward, and by more each year",
+    "It goes on growing at the same rate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Today's children are the parents of the next decades.",
+    "options": [
+     "That would need an age structure in which births equal deaths.",
+     "Right: many young people have yet to have children, and few are old. This is momentum.",
+     "Replacement does not mean fewer births than deaths. Here births stay higher for long.",
+     "Fewer births per woman slow the growth."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-8",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Marnland has a total fertility rate of 1.4. Why do deaths exceed births there?",
+   "stimulus": "human-population-ecology-s2",
+   "options": [
+    "Its health care is poor, so people die young",
+    "Its women have children at a young age",
+    "Its people aged 15 to 64 are leaving",
+    "It has few young adults and many old"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A high crude death rate can come from an old population, not from bad health.",
+    "options": [
+     "Many live past 65, which points to long lives.",
+     "The table says nothing about this, and early births would raise growth.",
+     "Nobody moves in or out.",
+     "Right: low fertility for decades made both."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-9",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If all people on Earth lived as people in Ostland do, how many Earths would be needed?",
+   "stimulus": "human-population-ecology-s3",
+   "why": {
+    "correct": "$5.0/1.5 = 3.3$ Earths."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "Earths",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        5
+       ]
+      },
+      "why": "That is upside down. Divide what is used by what is there."
+     },
+     {
+      "value": 3.5,
+      "why": "That is the difference in hectares. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-10",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which country has the largest total footprint, and which the smallest?",
+   "stimulus": "human-population-ecology-s3",
+   "options": [
+    "Ostland the largest, Pell the smallest",
+    "Quarra the largest, Pell the smallest",
+    "Pell the largest, Ostland the smallest",
+    "Pell the largest, Quarra the smallest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both the number of people and the use per person count.",
+    "options": [
+     "That is the order per person, not in total.",
+     "Pell has 360 million gha, more than the other two.",
+     "Right: 360 against 200 million gha, with Quarra at 250.",
+     "Quarra has 250 million gha and Ostland 200."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-11",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "setup",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pell's population grows by 10% and its footprint per person rises to 1.5 gha. Write the setup for its new total footprint, in millions of gha. Then give the number.",
+   "stimulus": "human-population-ecology-s3",
+   "why": {
+    "correct": "$300 \\times 1.10 = 330$ million people, times 1.5 gha is 495 million gha. Before it was 360."
+   },
+   "setup": {
+    "answer": "300*1.10*1.5",
+    "mistakes": [
+     {
+      "expr": "300*1.5",
+      "why": "The population grows as well: multiply by 1.10."
+     },
+     {
+      "expr": "300*1.10*1.2",
+      "why": "The footprint per person changes to 1.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300,
+       1.1,
+       1.5
+      ]
+     },
+     "prob": false,
+     "unit": "million gha",
+     "askUnit": false,
+     "tol": 4
+    },
+    "units": [
+     "million",
+     "gha"
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-12",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the demographic transition.",
+   "why": {
+    "correct": "The growth comes from the time between the two drops."
+   },
+   "specific": {
+    "frame": "At the start, birth and death rates are both ___. As a rule the ___ rate falls first, so the population ___. In the end both rates are low.",
+    "slots": {
+     "a": {
+      "label": "At the start",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how it ends."
+      }
+     },
+     "b": {
+      "label": "Falls first",
+      "options": [
+       "death",
+       "birth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If births fell first, the population would shrink at this stage."
+      }
+     },
+     "c": {
+      "label": "Population in between",
+      "options": [
+       "grows fast",
+       "shrinks",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Births are still high while deaths fall.",
+       "2": "That needs births and deaths to be equal."
+      }
+     }
+    },
+    "model": "At the start, birth and death rates are both high. As a rule the death rate falls first, so the population grows fast. In the end both rates are low."
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-13",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 about 132 million people were born and 63 million died (Our World in Data, from UN figures). The world had about 8.2 billion people. By what percent did it grow?",
+   "why": {
+    "correct": "$132 - 63 = 69$ million. $69/8{,}200 = 0.84\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        69,
+        8200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          132,
+          8200
+         ]
+        }
+       ]
+      },
+      "why": "Take the deaths away first."
+     },
+     {
+      "value": 8.4,
+      "why": "Check the units: 69 million out of 8,200 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-14",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Growth peaked in 1963 at about 2.3% a year. Today it is about 0.85%. By how many years has the doubling time grown, if each rate were to last?",
+   "why": {
+    "correct": "$\\frac{0.693}{0.0085} = 81.5$ years and $\\frac{0.693}{0.023} = 30.1$ years. The difference is 51 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "doubling",
+       "args": [
+        0.0085
+       ]
+      },
+      {
+       "fn": "doubling",
+       "args": [
+        0.023
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 81.5,
+      "why": "That is the doubling time today. Take away the one of 1963."
+     },
+     {
+      "from": {
+       "fn": "doubling",
+       "args": [
+        0.0145
+       ]
+      },
+      "why": "Find each doubling time first, then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-15",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a country the total fertility rate is 1.3. Of the babies, 49% are girls, and 98% of the girls live through their childbearing years. How many daughters replace one woman?",
+   "why": {
+    "correct": "$1.3 \\times 0.49 \\times 0.98 = 0.62$. If this lasts, each generation is about 62% as large as the one before. This number is the net reproductive rate, $R_0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.3,
+      0.49,
+      0.98
+     ]
+    },
+    "prob": false,
+    "unit": "daughters",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.3,
+        2.1
+       ]
+      },
+      "why": "That compares with 2.1, a rounded figure. Multiply out the daughters."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.3,
+        0.98
+       ]
+      },
+      "why": "Count the girls alone: multiply by 0.49 too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-16",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a country with a total fertility rate below 2.1 are sound? Select all that apply.",
+   "options": [
+    "Its population is sure to be shrinking now",
+    "Its women are less healthy than elsewhere",
+    "If this lasts and nobody moves in, it will shrink in the end",
+    "Its crude death rate has to be low"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Fertility sets the direction in the long run. Ages and migration decide the present.",
+    "options": [
+     "A young population or newcomers can keep it growing for decades.",
+     "Fertility reflects choices and circumstances. It does not measure health.",
+     "Right: each generation is then smaller than the one before.",
+     "An old population has a high crude death rate."
+    ]
+   }
+  },
+  {
+   "id": "eco-human-population-ecology-17",
+   "unit": "populations-space-risk",
+   "topic": "human-population-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Across countries, more years of school for girls go with fewer children per woman. A student concludes that school causes the drop. What would test this best?",
+   "options": [
+    "Adding more countries to the same graph",
+    "Comparing like districts that got schools early or late",
+    "Asking whether countries with many children also have few schools",
+    "Measuring school years more exactly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for places that differ in schools and in little else. Studies of this kind do find an effect of schooling.",
+    "options": [
+     "A tighter pattern would still leave income, health and city life mixed in.",
+     "Right: the districts are alike apart from the timing of the schools.",
+     "That is the same pattern read backward.",
+     "A better measure does not remove other causes."
+    ]
+   }
+  }
+ ]
+}
