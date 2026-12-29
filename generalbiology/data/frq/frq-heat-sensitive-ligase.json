@@ -2,7 +2,7 @@
  "id": "frq-heat-sensitive-ligase",
  "type": "problem",
  "points": 10,
- "title": "A bacterium that cannot finish its DNA",
+ "title": "Two strains that cannot copy their DNA in the warmth",
  "units": [
   "dna-replication"
  ],
@@ -19,41 +19,47 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Strain L",
+  "title": "Two strains that stop in warm water",
   "invented": true,
-  "text": "A soil bacterium has 33% G in its DNA. Strain L of this bacterium grows at 30 °C but not at 42 °C, because one enzyme used in copying DNA loses its shape at 42 °C. A lab lets cells copy DNA for a few minutes at each temperature. Then it separates the strands and measures the new ones.",
+  "text": "A pond bacterium has 29% G in its DNA. Strains L and M of this bacterium grow at 18 °C but not at 31 °C. Each has one enzyme for copying DNA that loses its shape at 31 °C. A lab gives cells a few minutes to copy DNA. Then it measures how much new DNA there is, separates the strands, and sorts the new ones by length.",
   "table": {
-   "caption": "New DNA strands (invented data for practice)",
+   "caption": "New DNA in three strains (invented data for practice)",
    "cols": [
     "Strain",
     "Temperature (°C)",
-    "New strands in one long piece (%)",
-    "New strands in pieces of about 1,200 bases (%)"
+    "New DNA (% of the usual strain)",
+    "New DNA in pieces of about 1,200 bases (%)"
    ],
    "rows": [
     [
      "Usual",
-     "30",
-     "98",
-     "2"
-    ],
-    [
-     "Usual",
-     "42",
-     "97",
-     "3"
+     "31",
+     "100",
+     "4"
     ],
     [
      "L",
-     "30",
-     "97",
-     "3"
+     "18",
+     "99",
+     "5"
     ],
     [
      "L",
-     "42",
-     "51",
-     "49"
+     "31",
+     "92",
+     "48"
+    ],
+    [
+     "M",
+     "18",
+     "101",
+     "4"
+    ],
+    [
+     "M",
+     "31",
+     "2",
+     "too little to measure"
     ]
    ]
   }
@@ -65,19 +71,19 @@
    "prompt": "What percent of this DNA is A? Show your work.",
    "rubric": [
     {
-     "point": "G = C, so G and C make up 66%.",
+     "point": "G = C, so G and C make up 58%.",
      "accept": [
-      "C is 33%"
+      "C is 29%"
      ]
     },
     {
-     "point": "The other 34% is split evenly between A and T: 17% A.",
+     "point": "The other 42% is split evenly between A and T: 21% A.",
      "accept": [
-      "17%"
+      "21%"
      ]
     }
    ],
-   "sample": "G pairs with C, so C is also 33%, and the two make 66%. That leaves 34% for A and T. They are equal, so A is 17%.",
+   "sample": "G pairs with C, so C is also 29%, and the two make 58%. That leaves 42% for A and T. They are equal, so A is 21%.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -88,7 +94,7 @@
         "fn": "sub",
         "args": [
          100,
-         66
+         58
         ]
        },
        2
@@ -98,11 +104,11 @@
      "tol": 0.2,
      "mistakes": [
       {
-       "value": 33,
+       "value": 29,
        "why": "G equals C, not A. Take away both G and C, and then share what is left between A and T."
       },
       {
-       "value": 34,
+       "value": 42,
        "why": "That is A and T together. Divide it by 2."
       }
      ]
@@ -112,7 +118,7 @@
   {
    "label": "b",
    "points": 3,
-   "prompt": "At 42 °C about half of the new DNA of strain L is in short pieces. Name these pieces, and explain why only about half of the new DNA is affected.",
+   "prompt": "At 31 °C about half of the new DNA of strain L is in short pieces. Name these pieces, and explain why only about half of the new DNA is affected.",
    "rubric": [
     {
      "point": "They are Okazaki fragments.",
@@ -137,8 +143,8 @@
   },
   {
    "label": "c",
-   "points": 2,
-   "prompt": "Which enzyme most likely fails in strain L at 42 °C? Support your answer with the table.",
+   "points": 3,
+   "prompt": "Which enzyme most likely fails in strain L at 31 °C? Support your answer with the table. Then explain why the same enzyme cannot be the one that fails in strain M.",
    "rubric": [
     {
      "point": "DNA ligase.",
@@ -147,18 +153,24 @@
      ]
     },
     {
-     "point": "The pieces are made but not joined at 42 °C, while at 30 °C they are joined as in the usual strain.",
+     "point": "At 31 °C strain L makes nearly the usual amount of DNA, but the pieces are not joined. At 18 °C they are.",
      "accept": [
-      "49% in pieces at 42 °C and 3% at 30 °C"
+      "48% in pieces at 31 °C and 5% at 18 °C"
+     ]
+    },
+    {
+     "point": "Strain M makes almost no new DNA at 31 °C. Without ligase DNA is still made, so M must lack an earlier step, such as helicase, primase or DNA polymerase.",
+     "accept": [
+      "only 2% new DNA, so the strands are not opened, started or built"
      ]
     }
    ],
-   "sample": "DNA ligase. At 42 °C strain L makes the pieces, so helicase, primase and polymerase work. The pieces are not joined. At 30 °C only 3% are in pieces, as in the usual strain, so the enzyme works there."
+   "sample": "DNA ligase fails in strain L. At 31 °C it makes 92% of the usual amount of DNA, so helicase, primase and polymerase work, but 48% stays in pieces. At 18 °C only 5% does. Strain M makes only 2% of the usual amount. A cell without ligase still makes DNA, so in M an earlier step fails: opening the helix, making primers or adding nucleotides."
   },
   {
    "label": "d",
-   "points": 3,
-   "prompt": "Cells of both strains are given ultraviolet light and then kept at 42 °C in the dark. Predict which strain survives better, and explain with the steps of excision repair.",
+   "points": 2,
+   "prompt": "Cells of the usual strain and of strain L are given ultraviolet light and then kept at 31 °C in the dark. Predict which strain survives better, and explain with the steps of excision repair.",
    "rubric": [
     {
      "point": "The usual strain survives better.",
@@ -167,19 +179,13 @@
      ]
     },
     {
-     "point": "Enzymes cut out the thymine dimer, and DNA polymerase fills the gap.",
+     "point": "Enzymes cut out the thymine dimer and polymerase fills the gap, but ligase has to seal the backbone. In strain L that last step fails, so breaks remain.",
      "accept": [
-      "the damaged piece is removed and replaced"
-     ]
-    },
-    {
-     "point": "Ligase has to seal the backbone at the end, and it does not work in strain L at 42 °C, so breaks remain.",
-     "accept": [
-      "the last step fails in strain L"
+      "the last step of the repair fails in strain L"
      ]
     }
    ],
-   "sample": "The usual strain survives better. In excision repair, enzymes cut out the piece with the thymine dimer, DNA polymerase fills the gap, and ligase seals the backbone. At 42 °C strain L has no working ligase, so each repair leaves a break in the strand."
+   "sample": "The usual strain survives better. In excision repair, enzymes cut out the piece with the thymine dimer, DNA polymerase fills the gap, and ligase seals the backbone. At 31 °C strain L has no working ligase, so each repair leaves a break in the strand."
   }
  ]
 }
