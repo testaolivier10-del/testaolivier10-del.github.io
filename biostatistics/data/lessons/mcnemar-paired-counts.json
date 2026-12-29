@@ -1,0 +1,71 @@
+{
+ "topic": "mcnemar-paired-counts",
+ "hook": "Ninety people wear two kinds of skin tape, one on each arm. Thirty-one react to the old tape and 20 to the new one. That looks like a table for chi-square. Why would chi-square be wrong?",
+ "prereq": [
+  {
+   "q": "Twelve pairs of twins, one twin in each group. How do you treat such data?",
+   "options": [
+    "As pairs, because twins are alike",
+    "As two separate groups of 12",
+    "As one group of 24"
+   ],
+   "correct": 0,
+   "why": "The partner in a pair is not an independent unit.",
+   "review": "paired-t"
+  },
+  {
+   "q": "A fair coin is tossed 23 times. Which distribution gives the number of heads?",
+   "options": [
+    "Binomial with p = 0.5",
+    "Poisson with mean 23",
+    "Normal with mean 0.5"
+   ],
+   "correct": 0,
+   "why": "A fixed number of trials, two outcomes, one probability.",
+   "review": "binomial-probabilities"
+  }
+ ],
+ "figure": {
+  "figure": "mcnemar-two-tapes",
+  "caption": "Each dot is one person with two answers."
+ },
+ "chain": [
+  {
+   "cause": "Each person tries both tapes",
+   "effect": "the two answers belong together"
+  },
+  {
+   "cause": "People who react to both or to neither",
+   "effect": "they do not say which tape is worse"
+  },
+  {
+   "cause": "If the tapes are alike, the others split evenly",
+   "effect": "each discordant person is like a coin toss"
+  },
+  {
+   "cause": "The split is far from even",
+   "effect": "one tape causes more reactions"
+  }
+ ],
+ "ideas": [
+  "Count pairs, not single answers.",
+  "$\\chi^2 = \\frac{(b - c)^2}{b + c}$ with 1 degree of freedom, where <i>b</i> and <i>c</i> are the discordant pairs.",
+  "Few discordant pairs (under about 25): use the exact version, a binomial test with p = 0.5.",
+  "Matched-pairs odds ratio: $\\frac{b}{c}$."
+ ],
+ "misconception": {
+  "wrong": "The concordant pairs are wasted data, so leave them out of the report.",
+  "right": "They do not enter the test, but they are needed for the percentages and show how often the two answers agree."
+ },
+ "check": [
+  "bst-mcnemar-paired-counts-1",
+  "bst-mcnemar-paired-counts-2",
+  "bst-mcnemar-paired-counts-3",
+  "bst-mcnemar-paired-counts-5",
+  "bst-mcnemar-paired-counts-6",
+  "bst-mcnemar-paired-counts-9",
+  "bst-mcnemar-paired-counts-12",
+  "bst-mcnemar-paired-counts-14"
+ ],
+ "summary": "McNemar's test is for paired yes or no data: two tests on one sample, two treatments on one person, before and after, or matched cases and controls. Put pairs into the table. Compare the two discordant cells. If one kind of disagreement is much more common, the two conditions differ."
+}

@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "mcnemar-paired-counts-s1": {
+   "kind": "quantitative",
+   "title": "Two rapid tests, the same samples",
+   "text": "A lab runs two rapid tests for a tick-borne infection on the same 80 blood samples. Each sample gets a result from both tests.",
+   "invented": true,
+   "table": {
+    "caption": "Results of 80 samples (invented data for practice)",
+    "cols": [
+     "",
+     "Test B positive",
+     "Test B negative",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Test A positive",
+      "22",
+      "14",
+      "36"
+     ],
+     [
+      "Test A negative",
+      "5",
+      "39",
+      "44"
+     ],
+     [
+      "Total",
+      "27",
+      "53",
+      "80"
+     ]
+    ]
+   }
+  },
+  "mcnemar-paired-counts-s2": {
+   "kind": "quantitative",
+   "title": "A talk about organ donation",
+   "text": "Before a talk, 200 students say whether they would register as an organ donor. A week after the talk they are asked again.",
+   "invented": true,
+   "table": {
+    "caption": "Answers of 200 students, before and after (invented data for practice)",
+    "cols": [
+     "",
+     "After: yes",
+     "After: no",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Before: yes",
+      "70",
+      "18",
+      "88"
+     ],
+     [
+      "Before: no",
+      "30",
+      "82",
+      "112"
+     ],
+     [
+      "Total",
+      "100",
+      "100",
+      "200"
+     ]
+    ]
+   }
+  },
+  "mcnemar-paired-counts-s3": {
+   "kind": "quantitative",
+   "title": "Twin calves",
+   "text": "In 40 pairs of twin calves, one twin got scours (diarrhea) and the other did not. The vet looks up whether each calf had received its first milk late.",
+   "invented": true,
+   "table": {
+    "caption": "First milk in 40 pairs of twins (invented data for practice)",
+    "cols": [
+     "",
+     "Healthy twin: late",
+     "Healthy twin: on time"
+    ],
+    "rows": [
+     [
+      "Sick twin: late",
+      "6",
+      "9"
+     ],
+     [
+      "Sick twin: on time",
+      "1",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-mcnemar-paired-counts-1",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many samples are discordant?",
+   "stimulus": "mcnemar-paired-counts-s1",
+   "why": {
+    "correct": "The two tests disagree on $14 + 5 = 19$ samples."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      14,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "22 + 39 = 61 is the number of samples on which the tests agree."
+     },
+     {
+      "value": 14,
+      "why": "Add the samples that are positive with test B only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-2",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for McNemar's chi-square, without a correction. Then give its value.",
+   "stimulus": "mcnemar-paired-counts-s1",
+   "why": {
+    "correct": "$\\frac{(14 - 5)^2}{14 + 5} = \\frac{81}{19} = 4.26$, with 1 degree of freedom."
+   },
+   "setup": {
+    "answer": "(14 - 5)^2 / (14 + 5)",
+    "mistakes": [
+     {
+      "expr": "(36 - 27)^2 / (36 + 27)",
+      "why": "Use the two discordant cells, not the totals of the two tests."
+     },
+     {
+      "expr": "(14 - 5)^2 / 80",
+      "why": "Divide by the number of discordant samples, 19."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mcnemar",
+      "args": [
+       14,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-3",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "For small counts an exact version is safer. If both kinds of disagreement are equally likely, the smaller count is binomial with n = 19 and p = 0.5, and P(5 or fewer) = 0.0318. What is the two-sided p-value?",
+   "stimulus": "mcnemar-paired-counts-s1",
+   "why": {
+    "correct": "With p = 0.5 the distribution is symmetric, so double one tail: $2 \\times 0.0318 = 0.064$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "binomialRange",
+       "args": [
+        19,
+        0,
+        5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        19,
+        0,
+        5,
+        0.5
+       ]
+      },
+      "why": "That is one tail. The question has two sides, since either test could be positive more often."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-4",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chi-square gives p = 0.039 and the exact version p = 0.064. What is the best report?",
+   "stimulus": "mcnemar-paired-counts-s1",
+   "options": [
+    "The tests differ, since at least one p-value is below 0.05",
+    "The tests agree, since the exact p-value is above 0.05",
+    "The evidence that A is positive more often is on the edge",
+    "Test A is the better test, since it finds more infections"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Report the exact p-value and the counts, 14 against 5.",
+    "options": [
+     "Picking the smaller p-value after the fact is not fair to the data.",
+     "They disagree on 19 of 80 samples. The test asks whether one is positive more often.",
+     "Right: with 19 discordant samples the exact p is the better guide, and more samples are needed.",
+     "Without a reference standard, extra positives may be false."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-5",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of \"yes\" rise?",
+   "stimulus": "mcnemar-paired-counts-s2",
+   "why": {
+    "correct": "From $\\frac{88}{200} = 44\\%$ to $\\frac{100}{200} = 50\\%$: 6 points. The same number comes from $\\frac{30 - 18}{200}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "30 of 200 changed to yes, but 18 changed to no. Take the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-6",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find McNemar's chi-square, without a correction.",
+   "stimulus": "mcnemar-paired-counts-s2",
+   "why": {
+    "correct": "$\\frac{(30 - 18)^2}{30 + 18} = \\frac{144}{48} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mcnemar",
+     "args": [
+      30,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        48
+       ]
+      },
+      "why": "Square the difference first: 12 × 12 = 144."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-7",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The critical value is 3.841. What can the organizers say?",
+   "stimulus": "mcnemar-paired-counts-s2",
+   "options": [
+    "The talk changed nobody's mind",
+    "The data do not show a clear net change",
+    "The talk raised the share by 30 of 200, or 15%",
+    "The talk made a quarter of the students unsure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fail to reject. The test is about the net change, not about whether single people changed.",
+    "options": [
+     "48 students changed their answer.",
+     "Right: 30 moved one way and 18 the other, and chance can do that.",
+     "18 students moved the other way. The net change is 12.",
+     "A changed answer does not mean that someone is unsure."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-8",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the result had been significant. What would still be missing for the claim that the talk caused the change?",
+   "stimulus": "mcnemar-paired-counts-s2",
+   "options": [
+    "A larger number of students who kept their answer",
+    "A chi-square test of the usual kind on the same table",
+    "A second question on the same form",
+    "A group that was asked twice without a talk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Before and after without a control group leaves other changes in the same week as an explanation.",
+    "options": [
+     "Those students add no information about change.",
+     "That test asks a different question and does not fit here.",
+     "More questions do not rule out other reasons.",
+     "Right: opinions can also shift because of news, friends or being asked."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-9",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the matched-pairs odds ratio for late first milk?",
+   "stimulus": "mcnemar-paired-counts-s3",
+   "why": {
+    "correct": "Divide the two discordant cells: $\\frac{9}{1} = 9$. In 9 pairs just the sick twin had late milk, and in 1 pair just the healthy twin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          24
+         ]
+        },
+        9
+       ]
+      },
+      "why": "The cross product is for separate groups. With pairs, use the discordant cells only."
+     },
+     {
+      "from": {
+       "fn": "oddsRatio",
+       "args": [
+        15,
+        25,
+        7,
+        33
+       ]
+      },
+      "why": "That breaks up the pairs and compares 15 of 40 with 7 of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-10",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Ten pairs are discordant, split 9 to 1. Find the exact two-sided p-value. Give at least three decimal places.",
+   "stimulus": "mcnemar-paired-counts-s3",
+   "why": {
+    "correct": "$P(0 \\text{ or } 1) = \\frac{1 + 10}{1024} = 0.0107$. Doubled: 0.021."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "binomialRange",
+       "args": [
+        10,
+        0,
+        1,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        10,
+        0,
+        1,
+        0.5
+       ]
+      },
+      "why": "That is one tail. Double it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "binomial",
+         "args": [
+          10,
+          1,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "Add the more extreme split, 10 to 0, before you double."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-11",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the 30 concordant pairs tell the vet about late milk and scours?",
+   "stimulus": "mcnemar-paired-counts-s3",
+   "options": [
+    "Nothing about the link, since both twins had the same exposure",
+    "That late milk is harmless, since 24 sick calves had milk on time",
+    "That the study has too few calves for any test",
+    "That scours runs in some families of cattle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They still matter for the size of the study: it took 40 pairs to find 10 that count.",
+    "options": [
+     "Right: such a pair cannot show whether late milk goes with being the sick one.",
+     "The healthy twins of those calves had milk on time as well.",
+     "The 10 discordant pairs can be tested, with the exact version.",
+     "Each pair has one sick and one healthy twin, by design."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-12",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study needs McNemar's test?",
+   "options": [
+    "60 mice on one diet and 60 on another: tumor or not",
+    "75 people try both of two nasal sprays: nosebleed or not",
+    "50 cats weighed before and after a diet",
+    "90 birds sorted by species and by nest type"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Paired data and a yes or no outcome.",
+    "options": [
+     "Two separate groups: a two-proportion or chi-square test.",
+     "Right: each person gives two yes or no answers, one for each spray.",
+     "Weight is a measurement: a paired t-test.",
+     "One sample, two variables with several categories: a test of independence."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-13",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student has the answers of 90 people who tried two tapes. The student makes a table with 180 answers and runs an ordinary chi-square test. What is wrong?",
+   "options": [
+    "The sample is too small for a chi-square test",
+    "Chi-square does not work for a yes or no outcome",
+    "The 180 answers come in pairs, so they are not independent",
+    "The student should have used percents and not counts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two answers of one person tend to be alike. The analysis has to keep them together.",
+    "options": [
+     "The counts are large enough. The trouble is a different one.",
+     "It can, if the units are independent.",
+     "Right: chi-square would treat 90 people as 180.",
+     "Percents would make it worse."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-14",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would leave the uncorrected McNemar's chi-square as it is? Select all that apply.",
+   "options": [
+    "Doubling both discordant cells",
+    "Adding 100 pairs that both answer \"no\"",
+    "Moving 5 pairs from one discordant cell to the other",
+    "Adding 10 pairs to each of the discordant cells"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The formula uses the two discordant cells and nothing else.",
+    "options": [
+     "Then it doubles: (2b − 2c)² ÷ (2b + 2c).",
+     "Right: concordant pairs do not enter the formula.",
+     "Then the difference between the cells changes.",
+     "The difference stays, but the sum below the line grows, so chi-square falls."
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-15",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a matched case-control study of 150 pairs, just the case was exposed in 25 pairs, and just the control in 9. McNemar's chi-square is 7.53. Complete the report.",
+   "why": {
+    "correct": "25 ÷ 9 = 2.8 and 25 + 9 = 34."
+   },
+   "specific": {
+    "frame": "The matched-pairs odds ratio is ___. The result is ___ at α = 0.05. It rests on ___ pairs.",
+    "slots": {
+     "a": {
+      "label": "Odds ratio",
+      "options": [
+       "2.8",
+       "0.36",
+       "16"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 9 ÷ 25, the ratio the other way round.",
+       "2": "That is the difference. Divide."
+      }
+     },
+     "b": {
+      "label": "Decision",
+      "options": [
+       "significant",
+       "not significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "7.53 is above the critical value of 3.841."
+      }
+     },
+     "c": {
+      "label": "Pairs that count",
+      "options": [
+       "34",
+       "150",
+       "116"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The concordant pairs do not enter the test.",
+       "2": "Those are the concordant pairs."
+      }
+     }
+    },
+    "model": "The matched-pairs odds ratio is 2.8. The result is significant at α = 0.05. It rests on 34 pairs."
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-16",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a crossover trial of two inhalers, 12 patients have a dry mouth with inhaler P only and 3 with inhaler Q only. A program prints McNemar's chi-square with the continuity correction. What value does it print?",
+   "why": {
+    "correct": "Make the difference 1 smaller before you square it: $\\frac{(9 - 1)^2}{12 + 3} = \\frac{64}{15} = 4.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            12,
+            3
+           ]
+          },
+          1
+         ]
+        },
+        2
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mcnemar",
+       "args": [
+        12,
+        3
+       ]
+      },
+      "why": "That is the plain version. With the correction, subtract 1 from the difference first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mcnemar-paired-counts-17",
+   "unit": "categorical-tests",
+   "topic": "mcnemar-paired-counts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a pilot study, 10% of the pairs are discordant. The team wants about 60 discordant pairs. What should it plan?",
+   "options": [
+    "60 pairs, since the concordant ones are not used",
+    "66 pairs, which is 10% more than 60",
+    "120 pairs, two for each discordant pair",
+    "600 pairs, since 1 in 10 is discordant"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The power depends on the number of discordant pairs, so plan with their share.",
+    "options": [
+     "Just 6 of them would be discordant.",
+     "The 10% is the share of useful pairs, not an addition.",
+     "That would need half of the pairs to be discordant.",
+     "Right: 60 ÷ 0.10 = 600."
+    ]
+   }
+  }
+ ]
+}
