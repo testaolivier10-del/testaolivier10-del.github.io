@@ -2,125 +2,146 @@
  "stimuli": {
   "diabetes-hypoglycemia-s1": {
    "kind": "quantitative",
-   "title": "Four volunteers drink glucose",
-   "text": "Each invented volunteer drank 75 g of glucose after a night without food. In 2026, the American Diabetes Association (ADA) uses these limits for diabetes: 126 mg/dL or more fasting, or 200 or more after two hours. The range between usual and diabetes is 100 to 125 fasting, or 140 to 199 after two hours.",
+   "title": "Two sisters over twelve years",
+   "text": "Two invented sisters were tested every four years. Sensitivity shows how much glucose the tissues take up for a given amount of insulin. Release is the insulin that leaves the beta cells in the first ten minutes after glucose is put into a vein. In 2026, the American Diabetes Association (ADA) uses a fasting glucose of 126 mg/dL or more as a limit for diabetes, and calls 100 to 125 the range just below.",
    "invented": true,
    "table": {
-    "caption": "A glucose tolerance test (invented data for practice)",
+    "caption": "Two sisters (invented data for practice)",
     "cols": [
-     "Volunteer",
-     "Glucose, fasting (mg/dL)",
-     "Glucose, 1 h",
-     "Glucose, 2 h",
-     "Insulin, fasting (pmol/L)",
-     "Insulin, 2 h (pmol/L)"
+     "Year",
+     "Kai: sensitivity",
+     "Kai: release",
+     "Kai: fasting glucose (mg/dL)",
+     "Lin: sensitivity",
+     "Lin: release",
+     "Lin: fasting glucose (mg/dL)"
     ],
     "rows": [
      [
-      "Kai",
-      "86",
-      "138",
-      "104",
-      "40",
-      "170"
+      "0",
+      "6.0",
+      "400",
+      "88",
+      "6.0",
+      "400",
+      "89"
      ],
      [
-      "Lin",
-      "108",
-      "212",
-      "168",
-      "130",
-      "820"
+      "4",
+      "4.0",
+      "600",
+      "90",
+      "4.0",
+      "560",
+      "93"
      ],
      [
-      "Max",
-      "148",
-      "290",
-      "262",
-      "125",
-      "210"
-     ],
-     [
-      "Noa",
-      "231",
-      "402",
-      "418",
       "8",
-      "9"
+      "3.0",
+      "800",
+      "91",
+      "3.0",
+      "420",
+      "112"
+     ],
+     [
+      "12",
+      "3.0",
+      "790",
+      "92",
+      "2.8",
+      "150",
+      "164"
      ]
     ]
    }
   },
   "diabetes-hypoglycemia-s2": {
    "kind": "quantitative",
-   "title": "The A1C test",
-   "text": "Glucose sticks slowly to hemoglobin, and stays on it. The ADA uses this line to turn A1C into an average plasma glucose: average (mg/dL) = 28.7 × A1C (%) − 46.7. The people are invented.",
+   "title": "What an average can hide",
+   "text": "Three invented people with type 1 diabetes wear a sensor that reads glucose day and night. The ADA uses this line to turn A1C into an average plasma glucose: average (mg/dL) = 28.7 × A1C (%) − 46.7.",
    "invented": true,
    "table": {
-    "caption": "Three A1C results (invented data for practice)",
+    "caption": "Three months of sensor data (invented data for practice)",
     "cols": [
      "Person",
-     "A1C (%)",
-     "Note"
+     "Sensor average, three months (mg/dL)",
+     "Time below 70 mg/dL (%)",
+     "Time above 180 mg/dL (%)",
+     "A1C (%)"
     ],
     "rows": [
      [
       "Rae",
-      "5.4",
-      "no condition known"
+      "154",
+      "1",
+      "24",
+      "7.0"
      ],
      [
       "Sol",
-      "8.1",
-      "type 2 diabetes"
+      "154",
+      "9",
+      "37",
+      "7.0"
      ],
      [
       "Tam",
-      "5.6",
-      "red blood cells live 50 days, not 120; finger tests average 190 mg/dL"
+      "183",
+      "1",
+      "52",
+      "not yet measured"
      ]
     ]
    }
   },
   "diabetes-hypoglycemia-s3": {
    "kind": "quantitative",
-   "title": "An emergency",
-   "text": "An invented patient with type 1 diabetes has had no insulin for two days. The patient breathes deeply and fast. Values are from the first blood sample. Usual values: Na<sup>+</sup> 140, Cl<sup>−</sup> 104, HCO<sub>3</sub><sup>−</sup> 24, K<sup>+</sup> 3.5 to 5.0.",
+   "title": "The first eight hours",
+   "text": "An invented patient with type 1 diabetes arrives with ketoacidosis after two days without insulin. Fluid and insulin are given by drip. No K<sup>+</sup> is given until hour 4.",
    "invented": true,
    "table": {
-    "caption": "The first sample (invented data for practice)",
+    "caption": "Blood during treatment (invented data for practice)",
     "cols": [
-     "Measurement",
-     "Value"
+     "Hour",
+     "Glucose (mg/dL)",
+     "Na<sup>+</sup> (mEq/L)",
+     "Cl<sup>−</sup> (mEq/L)",
+     "HCO<sub>3</sub><sup>−</sup> (mEq/L)",
+     "K<sup>+</sup> (mEq/L)"
     ],
     "rows": [
      [
-      "Glucose",
-      "540 mg/dL"
+      "0",
+      "540",
+      "131",
+      "94",
+      "9",
+      "5.6"
      ],
      [
-      "pH",
-      "7.21"
+      "2",
+      "410",
+      "134",
+      "99",
+      "11",
+      "4.3"
      ],
      [
-      "Sodium",
-      "131 mEq/L"
+      "4",
+      "290",
+      "137",
+      "105",
+      "14",
+      "3.4"
      ],
      [
-      "Chloride",
-      "94 mEq/L"
-     ],
-     [
-      "Bicarbonate",
-      "9 mEq/L"
-     ],
-     [
-      "Potassium",
-      "5.6 mEq/L"
-     ],
-     [
-      "P<sub>CO<sub>2</sub></sub>",
-      "23 mmHg"
+      "8",
+      "205",
+      "139",
+      "112",
+      "17",
+      "3.9"
      ]
     ]
    }
@@ -176,21 +197,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "What is the main difference between type 1 and type 2 diabetes at the start?",
+   "q": "What is happening in the body as type 1 diabetes develops?",
    "options": [
-    "Type 1 is a loss of beta cells, type 2 begins with insulin resistance",
-    "Type 1 is a loss of insulin receptors, type 2 a loss of all beta cells",
-    "Type 1 is seen in children alone, type 2 is seen in adults alone",
-    "Type 1 comes from eating sugar, type 2 comes from the parents"
+    "T cells destroy the beta cells, until hardly any insulin is made",
+    "Muscle and fat lose their insulin receptors, one after the other",
+    "Beta cells release more and more insulin to make up for resistance",
+    "Hormones of the placenta make the tissues respond more weakly"
    ],
    "correct": 0,
    "why": {
-    "correct": "The names describe the cause, not the age and not the treatment.",
+    "correct": "Type 1 begins in the immune system. Type 2 begins with a weak response to insulin.",
     "options": [
-     "Right: too little insulin in the first, and a weak response to it in the second.",
-     "Receptors are there in type 1. In type 2 many beta cells remain and struggle.",
-     "Both kinds can start at any age.",
-     "Type 1 is an attack by the immune system. Genes play a part in both."
+     "Right: symptoms often start when most of the beta cells no longer work.",
+     "The receptors are there. Injected insulin works on them.",
+     "This is what happens before type 2 diabetes.",
+     "This happens in gestational diabetes."
     ]
    }
   },
@@ -202,22 +223,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "Which volunteers have values in the range for diabetes?",
+   "q": "When does Lin first reach the limit for diabetes?",
    "stimulus": "diabetes-hypoglycemia-s1",
    "options": [
-    "Noa",
-    "Lin, Max and Noa",
-    "Max and Noa",
-    "Lin and Max"
+    "At year 4, when her tissues respond less well",
+    "At year 8, when glucose leaves the usual range",
+    "At year 12, when fasting glucose is above 126",
+    "At no time, since some insulin is still released"
    ],
    "correct": 2,
    "why": {
-    "correct": "Compare each person with both limits. In practice a second abnormal result is needed if there are no clear signs of illness.",
+    "correct": "Resistance came years before the high glucose. In practice, a second abnormal result is needed if there are no clear signs of illness.",
     "options": [
-     "Noa does, but look at the fasting value and the 2 hour value of the others too.",
-     "Lin is in the range between: 108 fasting and 168 after two hours.",
-     "Right: both are above 126 fasting and above 200 after two hours.",
-     "Lin is below both limits for diabetes, and Noa is far above them."
+     "Her glucose is 93 mg/dL then, in the usual range.",
+     "112 mg/dL lies in the range just below the limit.",
+     "Right: 164 mg/dL is well above it.",
+     "The limit is set for glucose. Insulin is not part of it."
     ]
    }
   },
@@ -229,22 +250,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Lin's fasting insulin is over three times that of Kai, yet Lin's glucose is higher. What does this show?",
+   "q": "Kai's sensitivity falls by half in eight years, yet her fasting glucose hardly changes. Why?",
    "stimulus": "diabetes-hypoglycemia-s1",
    "options": [
-    "Lin's beta cells have stopped sensing glucose",
-    "Lin's insulin is being cleared by the liver too fast",
-    "Lin's kidneys hold back more glucose than Kai's do",
-    "Lin's tissues respond weakly to the insulin that is there"
+    "Her kidneys excrete the glucose that is left over",
+    "Her muscles no longer need insulin to take it up",
+    "Her liver has used up the glycogen it had in store",
+    "Her beta cells release twice as much insulin"
    ],
    "correct": 3,
    "why": {
-    "correct": "Read glucose and insulin together. High insulin with high glucose means a weak response.",
+    "correct": "Resistance can be made up for as long as the beta cells keep up.",
     "options": [
-     "They respond strongly: 820 pmol/L after two hours.",
-     "Then the level of insulin would be low.",
-     "Below the renal threshold, both take back nearly all of it.",
-     "Right: more hormone with less effect is resistance."
+     "At 91 mg/dL the kidneys take back nearly all of it.",
+     "Then her sensitivity would not matter at all.",
+     "The liver fills its glycogen again after each meal.",
+     "Right: 800 instead of 400. Half the effect times twice the amount is the same."
     ]
    }
   },
@@ -256,22 +277,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What has changed between Lin and Max, if both began with the same insulin resistance?",
+   "q": "At year 8 both sisters have the same sensitivity. Why is Lin's glucose higher?",
    "stimulus": "diabetes-hypoglycemia-s1",
    "options": [
-    "Max has become less resistant, so less insulin is needed",
-    "Max's beta cells no longer keep up with the demand",
-    "Max has lost all beta cells, as in type 1 diabetes",
-    "Max absorbs glucose from the gut faster than Lin does"
+    "Her tissues respond less well than Kai's do",
+    "Her beta cells release only about half as much insulin",
+    "Her immune system has destroyed all of her beta cells",
+    "Her blood was taken two hours after a large meal"
    ],
    "correct": 1,
    "why": {
-    "correct": "Resistance alone is made up for by more insulin. Diabetes appears when the beta cells fall short.",
+    "correct": "Resistance is shared by the two. The difference lies in the beta cells.",
     "options": [
-     "Then Max's glucose would be lower than Lin's.",
-     "Right: glucose is much higher, yet insulin after two hours is only 210 pmol/L.",
-     "Insulin of 125 and 210 pmol/L shows that many are working. Compare Noa.",
-     "This might change the first hour, not the fasting value of 148."
+     "Sensitivity is 3.0 in both.",
+     "Right: 420 against 800. This is what fails first in Lin.",
+     "A release of 420 shows that many still work.",
+     "The table gives fasting values."
     ]
    }
   },
@@ -283,35 +304,48 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Noa's glucose is 418 mg/dL and glomerular filtration rate 110 mL/min. How much glucose is filtered each minute, in mg?",
+   "q": "Multiply sensitivity by release. What percent of its value at year 0 is Lin's product at year 12?",
    "stimulus": "diabetes-hypoglycemia-s1",
    "why": {
-    "correct": "418 mg/dL × 1.10 dL/min = 460 mg/min. That is above a typical transport maximum near 375, so glucose is lost in the urine."
+    "correct": "Year 0: 6.0 × 400 = 2400. Year 12: 2.8 × 150 = 420. 420/2400 = 17.5%. For Kai the product stays near 2400."
    },
    "numeric": {
     "from": {
-     "fn": "filteredLoad",
+     "fn": "pct",
      "args": [
-      1.1,
-      418
+      {
+       "fn": "mul",
+       "args": [
+        2.8,
+        150
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        400
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "mg/min",
-    "units": [
-     "mg"
-    ],
-    "tol": 5,
+    "unit": "%",
+    "tol": 0.6,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "pct",
        "args": [
-        418,
-        110
+        150,
+        400
        ]
       },
-      "why": "Change mL to dL first: 110 mL/min is 1.10 dL/min."
+      "why": "That is release alone. Sensitivity has fallen as well."
+     },
+     {
+      "value": 82.5,
+      "why": "That is how much is lost. The question asks what is left."
      }
     ]
    }
@@ -324,54 +358,36 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What average glucose does Sol's A1C stand for, in mg/dL?",
+   "q": "On average, how many hours a day is Sol's glucose below 70 mg/dL?",
    "stimulus": "diabetes-hypoglycemia-s2",
    "why": {
-    "correct": "28.7 × 8.1 − 46.7 = 232.5 − 46.7 = 186 mg/dL."
+    "correct": "9% of 24 hours: 0.09 × 24 = 2.2 hours. For Rae it is about a quarter of an hour."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        28.7,
-        8.1
-       ]
-      },
-      46.7
+      0.09,
+      24
      ]
     },
     "prob": false,
-    "unit": "mg/dL",
-    "tol": 2,
+    "unit": "h",
+    "tol": 0.06,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        28.7,
-        8.1
+        0.37,
+        24
        ]
       },
-      "why": "Subtract 46.7 as well."
+      "why": "That is the time above 180 mg/dL."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        28.7,
-        {
-         "fn": "sub",
-         "args": [
-          8.1,
-          4.67
-         ]
-        }
-       ]
-      },
-      "why": "Multiply first, then subtract 46.7."
+      "value": 9,
+      "why": "That is the percentage. Take 9% of the 24 hours in a day."
      }
     ]
    }
@@ -384,20 +400,20 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for the A1C, in percent, that Tam's finger tests would predict. Then give the number.",
+   "q": "Write the setup for the A1C, in percent, that Tam's sensor average predicts. Then give the number.",
    "stimulus": "diabetes-hypoglycemia-s2",
    "why": {
-    "correct": "Turn the line around: (190 + 46.7)/28.7 = 8.2%. The test read 5.6%."
+    "correct": "Turn the line around: (183 + 46.7)/28.7 = 8.0%."
    },
    "setup": {
-    "answer": "(190 + 46.7) / 28.7",
+    "answer": "(183 + 46.7) / 28.7",
     "mistakes": [
      {
-      "expr": "(190 - 46.7) / 28.7",
+      "expr": "(183 - 46.7) / 28.7",
       "why": "To undo a subtraction, add 46.7."
      },
      {
-      "expr": "190 / 28.7 + 46.7",
+      "expr": "183 / 28.7 + 46.7",
       "why": "Add 46.7 to the glucose first. Then divide the sum."
      }
     ],
@@ -408,7 +424,7 @@
        {
         "fn": "add",
         "args": [
-         190,
+         183,
          46.7
         ]
        },
@@ -428,22 +444,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Why is Tam's A1C so much lower than the finger tests predict?",
+   "q": "Rae and Sol have the same A1C. Who is in more danger in the coming days, and why?",
    "stimulus": "diabetes-hypoglycemia-s2",
    "options": [
-    "Young red blood cells have had little time to collect glucose",
-    "Glucose leaves hemoglobin again as soon as the level falls",
-    "Short-lived red blood cells burn the glucose in the plasma",
-    "Hemoglobin is made by the liver, which is short of glucose"
+    "Sol, since the average hides many hours of low glucose",
+    "Sol, since glucose leaves hemoglobin during each low",
+    "Rae, since a steady level sticks to hemoglobin faster",
+    "Neither, since the same A1C means the same daily curve"
    ],
    "correct": 0,
    "why": {
-    "correct": "Every test rests on assumptions. Here it is the usual lifespan of a red blood cell.",
+    "correct": "A1C is an average over months. It says nothing about how far glucose swings.",
     "options": [
-     "Right: the test assumes cells that live about four months.",
-     "It stays on for the life of the cell. That is why the test works.",
-     "They burn a little, far too little to matter here.",
-     "It is made in developing red blood cells in the marrow."
+     "Right: highs and lows cancel in an average, but the brain meets each low as it comes.",
+     "It stays on for the life of the red blood cell.",
+     "The same average gives about the same A1C.",
+     "The sensor shows how different their days are."
     ]
    }
   },
@@ -455,18 +471,31 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the anion gap, in mEq/L?",
+   "q": "By how many mEq/L does the anion gap fall in the first four hours?",
    "stimulus": "diabetes-hypoglycemia-s3",
    "why": {
-    "correct": "131 − 94 − 9 = 28 mEq/L. A usual gap is about 12, so acids that are not measured have been added: ketone bodies."
+    "correct": "Hour 0: 131 − 94 − 9 = 28. Hour 4: 137 − 105 − 14 = 18. It falls by 10 mEq/L. A usual gap is about 12, so ketone bodies are still there."
    },
    "numeric": {
     "from": {
-     "fn": "anionGap",
+     "fn": "sub",
      "args": [
-      131,
-      94,
-      9
+      {
+       "fn": "anionGap",
+       "args": [
+        131,
+        94,
+        9
+       ]
+      },
+      {
+       "fn": "anionGap",
+       "args": [
+        137,
+        105,
+        14
+       ]
+      }
      ]
     },
     "prob": false,
@@ -474,24 +503,12 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "from": {
-       "fn": "add",
-       "args": [
-        131,
-        {
-         "fn": "sub",
-         "args": [
-          9,
-          94
-         ]
-        }
-       ]
-      },
-      "why": "Both chloride and bicarbonate are subtracted."
+      "value": 18,
+      "why": "That is the gap at hour 4. Subtract it from the gap at the start."
      },
      {
-      "value": 37,
-      "why": "Bicarbonate has been left out. Subtract the 9 too."
+      "value": 5,
+      "why": "That is the rise in bicarbonate. Work out both gaps from all three ions."
      }
     ]
    }
@@ -504,16 +521,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Winters' formula from \"Acid-base disorders\" is 1.5 × bicarbonate + 8. What P<sub>CO<sub>2</sub></sub> would you expect here, in mmHg, if the lungs respond as they should?",
+   "q": "Winters' formula from \"Acid-base disorders\" is 1.5 × bicarbonate + 8. What P<sub>CO<sub>2</sub></sub> would you expect at hour 4, in mmHg, if the lungs respond as they should?",
    "stimulus": "diabetes-hypoglycemia-s3",
    "why": {
-    "correct": "1.5 × 9 + 8 = 21.5, give or take 2. The measured 23 fits: the deep breathing is a healthy answer to the acid."
+    "correct": "1.5 × 14 + 8 = 29, give or take 2. At the start it was about 21.5. Breathing slows down as the acid goes."
    },
    "numeric": {
     "from": {
      "fn": "winters",
      "args": [
-      9
+      14
      ]
     },
     "prob": false,
@@ -521,12 +538,12 @@
     "tol": 2,
     "mistakes": [
      {
-      "value": 13.5,
-      "why": "Add the 8 as well: the formula is 1.5 × bicarbonate + 8."
+      "value": 21.5,
+      "why": "That is for the 9 mEq/L at the start. Use the bicarbonate of hour 4."
      },
      {
       "value": 40,
-      "why": "That is the usual value. With this much acid, the lungs should blow off carbon dioxide."
+      "why": "That is the usual value. There is still acid in the blood, so the lungs go on blowing off carbon dioxide."
      }
     ]
    }
@@ -539,22 +556,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which step leads most directly to the acid?",
+   "q": "At hour 4 glucose is down by almost half, but the anion gap is still well above 12. What is the simplest reading?",
    "stimulus": "diabetes-hypoglycemia-s3",
    "options": [
-    "Glucose that builds up in plasma turns into an acid",
-    "Cells without glucose switch over to making lactate",
-    "Fat cells release fatty acids without any brake",
-    "The kidneys lose acid with all the extra water"
+    "Glucose is being turned into ketone bodies in the blood",
+    "The insulin works on glucose but not on fat cells",
+    "Ketone bodies take longer to clear than glucose does",
+    "The kidneys have started to make ketone bodies of their own"
    ],
    "correct": 2,
    "why": {
-    "correct": "Lack of insulin does two things at once: glucose piles up, and fat pours out.",
+    "correct": "So the acid is followed on its own. A better glucose value does not mean that the ketoacidosis is over.",
     "options": [
-     "Glucose carries no charge and is not an acid.",
-     "Lactate may rise a little. The main acids here are ketone bodies.",
-     "Right: the liver turns the flood into ketone bodies, which are acids.",
-     "Losing acid would raise the pH."
+     "Ketone bodies are made from fatty acids, in the liver.",
+     "Fat cells respond to even less insulin than muscle does.",
+     "Right: production has slowed, but what is there has to be burned or excreted.",
+     "They burn them and excrete them. The liver is the main source."
     ]
    }
   },
@@ -566,22 +583,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "Plasma K<sup>+</sup> is high, although the patient has lost much K<sup>+</sup> in the urine. How do these fit together?",
+   "q": "Plasma K<sup>+</sup> falls from 5.6 to 3.4 mEq/L in four hours. Where has most of it gone?",
    "stimulus": "diabetes-hypoglycemia-s3",
    "options": [
-    "The laboratory must have mixed up the samples",
-    "K<sup>+</sup> has left the cells, so the body total is low",
-    "The kidneys have put all of the lost K<sup>+</sup> back",
-    "The ketone bodies bring K<sup>+</sup> with them from the fat"
+    "Into the drip, which washes it out of the blood",
+    "Into cells, since insulin speeds up the sodium-potassium pump",
+    "Into ketone bodies, which bind it as they are burned",
+    "Into red blood cells, to take the place of glucose"
    ],
    "correct": 1,
    "why": {
-    "correct": "Plasma holds about 2% of the body's K<sup>+</sup>. When insulin is given, K<sup>+</sup> goes back into cells and the plasma level can fall fast.",
+    "correct": "The high value at the start came from K<sup>+</sup> that had left the cells. The total in the body was low all along.",
     "options": [
-     "The pattern is typical and has a cause.",
-     "Right: without insulin the pump is slower, and water drawn out of cells carries K<sup>+</sup> with it.",
-     "What is lost in the urine is gone.",
-     "Fat cells hold very little."
+     "Fluid dilutes it a little, but not by this much.",
+     "Right: and the fall shows how little K<sup>+</sup> the body has left after days of loss in the urine.",
+     "Ketone bodies do not take K<sup>+</sup> out of the plasma.",
+     "Muscle holds most of the K<sup>+</sup> of the body and takes up the largest part."
     ]
    }
   },

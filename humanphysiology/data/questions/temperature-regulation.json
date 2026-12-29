@@ -40,41 +40,46 @@
   },
   "temperature-regulation-s3": {
    "kind": "quantitative",
-   "title": "Hot for two reasons",
-   "text": "Two invented patients are seen at the same moment. Both have a core temperature of 39.6 °C.",
+   "title": "A thin tube in the brain",
+   "text": "In an invented dog of 20 kg, water runs through a thin closed tube beside the preoptic area and holds this small spot at a chosen temperature. The room is at 22 °C, and the core is at 38.5 °C at the start.",
    "invented": true,
    "table": {
-    "caption": "Two people at 39.6 °C (invented data for practice)",
+    "caption": "Four tests on one dog (invented data for practice)",
     "cols": [
-     "",
-     "Iris: influenza, first hour",
-     "Jon: heavy work in a hot greenhouse"
+     "Test",
+     "Preoptic area",
+     "Heat production (W)",
+     "Skin vessels",
+     "Change in the core after 10 min (°C)"
     ],
     "rows": [
      [
-      "Core temperature (°C)",
-      "39.6",
-      "39.6"
+      "1",
+      "held at 36.0 °C",
+      "100",
+      "narrow",
+      "+0.5"
      ],
      [
-      "Set point of the brain (°C)",
-      "40.0",
-      "37.0"
+      "2",
+      "left at 38.5 °C",
+      "40",
+      "as usual",
+      "0.0"
      ],
      [
-      "Skin",
-      "pale and cool",
-      "red and wet"
+      "3",
+      "held at 40.5 °C",
+      "38",
+      "wide, and the dog pants",
+      "−0.5"
      ],
      [
-      "Feels",
-      "cold",
-      "hot"
-     ],
-     [
-      "Muscles",
-      "shivering",
-      "relaxed"
+      "4",
+      "left at 38.5 °C, prostaglandin E<sub>2</sub> added",
+      "105",
+      "narrow",
+      "+0.6"
      ]
     ]
    }
@@ -245,22 +250,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The room is now warmed to 38 °C, above the temperature of the skin. The air stays dry. Which route still cools the body?",
+   "q": "The cyclist now rides harder, and heat production goes up to 760 W and stays there. How does the core temperature behave?",
    "stimulus": "temperature-regulation-s1",
    "options": [
-    "Radiation from the skin to the walls",
-    "Convection to the air that moves past",
-    "Conduction to the seat and the handlebars",
-    "Evaporation of sweat from the skin"
+    "It climbs without end, since more heat is made than before",
+    "It stays the same, since sweat glands know the new pace",
+    "It falls, since sweating overshoots at a new pace",
+    "It climbs for a while and then settles at a higher level"
    ],
    "correct": 3,
    "why": {
-    "correct": "If the air is also humid, this last route closes, and the core temperature climbs.",
+    "correct": "Negative feedback needs an error signal. To keep the stronger response going, the core has to stay a little warmer.",
     "options": [
-     "The walls are warmer now, so radiation brings heat in.",
-     "The air is warmer than the skin, so convection brings heat in.",
-     "They have warmed to the temperature of the room.",
-     "Right: it depends on water vapor, not on the temperature gap."
+     "Heat loss climbs too, and catches up in dry, cool air.",
+     "The glands are driven by temperature. With no change they would get no stronger signal.",
+     "Sweating follows the temperature and does not run ahead of it by that much.",
+     "Right: a warmer body drives more sweat and skin blood flow, until loss equals gain again."
     ]
    }
   },
@@ -358,26 +363,26 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "The error signal is the core temperature minus the set point. How large is it in Jon, in °C?",
+   "q": "How many times the usual heat production does the dog reach in test 1?",
    "stimulus": "temperature-regulation-s3",
    "why": {
-    "correct": "39.6 − 37.0 = +2.6 °C. The body is far too warm for its set point, so all cooling responses are on."
+    "correct": "100/40 = 2.5 times. The extra heat comes from shivering."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "div",
      "args": [
-      39.6,
-      37
+      100,
+      40
      ]
     },
     "prob": false,
-    "unit": "°C",
-    "tol": 0.05,
+    "askUnit": false,
+    "tol": 0.03,
     "mistakes": [
      {
-      "value": -0.4,
-      "why": "That is Iris: 39.6 − 40.0. Her body still wants to be warmer."
+      "value": 60,
+      "why": "That is the rise in watts. The question asks for a ratio."
      }
     ]
    }
@@ -390,22 +395,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does Iris shiver at 39.6 °C?",
+   "q": "In test 1 a spot of a few cubic millimeters is cool, and the rest of the body is not. Why does the dog shiver?",
    "stimulus": "temperature-regulation-s3",
    "options": [
-    "Her set point is higher still, so the brain reads the body as too cold",
-    "Her muscles have been damaged by the virus and twitch on their own",
-    "Her sensors have been switched off, so the brain guesses at the cold",
-    "Her skin loses so much heat that the core has begun to cool rapidly"
+    "The thermostat takes its own temperature for that of the core",
+    "The water in the tube cools the blood of the whole body",
+    "The muscles feel the cold water and contract by reflex",
+    "The cold stops the neurons, so that muscles fire at random"
    ],
    "correct": 0,
    "why": {
-    "correct": "Fever is a shifted set point. Overheating is a load that is too large for the loop.",
+    "correct": "The dog heats a body that is warm already. This shows where the comparison with the set point is made.",
     "options": [
-     "Right: the same loop runs, with a new goal.",
-     "The shivering is ordered by the brain.",
-     "The sensors work. The comparison has changed.",
-     "The core is still warming, and the vessels in the skin are narrow."
+     "Right: sensors in the preoptic area report cold, and the responses follow.",
+     "The core climbs by 0.5 °C in this test.",
+     "The tube lies in the brain, far from the muscles.",
+     "Narrow skin vessels and shivering together are an ordered response."
     ]
    }
   },
@@ -417,22 +422,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A drug blocks the enzyme that makes prostaglandin E<sub>2</sub>. In whom does it bring the temperature down?",
+   "q": "Which test looks like the start of a fever, and why?",
    "stimulus": "temperature-regulation-s3",
    "options": [
-    "In both, since it cools the blood on its way to the brain",
-    "In Jon, since his temperature is above his set point",
-    "In Iris, since her set point goes back down",
-    "In neither, since both have a core of 39.6 °C"
+    "Test 1, since the brain is cold at the start of an infection",
+    "Test 3, since the dog is hot and tries to lose heat",
+    "Test 4, since a brain at its usual temperature acts as if cold",
+    "No test, since a fever needs bacteria in the brain"
    ],
    "correct": 2,
    "why": {
-    "correct": "Ibuprofen and similar drugs lower a fever but not a normal temperature or an overheated body.",
+    "correct": "Tests 1 and 4 look alike from the outside. In test 1 the measured value is false. In test 4 the goal has moved.",
     "options": [
-     "It does not remove heat. It changes the set point.",
-     "Jon has no extra prostaglandin to block. He needs to lose heat.",
-     "Right: then she is too warm for the new goal, so she sweats and flushes.",
-     "The same number has two different causes."
+     "The brain is not cooled in an infection. The goal changes.",
+     "This is the response to overheating.",
+     "Right: prostaglandin raises the set point, so 38.5 °C now counts as too low.",
+     "A fever needs the signal, not the microbe. The brain makes prostaglandin E<sub>2</sub> when pyrogens arrive."
     ]
    }
   },
@@ -444,40 +449,33 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "How much heat would Jon, 70 kg, have to lose to get back to 37.0 °C, in kJ? The body takes 3.5 kJ to warm 1 kg by 1 °C.",
+   "q": "How much heat did the body of the dog store in the 10 minutes of test 4, in kJ? It takes 3.5 kJ to warm 1 kg by 1 °C.",
    "stimulus": "temperature-regulation-s3",
    "why": {
-    "correct": "70 × 3.5 × 2.6 = 637 kJ."
+    "correct": "20 × 3.5 × 0.6 = 42 kJ. It made 105 W × 600 s = 63 kJ, so 21 kJ still left the body."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      70,
+      20,
       3.5,
-      2.6
+      0.6
      ]
     },
     "prob": false,
     "unit": "kJ",
-    "tol": 5,
+    "tol": 0.6,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        70,
-        3.5,
-        39.6
-       ]
-      },
-      "why": "Use the change in temperature, 2.6 °C."
+      "value": 63,
+      "why": "That is all the heat that was made. Some of it was lost."
      },
      {
       "from": {
        "fn": "mul",
        "args": [
-        70,
+        20,
         3.5
        ]
       },

@@ -28,46 +28,31 @@
   },
   "metabolic-rate-s2": {
    "kind": "quantitative",
-   "title": "Which organs use the energy?",
-   "text": "Rounded values for an invented adult of 70 kg who lies still. The table gives the mass of each organ and its rate per kilogram.",
+   "title": "Desk and mail route",
+   "text": "Two invented people have the same age, height and mass. Both kept a steady weight for two weeks while their energy use was measured. Take the thermic effect of food as 10% of the energy eaten.",
    "invented": true,
    "table": {
-    "caption": "Resting energy use by organ (invented data for practice)",
+    "caption": "Two weeks, average day (invented data for practice)",
     "cols": [
-     "Organ",
-     "Mass (kg)",
-     "Rate (kcal per kg per day)"
+     "Quantity (kcal per day)",
+     "Ola, desk work",
+     "Tove, mail on foot"
     ],
     "rows": [
      [
-      "Brain",
-      "1.4",
-      "240"
+      "Basal rate",
+      "1500",
+      "1500"
      ],
      [
-      "Liver",
-      "1.7",
-      "200"
+      "Energy eaten",
+      "2200",
+      "2900"
      ],
      [
-      "Heart and kidneys",
-      "0.6",
-      "440"
-     ],
-     [
-      "Skeletal muscle at rest",
-      "28",
-      "13"
-     ],
-     [
-      "Fat tissue",
-      "14",
-      "4.5"
-     ],
-     [
-      "Everything else",
-      "24.3",
-      "12"
+      "Energy used in all",
+      "2200",
+      "2900"
      ]
     ]
    }
@@ -291,26 +276,60 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "How much energy does resting muscle use in all, in kcal/day?",
+   "q": "How much energy goes into movement in Tove, in kcal/day?",
    "stimulus": "metabolic-rate-s2",
    "why": {
-    "correct": "28 × 13 = 364 kcal/day."
+    "correct": "2900 − 1500 − 290 = 1110 kcal/day."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      28,
-      13
+      {
+       "fn": "sub",
+       "args": [
+        2900,
+        1500
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        2900
+       ]
+      }
      ]
     },
     "prob": false,
     "unit": "kcal/day",
-    "tol": 2,
+    "tol": 10,
     "mistakes": [
      {
-      "value": 13,
-      "why": "That is for one kilogram. Multiply by the mass."
+      "value": 1400,
+      "why": "Take off the thermic effect as well: 10% of 2900 is 290."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2200,
+          1500
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          2200
+         ]
+        }
+       ]
+      },
+      "why": "That is Ola. Use the numbers for Tove."
      }
     ]
    }
@@ -323,88 +342,17 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "What percent of the total resting rate do brain, liver, heart and kidneys use together?",
+   "q": "What percent of Ola's energy use is the basal rate?",
    "stimulus": "metabolic-rate-s2",
    "why": {
-    "correct": "336 + 340 + 264 = 940 kcal/day. The rest is 364 + 63 + 292 = 719. 940/1659 = 57%, from 3.7 kg of tissue."
+    "correct": "1500/2200 = 68%. For most people with little movement, the basal rate is the largest part."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      {
-       "fn": "add",
-       "args": [
-        {
-         "fn": "mul",
-         "args": [
-          1.4,
-          240
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          1.7,
-          200
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          0.6,
-          440
-         ]
-        }
-       ]
-      },
-      {
-       "fn": "add",
-       "args": [
-        {
-         "fn": "mul",
-         "args": [
-          1.4,
-          240
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          1.7,
-          200
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          0.6,
-          440
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          28,
-          13
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          14,
-          4.5
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          24.3,
-          12
-         ]
-        }
-       ]
-      }
+      1500,
+      2200
      ]
     },
     "prob": false,
@@ -415,39 +363,15 @@
       "from": {
        "fn": "pct",
        "args": [
-        3.7,
-        70
+        1500,
+        2900
        ]
       },
-      "why": "That is their share of body mass, about 5%."
+      "why": "That is Tove. Divide by the 2200 that Ola uses."
      },
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        {
-         "fn": "add",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            1.4,
-            240
-           ]
-          },
-          {
-           "fn": "mul",
-           "args": [
-            1.7,
-            200
-           ]
-          }
-         ]
-        },
-        1659
-       ]
-      },
-      "why": "Heart and kidneys belong to the sum too."
+      "value": 32,
+      "why": "That is all the rest. The question asks for the basal part."
      }
     ]
    }
@@ -460,22 +384,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Two invented people weigh the same. One has 6 kg more muscle and 6 kg less fat. How do their resting rates compare?",
+   "q": "Neither of them plays a sport. What does the comparison show?",
    "stimulus": "metabolic-rate-s2",
    "options": [
-    "The one with more muscle uses about twice as much energy",
-    "They use the same, since body mass alone sets the rate",
-    "The one with more muscle uses a little more, about 50 kcal/day",
-    "The one with more fat uses more, as fat is full of energy"
+    "Walking all day raises the basal rate by about a half",
+    "Digesting food makes up most of the difference",
+    "Everyday movement can differ by hundreds of kcal a day",
+    "Mass and age fix how much energy a person uses"
    ],
    "correct": 2,
    "why": {
-    "correct": "Muscle matters a lot when it works. At rest it is a quiet tissue.",
+    "correct": "Movement is the part that varies most from person to person.",
     "options": [
-     "6 kg of resting muscle adds little against a total of some 1660.",
-     "Mass matters, but so does what it is made of.",
-     "Right: 6 × (13 − 4.5) = 51 kcal/day, about 3%.",
-     "Stored fat is fuel. The tissue itself is quiet."
+     "The basal rate is 1500 in both.",
+     "The thermic effect differs by just 70 kcal/day.",
+     "Right: 1110 against 480 kcal/day.",
+     "They are the same here, and yet the use differs by 700 kcal/day."
     ]
    }
   },

@@ -2,53 +2,60 @@
  "stimuli": {
   "insulin-glucagon-s1": {
    "kind": "quantitative",
-   "title": "Islets in a dish",
-   "text": "Invented islets were kept in fluid with different additions. Drug O holds K<sub>ATP</sub> channels open. Drug S closes them. Insulin in the fluid was measured after 30 minutes.",
+   "title": "Three people, one channel",
+   "text": "Invented recordings from beta cells of three people. Rosa and Sven were each born with a changed gene for the K<sub>ATP</sub> channel. In all three, ATP in the cells goes up as usual when glucose goes up. The current shows how many of the channels are open.",
    "invented": true,
    "table": {
-    "caption": "Insulin from islets (invented data for practice)",
+    "caption": "Beta cells of three people (invented data for practice)",
     "cols": [
-     "Dish",
+     "Beta cells of",
      "Glucose (mM)",
-     "Added",
-     "Insulin released (% of dish 2)"
+     "K<sub>ATP</sub> current (% of the largest)",
+     "Membrane potential, average (mV)",
+     "Insulin released (units)"
     ],
     "rows": [
      [
-      "1",
-      "3",
-      "nothing",
-      "6"
+      "A healthy person",
+      "4",
+      "41",
+      "−68",
+      "5"
      ],
      [
-      "2",
-      "15",
-      "nothing",
+      "A healthy person",
+      "14",
+      "4",
+      "−42",
       "100"
      ],
      [
-      "3",
-      "15",
-      "drug O",
-      "8"
-     ],
-     [
+      "Rosa",
       "4",
-      "3",
-      "drug S",
-      "71"
+      "44",
+      "−69",
+      "4"
      ],
      [
-      "5",
-      "15",
-      "drug O and high K<sup>+</sup>",
-      "83"
+      "Rosa",
+      "14",
+      "39",
+      "−66",
+      "7"
      ],
      [
-      "6",
-      "15",
-      "Ca<sup>2+</sup> taken out of the fluid",
-      "5"
+      "Sven",
+      "4",
+      "0",
+      "−43",
+      "86"
+     ],
+     [
+      "Sven",
+      "14",
+      "0",
+      "−42",
+      "95"
      ]
     ]
    }
@@ -56,7 +63,7 @@
   "insulin-glucagon-s2": {
    "kind": "quantitative",
    "title": "Two hormones, two lifetimes",
-   "text": "The body releases insulin and C-peptide in equal numbers. In this simple model, the half-life in plasma is 5 minutes for insulin and 30 minutes for C-peptide. Secretion stops suddenly at time zero, when insulin is 240 pmol/L and C-peptide is 1200 pmol/L.",
+   "text": "The body releases insulin and C-peptide in equal numbers. In this simple model, the half-life in plasma is 5 minutes for insulin and 30 minutes for C-peptide. Secretion stops suddenly at time zero, when insulin is 240 pmol/L and C-peptide is 1440 pmol/L.",
    "invented": true,
    "table": {
     "caption": "Levels when secretion stops (invented data for practice)",
@@ -73,7 +80,7 @@
      ],
      [
       "C-peptide",
-      "1200",
+      "1440",
       "30"
      ]
     ]
@@ -173,26 +180,26 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "How many times more insulin do the islets release at 15 mM glucose than at 3 mM?",
+   "q": "By how many mV does the healthy beta cell depolarize when glucose goes from 4 to 14 mM?",
    "stimulus": "insulin-glucagon-s1",
    "why": {
-    "correct": "100/6 = 17 times."
+    "correct": "−42 − (−68) = 26 mV. That is enough to open voltage-gated Ca<sup>2+</sup> channels."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
-      100,
-      6
+      -42,
+      -68
      ]
     },
     "prob": false,
-    "askUnit": false,
-    "tol": 0.7,
+    "unit": "mV",
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 94,
-      "why": "That is the difference in percent points. The question asks for a ratio."
+      "value": 110,
+      "why": "Both values are negative. Take the difference: −42 minus −68."
      }
     ]
    }
@@ -205,22 +212,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Dish 4 has little glucose but releases much insulin. What does this show?",
+   "q": "What is wrong in Rosa's beta cells?",
    "stimulus": "insulin-glucagon-s1",
    "options": [
-    "Drug S is broken down in the cell and gives it ATP",
-    "Drug S brings more glucose into the beta cells",
-    "Beta cells can do without Ca<sup>2+</sup> when they are given a drug",
-    "Closing the channel is enough, even with little fuel"
+    "They burn hardly any glucose, so ATP stays low",
+    "They were born without the K<sub>ATP</sub> channel, so K<sup>+</sup> stays in",
+    "Their Ca<sup>2+</sup> channels are open at both levels",
+    "Their channels stay open, although ATP has gone up"
    ],
    "correct": 3,
    "why": {
-    "correct": "Glucose acts by way of ATP, and ATP acts by closing the channel. A drug can join the chain at that point.",
+    "correct": "The link between ATP and the channel is broken. A baby born with such a channel has diabetes from the first months.",
     "options": [
-     "The drug acts on a channel in the membrane. It is no fuel.",
-     "There is hardly any glucose in the fluid to bring in.",
-     "Dish 6 shows how much depends on Ca<sup>2+</sup>, and nothing here shows an exception.",
-     "Right: the drug does the step that ATP does after a meal."
+     "The text says that ATP goes up as usual.",
+     "The current is large at both glucose levels, so the channels are there.",
+     "Then insulin would be high. These cells stay near −66 mV and release little.",
+     "Right: the current hardly changes from 4 to 14 mM, so the cell cannot depolarize."
     ]
    }
   },
@@ -232,22 +239,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Why does high K<sup>+</sup> bring secretion back in dish 5, although drug O holds the channels open?",
+   "q": "What do you expect in Sven before breakfast?",
    "stimulus": "insulin-glucagon-s1",
    "options": [
-    "It depolarizes the cell directly, so Ca<sup>2+</sup> channels open",
-    "It pushes drug O off the channel, so the channel closes",
-    "It is taken up and burned, so that ATP goes up again",
-    "It carries more glucose into the cell on a symporter in the membrane"
+    "Low glucose, since insulin leaves without a meal",
+    "High glucose, since his beta cells hardly release insulin",
+    "Usual glucose, since the release at 14 mM is almost healthy",
+    "High glucose, since his cells take up glucose too slowly"
    ],
    "correct": 0,
    "why": {
-    "correct": "The channel matters only because it sets the voltage. Change the voltage another way and the later steps run.",
+    "correct": "Without the channel, the cell is depolarized all the time. It behaves as if a meal had just been eaten.",
     "options": [
-     "Right: raising K<sup>+</sup> outside moves its equilibrium potential toward zero, and the cell follows.",
-     "Open K<sup>+</sup> channels are exactly what lets high K<sup>+</sup> depolarize the cell.",
-     "An ion is no fuel.",
-     "Glucose enters beta cells by facilitated diffusion."
+     "Right: the release at 4 mM is almost as large as at 14 mM.",
+     "The table shows a high release at both levels.",
+     "Look at 4 mM too. There a healthy cell is nearly silent.",
+     "Nothing here shows this, and high insulin speeds up the uptake by muscle and fat."
     ]
    }
   },
@@ -259,22 +266,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Which step does dish 6 block?",
+   "q": "A drug closes K<sub>ATP</sub> channels at a site that still works in Rosa. What would it do to her beta cells?",
    "stimulus": "insulin-glucagon-s1",
    "options": [
-    "Glucose entering the cell",
-    "Glucose being used to make ATP",
-    "Vesicles fusing with the membrane",
-    "The K<sub>ATP</sub> channel closing"
+    "Raise their ATP, so that they can burn more glucose",
+    "Keep them at rest, since less K<sup>+</sup> can get in",
+    "Depolarize them, so Ca<sup>2+</sup> flows in",
+    "Nothing, since the change in the gene is still there"
    ],
    "correct": 2,
    "why": {
-    "correct": "Follow the chain and ask where Ca<sup>2+</sup> first appears: after the depolarization, just before release.",
+    "correct": "Find the broken step and act after it. Drugs of this kind are used in some people with such a channel.",
     "options": [
-     "Glucose carriers do not need Ca<sup>2+</sup>.",
-     "ATP rises as usual when Ca<sup>2+</sup> is missing outside.",
-     "Right: Ca<sup>2+</sup> that flows in is the trigger for exocytosis, as at a synapse.",
-     "ATP still closes it. The cell depolarizes, but no Ca<sup>2+</sup> can enter."
+     "ATP is not what is missing. The drug acts on the channel.",
+     "K<sup>+</sup> leaves through these channels. Closing them depolarizes the cell.",
+     "Right: the drug does what ATP cannot do in these cells.",
+     "The gene is still changed, but the channel can be closed another way."
     ]
    }
   },
@@ -286,34 +293,34 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the insulin level after 20 minutes, in pmol/L?",
+   "q": "What is the insulin level after 15 minutes, in pmol/L?",
    "stimulus": "insulin-glucagon-s2",
    "why": {
-    "correct": "20 minutes is four half-lives: 240 → 120 → 60 → 30 → 15 pmol/L."
+    "correct": "15 minutes is three half-lives: 240 → 120 → 60 → 30 pmol/L."
    },
    "numeric": {
     "from": {
      "fn": "halfLife",
      "args": [
       240,
-      20,
+      15,
       5
      ]
     },
     "prob": false,
     "unit": "pmol/L",
-    "tol": 0.5,
+    "tol": 0.6,
     "mistakes": [
      {
       "value": 60,
-      "why": "That is two half-lives. In 20 minutes four of them pass."
+      "why": "That is two half-lives. In 15 minutes three of them pass."
      },
      {
       "from": {
        "fn": "halfLife",
        "args": [
         240,
-        20,
+        15,
         30
        ]
       },
@@ -330,17 +337,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the C-peptide level after the same 20 minutes, in pmol/L?",
+   "q": "What is the C-peptide level after the same 15 minutes, in pmol/L?",
    "stimulus": "insulin-glucagon-s2",
    "why": {
-    "correct": "20/30 = 0.67 of a half-life. 1200 × 0.5<sup>0.67</sup> = 756 pmol/L."
+    "correct": "15/30 = 0.5 of a half-life. 1440 × 0.5<sup>0.5</sup> = 1018 pmol/L."
    },
    "numeric": {
     "from": {
      "fn": "halfLife",
      "args": [
-      1200,
-      20,
+      1440,
+      15,
       30
      ]
     },
@@ -349,12 +356,12 @@
     "tol": 12,
     "mistakes": [
      {
-      "value": 800,
-      "why": "The fall is not a straight line. Use 0.5 to the power of 20/30."
+      "value": 1080,
+      "why": "The fall is not a straight line. Use 0.5 to the power of 15/30."
      },
      {
-      "value": 400,
-      "why": "That takes away two thirds. After a whole half-life, half is still there."
+      "value": 720,
+      "why": "That is the level after a whole half-life, 30 minutes."
      }
     ]
    }
@@ -367,12 +374,12 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "The two are released in equal numbers. Why is there five times more C-peptide in the plasma at time zero?",
+   "q": "The two are released in equal numbers. Why is there six times as much C-peptide in the plasma at time zero?",
    "stimulus": "insulin-glucagon-s2",
    "options": [
     "Beta cells release it earlier than insulin",
     "It is cleared more slowly, so it builds up",
-    "Each proinsulin is cut into five C-peptides",
+    "Each proinsulin is cut into six C-peptides",
     "Muscle and fat cells release C-peptide too"
    ],
    "correct": 1,
