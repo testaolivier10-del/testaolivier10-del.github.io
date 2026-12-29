@@ -1,0 +1,72 @@
+{
+ "topic": "ecology-statistics",
+ "hook": "Eight plants on one side of a marsh average 35 cm. Eight on the other side average 29 cm. Is the sheltered side really better, or did you happen to pick taller plants? Shuffle the 16 plants and find out how often luck does that.",
+ "prereq": [
+  {
+   "q": "What does a larger random sample improve?",
+   "options": [
+    "precision",
+    "bias",
+    "the area of the site"
+   ],
+   "correct": 0,
+   "why": "Repeated estimates agree better. Bias stays the same.",
+   "review": "sampling-field-data"
+  },
+  {
+   "q": "What is a hypothesis?",
+   "options": [
+    "an explanation that can be tested",
+    "a result that has been proved",
+    "a set of measurements"
+   ],
+   "correct": 0,
+   "why": "It makes predictions that could fail.",
+   "review": "experiments-ecology"
+  }
+ ],
+ "figure": {
+  "figure": "sd-and-se",
+  "caption": "Every dot is a plant. The long bar is the SD, the short bar the SE."
+ },
+ "chain": [
+  {
+   "cause": "Individuals differ, so samples differ",
+   "effect": "an average from a sample is not exactly the true average"
+  },
+  {
+   "cause": "Assume that there is no real difference",
+   "effect": "you can work out what chance alone would give"
+  },
+  {
+   "cause": "Compare your result with that",
+   "effect": "a result far out in the tails has a small <i>P</i> value"
+  },
+  {
+   "cause": "Report the size and the range as well",
+   "effect": "readers see whether the effect matters"
+  }
+ ],
+ "ideas": [
+  "SD = spread of individuals. SE = SD / √<i>n</i> = uncertainty of the average.",
+  "An average ± about 2 SE is close to a 95% confidence interval.",
+  "<i>P</i> is about the data, assuming no effect. It is not the chance that there is no effect.",
+  "Two averages: <i>t</i> test. Counts: chi-square. Two measured quantities: regression.",
+  "Significant does not mean large, important or caused by."
+ ],
+ "misconception": {
+  "wrong": "<i>P</i> = 0.03 means a 3% chance that the null hypothesis is true.",
+  "right": "It means that, if the null hypothesis were true, data at least this extreme would turn up about 3% of the time."
+ },
+ "check": [
+  "eco-ecology-statistics-1",
+  "eco-ecology-statistics-2",
+  "eco-ecology-statistics-3",
+  "eco-ecology-statistics-4",
+  "eco-ecology-statistics-6",
+  "eco-ecology-statistics-7",
+  "eco-ecology-statistics-8",
+  "eco-ecology-statistics-14"
+ ],
+ "summary": "Living things vary, so ecologists report an average with its spread or its uncertainty. A statistical test asks how surprising the data would be if nothing were going on. A small <i>P</i> value counts against that idea. The size of the effect and its confidence interval say how much it matters."
+}

@@ -2047,6 +2047,88 @@
    ]
   },
   {
+   "id": "standard-deviation",
+   "term": "standard deviation",
+   "aliases": [
+    "standard deviations"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": []
+  },
+  {
+   "id": "standard-error",
+   "term": "standard error",
+   "aliases": [
+    "standard errors"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "standard-deviation"
+   ]
+  },
+  {
+   "id": "confidence-interval",
+   "term": "confidence interval",
+   "aliases": [
+    "confidence intervals"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "standard-error"
+   ]
+  },
+  {
+   "id": "null-hypothesis",
+   "term": "null hypothesis",
+   "aliases": [],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "p-value",
+   "term": "P value",
+   "aliases": [
+    "P values"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "statistical-significance",
+   "term": "statistically significant",
+   "aliases": [
+    "statistical significance"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "p-value"
+   ]
+  },
+  {
+   "id": "correlation-eco",
+   "term": "correlation",
+   "aliases": [
+    "correlated"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": []
+  },
+  {
+   "id": "regression-line",
+   "term": "regression line",
+   "aliases": [
+    "regression"
+   ],
+   "taughtIn": "ecology-statistics",
+   "dependsOn": [
+    "correlation-eco"
+   ]
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [
@@ -2133,6 +2215,84 @@
    "taughtIn": "logistic-growth",
    "dependsOn": [
     "logistic-growth"
+   ]
+  },
+  {
+   "id": "density-dependence",
+   "term": "density dependence",
+   "aliases": [
+    "density-dependent",
+    "density dependent"
+   ],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "carrying-capacity"
+   ]
+  },
+  {
+   "id": "density-independence",
+   "term": "density independence",
+   "aliases": [
+    "density-independent",
+    "density independent"
+   ],
+   "taughtIn": "density-dependence",
+   "dependsOn": []
+  },
+  {
+   "id": "intraspecific-competition",
+   "term": "intraspecific competition",
+   "aliases": [],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "density-dependence"
+   ]
+  },
+  {
+   "id": "scramble-competition",
+   "term": "scramble competition",
+   "aliases": [],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "intraspecific-competition"
+   ]
+  },
+  {
+   "id": "contest-competition",
+   "term": "contest competition",
+   "aliases": [],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "intraspecific-competition"
+   ]
+  },
+  {
+   "id": "constant-final-yield",
+   "term": "constant final yield",
+   "aliases": [],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "intraspecific-competition"
+   ]
+  },
+  {
+   "id": "self-thinning",
+   "term": "self-thinning",
+   "aliases": [
+    "self thinning"
+   ],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "intraspecific-competition"
+   ]
+  },
+  {
+   "id": "population-regulation",
+   "term": "population regulation",
+   "aliases": [],
+   "taughtIn": "density-dependence",
+   "dependsOn": [
+    "density-dependence"
    ]
   }
  ],

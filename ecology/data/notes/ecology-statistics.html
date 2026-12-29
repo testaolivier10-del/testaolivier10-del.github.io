@@ -1,0 +1,62 @@
+<p>You measure eight sea lavender plants on the sheltered side of a salt marsh and eight on the exposed side. The averages are 35 cm and 29 cm (invented data). Plants differ anyway. So is the 6 cm a real difference between the two sides, or the luck of which plants you picked? Statistics is how ecologists answer that.</p>
+
+<h2>Describe the spread</h2>
+<p>The <b>standard deviation</b> (<i>s</i>, or SD) tells you how far single values typically lie from the average, $\bar{x}$.</p>
+<p>$$s = \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}$$</p>
+<p>In words: take each value's distance from the average, square it, add, divide by one less than the number of values, take the root.</p>
+<p>The <b>standard error</b> (SE) is about the average itself. If you went back and picked eight other plants, the average would shift a little. The SE says how much, typically:</p>
+<p>$$SE = \frac{s}{\sqrt{n}}$$</p>
+<figure id="fig-sd" data-fig="sd-and-se"><figcaption>The SD describes the plants. The SE describes how well you know their average.</figcaption></figure>
+<p>A larger sample shrinks the SE and leaves the SD about the same. When you see error bars, look for the label. Bars of one SE are short and can make groups look more different than they are.</p>
+<div class="worked">
+<p><b>Worked problem: SD, SE and a range.</b> Four nests hold 3, 5, 6 and 6 chicks. Find the average, SD and SE.</p>
+<p><b>1. Average:</b> $\frac{20}{4} = 5$.</p>
+<p><b>2. Squared distances:</b> 4, 0, 1 and 1. They add to 6.</p>
+<p><b>3. SD:</b> $\sqrt{\frac{6}{3}} = 1.41$ chicks.</p>
+<p><b>4. SE:</b> $\frac{1.41}{\sqrt{4}} = 0.71$ chicks.</p>
+<p>The average is 5.0 ± 0.7 (SE). A <b>95% confidence interval</b> reaches about 2 SE to each side when the sample is not tiny. For 4 nests the multiplier is larger, 3.18, which gives 5.0 ± 2.2. Few nests, little certainty.</p>
+</div>
+
+<h2>Could chance do this?</h2>
+<p>A test begins with a <b>null hypothesis</b>: nothing is going on, and the two sides of the marsh do not differ. Then ask what chance alone would produce. You can do it with cards. Write the 16 heights on cards, shuffle, deal two piles of eight, and take the difference of their averages. There are 12,870 ways to deal them.</p>
+<figure id="fig-shuffle" data-fig="shuffled-differences"><figcaption>All possible deals. A difference as large as the real one is rare.</figcaption></figure>
+<p>Only 1.4% of the deals give a difference of 6 cm or more in either direction. That share is the <b>P value</b>, here 0.014. It is the chance of a result at least this extreme <i>if the null hypothesis is true</i>.</p>
+<p>By custom, a result with <i>P</i> below 0.05 is called <b>statistically significant</b>, and you reject the null hypothesis. If <i>P</i> is larger, you fail to reject it. You never accept it, because a small study can miss a real effect.</p>
+<ul>
+<li>A false alarm is a Type I error: you reject a null hypothesis that is true.</li>
+<li>A miss is a Type II error: there is an effect, and you do not detect it. Larger samples make misses rarer.</li>
+</ul>
+
+<h2>Which test?</h2>
+<table class="compare">
+<thead><tr><th>What you have</th><th>Common test</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Averages of two groups</th><td><i>t</i> test</td><td>Tadpole length in sun and shade</td></tr>
+<tr><th>Averages of three or more groups</th><td>Analysis of variance (ANOVA)</td><td>Growth at three salt levels</td></tr>
+<tr><th>Counts in categories</th><td>Chi-square test</td><td>Nests in three habitats</td></tr>
+<tr><th>Two measured quantities</th><td>Correlation or regression</td><td>Lake area and number of fish species</td></tr>
+</tbody>
+</table>
+<p>A <i>t</i> value is a difference counted in standard errors: $t = \frac{\bar{x}_1 - \bar{x}_2}{SE}$, where $SE = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$. Some classes pool the two SDs first. With equal sample sizes, <i>t</i> comes out the same. A <i>t</i> beyond about 2 is unusual under the null hypothesis; the exact cutoff depends on the sample size.</p>
+<div class="worked">
+<p><b>Worked problem: counts in habitats.</b> A park is 60% forest and 40% grass. Of 50 deer tracks, 21 are in forest and 29 on grass. Do deer use the habitats in proportion to area?</p>
+<p><b>1. Expected counts:</b> $0.60 \times 50 = 30$ in forest and $0.40 \times 50 = 20$ on grass.</p>
+<p><b>2. Chi-square:</b> $\chi^2 = \sum \frac{(O - E)^2}{E} = \frac{(21-30)^2}{30} + \frac{(29-20)^2}{20} = 2.70 + 4.05 = 6.75$.</p>
+<p><b>3. Compare:</b> two categories give $2 - 1 = 1$ degree of freedom, and the 0.05 cutoff is 3.84. Since 6.75 is larger, reject the null hypothesis.</p>
+<p><b>4. Say it in words:</b> the tracks are not spread according to area. Grass has more than expected. Take care: if one deer made ten tracks, those ten are not independent.</p>
+</div>
+
+<h2>Lines through points</h2>
+<p>Two quantities that change together show a <b>correlation</b>. Its strength, <i>r</i>, runs from −1 to 1. A <b>regression line</b> goes further and gives a slope: "0.9 fewer species for each extra degree." The value <i>r</i>² is the share of the variation that the line accounts for. If <i>r</i>² = 0.64, the line accounts for 64%, and 36% comes from other things.</p>
+<p>Two warnings. Correlation alone does not show the cause: a third factor may drive both. And a line is safe only inside the range of the data. Do not extend it to temperatures nobody measured.</p>
+
+<h2>Significant is not the same as important</h2>
+<p>With 10,000 plants, a difference of 0.2 cm can be statistically significant. No plant or insect may care. With 6 plants, a difference of 10 cm may not reach significance. So report three things: the size of the effect, its confidence interval, and the <i>P</i> value. The first two tell a reader whether it matters.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing SD and SE.</b> Ask: spread of individuals, or uncertainty of the average?</li>
+<li><b>Reading <i>P</i> as the chance that the null hypothesis is true.</b></li>
+<li><b>Using percents in chi-square.</b> Use counts.</li>
+<li><b>Trying many tests and reporting the one that worked.</b> One in 20 tests of nothing gives <i>P</i> below 0.05.</li>
+</ul>

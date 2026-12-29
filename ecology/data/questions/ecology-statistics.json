@@ -1,0 +1,793 @@
+{
+ "stimuli": {
+  "ecology-statistics-s1": {
+   "kind": "quantitative",
+   "title": "Dune grass on a sheltered slope",
+   "text": "A student measures the height of 5 stems of dune grass: 42, 48, 45, 51 and 49 cm.",
+   "invented": true,
+   "table": {
+    "caption": "Heights of five stems (invented data for practice)",
+    "cols": [
+     "Stem",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "Height (cm)",
+      "42",
+      "48",
+      "45",
+      "51",
+      "49"
+     ]
+    ]
+   }
+  },
+  "ecology-statistics-s2": {
+   "kind": "quantitative",
+   "title": "Tadpoles in shade and sun",
+   "text": "Tadpoles were raised in 16 shaded and 16 sunny ponds, one per pond, and measured at six weeks. For this comparison (30 degrees of freedom) the cutoff for <i>t</i> at the 0.05 level is 2.04.",
+   "invented": true,
+   "table": {
+    "caption": "Tadpole length (invented data for practice)",
+    "cols": [
+     "Ponds",
+     "Number of ponds",
+     "Average length (mm)",
+     "Standard deviation (mm)"
+    ],
+    "rows": [
+     [
+      "Sunny",
+      "16",
+      "28.0",
+      "4.0"
+     ],
+     [
+      "Shaded",
+      "16",
+      "24.0",
+      "3.0"
+     ]
+    ]
+   }
+  },
+  "ecology-statistics-s3": {
+   "kind": "quantitative",
+   "title": "Where larks nest",
+   "text": "A valley is 50% pasture, 30% heath and 20% marsh. Searchers find 100 lark nests. The null hypothesis is that nests are spread according to area. With 2 degrees of freedom, the chi-square cutoff at the 0.05 level is 5.99.",
+   "invented": true,
+   "table": {
+    "caption": "Lark nests in three habitats (invented data for practice)",
+    "cols": [
+     "Habitat",
+     "Share of the area",
+     "Nests found"
+    ],
+    "rows": [
+     [
+      "Pasture",
+      "50%",
+      "40"
+     ],
+     [
+      "Heath",
+      "30%",
+      "45"
+     ],
+     [
+      "Marsh",
+      "20%",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ecology-statistics-1",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the standard deviation of a set of measurements describe?",
+   "options": [
+    "How far the average is from the true value",
+    "How far single values lie from their average",
+    "How many values were measured",
+    "How likely it is that the result is due to luck"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Spread among individuals is real biology. It does not go away with a larger sample.",
+    "options": [
+     "That is a question about the average. The standard error speaks to it.",
+     "Right: it is a measure of spread among the individuals.",
+     "That is the sample size, <i>n</i>.",
+     "No measure of spread gives that."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-2",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average height, in cm?",
+   "stimulus": "ecology-statistics-s1",
+   "why": {
+    "correct": "$\\frac{42 + 48 + 45 + 51 + 49}{5} = \\frac{235}{5} = 47$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       42,
+       48,
+       45,
+       51,
+       49
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "48 is the middle value, the median. Add the values and divide by 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-3",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation, in cm? Divide by <i>n</i> − 1.",
+   "stimulus": "ecology-statistics-s1",
+   "why": {
+    "correct": "The differences from 47 are −5, 1, −2, 4 and 2. Their squares add to 50. $s = \\sqrt{\\frac{50}{4}} = 3.5$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sd",
+     "args": [
+      [
+       42,
+       48,
+       45,
+       51,
+       49
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "variance",
+       "args": [
+        [
+         42,
+         48,
+         45,
+         51,
+         49
+        ]
+       ]
+      },
+      "why": "That is the variance, 50/4. Take its square root to get back to centimeters."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        10
+       ]
+      },
+      "why": "You divided by 5. For a sample, divide by $n - 1 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-4",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard error of the average, in cm?",
+   "stimulus": "ecology-statistics-s1",
+   "why": {
+    "correct": "$SE = \\frac{s}{\\sqrt{n}} = \\frac{3.54}{2.24} = 1.6$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sd",
+       "args": [
+        [
+         42,
+         48,
+         45,
+         51,
+         49
+        ]
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sd",
+         "args": [
+          [
+           42,
+           48,
+           45,
+           51,
+           49
+          ]
+         ]
+        },
+        5
+       ]
+      },
+      "why": "You divided by <i>n</i>. Divide by the square root of <i>n</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-5",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student goes back and measures 100 more stems. What most likely happens?",
+   "stimulus": "ecology-statistics-s1",
+   "options": [
+    "The standard deviation and the standard error both shrink a lot",
+    "The standard deviation shrinks, and the standard error stays",
+    "Both the standard deviation and the standard error grow",
+    "The standard error shrinks, and the standard deviation stays"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "SD describes the plants. SE describes how well you know their average.",
+    "options": [
+     "The grass is as variable as before. A larger sample does not make the stems more alike.",
+     "It is the other way round.",
+     "More data make the average steadier.",
+     "Right: the spread of stems is a fact about the slope, while the average becomes better known."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-6",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard error of the difference between the two averages, in mm?",
+   "stimulus": "ecology-statistics-s2",
+   "why": {
+    "correct": "$\\sqrt{\\frac{4.0^2}{16} + \\frac{3.0^2}{16}} = \\sqrt{1.00 + 0.5625} = 1.25$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          16,
+          16
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          9,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        0.75
+       ]
+      },
+      "why": "You added the two standard errors. Add their squares, then take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-7",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>t</i>, using 1.25 mm as the standard error of the difference. Then give <i>t</i>.",
+   "stimulus": "ecology-statistics-s2",
+   "why": {
+    "correct": "$t = \\frac{28.0 - 24.0}{1.25} = 3.2$. The averages lie 3.2 standard errors apart."
+   },
+   "setup": {
+    "answer": "(28.0 - 24.0) / 1.25",
+    "mistakes": [
+     {
+      "expr": "(28.0 + 24.0) / 1.25",
+      "why": "You added the averages. The test uses the difference between them, 4.0 mm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4,
+       1.25
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-8",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the test say?",
+   "stimulus": "ecology-statistics-s2",
+   "options": [
+    "A gap this large would be rare if light had no effect",
+    "Tadpoles in the two kinds of pond grow to the same length",
+    "The chance that light has no effect is exactly 0.05",
+    "Each sunny tadpole is longer than each shaded one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Beyond the cutoff: reject the null hypothesis of no difference.",
+    "options": [
+     "Right: 3.2 is beyond the cutoff of 2.04, so <i>P</i> is below 0.05.",
+     "The test gives evidence against that.",
+     "A test starts by assuming no effect. It cannot give the chance that the assumption is true.",
+     "With these standard deviations the two groups overlap a good deal."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-9",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the upper end of the 95% confidence interval for the difference in length, in mm. Use 2.04 standard errors.",
+   "stimulus": "ecology-statistics-s2",
+   "why": {
+    "correct": "$4.0 + 2.04 \\times 1.25 = 4.0 + 2.55 = 6.55$ mm. The lower end is 1.45 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "mul",
+       "args": [
+        2.04,
+        1.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4,
+        {
+         "fn": "mul",
+         "args": [
+          2.04,
+          1.25
+         ]
+        }
+       ]
+      },
+      "why": "That is the lower end."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        4,
+        1.25
+       ]
+      },
+      "why": "You added one standard error. The 95% range needs 2.04 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-10",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nests would the null hypothesis expect on the heath?",
+   "stimulus": "ecology-statistics-s3",
+   "why": {
+    "correct": "30% of 100 nests is 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "That gives each habitat the same number. They differ in area, so use 30%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-11",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is chi-square for these data?",
+   "stimulus": "ecology-statistics-s3",
+   "why": {
+    "correct": "$\\frac{(40-50)^2}{50} + \\frac{(45-30)^2}{30} + \\frac{(15-20)^2}{20} = 2.0 + 7.5 + 1.25 = 10.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       40,
+       45,
+       15
+      ],
+      [
+       50,
+       30,
+       20
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiTerm",
+       "args": [
+        45,
+        30
+       ]
+      },
+      "why": "That is the heath alone. Add all three habitats."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         40,
+         45,
+         15
+        ],
+        [
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "You expected equal numbers. The expected counts follow the areas: 50, 30 and 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-12",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion?",
+   "stimulus": "ecology-statistics-s3",
+   "options": [
+    "Larks avoid the heath, because it has a smaller area than the pasture",
+    "Nests follow area, because pasture has nearly as many as heath",
+    "Nests do not simply follow area, and heath has more than expected",
+    "Heath makes larks lay more eggs, because it has 45 nests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The test says that the pattern is not chance. The table says where the difference lies.",
+    "options": [
+     "Heath had more nests than its area predicts.",
+     "Pasture has 10 fewer than expected. Chi-square is above the cutoff.",
+     "Right: 10.75 is above 5.99, and heath adds most to it, with 45 found and 30 expected.",
+     "The data count nests. They do not count eggs, and they do not show why larks choose heath."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-13",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test gives <i>P</i> = 0.03. Which statement is right?",
+   "options": [
+    "There is a 3% chance that the null hypothesis is true",
+    "If there were no effect, data this extreme would come up about 3% of the time",
+    "There is a 97% chance that the study would give the same result if somebody repeated it",
+    "The effect is large, because 0.03 is a small number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read it as \"how surprising are these data if nothing is going on?\"",
+    "options": [
+     "The test assumes the null hypothesis. It cannot say how likely that assumption is.",
+     "Right: that is what a <i>P</i> value is.",
+     "Repeats depend on the true effect and on sample size. <i>P</i> does not give this.",
+     "A tiny effect can have a small <i>P</i> when the sample is huge."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-14",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study of 12 meadows finds no statistically significant effect of mowing on bees (<i>P</i> = 0.21). What follows? Select all that apply.",
+   "options": [
+    "Mowing has been shown to have no effect on bees",
+    "The mowed meadows had the same number of bees as the others",
+    "There is a 21% chance that mowing has an effect",
+    "The data do not rule out chance as the explanation"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "No evidence of an effect is not evidence of no effect. Look at the confidence interval to see which effects are still possible.",
+    "options": [
+     "Not right: a small study can miss a real effect.",
+     "Not right: the averages may have differed by quite a bit.",
+     "Not right: <i>P</i> says how unusual the data would be without an effect.",
+     "Right: a difference this large would come up in about 1 of 5 studies without any effect."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-15",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For streams between 8 and 20 °C, the regression line for the number of mayfly species <i>S</i> is <i>S</i> = 24 − 0.90<i>T</i>, with <i>T</i> in °C. How many species does it predict at 15 °C?",
+   "why": {
+    "correct": "$24 - 0.90 \\times 15 = 24 - 13.5 = 10.5$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          24,
+          0.9
+         ]
+        },
+        15
+       ]
+      },
+      "why": "Multiply 0.90 by the temperature first, then subtract from 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-16",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Warmer streams in that study have fewer mayfly species. Warm streams also have fewer shade trees and more mud. What does the correlation show?",
+   "options": [
+    "Species number and temperature change together",
+    "High temperature kills mayflies in streams",
+    "Planting trees would lower the number of species",
+    "A stream at 30 °C would have no mayfly species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Correlation shows a pattern. An experiment, or streams that differ in heat alone, would test the cause.",
+    "options": [
+     "Right: the cause could be heat, mud, lack of shade or a mix.",
+     "That may be so, but mud and shade changed along with temperature.",
+     "The data point the other way, if anywhere: shaded streams had more species.",
+     "The line rests on streams from 8 to 20 °C. It says nothing sure about 30 °C."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecology-statistics-17",
+   "unit": "ecology-science",
+   "topic": "ecology-statistics",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each question to a test. Complete the statements.",
+   "why": {
+    "correct": "Ask what you measured: averages of groups, counts in categories, or pairs of numbers."
+   },
+   "specific": {
+    "frame": "Do plots with and without fences differ in average plant mass? Use ___. Are snakes seen on rock, sand and grass in proportion to area? Use ___. Does lake size predict the number of fish species? Use ___.",
+    "slots": {
+     "a": {
+      "label": "Two averages",
+      "options": [
+       "a <i>t</i> test",
+       "a chi-square test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chi-square compares counts in categories. Mass is a measurement."
+      }
+     },
+     "b": {
+      "label": "Counts in categories",
+      "options": [
+       "a chi-square test",
+       "a regression"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rock, sand and grass are categories. They are not a scale of numbers."
+      }
+     },
+     "c": {
+      "label": "Two measured quantities",
+      "options": [
+       "a regression",
+       "a <i>t</i> test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A <i>t</i> test compares two groups. Lake size takes many values."
+      }
+     }
+    },
+    "model": "Average mass in two groups: a t test. Counts on three surfaces: a chi-square test. Lake size and species: a regression."
+   }
+  }
+ ]
+}
