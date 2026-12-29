@@ -165,17 +165,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "Of 2,000 women whose partners use male condoms in the typical way, how many become pregnant in the first year?",
+   "q": "Among 2,000 women whose partners use male condoms, how many pregnancies in the first year come from mistakes in use? Compare typical use with perfect use.",
    "stimulus": "fertilization-contraception-s1",
    "why": {
-    "correct": "2,000 × 0.13 = 260."
+    "correct": "The gap is 13% − 2% = 11%. 2,000 × 0.11 = 220."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       2000,
-      0.13
+      0.11
      ]
     },
     "prob": false,
@@ -183,12 +183,12 @@
     "tol": 1,
     "mistakes": [
      {
-      "value": 40,
-      "why": "That is for perfect use, 2%."
+      "value": 260,
+      "why": "That is every pregnancy with typical use. Some would happen with perfect use too."
      },
      {
-      "value": 140,
-      "why": "That is the pill, 7%."
+      "value": 40,
+      "why": "These would happen even with perfect use."
      }
     ]
    }
@@ -201,21 +201,21 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "Suppose the 7% for typical use of the pill stayed the same each year. Write the setup for the chance, in percent, of at least one pregnancy in 3 years. Then give the number.",
+   "q": "A woman gets injections for 2 years and then takes the pill for 3 years. Suppose that the typical-use figures (4% and 7%) hold in every year. Write the setup for the chance, in percent, of at least one pregnancy in the 5 years. Then give the number.",
    "stimulus": "fertilization-contraception-s1",
    "why": {
-    "correct": "The chance of none in 3 years is 0.93 × 0.93 × 0.93 = 0.804. The chance of at least one is 1 − 0.804 = 0.196, about 20%."
+    "correct": "The chance of none is 0.96 × 0.96 with injections and 0.93 × 0.93 × 0.93 with the pill. Together: 0.922 × 0.804 = 0.741. The chance of at least one is 1 − 0.741 = 0.259, about 26%."
    },
    "setup": {
-    "answer": "(1 - 0.93^3) * 100",
+    "answer": "(1 - 0.96^2 * 0.93^3) * 100",
     "mistakes": [
      {
-      "expr": "0.07 * 3 * 100",
+      "expr": "(0.04 * 2 + 0.07 * 3) * 100",
       "why": "Adding counts some women twice. Multiply the chances of no pregnancy, then subtract from 1."
      },
      {
-      "expr": "0.93^3 * 100",
-      "why": "That is the chance of no pregnancy in 3 years."
+      "expr": "0.96^2 * 0.93^3 * 100",
+      "why": "That is the chance of no pregnancy in 5 years."
      }
     ],
     "then": {
@@ -228,10 +228,22 @@
         "args": [
          1,
          {
-          "fn": "pow",
+          "fn": "mul",
           "args": [
-           0.93,
-           3
+           {
+            "fn": "pow",
+            "args": [
+             0.96,
+             2
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             0.93,
+             3
+            ]
+           }
           ]
          }
         ]

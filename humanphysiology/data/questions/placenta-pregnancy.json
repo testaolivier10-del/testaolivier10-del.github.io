@@ -3,7 +3,7 @@
   "placenta-pregnancy-s1": {
    "kind": "quantitative",
    "title": "A new hormone in the blood",
-   "text": "An invented patient is trying to become pregnant. hCG in her blood is measured every second day. The urine test she uses at home turns positive when hCG is above 25 IU/L.",
+   "text": "An invented patient is trying to become pregnant. hCG in her blood is measured every third day. The urine test she uses at home turns positive when hCG is above 25 IU/L.",
    "invented": true,
    "table": {
     "caption": "Early hCG (invented data for practice)",
@@ -13,24 +13,24 @@
     ],
     "rows": [
      [
-      "8",
-      "under 5"
+      "6",
+      "under 1"
      ],
      [
-      "10",
-      "10"
+      "9",
+      "5"
      ],
      [
       "12",
       "20"
      ],
      [
-      "14",
-      "40"
+      "15",
+      "80"
      ],
      [
-      "16",
-      "80"
+      "18",
+      "320"
      ]
     ]
    }
@@ -38,14 +38,14 @@
   "placenta-pregnancy-s2": {
    "kind": "quantitative",
    "title": "Blood volume",
-   "text": "An invented woman was measured before pregnancy and again at 32 weeks.",
+   "text": "An invented woman was measured before pregnancy and again at 33 weeks.",
    "invented": true,
    "table": {
     "caption": "Blood and circulation (invented data for practice)",
     "cols": [
      "",
      "Before pregnancy",
-     "At 32 weeks"
+     "At 33 weeks"
     ],
     "rows": [
      [
@@ -81,13 +81,13 @@
     "cols": [
      "",
      "Before pregnancy",
-     "At 32 weeks"
+     "At 33 weeks"
     ],
     "rows": [
      [
       "Tidal volume (mL)",
-      "500",
-      "700"
+      "480",
+      "680"
      ],
      [
       "Breaths per minute",
@@ -96,13 +96,13 @@
      ],
      [
       "Arterial P<sub>CO2</sub> (mmHg)",
-      "40",
-      "30"
+      "41",
+      "32"
      ],
      [
       "Bicarbonate (mM)",
-      "24",
-      "20"
+      "25",
+      "21"
      ]
     ]
    }
@@ -185,7 +185,7 @@
    "q": "What is the doubling time of hCG here, in days?",
    "stimulus": "placenta-pregnancy-s1",
    "why": {
-    "correct": "From 10 to 80 is three doublings in 6 days: 2 days each."
+    "correct": "From 5 to 320 is six doublings in 9 days: 1.5 days each."
    },
    "numeric": {
     "from": {
@@ -194,15 +194,15 @@
       {
        "fn": "sub",
        "args": [
-        16,
-        10
+        18,
+        9
        ]
       },
       {
        "fn": "generations",
        "args": [
-        10,
-        80
+        5,
+        320
        ]
       }
      ]
@@ -213,18 +213,18 @@
     "tol": 0.05,
     "mistakes": [
      {
-      "value": 6,
-      "why": "That is the time for all three doublings."
+      "value": 3,
+      "why": "hCG rises fourfold in 3 days. That is two doublings."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        6,
-        8
+        9,
+        64
        ]
       },
-      "why": "The rise is 8 times, but that is 3 doublings, not 8."
+      "why": "The rise is 64 times, but that is 6 doublings, not 64."
      }
     ]
    }
@@ -240,35 +240,28 @@
    "q": "If it goes on in this way, what is hCG on day 24, in IU/L?",
    "stimulus": "placenta-pregnancy-s1",
    "why": {
-    "correct": "From day 10 to day 24 there are 14 days, or 7 doublings: 10 × 2<sup>7</sup> = 1,280 IU/L."
+    "correct": "Day 24 comes 6 days after day 18, which is 4 more doublings: 320 × 2<sup>4</sup> = 5,120 IU/L."
    },
    "numeric": {
     "from": {
      "fn": "grow",
      "args": [
-      10,
-      14,
-      2
+      320,
+      6,
+      1.5
      ]
     },
     "prob": false,
     "unit": "IU/L",
-    "tol": 15,
+    "tol": 50,
     "mistakes": [
      {
-      "from": {
-       "fn": "grow",
-       "args": [
-        10,
-        24,
-        2
-       ]
-      },
-      "why": "Count the days from the first value, day 10, and not from ovulation."
+      "value": 1280,
+      "why": "That is two doublings. In 6 days there are four."
      },
      {
-      "value": 560,
-      "why": "Doubling is not a steady addition. Multiply by 2 seven times."
+      "value": 800,
+      "why": "That adds 80 a day. hCG does not rise by a steady amount. It is multiplied."
      }
     ]
    }
@@ -281,22 +274,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "She tests at home on day 11, and the result is negative. What is the right conclusion?",
+   "q": "On day 12 her home test is negative, although the laboratory finds 20 IU/L. How do the two results fit together?",
    "stimulus": "placenta-pregnancy-s1",
    "options": [
-    "She is not pregnant, since the test detects hCG",
-    "It is too early to tell with this test",
-    "She is pregnant, but the corpus luteum has failed",
-    "She has not ovulated in this cycle"
+    "They do not fit, so the laboratory has made a mistake",
+    "They fit: 20 IU/L is below what the home test can show",
+    "The home test is right, so she is not pregnant",
+    "The corpus luteum has failed between the two tests"
    ],
    "correct": 1,
    "why": {
     "correct": "A test has a limit of detection. A value below it is not zero.",
     "options": [
-     "hCG is there, but below 25 IU/L.",
-     "Right: hCG passes 25 IU/L between days 12 and 14 here.",
-     "Nothing shows this. hCG rises as expected.",
-     "hCG comes from an embryo, so she did ovulate."
+     "Two tests with different limits can give different answers.",
+     "Right: hCG passes 25 IU/L soon after, and then the home test turns positive.",
+     "hCG in her blood comes from an embryo.",
+     "hCG goes on rising, so there is no sign of that."
     ]
    }
   },
@@ -335,7 +328,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "At 32 weeks, what share of her whole blood is red cells (the hematocrit), in percent?",
+   "q": "At 33 weeks, what share of her whole blood is red cells (the hematocrit), in percent?",
    "stimulus": "placenta-pregnancy-s2",
    "why": {
     "correct": "1,850/(3,700 + 1,850) = 33.3%. Before it was 1,500/4,000 = 37.5%."
@@ -403,7 +396,7 @@
    "q": "By what percentage has her total peripheral resistance fallen? Take central venous pressure as 0.",
    "stimulus": "placenta-pregnancy-s2",
    "why": {
-    "correct": "Before: 86/4.8 = 17.9. At 32 weeks: 83/6.7 = 12.4. The fall is 1 − 12.4/17.9 = 31%."
+    "correct": "Before: 86/4.8 = 17.9. At 33 weeks: 83/6.7 = 12.4. The fall is 1 − 12.4/17.9 = 31%."
    },
    "numeric": {
     "from": {
@@ -505,7 +498,7 @@
    "q": "By what factor does alveolar ventilation rise?",
    "stimulus": "placenta-pregnancy-s3",
    "why": {
-    "correct": "Before: (500 − 150) × 14 = 4,900 mL/min. Now: (700 − 150) × 15 = 8,250 mL/min. The factor is 1.7."
+    "correct": "Before: (480 − 150) × 14 = 4,620 mL/min. Now: (680 − 150) × 15 = 7,950 mL/min. The factor is 1.7."
    },
    "numeric": {
     "from": {
@@ -514,7 +507,7 @@
       {
        "fn": "alveolarVent",
        "args": [
-        700,
+        680,
         150,
         15
        ]
@@ -522,7 +515,7 @@
       {
        "fn": "alveolarVent",
        "args": [
-        500,
+        480,
         150,
         14
        ]
@@ -534,8 +527,14 @@
     "tol": 0.03,
     "mistakes": [
      {
-      "value": 1.5,
-      "why": "That is minute ventilation, 10,500/7,000. Take the dead space off each breath first."
+      "from": {
+       "fn": "div",
+       "args": [
+        10200,
+        6720
+       ]
+      },
+      "why": "That is minute ventilation, 10,200/6,720. Take the dead space off each breath first."
      }
     ]
    }
@@ -548,17 +547,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is her arterial pH at 32 weeks? Use a p<i>K</i> of 6.1 and 0.03 mM of dissolved CO<sub>2</sub> per mmHg.",
+   "q": "What is her arterial pH at 33 weeks? Use a p<i>K</i> of 6.1 and 0.03 mM of dissolved CO<sub>2</sub> per mmHg.",
    "stimulus": "placenta-pregnancy-s3",
    "why": {
-    "correct": "pH = 6.1 + log(20/(0.03 × 30)) = 6.1 + log 22.2 = 7.45."
+    "correct": "pH = 6.1 + log(21/(0.03 × 32)) = 6.1 + log 21.9 = 7.44."
    },
    "numeric": {
     "from": {
      "fn": "bicarbonatePh",
      "args": [
-      20,
-      30
+      21,
+      32
      ]
     },
     "prob": false,
@@ -569,11 +568,11 @@
       "from": {
        "fn": "bicarbonatePh",
        "args": [
-        24,
-        30
+        25,
+        32
        ]
       },
-      "why": "That uses the bicarbonate from before pregnancy. The kidneys have lowered it to 20."
+      "why": "That uses the bicarbonate from before pregnancy. The kidneys have lowered it to 21."
      }
     ]
    }

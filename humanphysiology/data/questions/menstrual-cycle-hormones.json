@@ -74,46 +74,46 @@
   },
   "menstrual-cycle-hormones-s3": {
    "kind": "quantitative",
-   "title": "One hormone, two effects",
-   "text": "In an invented study, monkeys without ovaries received estradiol through a pump. LH was followed for five days.",
+   "title": "The same push on four days",
+   "text": "Invented volunteers with natural cycles got the same small dose of GnRH on different days of the cycle. The rise of LH over the next half hour shows how sensitive the pituitary is. The numbers follow the known biology in outline.",
    "invented": true,
    "table": {
-    "caption": "Estradiol and LH (invented data for practice)",
+    "caption": "Answer of the pituitary to one dose of GnRH (invented data for practice)",
     "cols": [
-     "Group",
-     "Estradiol level",
-     "Time at that level",
-     "Progesterone also given",
-     "LH"
+     "Cycle day",
+     "Estradiol (pmol/L)",
+     "Estradiol has been at this level for",
+     "Progesterone (nmol/L)",
+     "Rise of LH (IU/L)"
     ],
     "rows": [
      [
-      "1",
-      "low",
-      "5 days",
-      "no",
-      "falls and stays low"
-     ],
-     [
-      "2",
-      "high",
-      "12 hours",
-      "no",
-      "falls"
-     ],
-     [
       "3",
-      "high",
-      "48 hours",
-      "no",
-      "falls, then surges"
+      "130",
+      "several days",
+      "0.4",
+      "4"
      ],
      [
-      "4",
-      "high",
-      "48 hours",
-      "yes",
-      "falls and stays low"
+      "11",
+      "760",
+      "10 hours",
+      "0.4",
+      "7"
+     ],
+     [
+      "13",
+      "900",
+      "2 days",
+      "0.8",
+      "46"
+     ],
+     [
+      "21",
+      "760",
+      "5 days",
+      "42",
+      "12"
      ]
     ]
    }
@@ -138,7 +138,7 @@
       "40",
       "1",
       "2",
-      "trains 20 hours a week and eats too little for it"
+      "lost 14 kg during a long illness of the gut"
      ],
      [
       "2",
@@ -417,7 +417,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does estradiol need in order to cause a surge?",
+   "q": "What does estradiol need in order to make the pituitary much more sensitive?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
     "A high level, for however short a time",
@@ -429,10 +429,10 @@
    "why": {
     "correct": "In women the rough rule is above 200 pg/mL (about 730 pmol/L) for about two days. Only a ripe follicle can do that.",
     "options": [
-     "Group 2 had a high level, but only for 12 hours.",
+     "On day 11 the level was high, but only for 10 hours.",
      "Right: level and duration both matter.",
-     "Group 1 had five days at a low level and no surge.",
-     "The surge came while the level was still high."
+     "On day 3 it had been at a low level for days, and the answer was weak.",
+     "On day 13 the level was still high."
     ]
    }
   },
@@ -444,22 +444,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which part of a natural cycle does group 4 resemble, and what follows?",
+   "q": "On day 21 estradiol has been high for days as well. Why is the answer so much smaller than on day 13?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
-    "The early follicular phase: LH is about to surge",
-    "The late follicular phase: ovulation comes next",
-    "The luteal phase: no second ovulation can follow",
-    "The days of bleeding: both hormones have dropped"
+    "The pituitary has used up its LH for this month",
+    "The follicles take up the GnRH before it can reach the pituitary",
+    "Progesterone is high, and it holds the pituitary back",
+    "Estradiol acts on the uterus alone after ovulation"
    ],
    "correct": 2,
    "why": {
     "correct": "This is why high estradiol in the luteal phase does not make a woman ovulate twice.",
     "options": [
-     "Progesterone is very low then.",
-     "Progesterone is still low, so estradiol can cause a surge.",
-     "Right: estradiol is fairly high again, but progesterone blocks the surge.",
-     "In group 4 both are high."
+     "It goes on making LH, and LH rose here as well.",
+     "GnRH acts on the pituitary. Follicles do not remove it.",
+     "Right: the corpus luteum makes both hormones, and progesterone blocks a second surge.",
+     "It still acts on brain and pituitary, and with progesterone it is a brake."
     ]
    }
   },
@@ -471,22 +471,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 3,
-   "q": "A pill contains an estrogen and a progesterone-like drug (a progestin). It is taken from the start of the cycle. Why does it prevent ovulation?",
+   "q": "A woman takes a combined pill with an estrogen and a progesterone-like drug (a progestin). She gets the same dose of GnRH after 13 days of pills. What rise of LH do you expect?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
-    "LH and FSH stay low, so no surge comes",
-    "It uses up the eggs that were ready to be released",
-    "It makes the LH surge come too early in the cycle",
-    "It blocks LH receptors on the theca cells directly"
+    "A small one, since the progestin acts as on day 21",
+    "About 46 IU/L, because the pill contains an estrogen as well",
+    "None at all, because the pill destroys the cells that make LH",
+    "More than 46 IU/L, because no follicle has ripened"
    ],
    "correct": 0,
    "why": {
-    "correct": "Without an FSH rise no dominant follicle ripens, and without a surge nothing is released.",
+    "correct": "The pill prevents ovulation in this way. Without a rise of FSH no dominant follicle ripens, and without a surge nothing is released.",
     "options": [
-     "Right: it is like group 4, day after day.",
-     "Eggs stay in the ovary as resting follicles.",
-     "No surge comes at all.",
-     "It works on the brain and pituitary, by feedback."
+     "Right: with a progestin on board, the switch to positive feedback does not come.",
+     "An estrogen without a progestin might do that. Here both are given.",
+     "The cells stay. Cycles return when the pills are stopped.",
+     "Without a ripe follicle her own estradiol stays low, and so does the sensitivity."
     ]
    }
   },

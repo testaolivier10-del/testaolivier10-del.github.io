@@ -16,9 +16,9 @@
     "rows": [
      [
       "P",
-      "3.0",
-      "22",
-      "50"
+      "3.4",
+      "20",
+      "45"
      ],
      [
       "Q",
@@ -28,8 +28,8 @@
      ],
      [
       "R",
-      "4.0",
-      "8",
+      "4.5",
+      "7",
       "40"
      ]
     ]
@@ -190,15 +190,15 @@
    "q": "How many moving sperm does sample P contain, in millions?",
    "stimulus": "testis-sperm-testosterone-s1",
    "why": {
-    "correct": "3.0 mL × 22 million/mL = 66 million sperm. Half of them move: 33 million."
+    "correct": "3.4 mL × 20 million/mL = 68 million sperm. Of these, 45% move: 30.6 million."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      3.0,
-      22,
-      0.5
+      3.4,
+      20,
+      0.45
      ]
     },
     "prob": false,
@@ -207,11 +207,11 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 66,
-      "why": "That is all of the sperm. Only half of them move."
+      "value": 68,
+      "why": "That is all of the sperm. Only 45% of them move."
      },
      {
-      "value": 11,
+      "value": 9,
       "why": "That is per mL. Multiply by the volume as well."
      }
     ]
@@ -238,9 +238,9 @@
     "correct": "Sample Q has the highest concentration of the three and still the lowest total, because its volume is small.",
     "options": [
      "Q holds 1.2 × 25 = 30 million, so it is below too.",
-     "R holds 4.0 × 8 = 32 million, so it is below too.",
-     "Right: 30 million in Q, 32 million in R and 66 million in P.",
-     "P holds 66 million, well above the limit."
+     "R holds 4.5 × 7 = 31.5 million, so it is below too.",
+     "Right: 30 million in Q, 31.5 million in R and 68 million in P.",
+     "P holds 68 million, well above the limit."
     ]
    }
   },
@@ -279,7 +279,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Man 3 is healthy and trains with weights. What fits his numbers best?",
+   "q": "Man 3 feels healthy, and his testes are a little small. What fits his numbers best?",
    "stimulus": "testis-sperm-testosterone-s2",
    "options": [
     "A pituitary tumor that makes LH",

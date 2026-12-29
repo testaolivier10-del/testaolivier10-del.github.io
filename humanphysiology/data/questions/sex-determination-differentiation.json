@@ -2,31 +2,41 @@
  "stimuli": {
   "sex-determination-differentiation-s1": {
    "kind": "quantitative",
-   "title": "DNA in single cells",
-   "text": "A dye that binds DNA was used to measure the DNA in single cells from an invented tissue sample of a testis. A resting body cell of the same person holds 6.6 pg (picograms).",
+   "title": "One meiosis, four cells",
+   "text": "The four cells that came from one meiosis in an invented man were kept apart. Three stretches of DNA on chromosome 7 were read in each cell. M marks the version he got from his mother, F the version from his father.",
    "invented": true,
    "table": {
-    "caption": "DNA in four cells (invented data for practice)",
+    "caption": "Chromosome 7 in the four cells (invented data for practice)",
     "cols": [
      "Cell",
-     "DNA per cell (pg)"
+     "Near the centromere",
+     "In the middle",
+     "Near the tip"
     ],
     "rows": [
      [
-      "Resting body cell",
-      "6.6"
+      "1",
+      "M",
+      "M",
+      "M"
      ],
      [
-      "Cell P, about to start meiosis",
-      "13.2"
+      "2",
+      "M",
+      "M",
+      "F"
      ],
      [
-      "Cell Q, after the first division",
-      "6.6"
+      "3",
+      "F",
+      "F",
+      "M"
      ],
      [
-      "Cell R, after the second division",
-      "3.3"
+      "4",
+      "F",
+      "F",
+      "F"
      ]
     ]
    }
@@ -197,33 +207,33 @@
    "unit": "reproductive-physiology",
    "topic": "sex-determination-differentiation",
    "type": "numeric",
-   "practice": "3",
+   "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "One cell P goes through all of meiosis, and no cell is lost. How much DNA do all of its products hold together, in pg?",
+   "q": "In what percentage of these cells does chromosome 7 combine DNA from both of his parents?",
    "stimulus": "sex-determination-differentiation-s1",
    "why": {
-    "correct": "One cell gives four, with 3.3 pg each: 4 × 3.3 = 13.2 pg. Meiosis shares DNA out. It does not destroy any."
+    "correct": "Cells 2 and 3 do: 2/4 = 50%. One copy of each partner took part in the swap near the tip."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
-      4,
-      3.3
+      2,
+      4
      ]
     },
     "prob": false,
-    "unit": "pg",
-    "tol": 0.1,
+    "unit": "%",
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 6.6,
-      "why": "That is what two of the products hold. Two divisions give four cells."
+      "value": 100,
+      "why": "Cells 1 and 4 hold a chromosome that comes from one parent alone. Those two copies did not take part in the swap."
      },
      {
-      "value": 3.3,
-      "why": "That is one product. The question asks for all of them."
+      "value": 25,
+      "why": "Two cells of the four have a mix, cell 2 and cell 3."
      }
     ]
    }
@@ -236,22 +246,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Cell Q and a resting body cell hold the same amount of DNA. How do they differ?",
+   "q": "Cells 1 and 2 came out of the same second division. What did the cell that gave rise to them hold of chromosome 7?",
    "stimulus": "sex-determination-differentiation-s1",
    "options": [
-    "Cell Q has 46 chromosomes of one copy each",
-    "Cell Q has 23 chromosomes of two copies each",
-    "Cell Q has 23 chromosomes of one copy each",
-    "Cell Q has 92 chromosomes of half a copy each"
+    "Two chromosomes, one from each of his parents",
+    "One chromosome of two copies that differ near the tip",
+    "One chromosome of a single copy, with M at all three places",
+    "Two chromosomes, and each is made of two copies"
    ],
    "correct": 1,
    "why": {
-    "correct": "The same mass can be packed in two ways. That is why chromosome number and amount of DNA are counted separately.",
+    "correct": "The first division parts the partners. The second parts the two copies, and crossing over has made these copies unlike.",
     "options": [
-     "That describes the resting body cell.",
-     "Right: the pairs have parted, and the copies are still joined.",
-     "That is cell R, with 3.3 pg.",
-     "No human cell in this process has 92 chromosomes."
+     "The partners went into two different cells in the first division.",
+     "Right: both copies have the centromere of the M chromosome, and one of them received a tip from F.",
+     "Then the second division would have nothing to part.",
+     "That is the cell before the first division."
     ]
    }
   },
