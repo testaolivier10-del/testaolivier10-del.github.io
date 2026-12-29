@@ -1,0 +1,72 @@
+{
+ "topic": "density-dispersion",
+ "hook": "Look down at a colony of gannets from an airplane: thousands of birds are packed onto one rock, with empty cliffs on both sides. Now walk in. Each nest is just out of reach of the neighbor's beak, as if someone had used a ruler. Are gannets crowded together or spaced apart? Both. It depends on where you stand.",
+ "prereq": [
+  {
+   "q": "You count 35 seedlings in ten quadrats of 0.25 m². What is the density?",
+   "options": [
+    "14 per m²",
+    "3.5 per m²",
+    "140 per m²"
+   ],
+   "correct": 0,
+   "why": "35 ÷ 2.5 m² = 14 per m².",
+   "review": "sampling-field-data"
+  },
+  {
+   "q": "What does the standard deviation of a set of counts describe?",
+   "options": [
+    "how much the counts differ from each other",
+    "the largest count",
+    "the number of quadrats"
+   ],
+   "correct": 0,
+   "why": "The variance is its square.",
+   "review": "ecology-statistics"
+  }
+ ],
+ "figure": {
+  "figure": "density-three-patterns",
+  "caption": "The same number of plants on the same area. The number in each small square tells the patterns apart."
+ },
+ "chain": [
+  {
+   "cause": "Food, shelter or good soil come in patches",
+   "effect": "individuals are clumped"
+  },
+  {
+   "cause": "Individuals repel each other or compete",
+   "effect": "they end up evenly spaced"
+  },
+  {
+   "cause": "Neither the ground nor the neighbors matter",
+   "effect": "spacing is random"
+  },
+  {
+   "cause": "You change the size of the quadrat",
+   "effect": "you may see another pattern"
+  }
+ ],
+ "ideas": [
+  "Density is number per area. For questions about crowding, divide by the usable habitat.",
+  "Three patterns: clumped, random, uniform.",
+  "Variance ÷ mean: above 1 clumped, about 1 random, below 1 uniform.",
+  "Dispersion is a pattern. Dispersal is a movement.",
+  "A pattern belongs to a scale, so state the size of the quadrat."
+ ],
+ "misconception": {
+  "wrong": "Quadrats were placed at random, so the plants are randomly dispersed.",
+  "right": "Random placing of frames is good sampling. The plants under them may be clumped, random or uniform."
+ },
+ "check": [
+  "eco-density-dispersion-2",
+  "eco-density-dispersion-3",
+  "eco-density-dispersion-5",
+  "eco-density-dispersion-7",
+  "eco-density-dispersion-8",
+  "eco-density-dispersion-9",
+  "eco-density-dispersion-12",
+  "eco-density-dispersion-15"
+ ],
+ "summary": "Density says how many individuals there are per area. Dispersion says how they are spaced. Clumps are the most common pattern, even spacing hints at competition or territories, and random spacing needs indifference to ground and neighbors. The variance-to-mean ratio of quadrat counts tells them apart, at the scale of your quadrat."
+}

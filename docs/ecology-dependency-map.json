@@ -3293,6 +3293,90 @@
    ]
   },
   {
+   "id": "water-potential",
+   "term": "water potential",
+   "aliases": [
+    "water potentials"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": []
+  },
+  {
+   "id": "solute-potential",
+   "term": "solute potential",
+   "aliases": [
+    "osmotic potential"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "pressure-potential",
+   "term": "pressure potential",
+   "aliases": [
+    "turgor",
+    "turgor pressure"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "matric-potential",
+   "term": "matric potential",
+   "aliases": [],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "transpiration",
+   "term": "transpiration",
+   "aliases": [
+    "transpire",
+    "transpires"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "water-potential"
+   ]
+  },
+  {
+   "id": "stomata",
+   "term": "stomata",
+   "aliases": [
+    "stoma"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "transpiration"
+   ]
+  },
+  {
+   "id": "cavitation",
+   "term": "cavitation",
+   "aliases": [
+    "embolism"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": [
+    "transpiration"
+   ]
+  },
+  {
+   "id": "root-to-shoot-ratio",
+   "term": "root-to-shoot ratio",
+   "aliases": [
+    "root to shoot ratio"
+   ],
+   "taughtIn": "plant-water-balance",
+   "dependsOn": []
+  },
+  {
    "id": "natural-selection",
    "term": "natural selection",
    "aliases": [],
@@ -4662,6 +4746,78 @@
    ]
   },
   {
+   "id": "metapopulation",
+   "term": "metapopulation",
+   "aliases": [],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "equilibrium-model"
+   ]
+  },
+  {
+   "id": "local-extinction",
+   "term": "local extinction",
+   "aliases": [
+    "local extinctions"
+   ],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "metapopulation"
+   ]
+  },
+  {
+   "id": "patch-occupancy",
+   "term": "patch occupancy",
+   "aliases": [],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "metapopulation"
+   ]
+  },
+  {
+   "id": "levins-model",
+   "term": "Levins model",
+   "aliases": [
+    "Levins equation"
+   ],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "patch-occupancy",
+    "local-extinction"
+   ]
+  },
+  {
+   "id": "rescue-effect",
+   "term": "rescue effect",
+   "aliases": [],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "local-extinction"
+   ]
+  },
+  {
+   "id": "source-population",
+   "term": "source population",
+   "aliases": [
+    "source populations"
+   ],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "metapopulation"
+   ]
+  },
+  {
+   "id": "sink-population",
+   "term": "sink population",
+   "aliases": [
+    "sink populations"
+   ],
+   "taughtIn": "metapopulations",
+   "dependsOn": [
+    "source-population"
+   ]
+  },
+  {
    "id": "predation",
    "term": "predation",
    "aliases": [],
@@ -4713,6 +4869,68 @@
    "taughtIn": "predator-prey-populations",
    "dependsOn": [
     "predation"
+   ]
+  },
+  {
+   "id": "lotka-volterra-predator-prey",
+   "term": "Lotka-Volterra predator-prey model",
+   "aliases": [],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "predation",
+    "exponential-growth"
+   ]
+  },
+  {
+   "id": "attack-rate",
+   "term": "attack rate",
+   "aliases": [],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "predation"
+   ]
+  },
+  {
+   "id": "conversion-efficiency",
+   "term": "conversion efficiency",
+   "aliases": [],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "predation"
+   ]
+  },
+  {
+   "id": "predator-prey-isocline",
+   "term": "prey isocline",
+   "aliases": [
+    "predator isocline"
+   ],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "lotka-volterra-predator-prey",
+    "equilibrium-model"
+   ]
+  },
+  {
+   "id": "neutral-cycle",
+   "term": "neutral cycle",
+   "aliases": [
+    "neutrally stable"
+   ],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "lotka-volterra-predator-prey"
+   ]
+  },
+  {
+   "id": "volterra-principle",
+   "term": "Volterra principle",
+   "aliases": [
+    "Volterra's principle"
+   ],
+   "taughtIn": "lotka-volterra-predation",
+   "dependsOn": [
+    "lotka-volterra-predator-prey"
    ]
   }
  ],

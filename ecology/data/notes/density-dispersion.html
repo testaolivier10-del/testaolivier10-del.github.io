@@ -1,0 +1,60 @@
+<p>Fly over a colony of gannets and you see one white patch on one cliff, with miles of empty coast around it. Walk into the colony and you see the opposite of a crowd: nest after nest at the same distance, just beyond the reach of a neighbor's beak. Two simple questions describe such a population. How many are there per area? And how are they spaced?</p>
+
+<h2>Density: number per area</h2>
+<p><b>Population density</b> is the number of individuals per unit of area. In water, soil or air you use volume: copepods per liter. Density makes places of different size comparable.</p>
+<p>The choice of the area matters. <i>Crude density</i> divides by the whole area. <b>Ecological density</b> divides by the area that the species can use.</p>
+<div class="worked">
+<p><b>Worked problem: two densities.</b> A valley of 50 km² has 8 km² of forest and 240 red squirrels, all in the forest. Find both densities.</p>
+<p><b>1. Crude:</b> $\frac{240}{50} = 4.8$ squirrels per km².</p>
+<p><b>2. Ecological:</b> $\frac{240}{8} = 30$ per km² of forest.</p>
+<p><b>3. Which one?</b> To compare the valley with others on a map, crude density will do. To ask whether the squirrels are short of food, use 30.</p>
+</div>
+<p>Often you cannot count animals at all, but you can count their signs: droppings, tracks, calls, nests. The result is an <i>index</i>. It shows whether numbers rise or fall as long as the method stays the same. It does not give the density.</p>
+
+<h2>What is one individual?</h2>
+<p>For a hedgehog this is a silly question. For a strawberry it is not. A <b>modular organism</b> grows by adding units: shoots, stems, polyps. All that came from one seed is a <i>genet</i>. Each unit that could live alone is a <i>ramet</i>. In Utah, an aspen called Pando has about 47,000 stems from a single seed. Is that 47,000 or 1? Ecologists report what they counted. For grasses and corals they often use cover or mass instead.</p>
+
+<h2>Three patterns of spacing</h2>
+<p>The way individuals are spaced is the <b>dispersion pattern</b>. Do not confuse it with dispersal, the act of moving away.</p>
+<figure id="fig-patterns" data-fig="density-three-patterns"><figcaption>Each panel has 36 plants. Counting in small squares gives different numbers for the three patterns.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Pattern</th><th>Typical causes</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th>Clumped</th><td>Patchy resources, seeds near the parent, living in groups</td><td>Mushrooms on logs, schools of fish</td></tr>
+<tr><th>Uniform</th><td>Territories, strong competition, planting by people</td><td>Nests in a colony, some large desert shrubs</td></tr>
+<tr><th>Random</th><td>Even conditions, and neighbors that do not matter</td><td>Some wind-sown plants on even ground</td></tr>
+</tbody>
+</table>
+<p><b>Clumped dispersion</b> is by far the most common. <b>Random dispersion</b> is rare, but it is the yardstick: it shows what chance alone would do. <b>Uniform dispersion</b> is a hint that individuals push each other away.</p>
+
+<h2>Measuring the pattern</h2>
+<p>Count individuals in many equal quadrats. If plants are spaced at random, the counts follow the Poisson distribution, and its variance equals its mean. So compute the <b>variance-to-mean ratio</b>, also called the index of dispersion.</p>
+<ul>
+<li>About 1: random.</li>
+<li>Well above 1: clumped. Many quadrats are empty and a few are full.</li>
+<li>Well below 1: uniform. All quadrats hold about the same number.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: orchids in six frames.</b> The counts are 0, 8, 1, 0, 9, 0. What is the pattern?</p>
+<p><b>1. Mean:</b> $\frac{18}{6} = 3.0$.</p>
+<p><b>2. Squared deviations:</b> $9 + 25 + 4 + 9 + 36 + 9 = 92$.</p>
+<p><b>3. Variance:</b> $\frac{92}{6 - 1} = 18.4$.</p>
+<p><b>4. Ratio:</b> $\frac{18.4}{3.0} = 6.1$. That is far above 1: clumped.</p>
+<p><b>5. Be careful:</b> six frames are few. A ratio of 1.5 from six frames would mean little. A chi-square test, with (<i>n</i> − 1) × ratio as the statistic, tells you when the difference from 1 is too large for chance.</p>
+</div>
+<p>Another method measures the distance from each plant to its nearest neighbor and compares the mean with the one expected by chance. Your class may use either.</p>
+
+<h2>The answer depends on the frame</h2>
+<figure id="fig-colony" data-fig="density-colony-scale"><figcaption>The red square on the left is the view on the right.</figcaption></figure>
+<p>With a frame of a few square meters, gannet nests look uniform. With a frame of a hectare they are clumped, since most hectares are empty and one is full. Somewhere in between, the ratio passes through 1 and the pattern seems random. Always give the size of the quadrat, and try more than one.</p>
+
+<h2>From pattern to process</h2>
+<p>A pattern suggests a cause. In deserts of the American Southwest, Donald Phillips and James MacMahon found in 1981 that small bushes were clumped, medium ones close to random and large ones nearer to regular. A likely story: seedlings start in the same good spots, then neighbors compete for water and some die. But a second process can produce the same picture. To be sure, change something: remove neighbors, add water, and see what happens.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dispersion and dispersal.</b> One is a pattern in space, the other is movement.</li>
+<li><b>Using the standard deviation in place of the variance.</b> Square it first.</li>
+<li><b>Leaving out empty quadrats.</b> The zeros are what makes a clumped pattern visible.</li>
+<li><b>Dividing by the wrong area.</b> Ask what the density is for, then choose.</li>
+</ul>

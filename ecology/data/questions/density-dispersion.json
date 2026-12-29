@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "density-dispersion-s1": {
+   "kind": "quantitative",
+   "title": "Three species in the same squares",
+   "text": "Eight quadrats of 1 m² are placed at random on a mudflat. Three species are counted in each.",
+   "invented": true,
+   "table": {
+    "caption": "Counts per m² (invented data for practice)",
+    "cols": [
+     "Species",
+     "Counts in the eight quadrats",
+     "Mean",
+     "Variance"
+    ],
+    "rows": [
+     [
+      "Mud snail",
+      "0, 0, 9, 1, 0, 14, 0, 0",
+      "3.0",
+      "29.4"
+     ],
+     [
+      "Tube worm",
+      "3, 2, 3, 4, 3, 3, 2, 4",
+      "3.0",
+      "0.57"
+     ],
+     [
+      "Small clam",
+      "3, 1, 5, 2, 6, 0, 4, 3",
+      "3.0",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "density-dispersion-s2": {
+   "kind": "quantitative",
+   "title": "Two reserves for a marsh bird",
+   "text": "A heron lives in marsh and nowhere else. Two reserves differ in size and in how much marsh they hold.",
+   "invented": true,
+   "table": {
+    "caption": "Herons and marsh (invented data for practice)",
+    "cols": [
+     "Reserve",
+     "Total area (km²)",
+     "Marsh (km²)",
+     "Herons"
+    ],
+    "rows": [
+     [
+      "East",
+      "200",
+      "15",
+      "900"
+     ],
+     [
+      "West",
+      "80",
+      "60",
+      "720"
+     ]
+    ]
+   }
+  },
+  "density-dispersion-s3": {
+   "kind": "quantitative",
+   "title": "Bushes in the desert",
+   "text": "Donald Phillips and James MacMahon mapped desert shrubs in the southwestern United States and compared the spacing of bushes of different size.",
+   "source": "Phillips and MacMahon, Journal of Ecology 69 (1981)",
+   "table": {
+    "caption": "Spacing and size",
+    "cols": [
+     "Size of the bushes",
+     "Usual spacing"
+    ],
+    "rows": [
+     [
+      "Small",
+      "clumped"
+     ],
+     [
+      "Medium",
+      "close to random"
+     ],
+     [
+      "Large",
+      "tends to be regular"
+     ]
+    ]
+   }
+  },
+  "density-dispersion-s4": {
+   "kind": "quantitative",
+   "title": "Gannets from near and far",
+   "text": "A colony of seabirds covers part of a cliff top. Nests are counted in quadrats of three sizes.",
+   "invented": true,
+   "table": {
+    "caption": "The same nests, three frames (invented data for practice)",
+    "cols": [
+     "Size of the quadrat",
+     "Variance-to-mean ratio"
+    ],
+    "rows": [
+     [
+      "4 m²",
+      "0.3"
+     ],
+     [
+      "100 m²",
+      "1.0"
+     ],
+     [
+      "10,000 m²",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-density-dispersion-1",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pattern of spacing do ecologists find most often in nature?",
+   "options": [
+    "Clumped",
+    "Uniform",
+    "Random",
+    "Uniform for animals, random for plants"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Habitat is rarely even, and organisms are rarely indifferent to each other.",
+    "options": [
+     "Right: food, shelter and company come in patches, and seeds fall near the parent.",
+     "It needs individuals that keep each other at a distance.",
+     "It needs even conditions and no effect of neighbors, which is unusual.",
+     "Both groups show all three patterns, most often clumps."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-2",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the variance-to-mean ratio of the mud snails?",
+   "stimulus": "density-dispersion-s1",
+   "why": {
+    "correct": "$\\frac{29.4}{3.0} = 9.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "varianceMean",
+     "args": [
+      [
+       0,
+       0,
+       9,
+       1,
+       0,
+       14,
+       0,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        29.4
+       ]
+      },
+      "why": "Variance goes on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          29.43
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the standard deviation over the mean. Use the variance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-3",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How are the tube worms spaced?",
+   "stimulus": "density-dispersion-s1",
+   "options": [
+    "In clumps, since they occur in each quadrat",
+    "More evenly than by chance",
+    "At random, since the quadrats were random",
+    "In the same way as the snails, since the means are equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small differences between quadrats mean even spacing.",
+    "options": [
+     "Clumps would leave some quadrats empty and fill others.",
+     "Right: $\\frac{0.57}{3.0} = 0.19$, far below 1.",
+     "The placing of the frames is not the placing of the worms.",
+     "The means are equal, the spread of the counts is not."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-4",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The ratio for the clams is 1.3. What is the best conclusion from eight quadrats?",
+   "stimulus": "density-dispersion-s1",
+   "options": [
+    "They are clumped, since 1.3 is above 1",
+    "They are uniform, since 1.3 is close to 1",
+    "Their spacing may well be random",
+    "They are clumped and uniform at the same time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With few quadrats, call it a pattern if the ratio is far from 1. A chi-square test sets the limit.",
+    "options": [
+     "With eight counts, chance alone often gives values like 1.3.",
+     "Uniform spacing gives values well below 1.",
+     "Right: a value a little off 1 is what chance produces.",
+     "That can happen at different scales, but the data come from a single scale."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-5",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cause fits the pattern of the mud snails best?",
+   "stimulus": "density-dispersion-s1",
+   "options": [
+    "Each snail defends a small area",
+    "The mud is the same everywhere, and snails ignore each other",
+    "Snails are eaten where they stand too close",
+    "Snails gather where algae grow in patches"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pattern is a clue to the process. It is not proof: mating groups could give the same picture.",
+    "options": [
+     "That would spread them evenly.",
+     "That would give a random pattern.",
+     "That would thin out the clumps.",
+     "Right: patchy food makes patchy snails."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-6",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the crude density of herons in East, in birds per km²?",
+   "stimulus": "density-dispersion-s2",
+   "why": {
+    "correct": "Crude density uses the whole area: $\\frac{900}{200} = 4.5$ per km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "birds per km²",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        15
+       ]
+      },
+      "why": "That is the ecological density, per km² of marsh."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-7",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as crowded are the herons in the marsh of East as in the marsh of West?",
+   "stimulus": "density-dispersion-s2",
+   "why": {
+    "correct": "East: $\\frac{900}{15} = 60$ per km² of marsh. West: $\\frac{720}{60} = 12$. Ratio: 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        900,
+        15
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        720,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "You compared the crude densities, 4.5 and 9."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        720
+       ]
+      },
+      "why": "That compares numbers. Divide each by its marsh first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-8",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A manager looks at crude density and says that West is the more crowded reserve. What is wrong?",
+   "stimulus": "density-dispersion-s2",
+   "options": [
+    "Most of East is land that herons do not use",
+    "West has fewer herons, so it is the less crowded one",
+    "Crude density needs the number of nests",
+    "Nothing, since 9 is more than 4.5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the question is about crowding, food or disease, divide by the habitat.",
+    "options": [
+     "Right: by the area they use, East is five times as crowded.",
+     "Crowding is about number per area, not about number.",
+     "It needs the number of birds and the area.",
+     "The arithmetic is right. The area is the wrong one for this question."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-9",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which story explains the change best?",
+   "stimulus": "density-dispersion-s3",
+   "options": [
+    "Large bushes send their seeds to places farther away",
+    "Bushes move apart as they grow",
+    "Bushes with close neighbors die more often",
+    "Large bushes grow on more even ground"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The authors saw it as a sign that competition gets stronger as the bushes grow.",
+    "options": [
+     "That concerns where seedlings stand, not how old bushes are spaced.",
+     "A rooted bush cannot move.",
+     "Right: deaths thin out the clumps, and the survivors stand apart.",
+     "They grew on the same ground as the small ones."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-10",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which experiment tests this explanation most directly?",
+   "stimulus": "density-dispersion-s3",
+   "options": [
+    "Map more bushes in other deserts",
+    "Remove the neighbors of some bushes and compare",
+    "Water the bushes equally for ten years and map them",
+    "Measure the roots of the largest bush"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pattern suggests a process. A manipulation tests it.",
+    "options": [
+     "More maps would show that the pattern is common, not what causes it.",
+     "Right: if neighbors matter, bushes without them should do better.",
+     "With no comparison group, the role of neighbors stays unknown.",
+     "One bush says little, and long roots alone do not prove an effect."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-11",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might the small bushes be clumped at first?",
+   "stimulus": "density-dispersion-s3",
+   "options": [
+    "They compete strongly with each other",
+    "They are too small to be counted well",
+    "They are eaten where they stand alone",
+    "Seeds sprout in the same good spots"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clumps of young plants often reflect where seeds fall and where they can start.",
+    "options": [
+     "Competition tends to pull a pattern apart.",
+     "Then they would be missed at random.",
+     "Possible in principle, but the usual cause is simpler.",
+     "Right: for example near the parent, in cracks or in shade."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-12",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can the same nests be uniform and clumped?",
+   "stimulus": "density-dispersion-s4",
+   "options": [
+    "They are evenly spaced inside one clump",
+    "The birds moved between the three counts",
+    "Large quadrats contain more counting errors",
+    "Small quadrats miss most of the nests"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern belongs to a scale. State the size of the quadrat with the result.",
+    "options": [
+     "Right: each bird pecks at its neighbors, and all crowd onto one cliff.",
+     "Nests do not move.",
+     "Errors do not explain a jump from 0.3 to 40.",
+     "They sample fewer nests but show how near neighbors stand."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-13",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A classmate used 100 m² quadrats and nothing else. What would this person report?",
+   "stimulus": "density-dispersion-s4",
+   "options": [
+    "Clumped nests",
+    "Uniform nests",
+    "Random nests",
+    "No nests in most of the quadrats"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Using several sizes protects you from this mistake.",
+    "options": [
+     "That is seen with the largest frame.",
+     "That is seen with the smallest frame.",
+     "Right: 1.0 at this size, which hides both patterns.",
+     "The ratio does not say that."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-14",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the colony, 45 nests stand on 60 m². How many square meters does a nest have on average?",
+   "stimulus": "density-dispersion-s4",
+   "why": {
+    "correct": "$\\frac{60}{45} = 1.3$ m² per nest. The density is the inverse, 0.75 nests per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "m²",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is the density, nests per m². The question asks for m² per nest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-15",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If plants are spaced at random with a mean of 2.0 per quadrat, the share of empty quadrats is expected to be $e^{-2.0}$. How many of 50 quadrats should be empty?",
+   "why": {
+    "correct": "$e^{-2.0} = 0.135$ and $50 \\times 0.135 = 6.8$. If you find 25 empty ones, the plants are clumped."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "exp",
+       "args": [
+        -2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "quadrats",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Half of them would be empty at a mean of about 0.7."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        {
+         "fn": "exp",
+         "args": [
+          -0.5
+         ]
+        }
+       ]
+      },
+      "why": "Use the mean of 2.0 in the exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-16",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which of these is it hard to say what one individual is? Select all that apply.",
+   "options": [
+    "Hedgehogs in a park",
+    "Strawberry plants linked by runners",
+    "Salmon in a river",
+    "A stand of aspen stems from one root system"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "For modular organisms say what you counted: stems, shoots, colonies or genets.",
+    "options": [
+     "Each hedgehog is clearly one.",
+     "Right: one genet can have dozens of rooted plants.",
+     "Each fish came from one egg and stands alone.",
+     "Right: the stems are ramets of one genet."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dispersion-17",
+   "unit": "distribution-abundance",
+   "topic": "density-dispersion",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You count hare droppings on fixed plots each spring. The number doubles in three years. What can you say?",
+   "options": [
+    "There are twice as many hares per km² as droppings on a plot",
+    "Hares have probably increased, if habits stayed the same",
+    "Nothing, since no hare was seen",
+    "The number of hares doubled exactly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An index needs the same method, season and effort each time.",
+    "options": [
+     "The two units have nothing to do with each other.",
+     "Right: this is an index. It follows changes but gives no density.",
+     "Signs can track a population well.",
+     "Weather, diet and decay change the number of droppings as well."
+    ]
+   }
+  }
+ ]
+}
