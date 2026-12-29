@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "autoimmunity-causes-s1": {
+   "kind": "quantitative",
+   "title": "Twins and families",
+   "text": "A registry follows twin pairs in which one twin has one of four conditions. The table gives the share of pairs in which the second twin has it too, and the share in the general population. All numbers here are invented for practice.",
+   "invented": true,
+   "table": {
+    "caption": "Concordance in twin pairs (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Identical pairs",
+     "Fraternal pairs",
+     "General population"
+    ],
+    "rows": [
+     [
+      "A",
+      "36%",
+      "7%",
+      "0.4%"
+     ],
+     [
+      "B",
+      "25%",
+      "5%",
+      "0.1%"
+     ],
+     [
+      "C",
+      "14%",
+      "4%",
+      "1.0%"
+     ],
+     [
+      "D",
+      "4%",
+      "4%",
+      "0.8%"
+     ]
+    ]
+   }
+  },
+  "autoimmunity-causes-s2": {
+   "kind": "quantitative",
+   "title": "Which HLA, and how much risk?",
+   "text": "A study reports how often an allele is carried by patients with each condition and by healthy controls, and gives the odds ratio, a measure of how much more likely the condition is in carriers. The numbers are invented, but the pattern is the one these studies find.",
+   "invented": true,
+   "table": {
+    "caption": "HLA alleles and risk (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Allele",
+     "Patients carrying it",
+     "Controls carrying it",
+     "Odds ratio"
+    ],
+    "rows": [
+     [
+      "spine and joint disease",
+      "class I allele P",
+      "90%",
+      "8%",
+      "60"
+     ],
+     [
+      "insulin-producing cell disease",
+      "class II allele Q",
+      "55%",
+      "20%",
+      "5"
+     ],
+     [
+      "nerve sheath disease",
+      "class II allele R",
+      "50%",
+      "25%",
+      "3"
+     ],
+     [
+      "gut lining disease",
+      "class II allele S",
+      "99%",
+      "30%",
+      "40"
+     ]
+    ]
+   }
+  },
+  "autoimmunity-causes-s3": {
+   "kind": "quantitative",
+   "title": "One peptide, two sources",
+   "text": "A T cell clone is grown from the heart muscle of a patient who had rheumatic fever after a throat infection. It is tested against peptides, and the response is measured as the percentage of cells that divide.",
+   "invented": true,
+   "table": {
+    "caption": "One T cell clone against five conditions (invented data for practice)",
+    "cols": [
+     "Peptide given",
+     "Source",
+     "Cells dividing"
+    ],
+    "rows": [
+     [
+      "none",
+      "-",
+      "2%"
+     ],
+     [
+      "peptide 1",
+      "bacterial surface protein",
+      "61%"
+     ],
+     [
+      "peptide 2",
+      "a protein of heart muscle",
+      "44%"
+     ],
+     [
+      "peptide 3",
+      "another heart protein, unrelated sequence",
+      "3%"
+     ],
+     [
+      "peptide 1 with the groove blocked",
+      "bacterial surface protein",
+      "4%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-autoimmunity-causes-1",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the figures for condition A show?",
+   "stimulus": "autoimmunity-causes-s1",
+   "options": [
+    "Condition A is caused by the surroundings alone",
+    "Condition A is inherited through a single gene",
+    "Identical twins pass the condition to one another somehow",
+    "Inherited factors matter but do not decide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nearly every disease in this chapter sits in that middle range.",
+    "options": [
+     "Then identical and fraternal pairs would agree equally often.",
+     "A single gene with full effect would give concordance near 100% in identical pairs.",
+     "Twins do not infect each other with a condition of this kind.",
+     "Right: 36% is far above the population figure, and far below 100%."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-2",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the concordance in identical pairs higher than in fraternal pairs for condition B?",
+   "stimulus": "autoimmunity-causes-s1",
+   "why": {
+    "correct": "$\\frac{25}{5} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      5,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the difference in percentage points. A factor is one value divided by the other."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        0.1,
+        25
+       ]
+      },
+      "why": "That compares with the general population, which this question does not ask about."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-3",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which condition has the largest share of its risk from the surroundings, and how can you tell?",
+   "stimulus": "autoimmunity-causes-s1",
+   "options": [
+    "D: both kinds of pair agree equally often",
+    "A, since its identical concordance is the highest",
+    "C, since its population figure is the highest",
+    "B, since its population figure is the lowest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Comparing the two kinds of pair is the whole point of a twin study.",
+    "options": [
+     "Right: sharing all the genes adds nothing there, so what is shared is the setting.",
+     "A high identical figure points to inherited risk, not away from it.",
+     "A common condition is not thereby more environmental.",
+     "Rarity says nothing about the mix of causes."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-4",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fifth condition has identical concordance of 30% and fraternal concordance of 28%. What should you suspect before concluding that genes hardly matter?",
+   "stimulus": "autoimmunity-causes-s1",
+   "options": [
+    "That the condition has no immune basis whatever",
+    "That identical twins are not genetically identical",
+    "That the registry counted fraternal pairs twice",
+    "That the pairs share much of their setting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Twins reared apart, and comparing siblings of different ages, are the usual next steps.",
+    "options": [
+     "Nothing about those numbers rules that out.",
+     "They share essentially the whole genome.",
+     "Double counting would not raise their concordance.",
+     "Right: twins raised together share diet, infections and much else, which inflates both figures."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-5",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does an odds ratio of 60 mean here, and what does it not mean?",
+   "stimulus": "autoimmunity-causes-s2",
+   "options": [
+    "Carriers are 60% more likely to have the condition",
+    "Carriers are far more likely to have it, yet most do not",
+    "The allele is the single cause of the condition",
+    "Everyone carrying allele P has the spine and joint disease"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A large relative risk for a rare disease still leaves most carriers healthy.",
+    "options": [
+     "An odds ratio of 60 is a factor of about 60, not 60 percent.",
+     "Right: the allele is carried by 8% of controls, millions of whom are healthy.",
+     "Other genes and the setting both take part.",
+     "90% of patients carry it, which is a different statement."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-6",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For the gut lining disease, 99% of patients carry allele S and 30% of controls do. What is the practical use of a test for it?",
+   "stimulus": "autoimmunity-causes-s2",
+   "options": [
+    "A negative test makes the disease very unlikely",
+    "A positive test confirms that the disease is there",
+    "The test shows how severe the disease will be",
+    "The test replaces a biopsy in most situations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rule-out tests and rule-in tests are different jobs, as in <i>ELISA</i>.",
+    "options": [
+     "Right: a test that nearly every patient passes is useful for ruling out, not for ruling in.",
+     "Thirty percent of healthy people carry it, so a positive test says little.",
+     "Carrying an allele says nothing about severity.",
+     "It is used to decide who needs further testing, not to settle a diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-7",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would HLA alleles, of all genes, be the strongest link to these diseases?",
+   "stimulus": "autoimmunity-causes-s2",
+   "options": [
+    "They determine the number of T cells in blood",
+    "They decide which peptides are shown to T cells",
+    "They decide how much antibody a person can make each day",
+    "They control how fast complement is made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From <i>MHC and antigen presentation</i>: the groove decides what can be shown at all.",
+    "options": [
+     "HLA type does not set T cell numbers.",
+     "Right: which self peptides can be presented sets which self-reactive T cells are selected and which are later activated.",
+     "The amount of antibody depends on B cells and their help, not on HLA type.",
+     "Complement genes sit nearby in the same region but are separate."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-8",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the nerve sheath disease, what is the ratio of the share of patients carrying allele R to the share of controls?",
+   "stimulus": "autoimmunity-causes-s2",
+   "why": {
+    "correct": "$\\frac{50}{25} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the difference in percentage points."
+     },
+     {
+      "value": 3,
+      "why": "That is the odds ratio given in the table, which is worked out differently."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-9",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the responses to peptides 1 and 2 show?",
+   "stimulus": "autoimmunity-causes-s3",
+   "options": [
+    "The clone responds to any peptide it is given",
+    "One receptor fits a bacterial and a heart peptide",
+    "The patient was infected in the heart muscle as well",
+    "The heart peptide is made by the bacterium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cross-reactivity, from <i>Affinity, avidity and cross-reactivity</i>, is normal. It becomes a problem when one of the two targets is yours.",
+    "options": [
+     "Peptide 3 gives 3%, no more than the background.",
+     "Right: this is molecular mimicry, and it explains how a throat infection can damage a heart valve.",
+     "The clone responds to a heart protein, which does not require bacteria there.",
+     "They come from two organisms, and the shapes are merely similar."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-10",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the response to peptide 2 higher than the background with no peptide?",
+   "stimulus": "autoimmunity-causes-s3",
+   "why": {
+    "correct": "$\\frac{44}{2} = 22$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2,
+      44
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the difference in percentage points. A factor divides."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        44,
+        61
+       ]
+      },
+      "why": "That compares the two peptides with each other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-11",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the last row, with the groove blocked, part of the experiment?",
+   "stimulus": "autoimmunity-causes-s3",
+   "options": [
+    "It shows the clone has no T cell receptor",
+    "It tests whether the bacterium is still alive",
+    "It measures how much peptide was added",
+    "The response needs the peptide shown on MHC"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A control that removes one step tells you the step was needed.",
+    "options": [
+     "A clone without a receptor would not respond to anything.",
+     "No bacteria are present in the test at all.",
+     "Blocking tells you nothing about the dose.",
+     "Right: without presentation there is no response, which rules out a direct effect of the peptide on the cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-12",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Months later the same patient has antibodies against three further heart proteins that the bacterium does not resemble. What is the best explanation?",
+   "stimulus": "autoimmunity-causes-s3",
+   "options": [
+    "The laboratory test is cross-reacting with the first antibody",
+    "A second infection with a different bacterium",
+    "The original clone changed its receptor",
+    "Epitope spreading as the tissue is damaged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why treating early often matters more than treating hard.",
+    "options": [
+     "Three separate targets make a test artifact unlikely.",
+     "Possible, but it would have to mimic three unrelated proteins.",
+     "A mature T cell keeps the receptor it has.",
+     "Right: more self molecules are released, and the response widens past the one that started it."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-13",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are routes by which a response against the body’s own molecules can get started? Select all that apply.",
+   "options": [
+    "Release of molecules from a site that lymphocytes rarely visit",
+    "A microbial epitope that resembles a self molecule",
+    "A lymphocyte that has lost its antigen receptor",
+    "Infection in a tissue supplying danger signals to quiet self-reactive cells",
+    "An antibody that binds nothing in the body"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Mimicry, bystander activation and exposure of hidden molecules: three doors into the same room.",
+    "options": [
+     "Damage to such a site can expose molecules the system never learned to ignore.",
+     "Lymphocytes raised against the microbe also bind the self molecule.",
+     "A cell with no receptor recognizes nothing at all.",
+     "Without those signals the cells stay inactive, as peripheral tolerance works.",
+     "An antibody that binds nothing causes no damage."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-14",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Healthy people are found to have low levels of antibodies against their own molecules. Why is that not a contradiction?",
+   "options": [
+    "They bind dead cells alone, which do not count",
+    "Those antibodies were made by the laboratory test itself",
+    "They come from the person’s mother and fade in adulthood",
+    "Weak self-binding antibodies are normal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Disease needs enough of the right antibody, in the right place, over time.",
+    "options": [
+     "Many of them bind molecules of living cells as well.",
+     "A test measures what is in the sample; it does not make antibody.",
+     "Maternal antibody is gone within months of birth.",
+     "Right: tolerance removes the dangerous cells and controls the rest, rather than leaving nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-15",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman develops a disease of this kind. Which statements fit what is known about who gets these diseases? Select all that apply.",
+   "options": [
+    "Infections, smoking and the gut microbiota are under study as triggers",
+    "Having the risk allele means the disease will develop",
+    "Most of them are more common in women than in men",
+    "Genes outside the HLA region also contribute",
+    "The disease appears at the same age in everyone who gets it"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Risk piles up from several sources, and crossing the line takes more than one.",
+    "options": [
+     "Each has been linked to one or more of these diseases.",
+     "Most carriers of a risk allele stay healthy.",
+     "The ratio is large for several of them and modest for others.",
+     "Many have been found, each adding a small amount of risk.",
+     "Age at onset varies widely within every one of these diseases."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-16",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which single finding would best support molecular mimicry as the trigger in a new disease? Select all that apply.",
+   "options": [
+    "A rise in white cells during the illness",
+    "Improvement when the inflammation is treated",
+    "A family history of the same disease",
+    "A T cell clone from the patient that responds to both a microbial and a self peptide"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask which observation only the proposed mechanism can produce.",
+    "options": [
+     "That happens in any infection.",
+     "Treatment response does not identify the trigger.",
+     "That points to inherited risk, not to mimicry.",
+     "This is the direct demonstration, as in the heart muscle experiment."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-17",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the second signal that T cells need from antigen-presenting cells. Why might that help in a disease of this kind?",
+   "options": [
+    "It makes the T cell receptor unable to bind",
+    "It raises the number of self-reactive T cells",
+    "It removes the self antigen from the tissue",
+    "Self-reactive T cells then stay quiet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Drugs of this kind are used in joint disease, and they damp defenses against infection as well.",
+    "options": [
+     "The receptor is untouched by such a drug.",
+     "Raising them is the opposite of the aim.",
+     "Blocking a signal does not remove an antigen.",
+     "Right: the first signal alone leaves a T cell unresponsive, as you saw in <i>CTLA-4, PD-1 and anergy</i>."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoimmunity-causes-18",
+   "unit": "autoimmune-disease",
+   "topic": "autoimmunity-causes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the general shape of these diseases.",
+   "why": {
+    "correct": "Genes load the dice. Something else throws them."
+   },
+   "specific": {
+    "frame": "Inherited risk is strongest at the ___ genes, but concordance in identical twins is ___, so something else is needed. Common triggers under study include ___.",
+    "slots": {
+     "a": {
+      "label": "Genes",
+      "options": [
+       "HLA",
+       "mitochondrial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mitochondrial genes have no known leading role here."
+      }
+     },
+     "b": {
+      "label": "Concordance",
+      "options": [
+       "well below 100%",
+       "about 100%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Full concordance would mean the genes decide the outcome."
+      }
+     },
+     "c": {
+      "label": "Triggers",
+      "options": [
+       "infections, smoking and the microbiota",
+       "blood type and height"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neither has been linked to these diseases."
+      }
+     }
+    },
+    "model": "HLA genes, concordance well below 100%, and triggers such as infections, smoking and the microbiota."
+   }
+  }
+ ]
+}
