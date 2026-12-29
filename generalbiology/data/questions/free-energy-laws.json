@@ -1,0 +1,741 @@
+{
+ "stimuli": {
+  "free-energy-laws-s1": {
+   "kind": "quantitative",
+   "title": "A snail and its lettuce",
+   "text": "A garden snail lives for a month in a box that measures heat. A student adds up the energy in what goes in and what comes out.",
+   "invented": true,
+   "table": {
+    "caption": "Energy budget of one snail (invented data for practice)",
+    "cols": [
+     "Item",
+     "Energy (kJ)"
+    ],
+    "rows": [
+     [
+      "Lettuce eaten",
+      "52"
+     ],
+     [
+      "Droppings and slime",
+      "19"
+     ],
+     [
+      "Growth of the snail's body",
+      "6"
+     ],
+     [
+      "Heat given off",
+      "?"
+     ]
+    ]
+   }
+  },
+  "free-energy-laws-s2": {
+   "kind": "quantitative",
+   "title": "Four reactions",
+   "text": "Each reaction has free energy <i>G</i> before it starts, in the reactants, and after it ends, in the products.",
+   "invented": true,
+   "table": {
+    "caption": "Free energy before and after (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "<i>G</i> of reactants (kJ/mol)",
+     "<i>G</i> of products (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "120",
+      "85"
+     ],
+     [
+      "2",
+      "40",
+      "62"
+     ],
+     [
+      "3",
+      "210",
+      "210"
+     ],
+     [
+      "4",
+      "95",
+      "30"
+     ]
+    ]
+   }
+  },
+  "free-energy-laws-s3": {
+   "kind": "quantitative",
+   "title": "When does the protein unfold?",
+   "text": "For the unfolding of a certain protein, the heat taken in is ΔH = +400 kJ/mol and the gain in disorder is ΔS = +1.25 kJ/(mol·K). Use ΔG = ΔH − <i>T</i>ΔS, with <i>T</i> in kelvins (K).",
+   "invented": true,
+   "table": {
+    "caption": "Unfolding of one protein (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "ΔH",
+      "+400 kJ/mol"
+     ],
+     [
+      "ΔS",
+      "+1.25 kJ/(mol·K)"
+     ],
+     [
+      "Body temperature",
+      "310 K (37 °C)"
+     ]
+    ]
+   }
+  },
+  "free-energy-laws-s4": {
+   "kind": "quantitative",
+   "title": "Closed tube, open cell",
+   "text": "A cell turns substance L into M and M into N. A lab puts the same reactions into a sealed tube and measures how much of L is left.",
+   "invented": true,
+   "table": {
+    "caption": "Amount of L over an hour (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "L in the sealed tube (mM)",
+     "L in the living cell (mM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "10.0",
+      "4.0"
+     ],
+     [
+      "10",
+      "5.5",
+      "4.0"
+     ],
+     [
+      "20",
+      "3.1",
+      "4.0"
+     ],
+     [
+      "30",
+      "2.0",
+      "4.0"
+     ],
+     [
+      "60",
+      "2.0",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-free-energy-laws-1",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the first law of thermodynamics say?",
+   "options": [
+    "Energy changes form, but the total stays the same",
+    "Energy is used up a little each time something happens",
+    "Living things make the energy that they need to stay alive",
+    "Each change leaves more disorder in the universe than before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When energy seems to be gone, look for heat.",
+    "options": [
+     "Right: no process makes energy or destroys it.",
+     "It is not used up. Some of it turns into heat, which still counts.",
+     "They take it in as light or food. They do not make it.",
+     "That is the second law."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-2",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much heat did the snail give off, in kJ?",
+   "stimulus": "free-energy-laws-s1",
+   "why": {
+    "correct": "By the first law, what goes in must be accounted for: 52 − 19 − 6 = 27 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        52,
+        19
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        19
+       ]
+      },
+      "why": "The growth holds some of the energy too. Subtract it as well."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          52,
+          19
+         ]
+        },
+        6
+       ]
+      },
+      "why": "The lettuce is the whole supply. The other items are parts of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-3",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the energy eaten became new snail?",
+   "stimulus": "free-energy-laws-s1",
+   "why": {
+    "correct": "$\\frac{6}{52} = 11.5\\%$. Most of the rest left as heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        {
+         "fn": "sub",
+         "args": [
+          52,
+          19
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of what the snail absorbed. The question asks about what it ate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-4",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says the snail breaks the second law, because it builds an ordered body out of chewed leaves. What is the best reply?",
+   "stimulus": "free-energy-laws-s1",
+   "options": [
+    "The law is about machines and heat engines and does not apply to living things",
+    "The body of a snail is less ordered than the leaves that it ate",
+    "The snail destroys some energy, which makes up for the added order",
+    "The heat and waste add more disorder to the surroundings than the body adds order"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Order can rise in one place if it falls by more somewhere else.",
+    "options": [
+     "It applies to everything, living or not.",
+     "A growing body has a lot of order. That is not the way out.",
+     "Energy is not destroyed. That would break the first law.",
+     "Right: count the snail and its surroundings together, and disorder rises."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-5",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is ΔG for reaction 1, in kJ/mol?",
+   "stimulus": "free-energy-laws-s2",
+   "why": {
+    "correct": "ΔG = products − reactants = 85 − 120 = −35 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      85,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "Take the end minus the start. The free energy fell, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-6",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which reaction needs an input of free energy to go forward?",
+   "stimulus": "free-energy-laws-s2",
+   "options": [
+    "Reaction 1",
+    "Reaction 2",
+    "Reaction 3",
+    "Reaction 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the products hold more free energy, something has to supply the difference.",
+    "options": [
+     "Its free energy falls by 35 kJ/mol, so it releases energy.",
+     "Right: the products hold 22 kJ/mol more than the reactants. It is endergonic.",
+     "There is no difference, so it has no net push either way.",
+     "Its free energy falls by 65 kJ/mol, the largest drop here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-7",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is ΔG for the reverse of reaction 4, in kJ/mol?",
+   "stimulus": "free-energy-laws-s2",
+   "why": {
+    "correct": "Going backward, the start is 30 and the end is 95: 95 − 30 = +65 kJ/mol. The size is the same and the sign flips."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      95,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30,
+        95
+       ]
+      },
+      "why": "That is the forward direction. The reverse climbs back up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-8",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true of reaction 3?",
+   "stimulus": "free-energy-laws-s2",
+   "options": [
+    "It has run out of reactants",
+    "It is the fastest of the four",
+    "It is at equilibrium",
+    "It releases the most heat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "ΔG = 0 is the bottom of the hill. The reaction goes both ways at equal rates and can do no work.",
+    "options": [
+     "The two sides have equal free energy. That says nothing about running out.",
+     "ΔG does not tell you about speed.",
+     "Right: ΔG is 0, so forward and reverse reactions balance.",
+     "With no drop in free energy, it has none to give for work."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-9",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is ΔG for unfolding at 300 K, in kJ/mol?",
+   "stimulus": "free-energy-laws-s3",
+   "why": {
+    "correct": "<i>T</i>ΔS = 300 × 1.25 = 375. ΔG = 400 − 375 = +25 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      400,
+      {
+       "fn": "mul",
+       "args": [
+        300,
+        1.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        1.25
+       ]
+      },
+      "why": "That is the <i>T</i>ΔS part. Subtract it from ΔH."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        400,
+        375
+       ]
+      },
+      "why": "There is a minus sign in front of <i>T</i>ΔS."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-10",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what temperature, in kelvins, does ΔG for unfolding become 0?",
+   "stimulus": "free-energy-laws-s3",
+   "why": {
+    "correct": "Set 0 = 400 − <i>T</i> × 1.25. Then $T = \\frac{400}{1.25} = 320$ K, or 47 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        1.25
+       ]
+      },
+      "why": "Divide ΔH by ΔS. Multiplying gives a number with no meaning here."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.25,
+        400
+       ]
+      },
+      "why": "That is upside down. Put ΔH on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-11",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should you expect of this protein as it is warmed from 310 K to 330 K?",
+   "stimulus": "free-energy-laws-s3",
+   "options": [
+    "It is mostly folded at first and mostly unfolded at the end",
+    "It is mostly unfolded at first and mostly folded at the end",
+    "It stays folded, because ΔH is positive at both temperatures",
+    "It stays unfolded, because ΔS is positive at both temperatures"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Unfolding takes in heat but adds disorder. As the temperature rises, disorder counts for more. Cooking an egg uses this.",
+    "options": [
+     "Right: ΔG for unfolding goes from positive to negative at 320 K.",
+     "More warmth favors the more disordered state, which is the unfolded one.",
+     "ΔH is one part. At 330 K the <i>T</i>ΔS part is larger.",
+     "ΔS is one part. At 310 K it is too small to win."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-12",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What has happened in the tube by 30 minutes?",
+   "stimulus": "free-energy-laws-s4",
+   "options": [
+    "The reactions have used up the last of L and stopped",
+    "The reactions stopped when the water in the tube ran out of heat",
+    "The reactions have come to equilibrium",
+    "The reactions have made more L than there was at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No more net change means ΔG has reached 0. A tube at equilibrium can do no work.",
+    "options": [
+     "There is 2.0 mM of L left.",
+     "Nothing in the table is about heat, and water at a steady temperature does not run out of it.",
+     "Right: L no longer changes, though some is left.",
+     "L fell from 10.0 to 2.0 mM."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-13",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "L in the cell is steady at 4.0 mM for the whole hour. Why is this not equilibrium?",
+   "stimulus": "free-energy-laws-s4",
+   "options": [
+    "L in the cell is higher than L in the tube, and equilibrium depends on a low amount",
+    "L keeps coming in and N keeps going out, so material still flows through",
+    "L in the cell does not react, so there is nothing to balance",
+    "L in the cell is made and destroyed by the same single step"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a bathtub with the tap on and the drain open. The level is steady and the water is moving.",
+    "options": [
+     "Equilibrium is not about a low amount. It is about no net reaction.",
+     "Right: the level is steady because supply matches use.",
+     "The cell turns L into M all the time.",
+     "L comes in from outside and leaves by way of M and N."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-14",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The supply of L is cut off, and nothing can leave the cell. What happens to the reactions, given time?",
+   "stimulus": "free-energy-laws-s4",
+   "options": [
+    "They keep going at the same rate, since the cell is alive",
+    "They speed up, since the cell needs more free energy",
+    "They run backward until L is back at 10.0 mM",
+    "They reach equilibrium, and the cell can get no more work from them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell that reaches equilibrium is dead. Life depends on a constant flow of energy and matter.",
+    "options": [
+     "Being alive depends on the flow, and the flow has stopped.",
+     "A need does not drive a reaction. A drop in free energy does.",
+     "That would be uphill, away from equilibrium.",
+     "Right: this is what happened in the tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-15",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are examples of potential energy? Select all that apply.",
+   "options": [
+    "The energy stored in a sugar molecule",
+    "The energy of a blood cell speeding through an artery",
+    "The energy of H<sup>+</sup> piled up on one side of a membrane",
+    "The heat of a warm rock"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Stored, because of position or structure: potential. Moving: kinetic.",
+    "options": [
+     "Right: chemical energy is a kind of potential energy.",
+     "Not this one. Motion is kinetic energy.",
+     "Right: position gives it stored energy.",
+     "Not this one. Heat comes from molecules in motion."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-16",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A certain reaction has ΔG = −50 kJ/mol. Which statement must be true? Select all that apply.",
+   "options": [
+    "It happens quickly",
+    "It gives off light",
+    "It can go forward without added free energy",
+    "It builds large molecules out of small ones"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "ΔG tells you the direction, not the speed. Speed is the subject of How enzymes work.",
+    "options": [
+     "Not certain. Paper in air has a very negative ΔG for burning and can last for centuries.",
+     "Not certain. The energy can leave in other ways.",
+     "Right: this is what a negative ΔG means.",
+     "Not certain. Building usually has a positive ΔG."
+    ]
+   }
+  },
+  {
+   "id": "gbi-free-energy-laws-17",
+   "unit": "energy-enzymes",
+   "topic": "free-energy-laws",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a meal, your muscles join amino acids into protein. Between meals, they break glucose down for energy. Complete the statement.",
+   "why": {
+    "correct": "Building costs, and breaking down pays. Cells use the second to fund the first."
+   },
+   "specific": {
+    "frame": "Joining amino acids is part of ___ pathway and is ___. Breaking glucose down is part of a catabolic pathway and is ___.",
+    "slots": {
+     "a": {
+      "label": "First pathway",
+      "options": [
+       "an anabolic",
+       "a catabolic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Catabolic pathways break molecules down."
+      }
+     },
+     "b": {
+      "label": "Joining amino acids",
+      "options": [
+       "endergonic",
+       "exergonic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Building an ordered chain takes free energy."
+      }
+     },
+     "c": {
+      "label": "Breaking glucose down",
+      "options": [
+       "exergonic",
+       "endergonic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It releases free energy. That is why cells do it."
+      }
+     }
+    },
+    "model": "Joining amino acids is part of an anabolic pathway and is endergonic. Breaking glucose down is part of a catabolic pathway and is exergonic."
+   }
+  }
+ ]
+}
