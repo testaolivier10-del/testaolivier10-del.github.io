@@ -1,0 +1,802 @@
+{
+ "stimuli": {
+  "sample-size-precision-s1": {
+   "kind": "quantitative",
+   "title": "How long does a loon stay under water?",
+   "text": "Biologists want the mean length of a loon's dive on one large lake, with a margin of error of 2 seconds at 95% confidence. In a small first study of 15 dives, the standard deviation was 14 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the loon study (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Margin of error wanted",
+      "2 s"
+     ],
+     [
+      "Confidence level",
+      "95%"
+     ],
+     [
+      "Standard deviation in the first study",
+      "14 s"
+     ]
+    ]
+   }
+  },
+  "sample-size-precision-s2": {
+   "kind": "quantitative",
+   "title": "Gum disease in truck drivers",
+   "text": "A union wants to estimate the proportion of its drivers with gum disease, with a margin of error of 0.03 (3 percentage points) at 95% confidence. In the general population it is about 20%. From past mailings, about 60% of the drivers who are invited take part.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the gum survey (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Margin of error wanted",
+      "0.03"
+     ],
+     [
+      "Planning value for <i>p</i>",
+      "0.20"
+     ],
+     [
+      "Drivers who accept an invitation",
+      "60%"
+     ]
+    ]
+   }
+  },
+  "sample-size-precision-s3": {
+   "kind": "quantitative",
+   "title": "Margins to choose from",
+   "text": "A health office makes a table of the 95% margin of error for a proportion. One person costs \\$12 to test.",
+   "invented": true,
+   "table": {
+    "caption": "Margin of error by sample size (invented data for practice)",
+    "cols": [
+     "Sample size",
+     "True proportion 0.1",
+     "True proportion 0.3",
+     "True proportion 0.5"
+    ],
+    "rows": [
+     [
+      "100",
+      "0.0588",
+      "0.0898",
+      "0.0980"
+     ],
+     [
+      "400",
+      "0.0294",
+      "0.0449",
+      "0.0490"
+     ],
+     [
+      "1,600",
+      "0.0147",
+      "0.0225",
+      "0.0245"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sample-size-precision-1",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do you need to know to find the sample size for estimating a mean with a given margin of error?",
+   "options": [
+    "The true mean, the confidence level and the margin",
+    "A value for σ, the level and the margin",
+    "The size of the population, σ and the true mean",
+    "The margin and the number of samples you will draw"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How precise, how sure, and how variable: three inputs.",
+    "options": [
+     "If you knew the true mean, you would not need a study.",
+     "Right: $n = \\left(\\frac{z^* \\sigma}{E}\\right)^2$.",
+     "The size of a large population does not matter, and the true mean is what you are after.",
+     "You will draw one sample. The formula needs the spread and the confidence level."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-2",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the sample size, before rounding. Then give the sample size as a whole number of dives.",
+   "stimulus": "sample-size-precision-s1",
+   "why": {
+    "correct": "$\\left(\\frac{1.96 \\times 14}{2}\\right)^2 = 13.72^2 = 188.2$. Round <i>up</i>: 189 dives. With 188 the margin would be a little above 2 seconds."
+   },
+   "setup": {
+    "answer": "(1.96*14/2)^2",
+    "mistakes": [
+     {
+      "expr": "1.96*14/2*1",
+      "why": "Square the result. This is the square root of <i>n</i>."
+     },
+     {
+      "expr": "(1.96*2/14)^2",
+      "why": "The margin belongs at the bottom: a smaller margin needs a larger sample."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "nMean",
+      "args": [
+       14,
+       2,
+       0.95
+      ]
+     },
+     "prob": false,
+     "tol": 0.9
+    }
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-3",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The team has time for just 100 dives. What margin of error should it expect at 95% confidence, in seconds? Use <i>z</i>* = 1.96.",
+   "stimulus": "sample-size-precision-s1",
+   "why": {
+    "correct": "$1.96 \\times \\frac{14}{\\sqrt{100}} = 2.74$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.96,
+      {
+       "fn": "se",
+       "args": [
+        14,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.96,
+        {
+         "fn": "div",
+         "args": [
+          14,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the square root of 100, which is 10."
+     },
+     {
+      "value": 1.4,
+      "why": "That is the standard error. Multiply it by 1.96."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-4",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many dives are needed if a margin of 4 seconds is good enough?",
+   "stimulus": "sample-size-precision-s1",
+   "why": {
+    "correct": "$\\left(\\frac{1.96 \\times 14}{4}\\right)^2 = 47.06$, so 48 dives. Twice the margin takes about a quarter of the sample."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nMean",
+     "args": [
+      14,
+      4,
+      0.95
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        189,
+        2
+       ]
+      },
+      "why": "Twice the margin does not halve the sample. It divides it by 4."
+     },
+     {
+      "value": 47,
+      "why": "47.06 is more than 47, so 47 dives fall just short. Round up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-5",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team could follow six loons and time 189 dives, about 32 from each bird. What is the problem?",
+   "stimulus": "sample-size-precision-s1",
+   "options": [
+    "189 dives are fewer than the formula asks for",
+    "Each bird would have to be timed the same number of times",
+    "The mean of 32 dives per bird is hard to work out",
+    "Dives of one bird are alike, so they count for less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More loons with fewer dives each would be a far better plan.",
+    "options": [
+     "189 is exactly what it asks for.",
+     "Equal numbers are not the issue.",
+     "It is easy to work out.",
+     "Right: the formula takes 189 independent dives. Here there are 6 independent birds."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-6",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many drivers have to take part?",
+   "stimulus": "sample-size-precision-s2",
+   "why": {
+    "correct": "$0.20 \\times 0.80 \\times \\left(\\frac{1.96}{0.03}\\right)^2 = 682.95$, so 683 drivers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nProp",
+     "args": [
+      0.2,
+      0.03,
+      0.95
+     ]
+    },
+    "prob": false,
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nProp",
+       "args": [
+        0.5,
+        0.03,
+        0.95
+       ]
+      },
+      "why": "That uses 0.5. The union has a better planning value, 0.20."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.8,
+        {
+         "fn": "div",
+         "args": [
+          1.96,
+          0.03
+         ]
+        }
+       ]
+      },
+      "why": "Square the fraction $\\frac{1.96}{0.03}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-7",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many drivers should be invited?",
+   "stimulus": "sample-size-precision-s2",
+   "why": {
+    "correct": "60% of the invited drivers should be 683: $\\frac{683}{0.60} = 1138.3$, so about 1,139 invitations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      683,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        683,
+        0.6
+       ]
+      },
+      "why": "You multiplied. More people have to be invited than take part."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        683,
+        1.4
+       ]
+      },
+      "why": "Adding 40% is not enough: 60% of 956 is just 574."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-8",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The invitations bring 683 drivers. What worry remains?",
+   "stimulus": "sample-size-precision-s2",
+   "options": [
+    "Those who came may differ from those who did not",
+    "The margin of error is larger than was planned for",
+    "The sample is too small a share of the truck drivers",
+    "The planning value was a guess, so the interval is wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inviting more people replaces the numbers. It does not remove nonresponse bias.",
+    "options": [
+     "Right: drivers with painful gums may be more, or less, willing to come. A large sample does not repair that.",
+     "It is as planned, if about 20% have the disease.",
+     "The share does not matter as long as it is small.",
+     "The interval uses the sample proportion, not the planning value."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-9",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the drivers are recruited by depot, whole depots at a time. Drivers of one depot are somewhat alike, and the design effect is 1.5. How many have to take part now?",
+   "stimulus": "sample-size-precision-s2",
+   "why": {
+    "correct": "Multiply by the design effect: $683 \\times 1.5 = 1024.5$, so 1,025 drivers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      683,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 1.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        683,
+        1.5
+       ]
+      },
+      "why": "Clusters give less information per person, so the sample has to grow."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        683,
+        {
+         "fn": "pow",
+         "args": [
+          1.5,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The design effect already applies to the sample size. Do not square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-10",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The office wants a margin of at most 0.05, whatever the true proportion is. Which sample size in the table is the smallest that will do?",
+   "stimulus": "sample-size-precision-s3",
+   "options": [
+    "100, since its margin is close to 0.05 for a proportion of 0.1",
+    "1,600, since the largest sample is the safest one",
+    "400, since its largest margin is 0.049",
+    "No size in the table, since the true proportion is unknown"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a sample is large enough for a proportion of 0.5, it is large enough for any proportion.",
+    "options": [
+     "0.0588 is above 0.05, and the other columns are worse.",
+     "It works, but it costs four times as much as needed.",
+     "Right: the column for 0.5 is the worst case, and it still fits.",
+     "The column for 0.5 covers the worst case."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-11",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much more does it cost, in dollars, to go from a margin of 0.049 to a margin of 0.0245 in the last column?",
+   "stimulus": "sample-size-precision-s3",
+   "why": {
+    "correct": "$1600 - 400 = 1200$ more people, and $1200 \\times 12 = 14400$ dollars. Half the margin costs four times as much in total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1600,
+        400
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        12
+       ]
+      },
+      "why": "That is the cost of the first 400. The question asks for the extra cost."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1600,
+        12
+       ]
+      },
+      "why": "That is the total for 1,600. Take away the cost of the first 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-12",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What margin would you expect for a sample of 6,400 and a true proportion of 0.5?",
+   "stimulus": "sample-size-precision-s3",
+   "why": {
+    "correct": "6,400 is 4 times 1,600, so the margin halves again: $\\frac{0.0245}{2} = 0.012$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "zCrit",
+       "args": [
+        0.95
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.25,
+          6400
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.0245,
+        4
+       ]
+      },
+      "why": "Four times the sample divides the margin by 2, not by 4."
+     },
+     {
+      "value": 0.0245,
+      "why": "That is the margin for 1,600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-13",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nobody has any idea what the proportion will be. Which planning value is safe?",
+   "options": [
+    "0.1, because rare traits need the most people",
+    "0.5, because it gives the largest sample size",
+    "0.95, because the confidence level is 95%",
+    "1.0, because that is the largest proportion there is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "0.5 is safe but can be wasteful. If you know that the proportion is small, use that.",
+    "options": [
+     "For a fixed margin in percentage points, a proportion near 0 needs fewer people.",
+     "Right: $p(1 - p)$ is largest at 0.5, so the sample is large enough in any case.",
+     "The confidence level goes into <i>z</i>*, not into <i>p</i>.",
+     "Then $p(1 - p) = 0$, and the formula asks for nobody."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-14",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes to a plan lower the required sample size? Select all that apply.",
+   "options": [
+    "A larger margin of error",
+    "A higher confidence level",
+    "A larger planning value for σ",
+    "A more precise instrument"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Precision, confidence and scatter all pull on the same formula.",
+    "options": [
+     "Right: less precision takes fewer people.",
+     "The multiplier grows, and so does the sample.",
+     "More variable individuals need a larger sample.",
+     "Right: less scatter means a smaller σ."
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-15",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A town has just 500 beekeepers. For a margin of 0.05 at 95% confidence and a planning value of 0.5, the usual formula gives $n_0 = 385$. With the finite population correction, the sample is $\\frac{n_0}{1 + (n_0 - 1)/N}$. How many beekeepers are needed?",
+   "why": {
+    "correct": "$\\frac{385}{1 + \\frac{384}{500}} = \\frac{385}{1.768} = 217.8$, so 218 beekeepers. In a small population each one tells you more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      385,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          384,
+          500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "value": 385,
+      "why": "That is $n_0$, the answer for a very large population."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        385,
+        {
+         "fn": "div",
+         "args": [
+          384,
+          500
+         ]
+        }
+       ]
+      },
+      "why": "Divide by $1 + \\frac{384}{500}$. Do not multiply by the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-16",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about planning a study.",
+   "why": {
+    "correct": "Square the factor, and round up."
+   },
+   "specific": {
+    "frame": "To cut the margin of error to a third, you need ___ times the sample. When the formula gives 212.1, use ___.",
+    "slots": {
+     "a": {
+      "label": "Factor",
+      "options": [
+       "9",
+       "3",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The margin falls with the square root of <i>n</i>, so the factor is squared.",
+       "2": "Square the 3. Do not double it."
+      }
+     },
+     "b": {
+      "label": "Sample size",
+      "options": [
+       "213",
+       "212"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With 212 the margin is slightly larger than you wanted. Round up."
+      }
+     }
+    },
+    "model": "To cut the margin of error to a third, you need 9 times the sample. When the formula gives 212.1, use 213."
+   }
+  },
+  {
+   "id": "bst-sample-size-precision-17",
+   "unit": "estimation",
+   "topic": "sample-size-precision",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "You plan to estimate the mean length of a bell-shaped population of centipedes. An old book says that nearly all of them, about 95%, are between 20 and 60 mm long. Use the range divided by 4 as a planning value for σ. How many centipedes give a margin of 2.5 mm at 95% confidence?",
+   "why": {
+    "correct": "The planning value is $\\frac{60 - 20}{4} = 10$ mm. Then $\\left(\\frac{1.96 \\times 10}{2.5}\\right)^2 = 61.5$, so 62 centipedes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nMean",
+     "args": [
+      10,
+      2.5,
+      0.95
+     ]
+    },
+    "prob": false,
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nMean",
+       "args": [
+        40,
+        2.5,
+        0.95
+       ]
+      },
+      "why": "40 mm is the whole range. Divide it by 4 first."
+     },
+     {
+      "value": 8,
+      "why": "7.84 is the number before squaring."
+     }
+    ]
+   }
+  }
+ ]
+}

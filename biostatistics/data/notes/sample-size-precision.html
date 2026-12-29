@@ -1,0 +1,63 @@
+<p>A dietitian wants to know how much salt a school lunch contains on average in one large city. Each lab test costs money. Ten lunches would be cheap and tell little. A thousand would be precise and use up the budget. How many are enough?</p>
+<p>That depends on what "enough" means. So the first step is not statistics. It is a decision: <i>how large a margin of error can you live with?</i></p>
+
+<h2>Turn the margin around</h2>
+<p>You know the margin of error for a mean. Call it <i>E</i>:</p>
+<p>$$E = z^* \frac{\sigma}{\sqrt{n}} \qquad \text{so} \qquad n = \left(\frac{z^* \sigma}{E}\right)^2$$</p>
+<p>This is the <b>required sample size</b>. One input is a problem: σ. You do not have the data yet. You need a <b>planning value</b>, a guess made before the study. Good sources are</p>
+<ul>
+<li>an earlier paper on something similar,</li>
+<li>a <b>pilot study</b>, a small first round that also tests your methods,</li>
+<li>the likely range, divided by 4. In bell-shaped data, about 95% of the values span 4 standard deviations.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: salt in lunches.</b> A pilot study of 12 lunches gave a standard deviation of 240 mg of sodium. How many lunches give a margin of 50 mg at 95% confidence?</p>
+<p><b>1. Insert.</b> $\frac{1.96 \times 240}{50} = 9.41$.</p>
+<p><b>2. Square.</b> $9.41^2 = 88.5$.</p>
+<p><b>3. Round up.</b> 89 lunches. With 88 the margin would be a touch too large.</p>
+<p><b>4. Read it.</b> If lunches vary about as much as in the pilot study, 89 of them will pin the mean down to within about 50 mg.</p>
+</div>
+<p>The formula uses <i>z</i>*, though the interval will use <i>t</i>*. For samples above 30 or so that changes little: here <i>t</i>* asks for 91 lunches. For small samples it matters more. If σ = 6 and <i>E</i> = 3, the formula says 16, and <i>t</i>* needs 18.</p>
+
+<h2>Proportions</h2>
+<p>For a proportion the spread comes from <i>p</i> itself:</p>
+<p>$$n = p(1 - p)\left(\frac{z^*}{E}\right)^2$$</p>
+<p>Again you need a planning value, this time for <i>p</i>. If you have none, use 0.5. It gives the largest possible answer, so the sample cannot turn out too small.</p>
+<figure id="fig-half" data-fig="sample-size-planning-value"><figcaption>For a margin of 5 percentage points. If you know that the proportion is near 0.1, planning with 0.5 would test almost three times as many people as needed.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: ticks on dogs.</b> A town vet wants the proportion of dogs that carry ticks, within 4 percentage points, at 95% confidence. A nearby town found 15%. From experience, 70% of owners who are asked will bring their dog. How many owners should the vet ask?</p>
+<p><b>1. Planning value.</b> $p = 0.15$, so $p(1 - p) = 0.1275$.</p>
+<p><b>2. Formula.</b> $0.1275 \times \left(\frac{1.96}{0.04}\right)^2 = 0.1275 \times 2401 = 306.1$. Round up: 307 dogs.</p>
+<p><b>3. Refusals.</b> $\frac{307}{0.70} = 438.6$. Ask 439 owners.</p>
+<p><b>4. Without a planning value.</b> With 0.5 the formula gives 601 dogs, about twice as many.</p>
+</div>
+<p>Write <i>E</i> as a proportion, 0.04 and not 4. And "within 4 points" is the margin, not the full width of the interval.</p>
+
+<h2>The price of precision</h2>
+<figure id="fig-price" data-fig="sample-size-margin-curve"><figcaption>For a proportion near 0.5 at 95% confidence. Many national polls stop near 1,000 people, where the margin is about 3 points.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>If you</th><th>the sample size</th></tr></thead>
+<tbody>
+<tr><th>halve the margin</th><td>is multiplied by 4</td></tr>
+<tr><th>cut the margin to a tenth</th><td>is multiplied by 100</td></tr>
+<tr><th>go from 95% to 99%</th><td>is multiplied by about 1.7</td></tr>
+<tr><th>study individuals with twice the spread</th><td>is multiplied by 4</td></tr>
+</tbody>
+</table>
+
+<h2>From the formula to a real plan</h2>
+<p>The formula gives the number of <i>independent</i> individuals with <i>usable</i> data. Real studies need more.</p>
+<ul>
+<li><b>Refusals and dropouts.</b> Divide by the share that you expect to finish. This keeps the margin. It does not remove the bias if the missing people are different.</li>
+<li><b>Clusters.</b> Children from one school are alike. If you sample whole schools, multiply by the <b>design effect</b>, which is 1 for a simple random sample and often somewhere from 1.5 to 3 for clusters.</li>
+<li><b>Small populations.</b> If $n_0$ is a large part of the population size <i>N</i>, you can do with fewer: $n = \frac{n_0}{1 + (n_0 - 1)/N}$. For 385 people from a town of 300 that gives 169.</li>
+</ul>
+<p>This topic plans for an <i>interval</i>: how precisely will you know one number? Many studies want to compare two groups. For them the question is how likely the study is to detect a difference, and a later topic, Planning a study, has its own formula.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Rounding to the nearest number.</b> 306.1 becomes 307. Always round up.</li>
+<li><b>Forgetting to square.</b> An answer such as 9 lunches is a warning sign.</li>
+<li><b>Using the width as the margin.</b> An interval 10 units wide has a margin of 5.</li>
+<li><b>Taking 10% of the population.</b> There is no such rule for precision.</li>
+</ul>
