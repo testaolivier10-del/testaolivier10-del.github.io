@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "transcription-basics-s1": {
+   "kind": "quantitative",
+   "title": "One stretch of DNA, two directions",
+   "text": "Here is a short piece of DNA from a microbe that lives in a hot spring:<br>5′-GGCATTAACGTC-3′ (top strand)<br>3′-CCGTAATTGCAG-5′ (bottom strand)",
+   "invented": true,
+   "table": {
+    "caption": "Two cases to compare (invented data for practice)",
+    "cols": [
+     "Case",
+     "Where the promoter is",
+     "Direction of RNA polymerase"
+    ],
+    "rows": [
+     [
+      "1",
+      "Left of this piece",
+      "to the right"
+     ],
+     [
+      "2",
+      "Right of this piece",
+      "to the left"
+     ]
+    ]
+   }
+  },
+  "transcription-basics-s2": {
+   "kind": "quantitative",
+   "title": "Glue on demand",
+   "text": "A mussel holds on to rocks with threads of protein. When a thread breaks, cells in its foot copy a glue gene again and again. Many polymerases follow each other along the gene. Suppose that they all move at the same speed.",
+   "invented": true,
+   "table": {
+    "caption": "Transcription of a glue gene (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Length of the copied stretch",
+      "6,000 bases"
+     ],
+     [
+      "Speed of RNA polymerase",
+      "30 bases per second"
+     ],
+     [
+      "Time between one start and the next",
+      "8 seconds"
+     ]
+    ]
+   }
+  },
+  "transcription-basics-s3": {
+   "kind": "quantitative",
+   "title": "Two poisons",
+   "text": "A mushroom makes poison M. A soil bacterium makes poison S. Both stick to an RNA polymerase and stop it. Three kinds of cells get one poison each, at the same dose, and the amount of new RNA is measured.",
+   "invented": true,
+   "table": {
+    "caption": "New RNA made in 30 minutes (percent of the amount without poison) (invented data for practice)",
+    "cols": [
+     "Cells",
+     "No poison",
+     "Poison M",
+     "Poison S"
+    ],
+    "rows": [
+     [
+      "Gut bacteria",
+      "100",
+      "97",
+      "4"
+     ],
+     [
+      "Yeast",
+      "100",
+      "21",
+      "99"
+     ],
+     [
+      "Frog skin cells",
+      "100",
+      "12",
+      "96"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-transcription-basics-1",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a promoter do?",
+   "options": [
+    "It shows RNA polymerase where to start",
+    "It is the first part of the RNA and is read by the ribosome",
+    "It is an enzyme that joins the nucleotides of the new RNA",
+    "It tells RNA polymerase to let go of the finished RNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No promoter, no transcription. A gene without one is silent, even if all of its codons are intact.",
+    "options": [
+     "Right: the enzyme attaches there, and the promoter faces in one direction.",
+     "The promoter lies before the start of the copied stretch, so it is usually not in the RNA.",
+     "That is RNA polymerase. A promoter is a stretch of DNA.",
+     "That is the job of a terminator."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-2",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the RNA in case 1?",
+   "stimulus": "transcription-basics-s1",
+   "options": [
+    "5′-CCGUAAUUGCAG-3′",
+    "5′-GGCATTAACGTC-3′",
+    "5′-GGCAUUAACGUC-3′",
+    "5′-GACGUUAAUGCC-3′"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "RNA grows from 5′ to 3′. To grow toward the right it must pair with the strand whose 3′ end is on the left. That is the bottom one.",
+    "options": [
+     "These bases match the bottom strand. The RNA has to pair with it.",
+     "RNA has U where DNA has T.",
+     "Right: the bottom strand is read from its 3′ end, so the RNA looks like the top strand with U for T.",
+     "This is the RNA for the other direction."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-3",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the RNA in case 2?",
+   "stimulus": "transcription-basics-s1",
+   "options": [
+    "5′-GGCAUUAACGUC-3′",
+    "5′-CUGCAAUUACGG-3′",
+    "5′-CCGUAAUUGCAG-3′",
+    "5′-GACGUUAAUGCC-3′"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Moving to the left, the enzyme reads the top strand from 3′ to 5′. Write the RNA from its own 5′ end, which is on the right.",
+    "options": [
+     "This is the RNA made when the enzyme moves to the right.",
+     "These are the bases of the top strand read backward. Pair with them instead.",
+     "The bases are right, but the ends are the wrong way around.",
+     "Right: now the top strand is the template. The RNA begins at the right and matches the bottom strand."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-4",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What decides which of the two strands is the template for a gene?",
+   "stimulus": "transcription-basics-s1",
+   "options": [
+    "The strand with more G and C is read",
+    "The way in which the promoter faces",
+    "The strand that was made last is read",
+    "The top strand is read in each gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Once the direction is set, the template is set too, because RNA can grow only from 5′ to 3′.",
+    "options": [
+     "The share of G and C does not matter. The promoter does.",
+     "Right: it aims RNA polymerase in one direction, and only one strand can be read in that direction.",
+     "Old and new strands serve equally well.",
+     "“Top” is just a way of drawing. On one chromosome different genes use different strands."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-5",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many seconds does one RNA polymerase need to copy the gene?",
+   "stimulus": "transcription-basics-s2",
+   "why": {
+    "correct": "6,000 bases ÷ 30 bases per second = 200 seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 180000,
+      "why": "Dividing gives a time: bases ÷ (bases per second)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-6",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of polymerases on the gene at one time, once the first one has reached the end. Then give the number.",
+   "stimulus": "transcription-basics-s2",
+   "why": {
+    "correct": "One polymerase spends 200 seconds on the gene. In that time a new one starts every 8 seconds: 200 ÷ 8 = 25."
+   },
+   "setup": {
+    "answer": "(6000 / 30) / 8",
+    "mistakes": [
+     {
+      "expr": "6000 / (30 * 0 + 8)",
+      "why": "8 is a time in seconds, not a distance. First find how long one polymerase stays on the gene."
+     },
+     {
+      "expr": "(6000 / 30) * 8",
+      "why": "A longer wait between starts means fewer polymerases, so divide by 8."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6000,
+         30
+        ]
+       },
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-7",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The first polymerase starts at time zero, and a new one starts every 8 seconds after it. How many finished RNAs are there after exactly 10 minutes?",
+   "stimulus": "transcription-basics-s2",
+   "why": {
+    "correct": "The first RNA is finished at 200 seconds. After that one is finished every 8 seconds. (600 − 200) ÷ 8 = 50, plus the first one, gives 51."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          600,
+          200
+         ]
+        },
+        8
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "RNAs",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That counts starts in 10 minutes. The last ones are still on the gene."
+     },
+     {
+      "value": 50,
+      "why": "Do not forget the first RNA, finished at 200 seconds."
+     },
+     {
+      "value": 3,
+      "why": "That would be right if each polymerase waited for the one in front to finish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-8",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A change in the promoter lets polymerases start every 4 seconds. The speed stays the same. What changes?",
+   "stimulus": "transcription-basics-s2",
+   "options": [
+    "More RNA is made per minute, and each RNA takes just as long",
+    "More RNA is made per minute, because each RNA takes half as long",
+    "The RNA becomes twice as long, and the number per minute stays the same",
+    "The same amount of RNA is made, with fewer polymerases on the gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most control of transcription works this way. It changes how often copying starts.",
+    "options": [
+     "Right: a stronger promoter means more starts. It does not make the enzyme run faster.",
+     "The time for one RNA depends on length and speed, and both are unchanged.",
+     "The length is set by where copying starts and ends.",
+     "Twice as many starts put twice as many polymerases on the gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-9",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the results say about the two poisons?",
+   "stimulus": "transcription-basics-s3",
+   "options": [
+    "M stops RNA polymerase in the three kinds of cells, and S does so in bacteria",
+    "M acts on animals alone, and S acts on yeast and bacteria",
+    "M acts mainly on eukaryotes, S mainly on bacteria",
+    "M and S attach to the same place on the same enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Yeast and frog cells are both eukaryotic. They share the enzyme from a common ancestor.",
+    "options": [
+     "In bacteria M has almost no effect: 97%.",
+     "Yeast is hit by M (21%) and is not hit by S (99%).",
+     "Right: yeast and frogs are eukaryotes. Their RNA polymerases differ in shape from the one in bacteria.",
+     "Then the same cells would be hit by both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-10",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which poison is the better starting point for a medicine against bacteria in people, and why?",
+   "stimulus": "transcription-basics-s3",
+   "options": [
+    "M, because it hits the most kinds of cells",
+    "M, because it leaves a little RNA in frog cells",
+    "S, because it stops RNA polymerase in the three kinds of cells",
+    "S, because it hits bacteria and spares animal cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A real medicine called rifampin works this way. It is used against tuberculosis.",
+    "options": [
+     "It hits the cells of the patient and spares the bacteria.",
+     "The aim is to stop the bacteria, and M does not.",
+     "In yeast and frog cells it does next to nothing.",
+     "Right: a good medicine of this kind attacks something that differs between bacteria and people."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-11",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the frog cells with poison M, the amount of most proteins falls slowly over many hours, not at once. Why?",
+   "stimulus": "transcription-basics-s3",
+   "options": [
+    "The poison takes hours to enter each of the cells",
+    "Ribosomes go on reading mRNA that was made before",
+    "Ribosomes can read DNA when no RNA is made",
+    "The cells copy proteins from other proteins for a while"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why poisoning by some wild mushrooms, such as the death cap, can seem mild at first. The liver is damaged over the days that follow.",
+    "options": [
+     "New RNA had already dropped to 12% within 30 minutes.",
+     "Right: translation continues until the old mRNA and the old proteins have broken down.",
+     "Ribosomes read RNA only.",
+     "Information does not flow from protein to protein."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-12",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "RNA polymerase needs a while to copy a long gene. A lungfish gene is 1,200,000 base pairs long, and the enzyme copies 40 bases per second. How many hours does one RNA take?",
+   "why": {
+    "correct": "1,200,000 ÷ 40 = 30,000 seconds. 30,000 ÷ 3,600 = 8.3 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1200000,
+        40
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "unit": "h",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1200000,
+        40
+       ]
+      },
+      "why": "That is in seconds. Divide by 3,600 to get hours."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1200000,
+          40
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is in minutes. Divide by 60 once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-13",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does RNA polymerase differ from DNA polymerase?",
+   "options": [
+    "It can start a new strand without a primer",
+    "It builds its strand from the 3′ end to the 5′ end",
+    "It reads both strands of the DNA at the same time",
+    "It needs helicase to open the double helix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two enzymes also use different sugars, and RNA polymerase copies one stretch rather than the whole chromosome.",
+    "options": [
+     "Right: it joins the first two nucleotides by itself.",
+     "Both enzymes build from 5′ to 3′.",
+     "It reads one strand, the template.",
+     "RNA polymerase opens the helix itself."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-14",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a bacterium the terminator of a gene is deleted. What is the most likely result?",
+   "options": [
+    "No RNA is made from the gene",
+    "The RNA is copied from the other strand",
+    "The RNA is longer than usual",
+    "The protein starts at a different codon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The protein may even be unchanged, since the stop codon is still there. A terminator ends transcription. A stop codon ends translation.",
+    "options": [
+     "The promoter is intact, so copying still starts.",
+     "The promoter sets the strand, and it has not changed.",
+     "Right: the enzyme runs past the old end into the DNA that follows.",
+     "The start codon is still where it was."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-15",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the description of a gene in a eukaryote.",
+   "why": {
+    "correct": "In bacteria RNA polymerase recognizes the promoter with a part of its own, called sigma. In eukaryotes separate proteins do this."
+   },
+   "specific": {
+    "frame": "Proteins called ___ gather at the promoter, often at the ___. Then RNA polymerase joins them and copies the ___ strand.",
+    "slots": {
+     "a": {
+      "label": "Proteins",
+      "options": [
+       "transcription factors",
+       "growth factors",
+       "histone chaperones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growth factors are signals between cells.",
+       "2": "The proteins that help the polymerase to find its place are transcription factors."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "TATA box",
+       "stop codon",
+       "centromere"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stop codon is far from the promoter and ends translation.",
+       "2": "A centromere holds sister chromatids together."
+      }
+     },
+     "c": {
+      "label": "Strand",
+      "options": [
+       "template",
+       "coding",
+       "lagging"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coding strand is not read. It looks like the RNA.",
+       "2": "Leading and lagging strands belong to replication."
+      }
+     }
+    },
+    "model": "Proteins called transcription factors gather at the promoter, often at the TATA box. Then RNA polymerase joins them and copies the template strand."
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-16",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these happen both in replication and in transcription? Select all that apply.",
+   "options": [
+    "The new strand grows from its 5′ end to its 3′ end",
+    "Bases are matched by pairing with a DNA strand",
+    "The whole chromosome is copied, from end to end",
+    "The new strand stays paired with its template"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Both use base pairing. They differ in how much is copied, how often, and what becomes of the copy.",
+    "options": [
+     "Right: nucleotides are added at the 3′ end in both.",
+     "Right: base pairing makes the copy faithful in both.",
+     "Not right: transcription copies one stretch at a time.",
+     "Not right: the RNA peels off, and the two DNA strands close again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-basics-17",
+   "unit": "gene-to-protein",
+   "topic": "transcription-basics",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gene’s coding strand reads 5′-…ATGCCGTAA…-3′. Which statement is right? Select all that apply.",
+   "options": [
+    "Its mRNA contains 5′-UACGGCAUU-3′",
+    "RNA polymerase reads this strand from left to right",
+    "Its template strand reads 5′-ATGCCGTAA-3′ as well",
+    "Its mRNA contains 5′-AUGCCGUAA-3′"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Sequences of genes are usually published as the coding strand, because you can read the codons from it at once.",
+    "options": [
+     "Not right: these bases pair with the coding strand. The mRNA pairs with the template.",
+     "Not right: it reads the other one. That is why this one is called nontemplate.",
+     "Not right: the two strands pair, so they do not have the same bases.",
+     "Right: the mRNA has the same order as the coding strand, with U for T."
+    ]
+   }
+  }
+ ]
+}
