@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "allergic-diseases-s1": {
+   "kind": "quantitative",
+   "title": "A morning in a barn",
+   "text": "A student with allergic asthma spends 20 minutes in a hay barn at 8:00. Her airflow is measured all day as the volume she can blow out in one second (FEV1), in liters. Her usual value is 3.20 L.",
+   "invented": true,
+   "table": {
+    "caption": "FEV1 through one day (invented data for practice)",
+    "cols": [
+     "Time",
+     "FEV1 (L)",
+     "What she notices"
+    ],
+    "rows": [
+     [
+      "07:45 (before)",
+      "3.20",
+      "nothing"
+     ],
+     [
+      "08:30",
+      "2.08",
+      "tight chest, wheeze"
+     ],
+     [
+      "09:30",
+      "3.04",
+      "better after an inhaler"
+     ],
+     [
+      "14:00",
+      "2.94",
+      "a little cough"
+     ],
+     [
+      "18:00",
+      "2.24",
+      "wheeze again, no new exposure"
+     ],
+     [
+      "Next 08:00",
+      "3.14",
+      "nearly back"
+     ]
+    ]
+   }
+  },
+  "allergic-diseases-s2": {
+   "kind": "quantitative",
+   "title": "A food challenge",
+   "text": "Four children with a suspected peanut allergy eat rising doses under medical watch. Each dose is given 20 minutes after the one before. The table shows the dose at which clear symptoms began, if any.",
+   "invented": true,
+   "table": {
+    "caption": "Doses of peanut protein eaten, in milligrams (invented data for practice)",
+    "cols": [
+     "Child",
+     "IgE to peanut (kU/L)",
+     "Skin swelling (mm)",
+     "Symptoms began at",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "W",
+      "0.8",
+      "4",
+      "not reached",
+      "ate the whole 4,000 mg portion"
+     ],
+     [
+      "X",
+      "14",
+      "9",
+      "30 mg",
+      "hives, vomiting"
+     ],
+     [
+      "Y",
+      "62",
+      "13",
+      "1,000 mg",
+      "hives only"
+     ],
+     [
+      "Z",
+      "3.1",
+      "7",
+      "100 mg",
+      "hives, wheeze, faint"
+     ]
+    ]
+   }
+  },
+  "allergic-diseases-s3": {
+   "kind": "quantitative",
+   "title": "Thirty minutes after a bite",
+   "text": "A 19-year-old eats a sauce containing cashew at a restaurant. The ambulance crew records what they find.",
+   "invented": true,
+   "table": {
+    "caption": "One reaction, before and after treatment (invented data for practice)",
+    "cols": [
+     "Minutes after eating",
+     "Blood pressure (mmHg)",
+     "Breathing",
+     "Skin"
+    ],
+    "rows": [
+     [
+      "5",
+      "118/74",
+      "normal",
+      "hives on the neck"
+     ],
+     [
+      "12",
+      "92/56",
+      "wheeze, hoarse voice",
+      "hives spreading"
+     ],
+     [
+      "14 (epinephrine into the thigh)",
+      "",
+      "",
+      ""
+     ],
+     [
+      "22",
+      "106/64",
+      "wheeze easing",
+      "hives fading"
+     ],
+     [
+      "35",
+      "118/70",
+      "clear",
+      "pale marks only"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-allergic-diseases-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage had her FEV1 fallen at 08:30?",
+   "stimulus": "allergic-diseases-s1",
+   "why": {
+    "correct": "$3.20 - 2.08 = 1.12$ L, and $\\frac{1.12}{3.20} = 35\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.12,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.08,
+        3.2
+       ]
+      },
+      "why": "That is what is left of her usual value, not the fall."
+     },
+     {
+      "value": 1.12,
+      "why": "That is the fall in liters. The question asks for a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the second dip at 18:00?",
+   "stimulus": "allergic-diseases-s1",
+   "options": [
+    "Her measurement technique getting worse as the day went on",
+    "The inhaler from 09:30 wearing off and leaving the airway worse",
+    "A late-phase reaction from the morning exposure",
+    "A new exposure that she did not notice in the afternoon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the clinic this is called the late asthmatic response, and it is the same late phase you met in the skin.",
+    "options": [
+     "A drop of 30% is far larger than the scatter between good attempts.",
+     "A reliever inhaler wears off without making the airway tighter than before.",
+     "Right: cells called in that morning keep the airway inflamed and narrow hours later.",
+     "The second dip needs no new allergen, and nothing in the day points to one."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She takes an inhaled steroid every day for three months and repeats the barn visit. What is the most likely change?",
+   "stimulus": "allergic-diseases-s1",
+   "options": [
+    "Both dips unchanged, because the allergen dose is the same",
+    "No dip at either time, since the drug blocks release",
+    "A larger morning dip and a smaller evening dip",
+    "A smaller evening dip, with the morning dip still there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reliever for the muscle, controller for the inflammation. The two work on different parts of the day.",
+    "options": [
+     "The response to a given dose is what treatment changes.",
+     "Steroids act over hours through transcription, so a mast cell with loaded IgE still responds.",
+     "Nothing in a steroid makes the immediate reaction worse.",
+     "Right: steroids act on the cells of the late phase and on the inflamed lining, not on release from mast cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A month later, cold air on a run makes her cough and wheeze although no hay is near. What does this show?",
+   "stimulus": "allergic-diseases-s1",
+   "options": [
+    "That she has become sensitized to something in cold air",
+    "That her asthma has turned into a different disease of the lung",
+    "Airway hyperresponsiveness, set off by ordinary triggers",
+    "That the inhaled steroid has damaged the lining of her airway"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why treatment aims at the inflammation and not only at the attacks.",
+    "options": [
+     "Cold air is not a protein, so there is no IgE against it.",
+     "One disease with two kinds of trigger is the usual picture here.",
+     "Right: once inflamed, the airway answers cold air, smoke or exercise far more than a healthy one.",
+     "Inhaled steroids calm the lining; they do not make it twitchy."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does child W show about blood and skin tests?",
+   "stimulus": "allergic-diseases-s2",
+   "options": [
+    "The tests were run wrongly and should be repeated",
+    "W will react to peanut once the dose is doubled again",
+    "W is allergic but had taken an antihistamine that morning",
+    "They show sensitization, not allergy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sensitization is common; allergy, meaning symptoms on eating, is less so.",
+    "options": [
+     "Both tests agree with each other, and the pattern is common.",
+     "A full portion was already eaten, which is more than most meals hold.",
+     "Nothing suggests this, and a challenge is done without such drugs.",
+     "Right: W has IgE against peanut and eats a full portion with no reaction."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the results of Y and Z say about the size of the test results?",
+   "stimulus": "allergic-diseases-s2",
+   "options": [
+    "They are of little use and should be dropped from practice",
+    "They predict severity well, since Y reacted at the higher dose",
+    "They show that Z was tested too early after the last meal",
+    "They predict how likely allergy is, not how severe"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a number on a report is never read as a danger score on its own.",
+    "options": [
+     "They sort the likely from the unlikely well, and they guided which children to challenge.",
+     "Y has far more IgE than Z and the milder reaction, so the numbers run the wrong way.",
+     "A challenge is done fasting, and that does not change the IgE level.",
+     "Right: Y has the highest IgE and reacts mildly at a high dose, while Z reacts severely at a low one."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One peanut kernel holds about 250 mg of protein. How many kernels would hold the 30 mg at which child X reacted?",
+   "stimulus": "allergic-diseases-s2",
+   "why": {
+    "correct": "$\\frac{30}{250} = 0.12$ of a kernel, about one eighth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      250
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        30
+       ]
+      },
+      "why": "You divided the other way round. That answer is how many 30 mg portions fit in one kernel."
+     },
+     {
+      "value": 0.3,
+      "why": "You compared 30 mg with 100 mg. The kernel holds 250 mg of protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The doses eaten by child Z were 3, 10, 30 and 100 mg. How many milligrams of peanut protein had Z eaten in total when the symptoms began?",
+   "stimulus": "allergic-diseases-s2",
+   "why": {
+    "correct": "A challenge adds up: $3 + 10 + 30 + 100 = 143$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      10,
+      30,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the last dose alone. The earlier doses are still in the gut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which feature makes this anaphylaxis rather than a local reaction?",
+   "stimulus": "allergic-diseases-s3",
+   "options": [
+    "The patient was 19 and had eaten in a restaurant",
+    "The reaction began five minutes after the meal",
+    "The hives came first and spread over the neck",
+    "Two systems are hit and the blood pressure falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The word points to how many systems are hit and how hard, not to one symptom.",
+    "options": [
+     "Age and place do not enter the definition at all.",
+     "Speed alone does not decide it; a mild rash can also be quick.",
+     "Hives alone, however widespread, are a skin reaction.",
+     "Right: skin plus airway plus circulation, together and fast, is the pattern that counts."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is epinephrine given into the muscle of the outer thigh rather than an antihistamine by mouth?",
+   "stimulus": "allergic-diseases-s3",
+   "options": [
+    "It destroys the allergen that is still in the stomach",
+    "It tightens vessels and opens airways in minutes",
+    "It is the one drug that settles the itching of the hives",
+    "It takes the IgE off the mast cells before more can release"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antihistamines and steroids come after, not instead.",
+    "options": [
+     "Nothing injected reaches and destroys food protein in the gut.",
+     "Right: an antihistamine blocks one mediator and takes much longer to act.",
+     "Itch is the least of the problems here, and other drugs handle it.",
+     "The IgE stays where it is; the drug acts on vessels and muscle."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage had the systolic pressure (the upper number) fallen between 5 and 12 minutes?",
+   "stimulus": "allergic-diseases-s3",
+   "why": {
+    "correct": "$118 - 92 = 26$ mmHg, and $\\frac{26}{118} = 22\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      26,
+      118
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the fall in mmHg. The question asks for a percentage."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        92,
+        118
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The patient feels well at 35 minutes and wants to go home. Why do crews usually advise staying under watch for some hours?",
+   "stimulus": "allergic-diseases-s3",
+   "options": [
+    "Hives are dangerous while they are still fading from the skin",
+    "The cashew protein keeps being absorbed for a day and a half",
+    "The epinephrine has to be repeated each hour as a rule",
+    "A second reaction can begin hours later without new food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same two-wave shape appears in skin, airway and whole-body reactions.",
+    "options": [
+     "Fading hives are the least worrying part of the picture.",
+     "Most of a small amount of protein is dealt with long before that.",
+     "A second dose is given if symptoms return, not on a fixed clock.",
+     "Right: it follows the same late-phase pattern, and a minority of patients have one."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does an allergy to pollen show mostly in the nose and eyes, while an allergy to a food shows in skin, gut and circulation?",
+   "options": [
+    "Mast cells release where the allergen reaches them",
+    "IgE against pollen is a different class from IgE against food",
+    "Pollen proteins are too large to leave the lining of the nose",
+    "Nose mast cells hold histamine while gut mast cells hold other things"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same mechanism, different address.",
+    "options": [
+     "Right: pollen lands on the nose; food protein is absorbed and travels in blood.",
+     "There is one IgE class, and both use the same receptor.",
+     "Pollen proteins are small and soluble, which is how they reach the lining at all.",
+     "Mast cells in both places carry histamine in their granules."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the aim of allergen immunotherapy, given as shots or under the tongue for three to five years?",
+   "options": [
+    "To replace the allergen in the home with a harmless version",
+    "To remove the IgE already on the mast cells in the first week",
+    "To make the response to that allergen milder",
+    "To use up the histamine stored in the mast cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is one of the few allergy treatments whose effect lasts after it stops.",
+    "options": [
+     "The treatment is given to the patient, and the pollen outside is unchanged.",
+     "The change takes months to years, and it is not a washing-off of IgE.",
+     "Right: IgG antibodies that block the allergen rise, cells that hold responses back increase, and IgE slowly falls.",
+     "Mast cells refill their granules within days, so emptying them is no cure."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug binds free IgE in blood at the very site that would sit in FcεRI. Which effects follow? Select all that apply.",
+   "options": [
+    "Mast cells carry fewer loaded receptors over weeks",
+    "Mast cells release histamine at once when the drug is given",
+    "IgE already on a mast cell is pulled off within an hour",
+    "Free IgE in blood falls sharply"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Such a drug is used for severe allergic asthma and, more recently, for food allergy.",
+    "options": [
+     "With less free IgE to replace it, the surface load drops.",
+     "The drug cannot cross-link IgE on the cell, since it binds the stem site.",
+     "It is held too tightly for that, which is why the effect takes weeks.",
+     "The drug binds it and the complexes are cleared."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these fit the picture of an airway after years of poorly treated allergic asthma? Select all that apply.",
+   "options": [
+    "More mucus-making cells in the lining",
+    "A stiffer layer under the lining, from extra collagen",
+    "A wider airway than in a healthy person of the same size",
+    "Mast cells that have lost their granules for good",
+    "A thicker layer of muscle around the airway"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Remodeling is the reason that long untreated asthma leaves airflow lower even on good days.",
+    "options": [
+     "IL-13 drives this, and it persists.",
+     "This is the part of remodeling that reliever drugs do not undo.",
+     "Remodeling narrows the tube; it does not widen it.",
+     "Granules are refilled within days.",
+     "Repeated inflammation makes the muscle grow."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a trial, children who ate peanut regularly from under one year had far less peanut allergy at five years than children who avoided it. What may be concluded? Select all that apply.",
+   "options": [
+    "Children already reacting at the start can start eating it at home",
+    "The result carries over to other foods without testing",
+    "Avoiding a food in infancy protects against allergy to it",
+    "Early regular eating lowered the chance of peanut allergy in this group"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This trial changed infant feeding advice in several countries.",
+    "options": [
+     "Children with a strong test were handled under medical watch in the trial.",
+     "Each food was not tested, and advice is built food by food.",
+     "The trial points the other way for this food.",
+     "The children were assigned to the two plans, so the comparison is fair."
+    ]
+   }
+  },
+  {
+   "id": "imm-allergic-diseases-18",
+   "unit": "allergy-hypersensitivity",
+   "topic": "allergic-diseases",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with a food allergy eats the food by mistake. Put the response in order.",
+   "why": {
+    "correct": "Recognize, release, treat: the three steps a bystander has to know."
+   },
+   "specific": {
+    "frame": "Within minutes the food protein is absorbed and reaches ___ armed with IgE. Their granules release ___, so vessels leak and pressure falls. The first drug is ___.",
+    "slots": {
+     "a": {
+      "label": "Which cells",
+      "options": [
+       "mast cells and basophils",
+       "plasma cells",
+       "neutrophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plasma cells make antibody; they hold no granules of this kind.",
+       "2": "Neutrophils arrive later and carry other weapons."
+      }
+     },
+     "b": {
+      "label": "What comes out",
+      "options": [
+       "histamine and tryptase",
+       "interferon gamma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a Th1 cytokine, and it is not stored in granules."
+      }
+     },
+     "c": {
+      "label": "Treatment",
+      "options": [
+       "epinephrine into the thigh muscle",
+       "an antihistamine tablet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Useful for itch, but far too slow and weak for this."
+      }
+     }
+    },
+    "model": "Mast cells and basophils, histamine and tryptase, epinephrine into the thigh muscle."
+   }
+  }
+ ]
+}
