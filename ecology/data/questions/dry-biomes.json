@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "dry-biomes-s1": {
+   "kind": "visual",
+   "title": "Rain and grass",
+   "text": "The line shows how much new plant mass grows above the ground each year in the grasslands of the central United States. It follows $G = 0.6 P - 34$. Here $G$ is growth in grams per square meter a year and $P$ is rain in mm a year. The regions get from 260 to 1,200 mm.",
+   "source": "Line from Sala and others, Ecology 69 (1988), averages for 100 regions of the central United States",
+   "figure": "grassland-rain-growth"
+  },
+  "dry-biomes-s2": {
+   "kind": "quantitative",
+   "title": "Waiting for the right rain",
+   "text": "Seeds of a desert annual lie in dry soil. Researchers water plots with different amounts and count seedlings.",
+   "invented": true,
+   "table": {
+    "caption": "Seedlings after watering (invented data for practice)",
+    "cols": [
+     "Water added at once (mm)",
+     "Seedlings per m²",
+     "Seedlings that lived to flower (%)"
+    ],
+    "rows": [
+     [
+      "5",
+      "0",
+      "no seedlings"
+     ],
+     [
+      "12",
+      "4",
+      "0"
+     ],
+     [
+      "25",
+      "60",
+      "45"
+     ],
+     [
+      "40",
+      "110",
+      "80"
+     ]
+    ]
+   }
+  },
+  "dry-biomes-s3": {
+   "kind": "quantitative",
+   "title": "Shrubs after a fire",
+   "text": "A hillside in a dry-summer climate burns completely. Plant cover is recorded for ten years. One species, a manzanita, sprouts from its base. Another, a ceanothus, dies in the fire but has seeds in the soil that open after heat.",
+   "invented": true,
+   "table": {
+    "caption": "Cover by plant type (invented data for practice)",
+    "cols": [
+     "Years after the fire",
+     "Manzanita (%)",
+     "Ceanothus (%)",
+     "Small herbs (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "3",
+      "55"
+     ],
+     [
+      "3",
+      "30",
+      "25",
+      "20"
+     ],
+     [
+      "6",
+      "42",
+      "40",
+      "4"
+     ],
+     [
+      "10",
+      "48",
+      "46",
+      "1"
+     ]
+    ]
+   }
+  },
+  "dry-biomes-s4": {
+   "kind": "quantitative",
+   "title": "Three prairies",
+   "text": "Three grasslands lie on a line from east to west. Rain falls from east to west.",
+   "invented": true,
+   "table": {
+    "caption": "Grassland plants along a rain gradient (invented data for practice)",
+    "cols": [
+     "Site",
+     "Rain (mm a year)",
+     "Plant height (cm)",
+     "Shoots (g/m²)",
+     "Roots (g/m²)"
+    ],
+    "rows": [
+     [
+      "East",
+      "900",
+      "180",
+      "500",
+      "1,250"
+     ],
+     [
+      "Middle",
+      "600",
+      "80",
+      "300",
+      "1,050"
+     ],
+     [
+      "West",
+      "350",
+      "25",
+      "150",
+      "900"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-dry-biomes-1",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do all deserts have in common?",
+   "options": [
+    "High temperatures in summer and in winter",
+    "A surface of loose sand dunes",
+    "Too little water for full plant cover",
+    "A place close to the equator"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A common cutoff is 250 mm of rain a year, but heat matters too, because warm air takes up more water.",
+    "options": [
+     "The Gobi has winters far below freezing.",
+     "Most desert ground is rock, gravel or hard soil.",
+     "Right: dryness is what defines a desert, hot or cold.",
+     "Many deserts lie near 30° latitude, behind mountains or far inland."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-2",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much growth does the line give for a region with 500 mm a year, in g/m² a year?",
+   "stimulus": "dry-biomes-s1",
+   "why": {
+    "correct": "$0.6 \\times 500 - 34 = 266$ g/m² a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        500
+       ]
+      },
+      34
+     ]
+    },
+    "prob": false,
+    "unit": "g/m^2",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        500
+       ]
+      },
+      "why": "You left out the last step. Subtract 34."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-3",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Region 1 gets 350 mm a year and Region 2 gets 850 mm. How much more grows in Region 2, in g/m² a year?",
+   "stimulus": "dry-biomes-s1",
+   "why": {
+    "correct": "Each extra mm adds 0.6 g/m². So 500 mm more adds $0.6 \\times 500 = 300$ g/m². The 34 cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "sub",
+       "args": [
+        850,
+        350
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/m^2",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          500
+         ]
+        },
+        34
+       ]
+      },
+      "why": "The 34 is in both regions, so it drops out of the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-4",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the slope of 0.6 mean?",
+   "stimulus": "dry-biomes-s1",
+   "options": [
+    "Plants use 60% of the rain that falls on them",
+    "Each extra mm of yearly rain goes with 0.6 g/m² more growth",
+    "Growth stops in any region where rain falls below 0.6 mm a year",
+    "A region with twice the rain has 0.6 times the growth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One mm of rain on a square meter is 1 liter. So each liter goes with 0.6 g of new shoots.",
+    "options": [
+     "The slope has units: grams per square meter for each mm. It is not a percent.",
+     "Right: a slope is the rise for one step along the bottom.",
+     "Growth would reach 0 at about 57 mm on this line, not at 0.6 mm.",
+     "More rain goes with more growth, not less."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-5",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student uses the line for one field in one dry year and is far off. Which reason is best?",
+   "stimulus": "dry-biomes-s1",
+   "options": [
+    "Grass does not respond to rain in a single year",
+    "The equation has the wrong units for a field",
+    "Lines like this one hold for wet years and not for dry years",
+    "The line compares the averages of many regions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In one place the plants present also limit the response. A dry grassland in a wet year lacks the plants to use all of the rain.",
+    "options": [
+     "It does, but in its own way.",
+     "Grams per square meter work for any area.",
+     "It was built from long-term averages, wet and dry years together.",
+     "Right: a pattern across regions does not have to hold from year to year at one place."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-6",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many plants per m² reach flowering after 25 mm?",
+   "stimulus": "dry-biomes-s2",
+   "why": {
+    "correct": "$60 \\times 0.45 = 27$ plants per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.45
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number that sprouted. Only 45% of them lived to flower."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        0.45
+       ]
+      },
+      "why": "Take a share of 60, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-7",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the advantage of not sprouting after 5 mm?",
+   "stimulus": "dry-biomes-s2",
+   "options": [
+    "A seedling would dry out before it could set seed",
+    "The seed can grow larger while it lies in the soil",
+    "Small rains wash the salt that seeds need out of the soil",
+    "Seedlings that sprout early shade out their own parents"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In some species a chemical in the seed coat stops sprouting until enough rain has washed it out.",
+    "options": [
+     "Right: 5 mm wets only the top of the soil. A seed that waits keeps its chance.",
+     "A resting seed does not grow. It uses up a little of its store.",
+     "Seeds do not wait for salt. A larger rain is a sign of lasting moisture.",
+     "The parents of annuals are dead by then."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-8",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In this species about a third of the living seeds stay asleep even after 40 mm. Why might that pay off in a desert?",
+   "stimulus": "dry-biomes-s2",
+   "options": [
+    "Those seeds are dead and take no part",
+    "It stops the soil from running out of nutrients",
+    "Some seeds are left if the rain stops too soon",
+    "It lets the plant live for several years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The living seeds in the soil are the seed bank. It spreads the risk over many years.",
+    "options": [
+     "The question says that they are alive.",
+     "A seed does not hold back for the good of the soil.",
+     "Right: seeds in the soil are a reserve when all the seedlings of one year fail.",
+     "The plant is an annual. What lasts is the seed."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-9",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plant is the resprouter?",
+   "stimulus": "dry-biomes-s3",
+   "options": [
+    "Ceanothus",
+    "Manzanita",
+    "The small herbs",
+    "Both shrubs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Old roots give a resprouter a head start: 12% cover after one year.",
+    "options": [
+     "The adult plants died. New ones grew from seed.",
+     "Right: its roots survived and sent up new shoots from the base.",
+     "They came from seeds in the soil or blown in, and then were shaded out.",
+     "One of them came back only as seedlings."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-10",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the small herbs peak in the first year and then fade?",
+   "stimulus": "dry-biomes-s3",
+   "options": [
+    "They need fire each year to stay alive",
+    "They use up the rain that falls on the slope and then dry out",
+    "Animals remove them once the ash is gone",
+    "They need open light, and the shrubs close over them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many of these herbs then wait in the soil as seeds until the next fire.",
+    "options": [
+     "No fire is needed for the plants themselves, once they have sprouted.",
+     "Then the shrubs would not have grown back.",
+     "The table shows nothing about animals.",
+     "Right: as shrub cover rises to more than 80%, the ground becomes shaded."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-11",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The hillside burns again two years after the first fire. Which plant is hurt most, if ceanothus needs about five years to make seeds?",
+   "stimulus": "dry-biomes-s3",
+   "options": [
+    "Ceanothus, since its young plants have no seed",
+    "Manzanita, because it has used up its leaves",
+    "Both to the same extent, because both of them burn",
+    "Neither, because shrubs of this biome need fire"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A biome can be used to fire and still be harmed by fire that comes too often.",
+    "options": [
+     "Right: the fire kills the seedlings, and the store of seeds has not been filled again.",
+     "It loses its leaves in each fire and sprouts again from its base.",
+     "Burning is the same. What differs is what is left alive below the ground.",
+     "They are used to fires that come decades apart."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-12",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio of roots to shoots at the West site?",
+   "stimulus": "dry-biomes-s4",
+   "why": {
+    "correct": "$\\frac{900}{150} = 6$. For each gram of shoots there are 6 grams of roots."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        900
+       ]
+      },
+      "why": "That is shoots over roots. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-13",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of all plant mass at the East site that is below the ground. Then give the percent.",
+   "stimulus": "dry-biomes-s4",
+   "why": {
+    "correct": "$\\frac{1250}{1750} \\times 100 = 71$%."
+   },
+   "setup": {
+    "answer": "1250 / (1250 + 500) * 100",
+    "mistakes": [
+     {
+      "expr": "1250 / 500 * 100",
+      "why": "You divided by the shoots alone. Divide by roots and shoots together."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1250,
+       {
+        "fn": "add",
+        "args": [
+         1250,
+         500
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "eco-dry-biomes-14",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the ratio of roots to shoots change toward the dry end, and why does that make sense?",
+   "stimulus": "dry-biomes-s4",
+   "options": [
+    "It falls, because dry soil holds fewer roots",
+    "It stays equal, because grass keeps one shape",
+    "It rises, because water is the scarce thing",
+    "It rises, because light is the scarce thing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plants put more growth into the part that gathers what is scarcest.",
+    "options": [
+     "The amount of roots falls a little. The shoots fall much more, so the ratio rises.",
+     "It is 2.5, then 3.5, then 6.",
+     "Right: roots gather water. Where light is plentiful and water is short, more of the plant goes below the ground.",
+     "Short, open grass has plenty of light."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-15",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these features help a desert plant to <i>store</i> water? Select all that apply.",
+   "options": [
+    "Leaves reduced to spines",
+    "A thick stem with pleats that can swell",
+    "A taproot that reaches water deep down",
+    "Flowering within weeks after rain"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Storing, finding, saving and avoiding are four different answers to drought.",
+    "options": [
+     "They cut water loss and keep animals away. They hold hardly any water.",
+     "Right: the pleats open like an accordion when the plant takes up water after rain.",
+     "It finds water. It does not store it.",
+     "That is a way to avoid the drought, not a store."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-16",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why has so much temperate grassland been turned into farmland? Select all that apply.",
+   "options": [
+    "Its soils are deep and rich in dead plant matter",
+    "It rains there more than in any other biome",
+    "It is flat or gently rolling, with few trees to clear",
+    "It has mild winters, so crops can grow in any month"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In North America, less than about 5% of the original tallgrass prairie is left.",
+    "options": [
+     "Right: dense roots die and rot slowly, and rain is too low to wash the nutrients out.",
+     "Grassland is drier than forest.",
+     "Right: it is easy to plow once steel plows can cut the sod.",
+     "Temperate grasslands have cold winters."
+    ]
+   }
+  },
+  {
+   "id": "eco-dry-biomes-17",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain on a dry grassland doubles for ten years, with no change in fire or grazing. Complete the prediction.",
+   "why": {
+    "correct": "Ask what is scarce now and what is scarce after the change."
+   },
+   "specific": {
+    "frame": "Growth of the grass will ___. The share of plant mass that is root will probably ___. If the extra rain lasts and fires stop, ___ may move in.",
+    "slots": {
+     "a": {
+      "label": "Growth",
+      "options": [
+       "rise",
+       "fall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water is what limits growth here."
+      }
+     },
+     "b": {
+      "label": "Share of roots",
+      "options": [
+       "fall",
+       "rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Roots are favored where water is scarce. Here it has become less scarce."
+      }
+     },
+     "c": {
+      "label": "New plants",
+      "options": [
+       "trees",
+       "cacti",
+       "mosses of the tundra"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cacti gain from drought, not from extra rain.",
+       "2": "Tundra plants are found where it is cold."
+      }
+     }
+    },
+    "model": "Growth of the grass will rise. The share of plant mass that is root will probably fall. If the extra rain lasts and fires stop, trees may move in."
+   }
+  },
+  {
+   "id": "eco-dry-biomes-18",
+   "unit": "biomes-waters",
+   "topic": "dry-biomes",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "You think that heat, and not smoke, wakes the seeds of a chaparral shrub. Which test separates the two?",
+   "options": [
+    "Count seedlings on a burned hill and on an unburned hill",
+    "Give seeds heat, smoke, both or neither, in several trays each",
+    "Heat one tray of seeds and leave the smoke for a later study",
+    "Collect seeds from the soil before a fire and again after it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seeds of different shrubs answer to different signals, so the test has to be done for each species.",
+    "options": [
+     "The burned hill had heat and smoke together.",
+     "Right: each factor is tried alone, together and not at all, with replicates.",
+     "There is no tray without heat to compare with, and no replicate.",
+     "The seeds would have met both heat and smoke."
+    ]
+   }
+  }
+ ]
+}
