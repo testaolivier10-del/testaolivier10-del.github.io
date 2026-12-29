@@ -1,0 +1,71 @@
+{
+ "topic": "choosing-a-model",
+ "hook": "A curve with enough bends can pass through each point of a graph. Its error is zero. Would you trust it to tell you about the next plant?",
+ "prereq": [
+  {
+   "q": "What does twice the difference between the log-likelihoods of two nested models test?",
+   "options": [
+    "Whether the extra parameters improve the fit more than chance would",
+    "Whether both models have the same number of units",
+    "Whether the data are normal"
+   ],
+   "correct": 0,
+   "why": "It is compared with a chi-square distribution.",
+   "review": "maximum-likelihood"
+  },
+  {
+   "q": "A mediator lies on the path from exposure to outcome. You want the total effect. What do you do with it?",
+   "options": [
+    "Leave it out of the model",
+    "Put it into the model",
+    "Use it as the response"
+   ],
+   "correct": 0,
+   "why": "Adjusting for it would remove part of the effect.",
+   "review": "adjusting-confounders"
+  }
+ ],
+ "figure": {
+  "figure": "choosing-model-overfit",
+  "caption": "The red curve has no error on the filled points. The open points show how it does on new plants."
+ },
+ "chain": [
+  {
+   "cause": "Two explanatory variables carry the same information",
+   "effect": "the data cannot split the credit, and both standard errors swell"
+  },
+  {
+   "cause": "More and more variables go into the model",
+   "effect": "the fit to its own data keeps improving"
+  },
+  {
+   "cause": "The extra parameters follow the noise",
+   "effect": "the error on new data goes up again"
+  },
+  {
+   "cause": "Charge for each parameter, or test on new data",
+   "effect": "a model of sensible size wins"
+  }
+ ],
+ "ideas": [
+  "VIF = $\\frac{1}{1 - R_j^2}$. The standard error grows by $\\sqrt{\\text{VIF}}$.",
+  "AIC = −2 ln <i>L</i> + 2 × parameters. Smaller is better, on the same data.",
+  "Judge predictions on data that the model has not seen.",
+  "For an effect, choose variables by causes. For a prediction, choose by the error on new data."
+ ],
+ "misconception": {
+  "wrong": "The best model is the one that fits my data best.",
+  "right": "The best fit belongs to the largest model. A useful model also fits data that it has not seen."
+ },
+ "check": [
+  "bst-choosing-a-model-1",
+  "bst-choosing-a-model-2",
+  "bst-choosing-a-model-5",
+  "bst-choosing-a-model-6",
+  "bst-choosing-a-model-9",
+  "bst-choosing-a-model-10",
+  "bst-choosing-a-model-12",
+  "bst-choosing-a-model-14"
+ ],
+ "summary": "Collinear variables share information, so their slopes get large standard errors, while predictions stay good. Too many parameters lead to overfitting: a fine fit to old data and poor predictions for new data. AIC and BIC charge for each parameter, and cross-validation tests a model on data that it has not seen. A program that picks variables by p-value gives results that look better than they are."
+}

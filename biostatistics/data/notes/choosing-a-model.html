@@ -1,0 +1,62 @@
+<p>Biologists want to predict how hard a bat can bite from the length and the width of its skull. They measure 32 bats (invented data). Each variable alone is a strong predictor, with p below 0.001. Put both into one model, and neither is significant: p = 0.23 for length and p = 0.16 for width. The overall F-test still gives p below 0.001. How can a good model have no good variable?</p>
+
+<h2>Collinearity: two variables, one message</h2>
+<p>Long skulls are also wide skulls. Here the correlation is 0.94. When explanatory variables are strongly associated with each other, we speak of <b>collinearity</b>, or multicollinearity. A partial slope asks: what does a longer skull do at the same width? Hardly any two bats in the sample answer that question. So the data support the pair, and cannot split the credit.</p>
+<table class="compare">
+<thead><tr><th>Model</th><th>Length: slope (SE)</th><th>Width: slope (SE)</th><th>R²</th></tr></thead>
+<tbody>
+<tr><th>Length</th><td>1.77 (0.24)</td><td></td><td>0.648</td></tr>
+<tr><th>Width</th><td></td><td>3.00 (0.40)</td><td>0.654</td></tr>
+<tr><th>Both</th><td>0.84 (0.69)</td><td>1.67 (1.15)</td><td>0.672</td></tr>
+</tbody>
+</table>
+<p>The signs to look for: large standard errors, slopes that jump or change sign when a variable is added, and a significant overall test with no significant slope. The <b>variance inflation factor</b> puts a number on it. For variable <i>j</i>,</p>
+<p>$$\text{VIF}_j = \frac{1}{1 - R_j^2}$$</p>
+<p>where $R_j^2$ comes from a regression of that variable on all the other explanatory variables. A value of 1 means no overlap. Many books see a warning above 5, others above 10.</p>
+<div class="worked">
+<p><b>Worked problem: the bats.</b> How much does collinearity inflate the standard errors?</p>
+<p><b>1. $R_j^2$.</b> With two variables it is the squared correlation: $0.940^2 = 0.884$.</p>
+<p><b>2. VIF.</b> $\frac{1}{1 - 0.884} = 8.6$.</p>
+<p><b>3. Standard error.</b> $\sqrt{8.6} = 2.9$. It is about three times what it would be if length and width were unrelated.</p>
+<p><b>4. What to do.</b> If the aim is to predict bite force, nothing needs fixing. If the aim is to separate length from width, use one of them, combine them into one measure of size, or find bats with unusual shapes.</p>
+</div>
+<p>Do not drop a confounder just because its VIF is high. A wide, honest interval is better than a narrow, confounded one.</p>
+
+<h2>Overfitting: learning the noise</h2>
+<p>Add enough parameters, and a model can fit any data set perfectly. The figure shows eight roots. A curve with eight parameters hits each point. It has also learned the accidents of these eight plants.</p>
+<figure id="fig-overfit" data-fig="choosing-model-overfit"><figcaption>On new plants, the smooth curve misses by about 0.5 cm and the wiggly one by about 1.6 cm. One week later, at week 9, the wiggly curve predicts a depth of −92 cm.</figcaption></figure>
+<p>This is <b>overfitting</b>. The error on the data used for fitting falls with each parameter. The error on new data falls at first and then rises. The cure is to test the model on data that it has not seen. In <b>cross-validation</b> you split the data into, say, 10 parts. Fit the model to nine parts, predict the tenth, and repeat until each part has been left out once. Then average the errors.</p>
+
+<h2>A price for each parameter</h2>
+<p>If there are no data to spare, charge for complexity. The <b>Akaike information criterion</b> does it like this:</p>
+<p>$$\text{AIC} = -2 \ln L + 2k$$</p>
+<p>Here <i>k</i> is the number of estimated parameters. Smaller is better. <b>BIC</b> replaces the 2 by $\ln n$. For more than 7 units that is a higher price, so BIC tends to choose smaller models.</p>
+<div class="worked">
+<p><b>Worked problem: one variable or three?</b> A model of plant growth with light has 2 parameters and $\ln L = -94.2$. With two indicators for soil it has 4 parameters and $\ln L = -90.0$. Compare them.</p>
+<p><b>1. Light.</b> $-2 \times (-94.2) + 2 \times 2 = 192.4$.</p>
+<p><b>2. Light and soil.</b> $-2 \times (-90.0) + 2 \times 4 = 188.0$.</p>
+<p><b>3. Choose.</b> The second is lower by 4.4, so the soils earn their place.</p>
+<p><b>4. Read the gap.</b> Differences below about 2 are small. Above about 10, the worse model has very little support.</p>
+</div>
+<p>AIC also compares models that are not nested. The rules: the same response, the same units, and one program for all models, since some programs count one more parameter for the scatter. The value itself means nothing. Just the differences do. And AIC gives no p-value.</p>
+
+<h2>What is the model for?</h2>
+<table class="compare">
+<thead><tr><th></th><th>To estimate an effect</th><th>To predict</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>Does this exposure matter, and how much?</td><td>What will happen to the next patient?</td></tr>
+<tr><th>Choose variables by</th><td>causes: confounders in, mediators out</td><td>error on new data, AIC</td></tr>
+<tr><th>Collinearity</th><td>a problem if it involves the exposure</td><td>mostly harmless within the range of the data</td></tr>
+<tr><th>Main danger</th><td>confounding</td><td>overfitting</td></tr>
+</tbody>
+</table>
+<p><b>Stepwise selection</b> lets a program add or remove variables by their p-values or by AIC. Older books teach it, and you will meet it in papers. Its weak points are well known. The p-values that it prints ignore the search. The slopes that survive are too large on average. And a slightly different sample can give another set of variables. Pick a short list of sensible models before you look at the results.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying "neither variable matters"</b> when two collinear variables both have large p-values. Test them together.</li>
+<li><b>Picking the highest log-likelihood or <i>R</i>².</b> The largest model gets both.</li>
+<li><b>Comparing AIC between different data sets.</b></li>
+<li><b>Reading "smallest AIC" as "true".</b> It is the best of the models that you tried.</li>
+<li><b>Reporting the fit to the old data as the accuracy for new patients.</b></li>
+</ul>

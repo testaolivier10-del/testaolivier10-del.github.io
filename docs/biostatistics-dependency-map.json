@@ -6428,6 +6428,72 @@
    ]
   },
   {
+   "id": "repeated-measures-anova",
+   "term": "repeated measures ANOVA",
+   "aliases": [
+    "repeated-measures ANOVA",
+    "repeated measures",
+    "within-subjects ANOVA"
+   ],
+   "taughtIn": "repeated-measures",
+   "dependsOn": [
+    "block-anova",
+    "paired-data"
+   ]
+  },
+  {
+   "id": "within-subject-factor",
+   "term": "within-subjects factor",
+   "aliases": [
+    "within-subject factor",
+    "between-subjects factor",
+    "between-subject factor"
+   ],
+   "taughtIn": "repeated-measures",
+   "dependsOn": [
+    "repeated-measures-anova",
+    "experimental-factor"
+   ]
+  },
+  {
+   "id": "sphericity",
+   "term": "sphericity",
+   "aliases": [
+    "Mauchly",
+    "Mauchly's test"
+   ],
+   "taughtIn": "repeated-measures",
+   "dependsOn": [
+    "repeated-measures-anova",
+    "variance"
+   ]
+  },
+  {
+   "id": "greenhouse-geisser",
+   "term": "Greenhouse-Geisser correction",
+   "aliases": [
+    "Greenhouse-Geisser",
+    "Huynh-Feldt"
+   ],
+   "taughtIn": "repeated-measures",
+   "dependsOn": [
+    "sphericity"
+   ]
+  },
+  {
+   "id": "friedman-test",
+   "term": "Friedman test",
+   "aliases": [
+    "Friedman",
+    "Friedman's test"
+   ],
+   "taughtIn": "repeated-measures",
+   "dependsOn": [
+    "repeated-measures-anova",
+    "kruskal-wallis-test"
+   ]
+  },
+  {
    "id": "correlation-coefficient",
    "term": "correlation coefficient",
    "aliases": [

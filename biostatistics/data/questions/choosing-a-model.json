@@ -1,0 +1,789 @@
+{
+ "stimuli": {
+  "choosing-a-model-s1": {
+   "kind": "quantitative",
+   "title": "Wood in a tree",
+   "text": "Foresters cut 24 trees and measure trunk diameter (cm), height (m) and dry mass of the wood (kg). Diameter and height have a correlation of 0.978. Three models predict the mass.",
+   "invented": true,
+   "table": {
+    "caption": "Three regressions for the mass of wood, n = 24 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Diameter alone: coefficient (SE)",
+     "Height alone: coefficient (SE)",
+     "Both: coefficient (SE)"
+    ],
+    "rows": [
+     [
+      "Diameter",
+      "2.39 (0.28)",
+      "",
+      "2.75 (1.37)"
+     ],
+     [
+      "Height",
+      "",
+      "5.33 (0.70)",
+      "−0.84 (3.14)"
+     ],
+     [
+      "R²",
+      "0.770",
+      "0.726",
+      "0.770"
+     ]
+    ]
+   }
+  },
+  "choosing-a-model-s2": {
+   "kind": "quantitative",
+   "title": "Which model for kelp?",
+   "text": "Divers measure kelp growth at 40 sites, with light, nitrate, temperature and wave height. They fit several models to the same 40 sites by maximum likelihood. Parameters are the slopes plus the intercept.",
+   "invented": true,
+   "table": {
+    "caption": "Six models for kelp growth, n = 40 (invented data for practice)",
+    "cols": [
+     "Model",
+     "Parameters",
+     "Log-likelihood",
+     "AIC"
+    ],
+    "rows": [
+     [
+      "light",
+      "2",
+      "−92.95",
+      "189.9"
+     ],
+     [
+      "nitrate",
+      "2",
+      "−90.20",
+      "184.4"
+     ],
+     [
+      "light + nitrate",
+      "3",
+      "−77.21",
+      "?"
+     ],
+     [
+      "light + nitrate + waves",
+      "4",
+      "−77.00",
+      "162.0"
+     ],
+     [
+      "light + nitrate + temperature",
+      "4",
+      "−77.16",
+      "162.3"
+     ],
+     [
+      "all four",
+      "5",
+      "−76.95",
+      "163.9"
+     ]
+    ]
+   }
+  },
+  "choosing-a-model-s3": {
+   "kind": "quantitative",
+   "title": "Too much of a good thing",
+   "text": "A hospital wants to predict how many days patients stay after heart surgery. A program fits models with more and more variables to 40 patients. Each model is then tried on 200 other patients. The table shows the typical size of the prediction error, in days.",
+   "invented": true,
+   "table": {
+    "caption": "Prediction error of five models (invented data for practice)",
+    "cols": [
+     "Number of variables",
+     "Error, the 40 patients used for fitting",
+     "Error, 200 new patients"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.4",
+      "3.6"
+     ],
+     [
+      "3",
+      "2.6",
+      "2.9"
+     ],
+     [
+      "5",
+      "2.3",
+      "2.7"
+     ],
+     [
+      "10",
+      "1.8",
+      "3.5"
+     ],
+     [
+      "20",
+      "1.0",
+      "6.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-choosing-a-model-1",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the variance inflation factor of diameter in the model with both variables.",
+   "stimulus": "choosing-a-model-s1",
+   "why": {
+    "correct": "$\\frac{1}{1 - 0.978^2} = \\frac{1}{1 - 0.9565} = 23$. Many books call a value above 5 or 10 a warning."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.978,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.978
+         ]
+        }
+       ]
+      },
+      "why": "Square the correlation first. The formula uses R²."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.978,
+        2
+       ]
+      },
+      "why": "That is R² between the two variables. Now find 1/(1 − R²)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-2",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the model with both, height has a coefficient of −0.84. Do taller trees have less wood?",
+   "stimulus": "choosing-a-model-s1",
+   "options": [
+    "Yes, for trees of the same diameter a taller one has less wood",
+    "Yes, since the sign of a coefficient shows the direction of the effect",
+    "No, the data cannot separate height from diameter",
+    "No, because height has no link with the mass of wood in these 24 trees"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A strange sign with a huge standard error is typical of collinearity.",
+    "options": [
+     "The standard error is 3.14. The interval holds large positive values too.",
+     "A sign is as uncertain as the estimate.",
+     "Right: tall trees are thick trees in this sample.",
+     "Height alone explains 73% of the variation."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-3",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to predictions of the mass for trees like those in the sample?",
+   "stimulus": "choosing-a-model-s1",
+   "options": [
+    "They stay about as good as with diameter alone",
+    "They become useless, since the slopes are uncertain",
+    "They become twice as precise, since two variables are used",
+    "They are impossible, since the variables are collinear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Collinearity hurts the interpretation of single slopes. Prediction inside the range of the data survives it.",
+    "options": [
+     "Right: R² is 0.770 either way. The slopes suffer, not the predictions.",
+     "Errors in the two slopes offset each other.",
+     "Height brings almost no new information.",
+     "The equation works as usual."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-4",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a sensible step for the foresters?",
+   "stimulus": "choosing-a-model-s1",
+   "options": [
+    "Add the squares of both variables to break the link",
+    "Remove trees until the correlation is low",
+    "Report the model with both slopes as separate effects",
+    "Keep diameter in the model, and say why"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other options are to combine the two into one index, or to collect trees that are thick and short or thin and tall.",
+    "options": [
+     "More related variables make it worse.",
+     "That bends the sample to fit the method.",
+     "Separate effects are what these data cannot show.",
+     "Right: one of the two carries nearly all the information."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-5",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the missing AIC.",
+   "stimulus": "choosing-a-model-s2",
+   "why": {
+    "correct": "$-2 \\times (-77.21) + 2 \\times 3 = 154.42 + 6 = 160.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -2,
+        -77.21
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -2,
+          -77.21
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Each parameter costs 2, so three parameters cost 6."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -2,
+        -77.21
+       ]
+      },
+      "why": "Add the price of the parameters: 2 for each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-6",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which model does AIC prefer, and what does this mean?",
+   "stimulus": "choosing-a-model-s2",
+   "options": [
+    "The largest model, because its log-likelihood is the highest",
+    "Light + nitrate, because it has the smallest AIC",
+    "Light, because its AIC is the largest",
+    "Light + nitrate, because its AIC proves that it is true"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "AIC looks for the model that would predict new data of the same kind best.",
+    "options": [
+     "The largest model has the best fit to its own data. AIC charges for that.",
+     "Right: further variables do not pay for themselves.",
+     "Smaller is better.",
+     "AIC ranks the models that were tried. All of them may be wrong."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-7",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the AIC of \"light + nitrate + waves\" exceed the smallest one?",
+   "stimulus": "choosing-a-model-s2",
+   "why": {
+    "correct": "$162.0 - 160.4 = 1.6$. A gap under about 2 is small, so the data hardly tell these two models apart. The simpler one is easier to explain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      162.0,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -2,
+          -77.21
+         ]
+        },
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        163.9,
+        160.4
+       ]
+      },
+      "why": "That is the gap for the model with all four variables."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -77.0,
+        -77.21
+       ]
+      },
+      "why": "Compare the AIC values, not the log-likelihoods."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-8",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One site has no value for wave height, so the program fits the models with waves to 39 sites and the others to 40. Why is the table then useless?",
+   "stimulus": "choosing-a-model-s2",
+   "options": [
+    "AIC needs an even number of sites",
+    "Wave height becomes collinear with light",
+    "With 39 sites in place of 40, the models with waves are overfitted",
+    "Models can be compared by AIC if they use the same data"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Drop the site from all models, or fill the gap with a proper method.",
+    "options": [
+     "There is no such rule.",
+     "One missing site hardly changes the correlations.",
+     "The number of parameters is still small.",
+     "Right: a log-likelihood grows in size with the number of units."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-9",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many variables should the hospital use?",
+   "stimulus": "choosing-a-model-s3",
+   "options": [
+    "1, because the two errors are the closest",
+    "20, because the error in the first column is the smallest",
+    "5, because the error for new patients is the smallest",
+    "10, which is halfway between the simplest and the largest model"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge a prediction model on data that it has not seen.",
+    "options": [
+     "A small gap is of little use when both errors are large.",
+     "That column rewards the model for repeating what it has seen.",
+     "Right: future patients are what the model is for.",
+     "The size of the error decides, not the position in the list."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-10",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the model with 20 variables, how many times as large is the error for new patients as for the 40 patients?",
+   "stimulus": "choosing-a-model-s3",
+   "why": {
+    "correct": "$\\frac{6.2}{1.0} = 6.2$ times. With 5 variables the ratio is just $\\frac{2.7}{2.3} = 1.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.2,
+      1.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.2,
+        1.0
+       ]
+      },
+      "why": "That is the difference in days. \"How many times\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.2,
+        2.7
+       ]
+      },
+      "why": "That compares two models. Compare the two columns of one row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-11",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the row with 20 variables? Select all that apply.",
+   "stimulus": "choosing-a-model-s3",
+   "options": [
+    "The model has learned the chance details of 40 patients",
+    "The 200 new patients were sicker than the first 40",
+    "The 20 variables have no link with the length of stay",
+    "There are 2 patients for each variable, far too few"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "More patients or fewer variables would both help.",
+    "options": [
+     "Right: this is overfitting.",
+     "Then the small models would have failed as well.",
+     "A few of them do: the models with 3 and 5 variables predict fairly well.",
+     "Right: a rough guide asks for 10 to 20."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-12",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hospital has no other patients. It uses cross-validation with 10 equal parts on its 40 patients. How many patients is the model fitted to in each round?",
+   "stimulus": "choosing-a-model-s3",
+   "why": {
+    "correct": "Each part holds 4 patients. One part is left out, and the model is fitted to the other $40 - 4 = 36$. After 10 rounds each patient has been predicted once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      {
+       "fn": "div",
+       "args": [
+        40,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        10
+       ]
+      },
+      "why": "That is the part that is left out and predicted."
+     },
+     {
+      "value": 39,
+      "why": "That would be leaving out one patient at a time, which takes 40 rounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-13",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does R² make a poor judge between a small and a large nested model?",
+   "options": [
+    "It is defined for one explanatory variable, not for two or more",
+    "It goes up with each added variable, useful or not",
+    "It depends on the units of the response",
+    "It gets smaller when the sample gets larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adjusted R², AIC and tests on new data all correct for this in some way.",
+    "options": [
+     "It can. It is the explained share of the variation.",
+     "Right: the largest model wins each time.",
+     "R² has no units.",
+     "It has no such rule."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-14",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a model with five explanatory variables, waist size has a variance inflation factor of 9. By what factor is its standard error larger than it would be without any collinearity?",
+   "why": {
+    "correct": "The factor applies to the variance. The standard error is its square root: $\\sqrt{9} = 3$ times as large."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the factor for the variance. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        9,
+        2
+       ]
+      },
+      "why": "Take the square root, not the square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-15",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A program tests 30 candidate variables, keeps the 4 with p below 0.05, and prints their p-values. A paper reports these p-values as usual. What is wrong?",
+   "options": [
+    "They ignore the search, so they are too small",
+    "They are too large, since the other 26 were removed",
+    "Nothing, since each of the 4 passed the same test",
+    "A model with 4 variables is collinear by definition"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stepwise methods can suggest ideas. Check them on new data before you believe them.",
+    "options": [
+     "Right: with 30 useless variables, one or two would pass by luck.",
+     "Removing weak variables makes the rest look better, not worse.",
+     "The test was built for a variable named in advance.",
+     "Collinearity depends on the associations, not on the number."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-16",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study with 100 patients, model 1 has 4 parameters and a log-likelihood of −150. Model 2 has 7 parameters and a log-likelihood of −148. Write the setup for AIC of model 2 minus AIC of model 1. Then give its value.",
+   "why": {
+    "correct": "$310 - 308 = 2$. Model 1 has the smaller AIC. Three more parameters cost 6 and bring back 4."
+   },
+   "setup": {
+    "answer": "(-2*(-148) + 2*7) - (-2*(-150) + 2*4)",
+    "mistakes": [
+     {
+      "expr": "-2*(-148) - (-2*(-150))",
+      "why": "Add 2 for each parameter to both values."
+     },
+     {
+      "expr": "(-2*(-148) + 7) - (-2*(-150) + 4)",
+      "why": "Each parameter costs 2, not 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         296,
+         14
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         300,
+         8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-choosing-a-model-17",
+   "unit": "many-variables",
+   "topic": "choosing-a-model",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the goal to the way of choosing variables.",
+   "why": {
+    "correct": "First say what the model is for."
+   },
+   "specific": {
+    "frame": "To estimate the effect of smoking on bone density, choose the other variables by ___. To predict who will miss an appointment, choose the model by ___.",
+    "slots": {
+     "a": {
+      "label": "Goal: an effect",
+      "options": [
+       "what is known about causes",
+       "the smallest AIC",
+       "the largest R²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "AIC judges prediction. It may drop a confounder or keep a mediator.",
+       "2": "R² says nothing about confounding."
+      }
+     },
+     "b": {
+      "label": "Goal: prediction",
+      "options": [
+       "its error on new people",
+       "its error on the same people",
+       "the number of p-values below 0.05"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That rewards overfitting.",
+       "2": "Small p-values do not guarantee good predictions."
+      }
+     }
+    },
+    "model": "To estimate the effect of smoking on bone density, choose the other variables by what is known about causes. To predict who will miss an appointment, choose the model by its error on new people."
+   }
+  }
+ ]
+}
