@@ -12630,6 +12630,83 @@
    "dependsOn": [
     "alveolus"
    ]
+  },
+  {
+   "id": "negative-pressure-breathing",
+   "term": "negative pressure breathing",
+   "aliases": [
+    "inhalation",
+    "exhalation"
+   ],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "diaphragm-muscle"
+   ]
+  },
+  {
+   "id": "tidal-volume",
+   "term": "tidal volume",
+   "aliases": [],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "negative-pressure-breathing"
+   ]
+  },
+  {
+   "id": "vital-capacity",
+   "term": "vital capacity",
+   "aliases": [
+    "residual volume"
+   ],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "tidal-volume"
+   ]
+  },
+  {
+   "id": "respiratory-pigment",
+   "term": "respiratory pigment",
+   "aliases": [
+    "hemocyanin",
+    "myoglobin"
+   ],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "partial-pressure"
+   ]
+  },
+  {
+   "id": "oxygen-dissociation-curve",
+   "term": "oxygen dissociation curve",
+   "aliases": [
+    "cooperative binding",
+    "cooperativity"
+   ],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "partial-pressure",
+    "respiratory-pigment"
+   ]
+  },
+  {
+   "id": "bohr-shift",
+   "term": "Bohr shift",
+   "aliases": [
+    "Bohr effect"
+   ],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "oxygen-dissociation-curve"
+   ]
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "term": "carbonic anhydrase",
+   "aliases": [],
+   "taughtIn": "breathing-hemoglobin",
+   "dependsOn": [
+    "red-blood-cell-count"
+   ]
   }
  ],
  "circularDependencies": []
