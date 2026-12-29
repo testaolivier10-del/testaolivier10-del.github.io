@@ -1,0 +1,71 @@
+{
+ "topic": "animal-viruses-hiv",
+ "hook": "In 1995, a diagnosis of HIV often meant a few years to live. Today a person who starts treatment early can expect to live about as long as anyone else. The change came from knowing each step the virus takes inside a cell.",
+ "prereq": [
+  {
+   "q": "What does reverse transcriptase do?",
+   "options": [
+    "It copies RNA into DNA",
+    "It copies DNA into RNA",
+    "It joins pieces of DNA"
+   ],
+   "correct": 0,
+   "why": "It runs one step of the central dogma backward.",
+   "review": "recombinant-dna"
+  },
+  {
+   "q": "What is a prophage?",
+   "options": [
+    "Phage DNA inside a bacterial chromosome",
+    "A phage without a tail",
+    "A phage that has just left its cell"
+   ],
+   "correct": 0,
+   "why": "Animal viruses have something like it, as you will see.",
+   "review": "virus-structure-cycles"
+  }
+ ],
+ "figure": {
+  "figure": "animal-viruses-hiv-cycle",
+  "caption": "Follow the numbers. The two teal steps need enzymes that human cells do not use this way."
+ },
+ "chain": [
+  {
+   "cause": "HIV binds to CD4 and fuses with the cell",
+   "effect": "its RNA and enzymes are inside"
+  },
+  {
+   "cause": "Reverse transcriptase and integrase do their work",
+   "effect": "the virus is now DNA in a chromosome"
+  },
+  {
+   "cause": "The cell transcribes and translates the provirus",
+   "effect": "new viruses bud out and infect more CD4 cells"
+  },
+  {
+   "cause": "Over years CD4 cells are lost",
+   "effect": "other infections get their chance: AIDS"
+  }
+ ],
+ "ideas": [
+  "Animal viruses get in by fusing with the membrane or by endocytosis. The whole capsid goes in, and is then taken apart.",
+  "Enveloped viruses often leave by budding, and the cell need not burst at once.",
+  "Retrovirus: RNA → DNA → chromosome → RNA → new virus.",
+  "Combining drugs makes resistance very unlikely. The provirus remains, so treatment goes on for life."
+ ],
+ "misconception": {
+  "wrong": "HIV and AIDS are two words for the same thing.",
+  "right": "HIV is a virus. AIDS is the late stage of the infection, and with treatment most people never reach it."
+ },
+ "check": [
+  "gbi-animal-viruses-hiv-1",
+  "gbi-animal-viruses-hiv-3",
+  "gbi-animal-viruses-hiv-5",
+  "gbi-animal-viruses-hiv-7",
+  "gbi-animal-viruses-hiv-8",
+  "gbi-animal-viruses-hiv-9",
+  "gbi-animal-viruses-hiv-10",
+  "gbi-animal-viruses-hiv-16"
+ ],
+ "summary": "Animal viruses enter by fusion or endocytosis and use the cell to make copies. HIV is a retrovirus: reverse transcriptase copies its RNA into DNA, and integrase puts that DNA into a chromosome. The loss of CD4 cells leads to AIDS. Combined drugs block several steps, keep people healthy and stop the virus from being passed on through sex, but they do not remove the provirus."
+}
