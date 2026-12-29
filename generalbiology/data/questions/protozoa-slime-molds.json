@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "protozoa-slime-molds-s1": {
+   "kind": "quantitative",
+   "title": "Three compounds against malaria",
+   "text": "A lab tests three compounds. Each kills one stage of the malaria parasite and leaves the others unharmed.",
+   "invented": true,
+   "table": {
+    "caption": "What each compound kills (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Stage that it kills",
+     "Place of that stage"
+    ],
+    "rows": [
+     [
+      "P",
+      "stage in liver cells",
+      "human"
+     ],
+     [
+      "Q",
+      "merozoites and stages in red blood cells",
+      "human"
+     ],
+     [
+      "R",
+      "gametocytes",
+      "human, picked up by mosquitoes"
+     ]
+    ]
+   }
+  },
+  "protozoa-slime-molds-s2": {
+   "kind": "quantitative",
+   "title": "Counting rounds in the blood",
+   "text": "In an invented case, 40,000 merozoites leave the liver and enter red blood cells. Every 48 hours the infected cells burst. On average, 10 merozoites from each infected cell enter a new one.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites in the blood (invented data for practice)",
+    "cols": [
+     "Hours in the blood",
+     "Infected red blood cells"
+    ],
+    "rows": [
+     [
+      "0",
+      "40,000"
+     ],
+     [
+      "48",
+      "400,000"
+     ],
+     [
+      "96",
+      "4,000,000"
+     ]
+    ]
+   }
+  },
+  "protozoa-slime-molds-s3": {
+   "kind": "quantitative",
+   "title": "A parasite that changes its coat",
+   "text": "A trypanosome is covered by one kind of protein. Its genome holds hundreds of genes for other versions. A sheep is infected, and its blood is tested every four days.",
+   "invented": true,
+   "table": {
+    "caption": "Trypanosomes in the blood (invented data for practice)",
+    "cols": [
+     "Day",
+     "Parasites per µL",
+     "Main coat protein"
+    ],
+    "rows": [
+     [
+      "4",
+      "800",
+      "A"
+     ],
+     [
+      "8",
+      "30",
+      "A"
+     ],
+     [
+      "12",
+      "950",
+      "B"
+     ],
+     [
+      "16",
+      "40",
+      "B"
+     ],
+     [
+      "20",
+      "900",
+      "C"
+     ]
+    ]
+   }
+  },
+  "protozoa-slime-molds-s4": {
+   "kind": "quantitative",
+   "title": "Who gets to be a spore?",
+   "text": "Cells of a cellular slime mold run out of food. Out of 100,000 that crawl together, 20% build the stalk and die. The rest become spores. In a second test, two strains are mixed half and half.",
+   "invented": true,
+   "table": {
+    "caption": "Two strains in one fruiting body (invented data for practice)",
+    "cols": [
+     "Test",
+     "Share of strain X at the start",
+     "Share of strain X in the spores"
+    ],
+    "rows": [
+     [
+      "Mixed strains",
+      "50%",
+      "62%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-protozoa-slime-molds-1",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person already has chills and a high fever from malaria. Which compound helps this person most?",
+   "stimulus": "protozoa-slime-molds-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "P and R together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Symptoms start when red blood cells burst.",
+    "options": [
+     "The parasites have already left the liver for the blood.",
+     "Right: the fever comes from the stages in the red blood cells.",
+     "Gametocytes do not cause the fever.",
+     "Neither one acts on the stages that make the person ill."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-2",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person takes just compound R. What changes?",
+   "stimulus": "protozoa-slime-molds-s1",
+   "options": [
+    "The person recovers, and mosquitoes still spread the parasite",
+    "The parasite stays in the liver",
+    "The person stays ill but passes nothing on",
+    "The person is no longer bitten by mosquitoes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such a drug protects the neighbors. It is used together with others.",
+    "options": [
+     "It is the other way around.",
+     "R does not act in the liver.",
+     "Right: mosquitoes find no gametocytes, so the cycle stops there.",
+     "The compound acts on parasites and not on mosquitoes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-3",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A traveler wants to stop parasites before any symptoms appear. At which stage does P act for that?",
+   "stimulus": "protozoa-slime-molds-s1",
+   "options": [
+    "Before parasites reach the blood",
+    "After the first fever",
+    "While the parasites are in the mosquito",
+    "After a mosquito has picked up gametocytes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the parasite in time: skin, liver, blood, mosquito.",
+    "options": [
+     "Right: the first round takes place in the liver, without symptoms.",
+     "By then the parasites have left the liver.",
+     "P is in the person, not in the mosquito.",
+     "That is the end of the human part."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-4",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many infected cells are there at 144 hours?",
+   "stimulus": "protozoa-slime-molds-s2",
+   "why": {
+    "correct": "144 hours are 3 rounds: $40{,}000 \\times 10^3 = 40{,}000{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000.0,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000.0,
+        30
+       ]
+      },
+      "why": "You multiplied by 10 × 3. Each round multiplies by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-5",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has 5,000,000 red blood cells per µL and 5 L of blood, about 2.5 × 10<sup>13</sup> cells. What percent is infected at 192 hours?",
+   "stimulus": "protozoa-slime-molds-s2",
+   "why": {
+    "correct": "192 hours are 4 rounds: $4 \\times 10^8$ cells. $\\frac{4 \\times 10^8}{2.5 \\times 10^{13}} = 0.000016$, or 0.0016%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40000.0,
+        10000.0
+       ]
+      },
+      25000000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40000.0,
+          10000.0
+         ]
+        },
+        25000000000000.0
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-6",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the fever in malaria often come in waves?",
+   "stimulus": "protozoa-slime-molds-s2",
+   "options": [
+    "Mosquitoes come back to bite after two days",
+    "The parasite rests at night and wakes up by day",
+    "The drug wears off after two days",
+    "Infected cells burst at about the same time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "As long as the parasites grow in step, the waves are regular.",
+    "options": [
+     "No new bite is needed.",
+     "The rhythm comes from its growth inside cells.",
+     "Waves come without any drug.",
+     "Right: each burst sets free parasites and wastes that bring on fever."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-7",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What best explains the drop between day 4 and day 8?",
+   "stimulus": "protozoa-slime-molds-s3",
+   "options": [
+    "The immune defense came to recognize coat A",
+    "The parasites ran out of blood",
+    "The parasites changed into another species",
+    "Coat A had stopped the parasites from dividing again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The body attacks what it recognizes.",
+    "options": [
+     "Right: parasites with coat A were attacked.",
+     "The numbers rise again in the same sheep.",
+     "Only the coat changes.",
+     "They had grown to 800 with coat A."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-8",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where did the parasites with coat B on day 12 come from?",
+   "stimulus": "protozoa-slime-molds-s3",
+   "options": [
+    "The parasites switched to B when they were attacked",
+    "A few had switched coats by chance",
+    "The sheep’s cells made coat B",
+    "A second insect brought them on day 11"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is natural selection inside one animal.",
+    "options": [
+     "Most of them died. Switching happens by chance, not on command.",
+     "Right: they were not recognized, survived and multiplied.",
+     "The coat is made from genes of the parasite.",
+     "The genome already holds many coats."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-9",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it hard to make a vaccine against this parasite?",
+   "stimulus": "protozoa-slime-molds-s3",
+   "options": [
+    "It has no proteins on its surface",
+    "It lives in insects and not in mammals",
+    "A vaccine for one coat misses the next",
+    "Vaccines work on viruses and not on other pathogens"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "WHO recommends two malaria vaccines for children. Against sleeping sickness there is none.",
+    "options": [
+     "Its whole surface is covered by one.",
+     "It lives in the blood of mammals as well.",
+     "Right: hundreds of versions are waiting in the genome.",
+     "There are vaccines against bacteria, and against malaria too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-10",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the first test, how many cells become spores?",
+   "stimulus": "protozoa-slime-molds-s4",
+   "why": {
+    "correct": "80% are left: $100{,}000 \\times 0.80 = 80{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000.0,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000.0,
+        0.2
+       ]
+      },
+      "why": "Those are the stalk cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-11",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the mixed test 100,000 cells crawl together and 80,000 become spores. How many cells of strain X end up in the stalk? Write the setup, then give the number.",
+   "stimulus": "protozoa-slime-molds-s4",
+   "why": {
+    "correct": "Strain X starts with 50,000 cells and puts $0.62 \\times 80{,}000 = 49{,}600$ into spores. Just 400 are in the stalk."
+   },
+   "setup": {
+    "answer": "0.50*100000 - 0.62*80000",
+    "mistakes": [
+     {
+      "expr": "0.50*20000",
+      "why": "That would be a fair share. Use the share of X among the spores."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         100000.0
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.62,
+         80000.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-12",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the result say about strain X?",
+   "stimulus": "protozoa-slime-molds-s4",
+   "options": [
+    "It feeds the other strain",
+    "It builds most of the stalk",
+    "It is the better swimmer",
+    "It gains from a stalk that others build"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If all cells cheated, there would be no stalk. Groups of close relatives avoid part of this problem.",
+    "options": [
+     "It lets the other strain do the work of dying.",
+     "Nearly all of the 20,000 stalk cells are from the other strain.",
+     "Nothing here measures swimming.",
+     "Right: such strains are called cheaters."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-13",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does an amoeba take in a bacterium?",
+   "options": [
+    "It sucks it in through a mouth",
+    "It flows around it and closes it in",
+    "It dissolves it outside and drinks the rest",
+    "It lets it in through channels"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Then lysosomes fuse with the vesicle and digest the food.",
+    "options": [
+     "It has no mouth.",
+     "Right: pseudopods surround the food, and it ends up in a vesicle. This is phagocytosis.",
+     "That is closer to the way fungi feed.",
+     "A whole cell is far too large for a channel."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-14",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "multi",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true of <i>Paramecium</i>, a ciliate? Select all that apply.",
+   "options": [
+    "It moves with rows of cilia",
+    "It is a bacterium without a wall",
+    "It has a large nucleus for daily work and a small one for sex",
+    "It does photosynthesis"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One cell, with a mouth groove, food vacuoles and pumps for water.",
+    "options": [
+     "Right: thousands of them beat in waves.",
+     "Not right: it is a eukaryote.",
+     "Right: two kinds of nuclei are typical of ciliates.",
+     "Not right: it eats bacteria and other small cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-15",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A yellow, crawling mass on a rotting log is as large as a hand. Under the microscope it has thousands of nuclei and no membranes between them. What is it?",
+   "options": [
+    "The feeding stage of a plasmodial slime mold",
+    "A cellular slime mold on the move",
+    "A bacterial film",
+    "A fungus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Its nuclei divide again and again without the cell dividing.",
+    "options": [
+     "Right: one huge cell with very many nuclei.",
+     "There each cell keeps its own membrane.",
+     "Bacteria have no nuclei.",
+     "A fungus grows as threads with walls and does not crawl."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-16",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the malaria parasite.",
+   "why": {
+    "correct": "Two hosts: no sex in us, sex in the mosquito."
+   },
+   "specific": {
+    "frame": "A mosquito injects sporozoites, which go to the ___. Merozoites then infect ___. Fertilization takes place in the ___.",
+    "slots": {
+     "a": {
+      "label": "First stop",
+      "options": [
+       "liver",
+       "brain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Severe malaria can harm the brain, but the first stop is another organ."
+      }
+     },
+     "b": {
+      "label": "Next",
+      "options": [
+       "red blood cells",
+       "nerve cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The parasite feeds on hemoglobin, which is in other cells."
+      }
+     },
+     "c": {
+      "label": "Fertilization",
+      "options": [
+       "mosquito",
+       "human liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In humans the parasite multiplies without sex."
+      }
+     }
+    },
+    "model": "Sporozoites go to the liver. Merozoites infect red blood cells. Fertilization takes place in the mosquito."
+   }
+  },
+  {
+   "id": "gbi-protozoa-slime-molds-17",
+   "unit": "protists-fungi",
+   "topic": "protozoa-slime-molds",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these diseases are caused by protists? Select all that apply.",
+   "options": [
+    "Tuberculosis",
+    "Malaria",
+    "Influenza",
+    "Giardiasis, from unclean stream water"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Antibiotics against bacterial walls do nothing to a protist.",
+    "options": [
+     "Not right: it is caused by a bacterium.",
+     "Right: by species of <i>Plasmodium</i>.",
+     "Not right: it is caused by a virus.",
+     "Right: by <i>Giardia</i>, which clings to the lining of the gut."
+    ]
+   }
+  }
+ ]
+}

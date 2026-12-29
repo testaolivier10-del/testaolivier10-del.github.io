@@ -8976,9 +8976,7 @@
   {
    "id": "genetic-drift",
    "term": "genetic drift",
-   "aliases": [
-    "drift"
-   ],
+   "aliases": [],
    "taughtIn": "drift-gene-flow",
    "dependsOn": [
     "allele-frequency"
@@ -9018,10 +9016,7 @@
   {
    "id": "mutation-source",
    "term": "mutation as the source of variation",
-   "aliases": [
-    "new allele",
-    "new alleles"
-   ],
+   "aliases": [],
    "taughtIn": "drift-gene-flow",
    "dependsOn": [
     "reading-frame"
@@ -12083,6 +12078,83 @@
    ]
   },
   {
+   "id": "ecdysis",
+   "term": "ecdysis",
+   "aliases": [],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": []
+  },
+  {
+   "id": "exoskeleton",
+   "term": "exoskeleton",
+   "aliases": [
+    "exoskeletons"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "ecdysis"
+   ]
+  },
+  {
+   "id": "jointed-appendage",
+   "term": "jointed appendage",
+   "aliases": [
+    "jointed appendages"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "exoskeleton"
+   ]
+  },
+  {
+   "id": "metamorphosis",
+   "term": "metamorphosis",
+   "aliases": [
+    "complete metamorphosis",
+    "incomplete metamorphosis",
+    "pupa",
+    "nymph"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "ecdysis"
+   ]
+  },
+  {
+   "id": "chelicerate",
+   "term": "chelicerate",
+   "aliases": [
+    "chelicerates"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "jointed-appendage"
+   ]
+  },
+  {
+   "id": "myriapod",
+   "term": "myriapod",
+   "aliases": [
+    "myriapods"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "jointed-appendage"
+   ]
+  },
+  {
+   "id": "crustacean",
+   "term": "crustacean",
+   "aliases": [
+    "crustaceans",
+    "Pancrustacea"
+   ],
+   "taughtIn": "roundworms-arthropods",
+   "dependsOn": [
+    "jointed-appendage"
+   ]
+  },
+  {
    "id": "vertebrate",
    "term": "vertebrate",
    "aliases": [
@@ -12925,6 +12997,114 @@
    ]
   },
   {
+   "id": "innate-immunity",
+   "term": "innate immunity",
+   "aliases": [
+    "innate immune"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "lysozyme",
+   "term": "lysozyme",
+   "aliases": [],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "phagocyte",
+   "term": "phagocyte",
+   "aliases": [
+    "phagocytes",
+    "macrophage",
+    "macrophages",
+    "neutrophil",
+    "neutrophils"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "phagocytosis",
+    "white-blood-cell-group"
+   ]
+  },
+  {
+   "id": "toll-like-receptor",
+   "term": "Toll-like receptor",
+   "aliases": [
+    "Toll-like receptors",
+    "TLR",
+    "pattern recognition receptor"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "cell-receptor"
+   ]
+  },
+  {
+   "id": "cytokine",
+   "term": "cytokine",
+   "aliases": [
+    "cytokines"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "term": "inflammation",
+   "aliases": [
+    "inflammatory response",
+    "mast cell",
+    "mast cells"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "interferon",
+   "term": "interferon",
+   "aliases": [
+    "interferons"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "complement-system",
+   "term": "complement system",
+   "aliases": [
+    "complement proteins"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "natural-killer-cell",
+   "term": "natural killer cell",
+   "aliases": [
+    "natural killer cells",
+    "NK cell",
+    "NK cells"
+   ],
+   "taughtIn": "barriers-innate-immunity",
+   "dependsOn": [
+    "apoptosis"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [],
@@ -13013,6 +13193,78 @@
    "taughtIn": "neurons-resting-potential",
    "dependsOn": [
     "electrochemical-gradient"
+   ]
+  },
+  {
+   "id": "interspecific-competition",
+   "term": "interspecific competition",
+   "aliases": [],
+   "taughtIn": "competition-niche",
+   "dependsOn": []
+  },
+  {
+   "id": "ecological-niche",
+   "term": "ecological niche",
+   "aliases": [
+    "niche",
+    "niches"
+   ],
+   "taughtIn": "competition-niche",
+   "dependsOn": []
+  },
+  {
+   "id": "competitive-exclusion",
+   "term": "competitive exclusion",
+   "aliases": [
+    "competitive exclusion principle"
+   ],
+   "taughtIn": "competition-niche",
+   "dependsOn": [
+    "interspecific-competition",
+    "ecological-niche"
+   ]
+  },
+  {
+   "id": "fundamental-niche",
+   "term": "fundamental niche",
+   "aliases": [
+    "fundamental niches"
+   ],
+   "taughtIn": "competition-niche",
+   "dependsOn": [
+    "ecological-niche"
+   ]
+  },
+  {
+   "id": "realized-niche",
+   "term": "realized niche",
+   "aliases": [
+    "realized niches"
+   ],
+   "taughtIn": "competition-niche",
+   "dependsOn": [
+    "ecological-niche",
+    "interspecific-competition"
+   ]
+  },
+  {
+   "id": "resource-partitioning",
+   "term": "resource partitioning",
+   "aliases": [
+    "niche partitioning"
+   ],
+   "taughtIn": "competition-niche",
+   "dependsOn": [
+    "ecological-niche"
+   ]
+  },
+  {
+   "id": "character-displacement",
+   "term": "character displacement",
+   "aliases": [],
+   "taughtIn": "competition-niche",
+   "dependsOn": [
+    "interspecific-competition"
    ]
   }
  ],
