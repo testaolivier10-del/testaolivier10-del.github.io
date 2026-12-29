@@ -1,0 +1,54 @@
+<p>Sort all the species of a place from the most common to the rarest. Nearly everywhere you find the same thing: a few species are common and most are rare. In the last topic you pressed this list into one number. Here you draw it, and nothing gets lost except the names.</p>
+
+<h2>How to draw the curve</h2>
+<p>A <b>rank abundance curve</b> has two axes:</p>
+<ul>
+<li><b>Horizontal:</b> the rank. The most common species is number 1, the next is number 2, and so on.</li>
+<li><b>Vertical:</b> the relative abundance of each species, usually on a log scale so that rare species can be seen.</li>
+</ul>
+<p>Read it like this. Where the curve <b>ends</b> tells you the richness. How <b>steep</b> it is tells you the evenness: flat means even, steep means that a few species have most of the individuals.</p>
+<figure id="fig-models" data-fig="rank-abundance-models"><figcaption>Computed curves. Compare where they end and how fast they fall.</figcaption></figure>
+<p>Some books call this graph a Whittaker plot or a dominance-diversity curve. Do not confuse it with the Whittaker plot of biomes, which has temperature and rain on its axes. Both go back to the same Robert Whittaker.</p>
+<div class="worked">
+<p><b>Worked problem: two hedges.</b> Hedge A has shrubs with 40%, 30%, 20% and 10% of the cover. Hedge B has 70%, 20%, 5%, 3%, 1% and 1%. Which is richer, and which is more even?</p>
+<p><b>1. Length:</b> A ends at rank 4, B at rank 6. B is richer.</p>
+<p><b>2. Slope:</b> from rank 1 to rank 4, A falls by a factor of 40/10 = 4 and B by 70/3 = 23. A is more even.</p>
+<p><b>3. Which is more diverse?</b> 1 − <i>D</i> is 1 − 0.30 = 0.70 for A and 1 − 0.534 = 0.47 for B. By this index A is, although it has fewer species.</p>
+<p><b>4. Lesson:</b> the curves show why the index and the species list disagree.</p>
+</div>
+
+<h2>Four common shapes</h2>
+<p>The list of all abundances in a community is its <b>species abundance distribution</b>. Four models are used to describe it.</p>
+<table class="compare">
+<thead><tr><th>Model</th><th>Picture</th><th>Often fits</th></tr></thead>
+<tbody>
+<tr><td><b>Geometric series</b></td><td>Each species takes the same fraction of what is left. Steep, straight line on a log scale.</td><td>Few species, harsh places, early stages after bare ground</td></tr>
+<tr><td><b>Log series</b></td><td>The largest group is the species with one individual.</td><td>Samples with many rare species</td></tr>
+<tr><td><b>Lognormal</b></td><td>On a log scale of abundance, most species lie in the middle.</td><td>Large samples of rich communities</td></tr>
+<tr><td><b>Broken stick</b></td><td>A stick snapped at random places, one piece for each species. Flat curve.</td><td>Small groups of similar species, such as some birds</td></tr>
+</tbody>
+</table>
+<p>The idea behind the geometric series is called niche preemption: the first species takes the best part, the second takes its share of the rest, and so on.</p>
+<figure id="fig-moss" data-fig="rank-abundance-moss"><figcaption>A wall filled by the rule "take 60% of what is free". On a log scale the steps are equal.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a geometric series.</b> On a scree slope, each plant species takes half of the space that is left. What share does the fourth species have?</p>
+<p><b>1. Follow the free space:</b> 100% → 50% → 25% → 12.5%.</p>
+<p><b>2. The fourth takes half of 12.5%:</b> 6.25%.</p>
+<p><b>3. As a formula:</b> with fraction <i>k</i>, species number <i>i</i> has <i>k</i>(1 − <i>k</i>)<sup><i>i</i>−1</sup>. Here 0.5 × 0.5³ = 0.0625.</p>
+<p><b>4. Check the ratio:</b> 50, 25, 12.5, 6.25. Each is half of the one before, so the points lie on a straight line on a log scale.</p>
+</div>
+
+<h2>Rare species and the size of the sample</h2>
+<p>In a small sample the rarest species are missing, and many others show up once. So a sample from a lognormal community can look like a log series. Frank Preston (1948) spoke of a veil that covers the rare end. With more sampling the veil moves, and the peak in the middle appears. The butterflies of the topic on richness (118 of 620 species caught once) were the first data to which R. A. Fisher fitted the log series in 1943.</p>
+
+<h2>What the curve can and cannot tell you</h2>
+<p>Curves are good for comparing. After pollution, or when a field gets a lot of fertilizer, curves usually become shorter and steeper. When a place recovers, they get longer and flatter again. That is why they are used to follow streams, soils and grasslands over the years.</p>
+<p>But a shape does not tell you its cause. Quite different stories about competition, chance and arrival can produce the same curve. To find out which one is true, you need experiments or other data. The topic on community assembly comes back to this.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the end of the curve as "low diversity".</b> A curve that reaches far to the right means many species.</li>
+<li><b>Comparing curves on different scales.</b> A log axis and a plain axis give different shapes for the same data.</li>
+<li><b>Looking for the species names.</b> Rank 3 in one place may be rank 40 or absent in another.</li>
+<li><b>Forgetting the sample size.</b> A larger sample makes a longer curve.</li>
+</ul>
