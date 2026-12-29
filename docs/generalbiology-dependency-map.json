@@ -4219,6 +4219,96 @@
     "fertilization",
     "independent-assortment"
    ]
+  },
+  {
+   "id": "genotype",
+   "term": "genotype",
+   "aliases": [],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "allele"
+   ]
+  },
+  {
+   "id": "phenotype",
+   "term": "phenotype",
+   "aliases": [],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "genotype"
+   ]
+  },
+  {
+   "id": "homozygous",
+   "term": "homozygous",
+   "aliases": [
+    "homozygote",
+    "true-breeding"
+   ],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "genotype",
+    "diploid"
+   ]
+  },
+  {
+   "id": "heterozygous",
+   "term": "heterozygous",
+   "aliases": [
+    "heterozygote"
+   ],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "genotype",
+    "diploid"
+   ]
+  },
+  {
+   "id": "dominant-recessive",
+   "term": "dominant",
+   "aliases": [
+    "recessive"
+   ],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "heterozygous",
+    "phenotype"
+   ]
+  },
+  {
+   "id": "law-of-segregation",
+   "term": "law of segregation",
+   "aliases": [
+    "segregation of alleles"
+   ],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "allele",
+    "gamete",
+    "meiosis"
+   ]
+  },
+  {
+   "id": "punnett-square",
+   "term": "Punnett square",
+   "aliases": [],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "genotype",
+    "gamete"
+   ]
+  },
+  {
+   "id": "testcross",
+   "term": "testcross",
+   "aliases": [
+    "test cross"
+   ],
+   "taughtIn": "mendel-segregation",
+   "dependsOn": [
+    "dominant-recessive",
+    "homozygous"
+   ]
   }
  ],
  "circularDependencies": []

@@ -1,0 +1,71 @@
+{
+ "topic": "mendel-segregation",
+ "hook": "In the 1850s a monk in Brno crossed purple peas with white peas. Every offspring was purple. The white looked gone for good. He let those purple plants pollinate themselves, and white flowers came back in about one plant out of four. Where had the white been?",
+ "prereq": [
+  {
+   "q": "What does a gamete get from each homologous pair?",
+   "options": [
+    "One of the two homologs",
+    "Both homologs",
+    "Half of each homolog"
+   ],
+   "correct": 0,
+   "why": "Homologs separate in meiosis I, so a gamete has one of each pair.",
+   "review": "meiosis-stages"
+  },
+  {
+   "q": "What is an allele?",
+   "options": [
+    "One version of a gene",
+    "One half of a chromosome",
+    "A copy of a chromatid"
+   ],
+   "correct": 0,
+   "why": "Homologs can carry different alleles of the same gene.",
+   "review": "meiosis-stages"
+  }
+ ],
+ "figure": {
+  "figure": "mendel-segregation-square",
+  "caption": "Three of the four boxes have at least one <i>P</i>, so three are purple."
+ },
+ "chain": [
+  {
+   "cause": "A plant has two alleles for flower color",
+   "effect": "one sits on each homolog"
+  },
+  {
+   "cause": "Meiosis separates the homologs",
+   "effect": "half of the gametes carry one allele and half the other"
+  },
+  {
+   "cause": "Gametes meet at random",
+   "effect": "an <i>Aa</i> × <i>Aa</i> cross gives 1 <i>AA</i> : 2 <i>Aa</i> : 1 <i>aa</i>"
+  },
+  {
+   "cause": "One <i>A</i> is enough for the dominant trait",
+   "effect": "you see 3 dominant to 1 recessive"
+  }
+ ],
+ "ideas": [
+  "Genotype is the alleles, phenotype is what shows.",
+  "<i>Aa</i> × <i>Aa</i> gives 3:1. <i>Aa</i> × <i>aa</i> gives 1:1. <i>AA</i> with anything gives all dominant.",
+  "Among dominant-looking offspring of <i>Aa</i> × <i>Aa</i>, 2/3 are <i>Aa</i>.",
+  "A testcross with <i>aa</i> shows which alleles the other parent carries."
+ ],
+ "misconception": {
+  "wrong": "A 3:1 ratio means that a couple with four children will have three with one trait and one with the other.",
+  "right": "The ratio gives the chance for each child: 3/4 and 1/4. Any single family of four can come out differently."
+ },
+ "check": [
+  "gbi-mendel-segregation-1",
+  "gbi-mendel-segregation-2",
+  "gbi-mendel-segregation-3",
+  "gbi-mendel-segregation-4",
+  "gbi-mendel-segregation-5",
+  "gbi-mendel-segregation-13",
+  "gbi-mendel-segregation-15",
+  "gbi-mendel-segregation-16"
+ ],
+ "summary": "A diploid plant has two alleles of each gene, and they separate into different gametes. A dominant allele shows with one copy, a recessive one needs two. Crossing two heterozygotes gives genotypes in a 1:2:1 ratio and, with full dominance, phenotypes in a 3:1 ratio. A testcross with a homozygous recessive partner reveals a hidden allele."
+}

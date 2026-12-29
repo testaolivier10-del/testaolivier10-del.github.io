@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "mendel-segregation-s1": {
+   "kind": "quantitative",
+   "title": "Rice that smells like popcorn",
+   "text": "In some rice plants the leaves and grains smell like popcorn. One gene decides it: plants with two copies of allele <i>f</i> have the scent. A breeder made four crosses.",
+   "invented": true,
+   "table": {
+    "caption": "Offspring of four rice crosses (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Parents",
+     "Offspring without scent",
+     "Offspring with scent"
+    ],
+    "rows": [
+     [
+      "1",
+      "Plant A (no scent) × scented plant",
+      "82",
+      "0"
+     ],
+     [
+      "2",
+      "Plant B (no scent) × scented plant",
+      "43",
+      "39"
+     ],
+     [
+      "3",
+      "offspring of cross 1, pollinated with their own pollen",
+      "121",
+      "37"
+     ],
+     [
+      "4",
+      "scented plant × scented plant",
+      "0",
+      "76"
+     ]
+    ]
+   }
+  },
+  "mendel-segregation-s2": {
+   "kind": "quantitative",
+   "title": "Three wire-haired terriers",
+   "text": "In this breed one gene decides whether the coat is wiry or smooth. Wiry (<i>W</i>) is dominant and smooth (<i>w</i>) is recessive. A kennel wants to know which wire-haired males carry <i>w</i>, so each was mated with smooth females.",
+   "invented": true,
+   "table": {
+    "caption": "Pups from three testcrosses (invented data for practice)",
+    "cols": [
+     "Male",
+     "Wiry pups",
+     "Smooth pups"
+    ],
+    "rows": [
+     [
+      "Biscuit",
+      "14",
+      "0"
+     ],
+     [
+      "Moss",
+      "6",
+      "7"
+     ],
+     [
+      "Finch",
+      "2",
+      "0"
+     ]
+    ]
+   }
+  },
+  "mendel-segregation-s3": {
+   "kind": "quantitative",
+   "title": "Do traits blend?",
+   "text": "Before Mendel, many people thought that parents’ traits mix like paint. A class tests this with morning glories. Blue plants from a line that breeds true were crossed with white plants from a line that breeds true.",
+   "invented": true,
+   "table": {
+    "caption": "Flower color over three generations (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Blue",
+     "White"
+    ],
+    "rows": [
+     [
+      "F<sub>1</sub> (first offspring)",
+      "64",
+      "0"
+     ],
+     [
+      "F<sub>2</sub> (F<sub>1</sub> × F<sub>1</sub>)",
+      "148",
+      "52"
+     ],
+     [
+      "Offspring of white F<sub>2</sub> plants, self-pollinated",
+      "0",
+      "90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-mendel-segregation-1",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A pea plant has the alleles <i>Pp</i> and purple petals. Which statement uses the terms correctly?",
+   "options": [
+    "Its phenotype is <i>Pp</i>, and its genotype is purple petals",
+    "Its genotype is <i>Pp</i>, and it is homozygous for this gene",
+    "Its genotype is <i>Pp</i>, and its phenotype is purple petals",
+    "Its phenotype is purple petals, and it is recessive for this gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Genotype: what the alleles are. Phenotype: what you can see or measure.",
+    "options": [
+     "The terms are swapped. The alleles are the genotype.",
+     "<i>Pp</i> has two different alleles, so it is heterozygous.",
+     "Right: the alleles are the genotype, and what you see is the phenotype.",
+     "An allele can be recessive, not a plant. This plant shows the dominant trait."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-2",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the genotypes of plants A and B?",
+   "stimulus": "mendel-segregation-s1",
+   "options": [
+    "A is <i>Ff</i> and B is <i>FF</i>",
+    "A is <i>FF</i> and B is <i>Ff</i>",
+    "A is <i>FF</i> and B is <i>ff</i>",
+    "A is <i>Ff</i> and B is <i>Ff</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The scented parent gives only <i>f</i>, so the offspring show what the other parent gave.",
+    "options": [
+     "<i>Ff</i> would give about half scented offspring, and A gave none.",
+     "Right: every offspring of A got <i>F</i>, and about half of the offspring of B got <i>f</i>.",
+     "Plant B has no scent, so it has at least one <i>F</i>.",
+     "Then both crosses would give about half scented offspring."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-3",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The scent was gone in cross 1 and came back in cross 3. What does this show?",
+   "stimulus": "mendel-segregation-s1",
+   "options": [
+    "The allele <i>f</i> was lost and then formed again",
+    "The scent needs warm weather, and the first year was cold",
+    "The offspring of cross 1 were a blend of the two parents",
+    "The offspring of cross 1 carried <i>f</i> without showing it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A recessive allele can pass through a generation unseen and unchanged.",
+    "options": [
+     "Too many scented plants came back for that. The allele was there all along.",
+     "Then cross 4 would not fit so neatly, and nothing here says the years differed.",
+     "A blend could not give back the full scent in the next generation.",
+     "Right: they were <i>Ff</i>, and some of their offspring got <i>f</i> from both sides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-4",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Cross 3 is repeated and gives 200 plants. How many scented plants do you expect?",
+   "stimulus": "mendel-segregation-s1",
+   "why": {
+    "correct": "<i>Ff</i> × <i>Ff</i> gives 1/4 <i>ff</i>: $200 \\times \\frac{1}{4} = 50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      200,
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Half is what a cross of <i>Ff</i> with <i>ff</i> gives."
+     },
+     {
+      "value": 150,
+      "why": "That is the number without the scent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        3
+       ]
+      },
+      "why": "In a 3:1 ratio there are 4 parts in all, so divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-5",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among the 121 plants without scent in cross 3, what fraction do you expect to be <i>Ff</i>?",
+   "stimulus": "mendel-segregation-s1",
+   "why": {
+    "correct": "The 1:2:1 ratio has 1 <i>FF</i> and 2 <i>Ff</i> among the plants without scent, so 2 of every 3 are <i>Ff</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Half of <i>all</i> the plants are <i>Ff</i>. The question leaves out the scented ones."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the share of all plants without scent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-6",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which male is certain to be <i>Ww</i>?",
+   "stimulus": "mendel-segregation-s2",
+   "options": [
+    "Moss, since he has smooth pups",
+    "Biscuit, since he has the most pups",
+    "Finch, since he has the fewest pups",
+    "Biscuit and Finch, since both have wiry coats"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One smooth pup is enough to settle it. No number of wiry pups is a complete proof.",
+    "options": [
+     "Right: a smooth pup is <i>ww</i>, and one of its <i>w</i> alleles came from him.",
+     "He has no smooth pups, so nothing shows that he carries <i>w</i>.",
+     "Two wiry pups fit both <i>WW</i> and <i>Ww</i>.",
+     "A wiry coat fits <i>WW</i> and <i>Ww</i>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-7",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best next step for Finch?",
+   "stimulus": "mendel-segregation-s2",
+   "options": [
+    "Call him <i>WW</i>, since he has no smooth pups",
+    "Call him <i>Ww</i>, since he has so few pups",
+    "Wait for more pups from smooth females",
+    "Mate him with a <i>WW</i> female to be sure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each wiry pup makes <i>WW</i> more likely, but two are weak evidence.",
+    "options": [
+     "A <i>Ww</i> male would have two wiry pups in a row quite often, 1 time in 4.",
+     "A small number is no evidence for either genotype.",
+     "Right: two pups are too few to tell <i>WW</i> from <i>Ww</i>.",
+     "Then all pups would be wiry whatever his genotype is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-8",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Moss is mated with a female who is also <i>Ww</i>. How many wiry pups do you expect among 24?",
+   "stimulus": "mendel-segregation-s2",
+   "why": {
+    "correct": "<i>Ww</i> × <i>Ww</i> gives 3/4 wiry: $24 \\times \\frac{3}{4} = 18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      24,
+      [
+       3,
+       1
+      ],
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Half is right for a smooth partner. This one is <i>Ww</i>."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of smooth pups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-9",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A visitor says: “Wiry is dominant, so most dogs of every breed must be wiry.” What is wrong with this?",
+   "stimulus": "mendel-segregation-s2",
+   "options": [
+    "Dominant alleles become rarer over time, so few dogs are wiry",
+    "Dominant describes what a <i>Ww</i> dog looks like, not how common <i>W</i> is",
+    "Dominant means that a wiry dog is stronger, so it says nothing about numbers",
+    "Most dogs are <i>Ww</i>, and those have a coat halfway between wiry and smooth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dominance is about how two alleles show in one individual.",
+    "options": [
+     "Dominance does not make an allele rarer or more common.",
+     "Right: a dominant allele can be rare and a recessive one common.",
+     "Dominance has nothing to do with strength.",
+     "With full dominance a <i>Ww</i> dog is wiry."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-10",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which results speak against mixing like paint? Select all that apply.",
+   "stimulus": "mendel-segregation-s3",
+   "options": [
+    "The F<sub>1</sub> plants are as blue as the blue parent",
+    "There are more blue than white plants in the F<sub>2</sub>",
+    "Pure white plants come back in the F<sub>2</sub>",
+    "The F<sub>1</sub> plants have parents of two different colors"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The alleles stay whole. They come out of an F<sub>1</sub> plant as they went in.",
+    "options": [
+     "Right: mixed paint would be pale blue.",
+     "Not by itself: the count matters less than the fact that both full colors are there.",
+     "Right: you cannot get white paint back out of a mix.",
+     "Not a result. That is how the cross was set up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-11",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many white F<sub>2</sub> plants would you expect if the ratio were exactly 3:1?",
+   "stimulus": "mendel-segregation-s3",
+   "why": {
+    "correct": "There are $148 + 52 = 200$ plants. One quarter is 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      200,
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        148,
+        3
+       ]
+      },
+      "why": "That divides the blue count by 3. Take one quarter of all 200 plants."
+     },
+     {
+      "value": 52,
+      "why": "That is the number counted. The expected number comes from the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-12",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The class counted 52 white plants, not the number a 3:1 ratio predicts. What is the best explanation?",
+   "stimulus": "mendel-segregation-s3",
+   "options": [
+    "The ratio is wrong for this gene, so it needs a new rule",
+    "Two of the plants were probably counted twice",
+    "Some blue plants turned white late in the season",
+    "Which gametes meet is a matter of chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real counts scatter around the expected ratio. A later topic shows how much scatter is too much.",
+    "options": [
+     "A gap of 2 plants in 200 is very small.",
+     "That could happen, but nothing here suggests it.",
+     "The next generation of white plants was all white, as <i>ww</i> plants should be.",
+     "Right: 3:1 is what you expect on average, not a promise."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-13",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens in meiosis that explains the law of segregation?",
+   "options": [
+    "Homologs with <i>A</i> and <i>a</i> go to different cells",
+    "Sister chromatids carrying <i>A</i> and <i>a</i> are copied in S phase",
+    "The recessive allele <i>a</i> is broken down before gametes form",
+    "Each gamete gets both of the alleles, and one is switched off"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without crossing over between the gene and the centromere, <i>A</i> and <i>a</i> part in meiosis I. After such a crossover they part in meiosis II. Either way each gamete has one.",
+    "options": [
+     "Right: the two alleles sit on the two homologs, and these separate in anaphase I.",
+     "Copying gives two <i>A</i> sisters and two <i>a</i> sisters, not one of each.",
+     "Half of the gametes of an <i>Aa</i> plant carry <i>a</i>.",
+     "A gamete is haploid and gets one allele."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-14",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two <i>Aa</i> plants are crossed. Write the setup for the chance that an offspring is <i>Aa</i>, given that it shows the dominant trait. Then give the number.",
+   "why": {
+    "correct": "Of 4 equal boxes, 3 show the dominant trait and 2 of those are <i>Aa</i>: $\\frac{2/4}{3/4} = \\frac{2}{3}$."
+   },
+   "setup": {
+    "answer": "(2/4) / (3/4)",
+    "mistakes": [
+     {
+      "expr": "(1/4) / (3/4)",
+      "why": "That is the chance of <i>AA</i> among them. Two boxes are <i>Aa</i>."
+     },
+     {
+      "expr": "(2/4) * (3/4)",
+      "why": "You already know that it shows the dominant trait. Divide by 3/4 to look only at those."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "conditional",
+      "args": [
+       0.5,
+       0.75
+      ]
+     },
+     "prob": true,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-15",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about a cross of two <i>Aa</i> plants.",
+   "why": {
+    "correct": "One set of offspring, two ways to count."
+   },
+   "specific": {
+    "frame": "The genotypes come in the ratio ___. With full dominance the phenotypes come in the ratio ___, because ___ look alike.",
+    "slots": {
+     "a": {
+      "label": "Genotypes",
+      "options": [
+       "1:2:1",
+       "3:1",
+       "1:1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the ratio of what you see. Two genotypes are hidden in the 3.",
+       "2": "That comes from <i>Aa</i> × <i>aa</i>."
+      }
+     },
+     "b": {
+      "label": "Phenotypes",
+      "options": [
+       "3:1",
+       "1:2:1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You would see that only if <i>Aa</i> looked different from <i>AA</i>."
+      }
+     },
+     "c": {
+      "label": "Look alike",
+      "options": [
+       "<i>AA</i> and <i>Aa</i>",
+       "<i>Aa</i> and <i>aa</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An <i>aa</i> plant shows the recessive trait. <i>Aa</i> does not."
+      }
+     }
+    },
+    "model": "The genotypes come in the ratio 1:2:1. With full dominance the phenotypes come in the ratio 3:1, because <i>AA</i> and <i>Aa</i> look alike."
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-16",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parents who do not show a recessive trait have a child who does. What must be true? Select all that apply.",
+   "options": [
+    "One of the parents is <i>aa</i>",
+    "Their next child will not show the trait",
+    "Both of the parents are <i>Aa</i>",
+    "Three of their four children will not show it"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Work backward: an <i>aa</i> child shows what each parent carried.",
+    "options": [
+     "Not right: an <i>aa</i> parent would show the trait.",
+     "Not right: the chance for each child is 1/4, whatever happened before.",
+     "Right: the child is <i>aa</i> and got one <i>a</i> from each parent.",
+     "Not right: 3/4 is the chance for each child. It does not fix the count in one family."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mendel-segregation-17",
+   "unit": "meiosis-mendel",
+   "topic": "mendel-segregation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two foxgloves with pink petals are crossed, and all 90 offspring are pink. Pink (<i>R</i>) is dominant over white (<i>r</i>). Which crosses fit? Select all that apply.",
+   "options": [
+    "<i>RR</i> × <i>RR</i>",
+    "<i>RR</i> × <i>Rr</i>",
+    "<i>Rr</i> × <i>Rr</i>",
+    "<i>RR</i> × <i>rr</i>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Both parents are pink, and at least one of them has no <i>r</i> to give.",
+    "options": [
+     "Right: every offspring is <i>RR</i> and pink.",
+     "Right: every offspring gets at least one <i>R</i>.",
+     "Not a fit: about 22 of 90 would be white.",
+     "Not a fit: the offspring would be pink, but an <i>rr</i> parent has white petals."
+    ]
+   }
+  }
+ ]
+}
