@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "glucose-stress-hormones-s1": {
+   "kind": "quantitative",
+   "title": "A sweet drink",
+   "text": "After a night without food, three people drink water with 75 g of glucose. Their blood sugar is measured, and insulin before the drink and at its highest.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose test (invented data for practice)",
+    "cols": [
+     "Person",
+     "Start (mg/dL)",
+     "1 hour",
+     "2 hours",
+     "Insulin before and highest (units)"
+    ],
+    "rows": [
+     [
+      "1",
+      "86",
+      "128",
+      "96",
+      "6 and 55"
+     ],
+     [
+      "2",
+      "190",
+      "345",
+      "330",
+      "0.5 and 0.5"
+     ],
+     [
+      "3",
+      "134",
+      "246",
+      "222",
+      "24 and 95"
+     ]
+    ]
+   }
+  },
+  "glucose-stress-hormones-s2": {
+   "kind": "quantitative",
+   "title": "Calcium in four patients",
+   "text": "Calcium in the blood should be between 8.5 and 10.5 mg/dL, and parathyroid hormone (PTH) between 10 and 65 units.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium and PTH (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Calcium (mg/dL)",
+     "PTH (units)"
+    ],
+    "rows": [
+     [
+      "1",
+      "12.1",
+      "160"
+     ],
+     [
+      "2",
+      "7.0",
+      "4"
+     ],
+     [
+      "3",
+      "7.4",
+      "170"
+     ],
+     [
+      "4",
+      "9.4",
+      "38"
+     ]
+    ]
+   }
+  },
+  "glucose-stress-hormones-s3": {
+   "kind": "quantitative",
+   "title": "A jump",
+   "text": "A volunteer makes a first parachute jump. Blood is taken before and after.",
+   "invented": true,
+   "table": {
+    "caption": "Two stress hormones (invented data for practice)",
+    "cols": [
+     "Time after the jump (min)",
+     "Epinephrine (pg/mL)",
+     "Cortisol (µg/dL)"
+    ],
+    "rows": [
+     [
+      "before",
+      "40",
+      "9"
+     ],
+     [
+      "2",
+      "640",
+      "11"
+     ],
+     [
+      "20",
+      "160",
+      "24"
+     ],
+     [
+      "60",
+      "45",
+      "18"
+     ],
+     [
+      "180",
+      "40",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-glucose-stress-hormones-1",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fits person 2 best?",
+   "stimulus": "glucose-stress-hormones-s1",
+   "options": [
+    "A healthy pancreas",
+    "Type 1 diabetes",
+    "Type 2 diabetes",
+    "A lack of glucagon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the insulin column. It tells the two types apart.",
+    "options": [
+     "Blood sugar is very high, and insulin does not react.",
+     "Right: there is hardly any insulin, not even after sugar.",
+     "In its early years, insulin is mostly normal or high, as in person 3.",
+     "This would make blood sugar low, not high."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-2",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person 3 has more insulin than person 1, but also more sugar in the blood. How can that be?",
+   "stimulus": "glucose-stress-hormones-s1",
+   "options": [
+    "The insulin of person 3 raises blood sugar",
+    "Person 3 drank more glucose",
+    "Insulin and blood sugar have nothing to do with each other",
+    "The cells respond poorly to insulin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A signal is of little use when few receive it.",
+    "options": [
+     "Insulin lowers it, in person 3 as well, but weakly.",
+     "All three got 75 g.",
+     "In person 1 the sugar falls as insulin acts.",
+     "Right: this is insulin resistance, the main feature of type 2 diabetes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-3",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many countries give blood sugar in mmol/L. Divide mg/dL by 18. What is the starting value of person 2 in mmol/L?",
+   "stimulus": "glucose-stress-hormones-s1",
+   "why": {
+    "correct": "$\\frac{190}{18} = 10.6$ mmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        190,
+        18
+       ]
+      },
+      "why": "You multiplied. The number in mmol/L is the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-4",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person 2 injects too much insulin and skips a meal. What is the danger?",
+   "stimulus": "glucose-stress-hormones-s1",
+   "options": [
+    "Blood sugar falls too low for the brain",
+    "Blood sugar rises, since insulin is made of amino acids",
+    "The pancreas releases more insulin on top",
+    "Nothing, since the body ignores surplus insulin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Insulin saves lives, and its dose has to fit food and exercise.",
+    "options": [
+     "Right: shaking, sweating and confusion are signs. Sugar by mouth helps quickly.",
+     "A few milligrams of protein do not matter. Its message does.",
+     "In this person it can release hardly any.",
+     "Cells go on taking up glucose."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-5",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which patient do the parathyroid glands release PTH although there is too much calcium?",
+   "stimulus": "glucose-stress-hormones-s2",
+   "options": [
+    "Patient 1",
+    "Patient 2",
+    "Patient 3",
+    "Patient 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what the hormone should do at this level of calcium.",
+    "options": [
+     "Right: calcium is high, so PTH should be low. A small tumor of one gland is a common cause.",
+     "Here calcium is low and PTH is missing.",
+     "Here PTH is high because calcium is low. The glands do what they should.",
+     "Both values are in the usual range."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-6",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient 3 does not get enough vitamin D. Why is PTH high?",
+   "stimulus": "glucose-stress-hormones-s2",
+   "options": [
+    "PTH contains vitamin D",
+    "Vitamin D is a brake on the thyroid gland",
+    "The gut takes up too little calcium",
+    "PTH destroys vitamin D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The blood is kept supplied at the expense of the bones. In time they get soft.",
+    "options": [
+     "PTH is a chain of amino acids.",
+     "The thyroid does not make PTH.",
+     "Right: the glands respond to low calcium with more PTH, which then takes calcium from bone.",
+     "PTH does the reverse. It helps the kidneys to turn vitamin D into its active form."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-7",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient 2 had an operation on the thyroid. What probably happened?",
+   "stimulus": "glucose-stress-hormones-s2",
+   "options": [
+    "The thyroid was left in place",
+    "The parathyroids were harmed",
+    "The operation removed calcium from the bones",
+    "The wound took up the PTH from the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low calcium makes nerves fire too easily, and muscles cramp.",
+    "options": [
+     "This would not explain the lack of PTH.",
+     "Right: they sit on the back of the thyroid and are only a few millimeters across.",
+     "Bones are not touched in this operation.",
+     "A wound does not collect a hormone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-8",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high as before is epinephrine 2 minutes after the jump?",
+   "stimulus": "glucose-stress-hormones-s3",
+   "why": {
+    "correct": "$\\frac{640}{40} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      640,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the difference. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-9",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does cortisol peak later than epinephrine?",
+   "stimulus": "glucose-stress-hormones-s3",
+   "options": [
+    "Cortisol comes from the brain, which is farther away",
+    "Cortisol is a peptide and has to be folded",
+    "Epinephrine has to be turned into cortisol",
+    "Its order passes through two hormones first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A direct wire is faster than a chain of letters.",
+    "options": [
+     "It comes from the same gland, from the outer layer.",
+     "It is a steroid.",
+     "They are different molecules from different layers.",
+     "Right: hypothalamus, pituitary with ACTH, then the cortex, which has to make it. A nerve goes straight to the medulla."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-10",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor gives a patient a drug like cortisol for many months. Why must the patient not stop from one day to the next?",
+   "stimulus": "glucose-stress-hormones-s3",
+   "options": [
+    "The adrenal cortex has become inactive",
+    "The drug has destroyed the pituitary",
+    "The drug turns into epinephrine when it is stopped",
+    "The patient would feel the full force of the disease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Here is the negative feedback of an axis at work.",
+    "options": [
+     "Right: the drug held back ACTH, so the cortex shrank. It needs time to recover.",
+     "It was held back, not destroyed.",
+     "The two are not turned into each other.",
+     "That can happen too, but the greater danger is a lack of cortisol in the body."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-11",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which hormone makes the liver break down glycogen and release glucose a few hours after a meal?",
+   "options": [
+    "Insulin",
+    "Calcitonin",
+    "Glucagon",
+    "Prolactin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glucagon: when glucose is gone.",
+    "options": [
+     "It does the reverse.",
+     "It acts on calcium.",
+     "Right: it rises when blood sugar falls.",
+     "It acts on the mammary glands."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-12",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a mountain region with little iodine, 45 of 150 children had a goiter. Five years after iodine was added to salt, it was 9 of 150. By what percent did the share fall?",
+   "why": {
+    "correct": "From 30% to 6%: $\\frac{45 - 9}{45} = 0.80$, or 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        9
+       ]
+      },
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the fall in percentage points, from 30 to 6. Divide 24 by 30."
+     },
+     {
+      "value": 20,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-13",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the thyroid grow when iodine is missing?",
+   "options": [
+    "Iodine blocks growth, and now the block is gone",
+    "Little hormone lets TSH rise, and TSH pushes the gland",
+    "The gland fills up with hormone that it is unable to release",
+    "The gland swells to store more iodine for hard times"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More workers do not help when the raw material is missing.",
+    "options": [
+     "The gland grows because of a signal, not because iodine is missing in itself.",
+     "Right: TSH makes the thyroid cells grow and divide, but without iodine they cannot make the hormone.",
+     "It makes too little hormone.",
+     "It is not planning ahead. It responds to TSH."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-14",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the evening a liver holds 90 g of glycogen. During the night the body draws 7.5 g of glucose from it per hour. For how many hours does it last?",
+   "why": {
+    "correct": "$\\frac{90}{7.5} = 12$ hours. After that the liver depends on new glucose made from amino acids and other small molecules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        7.5
+       ]
+      },
+      "why": "You multiplied. Ask how many times 7.5 fits into 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-15",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Insulin has to be injected. As a pill it does not work. Why?",
+   "options": [
+    "It would reach the blood too fast from the stomach",
+    "It is a steroid, and steroids do not pass through the gut",
+    "It has to be placed right beside the pancreas",
+    "It is a protein and would be digested"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Thyroid hormone is small and can be taken as a pill.",
+    "options": [
+     "It would not reach the blood intact at all.",
+     "Insulin is a protein. Steroids do work as pills.",
+     "It is injected under the skin, and the blood carries it.",
+     "Right: enzymes in the gut would cut it into amino acids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-16",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the response to low calcium in the blood.",
+   "why": {
+    "correct": "The response removes its own cause: negative feedback."
+   },
+   "specific": {
+    "frame": "The parathyroid glands release ___ PTH. Bone gives off calcium, and the kidneys turn vitamin D into its active form. So the ___ takes up more calcium. When the level is back to normal, PTH ___.",
+    "slots": {
+     "a": {
+      "label": "PTH",
+      "options": [
+       "more",
+       "less",
+       "no"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the response to high calcium.",
+       "2": "PTH is what raises the level."
+      }
+     },
+     "b": {
+      "label": "Organ",
+      "options": [
+       "gut",
+       "thyroid",
+       "brain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It takes up iodine.",
+       "2": "It does not supply the blood with calcium."
+      }
+     },
+     "c": {
+      "label": "At the end",
+      "options": [
+       "falls",
+       "rises further",
+       "turns into calcitonin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be positive feedback.",
+       "2": "The two come from different glands."
+      }
+     }
+    },
+    "model": "The glands release more PTH, the gut takes up more calcium, and PTH falls when the level is back to normal."
+   }
+  },
+  {
+   "id": "gbi-glucose-stress-hormones-17",
+   "unit": "animal-body-hormones",
+   "topic": "glucose-stress-hormones",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has an overactive thyroid. Which signs do you expect? Select all that apply.",
+   "options": [
+    "Weight gain and feeling cold",
+    "Weight loss in spite of a good appetite",
+    "A fast heartbeat and feeling hot",
+    "Weak bones from a lack of PTH"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Thyroid hormones act like a gas pedal for metabolism.",
+    "options": [
+     "Not right: these go with too little thyroid hormone.",
+     "Right: the metabolic rate is high.",
+     "Right: more respiration gives more heat, and the heart responds more strongly.",
+     "Not right: PTH comes from other glands."
+    ]
+   }
+  }
+ ]
+}

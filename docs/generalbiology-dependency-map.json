@@ -16360,6 +16360,98 @@
    "dependsOn": [
     "species-area-relationship"
    ]
+  },
+  {
+   "id": "biomass-term",
+   "term": "biomass (dry mass of living things)",
+   "aliases": [],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": []
+  },
+  {
+   "id": "gross-primary-production",
+   "term": "gross primary production",
+   "aliases": [
+    "gross primary productivity",
+    "GPP"
+   ],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": []
+  },
+  {
+   "id": "net-primary-production",
+   "term": "net primary production",
+   "aliases": [
+    "net primary productivity",
+    "NPP"
+   ],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "gross-primary-production"
+   ]
+  },
+  {
+   "id": "limiting-nutrient",
+   "term": "limiting nutrient",
+   "aliases": [],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "net-primary-production"
+   ]
+  },
+  {
+   "id": "secondary-production",
+   "term": "secondary production",
+   "aliases": [],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "net-primary-production"
+   ]
+  },
+  {
+   "id": "production-efficiency",
+   "term": "production efficiency",
+   "aliases": [],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "secondary-production"
+   ]
+  },
+  {
+   "id": "trophic-efficiency",
+   "term": "trophic efficiency",
+   "aliases": [
+    "ten percent rule",
+    "10% rule"
+   ],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "trophic-level",
+    "net-primary-production"
+   ]
+  },
+  {
+   "id": "ecological-pyramid",
+   "term": "ecological pyramid",
+   "aliases": [
+    "energy pyramid",
+    "pyramid of energy",
+    "biomass pyramid",
+    "pyramid of biomass"
+   ],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": [
+    "trophic-level"
+   ]
+  },
+  {
+   "id": "detritivore",
+   "term": "detritivore",
+   "aliases": [
+    "detritus"
+   ],
+   "taughtIn": "energy-flow-productivity",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
