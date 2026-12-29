@@ -1,0 +1,57 @@
+<p>A mouse can inherit one version of the heavy chain gene from its mother and another from its father. Its blood holds both kinds of antibody. But look at its B cells one at a time, and each shows either the mother's version or the father's. Almost none shows both.</p>
+<p>This topic is about two kinds of control. The first decides which gene copy a B cell uses. The second decides what is made from it.</p>
+
+<h2>One cell, one specificity</h2>
+<p>Every cell has two copies of the heavy chain locus, one on each chromosome 14, and two copies each of kappa and lambda. If a B cell used them all, it would carry a mixture of receptors. An antigen that fits one of them would select the cell, and the cell would then release antibodies that fit something else.</p>
+<p><b>Allelic exclusion</b> prevents this. Only one of the two heavy chain alleles is used in each cell, and one light chain allele. <b>Isotypic exclusion</b> adds that the light chain is kappa or lambda, not both.</p>
+
+<h2>How the choice is made</h2>
+<p>The cell tries, tests and stops.</p>
+<ol>
+<li>D joins J on both chromosomes.</li>
+<li>V joins DJ on <i>one</i> chromosome.</li>
+<li>If the joint is productive, a heavy chain protein is made. It pairs with a stand-in for the light chain, reaches the membrane and sends a signal.</li>
+<li>The signal turns RAG down and closes the other heavy chain copy. It stays at DJ.</li>
+<li>If the joint is not productive, there is no protein and no signal. The cell tries the second chromosome.</li>
+</ol>
+<figure id="fig-tries" data-fig="allelic-exclusion-tries"><figcaption>A success ends the search. A failure lets it go on, once.</figcaption></figure>
+<p>Then the light chain genes take their turn, usually kappa before lambda. Here a cell gets more chances, because a V farther out can still join a J farther in on the same chromosome.</p>
+<div class="worked">
+<p><b>Worked problem: what should the other chromosome look like?</b> Take the simple model: each V to DJ joint has a 1/3 chance. Among B cells that survive, how many still have DJ on the unused copy?</p>
+<p><b>1. First try works:</b> 1/3 of all cells. The other copy stays at DJ.</p>
+<p><b>2. Second try works:</b> 2/3 × 1/3 = 2/9 of all cells. The other copy holds a failed VDJ.</p>
+<p><b>3. Survivors:</b> 3/9 + 2/9 = 5/9 of all cells.</p>
+<p><b>4. Share with DJ:</b> (3/9) ÷ (5/9) = 3/5, or 60%. The other 40% carry a failed joint.</p>
+<p>Real B cells come close to this 60 to 40 split. It is good evidence that the cell tries one copy, tests it, and then stops or goes on.</p>
+</div>
+
+<h2>How we know what the signal is</h2>
+<p>In the 1980s researchers gave mice a finished heavy chain gene. With a working chain present from the start, most developing B cells never joined a heavy chain gene of their own. But this was so only if the added chain could sit in the membrane. So the cell does not count genes. It waits for a protein to report from its surface.</p>
+
+<h2>One gene, several products</h2>
+<p>Now the cell has one working VDJ exon. Behind it on the chromosome lie the exons for the mu constant region (IgM) and then those for delta (IgD). A B cell copies all of this into one long RNA and finishes the RNA in different ways. This is <b>alternative splicing</b>.</p>
+<figure id="fig-splicing" data-fig="allelic-exclusion-splicing"><figcaption>S is the short secreted tail. M1 and M2 code for the piece that crosses the membrane.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Choice</th><th>Exons kept after VDJ</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>IgM, membrane form</th><td>mu 1 to 4, M1, M2</td><td>a receptor on the B cell</td></tr>
+<tr><th>IgM, secreted form</th><td>mu 1 to 4 with tail S</td><td>antibody released by a plasma cell</td></tr>
+<tr><th>IgD, membrane form</th><td>the delta exons</td><td>a second receptor on the same cell</td></tr>
+</tbody>
+</table>
+<p>In all three the VDJ exon is the same, and so is the light chain. The binding site does not change. When a B cell becomes a plasma cell, it shifts from the membrane form to the secreted form. What it releases is a free copy of the receptor that was selected.</p>
+<div class="worked">
+<p><b>Worked problem: which control failed?</b> Three B cell lines behave oddly. Line 1 shows kappa and lambda chains on each cell. Line 2 shows IgM in the membrane but releases none, even as a plasma cell. Line 3 shows two different heavy chain alleles.</p>
+<p><b>Line 1:</b> two light chain types in one cell. Isotypic exclusion failed.</p>
+<p><b>Line 2:</b> the gene is fine, since the receptor is made. The cell fails to finish the RNA in the secreted form. That is a splicing problem.</p>
+<p><b>Line 3:</b> both chromosomes are in use. Allelic exclusion failed.</p>
+</div>
+<p>IgG, IgA and IgE are another matter. To make them, a B cell changes its DNA again after it has met antigen. That comes in Chapter 11.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Applying it to the whole animal.</b> A person uses both alleles. Each B cell uses one.</li>
+<li><b>Thinking the unused copy is deleted.</b> It is still there, at DJ or with a failed joint.</li>
+<li><b>Expecting IgM and IgD to bind different things.</b> On one cell they share a binding site.</li>
+<li><b>Making the rule too strict.</b> A small share of cells breaks it. Alpha chains of T cell receptors, coming next, break it often.</li>
+</ul>

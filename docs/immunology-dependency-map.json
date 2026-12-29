@@ -3018,6 +3018,60 @@
    "dependsOn": [
     "gene-rearrangement"
    ]
+  },
+  {
+   "id": "allelic-exclusion",
+   "term": "allelic exclusion",
+   "aliases": [
+    "allelically excluded"
+   ],
+   "taughtIn": "allelic-exclusion",
+   "dependsOn": [
+    "productive-rearrangement"
+   ]
+  },
+  {
+   "id": "isotypic-exclusion",
+   "term": "isotypic exclusion",
+   "aliases": [
+    "light chain exclusion"
+   ],
+   "taughtIn": "allelic-exclusion",
+   "dependsOn": [
+    "allelic-exclusion"
+   ]
+  },
+  {
+   "id": "alternative-splicing",
+   "term": "alternative splicing",
+   "aliases": [
+    "alternative RNA processing",
+    "alternatively spliced"
+   ],
+   "taughtIn": "allelic-exclusion",
+   "dependsOn": []
+  },
+  {
+   "id": "membrane-immunoglobulin-form",
+   "term": "membrane form",
+   "aliases": [
+    "membrane-bound form"
+   ],
+   "taughtIn": "allelic-exclusion",
+   "dependsOn": [
+    "alternative-splicing"
+   ]
+  },
+  {
+   "id": "secreted-immunoglobulin-form",
+   "term": "secreted form",
+   "aliases": [
+    "secretory form"
+   ],
+   "taughtIn": "allelic-exclusion",
+   "dependsOn": [
+    "alternative-splicing"
+   ]
   }
  ],
  "circularDependencies": []
