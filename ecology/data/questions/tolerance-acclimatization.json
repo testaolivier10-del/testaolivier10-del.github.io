@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "tolerance-acclimatization-s1": {
+   "kind": "visual",
+   "title": "How fast does a tadpole swim?",
+   "text": "Tadpoles of one frog species are tested at different water temperatures. The graph shows average speed.",
+   "invented": true,
+   "figure": "tolerance-tadpole-speed"
+  },
+  "tolerance-acclimatization-s2": {
+   "kind": "quantitative",
+   "title": "Can fish get used to heat?",
+   "text": "Groups of one fish species live for three weeks at 10, 20 or 30 °C. Then the water is cooled or warmed slowly until the fish lose their balance.",
+   "invented": true,
+   "table": {
+    "caption": "Limits after three weeks (invented data for practice)",
+    "cols": [
+     "Kept at (°C)",
+     "Loses balance in the cold at (°C)",
+     "Loses balance in the heat at (°C)"
+    ],
+    "rows": [
+     [
+      "10",
+      "1.0",
+      "29.0"
+     ],
+     [
+      "20",
+      "5.0",
+      "33.0"
+     ],
+     [
+      "30",
+      "11.0",
+      "37.0"
+     ]
+    ]
+   }
+  },
+  "tolerance-acclimatization-s3": {
+   "kind": "quantitative",
+   "title": "Live, grow, breed",
+   "text": "A shrimp is kept at many temperatures. The table shows where it manages three things.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature limits of a shrimp (invented data for practice)",
+    "cols": [
+     "What it can do",
+     "From (°C)",
+     "To (°C)"
+    ],
+    "rows": [
+     [
+      "Survive for a month",
+      "4",
+      "34"
+     ],
+     [
+      "Grow",
+      "10",
+      "30"
+     ],
+     [
+      "Produce young",
+      "17",
+      "27"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-tolerance-acclimatization-1",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A person moves from the coast to a high mountain. After three weeks the blood has more red cells. What is this change called?",
+   "options": [
+    "Acclimatization",
+    "Evolutionary adaptation",
+    "Dormancy",
+    "Conforming"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who changes, an individual or a population, and how long it takes.",
+    "options": [
+     "Right: one individual changes within weeks, and the change goes back after a return to the coast.",
+     "That is a change in a population over generations.",
+     "That is a resting state with slow metabolism.",
+     "A conformer lets its inside follow the outside. Here the body adjusts to keep its oxygen supply up."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-2",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Q<sub>10</sub> of swimming speed between 10 and 20 °C?",
+   "stimulus": "tolerance-acclimatization-s1",
+   "why": {
+    "correct": "The speed rises from 8 to 20 cm/s over exactly 10 °C: $\\frac{20}{8} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "q10",
+     "args": [
+      8,
+      20,
+      10,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20,
+        8
+       ]
+      },
+      "why": "That is the difference. Q<sub>10</sub> is a ratio of rates."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        20
+       ]
+      },
+      "why": "Put the rate at the higher temperature on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-3",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement fits the shape of the curve?",
+   "stimulus": "tolerance-acclimatization-s1",
+   "options": [
+    "Speed rises by the same amount for each degree",
+    "Speed falls equally fast on both sides of its peak",
+    "Speed climbs slowly, then falls steeply",
+    "Speed is highest in the middle of the range"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Warmth speeds up reactions until proteins and membranes start to fail.",
+    "options": [
+     "It levels off near 30 °C and then drops.",
+     "It climbs over 20 °C and collapses within about 6 °C.",
+     "Right: this lopsided shape is typical for temperature.",
+     "The peak at about 30 °C is close to the upper limit."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-4",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pond of this species warms by 5 °C. For which tadpoles is that most dangerous?",
+   "stimulus": "tolerance-acclimatization-s1",
+   "options": [
+    "Those in a pond at 12 °C",
+    "Those in a pond at 20 °C",
+    "Those in a pond at 25 °C",
+    "Those in a pond of 31 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Animals that live close to their best temperature have the least room for warming.",
+    "options": [
+     "They would swim faster at 17 °C.",
+     "At 25 °C they are still below the peak.",
+     "At 30 °C they are at the peak, though with little room left.",
+     "Right: at 36 °C they cannot swim at all."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-5",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many °C does the upper limit rise for each degree of warmer living temperature?",
+   "stimulus": "tolerance-acclimatization-s2",
+   "why": {
+    "correct": "It rises by $37.0 - 29.0 = 8.0$ °C over 20 °C of living temperature: $\\frac{8.0}{20} = 0.40$ °C per °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        37,
+        29
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        8
+       ]
+      },
+      "why": "You divided the wrong way around. The change in the limit goes on top."
+     },
+     {
+      "value": 8,
+      "why": "That is the rise over 20 °C. Divide by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-6",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A stream averages 20 °C, and its fish are used to that. It warms by 5 °C, and the fish acclimatize fully. By how many °C does the gap between the stream and their upper limit shrink?",
+   "stimulus": "tolerance-acclimatization-s2",
+   "why": {
+    "correct": "The limit rises by $0.40 \\times 5 = 2.0$ °C. The stream warms by 5 °C. So the gap shrinks by 3.0 °C, from 13 to 10 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That would be true if the limit did not move. It rises by 2.0 °C."
+     },
+     {
+      "value": 2,
+      "why": "That is how much the limit rises. Take it off the 5 °C of warming."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-7",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the cost of getting used to heat?",
+   "stimulus": "tolerance-acclimatization-s2",
+   "options": [
+    "Fish used to 30 °C have a wider range than the others",
+    "Fish used to 30 °C lose balance sooner in the cold",
+    "Fish used to 30 °C grow more slowly than the others",
+    "Fish used to 30 °C keep the cold limit of the others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A shift of the range is not a gain on both sides.",
+    "options": [
+     "Their range is 26 °C wide. The others have 28 °C.",
+     "Right: their lower limit moved up from 1 to 11 °C.",
+     "Growth was not measured.",
+     "It is 11 °C instead of 1 or 5 °C."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-8",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Fish from a warm lake have a higher upper limit than fish from a cold lake. How can you test whether this is acclimatization?",
+   "stimulus": "tolerance-acclimatization-s2",
+   "options": [
+    "Measure more fish from each of the two lakes",
+    "Move the fish from the cold lake to the warm lake and test them",
+    "Keep both at one temperature for weeks, then test",
+    "Test the fish on the day when they are caught"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Raising the young of both groups under the same conditions would be a still stronger test.",
+    "options": [
+     "You would confirm the difference but not its cause.",
+     "Without a comparison you cannot tell what caused a change.",
+     "Right: if the difference fades, it was acclimatization. If it stays, it may be inherited.",
+     "They would still carry the effect of their home lake."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-9",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A few adults are washed into a bay that stays at 13 °C all year. What do you expect?",
+   "stimulus": "tolerance-acclimatization-s3",
+   "options": [
+    "They die within days",
+    "They grow but leave no young",
+    "They stop growing but breed well",
+    "They found a lasting population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Finding an animal somewhere does not prove that it can hold out there.",
+    "options": [
+     "They can survive from 4 to 34 °C.",
+     "Right: 13 °C is inside the range for growth and outside the range for breeding.",
+     "Breeding has the narrower range, from 17 °C up.",
+     "Without young the shrimp disappear when the adults die."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-10",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the width of the breeding range as a percent of the width of the survival range. Then give the percent.",
+   "stimulus": "tolerance-acclimatization-s3",
+   "why": {
+    "correct": "$\\frac{27 - 17}{34 - 4} = \\frac{10}{30} = 33$%."
+   },
+   "setup": {
+    "answer": "(27 - 17) / (34 - 4) * 100",
+    "mistakes": [
+     {
+      "expr": "27 / 34 * 100",
+      "why": "Compare the widths, not the upper limits."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         27,
+         17
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         34,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-11",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the range for breeding narrower than the range for survival?",
+   "stimulus": "tolerance-acclimatization-s3",
+   "options": [
+    "Making young takes extra energy",
+    "Young shrimp are larger than their parents and need more food",
+    "Adults leave the water when they are ready to breed",
+    "Survival was measured in other units than breeding"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So limits on breeding often matter more for where a species lives than limits on survival.",
+    "options": [
+     "Right: near its limits an animal spends nearly all it has on staying alive.",
+     "Young are smaller.",
+     "Shrimp breed in water.",
+     "All three rows are in °C."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-12",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two crabs are moved from sea water (35 g of salt per kg) to water with 20 g/kg. After a day, the blood of the first has 20.5 g/kg and that of the second 32 g/kg. Which statements are right? Select all that apply.",
+   "options": [
+    "The first crab is a regulator for salt",
+    "The first crab is a conformer for salt",
+    "The second crab spends more energy on its salt balance",
+    "The second crab will do better in the open sea, where salt is steady"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "An animal can regulate one thing and conform in another. Many crabs regulate salt and let their temperature follow the water.",
+    "options": [
+     "Its blood followed the water almost exactly.",
+     "Right: inside equals outside.",
+     "Right: it has to pump salt in all the time to stay above the water around it.",
+     "In steady sea water regulation brings no gain. It pays where salt changes, as in an estuary."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-13",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an evolutionary adaptation and not acclimatization? Select all that apply.",
+   "options": [
+    "A tree's new leaves are thicker after a sunny spring",
+    "A runner sweats earlier in the day after two weeks of heat",
+    "Arctic fish have proteins that stop ice crystals from growing",
+    "A lizard kept warm for a month stands more heat than before"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The ability to acclimatize is itself inherited. It can be large in one species and small in another.",
+    "options": [
+     "One tree responds within a season.",
+     "One person changes, and it fades in cool weather.",
+     "Right: all members of the species inherit the genes for them.",
+     "One lizard changes, and it can change back."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-14",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake cools from 24 to 14 °C in autumn. A process in a fish has a Q<sub>10</sub> of 2 and first runs at 60 units an hour. Complete the prediction.",
+   "why": {
+    "correct": "First the direct effect of temperature, then the slower answer of the body."
+   },
+   "specific": {
+    "frame": "Right after the cooling the process runs at ___ units an hour. If the fish acclimatizes over the next weeks, the rate will probably ___. When spring comes, this change will ___.",
+    "slots": {
+     "a": {
+      "label": "Rate after cooling",
+      "options": [
+       "30",
+       "120",
+       "50"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cooling slows the process. Divide by 2.",
+       "2": "That is 60 minus 10. Q<sub>10</sub> is a factor."
+      }
+     },
+     "b": {
+      "label": "After some weeks",
+      "options": [
+       "rise again",
+       "fall further"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acclimatization makes up for part of the slowdown, for example with more enzyme."
+      }
+     },
+     "c": {
+      "label": "In spring",
+      "options": [
+       "be undone",
+       "be passed on to the young"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A change in one body is not inherited."
+      }
+     }
+    },
+    "model": "Right after the cooling the process runs at 30 units an hour. If the fish acclimatizes over the next weeks, the rate will probably rise again. When spring comes, this change will be undone."
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-15",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A brine shrimp egg can lie dry in salt for years and hatch within a day after rain fills the lake. Which way of coping is this?",
+   "options": [
+    "Regulating, because the egg keeps its water",
+    "Moving away to a better place",
+    "Acclimatization to dry air over several weeks",
+    "Dormancy, with metabolism close to zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Seeds of desert annuals use the same trick.",
+    "options": [
+     "The egg dries out almost completely.",
+     "The egg stays where it is.",
+     "It is a planned stage of the life cycle, ready before the drought.",
+     "Right: it waits until conditions are good again."
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-16",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A beetle uses 0.12 mL of oxygen an hour at 15 °C, and its Q<sub>10</sub> is 2.2. How much does it use at 35 °C, in mL an hour?",
+   "why": {
+    "correct": "20 °C is two steps of 10 °C: $0.12 \\times 2.2^2 = 0.12 \\times 4.84 = 0.58$ mL an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.12,
+      {
+       "fn": "pow",
+       "args": [
+        2.2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/h",
+    "askUnit": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        2.2
+       ]
+      },
+      "why": "That is the rate at 25 °C. Multiply by 2.2 once more."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        4.4
+       ]
+      },
+      "why": "Two steps multiply: $2.2 \\times 2.2$, not $2.2 + 2.2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-17",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a process with a Q<sub>10</sub> of 3, a rate is 90 units at 25 °C. What is it at 5 °C?",
+   "why": {
+    "correct": "20 °C colder is two steps down: $\\frac{90}{3 \\times 3} = 10$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is one step, to 15 °C. Divide by 3 once more."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        6
+       ]
+      },
+      "why": "Two steps multiply: divide by $3 \\times 3 = 9$, not by 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-tolerance-acclimatization-18",
+   "unit": "coping-environment",
+   "topic": "tolerance-acclimatization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two insects live in the same forest. One lives in the shaded soil, where it is 20 to 23 °C all year. The other lives on sunny leaves, at 15 to 38 °C. What do you predict?",
+   "options": [
+    "The soil insect stands a wider range of temperature",
+    "The leaf insect stands a wider range of temperature",
+    "Both stand the same range, since they share a forest",
+    "Neither can acclimatize, since insects are small"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is the climate where the animal sits, not the one at the weather station.",
+    "options": [
+     "It has met little change, so little is asked of it.",
+     "Right: wide swings leave only those lines of insects that can stand them.",
+     "They share a forest and not a climate. The two spots differ.",
+     "Many insects acclimatize within days."
+    ]
+   }
+  }
+ ]
+}
