@@ -4053,6 +4053,97 @@
    ]
   },
   {
+   "id": "amino-acid",
+   "term": "amino acid",
+   "aliases": [],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "monomer",
+    "functional-group"
+   ]
+  },
+  {
+   "id": "side-chain",
+   "term": "side chain",
+   "aliases": [
+    "R group"
+   ],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "peptide-bond",
+   "term": "peptide bond",
+   "aliases": [],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "amino-acid",
+    "dehydration-reaction"
+   ]
+  },
+  {
+   "id": "polypeptide",
+   "term": "polypeptide",
+   "aliases": [],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "peptide-bond",
+    "polymer"
+   ]
+  },
+  {
+   "id": "levels-of-protein-structure",
+   "term": "levels of protein structure",
+   "aliases": [
+    "primary structure",
+    "secondary structure",
+    "tertiary structure",
+    "quaternary structure"
+   ],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "polypeptide",
+    "side-chain"
+   ]
+  },
+  {
+   "id": "alpha-helix",
+   "term": "alpha helix",
+   "aliases": [
+    "beta pleated sheet",
+    "beta sheet"
+   ],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "levels-of-protein-structure"
+   ]
+  },
+  {
+   "id": "disulfide-bridge",
+   "term": "disulfide bridge",
+   "aliases": [
+    "disulfide bond"
+   ],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "side-chain"
+   ]
+  },
+  {
+   "id": "denaturation",
+   "term": "denaturation",
+   "aliases": [
+    "denature",
+    "denatured"
+   ],
+   "taughtIn": "protein-structure",
+   "dependsOn": [
+    "levels-of-protein-structure"
+   ]
+  },
+  {
    "id": "homologous-chromosomes",
    "term": "homologous chromosomes",
    "aliases": [
