@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "b-cell-selection-subsets-s1": {
+   "kind": "quantitative",
+   "title": "One receptor, four mice",
+   "text": "Mice are given joined heavy and light chain genes, so nearly all their B cells carry one receptor. It binds protein H. The strains differ in where they make protein H.",
+   "invented": true,
+   "table": {
+    "caption": "The same receptor in different bodies (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Protein H in the mouse",
+     "B cells in the spleen (millions)",
+     "B cells with the added light chain (%)",
+     "Antibody to H after a vaccine"
+    ],
+    "rows": [
+     [
+      "1",
+      "none",
+      "40",
+      "97",
+      "high"
+     ],
+     [
+      "2",
+      "on the surface of all cells",
+      "6",
+      "2",
+      "none"
+     ],
+     [
+      "3",
+      "free in the blood, small amounts",
+      "36",
+      "95",
+      "almost none"
+     ],
+     [
+      "4",
+      "inside brain cells alone",
+      "39",
+      "96",
+      "high"
+     ]
+    ]
+   }
+  },
+  "b-cell-selection-subsets-s2": {
+   "kind": "quantitative",
+   "title": "How many are self-reactive?",
+   "text": "Single B cells are taken at three stages. From each cell the receptor is rebuilt as an antibody and tested against human cell extracts. The shares are close to those that researchers in New York reported for people in 2003.",
+   "invented": true,
+   "table": {
+    "caption": "Self-reactive receptors at three stages (invented data for practice, modeled on the 2003 study)",
+    "cols": [
+     "Stage",
+     "Antibodies tested",
+     "Bind self (%)"
+    ],
+    "rows": [
+     [
+      "Early immature, bone marrow",
+      "80",
+      "70"
+     ],
+     [
+      "Transitional, new in the blood",
+      "80",
+      "40"
+     ],
+     [
+      "Mature naive",
+      "80",
+      "20"
+     ]
+    ]
+   }
+  },
+  "b-cell-selection-subsets-s3": {
+   "kind": "quantitative",
+   "title": "Blood infection in mice",
+   "text": "Mice get killed bacteria with a sugar coat into the blood. IgM against the sugar is measured. Some mice were bred without marginal zone B cells. All have normal numbers of follicular B cells.",
+   "invented": true,
+   "table": {
+    "caption": "IgM against the sugar coat (invented data for practice)",
+    "cols": [
+     "Day",
+     "IgM, complete mice (units)",
+     "IgM, no marginal zone B cells (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "60",
+      "6"
+     ],
+     [
+      "7",
+      "90",
+      "45"
+     ]
+    ]
+   }
+  },
+  "b-cell-selection-subsets-s4": {
+   "kind": "quantitative",
+   "title": "Who carries on?",
+   "text": "Mice receive a harmless mark in all their B cells at two weeks of age. The mark is passed on to daughter cells. New B cells made later from stem cells do not carry it.",
+   "invented": true,
+   "table": {
+    "caption": "Marked cells over a year (invented data for practice)",
+    "cols": [
+     "B cells",
+     "Marked at 1 month (%)",
+     "Marked at 12 months (%)"
+    ],
+    "rows": [
+     [
+      "Follicular, lymph node",
+      "88",
+      "1"
+     ],
+     [
+      "B-1a, body cavity",
+      "90",
+      "86"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-b-cell-selection-subsets-1",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does receptor editing change?",
+   "options": [
+    "The light chain of an immature B cell",
+    "The heavy chain of a plasma cell in the spleen",
+    "The antigen that a B cell has taken up",
+    "The peptide that an MHC molecule holds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A new light chain with the same heavy chain makes a new binding site.",
+    "options": [
+     "Right: the cell joins a new light chain, and the heavy chain stays.",
+     "Plasma cells no longer edit. Editing takes place in the marrow.",
+     "The antigen is what it is. The cell changes its own receptor.",
+     "That is the work of HLA-DM or tapasin, in other cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-2",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In strain 2, few B cells are left and 98% of these lack the added light chain. What happened?",
+   "stimulus": "b-cell-selection-subsets-s1",
+   "options": [
+    "Most of the cells lost their heavy chain and became T cells",
+    "Most of the cells turned into plasma cells that release H antibody",
+    "Most of the cells died, and survivors had edited their receptor",
+    "Most of the cells left the marrow before protein H appeared"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many copies of H on a cell surface can pull many receptors together, which is a strong signal.",
+    "options": [
+     "A B cell does not turn into a T cell. The light chain is what changed.",
+     "No antibody to H is found in this strain.",
+     "Right: strong binding in the marrow led to a new light chain or to death.",
+     "Protein H is on all cells, so they met it at once."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-3",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strain 3 has nearly normal numbers of B cells, but they hardly respond to protein H. What fits best?",
+   "stimulus": "b-cell-selection-subsets-s1",
+   "options": [
+    "The vaccine for this strain held no protein H",
+    "Weak contact left them alive but silenced",
+    "They have not met protein H and know nothing of it",
+    "Strong contact made them edit their light chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Free protein in small amounts binds without pulling many receptors together.",
+    "options": [
+     "All strains were given the same vaccine.",
+     "Right: they survive, carry the receptor, and do not react.",
+     "Then they would respond like those of strain 1.",
+     "Then the added light chain would be rare. It is on 95% of the cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-4",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Strain 4 responds to protein H as strongly as strain 1. What danger does this show?",
+   "stimulus": "b-cell-selection-subsets-s1",
+   "options": [
+    "Brain proteins kill B cells that come near the brain",
+    "Protein H from the brain reaches the marrow in bulk",
+    "B cells miss a self protein that they do not meet",
+    "B cells of strain 4 do not go through the marrow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The marrow can test against what is there. It holds just a part of the body's molecules.",
+    "options": [
+     "Their number is normal, so nothing killed them.",
+     "Then many cells would be edited, as in strain 2.",
+     "Right: these cells are ignorant of H. An injury that sets H free could start a response.",
+     "All B cells of a mouse develop there."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-5",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 80 early immature cells had a self-reactive receptor?",
+   "stimulus": "b-cell-selection-subsets-s2",
+   "why": {
+    "correct": "$80 \\times 0.70 = 56$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      0.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "These are the cells that do not bind self."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-6",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the self-reactive share fall from the early immature to the mature naive stage?",
+   "stimulus": "b-cell-selection-subsets-s2",
+   "why": {
+    "correct": "The share falls from 70 to 20. $1 - \\frac{20}{70} = 0.714$, a fall of about 71%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          70
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the fall in percentage points. Divide it by the 70 you started from."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-7",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three rows show about where tolerance is made?",
+   "stimulus": "b-cell-selection-subsets-s2",
+   "options": [
+    "Some in the marrow and some after it",
+    "In the marrow, with no change after the cells have left",
+    "In the blood, and nowhere else",
+    "Nowhere, since 20% are still left"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Testing goes on. And a naive cell that binds self weakly is usually harmless without help from a T cell.",
+    "options": [
+     "Right: the share falls from 70 to 40 before cells enter the blood, and again to 20 later.",
+     "The share is halved once more after the marrow.",
+     "A large fall has already taken place when the cells arrive there.",
+     "The share fell a great deal, even if it did not reach zero."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-8",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more IgM do complete mice have on day 3?",
+   "stimulus": "b-cell-selection-subsets-s3",
+   "why": {
+    "correct": "$\\frac{60}{6} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      60,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the ratio on day 7."
+     },
+     {
+      "value": 54,
+      "why": "That is the difference in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-9",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do marginal zone B cells add to the defense?",
+   "stimulus": "b-cell-selection-subsets-s3",
+   "options": [
+    "A stronger grip on the sugar",
+    "Speed in the first days",
+    "Memory for the next year",
+    "Protection of the gut lining"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three days matter when bacteria double in the blood.",
+    "options": [
+     "The table shows amounts of IgM. It says nothing about binding strength.",
+     "Right: the gap is tenfold on day 3 and twofold on day 7.",
+     "The data cover one week, and a first response at that.",
+     "The bacteria were given into the blood."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-10",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has the spleen removed after an accident. Which microbes become more dangerous above all?",
+   "stimulus": "b-cell-selection-subsets-s3",
+   "options": [
+    "Fungi that grow on the surface of the nails",
+    "Bacteria with a sugar coat that enter the blood",
+    "Worms that live inside the gut",
+    "Viruses that cause warts in the skin of the hand"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why people without a spleen are offered vaccines against such bacteria.",
+    "options": [
+     "These hardly enter the blood.",
+     "Right: the spleen filters the blood and houses the B cells that answer sugar coats quickly.",
+     "The gut lining has lymphoid tissue of its own.",
+     "Skin drains to lymph nodes, and T cells deal with infected skin cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-11",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the B-1a cells keep the mark?",
+   "stimulus": "b-cell-selection-subsets-s4",
+   "options": [
+    "They take the mark up from other cells",
+    "They are replaced daily from the marrow",
+    "They renew themselves by dividing",
+    "They stop dividing and die within a month"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The follicular pool is refilled from the marrow through life. In mice the B-1a pool largely keeps itself.",
+    "options": [
+     "The mark is in the DNA of the cell and passes to its daughters.",
+     "Newcomers carry no mark, so the share would fall, as it did in the lymph node.",
+     "Right: marked cells give rise to marked cells, and few newcomers from the marrow join them.",
+     "Then the pool would be empty or filled with unmarked cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-12",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most B-1a receptors have few N nucleotides. What does this suggest about when they arose?",
+   "stimulus": "b-cell-selection-subsets-s4",
+   "options": [
+    "Late in life, when TdT is at its highest",
+    "After infection, when RAG is made again",
+    "Before birth, when TdT is scarce",
+    "In the thymus, where TdT is not found"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Their receptors are less random. Many are alike from mouse to mouse, and they bind common microbial sugars and lipids.",
+    "options": [
+     "More TdT would mean more N nucleotides.",
+     "Infection does not switch RAG on in mature B cells to build new receptors.",
+     "Right: TdT adds N nucleotides, and it is hardly made in fetal B cells of mice.",
+     "Developing T cells do have TdT, and B-1 cells do not come from the thymus."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-13",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 12 months all blood-forming cells of a mouse are destroyed by radiation and replaced with marrow from an adult donor. Which pool would you expect to stay too small?",
+   "stimulus": "b-cell-selection-subsets-s4",
+   "options": [
+    "The immature cells of the bone marrow",
+    "The B-1a cells of the body cavity",
+    "The transitional cells of the spleen",
+    "The follicular cells of the lymph nodes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pool that lives by dividing cannot easily be rebuilt once it is gone.",
+    "options": [
+     "They are made directly from the new stem cells.",
+     "Right: they come mostly from early life, and adult marrow makes few of them.",
+     "They come fresh from the marrow each day.",
+     "Adult marrow refills this pool all the time."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-14",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mouse makes 15 million immature B cells a day. Of these, 65% bind self. Half of the self-reactive cells are saved by editing. The cells that do not bind self all go on. How many million cells a day go on?",
+   "why": {
+    "correct": "Not self-reactive: $15 \\times 0.35 = 5.25$. Edited: $15 \\times 0.65 \\times 0.5 = 4.875$. Together 10.1 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      {
+       "fn": "add",
+       "args": [
+        0.35,
+        {
+         "fn": "mul",
+         "args": [
+          0.65,
+          0.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        0.35
+       ]
+      },
+      "why": "You left out the cells that were saved by editing."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        0.65,
+        0.5
+       ]
+      },
+      "why": "These are the edited cells alone. Add those that never bound self."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-15",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mouse makes twice as much BAFF as usual. What is likely? Select all that apply.",
+   "options": [
+    "More self-reactive B cells among the mature ones",
+    "More pro-B cells that join heavy chain genes",
+    "More T cells with a new receptor",
+    "More B cells in the spleen"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "High BAFF is found in some people with autoimmune disease, and an antibody against it is used as a drug for lupus.",
+    "options": [
+     "Weakly self-reactive cells compete poorly for BAFF. With plenty of it, more of them survive.",
+     "BAFF acts on B cells that have left the marrow.",
+     "T cells develop in the thymus with other signals.",
+     "BAFF is the survival signal that limits their number."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-16",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is true of central tolerance in B cells? Select all that apply.",
+   "options": [
+    "It takes place in the thymus",
+    "It changes the heavy chain in most cases",
+    "It acts on cells that carry IgM and are still in the marrow",
+    "It removes each self-reactive cell"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Central means \"in the organ where the cell matures\".",
+    "options": [
+     "That is where T cells are tested.",
+     "Editing mainly replaces the light chain.",
+     "The immature B cell is the first with a receptor to test.",
+     "Some 20% of mature naive B cells still bind self weakly."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-selection-subsets-17",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-selection-subsets",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An immature B cell binds a self molecule strongly. It tries a new light chain, and again a new one, and still binds self. What comes next?",
+   "options": [
+    "It starts to release antibody",
+    "It dies by apoptosis",
+    "It leaves for the spleen",
+    "It becomes a natural killer cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Repair first, removal second.",
+    "options": [
+     "An immature cell does not become a plasma cell in response to self.",
+     "Right: when editing fails, clonal deletion follows.",
+     "That is the way for cells whose receptor no longer binds self strongly.",
+     "A B cell does not change into another kind of lymphocyte at this stage."
+    ]
+   }
+  }
+ ]
+}
