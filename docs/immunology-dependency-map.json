@@ -5357,6 +5357,92 @@
    ]
   },
   {
+   "id": "lymphocyte-recirculation",
+   "term": "lymphocyte recirculation",
+   "aliases": [
+    "recirculation",
+    "recirculate",
+    "recirculates",
+    "recirculating"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "naive-lymphocyte"
+   ]
+  },
+  {
+   "id": "homing",
+   "term": "homing",
+   "aliases": [
+    "homing receptor",
+    "homing receptors"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "lymphocyte-recirculation"
+   ]
+  },
+  {
+   "id": "high-endothelial-venule",
+   "term": "high endothelial venule",
+   "aliases": [
+    "high endothelial venules",
+    "HEV"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "homing"
+   ]
+  },
+  {
+   "id": "l-selectin",
+   "term": "L-selectin",
+   "aliases": [
+    "CD62L"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "high-endothelial-venule",
+    "selectin"
+   ]
+  },
+  {
+   "id": "sphingosine-1-phosphate",
+   "term": "sphingosine-1-phosphate",
+   "aliases": [
+    "S1P",
+    "S1P receptor",
+    "S1PR1"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "lymphocyte-recirculation"
+   ]
+  },
+  {
+   "id": "fingolimod",
+   "term": "fingolimod",
+   "aliases": [],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "sphingosine-1-phosphate"
+   ]
+  },
+  {
+   "id": "gut-homing-integrin",
+   "term": "α4β7 integrin",
+   "aliases": [
+    "alpha 4 beta 7 integrin",
+    "α4β7",
+    "MAdCAM-1"
+   ],
+   "taughtIn": "lymphocyte-homing",
+   "dependsOn": [
+    "homing",
+    "integrin"
+   ]
+  },
+  {
    "id": "th1-cell",
    "term": "Th1 cell",
    "aliases": [

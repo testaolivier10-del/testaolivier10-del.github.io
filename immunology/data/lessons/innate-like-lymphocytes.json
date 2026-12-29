@@ -1,0 +1,72 @@
+{
+ "topic": "innate-like-lymphocytes",
+ "hook": "Your airway lining is scratched by a mold. Within half a day it is full of IL-13. No T cell that fits can have divided in that time. Somebody was already there who speaks the language of Th2 cells and does not need an antigen.",
+ "prereq": [
+  {
+   "q": "Which gene switch do Th2 cells use?",
+   "options": [
+    "GATA3",
+    "RORγt",
+    "BCL6"
+   ],
+   "correct": 0,
+   "why": "GATA3 switches on the genes for IL-4, IL-5 and IL-13.",
+   "review": "t-helper-differentiation"
+  },
+  {
+   "q": "What do mice without RAG lack?",
+   "options": [
+    "T cells and B cells",
+    "NK cells",
+    "Neutrophils"
+   ],
+   "correct": 0,
+   "why": "RAG joins gene segments. Cells that need no such receptor still develop.",
+   "review": "rag-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "innate-like-lymphocytes-twins",
+  "caption": "Each innate lymphoid cell shares signals and products with one kind of helper T cell."
+ },
+ "chain": [
+  {
+   "cause": "Lining cells are damaged",
+   "effect": "they release alarm cytokines such as IL-33"
+  },
+  {
+   "cause": "ILC2s in the same tissue have receptors for them",
+   "effect": "they release IL-5 and IL-13 within hours"
+  },
+  {
+   "cause": "T cells with nearly fixed receptors read common microbial molecules",
+   "effect": "they answer without first dividing for days"
+  },
+  {
+   "cause": "Ordinary T cells divide in the lymph node",
+   "effect": "days later they take over with precise recognition"
+  }
+ ],
+ "ideas": [
+  "ILC1, ILC2 and ILC3 mirror Th1, Th2 and Th17.",
+  "ILCs have no antigen receptor. They listen to cytokines.",
+  "NKT: lipid on CD1d. MAIT: vitamin B2 by-products on MR1.",
+  "Gamma delta T cells: stress signs and phosphoantigens, mostly without MHC.",
+  "These cells trade precision for speed."
+ ],
+ "misconception": {
+  "wrong": "An NKT cell is an NK cell with extra receptors.",
+  "right": "It is a T cell. It has a T cell receptor for lipids on CD1d and shares a few surface markers with NK cells."
+ },
+ "check": [
+  "imm-innate-like-lymphocytes-1",
+  "imm-innate-like-lymphocytes-3",
+  "imm-innate-like-lymphocytes-5",
+  "imm-innate-like-lymphocytes-8",
+  "imm-innate-like-lymphocytes-11",
+  "imm-innate-like-lymphocytes-12",
+  "imm-innate-like-lymphocytes-14",
+  "imm-innate-like-lymphocytes-15"
+ ],
+ "summary": "Between innate and adaptive immunity stand lymphocytes that act within hours. Innate lymphoid cells have no antigen receptor and answer cytokines: ILC1, ILC2 and ILC3 mirror Th1, Th2 and Th17 cells. NKT cells, MAIT cells and many gamma delta T cells do have a T cell receptor, but it varies little and reads molecules shared by many microbes or by stressed cells."
+}
