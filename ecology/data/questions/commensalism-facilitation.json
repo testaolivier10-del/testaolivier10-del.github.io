@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "commensalism-facilitation-s1": {
+   "kind": "quantitative",
+   "title": "Cushion plants on a mountain",
+   "text": "At three heights on a mountain, botanists grow a small grass with its neighbors in place and with the neighbors cut away. After a year they weigh it.",
+   "invented": true,
+   "table": {
+    "caption": "A grass with and without neighbors (invented data for practice)",
+    "cols": [
+     "Height (m)",
+     "Mass with neighbors (g)",
+     "Mass without neighbors (g)"
+    ],
+    "rows": [
+     [
+      "2,200",
+      "3.0",
+      "7.0"
+     ],
+     [
+      "2,900",
+      "5.0",
+      "5.0"
+     ],
+     [
+      "3,500",
+      "4.5",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "commensalism-facilitation-s2": {
+   "kind": "quantitative",
+   "title": "Cactus seedlings under shrubs",
+   "text": "In a dry valley, young cacti are found mostly under shrubs. To find out why, researchers plant 200 seedlings in each of four settings and count them after two years.",
+   "invented": true,
+   "table": {
+    "caption": "What the shrub does for the seedlings (invented data for practice)",
+    "cols": [
+     "Setting",
+     "Seedlings alive after two years"
+    ],
+    "rows": [
+     [
+      "Under a shrub",
+      "76"
+     ],
+     [
+      "Open ground",
+      "6"
+     ],
+     [
+      "Open ground with a shade cloth",
+      "68"
+     ],
+     [
+      "Open ground with a fence against rabbits",
+      "12"
+     ]
+    ]
+   }
+  },
+  "commensalism-facilitation-s3": {
+   "kind": "quantitative",
+   "title": "Egrets and cattle",
+   "text": "White egrets often walk beside grazing cattle, which scare up insects. Observers watch egrets with and without cattle, and weigh cattle on pastures with and without egrets.",
+   "invented": true,
+   "table": {
+    "caption": "Egrets and cattle (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Together",
+     "Apart"
+    ],
+    "rows": [
+     [
+      "Insects caught per egret per minute",
+      "2.8",
+      "2.0"
+     ],
+     [
+      "Steps an egret takes per insect",
+      "9",
+      "14"
+     ],
+     [
+      "Weight gain of cattle (kg per day)",
+      "0.71",
+      "0.70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-commensalism-facilitation-1",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A vine-like orchid sits on a high branch and gets more light there. The tree neither gains nor loses. What is this interaction?",
+   "options": [
+    "Obligate mutualism",
+    "Parasitism",
+    "Commensalism",
+    "Amensalism"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Write a sign for each side. Plus and zero is commensalism.",
+    "options": [
+     "The tree gains nothing.",
+     "The orchid takes nothing from the tree. It uses it as a place to sit.",
+     "Right: a plus for the orchid and a zero for the tree.",
+     "In that case one side would be harmed."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-2",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The relative interaction index is (with − without)/(with + without). What is it at 3,500 m?",
+   "stimulus": "commensalism-facilitation-s1",
+   "why": {
+    "correct": "$\\frac{4.5 - 1.5}{4.5 + 1.5} = \\frac{3.0}{6.0} = +0.50$. The neighbors help."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.5,
+        1.5
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        4.5,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is mass with divided by mass without. The index uses the difference over the sum."
+     },
+     {
+      "value": -0.5,
+      "why": "You subtracted the wrong way around. Start with the mass with neighbors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-3",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the index at 2,200 m?",
+   "stimulus": "commensalism-facilitation-s1",
+   "why": {
+    "correct": "$\\frac{3.0 - 7.0}{3.0 + 7.0} = -0.40$. The neighbors harm the grass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        7
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        3,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "The grass is lighter with neighbors, so the index is negative."
+     },
+     {
+      "value": -4,
+      "why": "Divide the difference by the sum, 10.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-4",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the results fit the stress gradient hypothesis?",
+   "stimulus": "commensalism-facilitation-s1",
+   "options": [
+    "Neighbors harm in the mild place and help in the harsh one",
+    "Neighbors help at each height, though more at the top",
+    "Neighbors harm the grass more where it is cold",
+    "Height makes no difference to the effect of neighbors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High on the mountain, shelter from wind and cold is worth more than the light and food that neighbors take.",
+    "options": [
+     "Right: the index goes from −0.40 through 0 to +0.50 as it gets colder and windier.",
+     "At 2,200 m the grass did better without them.",
+     "At the top they tripled its mass.",
+     "The sign of the effect changes."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-5",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the index of 0 at 2,900 m show?",
+   "stimulus": "commensalism-facilitation-s1",
+   "options": [
+    "The grass has no contact with its neighbors there",
+    "The grass does not grow at that height",
+    "The experiment failed at that height",
+    "Help and competition balance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An index gives the net effect. It does not say how many processes are behind it.",
+    "options": [
+     "It grew among them. The effects may be there and cancel out.",
+     "It reached 5.0 g in both cases.",
+     "Zero is a result.",
+     "Right: shelter and shade both act, and neither wins."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-6",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the seedlings under shrubs are alive after two years?",
+   "stimulus": "commensalism-facilitation-s2",
+   "why": {
+    "correct": "$\\frac{76}{200} = 0.38$, or 38%. In the open it is 3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      76,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 76,
+      "why": "That is the number of seedlings, not the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-7",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main service of the shrub?",
+   "stimulus": "commensalism-facilitation-s2",
+   "options": [
+    "It keeps rabbits away from the seedlings",
+    "It gives shade",
+    "It adds nitrogen to the soil",
+    "It brings the seeds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The team took the shrub apart into its services and tested them one at a time.",
+    "options": [
+     "A fence against rabbits raises the number alive from 6 to 12 only.",
+     "Right: a cloth alone brings 68 of the 76.",
+     "No setting tests this, and shade explains nearly all.",
+     "The seedlings were planted, so seeds play no part here."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-8",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the gain from the shrub (compared with open ground) does the shade cloth bring?",
+   "stimulus": "commensalism-facilitation-s2",
+   "why": {
+    "correct": "Gain with the shrub: $76 - 6 = 70$. Gain with the cloth: $68 - 6 = 62$. $\\frac{62}{70} = 0.89$, or 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        68,
+        6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        76,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        68,
+        76
+       ]
+      },
+      "why": "Subtract the 6 that live without any help from both numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-9",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Thirty years later the cactus is taller than the shrub, and its roots take most of the water from light rains. The shrub dies back. How has the interaction changed?",
+   "stimulus": "commensalism-facilitation-s2",
+   "options": [
+    "From competition to facilitation",
+    "It has not changed, since the species are the same",
+    "From facilitation to competition",
+    "From parasitism to mutualism"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sign of an interaction can change with age, season and weather.",
+    "options": [
+     "That is the wrong way around.",
+     "The same species can act differently at different ages.",
+     "Right: the seedling needed the shrub, and the grown cactus takes its water.",
+     "At no time did both gain."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-10",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percent more insects does an egret catch beside cattle?",
+   "stimulus": "commensalism-facilitation-s3",
+   "why": {
+    "correct": "$\\frac{2.8 - 2.0}{2.0} = 0.40$, or 40% more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.8,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.8,
+        2.8
+       ]
+      },
+      "why": "Compare with egrets without cattle, 2.0."
+     },
+     {
+      "value": 140,
+      "why": "That is the new value as a percent of the old one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-11",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data say about this interaction?",
+   "stimulus": "commensalism-facilitation-s3",
+   "options": [
+    "It looks like commensalism",
+    "It looks like an obligate mutualism",
+    "It looks like competition",
+    "It looks like predation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Egrets sometimes pick ticks from cattle as well. If that mattered, it would be a mutualism.",
+    "options": [
+     "Right: the egrets gain, and the cattle grow about the same with and without them.",
+     "A gain of 0.01 kg is too small to count as a benefit without more data.",
+     "They eat different food, and the egrets gain.",
+     "Neither eats the other."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-12",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The difference in weight gain, 0.71 against 0.70, has a 95% confidence interval from −0.06 to +0.08 kg per day. What follows?",
+   "stimulus": "commensalism-facilitation-s3",
+   "options": [
+    "The effect of egrets on cattle is exactly zero",
+    "A small effect is still possible",
+    "Egrets are shown to help cattle",
+    "The study has no result that concerns cattle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A true zero is hard to prove. That is why commensalism is hard to prove.",
+    "options": [
+     "An interval that includes 0 does not prove 0.",
+     "Right: a small gain or a small loss. The data rule out large effects only.",
+     "The interval includes 0 and negative values.",
+     "It does show that any effect is smaller than about 0.1 kg per day."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-13",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A herb makes 40 g without its neighbors. The relative interaction index is +0.20. How many grams does it make with its neighbors?",
+   "why": {
+    "correct": "$\\frac{B - 40}{B + 40} = 0.20$ gives $B - 40 = 0.20B + 8$, so $0.80B = 48$ and $B = 60$ g. Check: $\\frac{20}{100} = 0.20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        1.2
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "An index of 0.20 does not mean 20% more. The difference is divided by the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-14",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Elephants walk to a water hole and crush plants on the path. They neither eat them nor gain from it. Complete the statement.",
+   "why": {
+    "correct": "Amensalism is often a side effect."
+   },
+   "specific": {
+    "frame": "For the plants the sign is ___. For the elephants it is ___. This is ___.",
+    "slots": {
+     "a": {
+      "label": "Plants",
+      "options": [
+       "minus",
+       "plus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are crushed."
+      }
+     },
+     "b": {
+      "label": "Elephants",
+      "options": [
+       "zero",
+       "plus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They gain nothing from the crushed plants."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "amensalism",
+       "commensalism",
+       "parasitism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is plus and zero.",
+       "2": "Then the elephants would gain."
+      }
+     }
+    },
+    "model": "For the plants the sign is minus. For the elephants it is zero. This is amensalism."
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-15",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which cases does one species make a place easier to live in for another? Select all that apply.",
+   "options": [
+    "Two grasses take water from the same dry soil",
+    "Seaweed on rocks keeps snails and crabs moist at low tide",
+    "A fox catches voles in a meadow",
+    "Marsh grass shades the mud, so that less salt collects on it"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is facilitation. The helper may gain, lose or not notice.",
+    "options": [
+     "They compete.",
+     "Right: shade and moisture help them through the hours in the air.",
+     "That is predation.",
+     "Right: less water evaporates, and plants that do not stand salt can grow."
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-16",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under a shrub, the soil surface at noon is 16 °C cooler than in the open. In the open it reaches 58 °C. Seedlings die if their soil stays above 50 °C. How many degrees below that limit is the soil under the shrub?",
+   "why": {
+    "correct": "$58 - 16 = 42$ °C, which is $50 - 42 = 8$ °C below the limit. The 16 °C were measured in a valley in central Mexico (Valiente-Banuet and colleagues, 1991)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      {
+       "fn": "sub",
+       "args": [
+        58,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the temperature under the shrub. Compare it with 50 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-commensalism-facilitation-17",
+   "unit": "parasites-mutualists",
+   "topic": "commensalism-facilitation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A project wants to bring back trees on a hot, dry and overgrazed slope. The usual advice is to clear all shrubs first. What does the stress gradient hypothesis suggest?",
+   "options": [
+    "Clear the shrubs, since neighbors take water",
+    "Clear the shrubs, then plant twice as many trees",
+    "Wait until the slope is less dry",
+    "Plant the seedlings beside the shrubs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trials in dry mountains of Spain found higher survival of many tree seedlings under shrubs. Test it on part of the slope first.",
+    "options": [
+     "That is the rule for mild places. Here shelter may count for more.",
+     "More seedlings do not solve the problem of heat.",
+     "Without plants, it may stay dry for long.",
+     "Right: in a harsh place the shelter can be worth more than the water lost to a neighbor."
+    ]
+   }
+  }
+ ]
+}
