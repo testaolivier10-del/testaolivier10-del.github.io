@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "active-bulk-transport-s1": {
+   "kind": "quantitative",
+   "title": "A root and its potassium",
+   "text": "Roots take potassium ions, K<sup>+</sup>, from soil water that holds very little. A lab measures uptake by root cells under three conditions. In these cells the membrane potential is held at zero, so concentration alone matters.",
+   "invented": true,
+   "table": {
+    "caption": "Potassium uptake by root cells (invented data for practice)",
+    "cols": [
+     "Condition",
+     "K<sup>+</sup> outside (mM)",
+     "K<sup>+</sup> inside (mM)",
+     "Uptake (units)"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "0.20",
+      "90",
+      "30"
+     ],
+     [
+      "Poison that stops the cell making ATP",
+      "0.20",
+      "90",
+      "1"
+     ],
+     [
+      "Untreated, extra K<sup>+</sup> outside",
+      "2.0",
+      "90",
+      "58"
+     ]
+    ]
+   }
+  },
+  "active-bulk-transport-s2": {
+   "kind": "quantitative",
+   "title": "Counting ions",
+   "text": "One sodium-potassium pump runs 60 cycles per second. Each cycle uses one ATP, moves three Na<sup>+</sup> out and brings two K<sup>+</sup> in.",
+   "invented": true,
+   "table": {
+    "caption": "One turn of the pump (invented data for practice)",
+    "cols": [
+     "Per cycle",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup> moved out",
+      "3"
+     ],
+     [
+      "K<sup>+</sup> moved in",
+      "2"
+     ],
+     [
+      "ATP used",
+      "1"
+     ]
+    ]
+   }
+  },
+  "active-bulk-transport-s3": {
+   "kind": "quantitative",
+   "title": "Yeast and malt sugar",
+   "text": "Yeast in a brewer's tank takes up maltose. The carrier lets one H<sup>+</sup> flow into the cell with each maltose. The inside of the cell stays near pH 7. Maltose is more concentrated inside than outside.",
+   "invented": true,
+   "table": {
+    "caption": "Maltose uptake by yeast (invented data for practice)",
+    "cols": [
+     "pH outside",
+     "Added substance",
+     "Maltose uptake (units)"
+    ],
+    "rows": [
+     [
+      "5.0",
+      "None",
+      "36"
+     ],
+     [
+      "6.0",
+      "None",
+      "15"
+     ],
+     [
+      "7.0",
+      "None",
+      "2"
+     ],
+     [
+      "5.0",
+      "One that lets H<sup>+</sup> leak through the membrane",
+      "1"
+     ]
+    ]
+   }
+  },
+  "active-bulk-transport-s4": {
+   "kind": "quantitative",
+   "title": "A cell that drinks",
+   "text": "A white blood cell keeps pinching off small vesicles of the fluid around it. The table gives its numbers.",
+   "invented": true,
+   "table": {
+    "caption": "One drinking cell (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Surface of the cell",
+      "1,500 µm<sup>2</sup>"
+     ],
+     [
+      "Membrane in one vesicle",
+      "0.125 µm<sup>2</sup>"
+     ],
+     [
+      "Vesicles taken in each minute",
+      "480"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-active-bulk-transport-1",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature makes a transport process active?",
+   "options": [
+    "It uses a protein in the membrane",
+    "It moves a substance into the cell and not back out again",
+    "It is faster than diffusion through the lipids",
+    "It moves a substance against its gradient, for a price"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask which way the gradient points. Uphill means active.",
+    "options": [
+     "Facilitated diffusion uses proteins too, and it is passive.",
+     "Active transport can go either way.",
+     "Speed is not the test. Channels are very fast and passive.",
+     "Right: uphill movement needs energy."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-2",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more concentrated is K<sup>+</sup> inside the untreated cells than outside?",
+   "stimulus": "active-bulk-transport-s1",
+   "why": {
+    "correct": "$\\frac{90}{0.20} = 450$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        90
+       ]
+      },
+      "why": "That is outside over inside. The question asks how much higher the inside is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-3",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two rows show?",
+   "stimulus": "active-bulk-transport-s1",
+   "options": [
+    "K<sup>+</sup> enters by facilitated diffusion, which the poison blocks",
+    "K<sup>+</sup> enters by active transport, which needs ATP",
+    "K<sup>+</sup> enters by osmosis, which slows when water is scarce",
+    "K<sup>+</sup> enters through the lipids, which the poison makes thicker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two clues point the same way: the direction is uphill, and the process needs a supply of ATP.",
+    "options": [
+     "Diffusion would carry K<sup>+</sup> out of these cells, since there is far more inside.",
+     "Right: it moves uphill, and it stops when ATP runs out.",
+     "Osmosis is the movement of water.",
+     "Ions do not cross the oily middle on their own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-4",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 10 times more K<sup>+</sup> outside, uptake did not rise 10 times. What is the likely reason?",
+   "stimulus": "active-bulk-transport-s1",
+   "options": [
+    "The pumps are close to working at full speed",
+    "The gradient now helps K<sup>+</sup> to leave the soil water",
+    "The extra K<sup>+</sup> uses up the ATP that is in the soil",
+    "The root cells begin to take up water instead of K<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A limited number of pumps gives a ceiling. The curve levels off, as it did for carriers.",
+    "options": [
+     "Right: like carriers, pumps can be busy nearly all the time.",
+     "The inside is still 45 times more concentrated, so the way in is still uphill.",
+     "ATP is used inside the cell. Soil does not supply it.",
+     "Nothing in the table is about water, and uptake of K<sup>+</sup> did rise."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-5",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many Na<sup>+</sup> does this pump move out in 10 seconds?",
+   "stimulus": "active-bulk-transport-s2",
+   "why": {
+    "correct": "60 × 10 = 600 cycles. 600 × 3 = 1,800 Na<sup>+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        10
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        10
+       ]
+      },
+      "why": "That is the number of cycles. Each one moves three Na<sup>+</sup>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          10
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Two is the number of K<sup>+</sup>. Sodium moves three at a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-6",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small cell has 2,000,000 of these pumps. How many ATP do they use in one minute? Write the setup, then the number.",
+   "stimulus": "active-bulk-transport-s2",
+   "why": {
+    "correct": "2,000,000 pumps × 60 cycles per second × 60 s = 7.2 × 10<sup>9</sup> ATP. Each cycle uses one."
+   },
+   "setup": {
+    "answer": "2000000 * 60 * 60",
+    "mistakes": [
+     {
+      "expr": "2000000 * 60",
+      "why": "That is the use in one second. Multiply by the 60 seconds in a minute."
+     },
+     {
+      "expr": "2000000 * 60 * 60 * 3",
+      "why": "The three counts Na<sup>+</sup>. Each cycle uses one ATP."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2000000.0,
+         60
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-7",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After 1,000 cycles, how many more positive charges have left the cell than entered it?",
+   "stimulus": "active-bulk-transport-s2",
+   "why": {
+    "correct": "Each cycle sends out 3 and takes in 2, a net loss of 1 positive charge. Over 1,000 cycles that is 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        3
+       ]
+      },
+      "why": "That counts what left. Take away the K<sup>+</sup> that came in."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        5
+       ]
+      },
+      "why": "The ions move in opposite directions, so subtract. Do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-8",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plant toxin called ouabain blocks this pump. What happens first in an animal cell given ouabain?",
+   "stimulus": "active-bulk-transport-s2",
+   "options": [
+    "Na<sup>+</sup> falls inside the cell and K<sup>+</sup> rises, as the leaks run backward",
+    "Na<sup>+</sup> and K<sup>+</sup> stay as they were, since no ions can cross any longer",
+    "Na<sup>+</sup> rises inside the cell and K<sup>+</sup> falls",
+    "The cell makes more ATP and pumps the ions with other proteins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gradient is like a leaky boat. Stop bailing and the water level tells you how fast it leaked.",
+    "options": [
+     "Without the pump, ions leak down their gradients: Na<sup>+</sup> in and K<sup>+</sup> out.",
+     "The pump is blocked, but channels still let ions leak.",
+     "Right: the leaks go on, and nothing puts the ions back.",
+     "The question is about what happens first. Blocked pumps cannot be driven by extra ATP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-9",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At pH 5.0 outside and pH 7.0 inside, how many times higher is the H<sup>+</sup> concentration outside?",
+   "stimulus": "active-bulk-transport-s3",
+   "why": {
+    "correct": "Each pH unit is a factor of 10. Two units give 10 × 10 = 100 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        5
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the difference in pH. Each unit is a tenfold change in H<sup>+</sup>."
+     },
+     {
+      "value": 20,
+      "why": "The factors multiply: 10 × 10, not 10 + 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-10",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What directly drives maltose into the cell against its gradient?",
+   "stimulus": "active-bulk-transport-s3",
+   "options": [
+    "ATP, which binds to the maltose carrier each time it turns",
+    "H<sup>+</sup> flowing back in down its gradient",
+    "The pH inside the cell, which attracts sugars",
+    "Maltose flowing down its own concentration gradient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One goes down and pays for the other that goes up. This is cotransport.",
+    "options": [
+     "ATP runs the pump that sends H<sup>+</sup> out. The carrier itself does not use it.",
+     "Right: uptake is high when the H<sup>+</sup> gradient is steep and falls when it is flat.",
+     "Sugars have no charge and are not drawn to a pH.",
+     "It is more concentrated inside, so its gradient points out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-11",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug stops the yeast's proton pumps at pH 5.0 outside. What happens to maltose uptake over the next hour?",
+   "stimulus": "active-bulk-transport-s3",
+   "options": [
+    "It is unchanged, because the maltose carrier does not touch ATP",
+    "It rises, because H<sup>+</sup> builds up inside and pushes maltose in",
+    "It stops at once, because the carrier and the pump are one protein",
+    "It falls little by little, as the H<sup>+</sup> gradient runs down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pump charges the battery and the carrier spends it.",
+    "options": [
+     "The carrier needs the H<sup>+</sup> gradient, and the pump made that gradient.",
+     "H<sup>+</sup> inside makes the gradient smaller, not larger.",
+     "They are two proteins. The gradient lasts for a while after the pump stops.",
+     "Right: cotransport runs on stored energy, which the pump has to renew."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-12",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much membrane, in µm<sup>2</sup>, does the cell take in each minute?",
+   "stimulus": "active-bulk-transport-s4",
+   "why": {
+    "correct": "480 × 0.125 µm<sup>2</sup> = 60 µm<sup>2</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      480,
+      0.125
+     ]
+    },
+    "prob": false,
+    "unit": "µm^2",
+    "units": [
+     "µm^2/min"
+    ],
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        480,
+        0.125
+       ]
+      },
+      "why": "Multiply the number of vesicles by the membrane in each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-13",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At this rate, how many minutes until it has taken in as much membrane as its whole surface?",
+   "stimulus": "active-bulk-transport-s4",
+   "why": {
+    "correct": "$\\frac{1500}{60} = 25$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1500,
+      {
+       "fn": "mul",
+       "args": [
+        480,
+        0.125
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1500,
+        480
+       ]
+      },
+      "why": "Divide by the membrane taken in each minute, 60 µm<sup>2</sup>, not by the number of vesicles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-14",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cell stays the same size for hours. How?",
+   "stimulus": "active-bulk-transport-s4",
+   "options": [
+    "Exocytosis returns membrane at about the same rate",
+    "The plasma membrane stretches to make up for what is lost",
+    "Water enters by osmosis and keeps the cell at full size",
+    "Pumps in the membrane bring in the lipids that are missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Endocytosis takes membrane in, and exocytosis puts it back. The two are kept in balance.",
+    "options": [
+     "Right: vesicles that join the plasma membrane add to it.",
+     "A membrane can stretch by only a few percent before it breaks.",
+     "Water could fill the cell, but it adds no membrane.",
+     "Pumps move ions and small molecules."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-15",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell in the gut wall releases mucus made of large molecules. Complete the statement.",
+   "why": {
+    "correct": "Large molecules leave without ever passing through the bilayer."
+   },
+   "specific": {
+    "frame": "Mucus is packed in ___, which move to the plasma membrane and ___. This is ___.",
+    "slots": {
+     "a": {
+      "label": "Packed in",
+      "options": [
+       "vesicles",
+       "channels"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A channel is a tunnel for ions or small molecules."
+      }
+     },
+     "b": {
+      "label": "At the membrane",
+      "options": [
+       "fuse with it",
+       "pinch off from it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pinching off happens when a cell takes material in."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "exocytosis",
+       "endocytosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Endo means into. The mucus is leaving."
+      }
+     }
+    },
+    "model": "Mucus is packed in vesicles, which move to the plasma membrane and fuse with it. This is exocytosis."
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-16",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A substance is rare in the fluid around a cell, but the cell collects thousands of its molecules in one vesicle while leaving most other molecules outside. Which process is this? Select all that apply.",
+   "options": [
+    "Phagocytosis",
+    "Receptor-mediated endocytosis",
+    "Exocytosis",
+    "Simple diffusion"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"Rare outside\" and \"one kind\" are the clues. Cells take up cholesterol, packed in particles called LDL, in this way.",
+    "options": [
+     "Not this one. It takes in large pieces, such as a whole bacterium.",
+     "Right: surface proteins bind one kind of molecule and gather it.",
+     "Not this one. It sends material out.",
+     "Not this one. It makes no vesicle and cannot pile a substance up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-active-bulk-transport-17",
+   "unit": "membranes-transport",
+   "topic": "active-bulk-transport",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a resting nerve cell the inside is negative, and K<sup>+</sup> is about 30 times more concentrated inside than outside. Which statements about K<sup>+</sup> are true? Select all that apply.",
+   "options": [
+    "Its concentration gradient pushes it out",
+    "The voltage pushes it out",
+    "Its electrochemical gradient depends on concentration alone",
+    "The voltage and the concentration gradient push it in opposite directions"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "For an ion, weigh both pushes. For Na<sup>+</sup> they agree, and both point in. For K<sup>+</sup> they disagree.",
+    "options": [
+     "Right: there is much more inside.",
+     "Not true. A negative inside attracts a positive ion.",
+     "Not true. For an ion, the voltage counts as well.",
+     "Right: voltage pulls in, concentration pushes out."
+    ]
+   }
+  }
+ ]
+}
