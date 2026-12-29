@@ -19,29 +19,33 @@
   "kind": "quantitative",
   "title": "Two tests, 500 campers",
   "invented": true,
-  "text": "A bacterium in lake water has made some campers ill. The 500 people at the camp are screened with an ELISA for antibodies. It is 95% sensitive and 95% specific, and 40 of the 500 are truly infected. Three campers then have a second test. Their serum is diluted 1:20 in the first tube and then doubled from tube to tube, and mixed with the bacteria.",
+  "text": "A bacterium in lake water has made some campers ill. The 500 people at the camp are screened with an ELISA for antibodies. It is 95% sensitive and 95% specific, and 40 of the 500 are truly infected. Three campers with a positive ELISA have a second test. Their serum is diluted 1:20 in the first tube and then doubled from tube to tube. It is mixed with the bacterium from the camp, or with a harmless relative that is common in soil. In a third test the serum is first soaked with the relative, which is then spun out together with any antibody it holds.",
   "table": {
    "caption": "Tubes that clump, out of eight (invented data for practice)",
    "cols": [
     "Camper",
-    "First week",
-    "Three weeks later"
+    "Camp bacterium",
+    "Harmless relative",
+    "Camp bacterium, soaked serum"
    ],
    "rows": [
     [
      "Noor",
-     "1 and 2",
+     "1 to 6",
+     "1 to 3",
      "1 to 5"
     ],
     [
      "Theo",
-     "1 to 4",
-     "1 to 4"
+     "1 and 2",
+     "1 to 5",
+     "none"
     ],
     [
      "Sam",
-     "not tested",
-     "3 to 8"
+     "3 to 8",
+     "1 to 3",
+     "not tested"
     ]
    ]
   }
@@ -99,42 +103,42 @@
   {
    "label": "b",
    "points": 2,
-   "prompt": "Give Noor's two titers and say what they show.",
+   "prompt": "Give Noor's titers against the two bacteria, and say which one her antibodies were most likely made against.",
    "rubric": [
     {
-     "point": "40 in the first week and 320 three weeks later.",
+     "point": "640 against the camp bacterium and 80 against the relative.",
      "accept": [
-      "tube 2 is 1:40 and tube 5 is 1:320"
+      "tube 6 is 1:640 and tube 3 is 1:80"
      ]
     },
     {
-     "point": "The titer rose 8 times, more than the fourfold rise that marks a recent infection.",
+     "point": "Most likely the camp bacterium: that titer is 8 times higher, and soaking with the relative removes little.",
      "accept": [
-      "a real rise, so she was infected recently"
+      "the stronger reaction points to the source"
      ]
     }
    ],
-   "sample": "The tubes hold 1:20, 1:40, 1:80, 1:160 and 1:320. Her titer went from 40 to 320. That is a rise of 8 times. Four times or more is taken as a sign of a recent response, so she was probably infected at the camp."
+   "sample": "The tubes hold 1:20, 1:40, 1:80, 1:160, 1:320 and 1:640. Her titer is 640 against the camp bacterium and 80 against the relative. The first is 8 times higher and hardly falls after soaking, so her antibodies were most likely made against the camp bacterium."
   },
   {
    "label": "c",
    "points": 2,
-   "prompt": "Theo has a titer of 160 both times. Was he infected at the camp? Explain what his result can and cannot tell you.",
+   "prompt": "Theo's ELISA was positive. Use his three results to explain why he was probably not infected at the camp.",
    "rubric": [
     {
-     "point": "There is no rise, so there is no sign of a recent infection.",
+     "point": "He reacts far more strongly with the relative (320) than with the camp bacterium (40).",
      "accept": [
-      "stable titer"
+      "8 times stronger with the relative"
      ]
     },
     {
-     "point": "He has antibodies, probably from an earlier infection, but the test cannot say when.",
+     "point": "His antibodies against the relative cross-react with the camp bacterium, since soaking with the relative removes the whole reaction.",
      "accept": [
-      "older exposure or cross-reacting antibodies"
+      "shared epitopes gave a false positive"
      ]
     }
    ],
-   "sample": "Probably not. His titer did not change in three weeks, and after a new infection it should rise. He does have antibodies against the bacterium, most likely from an earlier meeting with it or with a relative. The test does not show when that was."
+   "sample": "His titer is 320 against the relative and 40 against the camp bacterium. After soaking with the relative nothing reacts with the camp bacterium any more. So the same antibodies did both. They were made against the harmless relative and cross-react through epitopes that the two share. His ELISA was a false positive."
   },
   {
    "label": "d",
