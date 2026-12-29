@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "interferons-antiviral-state-s1": {
+   "kind": "quantitative",
+   "title": "When does interferon come?",
+   "text": "Dishes of lung cells receive the same dose of a virus. Interferon alpha is added at different times. After two days the lab counts plaques, the holes that the virus leaves in the layer of cells.",
+   "invented": true,
+   "table": {
+    "caption": "Plaques in four dishes (invented data for practice)",
+    "cols": [
+     "Interferon added",
+     "Plaques"
+    ],
+    "rows": [
+     [
+      "none",
+      "250"
+     ],
+     [
+      "24 hours before the virus",
+      "10"
+     ],
+     [
+      "together with the virus",
+      "110"
+     ],
+     [
+      "12 hours after the virus",
+      "235"
+     ]
+    ]
+   }
+  },
+  "interferons-antiviral-state-s2": {
+   "kind": "quantitative",
+   "title": "Something in the fluid",
+   "text": "Cells are infected with a virus. A day later the fluid above them is collected and treated with ultraviolet light, so that no virus in it can multiply. The fluid is put on fresh cells, which are then infected with a different virus.",
+   "invented": true,
+   "table": {
+    "caption": "Virus made by the fresh cells (invented data for practice)",
+    "cols": [
+     "Fluid put on the fresh cells",
+     "New virus made (per mL)"
+    ],
+    "rows": [
+     [
+      "from uninfected cells",
+      "3.0 × 10<sup>6</sup>"
+     ],
+     [
+      "from infected cells",
+      "6.0 × 10<sup>3</sup>"
+     ],
+     [
+      "from infected cells, plus antibody that blocks type I interferon",
+      "2.4 × 10<sup>6</sup>"
+     ]
+    ]
+   }
+  },
+  "interferons-antiviral-state-s3": {
+   "kind": "quantitative",
+   "title": "Which weapon stops which virus?",
+   "text": "Three cell lines each lack one protein of the antiviral state. All are given interferon and then one of three viruses. The table shows how many times more virus they make than unchanged cells do.",
+   "invented": true,
+   "table": {
+    "caption": "Virus made, compared with unchanged cells (invented data for practice)",
+    "cols": [
+     "Virus",
+     "No protein kinase R",
+     "No RNase L",
+     "No Mx protein"
+    ],
+    "rows": [
+     [
+      "Virus V",
+      "1",
+      "45",
+      "1"
+     ],
+     [
+      "Virus W",
+      "30",
+      "2",
+      "1"
+     ],
+     [
+      "Virus Y",
+      "1",
+      "1",
+      "80"
+     ]
+    ]
+   }
+  },
+  "interferons-antiviral-state-s4": {
+   "kind": "quantitative",
+   "title": "Antibodies against one's own interferon",
+   "text": "In 2020 researchers looked for antibodies that block type I interferons in the blood of people infected with SARS-CoV-2 and of healthy people whose blood was taken before the pandemic.",
+   "source": "P. Bastard and others, Science 370, eabd4585 (2020)",
+   "table": {
+    "caption": "Blocking antibodies to type I interferon",
+    "cols": [
+     "Group",
+     "People tested",
+     "With blocking antibodies"
+    ],
+    "rows": [
+     [
+      "Life-threatening pneumonia",
+      "987",
+      "101"
+     ],
+     [
+      "No symptoms or mild illness",
+      "663",
+      "0"
+     ],
+     [
+      "Healthy, not infected",
+      "1227",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-interferons-antiviral-state-1",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does type I interferon do to a virus?",
+   "options": [
+    "It breaks the virus apart in the blood",
+    "It coats the virus and blocks its entry into cells",
+    "It acts on cells, not on the virus",
+    "It cuts the genome of the virus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interferon is a message between cells.",
+    "options": [
+     "Interferon does not touch virus particles.",
+     "Antibodies can do that. Interferon binds to a receptor on cells.",
+     "Right: it warns cells, and the proteins they then make hinder the virus.",
+     "An enzyme inside warned cells cuts RNA. Interferon itself does not."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-2",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did interferon given 24 hours early lower the number of plaques?",
+   "stimulus": "interferons-antiviral-state-s1",
+   "why": {
+    "correct": "$\\frac{250 - 10}{250} = 0.96$, or 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        250,
+        10
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is what is left: 10 of 250. The question asks how much was prevented."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-3",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the early dose work best?",
+   "stimulus": "interferons-antiviral-state-s1",
+   "options": [
+    "Cells need hours to make the protective proteins",
+    "The virus grows more slowly in older dishes of cells",
+    "Interferon needs a day to find and destroy the virus",
+    "Late interferon helps the virus to enter cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Interferon is a warning. A warning helps those who still have time to prepare.",
+    "options": [
+     "Right: the signal must reach the genes, and then mRNA and protein must be made.",
+     "The dish with no interferon is just as old and has 250 plaques.",
+     "There was no virus in the dish yet. Interferon works on cells.",
+     "The late dish has slightly fewer plaques than the dish with none."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-4",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The test is repeated with cells that lack the type I interferon receptor. How many plaques do you expect with the early dose?",
+   "stimulus": "interferons-antiviral-state-s1",
+   "options": [
+    "About 110",
+    "About 250",
+    "About 0",
+    "About 10"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Interferon has no direct effect on the virus, so without the receptor nothing changes.",
+    "options": [
+     "That is the result for normal cells warned too late.",
+     "Right: a cell that cannot hear the warning is as open as one that got none.",
+     "Losing the receptor cannot protect a cell.",
+     "That needs a working receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-5",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the fluid from infected cells lower the amount of new virus?",
+   "stimulus": "interferons-antiviral-state-s2",
+   "why": {
+    "correct": "$\\frac{3.0 \\times 10^6}{6.0 \\times 10^3} = 500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000000.0,
+      6000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400000.0,
+        6000.0
+       ]
+      },
+      "why": "You used the row with the antibody. Compare with the fluid from uninfected cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-6",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the antibody show?",
+   "stimulus": "interferons-antiviral-state-s2",
+   "options": [
+    "The antibody carries the virus into the cells",
+    "The antibody makes the fresh cells ill",
+    "Most of the protection comes from interferon",
+    "The fluid holds no interferon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block one suspect at a time: if the effect goes away, you have found the cause.",
+    "options": [
+     "Production does not go above that in the first row.",
+     "Ill cells would make less virus, and here they make plenty.",
+     "Right: when interferon is blocked, virus production is almost back to normal.",
+     "Then blocking interferon would have changed nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-7",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two different viruses were used. What does this rule out?",
+   "stimulus": "interferons-antiviral-state-s2",
+   "options": [
+    "That the ultraviolet light worked",
+    "That the fresh cells carry a receptor",
+    "That the protection depends on antigen",
+    "That interferon was made by the infected cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interferon belongs to innate immunity. It protects against many viruses at once.",
+    "options": [
+     "It was used to stop the first virus from multiplying. The choice of the second virus does not test it.",
+     "They must carry one, or the fluid would not have worked.",
+     "Right: a warning that works against a second, unrelated virus is not specific to the first.",
+     "The antibody shows that it was in the fluid."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-8",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which protein matters most against virus Y?",
+   "stimulus": "interferons-antiviral-state-s3",
+   "options": [
+    "The three matter equally",
+    "Protein kinase R",
+    "RNase L",
+    "Mx protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Remove a part and see what gets worse.",
+    "options": [
+     "One loss costs a factor of 80 and the others cost nothing.",
+     "Losing it makes no difference to virus Y.",
+     "Without it virus Y grows as it does in unchanged cells.",
+     "Right: without it the cells make 80 times more virus."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-9",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it useful that a warned cell makes many different proteins?",
+   "stimulus": "interferons-antiviral-state-s3",
+   "options": [
+    "Each protein recognizes the antigens of one virus",
+    "The proteins work as one large machine with many parts",
+    "The proteins leave the cell and warn its neighbors",
+    "A virus that escapes one may be stopped by another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hundreds of genes respond to interferon. The cell does not know which virus is coming.",
+    "options": [
+     "These proteins work on features that many viruses share.",
+     "Each line lacks one protein, and most viruses are still held back.",
+     "Interferon does that. These proteins act inside the cell.",
+     "Right: each virus in the table is stopped by a different protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-10",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Virus W makes long stretches of double-stranded RNA. In unchanged cells with interferon, protein production falls sharply after infection. In cells without protein kinase R it does not. What happens in the unchanged cells?",
+   "stimulus": "interferons-antiviral-state-s3",
+   "options": [
+    "The kinase copies the RNA until the cell has no building blocks",
+    "The kinase cuts ribosomes out of the infected cell",
+    "The RNA blocks the interferon receptor",
+    "The RNA switches on the kinase, which stops ribosomes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No new proteins means no new virus. The cell pays for it with its own protein production.",
+    "options": [
+     "A kinase adds phosphate groups. It does not copy RNA.",
+     "It does not cut. It adds a phosphate to a factor that starts translation.",
+     "The receptor is on the surface, and it did its job before the virus came.",
+     "Right: the kinase blocks a protein that ribosomes need to start."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-11",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the people with life-threatening pneumonia had blocking antibodies?",
+   "stimulus": "interferons-antiviral-state-s4",
+   "why": {
+    "correct": "$\\frac{101}{987} = 0.102$, or about 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      101,
+      987
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        101,
+        {
+         "fn": "add",
+         "args": [
+          987,
+          663,
+          1227
+         ]
+        }
+       ]
+      },
+      "why": "You divided by everyone in the study. Divide by the 987 in this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-12",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more common were they in this group than in the healthy group?",
+   "stimulus": "interferons-antiviral-state-s4",
+   "why": {
+    "correct": "10.2% against 0.33%: $\\frac{101/987}{4/1227} = 31$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        101,
+        987
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        1227
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        101,
+        4
+       ]
+      },
+      "why": "That compares the counts. The groups differ in size, so compare the shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-13",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading fits the data?",
+   "stimulus": "interferons-antiviral-state-s4",
+   "options": [
+    "Most severe cases are caused by such antibodies",
+    "Mild illness makes these antibodies go away",
+    "The antibodies protect people who are not infected",
+    "Weak interferon defense can make this illness severe"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The antibodies explain part of the severe cases. They do not explain most of them.",
+    "options": [
+     "About 90% of the people with severe illness did not have them.",
+     "Nobody was tested before and after in this table.",
+     "They block a defense. Nothing here suggests protection.",
+     "Right: the antibodies are common in severe illness and absent in the mild group."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-14",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says that severe illness might cause the antibodies. Which finding would answer this best?",
+   "stimulus": "interferons-antiviral-state-s4",
+   "options": [
+    "A second test that measures the same antibodies",
+    "More samples from people during severe illness",
+    "Samples from before the infection with the antibodies",
+    "More samples from healthy people of the same age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cause must come before its effect. To show it, look back in time.",
+    "options": [
+     "That checks the method, not the order of events.",
+     "They would show the same link, with the same doubt about the order.",
+     "Right: if they were there first, the illness did not cause them. The team found this in the patients for whom old samples existed.",
+     "That sharpens the comparison but says nothing about which came first."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-15",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the types of interferon.",
+   "why": {
+    "correct": "The types differ in who sends them and what they are for."
+   },
+   "specific": {
+    "frame": "Nearly any infected cell can release ___. Natural killer cells and T cells release ___, which mainly activates macrophages.",
+    "slots": {
+     "a": {
+      "label": "From infected cells",
+      "options": [
+       "type I interferon",
+       "type II interferon",
+       "IL-2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is interferon gamma. It comes from lymphocytes.",
+       "2": "T cells make IL-2, and it drives their own growth."
+      }
+     },
+     "b": {
+      "label": "From lymphocytes",
+      "options": [
+       "interferon gamma",
+       "interferon beta",
+       "interferon lambda"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a type I interferon.",
+       "2": "That is type III. It comes from infected cells and dendritic cells and acts on linings."
+      }
+     }
+    },
+    "model": "Nearly any infected cell can release type I interferon. Natural killer cells and T cells release interferon gamma, which mainly activates macrophages."
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-16",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell has been warned by interferon, but no virus arrives. What is true of it? Select all that apply.",
+   "options": [
+    "It has stocked protein kinase R in an idle form",
+    "It cuts up its own mRNA from the start",
+    "It dies, since it can no longer make proteins",
+    "It goes on making its own proteins"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two keys are needed: the warning first, and then the virus itself.",
+    "options": [
+     "The kinase needs double-stranded RNA to start.",
+     "RNase L stays idle until double-stranded RNA is met.",
+     "A warned cell is ready, not shut down.",
+     "The shutdown begins when viral RNA is met."
+    ]
+   }
+  },
+  {
+   "id": "imm-interferons-antiviral-state-17",
+   "unit": "cytokines-inflammation",
+   "topic": "interferons-antiviral-state",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What else do type I interferons do, besides stocking cells with antiviral proteins? Select all that apply.",
+   "options": [
+    "They make natural killer cells more active",
+    "They help the virus to leave the cell",
+    "They turn T cells into macrophages",
+    "They mark one virus for antibodies"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Interferon also makes cells show more of their contents to cytotoxic T cells, so the adaptive response works better.",
+    "options": [
+     "These cells can then kill infected cells.",
+     "They hinder viruses. Some of the proteins hold new particles back at the surface.",
+     "T cells do not become macrophages.",
+     "Interferon does not recognize a particular virus."
+    ]
+   }
+  }
+ ]
+}
