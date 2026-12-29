@@ -1,6 +1,6 @@
 # General Biology, cell-structure: accuracy review (2026-12-29, no web)
 
-All 112 items and the written problem were solved without the key first; numbers recomputed. **Wrong keys: none.** All 11 figures looked at, no change needed.
+All 112 items and the written problem were solved without the key first; numbers recomputed. **Wrong keys: none.** All 10 figures looked at, no change needed.
 Nothing here was checked against a source tonight. The main problem was overlap with our own courses.
 
 ## Changed: sets too close to another LevlPrep course (new data, new questions, numbers recomputed in plain Python)
