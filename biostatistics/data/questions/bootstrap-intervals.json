@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "bootstrap-intervals-s1": {
+   "kind": "quantitative",
+   "title": "Five fevers",
+   "text": "Five children had a fever for 2, 3, 5, 8 and 12 days. A student wants bootstrap samples of these data by drawing slips of paper from a hat.",
+   "invented": true,
+   "table": {
+    "caption": "Four lists (invented data for practice)",
+    "cols": [
+     "Student's list",
+     "Values"
+    ],
+    "rows": [
+     [
+      "W",
+      "3, 3, 8, 12, 3"
+     ],
+     [
+      "X",
+      "2, 3, 5, 8"
+     ],
+     [
+      "Y",
+      "2, 4, 5, 8, 12"
+     ],
+     [
+      "Z",
+      "12, 8, 5, 3, 2"
+     ]
+    ]
+   }
+  },
+  "bootstrap-intervals-s2": {
+   "kind": "quantitative",
+   "title": "Toxin in mussels",
+   "text": "A lab measures an algal toxin in 30 mussels from one bay. The sample median is 42 µg/kg. The data are skewed. A computer draws 10,000 bootstrap samples and finds the median of each. The standard deviation of these medians is 5.6 µg/kg.",
+   "invented": true,
+   "table": {
+    "caption": "Sorted bootstrap medians (invented data for practice)",
+    "cols": [
+     "Percentile of the 10,000 medians",
+     "Value (µg/kg)"
+    ],
+    "rows": [
+     [
+      "0.5th",
+      "30"
+     ],
+     [
+      "2.5th",
+      "33"
+     ],
+     [
+      "5th",
+      "35"
+     ],
+     [
+      "50th",
+      "42"
+     ],
+     [
+      "95th",
+      "52"
+     ],
+     [
+      "97.5th",
+      "55"
+     ],
+     [
+      "99.5th",
+      "60"
+     ]
+    ]
+   }
+  },
+  "bootstrap-intervals-s3": {
+   "kind": "quantitative",
+   "title": "How often does the interval hold the true mean?",
+   "text": "A computer draws samples from a strongly skewed population with a known mean. For each sample it builds two 95% intervals for the mean: a percentile bootstrap interval and a t interval. The table shows how often each one holds the true mean.",
+   "source": "LevlPrep simulation, December 2026: 4,000 samples per row from an exponential population, 1,000 resamples each",
+   "table": {
+    "caption": "Share of intervals that hold the true mean",
+    "cols": [
+     "Sample size",
+     "Percentile bootstrap",
+     "t interval"
+    ],
+    "rows": [
+     [
+      "5",
+      "77%",
+      "88%"
+     ],
+     [
+      "10",
+      "87%",
+      "90%"
+     ],
+     [
+      "20",
+      "90%",
+      "92%"
+     ],
+     [
+      "50",
+      "93%",
+      "94%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-bootstrap-intervals-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lists could be bootstrap samples of the five values? Select all that apply.",
+   "stimulus": "bootstrap-intervals-s1",
+   "options": [
+    "List W",
+    "List X",
+    "List Y",
+    "List Z"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Same size, real values only, repeats allowed.",
+    "options": [
+     "Right: 3 was drawn three times. That is allowed, since each slip goes back into the hat.",
+     "It has four values. A bootstrap sample has as many as the real one, five.",
+     "4 is not one of the real values.",
+     "Right: each slip was drawn once. That is rare, but it can happen."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the median of list W?",
+   "stimulus": "bootstrap-intervals-s1",
+   "why": {
+    "correct": "Sorted: 3, 3, 3, 8, 12. The middle value is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "median",
+     "args": [
+      [
+       3,
+       3,
+       8,
+       12,
+       3
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "units": [
+     "day"
+    ],
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Sort the values first. 8 stands in the middle of the unsorted list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance that the child with 12 days is missing from a bootstrap sample of five draws?",
+   "stimulus": "bootstrap-intervals-s1",
+   "why": {
+    "correct": "Each draw misses that slip with a chance of $\\frac{4}{5}$. Five times in a row: $0.8^5 = 0.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.8,
+      5
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "0.2 is the chance to draw that slip in one draw."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.8,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that the value is drawn at least once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen if the slips were <i>not</i> put back?",
+   "stimulus": "bootstrap-intervals-s1",
+   "options": [
+    "The samples would be more varied",
+    "Each sample would hold the same five values",
+    "The medians would be too large",
+    "The samples would hold values that were not in the data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Putting the slip back is what makes the samples differ.",
+    "options": [
+     "They would not vary at all in their values.",
+     "Right: just the order would change, so each median would be 5.",
+     "The median would be 5 each time.",
+     "Drawing from the hat gives just real values."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the upper end of the 95% percentile interval for the median?",
+   "stimulus": "bootstrap-intervals-s2",
+   "why": {
+    "correct": "A 95% interval leaves 2.5% on each side. It runs from the 2.5th to the 97.5th percentile: 33 to 55 µg/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      55,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "µg/kg",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "52 is the 95th percentile. It ends a 90% interval, which leaves 5% on each side."
+     },
+     {
+      "value": 60,
+      "why": "60 is the 99.5th percentile. It ends a 99% interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the bootstrap standard error of the median here?",
+   "stimulus": "bootstrap-intervals-s2",
+   "options": [
+    "42 µg/kg, the 50th percentile",
+    "5.6/√30 = 1.0 µg/kg",
+    "5.6 µg/kg",
+    "5.6/√10,000 = 0.056 µg/kg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A standard error is the standard deviation of a statistic from sample to sample. The bootstrap imitates that directly.",
+    "options": [
+     "That is the center of the bootstrap medians.",
+     "Do not divide again. The spread of the medians already is a standard error.",
+     "Right: it is the standard deviation of the 10,000 medians.",
+     "The number of bootstrap samples is not the sample size."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A harvest is stopped if the median in the bay is above 50 µg/kg. What do the data say?",
+   "stimulus": "bootstrap-intervals-s2",
+   "options": [
+    "The median is below 50, since 42 is below 50",
+    "The median is above 50, since the interval reaches 55",
+    "There is a 95% chance that the harvest is safe",
+    "A median above 50 cannot be ruled out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the whole interval. More mussels would make it narrower.",
+    "options": [
+     "42 is the median of the sample. The median of the bay is uncertain.",
+     "The interval also holds values far below 50.",
+     "Confidence is not a chance of that kind.",
+     "Right: the 95% interval, 33 to 55, holds 50."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab repeats the calculation with 100,000 bootstrap samples in place of 10,000. What changes?",
+   "stimulus": "bootstrap-intervals-s2",
+   "options": [
+    "The ends get steadier, but the width stays about the same",
+    "The interval gets about 3 times narrower, since there are 10 times as many samples",
+    "The interval gets wider, since more extreme medians turn up",
+    "The sample median comes closer to the median of the bay"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number of resamples controls the noise of the computer. The sample size controls the uncertainty of the study.",
+    "options": [
+     "Right: the width comes from the 30 mussels.",
+     "More computing adds no mussels.",
+     "The percentiles settle. They do not move outward.",
+     "The sample is the same, and so is its median."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the 77% in the table tell you?",
+   "stimulus": "bootstrap-intervals-s3",
+   "options": [
+    "The mean of the sample is 77% of the true mean",
+    "77% of the values lie inside the interval",
+    "The interval misses the true mean too often",
+    "The bootstrap fails in 77% of the samples"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A 95% interval should hold the true value in 95% of samples.",
+    "options": [
+     "The number is a share of intervals, not a size.",
+     "The interval is about the mean, not about single values.",
+     "Right: it misses in 23% of the samples, not in 5%.",
+     "It succeeds in 77%."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions does the table support? Select all that apply.",
+   "stimulus": "bootstrap-intervals-s3",
+   "options": [
+    "The bootstrap repairs samples that are too small",
+    "Both methods come close to 95% as the sample grows",
+    "With 5 or 10 skewed values, be careful with either interval",
+    "The percentile interval is the better one for a mean"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Five values cannot show the shape of a skewed population, and resampling cannot add what is missing.",
+    "options": [
+     "With 5 values it does worse than the t interval.",
+     "Right: 93% and 94% for 50 values.",
+     "Right: both miss more often than they should.",
+     "Here the t interval holds the true mean more often at each size."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the bootstrap do so badly with 5 values?",
+   "stimulus": "bootstrap-intervals-s3",
+   "options": [
+    "The computer needs at least 10,000 resamples for 5 values",
+    "Five values are a poor stand-in for the population",
+    "Five values are too few to be drawn with replacement",
+    "The mean of 5 values does not exist for skewed data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bootstrap trusts the sample. If the sample is a poor picture, so are the resamples.",
+    "options": [
+     "1,000 are enough to see the problem.",
+     "Right: rare large values are usually missing.",
+     "They can: there are 3,125 ordered ways.",
+     "It does."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which question is the bootstrap most useful?",
+   "options": [
+    "An interval for the ratio of two medians, 60 values each",
+    "An interval for the mean of 40 values that look normal",
+    "A test of whether a coin is fair, from a record of 100 tosses",
+    "An interval for a mean from 3 measurements"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reach for it when the statistic has no handy formula and the sample is not tiny.",
+    "options": [
+     "Right: there is no simple formula, and the samples are large enough to resample.",
+     "The t interval is simple and works well here.",
+     "The binomial test gives an exact answer.",
+     "Three values are far too few to resample."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study has 12 cages with 5 mice each. How should bootstrap samples be drawn?",
+   "options": [
+    "Draw 60 mice from the 60, with replacement",
+    "Draw 12 mice from the 60, with replacement",
+    "Draw 12 cages without replacement",
+    "Draw 12 cages with replacement, with their mice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Resample in the way that the data were collected.",
+    "options": [
+     "Mice in a cage are alike. That makes the uncertainty look too small.",
+     "The size is wrong, and the cages are still broken up.",
+     "That gives the same 12 cages each time.",
+     "Right: resample the independent units."
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two resampling methods of this chapter.",
+   "why": {
+    "correct": "One imitates the null hypothesis. The other imitates taking the sample again."
+   },
+   "specific": {
+    "frame": "A permutation test ___ and answers \"___\". The bootstrap ___ and answers \"how uncertain is my estimate?\"",
+    "slots": {
+     "a": {
+      "label": "Permutation",
+      "options": [
+       "shuffles the labels",
+       "draws values with replacement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a permutation test each value is used exactly once."
+      }
+     },
+     "b": {
+      "label": "Its question",
+      "options": [
+       "could luck alone do this?",
+       "how large is the effect?"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its result is a p-value, not a size."
+      }
+     },
+     "c": {
+      "label": "Bootstrap",
+      "options": [
+       "draws new samples from the sample, with replacement",
+       "shuffles the group labels",
+       "draws samples from a normal curve"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mix the groups, as if they did not differ.",
+       "2": "It uses the real values and needs no curve."
+      }
+     }
+    },
+    "model": "A permutation test shuffles the labels and answers \"could luck alone do this?\" The bootstrap draws new samples from the sample, with replacement, and answers \"how uncertain is my estimate?\""
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For two groups of frogs, 10,000 bootstrap differences between the medians have a 2.5th percentile of −0.4 cm and a 97.5th percentile of 2.6 cm. How wide is the 95% percentile interval?",
+   "why": {
+    "correct": "$2.6 - (-0.4) = 3.0$ cm. The interval contains 0, so \"no difference\" fits the data too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.6,
+      -0.4
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "The lower end is negative. Subtracting −0.4 adds 0.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bootstrap gives a standard error of 0.8 hours for a trimmed mean of 6.5 hours, and the bootstrap values look normal. What is the upper end of an approximate 95% interval, using 1.96?",
+   "why": {
+    "correct": "$6.5 + 1.96 \\times 0.8 = 8.1$ hours. If the bootstrap values look normal, this simple interval and the percentile interval nearly agree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6.5,
+      {
+       "fn": "mul",
+       "args": [
+        1.96,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "units": [
+     "hours",
+     "hour"
+    ],
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6.5,
+        0.8
+       ]
+      },
+      "why": "That reaches just one standard error. Multiply it by 1.96."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bootstrap-intervals-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "bootstrap-intervals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample of 36 newts has a standard deviation of 12 mm. About what bootstrap standard error of the <i>mean</i> do you expect from 10,000 resamples?",
+   "why": {
+    "correct": "For a mean, the bootstrap should come close to the formula: $\\frac{12}{\\sqrt{36}} = 2.0$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      12,
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "se",
+       "args": [
+        12,
+        10000
+       ]
+      },
+      "why": "The number of resamples does not enter. The sample size is 36."
+     },
+     {
+      "value": 12,
+      "why": "That is the spread of single newts, not of the mean."
+     }
+    ]
+   }
+  }
+ ]
+}
