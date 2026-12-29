@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "menstrual-cycle-hormones-s1": {
+   "kind": "quantitative",
+   "title": "Real values through the cycle",
+   "text": "Blood was taken almost daily from healthy women with natural cycles. The table shows medians for four parts of the cycle.",
+   "source": "Extensive monitoring of the natural menstrual cycle using the serum biomarkers estradiol, luteinizing hormone and progesterone, 2021 (PMC8042396)",
+   "table": {
+    "caption": "Median serum values",
+    "cols": [
+     "Part of the cycle",
+     "Estradiol (pmol/L)",
+     "LH (IU/L)",
+     "Progesterone (nmol/L)"
+    ],
+    "rows": [
+     [
+      "Early follicular",
+      "125",
+      "6.4",
+      "0.38"
+     ],
+     [
+      "Late follicular",
+      "464",
+      "8.5",
+      "0.19"
+     ],
+     [
+      "Around ovulation",
+      "817",
+      "24.0",
+      "1.59"
+     ],
+     [
+      "Middle of the luteal phase",
+      "505",
+      "5.4",
+      "39.2"
+     ]
+    ]
+   }
+  },
+  "menstrual-cycle-hormones-s2": {
+   "kind": "quantitative",
+   "title": "Three calendars",
+   "text": "Three invented women have regular cycles. In each, the luteal phase lasts 14 days, and ovulation is counted as the last day of the follicular phase.",
+   "invented": true,
+   "table": {
+    "caption": "Cycle lengths (invented data for practice)",
+    "cols": [
+     "Woman",
+     "Cycle length (days)"
+    ],
+    "rows": [
+     [
+      "1",
+      "25"
+     ],
+     [
+      "2",
+      "28"
+     ],
+     [
+      "3",
+      "35"
+     ]
+    ]
+   }
+  },
+  "menstrual-cycle-hormones-s3": {
+   "kind": "quantitative",
+   "title": "One hormone, two effects",
+   "text": "In an invented study, monkeys without ovaries received estradiol through a pump. LH was followed for five days.",
+   "invented": true,
+   "table": {
+    "caption": "Estradiol and LH (invented data for practice)",
+    "cols": [
+     "Group",
+     "Estradiol level",
+     "Time at that level",
+     "Progesterone also given",
+     "LH"
+    ],
+    "rows": [
+     [
+      "1",
+      "low",
+      "5 days",
+      "no",
+      "falls and stays low"
+     ],
+     [
+      "2",
+      "high",
+      "12 hours",
+      "no",
+      "falls"
+     ],
+     [
+      "3",
+      "high",
+      "48 hours",
+      "no",
+      "falls, then surges"
+     ],
+     [
+      "4",
+      "high",
+      "48 hours",
+      "yes",
+      "falls and stays low"
+     ]
+    ]
+   }
+  },
+  "menstrual-cycle-hormones-s4": {
+   "kind": "quantitative",
+   "title": "No periods",
+   "text": "Three invented women aged 24 to 30 have had no period for eight months. None is pregnant. Usual early follicular values are 75 to 230 pmol/L for estradiol, 3 to 10 IU/L for LH and 3 to 10 IU/L for FSH.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones in amenorrhea (invented data for practice)",
+    "cols": [
+     "Woman",
+     "Estradiol",
+     "LH",
+     "FSH",
+     "Also noted"
+    ],
+    "rows": [
+     [
+      "1",
+      "40",
+      "1",
+      "2",
+      "trains 20 hours a week and eats too little for it"
+     ],
+     [
+      "2",
+      "35",
+      "44",
+      "71",
+      "feels hot at night"
+     ],
+     [
+      "3",
+      "210",
+      "15",
+      "5",
+      "testosterone above the usual range; many small follicles on ultrasound"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-menstrual-cycle-hormones-1",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event marks day 1 of a menstrual cycle?",
+   "options": [
+    "The day of ovulation",
+    "The day after bleeding ends",
+    "The first day of bleeding",
+    "The day of the highest LH"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counting from bleeding means that a cycle starts with the end of the last one.",
+    "options": [
+     "Ovulation lies near the middle. It cannot be felt by most women, so it makes a poor start.",
+     "Bleeding lasts 3 to 7 days or so, and its end is less clear than its start.",
+     "Right: it is easy to notice, so everyone counts from there.",
+     "That is close to ovulation."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-2",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is progesterone in the middle of the luteal phase than in the early follicular phase?",
+   "stimulus": "menstrual-cycle-hormones-s1",
+   "why": {
+    "correct": "39.2/0.38 = 103. No other hormone in the table changes by so large a factor."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      39.2,
+      0.38
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39.2,
+        0.19
+       ]
+      },
+      "why": "That uses the late follicular value."
+     },
+     {
+      "value": 38.82,
+      "why": "That is the difference in nmol/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-3",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sample has 480 pmol/L of estradiol, 6 IU/L of LH and 34 nmol/L of progesterone. When was it taken?",
+   "stimulus": "menstrual-cycle-hormones-s1",
+   "options": [
+    "In the early follicular phase",
+    "In the late follicular phase",
+    "Around the time of ovulation",
+    "In the middle of the luteal phase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Estradiol has two peaks, so it cannot tell you the phase. Progesterone can.",
+    "options": [
+     "Both ovarian hormones would be low then.",
+     "Estradiol fits, but progesterone would be below 1 nmol/L.",
+     "LH would be high, and progesterone would just begin to rise.",
+     "Right: high progesterone means that a corpus luteum is at work."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-4",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many laboratories in the United States report estradiol in pg/mL. One pmol of estradiol is 272 pg. What is 817 pmol/L in pg/mL?",
+   "stimulus": "menstrual-cycle-hormones-s1",
+   "why": {
+    "correct": "817 × 272 = 222,000 pg per liter. Divide by 1,000 mL: 222 pg/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        817,
+        272
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "pg/mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        817,
+        272
+       ]
+      },
+      "why": "That is per liter. A milliliter holds a thousandth of it."
+     },
+     {
+      "value": 3.0,
+      "why": "That divides by 272. Each pmol weighs 272 pg, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-5",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which day of her cycle does woman 3 ovulate?",
+   "stimulus": "menstrual-cycle-hormones-s2",
+   "why": {
+    "correct": "35 − 14 = day 21. Count back from the next period, not forward from the last."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      14
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Day 14 fits a 28-day cycle. Here the follicular phase is longer."
+     },
+     {
+      "value": 17.5,
+      "why": "The middle of the cycle is the time of ovulation in a 28-day cycle, not in this one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-6",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What differs between these women?",
+   "stimulus": "menstrual-cycle-hormones-s2",
+   "options": [
+    "How long a follicle takes to ripen",
+    "How long the corpus luteum lives",
+    "How long the LH surge goes on",
+    "How long the endometrium bleeds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The life of the corpus luteum is fairly fixed. The time to grow a follicle is not.",
+    "options": [
+     "Right: the follicular phase lasts 11, 14 and 21 days here.",
+     "It is given as 14 days in all three.",
+     "It lasts one to two days in any cycle.",
+     "This does not set the length of the cycle."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-7",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blood test for ovulation measures progesterone at its peak, a week after ovulation. Often it is called the day 21 test. On which day should woman 3 have it?",
+   "stimulus": "menstrual-cycle-hormones-s2",
+   "why": {
+    "correct": "She ovulates on day 21, so the peak is near day 28. On day 21 the test would be low and could mislead."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        35,
+        14
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That fits a 28-day cycle. Woman 3 has only just ovulated on day 21."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-8",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does estradiol need in order to cause a surge?",
+   "stimulus": "menstrual-cycle-hormones-s3",
+   "options": [
+    "A high level, for however short a time",
+    "A high level over enough time",
+    "A long time, at whatever level",
+    "A sudden fall after a long high level"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In women the rough rule is above 200 pg/mL (about 730 pmol/L) for about two days. Only a ripe follicle can do that.",
+    "options": [
+     "Group 2 had a high level, but only for 12 hours.",
+     "Right: level and duration both matter.",
+     "Group 1 had five days at a low level and no surge.",
+     "The surge came while the level was still high."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-9",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of a natural cycle does group 4 resemble, and what follows?",
+   "stimulus": "menstrual-cycle-hormones-s3",
+   "options": [
+    "The early follicular phase: LH is about to surge",
+    "The late follicular phase: ovulation comes next",
+    "The luteal phase: no second ovulation can follow",
+    "The days of bleeding: both hormones have dropped"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why high estradiol in the luteal phase does not make a woman ovulate twice.",
+    "options": [
+     "Progesterone is very low then.",
+     "Progesterone is still low, so estradiol can cause a surge.",
+     "Right: estradiol is fairly high again, but progesterone blocks the surge.",
+     "In group 4 both are high."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-10",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A pill contains an estrogen and a progesterone-like drug (a progestin). It is taken from the start of the cycle. Why does it prevent ovulation?",
+   "stimulus": "menstrual-cycle-hormones-s3",
+   "options": [
+    "LH and FSH stay low, so no surge comes",
+    "It uses up the eggs that were ready to be released",
+    "It makes the LH surge come too early in the cycle",
+    "It blocks LH receptors on the theca cells directly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without an FSH rise no dominant follicle ripens, and without a surge nothing is released.",
+    "options": [
+     "Right: it is like group 4, day after day.",
+     "Eggs stay in the ovary as resting follicles.",
+     "No surge comes at all.",
+     "It works on the brain and pituitary, by feedback."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-11",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the fault lie in woman 1?",
+   "stimulus": "menstrual-cycle-hormones-s4",
+   "options": [
+    "In the ovary, which has stopped answering",
+    "In the uterus, whose lining does not grow",
+    "In the pituitary, which makes too much FSH",
+    "In the brain, which sends too few GnRH pulses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is called functional hypothalamic amenorrhea. The estradiol that is missing also protects bone.",
+    "options": [
+     "Then FSH and LH would be high.",
+     "Then the hormones would be as usual.",
+     "Her FSH is low.",
+     "Right: with little energy to spare, the pulses slow down, and everything after them is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-12",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the values of woman 2 mean?",
+   "stimulus": "menstrual-cycle-hormones-s4",
+   "options": [
+    "Her brain has stopped sending GnRH",
+    "Her ovaries make little hormone",
+    "Her corpus luteum lives on and on",
+    "She has just had an LH surge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a primary disorder of the ovary, and it can come decades before the usual age.",
+    "options": [
+     "LH and FSH would then be low.",
+     "Right: with estradiol and inhibin low, the brake is off and FSH is very high.",
+     "Then progesterone would be high and FSH low.",
+     "FSH would not be so high, and estradiol would not be so low."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-13",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Woman 3 has polycystic ovary syndrome. Her estradiol is steady, but she does not ovulate. Why can this harm the endometrium over years?",
+   "stimulus": "menstrual-cycle-hormones-s4",
+   "options": [
+    "The lining gets no hormone and becomes too thin",
+    "The lining is shed each month and becomes too thin",
+    "The lining keeps growing without progesterone",
+    "The lining turns into the tissue of the ovary"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Estrogen makes the lining grow. Progesterone stops the growth. A lining that only grows can turn abnormal.",
+    "options": [
+     "Estradiol is present, and it makes the lining grow.",
+     "It is not shed regularly. That is why she has no periods.",
+     "Right: without a corpus luteum, nothing stops growth and nothing ends in a clean shedding.",
+     "Tissues do not change into each other in this way."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-14",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "No embryo has arrived. Complete the end of the cycle.",
+   "why": {
+    "correct": "Bleeding is caused by the loss of progesterone, not by a hormone that says “bleed”."
+   },
+   "specific": {
+    "frame": "The corpus luteum ___, so progesterone ___. Small arteries in the endometrium ___, and its upper layer is shed.",
+    "slots": {
+     "a": {
+      "label": "Gland",
+      "options": [
+       "shrinks",
+       "doubles in size"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It keeps going only if an embryo sends a signal."
+      }
+     },
+     "b": {
+      "label": "Hormone",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Progesterone comes from the corpus luteum."
+      }
+     },
+     "c": {
+      "label": "Arteries",
+      "options": [
+       "tighten",
+       "stay wide open"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Prostaglandins make them constrict, and the tissue loses its supply."
+      }
+     }
+    },
+    "model": "The corpus luteum shrinks, so progesterone falls. Small arteries in the endometrium tighten, and its upper layer is shed."
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-15",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does progesterone do in the luteal phase? Select all that apply.",
+   "options": [
+    "It makes the cells of the endometrium multiply faster",
+    "It makes glands in the endometrium secrete nutrients",
+    "It raises body temperature at rest by 0.3 to 0.5 °C",
+    "It makes the mucus of the cervix thin and slippery"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Estradiol builds. Progesterone prepares and protects.",
+    "options": [
+     "Not right: that is estradiol. Progesterone stops this growth.",
+     "Right: the lining becomes ready for an embryo.",
+     "Right: it shifts the set point a little.",
+     "Not right: estradiol does that before ovulation. Progesterone makes the mucus thick."
+    ]
+   }
+  },
+  {
+   "id": "hph-menstrual-cycle-hormones-16",
+   "unit": "reproductive-physiology",
+   "topic": "menstrual-cycle-hormones",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Resting temperature was 36.4 °C from day 1 to 16 and 36.8 °C from day 17 to 30 in one cycle. The next period began on day 31. What can you conclude? Select all that apply.",
+   "options": [
+    "She most likely ovulated around day 16",
+    "She most likely had a fever from day 17",
+    "The rise told her in time that her fertile days were coming",
+    "Her follicular phase was shorter than her luteal phase"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A temperature chart shows that ovulation has taken place. It does not announce it.",
+    "options": [
+     "Right: the step up follows ovulation by a day or so.",
+     "Not right: 36.8 °C is not a fever, and the step fits progesterone.",
+     "Not right: it comes after ovulation, so it looks back.",
+     "Not right: about 16 days came before, and 14 after."
+    ]
+   }
+  }
+ ]
+}
