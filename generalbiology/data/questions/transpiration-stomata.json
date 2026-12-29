@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "transpiration-stomata-s1": {
+   "kind": "quantitative",
+   "title": "Grease on the leaves",
+   "text": "Four leafy twigs of lilac stand in tubes of water in the same light and wind. Grease that water cannot pass is spread on some leaf surfaces. The water lost in two hours is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Water lost in two hours (invented data for practice)",
+    "cols": [
+     "Twig",
+     "Grease on",
+     "Water lost (g)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Nothing",
+      "8.0"
+     ],
+     [
+      "2",
+      "Upper side",
+      "7.2"
+     ],
+     [
+      "3",
+      "Lower side",
+      "1.0"
+     ],
+     [
+      "4",
+      "Both sides",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  "transpiration-stomata-s2": {
+   "kind": "quantitative",
+   "title": "A tree through one summer day",
+   "text": "Sensors on an elm record how open its stomata are, the water it loses, and the water potential in its upper twigs. The day is hot, and the soil is getting dry.",
+   "invented": true,
+   "table": {
+    "caption": "An elm in July (invented data for practice)",
+    "cols": [
+     "Time",
+     "Stomata (% open)",
+     "Water lost (L each hour)",
+     "Ψ in the twigs (MPa)"
+    ],
+    "rows": [
+     [
+      "4 a.m.",
+      "3",
+      "0.3",
+      "−0.3"
+     ],
+     [
+      "10 a.m.",
+      "85",
+      "14",
+      "−1.1"
+     ],
+     [
+      "2 p.m.",
+      "40",
+      "11",
+      "−1.9"
+     ],
+     [
+      "6 p.m.",
+      "55",
+      "8",
+      "−1.4"
+     ]
+    ]
+   }
+  },
+  "transpiration-stomata-s3": {
+   "kind": "quantitative",
+   "title": "Wide tubes and narrow tubes",
+   "text": "For the same pull on the same length, the flow through a tube rises with the fourth power of its radius. A pine has tracheids 20 µm wide. An oak has vessels 200 µm wide. In a dry week, bubbles block 10% of the tracheids and 60% of the vessels.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of wood (invented data for practice)",
+    "cols": [
+     "Tree",
+     "Width of tube (µm)",
+     "Blocked in the dry week (%)"
+    ],
+    "rows": [
+     [
+      "Pine",
+      "20",
+      "10"
+     ],
+     [
+      "Oak",
+      "200",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-transpiration-stomata-1",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What supplies the energy that lifts water up a tree?",
+   "options": [
+    "ATP used by the cells of the xylem",
+    "A pump in the roots that works like a heart",
+    "The sun, by evaporating water",
+    "Sugar that is burned in the leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plant builds the tubes. The sun does the lifting.",
+    "options": [
+     "Those cells are dead when they carry water.",
+     "Root pressure is weak, and in many tall trees it is not there at all.",
+     "Right: evaporation pulls, and the water column passes the pull down.",
+     "The leaf cells do not push the water. They let it evaporate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-2",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do guard cells do when they take in water?",
+   "options": [
+    "They bow apart and open the pore",
+    "They press together and close the pore",
+    "They burst and let CO<sub>2</sub> in",
+    "They pass the water on to the palisade cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Full means open, and limp means closed.",
+    "options": [
+     "Right: their walls are built so that swelling bends them.",
+     "That is what happens when they lose water.",
+     "Their walls hold. They swell and bend.",
+     "They are not joined to their neighbors by plasmodesmata when mature."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-3",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did grease on the lower side cut the water loss, compared with twig 1?",
+   "stimulus": "transpiration-stomata-s1",
+   "why": {
+    "correct": "$\\frac{8.0 - 1.0}{8.0} = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8,
+          1
+         ]
+        },
+        8
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is the share still lost. Take it from 100%."
+     },
+     {
+      "value": 7,
+      "why": "That is the drop in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-4",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where are most of the stomata of this lilac?",
+   "stimulus": "transpiration-stomata-s1",
+   "options": [
+    "On the upper side",
+    "On the lower side",
+    "In equal numbers on both sides",
+    "On the stem"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is common in trees. The lower side is cooler and out of the sun.",
+    "options": [
+     "Covering the upper side changed little.",
+     "Right: covering it stopped most of the loss.",
+     "Then the two greased twigs would have lost similar amounts.",
+     "With both leaf sides greased, just 0.2 g was lost in all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-5",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Twig 3 is left in the light for two days. What else would its leaves run short of?",
+   "stimulus": "transpiration-stomata-s1",
+   "options": [
+    "Oxygen for the mitochondria",
+    "Light for the chloroplasts",
+    "Water in the xylem",
+    "CO<sub>2</sub> for the Calvin cycle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is the trade. A pore that keeps water in keeps CO<sub>2</sub> out.",
+    "options": [
+     "The light reactions make O<sub>2</sub> inside the leaf.",
+     "The grease is on the lower side, and the light comes from above.",
+     "With less loss there is more water in the leaf, not less.",
+     "Right: the gas comes in by the same pores that let water out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-6",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says: “Add what twigs 2 and 3 lost and you get what twig 1 lost.” How large is the sum, in grams?",
+   "stimulus": "transpiration-stomata-s1",
+   "why": {
+    "correct": "7.2 + 1.0 = 8.2 g. That is close to 8.0 g but a little more, since the 0.2 g that escapes with both sides greased is counted twice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7.2,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6.2,
+      "why": "That is the difference. The classmate adds the two values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-7",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the water potential in the twigs so low at 2 p.m.?",
+   "stimulus": "transpiration-stomata-s2",
+   "options": [
+    "Water has been leaving the leaves faster than the roots replace it",
+    "The roots pump water out into the dry soil during the hottest hours of the day",
+    "The stomata have closed and hold the water in",
+    "The twigs have filled with sugar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pull is a negative pressure potential. The harder the pull, the lower the value.",
+    "options": [
+     "Right: the column is under a stronger pull, so Ψ falls.",
+     "Roots do not pump water. The soil still has the higher potential.",
+     "They are 40% open, and the tree is losing 11 L each hour.",
+     "Xylem sap holds very little solute. The low value comes from the pull."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-8",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From 10 a.m. to 2 p.m. the stomata close by more than half, but water loss falls by just about a fifth. Why?",
+   "stimulus": "transpiration-stomata-s2",
+   "options": [
+    "Water starts to leave through the bark at noon",
+    "Closing stomata makes the leaf warmer, so its proteins let out more water",
+    "Hotter, drier air pulls more water through each open pore",
+    "The roots send up more water, which has to go somewhere"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two things set the rate: how open the pores are, and how dry the air is.",
+    "options": [
+     "Bark is covered with waxy cork and loses very little.",
+     "Nothing in the data shows this, and water leaves as vapor through pores.",
+     "Right: the smaller opening and the stronger pull partly cancel.",
+     "Water moves because it is pulled, not pushed, on a hot day."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-9",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much lower is Ψ in the twigs at 2 p.m. than at 4 a.m., in MPa? Give a positive number.",
+   "stimulus": "transpiration-stomata-s2",
+   "why": {
+    "correct": "−0.3 − (−1.9) = 1.6 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.3,
+      -1.9
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "Subtracting a negative number adds it: −0.3 + 1.9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-10",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much water flows through one oak vessel as through one pine tracheid of the same length?",
+   "stimulus": "transpiration-stomata-s3",
+   "why": {
+    "correct": "The vessel is 10 times as wide: $10^4 = 10000$ times the flow."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        200,
+        20
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Flow rises with the fourth power of the width, not with the width itself."
+     },
+     {
+      "value": 100,
+      "why": "That is the ratio of the areas. The flow rises with the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-11",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of its vessels can the oak still use after the dry week?",
+   "stimulus": "transpiration-stomata-s3",
+   "why": {
+    "correct": "100 − 60 = 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the share that is blocked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-12",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data suggest about wide vessels?",
+   "stimulus": "transpiration-stomata-s3",
+   "options": [
+    "They serve a tree better than tracheids do, wet year or dry",
+    "They move more water but were blocked more often",
+    "They hold up the tree better than narrow tubes do",
+    "They let the tree use less water in a wet year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many plants have both kinds of tube, and trees of dry places tend to have narrower ones.",
+    "options": [
+     "They lost far more of their tubes in the dry week.",
+     "Right: speed on one side, safety on the other.",
+     "The data say nothing of strength. Narrow, thick-walled cells are often stronger.",
+     "The data show the flow that is possible, not what is used."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-13",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lifting water against gravity takes about 0.01 MPa for each meter. Friction in the tubes takes about as much again. Set up the difference in water potential, in MPa, needed to raise water 85 m.",
+   "why": {
+    "correct": "$85 \\times (0.01 + 0.01) = 1.7$ MPa, about 17 times the pressure of the air."
+   },
+   "setup": {
+    "answer": "85*(0.01+0.01)",
+    "mistakes": [
+     {
+      "expr": "85*0.01",
+      "why": "That is for gravity alone. Add the same amount for friction."
+     },
+     {
+      "expr": "85/(0.01+0.01)",
+      "why": "The need grows with height, so multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       85,
+       0.02
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-14",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clear plastic bag is tied over a leafy potted plant in warm light. What happens to transpiration over the next hours?",
+   "options": [
+    "It speeds up, since the bag keeps the leaves warm",
+    "It stays the same, since the stomata do not sense a bag",
+    "It stops at once, since no wind reaches the leaves",
+    "It slows, since the air around the leaves gets humid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growers use this trick for cuttings that have no roots yet.",
+    "options": [
+     "Warmth alone would speed it up, but the air in the bag soon fills with vapor.",
+     "The rate also depends on how dry the air is, not just on the pores.",
+     "Still air slows it. The first air in the bag is not yet humid.",
+     "Right: humid air has a higher water potential, so the drop from leaf to air is smaller."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-15",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which properties of water or of xylem does the cohesion-tension mechanism depend on? Select all that apply.",
+   "options": [
+    "Hydrogen bonds that hold water molecules together",
+    "ATP synthase in the walls of the vessels",
+    "Stiff walls that do not cave in under the pull",
+    "Valves that stop water from falling back at night"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Take away the hydrogen bonds or the stiff walls, and the column fails.",
+    "options": [
+     "Right: this cohesion lets the pull travel down the column.",
+     "Vessels are dead tubes. They make no ATP.",
+     "Right: lignin keeps the tubes open.",
+     "There are no valves. The unbroken column holds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-16",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "It is a still, humid night. Tiny drops stand along the edges of strawberry leaves by morning. What made them? Select all that apply.",
+   "options": [
+    "Transpiration through wide open stomata",
+    "Root pressure that pushed sap out of the leaf edges",
+    "A pull from the dry air above the leaves"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Dew comes from the air and lies all over. These drops come from inside and sit at the ends of the veins.",
+    "options": [
+     "That gives vapor, not drops, and it is slow in humid air.",
+     "Right: this is guttation. Ions gathered in the roots, and water followed.",
+     "The air was humid, so the pull was weak."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transpiration-stomata-17",
+   "unit": "plant-form-transport",
+   "topic": "transpiration-stomata",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain that opens a stoma at dawn.",
+   "why": {
+    "correct": "Ions first, water second, shape last."
+   },
+   "specific": {
+    "frame": "Light makes guard cells pump out H<sup>+</sup>. Potassium ions move ___. The water potential of the cells ___, and water moves in. The cells swell and the pore ___.",
+    "slots": {
+     "a": {
+      "label": "Potassium",
+      "options": [
+       "in",
+       "out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Potassium leaves when the pore is about to close."
+      }
+     },
+     "b": {
+      "label": "Water potential",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More solute makes it more negative."
+      }
+     },
+     "c": {
+      "label": "Pore",
+      "options": [
+       "opens",
+       "closes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swollen guard cells bow apart."
+      }
+     }
+    },
+    "model": "Light makes guard cells pump out H⁺. Potassium ions move in. The water potential of the cells falls, and water moves in. The cells swell and the pore opens."
+   }
+  }
+ ]
+}
