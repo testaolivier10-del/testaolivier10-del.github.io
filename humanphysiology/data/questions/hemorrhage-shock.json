@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "hemorrhage-shock-s1": {
+   "kind": "quantitative",
+   "title": "Five stages of bleeding",
+   "text": "Values that are typical for an invented healthy adult with 5.0 L of blood. Take shock index as heart rate divided by systolic pressure.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure and pulse as blood is lost (invented data for practice)",
+    "cols": [
+     "Blood lost (%)",
+     "Heart rate (beats/min)",
+     "Systolic (mmHg)",
+     "Diastolic (mmHg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "72",
+      "122",
+      "78"
+     ],
+     [
+      "10",
+      "82",
+      "118",
+      "80"
+     ],
+     [
+      "20",
+      "108",
+      "112",
+      "86"
+     ],
+     [
+      "35",
+      "132",
+      "84",
+      "58"
+     ],
+     [
+      "45",
+      "142",
+      "58",
+      "36"
+     ]
+    ]
+   }
+  },
+  "hemorrhage-shock-s2": {
+   "kind": "quantitative",
+   "title": "Three tubes of blood",
+   "text": "A person loses 1.0 L of blood within minutes. No fluid is given. Samples are taken before, 10 minutes after and 24 hours after the loss.",
+   "invented": true,
+   "table": {
+    "caption": "What a blood sample shows (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "10 minutes",
+     "24 hours"
+    ],
+    "rows": [
+     [
+      "Blood volume (L)",
+      "5.00",
+      "4.00",
+      "4.60"
+     ],
+     [
+      "Red cell volume (L)",
+      "2.10",
+      "1.68",
+      "1.68"
+     ],
+     [
+      "Plasma protein (g/dL)",
+      "7.0",
+      "7.0",
+      "6.1"
+     ]
+    ]
+   }
+  },
+  "hemorrhage-shock-s3": {
+   "kind": "quantitative",
+   "title": "Four people in shock",
+   "text": "Pressures in the right atrium and left atrium, cardiac output and mean arterial pressure (MAP) of four invented patients. Usual values are 2 and 8 mmHg, 5.0 L/min and 93 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "Same pressure, four causes (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Right atrium (mmHg)",
+     "Left atrium (mmHg)",
+     "Output (L/min)",
+     "MAP (mmHg)"
+    ],
+    "rows": [
+     [
+      "Eli",
+      "0",
+      "2",
+      "3.0",
+      "62"
+     ],
+     [
+      "Fay",
+      "15",
+      "27",
+      "2.3",
+      "60"
+     ],
+     [
+      "Gus",
+      "2",
+      "6",
+      "9.0",
+      "56"
+     ],
+     [
+      "Hal",
+      "17",
+      "6",
+      "2.4",
+      "61"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-hemorrhage-shock-1",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What defines circulatory shock?",
+   "options": [
+    "A systolic pressure below 90 mmHg in any person",
+    "A heart rate above 120 beats per minute",
+    "A sudden fright that makes a person pale, cold, weak and shaky",
+    "Too little oxygen delivery for what the tissues need"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shock is about delivery. Pressure is one of the clues.",
+    "options": [
+     "A low pressure is common in shock, but it can come late.",
+     "That happens in a run as well.",
+     "That is the daily use of the word.",
+     "Right: pressure can still look normal while tissues are short of blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-2",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much blood has been lost at 35%, in liters?",
+   "stimulus": "hemorrhage-shock-s1",
+   "why": {
+    "correct": "0.35 × 5.0 L = 1.75 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        0.65
+       ]
+      },
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-3",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean arterial pressure at a loss of 20%, in mmHg?",
+   "stimulus": "hemorrhage-shock-s1",
+   "why": {
+    "correct": "86 + 26/3 = 95 mmHg. Before the bleeding it was 93."
+   },
+   "numeric": {
+    "from": {
+     "fn": "map",
+     "args": [
+      112,
+      86
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        112,
+        86
+       ]
+      },
+      "why": "Add a third of the pulse pressure to the diastolic value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-4",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A liter of blood is gone at 20%, and mean pressure is normal. Which value gives the loss away?",
+   "stimulus": "hemorrhage-shock-s1",
+   "options": [
+    "Pulse pressure, which has gone from 44 to 26 mmHg",
+    "Diastolic pressure, which has fallen as the arterioles relax",
+    "Mean pressure, which has dropped by a fifth",
+    "Systolic pressure, which is below 90 mmHg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resistance has gone up as output has gone down. Their product hides the problem.",
+    "options": [
+     "Right: stroke volume is down, so systolic falls. Narrow arterioles hold diastolic up.",
+     "It has gone up from 78 to 86 mmHg.",
+     "It is about the same as before.",
+     "It is still 112 mmHg."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-5",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the shock index at 35%?",
+   "stimulus": "hemorrhage-shock-s1",
+   "why": {
+    "correct": "132/84 = 1.6. At rest it was 72/122 = 0.59. It rises early, because one number climbs while the other falls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      132,
+      84
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        132
+       ]
+      },
+      "why": "Heart rate goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-6",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the hematocrit 10 minutes after the loss, in %?",
+   "stimulus": "hemorrhage-shock-s2",
+   "why": {
+    "correct": "1.68/4.00 = 42%, the same as before (2.10/5.00). Whole blood was lost, so the mixture is unchanged."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.68,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.68,
+        5
+       ]
+      },
+      "why": "Divide by the blood volume at that time, 4.00 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-7",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the hematocrit after 24 hours, in %?",
+   "stimulus": "hemorrhage-shock-s2",
+   "why": {
+    "correct": "1.68/4.60 = 36.5%. The red cells are the same. The plasma has grown by 0.60 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.68,
+      4.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the value at 10 minutes. The volume has changed since then."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-8",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where did most of the extra 0.60 L come from in the first hours?",
+   "stimulus": "hemorrhage-shock-s2",
+   "options": [
+    "From new red cells made in the bone marrow",
+    "From lymph nodes that release stored blood cells",
+    "From the fluid between the cells of the tissues",
+    "From urine that the bladder gave back to the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tissue fluid has little protein. That is why plasma protein went down as well.",
+    "options": [
+     "Red cell volume has not changed. New cells take days.",
+     "They hold immune cells, not a store of blood.",
+     "Right: capillary pressure fell, so the balance of forces tipped toward uptake.",
+     "The bladder does not return its water in amounts that matter."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-9",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a muscle capillary, pressure falls from 25 to 17 mmHg after the loss. Tissue pressure is −1 mmHg, and the protein pull is 26 mmHg in plasma and 1 mmHg in the tissue. What is the net filtration pressure now, in mmHg? (Positive means out of the capillary. Take the reflection coefficient as 1.)",
+   "stimulus": "hemorrhage-shock-s2",
+   "why": {
+    "correct": "(17 + 1) − (26 − 1) = −7 mmHg. Before it was +1. Fluid now moves into the blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "starling",
+     "args": [
+      1,
+      17,
+      -1,
+      1,
+      26,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "starling",
+       "args": [
+        1,
+        25,
+        -1,
+        1,
+        26,
+        1
+       ]
+      },
+      "why": "That is the value before the bleeding."
+     },
+     {
+      "value": 7,
+      "why": "The size is right. The sign says that fluid goes in, so it is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-10",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total peripheral resistance of Gus, in mmHg per L/min?",
+   "stimulus": "hemorrhage-shock-s3",
+   "why": {
+    "correct": "(56 − 2)/9.0 = 6.0. The usual value is (93 − 2)/5.0 = 18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "tpr",
+     "args": [
+      56,
+      2,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg per L/min",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "tpr",
+       "args": [
+        62,
+        0,
+        3
+       ]
+      },
+      "why": "That is Eli, whose vessels are narrow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-11",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of shock does Gus have?",
+   "stimulus": "hemorrhage-shock-s3",
+   "options": [
+    "Hypovolemic, from hidden bleeding",
+    "Distributive, for example from a severe infection",
+    "Cardiogenic, from a heart attack",
+    "Obstructive, from a clot in the lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early on, the skin is often warm. In the other three kinds it is mostly cold.",
+    "options": [
+     "Output would be low and resistance high.",
+     "Right: vessels are wide open. Output is high and pressure is low all the same.",
+     "Output would be low, with a high left atrial pressure.",
+     "Output would be low, with a high right atrial pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-12",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fay and Hal both have a low output and a high pressure in the right atrium. What tells them apart?",
+   "stimulus": "hemorrhage-shock-s3",
+   "options": [
+    "Mean arterial pressure, which is far lower in one of them",
+    "Total resistance, which is high in one and low in the other",
+    "Cardiac output, which is high in one of them",
+    "Left atrial pressure, which is high in Fay and not in Hal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fay fits cardiogenic shock. Hal fits a large clot in the pulmonary artery.",
+    "options": [
+     "60 and 61 mmHg are the same for this purpose.",
+     "It is high in both, near 18 to 20.",
+     "It is low in both.",
+     "Right: Fay’s left ventricle fails, and blood backs up. In Hal a block before the left heart keeps blood from reaching it."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-13",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fluid is given quickly into a vein. In whom would it most likely raise cardiac output a lot at first?",
+   "stimulus": "hemorrhage-shock-s3",
+   "options": [
+    "Eli",
+    "Fay",
+    "Hal",
+    "Fay and Hal alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A filling pressure shows where the heart is on its Frank-Starling curve.",
+    "options": [
+     "Right: the ventricle is poorly filled and works on the steep part of its curve.",
+     "Left atrial pressure is 27 mmHg already. More fluid could push water into the lungs.",
+     "The right side is overfull, and the block is still there.",
+     "Both have high filling pressures."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-14",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person loses a liter of blood and gets no treatment. Put these responses in the order in which they reach their main effect.",
+   "options": [
+    "The baroreceptor reflex speeds the heart and tightens vessels",
+    "Tissue fluid moves into the capillaries",
+    "The kidneys have saved enough salt and water to refill the plasma",
+    "New red cells have replaced those that were lost"
+   ],
+   "why": {
+    "correct": "Seconds, then up to hours, then one to three days, then weeks. Each one gives the next one time."
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-15",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are harmful loops that push shock from compensated to decompensated? Select all that apply.",
+   "options": [
+    "Low coronary flow weakens the heart, and pressure falls further",
+    "Low pressure makes vasopressin rise, and the kidney saves water",
+    "Acid and local chemicals relax arterioles, and pressure falls further",
+    "Low atrial stretch lowers ANP, and less sodium is lost"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Positive feedback: each round makes the next one worse. Past some point, giving the blood back no longer saves the person.",
+    "options": [
+     "Right: less pressure, less coronary flow, a weaker heart.",
+     "Not right: that is a helpful response, and it works against the loss.",
+     "Right: after a long time without enough oxygen, the vessels no longer answer to nerves.",
+     "Not right: that helps to keep volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-16",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person who takes a beta blocker has lost 25% of the blood volume. Which statement fits? Select all that apply.",
+   "options": [
+    "Heart rate will be higher than in other people with this loss",
+    "The pulse can stay slow, although the loss is dangerous",
+    "Arterioles stay wide, since they narrow through β1 receptors",
+    "Less blood was lost than the percentage says"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Tables of typical values describe healthy adults without drugs. Athletes, children, pregnant and older people can look different.",
+    "options": [
+     "Not right: the drug blocks the receptors that speed the heart.",
+     "Right: a normal rate does not rule out a serious loss.",
+     "Not right: they narrow through α1 receptors.",
+     "Not right: the drug does not change the volume lost."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-17",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a bleed, cardiac output is 3.2 L/min, hemoglobin 9.0 g/dL and saturation 98%. How much oxygen is delivered each minute, in mL? Take 1.34 mL per gram and ignore dissolved oxygen.",
+   "why": {
+    "correct": "1.34 × 9.0 × 0.98 = 11.8 mL/dL, or 118 mL per L. Times 3.2 L/min is 378 mL/min. About 1000 mL/min is usual."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.2,
+      10,
+      1.34,
+      9,
+      0.98
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.2,
+        1.34,
+        9,
+        0.98
+       ]
+      },
+      "why": "Output is in liters and content in mL per dL. There are 10 dL in a liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemorrhage-shock-18",
+   "unit": "integrative-physiology",
+   "topic": "hemorrhage-shock",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is lactate in the blood followed in patients with shock?",
+   "options": [
+    "It is the poison that causes the low pressure in the first place",
+    "It shows how much blood has been lost, liter by liter",
+    "It rises when cells get too little oxygen and rely on glycolysis",
+    "It falls when the liver gets too much blood in shock"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pressure tells you about the pipes. Lactate tells you something about the cells.",
+    "options": [
+     "It is a sign of the trouble, not its first cause.",
+     "It rises in all four kinds of shock, also without any bleeding.",
+     "Right: a level that falls again tells that delivery is improving.",
+     "The liver gets less blood, so it clears less lactate, and the level goes up."
+    ]
+   }
+  }
+ ]
+}

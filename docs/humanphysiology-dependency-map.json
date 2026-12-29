@@ -12957,6 +12957,95 @@
    "dependsOn": [
     "hypothermia"
    ]
+  },
+  {
+   "id": "hemorrhage",
+   "term": "hemorrhage",
+   "aliases": [
+    "haemorrhage"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": []
+  },
+  {
+   "id": "circulatory-shock",
+   "term": "circulatory shock",
+   "aliases": [],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "mean-arterial-pressure",
+    "cardiac-output"
+   ]
+  },
+  {
+   "id": "hypovolemic-shock",
+   "term": "hypovolemic shock",
+   "aliases": [
+    "hemorrhagic shock"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "circulatory-shock",
+    "venous-return"
+   ]
+  },
+  {
+   "id": "cardiogenic-shock",
+   "term": "cardiogenic shock",
+   "aliases": [],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "circulatory-shock",
+    "contractility"
+   ]
+  },
+  {
+   "id": "distributive-shock",
+   "term": "distributive shock",
+   "aliases": [
+    "septic shock",
+    "anaphylactic shock",
+    "neurogenic shock"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "circulatory-shock",
+    "total-peripheral-resistance"
+   ]
+  },
+  {
+   "id": "obstructive-shock",
+   "term": "obstructive shock",
+   "aliases": [
+    "cardiac tamponade"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "circulatory-shock"
+   ]
+  },
+  {
+   "id": "transcapillary-refill",
+   "term": "transcapillary refill",
+   "aliases": [
+    "autotransfusion"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "starling-forces"
+   ]
+  },
+  {
+   "id": "compensated-shock",
+   "term": "compensated shock",
+   "aliases": [
+    "decompensated shock"
+   ],
+   "taughtIn": "hemorrhage-shock",
+   "dependsOn": [
+    "circulatory-shock",
+    "baroreceptor-reflex"
+   ]
   }
  ],
  "circularDependencies": []
