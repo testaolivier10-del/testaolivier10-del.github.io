@@ -1,0 +1,53 @@
+<p>In 2002 researchers watched single T cells and counted the peptides they met. One fitting peptide-MHC complex was enough for a flicker of calcium. With about ten, the T cell stopped, spread out and formed an ordered contact. Few detectors of any kind work with ten molecules. How does it do that?</p>
+
+<h2>Step by step</h2>
+<p>The T cell receptor binds the peptide and MHC. That is its whole job. The tails of CD3 and zeta carry <b>ITAMs</b>, short stretches with two tyrosines each. The complex has ten of them.</p>
+<ol>
+<li><b>Lck.</b> CD4 or CD8 holds on to the same MHC molecule. The kinase <b>Lck</b> is attached to its inner end, so it is now next to the ITAMs. It puts phosphates on their tyrosines.</li>
+<li><b>ZAP-70.</b> This second kinase has two SH2 domains side by side. They fit an ITAM with two phosphates. <b>ZAP-70</b> docks, and Lck switches it on.</li>
+<li><b>LAT.</b> ZAP-70 adds phosphates to <b>LAT</b>, a scaffold in the membrane, and to its partner SLP-76. Many proteins gather there.</li>
+<li><b>Phospholipase C gamma.</b> One of them is this enzyme. It cuts a lipid of the membrane into two messengers, IP3 and DAG.</li>
+</ol>
+<figure id="fig-path" data-fig="t-cell-receptor-signaling-path"><figcaption>Two kinases, one scaffold, one enzyme, two branches.</figcaption></figure>
+<h2>Two branches, three switches</h2>
+<table class="compare">
+<thead><tr><th>Messenger</th><th>Then</th><th>Gene switch</th></tr></thead>
+<tbody>
+<tr><th>IP3</th><td>opens calcium stores in the ER; channels in the outer membrane then open too; calcium turns on <b>calcineurin</b></td><td><b>NFAT</b> loses its phosphates and enters the nucleus</td></tr>
+<tr><th>DAG</th><td>starts the Ras pathway</td><td>AP1 (made of the proteins Fos and Jun)</td></tr>
+<tr><th>DAG</th><td>turns on the kinase PKCθ</td><td>NF-κB</td></tr>
+</tbody>
+</table>
+<p>The gene for the cytokine IL-2 needs all three. If one is missing, hardly any IL-2 is made. This works like a lock with several keys, and it lowers the risk of a false start.</p>
+<div class="worked">
+<p><b>Worked problem: find the fault.</b> T cells from a patient do not respond to an antibody that pulls CD3 together. The ITAMs do get phosphates. A chemical that lets calcium in, together with one that copies DAG, makes the cells produce IL-2. Which parts can be ruled out?</p>
+<p><b>1. ITAMs have phosphates:</b> CD3, zeta and Lck work.</p>
+<p><b>2. The bypass works:</b> calcineurin, NFAT, AP1, NF-κB and the IL-2 gene work.</p>
+<p><b>3. What is left:</b> ZAP-70, LAT, SLP-76 or phospholipase C gamma.</p>
+<p>People with a harmful mutation in both copies of the ZAP70 gene show this pattern. They have hardly any CD8 T cells. Their CD4 T cells are there in number, and they do not respond.</p>
+</div>
+
+<h2>How the cell tells friend from foe</h2>
+<p>Self peptides also touch the receptor, thousands of times. Their contacts are short. Each step above takes time, and phosphatases keep wiping the marks off. If the peptide leaves too early, the receptor is back at zero. Only a contact that outlasts all the steps gives a full signal. This is called kinetic proofreading.</p>
+<div class="worked">
+<p><b>Worked problem: what does a delay buy?</b> A self peptide has a half-life of 0.5 seconds on the receptor, and a foreign one 4 seconds. The full signal takes 4 seconds. Compare the shares of contacts that last long enough.</p>
+<p><b>1. Rule:</b> share = 0.5<sup>time / half-life</sup>.</p>
+<p><b>2. Foreign:</b> 0.5<sup>4/4</sup> = 0.5.</p>
+<p><b>3. Self:</b> 0.5<sup>4/0.5</sup> = 0.5<sup>8</sup> = 0.0039.</p>
+<p><b>4. Compare:</b> 0.5 / 0.0039 = 128. An eightfold difference in half-life became a 128-fold difference in signal. The model is simple, and the exact number of steps is still studied.</p>
+</div>
+
+<h2>A contact with order</h2>
+<p>When the signal has begun, the T cell stops moving and presses itself against its partner. The contact is the <b>immunological synapse</b>. In its best known form the receptors move to the center and LFA-1 forms a ring around them, holding on to ICAM-1. With dendritic cells the pattern can be patchier.</p>
+<figure id="fig-synapse" data-fig="t-cell-receptor-signaling-synapse"><figcaption>The ring holds. The center reads, and used receptors are taken in there.</figcaption></figure>
+<p>The synapse has a second use. The T cell turns its secretion machinery toward it, so what it releases reaches this one partner and few others.</p>
+<div class="imm-preview"><p><b>Looking ahead.</b> The drugs cyclosporine and tacrolimus block calcineurin. NFAT stays outside the nucleus, and T cells make no IL-2. That protects transplanted organs, and it also weakens defense. See Chapter 19.</p></div>
+<p>One more thing. This signal alone does not make a naive T cell a good fighter. It needs a second one, and that is the next topic.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping Lck and ZAP-70.</b> Lck comes with the coreceptor and goes first. ZAP-70 docks afterward.</li>
+<li><b>Thinking that calcineurin adds phosphates.</b> It is a phosphatase. It removes them.</li>
+<li><b>Mixing up NFAT and NF-κB.</b> NFAT: calcium. NF-κB: DAG.</li>
+<li><b>Confusing this with JAK and STAT.</b> That is the route of many cytokine receptors. Later, IL-2 itself uses it.</li>
+</ul>

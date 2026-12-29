@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "t-cell-receptor-signaling-s1": {
+   "kind": "quantitative",
+   "title": "Lines with one part missing",
+   "text": "T cell lines are mixed with cells that show their peptide. Four events are measured, each as a percentage of the complete line.",
+   "invented": true,
+   "table": {
+    "caption": "Four events in T cell signaling (invented data for practice)",
+    "cols": [
+     "Line",
+     "Phosphate on ITAMs",
+     "ZAP-70 at the receptor",
+     "Calcium rise",
+     "IL-2 made"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "100",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "V",
+      "5",
+      "4",
+      "3",
+      "1"
+     ],
+     [
+      "W",
+      "96",
+      "1",
+      "4",
+      "2"
+     ],
+     [
+      "X",
+      "98",
+      "94",
+      "6",
+      "3"
+     ],
+     [
+      "Y",
+      "101",
+      "97",
+      "95",
+      "4"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-signaling-s2": {
+   "kind": "quantitative",
+   "title": "Long enough to count",
+   "text": "A receptor must stay bound for 6 seconds before the last step of its activation is done. If the peptide leaves earlier, phosphatases remove the phosphates and the count starts again. The share of contacts that last at least time t is 0.5 raised to the power t divided by the half-life.",
+   "invented": true,
+   "table": {
+    "caption": "Contacts of one T cell receptor (invented data for practice)",
+    "cols": [
+     "Peptide",
+     "Half-life of the contact (s)",
+     "Contacts that reach 6 s (%)"
+    ],
+    "rows": [
+     [
+      "N1",
+      "1",
+      "1.6"
+     ],
+     [
+      "N2",
+      "3",
+      "?"
+     ],
+     [
+      "N3",
+      "12",
+      "?"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-signaling-s3": {
+   "kind": "quantitative",
+   "title": "Two chemicals and a gene",
+   "text": "T cells are treated without any peptide. Chemical 1 lets calcium into the cell. Chemical 2 copies DAG. Drug B blocks calcineurin.",
+   "invented": true,
+   "table": {
+    "caption": "What the IL-2 gene needs (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "NFAT in the nucleus (%)",
+     "AP1 active (%)",
+     "IL-2 (% of maximum)"
+    ],
+    "rows": [
+     [
+      "1",
+      "96",
+      "5",
+      "3"
+     ],
+     [
+      "2",
+      "4",
+      "92",
+      "6"
+     ],
+     [
+      "1 and 2",
+      "95",
+      "94",
+      "100"
+     ],
+     [
+      "1 and 2 with drug B",
+      "3",
+      "91",
+      "2"
+     ]
+    ]
+   }
+  },
+  "t-cell-receptor-signaling-s4": {
+   "kind": "quantitative",
+   "title": "A child with too few CD8 T cells",
+   "text": "A child has severe infections. Her blood holds 1,300 CD4 T cells and 30 CD8 T cells per µL. The ratio in healthy children is about 2 to 1. Her T cells are stimulated in the lab, and division is measured by the uptake of a labeled DNA building block.",
+   "invented": true,
+   "table": {
+    "caption": "Division of T cells (invented data for practice)",
+    "cols": [
+     "Stimulus",
+     "Child (counts)",
+     "Healthy control (counts)"
+    ],
+    "rows": [
+     [
+      "none",
+      "400",
+      "450"
+     ],
+     [
+      "antibody that pulls CD3 together",
+      "900",
+      "52,000"
+     ],
+     [
+      "calcium chemical with DAG copy",
+      "47,000",
+      "49,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-cell-receptor-signaling-1",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an ITAM?",
+   "options": [
+    "A tail segment with two tyrosines",
+    "A chemokine that opens the integrins of the T cell",
+    "A gene switch that enters the nucleus with calcium",
+    "A part of the MHC molecule that holds the peptide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The alpha and beta chains have almost no tail, so the ITAMs of their partners do this work.",
+    "options": [
+     "Right: with phosphates on both, it becomes a docking place.",
+     "That is the task of signals such as CCL21.",
+     "That describes NFAT.",
+     "That is the groove."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-2",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line most likely lacks Lck?",
+   "stimulus": "t-cell-receptor-signaling-s1",
+   "options": [
+    "W",
+    "X",
+    "V",
+    "Y"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the first event that fails. The missing part acts just before it.",
+    "options": [
+     "Its ITAMs carry phosphates, so Lck works.",
+     "ITAMs and ZAP-70 are fine. The fault lies later.",
+     "Right: Lck adds the first phosphates, so nothing at all happens without it.",
+     "Even calcium rises. The fault lies later still."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-3",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part could be missing in line X?",
+   "stimulus": "t-cell-receptor-signaling-s1",
+   "options": [
+    "LAT",
+    "Lck",
+    "Calcineurin",
+    "CD3 epsilon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loss of SLP-76 or phospholipase C gamma would look much the same in this table.",
+    "options": [
+     "Right: ZAP-70 is in place, but its message does not reach the enzyme that raises calcium.",
+     "Then the ITAMs would carry no phosphates.",
+     "It acts after calcium has risen, and here calcium does not rise.",
+     "Then there would be hardly any receptor on the surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-4",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Line W is given two chemicals. One lets calcium flow into the cell, and the other does the work of DAG. What happens to IL-2?",
+   "stimulus": "t-cell-receptor-signaling-s1",
+   "options": [
+    "It is made, since the chemicals replace the missing gene",
+    "It is not made, since the ITAMs have no phosphates",
+    "It is not made, since ZAP-70 is still missing",
+    "It is made, since both signals enter after the fault"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Labs use this pair of chemicals to tell early faults from late ones.",
+    "options": [
+     "The gene is still missing. Its later effects are copied.",
+     "In this line they have them, and the chemicals act later.",
+     "ZAP-70 is needed to produce these two signals. Here they are supplied.",
+     "Right: the chemicals bypass the receptor and ZAP-70."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-5",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In line Y the calcium rise is nearly normal. By what factor is IL-2 below that of the complete line?",
+   "stimulus": "t-cell-receptor-signaling-s1",
+   "why": {
+    "correct": "$\\frac{100}{4} = 25$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      100,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-6",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of contacts with N2 last 6 seconds?",
+   "stimulus": "t-cell-receptor-signaling-s2",
+   "why": {
+    "correct": "6 seconds are two half-lives of 3 seconds: $0.5^2 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is after one half-life, 3 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-7",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the share of N3 contacts that last 6 seconds, as a fraction of 1. Then give the number.",
+   "stimulus": "t-cell-receptor-signaling-s2",
+   "why": {
+    "correct": "$0.5^{6/12} = 0.5^{0.5} = 0.71$."
+   },
+   "setup": {
+    "answer": "0.5^(6/12)",
+    "mistakes": [
+     {
+      "expr": "0.5^(12/6)",
+      "why": "Turn the exponent round: time divided by half-life."
+     },
+     {
+      "expr": "0.5 * 6/12",
+      "why": "The share falls by a power, and not in a straight line."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-8",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "N3 holds 12 times longer than N1. It gives about 45 times more full signals. What does the waiting time do?",
+   "stimulus": "t-cell-receptor-signaling-s2",
+   "options": [
+    "It turns small differences in grip into large ones",
+    "It makes the T cell respond to each peptide that it touches",
+    "It gives the receptor a stronger grip on the peptide",
+    "It lets the T cell count how many MHC molecules there are"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This idea is called kinetic proofreading. It helps a T cell to ignore thousands of self peptides next to a few foreign ones.",
+    "options": [
+     "Right: each required second filters out more of the short contacts.",
+     "Most N1 contacts end too early to give a full signal.",
+     "The half-lives are properties of the pair and stay as they are.",
+     "The delay measures time, one contact after another."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-9",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation makes the phosphatases that remove ITAM phosphates very weak. What is the likely effect?",
+   "stimulus": "t-cell-receptor-signaling-s2",
+   "options": [
+    "T cells no longer bind to peptide and MHC",
+    "T cells need a longer contact than before",
+    "T cells respond to weaker peptides",
+    "T cells make receptors with more ITAMs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Specificity depends on a race between adding marks and removing them.",
+    "options": [
+     "Binding is done by alpha and beta, outside the cell.",
+     "Slower removal of marks makes the test easier to pass.",
+     "Right: weak ones let go early, but their marks would still be there at the next one, so contacts add up.",
+     "The number of ITAMs in the complex is fixed."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-10",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the IL-2 gene need, according to this table?",
+   "stimulus": "t-cell-receptor-signaling-s3",
+   "options": [
+    "NFAT without AP1",
+    "Neither of the two switches",
+    "NFAT and AP1 together",
+    "AP1 without NFAT"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two keys for one lock. NF-κB is a third key, and it is also turned on through DAG.",
+    "options": [
+     "Chemical 1 gives this, and IL-2 stays at 3%.",
+     "Without NFAT the drug row falls to 2%.",
+     "Right: either one alone gives 3% or 6%.",
+     "Chemical 2 gives this, and IL-2 stays at 6%."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-11",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does drug B stop IL-2?",
+   "stimulus": "t-cell-receptor-signaling-s3",
+   "options": [
+    "AP1 is broken down in the cytoplasm",
+    "DAG is not made in the membrane",
+    "NFAT keeps its phosphates",
+    "Calcium can no longer enter the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Drugs of this kind are used to prevent rejection of transplanted organs.",
+    "options": [
+     "AP1 is active at 91%.",
+     "Chemical 2 stands in for DAG.",
+     "Right: calcineurin is the enzyme that removes them.",
+     "Chemical 1 still lets it in. The enzyme that reads calcium is blocked."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-12",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A T cell with working parts meets its peptide, but no calcium can enter from outside. The stores inside release a little. What do you expect?",
+   "stimulus": "t-cell-receptor-signaling-s3",
+   "options": [
+    "A long stay of NFAT in the nucleus and much IL-2",
+    "A brief stay of NFAT in the nucleus and little IL-2",
+    "No phosphates on the ITAMs of the receptor",
+    "No contact between the T cell and its partner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The stores start the signal. The channels in the outer membrane keep it going for hours.",
+    "options": [
+     "That takes hours of high calcium, and most of it comes from outside.",
+     "Right: NFAT leaves again once calcium falls and phosphates are put back.",
+     "This step comes before calcium.",
+     "Binding does not need calcium inside the T cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-13",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does the fault lie?",
+   "stimulus": "t-cell-receptor-signaling-s4",
+   "options": [
+    "Between the receptor and the calcium signal",
+    "In the enzymes that copy DNA before division",
+    "Between NFAT and the start of cell division",
+    "In the peptides that her other cells display"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loss of ZAP-70 fits this pattern, including the shortage of CD8 T cells.",
+    "options": [
+     "Right: the bypass works fully, so everything after it is sound.",
+     "Her cells reach 47,000 counts, so they copy DNA well.",
+     "Then the two chemicals would not help either.",
+     "The antibody pulls CD3 together without any peptide."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-14",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Subtract the background and express her response to the CD3 antibody as a percentage of the control. Give one decimal place.",
+   "stimulus": "t-cell-receptor-signaling-s4",
+   "why": {
+    "correct": "$\\frac{900 - 400}{52{,}000 - 450} = \\frac{500}{51{,}550} = 0.97\\%$, about 1.0%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        900,
+        400
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        52000,
+        450
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        900,
+        52000
+       ]
+      },
+      "why": "You did not subtract the background."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-15",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would a signaling fault lower the number of T cells in the thymus as well?",
+   "stimulus": "t-cell-receptor-signaling-s4",
+   "options": [
+    "Positive selection needs the same signal",
+    "V(D)J recombination needs calcium to cut DNA",
+    "Dendritic cells use ZAP-70 to present peptides",
+    "The thymus makes the ligand of ZAP-70"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In people, CD8 cells depend on ZAP-70 during selection more than CD4 cells do.",
+    "options": [
+     "Right: a double-positive cell must report that its receptor has gripped MHC.",
+     "RAG does not wait for this signal.",
+     "ZAP-70 is found mainly in T cells and natural killer cells.",
+     "ZAP-70 works inside T cells. It has no outside ligand."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-16",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "CD3 gamma, delta and epsilon have one ITAM each, and zeta has three. One receptor complex has one gamma, one delta, two epsilon and two zeta chains. How many tyrosines sit in its ITAMs?",
+   "why": {
+    "correct": "ITAMs: $1 + 1 + 2 + 2 \\times 3 = 10$. With two tyrosines each: 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        1,
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number of ITAMs. Each has two tyrosines."
+     },
+     {
+      "value": 12,
+      "why": "You counted each kind of chain once. There are two epsilon and two zeta chains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-receptor-signaling-17",
+   "unit": "t-cell-activation",
+   "topic": "t-cell-receptor-signaling",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the immunological synapse is right? Select all that apply.",
+   "options": [
+    "It lets the cytoplasm of the two cells mix",
+    "It is found between two nerve cells",
+    "LFA-1 forms a ring around the receptors",
+    "It forms before the receptor has signaled"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A tight contact also keeps released cytokines between the two cells.",
+    "options": [
+     "The two membranes stay separate.",
+     "That is the synapse that gave it the name.",
+     "It holds on to ICAM-1 and keeps the two cells together for hours.",
+     "First comes a signal, and then the order."
+    ]
+   }
+  }
+ ]
+}

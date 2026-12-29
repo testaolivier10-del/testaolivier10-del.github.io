@@ -1,0 +1,76 @@
+{
+ "topic": "t-cell-receptor-signaling",
+ "hook": "A dendritic cell shows a T cell tens of thousands of peptides. Perhaps ten of them come from a microbe. The T cell finds these ten and ignores the rest. It does so with a receptor that holds on weakly and cannot signal by itself.",
+ "prereq": [
+  {
+   "q": "Which parts of the T cell receptor complex carry the signal inside?",
+   "options": [
+    "The CD3 and zeta chains",
+    "The alpha and beta chains",
+    "The MHC molecule"
+   ],
+   "correct": 0,
+   "why": "Alpha and beta have very short tails.",
+   "review": "t-cell-receptor-structure"
+  },
+  {
+   "q": "What does a kinase do?",
+   "options": [
+    "It adds phosphate groups",
+    "It cuts proteins",
+    "It copies RNA"
+   ],
+   "correct": 0,
+   "why": "JAKs are kinases, and so are Lck and ZAP-70.",
+   "review": "jak-stat-cytokine-signaling"
+  }
+ ],
+ "figure": {
+  "figure": "t-cell-receptor-signaling-path",
+  "caption": "Follow the numbers, then the two branches."
+ },
+ "chain": [
+  {
+   "cause": "CD4 or CD8 grips the same MHC molecule",
+   "effect": "Lck comes close and adds phosphates to the ITAMs"
+  },
+  {
+   "cause": "ZAP-70 docks on an ITAM with two phosphates",
+   "effect": "it adds phosphates to LAT and SLP-76"
+  },
+  {
+   "cause": "Phospholipase C gamma gathers at LAT",
+   "effect": "it makes IP3 and DAG"
+  },
+  {
+   "cause": "IP3 raises calcium",
+   "effect": "calcineurin frees NFAT, which enters the nucleus"
+  },
+  {
+   "cause": "DAG starts the other branch",
+   "effect": "AP1 and NF-κB become active, and the IL-2 gene is read"
+  }
+ ],
+ "ideas": [
+  "Order: Lck, ITAM, ZAP-70, LAT, phospholipase C gamma.",
+  "IP3: calcium, calcineurin, NFAT. DAG: AP1 and NF-κB.",
+  "The IL-2 gene needs all three switches.",
+  "Time counts: only long contacts finish all steps.",
+  "The synapse holds the two cells together for hours."
+ ],
+ "misconception": {
+  "wrong": "A stronger T cell receptor signal comes from a peptide that pushes harder.",
+  "right": "The receptor measures how long the peptide stays. A contact that ends early leaves the chain of steps unfinished."
+ },
+ "check": [
+  "imm-t-cell-receptor-signaling-1",
+  "imm-t-cell-receptor-signaling-2",
+  "imm-t-cell-receptor-signaling-4",
+  "imm-t-cell-receptor-signaling-6",
+  "imm-t-cell-receptor-signaling-8",
+  "imm-t-cell-receptor-signaling-10",
+  "imm-t-cell-receptor-signaling-11",
+  "imm-t-cell-receptor-signaling-16"
+ ],
+ "summary": "The T cell receptor cannot signal alone. CD4 or CD8 brings Lck, which puts phosphates on the ITAMs of CD3 and zeta. ZAP-70 docks there and marks LAT, where phospholipase C gamma makes two messengers. IP3 raises calcium, and calcineurin sends NFAT to the nucleus. DAG turns on AP1 and NF-κB. Together they switch on genes such as IL-2. The steps take time, so contacts that are too short do not count."
+}
