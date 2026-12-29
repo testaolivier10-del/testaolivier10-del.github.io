@@ -1,0 +1,655 @@
+{
+ "stimuli": {
+  "ocean-currents-el-nino-s1": {
+   "kind": "quantitative",
+   "title": "The Pacific from 1997 to 1999",
+   "text": "NOAA follows sea surface temperature in the central tropical Pacific. The index shows how far a three-month average lies above or below normal, compared with the tropics as a whole. Values of +0.5 °C or more point to El Niño, and −0.5 °C or less to La Niña.",
+   "source": "Relative Oceanic Niño Index, NOAA Climate Prediction Center, read December 2026",
+   "table": {
+    "caption": "The index over two years",
+    "cols": [
+     "Three months",
+     "Index (°C)"
+    ],
+    "rows": [
+     [
+      "December 1996 to February 1997",
+      "−0.2"
+     ],
+     [
+      "June to August 1997",
+      "+1.5"
+     ],
+     [
+      "September to November 1997",
+      "+2.2"
+     ],
+     [
+      "December 1997 to February 1998",
+      "+2.1"
+     ],
+     [
+      "June to August 1998",
+      "−1.0"
+     ],
+     [
+      "December 1998 to February 1999",
+      "−1.6"
+     ]
+    ]
+   }
+  },
+  "ocean-currents-el-nino-s2": {
+   "kind": "quantitative",
+   "title": "Iguanas that got shorter",
+   "text": "Marine iguanas of the Galápagos eat algae on the shore. Martin Wikelski and Corinna Thom measured the same animals over several El Niño years. Some adults became shorter, by up to 6.8 cm, which was up to 20% of body length. In 1992 and 1993, large adults that shrank more lived longer.",
+   "source": "Wikelski and Thom, Nature, 2000; figures as reported in Science News, 8 January 2000",
+   "table": {
+    "caption": "Marine iguanas in El Niño years",
+    "cols": [
+     "Observation",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Largest loss in body length",
+      "6.8 cm, or 20%"
+     ],
+     [
+      "Loss that soft tissue alone could explain",
+      "about 10%"
+     ],
+     [
+      "Large adults that shrank more",
+      "lived longer"
+     ]
+    ]
+   }
+  },
+  "ocean-currents-el-nino-s3": {
+   "kind": "quantitative",
+   "title": "A windy week on a coast",
+   "text": "Researchers sail straight out from a west-facing coast in the Northern Hemisphere, once after a calm week and once after a week of steady wind from the north.",
+   "invented": true,
+   "table": {
+    "caption": "Sea surface before and after wind (invented data for practice)",
+    "cols": [
+     "Distance from shore (km)",
+     "Surface after calm (°C)",
+     "Surface after wind (°C)",
+     "Nitrate after wind (µmol/L)"
+    ],
+    "rows": [
+     [
+      "2",
+      "16.5",
+      "11.0",
+      "19"
+     ],
+     [
+      "20",
+      "16.8",
+      "12.6",
+      "12"
+     ],
+     [
+      "60",
+      "17.0",
+      "15.7",
+      "4"
+     ],
+     [
+      "150",
+      "17.2",
+      "17.0",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ocean-currents-el-nino-1",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is upwelling?",
+   "options": [
+    "Waves that break higher on the shore at spring tide",
+    "Cold deep water that rises to the surface",
+    "Warm surface water that sinks near the poles",
+    "Rain that raises the level of the sea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The deep water brings nutrients into the light, where algae can use them.",
+    "options": [
+     "That is about tides. No deep water is involved.",
+     "Right: it comes up where surface water is moved away.",
+     "Water sinks there, but that is the opposite movement.",
+     "Rain does not lift deep water."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-2",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many °C did the index fall from September to November 1997 to December 1998 to February 1999?",
+   "stimulus": "ocean-currents-el-nino-s1",
+   "why": {
+    "correct": "$2.2 - (-1.6) = 3.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.2,
+      -1.6
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.2,
+        1.6
+       ]
+      },
+      "why": "The last value is below zero. Subtracting −1.6 adds 1.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-3",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which phase was the Pacific in from December 1998 to February 1999?",
+   "stimulus": "ocean-currents-el-nino-s1",
+   "options": [
+    "El Niño, since the index had been high the year before",
+    "Neither phase, since the index was close to zero",
+    "La Niña, since the index was below −0.5 °C",
+    "El Niño, since 1.6 is larger than 0.5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sign tells you the phase, and the size tells you how strong it was.",
+    "options": [
+     "Each value describes its own three months.",
+     "−1.6 is well beyond −0.5.",
+     "Right: the central Pacific was unusually cool.",
+     "Look at the sign. It was 1.6 °C below normal."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-4",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was most likely true off the coast of Peru in late 1997?",
+   "stimulus": "ocean-currents-el-nino-s1",
+   "options": [
+    "Trade winds were strong and the water was cold",
+    "Rain on the coast was lower than in most years",
+    "Fishing boats landed more anchovies than usual",
+    "Few nutrients reached the surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Winds may still blow along the shore, but they now lift warm water from the thick upper layer.",
+    "options": [
+     "Those go with an index below zero.",
+     "Warm water nearby brings rain to this dry coast.",
+     "Anchovies need the food that cold, rising water supports.",
+     "Right: a thick layer of warm water lay on top, so the rising water was warm and poor."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-5",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the index subtract the average change of the tropics as a whole?",
+   "stimulus": "ocean-currents-el-nino-s1",
+   "options": [
+    "Because all tropical seas are slowly warming",
+    "Because the tropics are too large to be measured",
+    "Because it makes the numbers come out positive",
+    "Because El Niño takes place in each tropical sea"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What drives the winds is how warm the central Pacific is compared with its surroundings.",
+    "options": [
+     "Right: without that step, long-term warming would look like more and more El Niño.",
+     "They are measured. That is how the average is known.",
+     "The table has negative numbers.",
+     "Its center is the tropical Pacific."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-6",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the loss of 6.8 cm was 20% of an iguana's body length, how long was it before, in cm?",
+   "stimulus": "ocean-currents-el-nino-s2",
+   "why": {
+    "correct": "$\\frac{6.8}{0.20} = 34$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.8,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.8,
+        0.2
+       ]
+      },
+      "why": "That is 20% of the loss. The loss itself is 20% of the length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-7",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would El Niño starve an animal that lives on the shore?",
+   "stimulus": "ocean-currents-el-nino-s2",
+   "options": [
+    "Heavy rain washes the iguanas into the sea",
+    "Warm water holds few nutrients, so their algae fail",
+    "The sea level falls and leaves the algae dry for months",
+    "Cold water makes the iguanas too slow to feed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A change in winds thousands of kilometers wide reaches a single lizard through its food.",
+    "options": [
+     "They are good swimmers, and rain is not their main problem.",
+     "Right: the algae they digest well die back, and other kinds take their place.",
+     "In the eastern Pacific the sea level rises a little in El Niño.",
+     "The water is warmer than usual in El Niño."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-8",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the researchers conclude that bone had shrunk as well?",
+   "stimulus": "ocean-currents-el-nino-s2",
+   "options": [
+    "The iguanas lost weight in the same months",
+    "The iguanas that shrank lived longer",
+    "Soft tissue explains half of the largest loss",
+    "The iguanas grew longer again when food returned"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the size of an effect with what each explanation can supply.",
+    "options": [
+     "Weight can be lost as fat. It says nothing about bone.",
+     "That concerns survival. It does not show which tissue was lost.",
+     "Right: about 10% could come from soft tissue, but some lost 20%.",
+     "Growth shows that they recovered. It does not show what shrank."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-9",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many °C is the water 2 km from shore colder after the wind than after the calm?",
+   "stimulus": "ocean-currents-el-nino-s3",
+   "why": {
+    "correct": "$16.5 - 11.0 = 5.5$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16.5,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17,
+        11
+       ]
+      },
+      "why": "You compared two distances after the wind. Compare the two dates at 2 km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-10",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which way did the wind move the surface water?",
+   "stimulus": "ocean-currents-el-nino-s3",
+   "options": [
+    "Toward the shore, so that warm water piled up",
+    "South along the shore, straight ahead of the wind",
+    "East, to the left of the wind",
+    "West, to the right of the wind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is Ekman transport. Wind from the north, coast to the east: the water goes offshore.",
+    "options": [
+     "The water at the shore became colder.",
+     "The net movement of the top layer is at a right angle to the wind.",
+     "To the left is the rule for the Southern Hemisphere.",
+     "Right: away from the shore, and deep water rose to replace it."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-11",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where would you expect the most algae a week or two later, if light is good everywhere?",
+   "stimulus": "ocean-currents-el-nino-s3",
+   "options": [
+    "Near the shore",
+    "60 km from the shore",
+    "150 km from the shore",
+    "Equally at each distance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Upwelling coasts are among the richest fishing grounds on Earth for this reason.",
+    "options": [
+     "Right: nitrate is highest there, and algae need nutrients as well as light.",
+     "Nitrate is 4 there, much lower than close to land.",
+     "Nitrate is almost gone there.",
+     "Nutrients differ nearly twentyfold along the line."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-12",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would steady wind from the south do on this coast?",
+   "stimulus": "ocean-currents-el-nino-s3",
+   "options": [
+    "Bring up even colder water",
+    "Push surface water toward the shore",
+    "Have no effect on the water",
+    "Move the surface water offshore as before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work it out: face the way the wind blows, then turn right in the Northern Hemisphere.",
+    "options": [
+     "The water would move the other way.",
+     "Right: to the right of a wind from the south is east, toward the land. Surface water piles up and sinks.",
+     "Wind that lasts for days moves the top layer in either direction.",
+     "Reversing the wind reverses the movement."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-13",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A deep current creeps along at 1.0 cm each second. About how many years does it need for 12,000 km? One year is 3.15 × 10<sup>7</sup> seconds.",
+   "why": {
+    "correct": "12,000 km is $1.2 \\times 10^9$ cm, so it takes $1.2 \\times 10^9$ seconds. $\\frac{1.2 \\times 10^9}{3.15 \\times 10^7} = 38$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200000000.0,
+      31500000.0
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12000000.0,
+        31500000.0
+       ]
+      },
+      "why": "You used meters. At 1 cm each second, turn the distance into centimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-14",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cooling one cubic meter of sea water by 1 °C releases about 4,200 kJ. Warming one cubic meter of air by 1 °C takes about 1.2 kJ. How many cubic meters of air can that water warm by 1 °C?",
+   "why": {
+    "correct": "$\\frac{4{,}200}{1.2} = 3{,}500$ m³. A little cooling of the sea warms a great deal of air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4200,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "m³",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4200,
+        1.2
+       ]
+      },
+      "why": "You multiplied. Ask how many portions of 1.2 kJ fit into 4,200 kJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-15",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Melting ice pours fresh water onto a cold sea where surface water now sinks. What would this tend to do?",
+   "options": [
+    "Speed up the sinking, because fresh water is colder",
+    "Nothing, because salt has no part in the sinking",
+    "Slow the sinking, because fresher water is lighter",
+    "Reverse the trade winds over the Pacific Ocean"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both cold and salt make sea water dense. Remove one of them and the sinking weakens.",
+    "options": [
+     "Fresh water is less dense than salt water at sea temperatures, whatever its source.",
+     "Salt makes water denser, so it does play a part.",
+     "Right: less salt means less dense water, which stays at the top.",
+     "The trades are driven by heating in the tropics."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-16",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What usually goes with El Niño? Select all that apply.",
+   "options": [
+    "Weaker trade winds over the Pacific",
+    "Colder water off Ecuador and northern Peru",
+    "Drier weather in Indonesia",
+    "A larger pool of warm water near New Guinea"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Winds, water and rain change together.",
+    "options": [
+     "Right: warm water then spreads back toward the east.",
+     "Not right: the water there is unusually warm.",
+     "Right: the region of rising air shifts east, away from Indonesia.",
+     "Not right: the warm pool spreads east and thins in the west."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-currents-el-nino-17",
+   "unit": "climate-soils",
+   "topic": "ocean-currents-el-nino",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the North Atlantic.",
+   "why": {
+    "correct": "In both hemispheres, the western side of an ocean gets warm currents and the eastern side cool ones."
+   },
+   "specific": {
+    "frame": "In the North Atlantic the surface currents form a ring that turns ___. The current along the coast of North America carries ___ water, and the one along northwest Africa carries ___ water.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "clockwise",
+       "counterclockwise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the direction in the southern oceans."
+      }
+     },
+     "b": {
+      "label": "Off North America",
+      "options": [
+       "warm",
+       "cold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It comes from the tropics: this is the Gulf Stream."
+      }
+     },
+     "c": {
+      "label": "Off northwest Africa",
+      "options": [
+       "cool",
+       "hot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It comes from higher latitudes, and there is upwelling as well."
+      }
+     }
+    },
+    "model": "The ring turns clockwise. The current off North America, the Gulf Stream, carries warm water, and the one off northwest Africa carries cool water."
+   }
+  }
+ ]
+}
