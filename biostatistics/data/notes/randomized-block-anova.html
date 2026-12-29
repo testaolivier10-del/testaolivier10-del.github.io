@@ -1,0 +1,71 @@
+<p>A marine biologist wants to know whether the color of light changes how fast coral grows. She has five colonies. She breaks three pieces from each, and lots decide which piece grows under red, white or blue light (invented data, growth in mm):</p>
+<table class="compare">
+<thead><tr><th>Colony</th><th>Red</th><th>White</th><th>Blue</th><th>Colony mean</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>8</td><td>11</td><td>11</td><td>10</td></tr>
+<tr><th>2</th><td>12</td><td>13</td><td>17</td><td>14</td></tr>
+<tr><th>3</th><td>15</td><td>18</td><td>18</td><td>17</td></tr>
+<tr><th>4</th><td>20</td><td>21</td><td>25</td><td>22</td></tr>
+<tr><th>5</th><td>10</td><td>12</td><td>14</td><td>12</td></tr>
+<tr><th>Mean</th><td>13</td><td>15</td><td>17</td><td>15</td></tr>
+</tbody>
+</table>
+<p>Look down a column and you see chaos: under red light alone, growth runs from 8 to 20 mm. Look along a row and you see order: every colony grew more under blue than under red.</p>
+
+<h2>What goes wrong without blocks</h2>
+<p>A one-way ANOVA treats the 15 pieces as three separate groups. All the differences between colonies then count as unexplained scatter. The mean square within groups is 22.7, F is 0.88, and p is 0.44. The effect of light is there, but it is buried.</p>
+<p>That analysis is also wrong for this design. Three pieces of one colony are not independent. The colony is a <b>block</b>, as in the topic on blocking, and the analysis should follow the design.</p>
+<figure id="fig-coral" data-fig="randomized-block-coral"><figcaption>The same 15 numbers. Lines join the pieces of one colony.</figcaption></figure>
+
+<h2>Three parts in place of two</h2>
+<p>A <b>randomized block ANOVA</b> splits the total variation into three parts:</p>
+<p>$$SS_{total} = SS_{treatments} + SS_{blocks} + SS_{error}$$</p>
+<p>The <b>sum of squares for blocks</b> comes from the block means, just as the one for treatments comes from the treatment means. What is left is the error. With <i>k</i> treatments and <i>b</i> blocks:</p>
+<table class="compare">
+<thead><tr><th>Source</th><th>Sum of squares</th><th>df</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Treatments</th><td>$b \sum (\text{treatment mean} - \text{grand mean})^2$</td><td>$k - 1$</td><td>MS treatments ÷ MS error</td></tr>
+<tr><th>Blocks</th><td>$k \sum (\text{block mean} - \text{grand mean})^2$</td><td>$b - 1$</td><td>often not reported</td></tr>
+<tr><th>Error</th><td>total − treatments − blocks</td><td>$(k - 1)(b - 1)$</td><td></td></tr>
+<tr><th>Total</th><td>distances from the grand mean</td><td>$kb - 1$</td><td></td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: the coral.</b> Test at α = 0.05 whether mean growth depends on the color of light.</p>
+<p><b>1. Hypotheses.</b> $H_0$: mean growth is the same under the three colors. $H_A$: at least one color differs.</p>
+<p><b>2. Treatments.</b> $5[(13 - 15)^2 + (15 - 15)^2 + (17 - 15)^2] = 40$, with 2 df.</p>
+<p><b>3. Blocks.</b> $3[(10 - 15)^2 + (14 - 15)^2 + (17 - 15)^2 + (22 - 15)^2 + (12 - 15)^2] = 3 \times 88 = 264$, with 4 df.</p>
+<p><b>4. Error.</b> The total is 312. So the error is $312 - 40 - 264 = 8$, with $2 \times 4 = 8$ df.</p>
+<p><b>5. Mean squares.</b> Light: $\frac{40}{2} = 20$. Error: $\frac{8}{8} = 1$.</p>
+<p><b>6. F.</b> $\frac{20}{1} = 20$ with 2 and 8 df, and p = 0.0008. Reject.</p>
+<p><b>7. Conclude.</b> Mean growth depends on the color of light. Chance decided which piece got which light, so the light is a fair explanation. The study is about pieces from five colonies. Whether other species react in the same way is another question.</p>
+</div>
+<figure id="fig-split" data-fig="randomized-block-split"><figcaption>The part for light is 40 in both analyses. Blocking moves 264 units out of the scatter.</figcaption></figure>
+
+<h2>Which colors differ?</h2>
+<p>The Tukey method works as before. Use the error mean square, its degrees of freedom and the number of blocks as <i>n</i>.</p>
+<div class="worked">
+<p><b>Worked problem: pairs of colors.</b> For 3 treatments and 8 df, <i>q</i> = 4.04.</p>
+<p><b>1. Cutoff.</b> $HSD = 4.04 \sqrt{\frac{1}{5}} = 1.81$ mm.</p>
+<p><b>2. Gaps.</b> White − red = 2, blue − white = 2, blue − red = 4. All three are larger than 1.81.</p>
+<p><b>3. Conclude.</b> Growth is higher under white than under red light, and higher still under blue. Without the blocks, not one of these gaps would stand out.</p>
+</div>
+
+<h2>What the method assumes</h2>
+<ul>
+<li><b>Random assignment inside each block.</b> If red always hangs at the same end of the tank, light and place are confounded.</li>
+<li><b>Each block has every treatment once.</b> This is a <b>complete block</b>. If some are missing, you need software for incomplete blocks.</li>
+<li><b>About the same treatment gaps in every block.</b> With one unit per treatment in a block, a treatment that works in some colonies and not in others just makes the error larger. To study that, use two or more units per combination, as in the next topic.</li>
+<li><b>Similar spreads and no strong outliers</b> in what is left after treatments and blocks are taken out.</li>
+</ul>
+<p>With two treatments, each block is a pair, and the method is the paired t-test: $F = t^2$.</p>
+<p>What if the blocks turn out to be all alike? Then you lose a little. The blocks use up $b - 1$ degrees of freedom that the error could have had. This is a small price next to what you gain when they differ. Keep the blocks in the analysis even if their own p-value is large, because the units were randomized within them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Running a one-way ANOVA on blocked data.</b> The block differences swamp the error.</li>
+<li><b>Mixing up the multipliers.</b> Treatment means are multiplied by the number of blocks, and block means by the number of treatments.</li>
+<li><b>Using the wrong degrees of freedom for the error.</b> It is $(k - 1)(b - 1)$.</li>
+<li><b>Making a big story out of the F for blocks.</b> You expected blocks to differ. That is why you used them.</li>
+<li><b>Dropping the blocks after seeing the p-value.</b> The design decides.</li>
+</ul>

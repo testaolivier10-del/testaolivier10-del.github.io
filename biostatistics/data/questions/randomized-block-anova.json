@@ -1,0 +1,847 @@
+{
+ "stimuli": {
+  "randomized-block-anova-s1": {
+   "kind": "quantitative",
+   "title": "Kelp on three kinds of rope",
+   "text": "Four sea farms each hang out one smooth, one rough and one braided rope. Lots decide where each rope goes within a farm. The response is kilograms of kelp per meter after a season. The farms differ in how cold and rich their water is. The total sum of squares is 184.7, and the sum of squares for farms is 138.0.",
+   "invented": true,
+   "table": {
+    "caption": "Kelp harvest (invented data for practice)",
+    "cols": [
+     "Farm",
+     "Smooth",
+     "Rough",
+     "Braided"
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "9",
+      "9"
+     ],
+     [
+      "2",
+      "11",
+      "12",
+      "16"
+     ],
+     [
+      "3",
+      "15",
+      "19",
+      "17"
+     ],
+     [
+      "4",
+      "12",
+      "16",
+      "18"
+     ],
+     [
+      "Mean",
+      "11",
+      "14",
+      "15"
+     ]
+    ]
+   }
+  },
+  "randomized-block-anova-s2": {
+   "kind": "quantitative",
+   "title": "Six litters, three diets",
+   "text": "From each of six litters, three baby rats are taken. Lots decide which of them gets which of three diets. The response is weight gain. The ANOVA table has lost some numbers.",
+   "invented": true,
+   "table": {
+    "caption": "Randomized block ANOVA (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom",
+     "Mean square",
+     "F"
+    ],
+    "rows": [
+     [
+      "Diets",
+      "48",
+      "2",
+      "24",
+      "?"
+     ],
+     [
+      "Litters",
+      "150",
+      "5",
+      "30",
+      ""
+     ],
+     [
+      "Error",
+      "?",
+      "10",
+      "3.0",
+      ""
+     ],
+     [
+      "Total",
+      "?",
+      "17",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  "randomized-block-anova-s3": {
+   "kind": "quantitative",
+   "title": "Blocks that did not matter",
+   "text": "A lab tests four detergents on five days. Each day, every detergent is used once, in random order. The response is how many bacteria are left on a dish.",
+   "invented": true,
+   "table": {
+    "caption": "Randomized block ANOVA (invented data for practice)",
+    "cols": [
+     "Source",
+     "Degrees of freedom",
+     "F",
+     "p"
+    ],
+    "rows": [
+     [
+      "Detergents",
+      "3",
+      "3.42",
+      "0.053"
+     ],
+     [
+      "Days",
+      "4",
+      "0.90",
+      "0.49"
+     ],
+     [
+      "Error",
+      "?",
+      "",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-randomized-block-anova-1",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the block mean of farm 2?",
+   "stimulus": "randomized-block-anova-s1",
+   "why": {
+    "correct": "$\\frac{11 + 12 + 16}{3} = 13$ kg per meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       11,
+       12,
+       16
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         6,
+         11,
+         15,
+         12
+        ]
+       ]
+      },
+      "why": "That is a column mean, the mean for smooth rope. A block is a row here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-2",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The grand mean is 13.33. Write the setup for the sum of squares for <i>ropes</i>. Then give its value.",
+   "stimulus": "randomized-block-anova-s1",
+   "why": {
+    "correct": "Each rope mean stands for 4 farms: $4(5.43 + 0.45 + 2.79) = 34.7$."
+   },
+   "setup": {
+    "answer": "4 * ((11 - 13.33)^2 + (14 - 13.33)^2 + (15 - 13.33)^2)",
+    "mistakes": [
+     {
+      "expr": "3 * ((11 - 13.33)^2 + (14 - 13.33)^2 + (15 - 13.33)^2)",
+      "why": "Each rope mean is the mean of 4 values, one from each farm. Multiply by 4."
+     },
+     {
+      "expr": "(11 - 13.33)^2 + (14 - 13.33)^2 + (15 - 13.33)^2",
+      "why": "Multiply by the number of farms, since each rope was used in all of them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "blocks",
+      "args": [
+       [
+        [
+         6,
+         9,
+         9
+        ],
+        [
+         11,
+         12,
+         16
+        ],
+        [
+         15,
+         19,
+         17
+        ],
+        [
+         12,
+         16,
+         18
+        ]
+       ]
+      ],
+      "pick": "sstr"
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-3",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sum of squares for ropes is 34.7. What is the error sum of squares?",
+   "stimulus": "randomized-block-anova-s1",
+   "why": {
+    "correct": "Take ropes and farms out of the total: $184.7 - 138.0 - 34.7 = 12.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "blocks",
+     "args": [
+      [
+       [
+        6,
+        9,
+        9
+       ],
+       [
+        11,
+        12,
+        16
+       ],
+       [
+        15,
+        19,
+        17
+       ],
+       [
+        12,
+        16,
+        18
+       ]
+      ]
+     ],
+     "pick": "sse"
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        184.667,
+        34.667
+       ]
+      },
+      "why": "That leaves the farms inside the error, which is what blocking is meant to prevent."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        184.667,
+        138
+       ]
+      },
+      "why": "Take out the ropes as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-4",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is F for the ropes?",
+   "stimulus": "randomized-block-anova-s1",
+   "why": {
+    "correct": "Mean square for ropes: $\\frac{34.7}{2} = 17.3$. Error: $\\frac{12.0}{(4 - 1)(3 - 1)} = 2.0$. So $F = \\frac{17.3}{2.0} = 8.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "blocks",
+     "args": [
+      [
+       [
+        6,
+        9,
+        9
+       ],
+       [
+        11,
+        12,
+        16
+       ],
+       [
+        15,
+        19,
+        17
+       ],
+       [
+        12,
+        16,
+        18
+       ]
+      ]
+     ],
+     "pick": "f"
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          34.667,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          12,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "The error has (blocks − 1)(treatments − 1) = 6 degrees of freedom, not 9."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          34.667,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          150,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "That is the F you get if you ignore the farms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-5",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The critical value for 2 and 6 degrees of freedom is 5.14 at α = 0.05. What is the conclusion?",
+   "stimulus": "randomized-block-anova-s1",
+   "options": [
+    "Mean harvest is the same on the three ropes, so any rope will do",
+    "Mean harvest is not the same on the three kinds of rope",
+    "Mean harvest differs between farms because of their ropes",
+    "Braided rope gives a larger harvest than rough rope does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test for ropes compares the ropes inside each farm. Pairs of ropes come next.",
+    "options": [
+     "F is beyond the critical value, so equal means do not fit the data well.",
+     "Right: 8.67 is above 5.14, and p = 0.017.",
+     "Each farm used all three ropes, so ropes cannot explain the farm differences.",
+     "F does not say which ropes differ. That gap is just 1 kg."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-6",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is F for the diets?",
+   "stimulus": "randomized-block-anova-s2",
+   "why": {
+    "correct": "$F = \\frac{24}{3.0} = 8.0$, with 2 and 10 degrees of freedom (p = 0.008)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        30
+       ]
+      },
+      "why": "Divide by the error mean square, not by the one for litters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        3
+       ]
+      },
+      "why": "That is the F for litters. The question is about diets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-7",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total sum of squares?",
+   "stimulus": "randomized-block-anova-s2",
+   "why": {
+    "correct": "Error: $10 \\times 3.0 = 30$. Total: $48 + 150 + 30 = 228$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      48,
+      {
+       "fn": "add",
+       "args": [
+        150,
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 198,
+      "why": "Add the error too: 10 degrees of freedom times 3.0."
+     },
+     {
+      "value": 201,
+      "why": "Turn the error mean square into a sum of squares before you add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-8",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that someone ignores the litters and runs a one-way ANOVA on the same 18 values. What F would come out?",
+   "stimulus": "randomized-block-anova-s2",
+   "why": {
+    "correct": "The litters fall back into the scatter: $\\frac{150 + 30}{5 + 10} = 12$. So $F = \\frac{24}{12} = 2.0$, and p = 0.17. The effect of diet is lost in the differences between litters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        180,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is F with the litters taken out. Without them the bottom is much larger."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        {
+         "fn": "div",
+         "args": [
+          150,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "Combine the sums of squares for litters and error, and also their degrees of freedom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-9",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did taking out the litters help so much here?",
+   "stimulus": "randomized-block-anova-s2",
+   "options": [
+    "Because litters were assigned to the diets at random",
+    "Because the diets differ more than the litters do",
+    "Because 18 rats count for more when they are in blocks",
+    "Because rats from the same litter gain similar weights"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blocks help when units in one block are alike and blocks differ.",
+    "options": [
+     "The diets were assigned within litters. A litter is not assigned to anything.",
+     "The litters differ more: their mean square is 30.",
+     "The number of rats is the same.",
+     "Right: the litters differ a lot, and that part leaves the error."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-10",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does the error have?",
+   "stimulus": "randomized-block-anova-s3",
+   "why": {
+    "correct": "$(4 - 1)(5 - 1) = 12$. The total is 19, and $19 - 3 - 4 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the value with no blocks: 20 − 4. The days take 4 more."
+     },
+     {
+      "value": 20,
+      "why": "That is the number of dishes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-11",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the blocks cost in this study?",
+   "stimulus": "randomized-block-anova-s3",
+   "options": [
+    "Four degrees of freedom of the error, for little in return",
+    "Four dishes, which could have been used for the detergents",
+    "The random order, which is not possible with blocks",
+    "Nothing, since blocks do no harm to a study of any kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If blocks are all alike, you pay a small price. If they differ, you gain a lot.",
+    "options": [
+     "Right: the error has 12 in place of 16, so the critical value is a bit higher.",
+     "All 20 dishes were used for detergents.",
+     "The order was random within each day.",
+     "They cost degrees of freedom, which matters a little when blocks do not differ."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-12",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab member suggests leaving the days out, since p for days is 0.49, to see if the detergents become significant. What is the best answer?",
+   "stimulus": "randomized-block-anova-s3",
+   "options": [
+    "Good idea, because a factor with a large p-value has no effect",
+    "Good idea, because the detergents then have a fair chance to pass",
+    "Keep the days, because the analysis should follow the design",
+    "Keep the days, because blocks have to be significant to be used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Decide on blocks when you plan, not when you see the p-value.",
+    "options": [
+     "A large p-value does not prove that days have no effect.",
+     "Changing the analysis until p drops below 0.05 adds false alarms.",
+     "Right: the dishes were randomized within days, and the plan was made before the results.",
+     "The p-value for blocks is not the reason for keeping them."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-13",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You test four fertilizers on 24 potted ferns in a greenhouse. The pots by the window get more light. How should you use the window?",
+   "options": [
+    "Give each fertilizer its own distance from the window",
+    "Make rows of four pots, one pot for each fertilizer in a row",
+    "Put the smallest ferns by the window so that they catch up",
+    "Place the pots by lot in the whole room and ignore the light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Six rows of four pots make six blocks. Lots decide the places within each row.",
+    "options": [
+     "Then fertilizer and light are confounded.",
+     "Right: each row is a block with much the same light, and each fertilizer appears in every row.",
+     "That adds another difference between the pots.",
+     "This is fair, but the light then adds to the error."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-14",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A block design has just two treatments, and a paired t-test gives <i>t</i> = 3.1. What F would the randomized block ANOVA give for the treatments?",
+   "why": {
+    "correct": "With two treatments, a block is a pair. $F = t^2 = 3.1^2 = 9.61$, with the same p-value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      3.1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.1,
+      "why": "Square it: F is the square of <i>t</i> when there are two treatments."
+     },
+     {
+      "value": 6.2,
+      "why": "Square <i>t</i>. Doubling is not the same."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-15",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these could serve as blocks in a study of three eye drops? Select all that apply.",
+   "options": [
+    "The clinic where a patient is treated",
+    "The eye drop that a patient receives",
+    "The age group of a patient, known at the start",
+    "How well a patient sees at the end of the study"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A block is known before the start, matters for the response and is not of interest itself.",
+    "options": [
+     "Right: patients in one clinic may be alike, and each clinic can use all three drops.",
+     "That is the treatment, the thing you want to learn about.",
+     "Right: age may matter, it is known beforehand, and each age group can get all three.",
+     "That is the response. Blocks must be known before the treatments are given."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-16",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the error in a randomized block ANOVA show?",
+   "options": [
+    "How far the block means lie from the grand mean",
+    "How far the treatment means lie from each other",
+    "How much the treatment gaps vary from block to block",
+    "How many slips were made in measuring the units"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If each block showed exactly the same gaps between treatments, the error would be 0.",
+    "options": [
+     "That is the sum of squares for blocks.",
+     "That is the part for treatments.",
+     "Right: it is what neither blocks nor treatments explain.",
+     "\"Error\" is unexplained variation, not mistakes."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomized-block-anova-17",
+   "unit": "anova-several-factors",
+   "topic": "randomized-block-anova",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A block design compares three bandages on 12 patients, one after another in random order. F for bandages is 6.1 (p = 0.008), and F for patients is 14.2 (p &lt; 0.001). Complete the report.",
+   "why": {
+    "correct": "The treatments answer the question. The blocks just had to be taken out of the way."
+   },
+   "specific": {
+    "frame": "{a}. The large F for patients {b}.",
+    "slots": {
+     "a": {
+      "label": "The main result",
+      "options": [
+       "Mean healing differs among the bandages",
+       "Mean healing is the same for all bandages",
+       "The third bandage heals best"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p = 0.008 speaks against equal means.",
+       "2": "The F-test does not say which bandage is best."
+      }
+     },
+     "b": {
+      "label": "What the patients show",
+      "options": [
+       "shows that blocking was worth it",
+       "shows that the bandages failed",
+       "means that the test is not valid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Differences between patients say nothing against the bandages.",
+       "2": "Large differences between blocks are the reason to use blocks."
+      }
+     }
+    },
+    "model": "Mean healing differs among the bandages. The large F for patients shows that blocking was worth it."
+   }
+  }
+ ]
+}

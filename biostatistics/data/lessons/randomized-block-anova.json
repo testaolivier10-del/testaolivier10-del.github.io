@@ -1,0 +1,71 @@
+{
+ "topic": "randomized-block-anova",
+ "hook": "A biologist cuts each of five coral colonies into three pieces and grows them under red, white and blue light. A one-way ANOVA sees nothing: p = 0.44. The right ANOVA, on the same 15 numbers, gives p = 0.0008.",
+ "prereq": [
+  {
+   "q": "What is a block?",
+   "options": [
+    "A group of units that are alike in something that matters",
+    "A group of units that get the same treatment",
+    "A group of units that is left untreated"
+   ],
+   "correct": 0,
+   "why": "Each block gets all the treatments, in random places.",
+   "review": "blocking-factorial-designs"
+  },
+  {
+   "q": "What is on the bottom of the F ratio in a one-way ANOVA?",
+   "options": [
+    "The mean square within groups",
+    "The mean square between groups",
+    "The total sum of squares"
+   ],
+   "correct": 0,
+   "why": "It is the unexplained scatter.",
+   "review": "anova-table-f"
+  }
+ ],
+ "figure": {
+  "figure": "randomized-block-coral",
+  "caption": "On the right, each line is one colony. The lines are far apart, and nearly all of them climb."
+ },
+ "chain": [
+  {
+   "cause": "Colonies differ a lot in how fast they grow",
+   "effect": "the values under each light are widely scattered"
+  },
+  {
+   "cause": "Each colony gets all three lights",
+   "effect": "the colony differences can be measured and taken out"
+  },
+  {
+   "cause": "The error now holds just what is left",
+   "effect": "it is much smaller, while the treatment part stays the same"
+  },
+  {
+   "cause": "F divides by the smaller error",
+   "effect": "a real effect becomes visible"
+  }
+ ],
+ "ideas": [
+  "$SS_{total} = SS_{treatments} + SS_{blocks} + SS_{error}$.",
+  "With <i>k</i> treatments and <i>b</i> blocks, the error has $(k - 1)(b - 1)$ degrees of freedom.",
+  "$F = \\frac{MS_{treatments}}{MS_{error}}$.",
+  "Two treatments: the same as the paired t-test, with $F = t^2$."
+ ],
+ "misconception": {
+  "wrong": "Blocks are another treatment, so the F for blocks answers the research question.",
+  "right": "Blocks are there to be taken out of the way. The question is about the <b>treatments</b>."
+ },
+ "check": [
+  "bst-randomized-block-anova-1",
+  "bst-randomized-block-anova-2",
+  "bst-randomized-block-anova-3",
+  "bst-randomized-block-anova-4",
+  "bst-randomized-block-anova-8",
+  "bst-randomized-block-anova-9",
+  "bst-randomized-block-anova-13",
+  "bst-randomized-block-anova-14"
+ ],
+ "summary": "When each block gets every treatment, the differences between blocks can be taken out of the error. The treatments are then judged against a much smaller error. Plan the blocks before the start, assign the treatments at random inside each block, and keep the blocks in the analysis."
+}
