@@ -3327,6 +3327,121 @@
    ]
   },
   {
+   "id": "heavy-chain",
+   "term": "heavy chain",
+   "aliases": [
+    "heavy chains"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "light-chain",
+   "term": "light chain",
+   "aliases": [
+    "light chains",
+    "kappa light chain",
+    "lambda light chain"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "variable-region",
+   "term": "variable region",
+   "aliases": [
+    "variable domain",
+    "V region"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "heavy-chain",
+    "light-chain"
+   ]
+  },
+  {
+   "id": "constant-region",
+   "term": "constant region",
+   "aliases": [
+    "constant domain"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "heavy-chain",
+    "light-chain"
+   ]
+  },
+  {
+   "id": "complementarity-determining-region",
+   "term": "complementarity-determining region",
+   "aliases": [
+    "CDR",
+    "CDRs",
+    "hypervariable region",
+    "hypervariable loop"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "variable-region",
+    "epitope"
+   ]
+  },
+  {
+   "id": "fab-fragment",
+   "term": "Fab",
+   "aliases": [
+    "Fab fragment",
+    "antigen-binding fragment"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "heavy-chain",
+    "light-chain",
+    "variable-region"
+   ]
+  },
+  {
+   "id": "fc-region",
+   "term": "Fc region",
+   "aliases": [
+    "Fc",
+    "Fc fragment"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "heavy-chain",
+    "constant-region"
+   ]
+  },
+  {
+   "id": "hinge-region",
+   "term": "hinge region",
+   "aliases": [
+    "hinge"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "fab-fragment",
+    "fc-region"
+   ]
+  },
+  {
+   "id": "igg",
+   "term": "IgG",
+   "aliases": [
+    "immunoglobulin G"
+   ],
+   "taughtIn": "antibody-structure",
+   "dependsOn": [
+    "heavy-chain",
+    "light-chain"
+   ]
+  },
+  {
    "id": "antiserum",
    "term": "antiserum",
    "aliases": [
@@ -3393,6 +3508,91 @@
    "taughtIn": "monoclonal-polyclonal-antibodies",
    "dependsOn": [
     "monoclonal-antibody"
+   ]
+  },
+  {
+   "id": "agglutination",
+   "term": "agglutination",
+   "aliases": [
+    "agglutinate",
+    "agglutinates",
+    "agglutinated"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": []
+  },
+  {
+   "id": "hemagglutination",
+   "term": "hemagglutination",
+   "aliases": [
+    "hemagglutination inhibition"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "agglutination"
+   ]
+  },
+  {
+   "id": "precipitation-reaction",
+   "term": "precipitation reaction",
+   "aliases": [
+    "precipitin"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": []
+  },
+  {
+   "id": "zone-of-equivalence",
+   "term": "zone of equivalence",
+   "aliases": [
+    "equivalence zone"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "precipitation-reaction"
+   ]
+  },
+  {
+   "id": "antibody-titer",
+   "term": "titer",
+   "aliases": [
+    "titers",
+    "titre"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "agglutination"
+   ]
+  },
+  {
+   "id": "prozone-effect",
+   "term": "prozone",
+   "aliases": [],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "antibody-titer"
+   ]
+  },
+  {
+   "id": "coombs-test",
+   "term": "Coombs test",
+   "aliases": [
+    "antiglobulin test"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "agglutination"
+   ]
+  },
+  {
+   "id": "immunodiffusion",
+   "term": "immunodiffusion",
+   "aliases": [
+    "Ouchterlony"
+   ],
+   "taughtIn": "agglutination-precipitation",
+   "dependsOn": [
+    "precipitation-reaction"
    ]
   },
   {

@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "agglutination-precipitation-s1": {
+   "kind": "quantitative",
+   "title": "Four people, five drops",
+   "text": "A drop of blood cells from each person is mixed with antibodies against A, B or RhD. In a second test, the person's serum is mixed with known type A or type B cells. A plus means clumping.",
+   "invented": true,
+   "table": {
+    "caption": "Blood typing (invented data for practice)",
+    "cols": [
+     "Person",
+     "Cells + anti-A",
+     "Cells + anti-B",
+     "Cells + anti-D",
+     "Serum + A cells",
+     "Serum + B cells"
+    ],
+    "rows": [
+     [
+      "1",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "2",
+      "−",
+      "−",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "3",
+      "+",
+      "+",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "4",
+      "−",
+      "+",
+      "+",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "agglutination-precipitation-s2": {
+   "kind": "quantitative",
+   "title": "Was it influenza?",
+   "text": "Influenza virus clumps red blood cells. Antibodies that cover the virus prevent this, and the cells then slide into a small button at the bottom of the well. Serum is taken from Lena on day 2 of her illness and again on day 23. \"Button\" means that the virus was blocked.",
+   "invented": true,
+   "table": {
+    "caption": "Hemagglutination inhibition (invented data for practice)",
+    "cols": [
+     "Dilution of the serum",
+     "Day 2",
+     "Day 23"
+    ],
+    "rows": [
+     [
+      "1:10",
+      "button",
+      "button"
+     ],
+     [
+      "1:20",
+      "button",
+      "button"
+     ],
+     [
+      "1:40",
+      "clumped",
+      "button"
+     ],
+     [
+      "1:80",
+      "clumped",
+      "button"
+     ],
+     [
+      "1:160",
+      "clumped",
+      "button"
+     ],
+     [
+      "1:320",
+      "clumped",
+      "clumped"
+     ]
+    ]
+   }
+  },
+  "agglutination-precipitation-s3": {
+   "kind": "quantitative",
+   "title": "More antigen, more solid?",
+   "text": "Each tube holds the same amount of rabbit antibody against a protein. Growing amounts of the protein are added. The solid that forms is weighed, and the clear liquid is tested for free antibody and free protein.",
+   "invented": true,
+   "table": {
+    "caption": "A precipitation reaction (invented data for practice)",
+    "cols": [
+     "Protein added (µg)",
+     "Solid (µg)",
+     "Free in the liquid"
+    ],
+    "rows": [
+     [
+      "10",
+      "110",
+      "antibody"
+     ],
+     [
+      "40",
+      "380",
+      "antibody"
+     ],
+     [
+      "80",
+      "640",
+      "neither"
+     ],
+     [
+      "160",
+      "350",
+      "protein"
+     ],
+     [
+      "320",
+      "40",
+      "protein"
+     ]
+    ]
+   }
+  },
+  "agglutination-precipitation-s4": {
+   "kind": "quantitative",
+   "title": "The empty first wells",
+   "text": "A patient's serum is mixed with bacteria of a known kind in a row of tubes.",
+   "invented": true,
+   "table": {
+    "caption": "Clumping of bacteria (invented data for practice)",
+    "cols": [
+     "Dilution",
+     "Clumping"
+    ],
+    "rows": [
+     [
+      "1:2",
+      "no"
+     ],
+     [
+      "1:4",
+      "no"
+     ],
+     [
+      "1:8",
+      "weak"
+     ],
+     [
+      "1:16",
+      "yes"
+     ],
+     [
+      "1:32 to 1:512",
+      "yes"
+     ],
+     [
+      "1:1024",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-agglutination-precipitation-1",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can one antibody molecule help to clump two cells?",
+   "options": [
+    "It binds one cell with its arms and one with its stem",
+    "It has at least two arms with the same binding site",
+    "It carries an electric charge that pulls the cells together",
+    "It melts the membranes of the cells so that they fuse"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bridges need two ends. IgM, with ten arms, is far better at this than IgG.",
+    "options": [
+     "The stem does not bind an epitope of the second cell.",
+     "Right: one arm holds one cell and the other arm the next.",
+     "Clumping depends on arms that bind an epitope, not on a general charge.",
+     "Clumped cells stay whole. They are tied together, not fused."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-2",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the blood type of person 2?",
+   "stimulus": "agglutination-precipitation-s1",
+   "options": [
+    "AB positive",
+    "AB negative",
+    "O positive",
+    "O negative"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cell test shows antigens. The serum test shows antibodies. They should mirror each other.",
+    "options": [
+     "These cells clump with none of the three.",
+     "These cells clump with neither anti-A nor anti-B.",
+     "Then the cells would clump with anti-D.",
+     "Right: the cells carry none of the three antigens, and the serum clumps both test cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-3",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you expect for the serum of person 4?",
+   "stimulus": "agglutination-precipitation-s1",
+   "options": [
+    "Clumping with B cells alone, as in type A",
+    "Clumping with A cells alone",
+    "Clumping with A cells and with B cells",
+    "No clumping with either"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People usually make antibodies against whichever of these sugars they lack, without ever having received blood.",
+    "options": [
+     "These antibodies would attack the person's own cells.",
+     "Right: person 4 has B on the cells and therefore makes antibodies against A.",
+     "That is the pattern of type O.",
+     "That is the pattern of type AB."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-4",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newborn's cells clump with anti-A, but the serum clumps neither A nor B cells. What is the best explanation?",
+   "stimulus": "agglutination-precipitation-s1",
+   "options": [
+    "The baby is type O, and the clumping is a mistake",
+    "The baby is type A and has not made anti-B yet",
+    "The baby is type AB, and anti-B did not work in the test",
+    "The baby has lost its antibodies through a disease"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a baby, trust the cells and not the serum.",
+    "options": [
+     "Type O cells do not clump with anti-A.",
+     "Right: these antibodies appear over the first months of life.",
+     "The B antigen is not there. The cell test is the reliable one in a newborn.",
+     "Lack of them is normal at this age."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-5",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Anti-D antibodies from a patient are IgG. They bind to RhD positive cells, but nothing clumps. What will make the cells clump?",
+   "stimulus": "agglutination-precipitation-s1",
+   "options": [
+    "A salt solution to wash the cells",
+    "An antibody against the B antigen",
+    "More of the same anti-D antibody",
+    "An antibody against human IgG"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "RhD sites are far apart, and the two arms of IgG do not reach well from cell to cell. A second antibody makes the bridge longer.",
+    "options": [
+     "Washing removes loose antibody but builds no bridges.",
+     "That would test for B and not for bound IgG.",
+     "More of it will coat the cells and still not bridge them well.",
+     "Right: it links the IgG on one cell to that on the next. This is a Coombs test."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-6",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the titer on day 23?",
+   "stimulus": "agglutination-precipitation-s2",
+   "why": {
+    "correct": "The last well with a button is 1:160, so the titer is 160."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      10,
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "That is the first well in which the serum fails. The titer is the last dilution that works."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-7",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the titer rise?",
+   "stimulus": "agglutination-precipitation-s2",
+   "why": {
+    "correct": "From 20 to 160: $\\frac{160}{20} = 8$ times, or three doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "foldRise",
+     "args": [
+      20,
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of doublings. Each doubles the titer, so 2 × 2 × 2."
+     },
+     {
+      "value": 140,
+      "why": "That is the difference. A rise in titer is given as a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-8",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this rise tell the doctor?",
+   "stimulus": "agglutination-precipitation-s2",
+   "options": [
+    "Lena has been immune to this virus since childhood",
+    "Lena met this virus or a close relative recently",
+    "Lena still has the virus in her blood",
+    "Lena is safe from influenza from now on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One step on the plate can be chance. Two steps, a factor of four, is taken as real.",
+    "options": [
+     "Then the first titer would be about as high as the second.",
+     "Right: a rise of four times or more is the usual sign of a recent response.",
+     "The test measures antibody. It does not look for the virus.",
+     "The antibodies fit this virus. Influenza viruses change from year to year."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-9",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you conclude if only the sample from day 23 had been taken?",
+   "stimulus": "agglutination-precipitation-s2",
+   "options": [
+    "She was not infected, since the virus was blocked",
+    "She was infected within the past three weeks",
+    "She is protected against each kind of influenza",
+    "She has antibodies, but you cannot tell since when"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A titer of 40 is often linked with about half the risk of influenza. It is a rule of thumb for groups, not a guarantee.",
+    "options": [
+     "Blocking in the well shows that antibodies are there.",
+     "You need the earlier value to know that the titer rose.",
+     "The test used one virus.",
+     "Right: 160 could date from last year's infection or a vaccine."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-10",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many µg of antibody are in the solid when 80 µg of protein is added?",
+   "stimulus": "agglutination-precipitation-s3",
+   "why": {
+    "correct": "Neither is left in the liquid, so all 80 µg of protein is in the solid: $640 - 80 = 560$ µg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      640,
+      80
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 640,
+      "why": "That is protein and antibody together. Take away the protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-11",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The protein weighs 40,000 g/mol and the antibody 150,000 g/mol. How many antibody molecules are there for each protein molecule in this solid?",
+   "stimulus": "agglutination-precipitation-s3",
+   "why": {
+    "correct": "Antibody: $\\frac{560}{150} = 3.73$ nmol. Protein: $\\frac{80}{40} = 2.0$ nmol. The ratio is 1.9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        560,
+        150
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        80,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        560,
+        80
+       ]
+      },
+      "why": "That is a ratio of weights. An antibody weighs more than the protein, so change to moles first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-12",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the amount of solid fall when 320 µg is added?",
+   "stimulus": "agglutination-precipitation-s3",
+   "options": [
+    "Each antibody arm finds its own protein molecule",
+    "The protein breaks the antibodies apart",
+    "The solid is too heavy to be weighed",
+    "The antibody has been used up in the first tubes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A net needs both threads and knots, in the right proportion.",
+    "options": [
+     "Right: with so much antigen there are few bridges, and small groups stay dissolved.",
+     "Nothing in the mixture cuts antibodies.",
+     "The tube simply holds less solid.",
+     "Each tube starts with the same amount of antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-13",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rabbit serum is replaced by one monoclonal antibody. The protein has a single copy of its epitope. How much solid do you expect at 80 µg?",
+   "stimulus": "agglutination-precipitation-s3",
+   "options": [
+    "More, since the antibody is pure",
+    "None, since no network can form",
+    "Just as much, since the amount is the same",
+    "Less, since monoclonal antibodies have one arm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A network needs antibodies with two arms and antigens with at least two or three places.",
+    "options": [
+     "Pure antibody binds a single epitope here, so there are no knots.",
+     "Right: each protein is held by one antibody and links to nothing further.",
+     "Amount is not enough. Each protein must be held at two or more places.",
+     "They have two arms, like any IgG. The protein has just one place to hold."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-14",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the titer of this serum?",
+   "stimulus": "agglutination-precipitation-s4",
+   "why": {
+    "correct": "The last dilution that clumps is 1:512, so the titer is 512."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      2,
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the first clear reaction. The titer is the last dilution that works."
+     },
+     {
+      "value": 1024,
+      "why": "At 1:1024 there is no clumping any more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-15",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there no clumping at 1:2?",
+   "stimulus": "agglutination-precipitation-s4",
+   "options": [
+    "Too many antibodies cover each cell",
+    "The antibodies in this tube are of the wrong kind",
+    "Too few antibodies are in the tube",
+    "The bacteria die at once and dissolve"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Diluting the serum makes room for bridges.",
+    "options": [
+     "Right: with one antibody per spot, hardly any arm is left to reach a second cell. This is the prozone.",
+     "It is the same serum as in the other tubes.",
+     "The 1:2 tube holds the most antibody of all.",
+     "Dissolved cells would not come back in the next tubes."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-16",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A laboratory tests such sera at 1:2 and at no other dilution. What will go wrong?",
+   "stimulus": "agglutination-precipitation-s4",
+   "options": [
+    "Each serum will be given a titer of 1024",
+    "Some sera without antibody will be called positive",
+    "Some of the strongest sera will seem negative",
+    "The weakest sera will be called the strongest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a negative result does not fit the patient, test a diluted sample.",
+    "options": [
+     "One dilution gives no titer at all.",
+     "The prozone hides clumping. It does not create it.",
+     "Right: the more antibody, the more likely the prozone.",
+     "Weak sera give weak clumping at 1:2, not the most."
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-17",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "IgA is measured with rings in a gel that contains antibody. For standards, the squared ring diameter (mm²) = 0.40 × concentration (mg/dL) + 9.0. A patient's ring is 11 mm wide. What is the IgA concentration, in mg/dL?",
+   "why": {
+    "correct": "$11^2 = 121$. Then $\\frac{121 - 9.0}{0.40} = 280$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linear",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        11,
+        2
+       ]
+      },
+      0.4,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "linear",
+       "args": [
+        11,
+        0.4,
+        9
+       ]
+      },
+      "why": "You used the diameter. The line is for the squared diameter, 121."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        121,
+        0.4
+       ]
+      },
+      "why": "Take away the 9.0 first. It is the ring's size with no antigen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-agglutination-precipitation-18",
+   "unit": "antibody-methods",
+   "topic": "agglutination-precipitation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Antiserum sits in the center well of a gel. Two neighboring wells hold antigens P and Q. The two lines that form cross each other like an X. What does this show? Select all that apply.",
+   "options": [
+    "P and Q are too large to move through the gel",
+    "The serum has antibodies against one of the two",
+    "P and Q share no epitope that this serum sees",
+    "P and Q are the same antigen"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A smooth curve means the same epitopes, an X means none in common, and a spur means some.",
+    "options": [
+     "Both formed lines, so both moved.",
+     "Then there would be one line.",
+     "Right: each line forms without regard to the other antigen.",
+     "Then the two lines would join in a smooth curve."
+    ]
+   }
+  }
+ ]
+}
