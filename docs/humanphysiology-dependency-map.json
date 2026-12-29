@@ -2672,6 +2672,96 @@
    "dependsOn": []
   },
   {
+   "id": "ligand",
+   "term": "ligand",
+   "aliases": [
+    "ligands",
+    "binding site",
+    "binding sites"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": []
+  },
+  {
+   "id": "affinity",
+   "term": "affinity",
+   "aliases": [
+    "affinities"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "dissociation-constant",
+   "term": "dissociation constant",
+   "aliases": [
+    "Kd"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "affinity"
+   ]
+  },
+  {
+   "id": "saturation",
+   "term": "saturation",
+   "aliases": [
+    "saturated"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "competitive-binding",
+   "term": "competitive binding",
+   "aliases": [
+    "competitor",
+    "competitors"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "allosteric-modulation",
+   "term": "allosteric modulation",
+   "aliases": [
+    "allosteric"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "maximal-rate",
+   "term": "maximal rate",
+   "aliases": [
+    "Vmax"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "saturation"
+   ]
+  },
+  {
+   "id": "michaelis-constant",
+   "term": "Michaelis constant",
+   "aliases": [
+    "Km"
+   ],
+   "taughtIn": "protein-binding-enzymes",
+   "dependsOn": [
+    "maximal-rate",
+    "affinity"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [

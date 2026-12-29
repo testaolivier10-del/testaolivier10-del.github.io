@@ -1,0 +1,57 @@
+<p>After an evening with several drinks, the ethanol level of the blood falls in a straight line, by about the same amount each hour. Most drugs behave differently: they fall by about the same <i>fraction</i> each hour. The difference lies in one enzyme that has too much to do. To see why, look first at how proteins bind things.</p>
+
+<h2>Binding: fit, affinity, number</h2>
+<p>Almost all that proteins do starts with binding. Hemoglobin binds oxygen, an enzyme binds its substrate, a pump binds an ion. The molecule that binds is the <b>ligand</b>, and the place where it fits is the binding site. The fit depends on shape and charge, so a site accepts only certain ligands. This is called specificity.</p>
+<p><b>Affinity</b> is how tightly the protein holds the ligand. We measure it with the <b>dissociation constant</b>, <i>K</i><sub>d</sub>: the concentration of free ligand at which half of the sites are filled. Take care with the direction: a <i>low</i> <i>K</i><sub>d</sub> means a <i>high</i> affinity, because little ligand is enough. If one ligand binds to one site, then</p>
+<p>$$\text{share filled} = \frac{[L]}{[L] + K_d}$$</p>
+<figure id="fig-affinity" data-fig="binding-two-affinities"><figcaption>Two proteins that bind the same ligand, with a <i>K</i><sub>d</sub> of 2 nM (P) and 10 nM (Q). Computed from the equation.</figcaption></figure>
+<p>The curve rises steeply and then bends over. At the start most sites are empty, and nearly each new ligand finds a free one. Later it doesn't. When practically all sites are filled, the protein is <b>saturated</b>, and more ligand changes nothing. The number of protein molecules sets the most that can be bound.</p>
+<div class="worked">
+<p><b>Worked problem: how full?</b> A protein has a <i>K</i><sub>d</sub> of 4 nM. What share of its sites is filled at 1, 4 and 36 nM?</p>
+<p><b>1. At 1 nM:</b> $\frac{1}{1 + 4} = 0.20$, or 20%.</p>
+<p><b>2. At 4 nM:</b> $\frac{4}{4 + 4} = 0.50$. The concentration equals the <i>K</i><sub>d</sub>, so it is half.</p>
+<p><b>3. At 36 nM:</b> $\frac{36}{36 + 4} = 0.90$.</p>
+<p><b>4. Notice:</b> to go from 50% to 90% you need nine times as much ligand. The last sites are hard to fill.</p>
+</div>
+
+<h2>How binding is changed</h2>
+<figure id="fig-ways" data-fig="binding-ligand-competitor-allosteric"><figcaption>A competitor blocks the site. An allosteric modulator binds somewhere else and changes the shape of the site.</figcaption></figure>
+<ul>
+<li><b>Competitive binding.</b> Another molecule fits the same site and keeps the ligand out. More ligand can win the site back. Many drugs work in this way.</li>
+<li><b>Allosteric modulation.</b> Something binds at a different place and changes the protein's shape. The affinity can go up or down. Hemoglobin holds oxygen less tightly when H<sup>+</sup> binds elsewhere on it.</li>
+<li><b>A phosphate group.</b> The cell attaches a phosphate from ATP to the protein. The charge changes the shape and switches the protein on or off. Another enzyme takes the phosphate off again. Cells use this switch all the time.</li>
+<li><b>pH and temperature.</b> Both alter the folded shape. Far from the usual values most proteins unfold and stop working.</li>
+<li><b>Number.</b> The cell makes more protein or breaks some down. This takes hours to days and changes the top of the curve.</li>
+</ul>
+
+<h2>Enzymes: binding, then a reaction</h2>
+<p>An enzyme speeds up a reaction without being used up. It lowers the energy barrier that slows the reaction. It does not change where the equilibrium lies. The substrate binds to the active site, reacts and leaves as product. Because binding comes first, the rate follows the same curve:</p>
+<p>$$v = \frac{V_{max} \times [S]}{K_m + [S]}$$</p>
+<p>The <b>maximal rate</b>, <i>V</i><sub>max</sub>, is reached when all enzyme molecules are busy. The <b>Michaelis constant</b>, <i>K</i><sub>m</sub>, is the substrate concentration at half of that rate. Like <i>K</i><sub>d</sub>, a low <i>K</i><sub>m</sub> means that a little substrate goes a long way. For many enzymes, though not all, it is close to the <i>K</i><sub>d</sub> of the substrate.</p>
+<table class="compare">
+<thead><tr><th>Change</th><th><i>V</i><sub>max</sub></th><th><i>K</i><sub>m</sub></th></tr></thead>
+<tbody>
+<tr><th>Twice as much enzyme</th><td>Doubles</td><td>Same</td></tr>
+<tr><th>A competitor at the active site</th><td>Same</td><td>Looks higher</td></tr>
+<tr><th>A modulator that raises affinity</th><td>Same</td><td>Lower</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: back to the drinks.</b> The main liver enzyme for ethanol has a <i>K</i><sub>m</sub> of about 1 mM. Compare its rate at 24, 12 and 0.5 mM ethanol, as a share of <i>V</i><sub>max</sub>.</p>
+<p><b>1. At 24 mM:</b> $\frac{24}{1 + 24} = 0.96$.</p>
+<p><b>2. At 12 mM:</b> $\frac{12}{1 + 12} = 0.92$. Half the ethanol, and the rate is almost the same.</p>
+<p><b>3. At 0.5 mM:</b> $\frac{0.5}{1 + 0.5} = 0.33$.</p>
+<p><b>4. Conclusion:</b> after several drinks the enzyme is saturated. It removes a fixed amount per hour, so the level falls in a straight line. Only near the end does the line bend.</p>
+</div>
+<p>Most drugs are present at concentrations far below the <i>K</i><sub>m</sub> of their enzymes. Then twice as much drug is removed twice as fast, and the level falls by a constant fraction, as in <i>Mass balance and steady state</i>.</p>
+
+<h2>Bound and free in the blood</h2>
+<p>Many hormones and drugs ride on proteins in the blood. Only the free part can leave the blood and act. The bound part is a reserve: when free molecules leave, some of the bound ones let go. So two people with the same total level can have different free levels. Ask which one a test has measured.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high <i>K</i><sub>d</sub> or <i>K</i><sub>m</sub> as strong.</b> High means weak.</li>
+<li><b>Dividing [L] by <i>K</i><sub>d</sub>.</b> The share filled is [L] / ([L] + <i>K</i><sub>d</sub>), and it can't go above 1.</li>
+<li><b>Mixing up affinity and number.</b> Affinity moves the curve sideways. Number moves the top.</li>
+<li><b>Expecting more substrate to beat saturation.</b> When all enzymes are busy, only more enzyme, or faster enzyme, helps.</li>
+</ul>

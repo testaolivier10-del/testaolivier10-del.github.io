@@ -1,0 +1,781 @@
+{
+ "stimuli": {
+  "protein-binding-enzymes-s1": {
+   "kind": "quantitative",
+   "title": "Two proteins, one hormone",
+   "text": "Proteins P and Q bind the same hormone. The graph shows the share of sites that is filled at each concentration of free hormone.",
+   "invented": true,
+   "figure": "binding-two-affinities"
+  },
+  "protein-binding-enzymes-s2": {
+   "kind": "quantitative",
+   "title": "Clearing two substances from the blood",
+   "text": "A volunteer has 20 mM of ethanol in the blood at time 0. In another test, a drug starts at the same number of units. The liver enzyme that breaks down ethanol has a <i>K</i><sub>m</sub> of about 1 mM.",
+   "invented": true,
+   "table": {
+    "caption": "Falling concentrations (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "Ethanol (mM)",
+     "Drug (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "20",
+      "20"
+     ],
+     [
+      "1",
+      "16",
+      "10"
+     ],
+     [
+      "2",
+      "12",
+      "5"
+     ],
+     [
+      "3",
+      "8",
+      "2.5"
+     ],
+     [
+      "4",
+      "4",
+      "1.25"
+     ]
+    ]
+   }
+  },
+  "protein-binding-enzymes-s3": {
+   "kind": "quantitative",
+   "title": "A drug that rides on a protein",
+   "text": "In the blood, drug S is mostly bound to albumin, a large protein. Only the free drug can leave the blood and act. The total concentration of S is 400 nM. Then the patient also takes drug T, which binds to the same site on albumin.",
+   "invented": true,
+   "table": {
+    "caption": "Bound and free drug, measured shortly after T is given (invented data for practice)",
+    "cols": [
+     "",
+     "S alone",
+     "S together with T"
+    ],
+    "rows": [
+     [
+      "S bound to albumin",
+      "98%",
+      "95%"
+     ],
+     [
+      "S free",
+      "2%",
+      "5%"
+     ]
+    ]
+   }
+  },
+  "protein-binding-enzymes-s4": {
+   "kind": "quantitative",
+   "title": "Four versions of one enzyme",
+   "text": "The enzyme was tested under four conditions. The substrate concentration in the cell is 2 mM.",
+   "invented": true,
+   "table": {
+    "caption": "Enzyme under four conditions (invented data for practice)",
+    "cols": [
+     "Condition",
+     "<i>V</i><sub>max</sub> (units)",
+     "<i>K</i><sub>m</sub> (mM)"
+    ],
+    "rows": [
+     [
+      "Control",
+      "60",
+      "2"
+     ],
+     [
+      "1",
+      "120",
+      "2"
+     ],
+     [
+      "2",
+      "60",
+      "10"
+     ],
+     [
+      "3",
+      "60",
+      "0.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-protein-binding-enzymes-1",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A protein has a high affinity for a ligand. What does this mean?",
+   "options": [
+    "It holds the ligand tightly, so a low concentration fills many sites",
+    "It has a large number of binding sites for the ligand on its surface",
+    "It binds many different ligands equally well at the same site",
+    "It changes the ligand quickly into another substance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Affinity is about tightness. Capacity is about the number of sites. They are independent.",
+    "options": [
+     "Right: a high affinity goes with a low <i>K</i><sub>d</sub>.",
+     "The number of sites sets how much can bind, not how tightly.",
+     "That would be a lack of specificity.",
+     "That describes a fast enzyme. Binding alone changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-2",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the <i>K</i><sub>d</sub> of protein Q, in nM?",
+   "stimulus": "protein-binding-enzymes-s1",
+   "why": {
+    "correct": "Find 50% on the vertical axis, go across to the curve of Q and down: 10 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the value for P. Its curve crosses 50% further to the left."
+     },
+     {
+      "value": 5,
+      "why": "Read the point where Q reaches 50%, not 5 on either axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-3",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the sites of P is filled at 6 nM? P has a <i>K</i><sub>d</sub> of 2 nM.",
+   "stimulus": "protein-binding-enzymes-s1",
+   "why": {
+    "correct": "$\\frac{6}{6 + 2} = 0.75$, or 75%. The graph agrees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          2,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "You swapped the two numbers. The ligand concentration goes on top."
+     },
+     {
+      "value": 300,
+      "why": "6 divided by 2 is 3, but the share filled is 6/(6 + 2)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-4",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which hormone concentration fills 90% of the sites of Q, in nM?",
+   "stimulus": "protein-binding-enzymes-s1",
+   "why": {
+    "correct": "Solve $\\frac{L}{L + 10} = 0.90$. Then $L = 0.90L + 9$, so $0.10L = 9$ and $L = 90$ nM, nine times the <i>K</i><sub>d</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is 0.90 × 20. The curve bends, so the share does not grow in a straight line."
+     },
+     {
+      "value": 9,
+      "why": "That fills a little less than half of the sites, since it is just below the Kd."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-5",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The hormone in the blood normally stays between 1 and 3 nM. Which protein is the better sensor for its changes?",
+   "stimulus": "protein-binding-enzymes-s1",
+   "options": [
+    "Q, because its curve goes on rising up to 30 nM",
+    "Q, because it needs more hormone to respond",
+    "P, because its curve is steepest in that range",
+    "Both, because they bind the same hormone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A protein responds best to concentrations near its <i>K</i><sub>d</sub>. The body's sensors are usually tuned in this way.",
+    "options": [
+     "In the range of 1 to 3 nM, Q goes only from 9% to 23%.",
+     "Then it misses most of what happens at 1 to 3 nM.",
+     "Right: from 1 to 3 nM it goes from 33% to 60% filled.",
+     "They bind the same hormone at very different concentrations."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-6",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 20 mM ethanol, the enzyme works at what percentage of its maximal rate?",
+   "stimulus": "protein-binding-enzymes-s2",
+   "why": {
+    "correct": "$\\frac{[S]}{K_m + [S]} = \\frac{20}{1 + 20} = 0.95$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mm",
+       "args": [
+        1,
+        1,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mm",
+         "args": [
+          1,
+          20,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "You swapped the two values. The substrate concentration goes on top."
+     },
+     {
+      "value": 50,
+      "why": "Half of the maximal rate is reached at the Km, 1 mM. Here there is 20 times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-7",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ethanol falls by the same amount each hour, but the drug falls by half each hour. What explains the ethanol pattern?",
+   "stimulus": "protein-binding-enzymes-s2",
+   "options": [
+    "Ethanol slowly destroys the enzyme that breaks it down",
+    "The enzyme is saturated, so it runs at a nearly constant rate",
+    "The kidneys take over as the level of ethanol falls",
+    "The affinity of the enzyme for ethanol is very low"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal amounts per hour: saturated. Equal fractions per hour: far from saturated.",
+    "options": [
+     "Then the fall would get slower each hour. It stays at 4 mM per hour.",
+     "Right: from 20 down to 4 mM the enzyme is busy almost all the time.",
+     "The table shows one steady rate, with no sign of a change of route.",
+     "A <i>K</i><sub>m</sub> of 1 mM is low compared with 20 mM, so the enzyme fills up easily."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-8",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the volunteer had started at 40 mM instead of 20, about how many hours would it take to reach 4 mM?",
+   "stimulus": "protein-binding-enzymes-s2",
+   "why": {
+    "correct": "The rate stays at about 4 mM per hour: $\\frac{40 - 4}{4} = 9$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        4
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Going from 20 to 4 took 4 hours. Add the time from 40 to 20, which is 5 hours."
+     },
+     {
+      "value": 5,
+      "why": "That holds for a substance that falls by half each hour. This one falls by a fixed amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-9",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Below about 1 mM, how does the fall of ethanol change?",
+   "stimulus": "protein-binding-enzymes-s2",
+   "options": [
+    "It speeds up, because less ethanol is in the way of the enzyme",
+    "It goes on at 4 mM per hour until nothing is left",
+    "It stops, because the enzyme needs at least 1 mM to work",
+    "It slows down, because many enzyme molecules are now empty"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same enzyme gives a straight line at high concentration and a curve at low concentration.",
+    "options": [
+     "Less substrate means fewer filled sites and a lower rate.",
+     "That holds only as long as the enzyme is nearly full.",
+     "At 1 mM the enzyme still works at half of its maximal rate.",
+     "Right: near and below the <i>K</i><sub>m</sub> the rate depends on the concentration."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-10",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the concentration of free S before T is given, in nM?",
+   "stimulus": "protein-binding-enzymes-s3",
+   "why": {
+    "correct": "$0.02 \\times 400 = 8$ nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.02,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.98,
+        400
+       ]
+      },
+      "why": "That is the bound part. Only the free part acts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-11",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does the free concentration of S rise when T is given?",
+   "stimulus": "protein-binding-enzymes-s3",
+   "why": {
+    "correct": "From $0.02 \\times 400 = 8$ nM to $0.05 \\times 400 = 20$ nM, a factor of 2.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        98,
+        95
+       ]
+      },
+      "why": "That compares the bound parts. They hardly change, but the free part does."
+     },
+     {
+      "value": 3,
+      "why": "That is the difference in percentage points. The question asks for a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-12",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does T set S free?",
+   "stimulus": "protein-binding-enzymes-s3",
+   "options": [
+    "T takes some of the places that S would have taken",
+    "T breaks down the albumin that carries S",
+    "T binds to S and pulls it away from albumin",
+    "T raises the affinity of albumin for S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two compete. The one with more molecules or a higher affinity wins more of the sites.",
+    "options": [
+     "Right: this is competitive binding. A site holds one of them at a time.",
+     "Nothing in the text says that albumin is lost.",
+     "T binds to albumin, not to S.",
+     "Then more S would be bound, not less."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-13",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Free drug is also what the liver and the kidneys remove. What do you expect hours later, if S is still given at the same rate?",
+   "stimulus": "protein-binding-enzymes-s3",
+   "options": [
+    "Free S climbs further, because T keeps on displacing it",
+    "Free S stays at 20 nM, because the binding has changed for good",
+    "Free S falls back toward 8 nM, because more of it is removed",
+    "Free S falls to 0 nM, because the liver removes it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mass balance again: removal depends on the free level, so the free level returns, while the total level is now lower. A short peak can still matter.",
+    "options": [
+     "The displacement is complete within moments. After that, removal catches up.",
+     "More free drug is removed faster, so it does not stay there.",
+     "Right: gain equals loss again when the free level is back where it was.",
+     "S is still being given, so some remains."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-14",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate in condition 3 at 2 mM substrate, in units?",
+   "stimulus": "protein-binding-enzymes-s4",
+   "why": {
+    "correct": "$v = \\frac{60 \\times 2}{0.5 + 2} = 48$ units, compared with 30 in the control."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      60,
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "units": [],
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        60,
+        2,
+        2
+       ]
+      },
+      "why": "That is the control. Condition 3 has a Km of 0.5 mM."
+     },
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        60,
+        2,
+        0.5
+       ]
+      },
+      "why": "You swapped the Km and the substrate concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-15",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which condition was a molecule added that competes with the substrate for the active site?",
+   "stimulus": "protein-binding-enzymes-s4",
+   "options": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Conditions 1 and 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With a competitor you need more substrate for the same rate, but the top rate can still be reached.",
+    "options": [
+     "The <i>V</i><sub>max</sub> doubled at the same <i>K</i><sub>m</sub>: there is twice as much enzyme.",
+     "Right: a <i>K</i><sub>m</sub> that looks higher with the same <i>V</i><sub>max</sub>. Enough substrate still wins the sites.",
+     "Here the enzyme works better at low substrate. A competitor does the reverse.",
+     "Both raise the rate at 2 mM. A competitor lowers it."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-16",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hormone makes the cell add a phosphate group to the enzyme, and the enzyme changes from the control to condition 3. What does the cell gain?",
+   "stimulus": "protein-binding-enzymes-s4",
+   "options": [
+    "A higher top rate when plenty of substrate is present",
+    "More copies of the enzyme, made from the same gene",
+    "An enzyme that can use a different substrate",
+    "A faster reaction at the same low level of substrate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells have two ways to change a rate: change the enzymes they have (fast) or change how many they have (slow).",
+    "options": [
+     "The <i>V</i><sub>max</sub> stays at 60 units.",
+     "That would raise the <i>V</i><sub>max</sub>, as in condition 1, and take hours.",
+     "Only the <i>K</i><sub>m</sub> changed. The substrate is the same.",
+     "Right: 48 units and not 30, within seconds, and without new protein."
+    ]
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-17",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of binding and enzymes.",
+   "why": {
+    "correct": "One shape, two uses. You will see it again for carriers in membranes and for receptors."
+   },
+   "specific": {
+    "frame": "For binding, half of the sites are filled at the ___. For an enzyme, half of the maximal rate is reached at the ___. In both curves the top is set by the ___.",
+    "slots": {
+     "a": {
+      "label": "Binding",
+      "options": [
+       "<i>K</i><sub>d</sub>",
+       "<i>K</i><sub>m</sub>",
+       "<i>V</i><sub>max</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one belongs to enzymes.",
+       "2": "That is a rate, not a concentration."
+      }
+     },
+     "b": {
+      "label": "Enzyme",
+      "options": [
+       "<i>K</i><sub>m</sub>",
+       "<i>K</i><sub>d</sub>",
+       "pH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one describes binding alone, without a reaction.",
+       "2": "pH changes how well the enzyme works. It does not mark half of the rate."
+      }
+     },
+     "c": {
+      "label": "Top of the curve",
+      "options": [
+       "amount of protein",
+       "affinity of the protein",
+       "amount of ligand"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Affinity shifts the curve to the left or right. It does not lift the top.",
+       "2": "More ligand moves you along the curve, toward the same top."
+      }
+     }
+    },
+    "model": "Half of the sites are filled at the Kd. Half of the maximal rate is reached at the Km. The top of both curves is set by the amount of protein."
+   }
+  },
+  {
+   "id": "hph-protein-binding-enzymes-18",
+   "unit": "cells-molecules",
+   "topic": "protein-binding-enzymes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would raise the maximal rate of a reaction in a cell? Select all that apply.",
+   "options": [
+    "Adding more substrate",
+    "Adding a competitor of the substrate",
+    "Making more copies of the enzyme",
+    "Lowering the <i>K</i><sub>m</sub> of the enzyme"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "When an enzyme is saturated, only more enzyme, or enzyme that works faster, raises the rate.",
+    "options": [
+     "Not right: this moves the rate closer to the same top.",
+     "Not right: the top stays the same, and it takes more substrate to get there.",
+     "Right: more workers, more output when all are busy.",
+     "Not right: that helps at low substrate. When all sites are full, it makes no difference."
+    ]
+   }
+  }
+ ]
+}
