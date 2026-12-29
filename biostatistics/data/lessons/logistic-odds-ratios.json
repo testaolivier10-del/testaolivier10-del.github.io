@@ -1,0 +1,71 @@
+{
+ "topic": "logistic-odds-ratios",
+ "hook": "A study of 600 operations prints: smoker, 0.764. Nobody on the ward knows what to do with 0.764. One key on your calculator turns it into a sentence that a patient can understand.",
+ "prereq": [
+  {
+   "q": "In a logistic regression, what does the slope add to for each unit of <i>x</i>?",
+   "options": [
+    "The log odds of the outcome",
+    "The probability of the outcome",
+    "The number of cases"
+   ],
+   "correct": 0,
+   "why": "The line is fitted to the log odds.",
+   "review": "logistic-regression-idea"
+  },
+  {
+   "q": "How do you find a confidence interval for an odds ratio from a two-by-two table?",
+   "options": [
+    "Work out the ends for the logarithm of the odds ratio, then raise e to them",
+    "Add and subtract 1.96 times the odds ratio",
+    "Use a t multiplier with n − 1 degrees of freedom"
+   ],
+   "correct": 0,
+   "why": "The logarithm of the ratio has a nearly normal sampling distribution.",
+   "review": "intervals-risk-odds"
+  }
+ ],
+ "figure": {
+  "figure": "logistic-forest-infection",
+  "caption": "Each ratio compares patients who are alike in the other two variables."
+ },
+ "chain": [
+  {
+   "cause": "One more unit adds <i>b</i> to the log odds",
+   "effect": "the odds are multiplied by $e^b$"
+  },
+  {
+   "cause": "Several variables are in the model",
+   "effect": "each odds ratio is adjusted for the others"
+  },
+  {
+   "cause": "Work out the interval on the log scale",
+   "effect": "raise e to both ends"
+  },
+  {
+   "cause": "The response is a count, not yes or no",
+   "effect": "use Poisson regression, and $e^b$ is a rate ratio"
+  }
+ ],
+ "ideas": [
+  "Odds ratio = $e^b$. For a step of <i>c</i> units: $e^{c \\times b}$.",
+  "95% interval: $e^{b \\pm 1.96 \\times SE}$. No association: 1.",
+  "State the step (10 years, 30 minutes) and what was adjusted for.",
+  "Common outcome: also report probabilities."
+ ],
+ "misconception": {
+  "wrong": "If one year has an odds ratio of 1.07, ten years have 10 × 1.07.",
+  "right": "Odds ratios multiply. Ten years have 1.07 to the power of 10, which is about 2.0."
+ },
+ "check": [
+  "bst-logistic-odds-ratios-1",
+  "bst-logistic-odds-ratios-2",
+  "bst-logistic-odds-ratios-3",
+  "bst-logistic-odds-ratios-5",
+  "bst-logistic-odds-ratios-7",
+  "bst-logistic-odds-ratios-8",
+  "bst-logistic-odds-ratios-11",
+  "bst-logistic-odds-ratios-13"
+ ],
+ "summary": "Raise e to a logistic coefficient, and you have an odds ratio, adjusted for the other variables in the model. Work out intervals on the log scale. Choose a sensible step for numerical variables. Judge the model by its events per variable, its calibration and its area under the ROC curve. For counts and rates, Poisson regression does the same job with rate ratios."
+}

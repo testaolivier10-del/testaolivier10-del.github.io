@@ -1,0 +1,71 @@
+<p>A hospital looks back at 600 operations. In 55 of them the wound became infected (invented data). A logistic regression uses three variables:</p>
+<table class="compare">
+<thead><tr><th>Term</th><th>Coefficient</th><th>Standard error</th><th>z</th><th>p</th></tr></thead>
+<tbody>
+<tr><th>Intercept</th><td>−4.93</td><td>0.776</td><td>−6.36</td><td>below 0.001</td></tr>
+<tr><th>Smoker (1 = yes)</th><td>0.764</td><td>0.292</td><td>2.61</td><td>0.009</td></tr>
+<tr><th>Duration (minutes)</th><td>0.0117</td><td>0.0028</td><td>4.23</td><td>below 0.001</td></tr>
+<tr><th>Age (years)</th><td>0.0092</td><td>0.0095</td><td>0.97</td><td>0.33</td></tr>
+</tbody>
+</table>
+<p>The coefficients are changes in the log odds. Nobody thinks in log odds. So translate them.</p>
+
+<h2>From a coefficient to an odds ratio</h2>
+<p>Adding <i>b</i> to a logarithm means multiplying the number itself by $e^b$. So one more unit of <i>x</i> multiplies the odds by</p>
+<p>$$OR = e^b$$</p>
+<p>With other variables in the model, this is an <b>adjusted odds ratio</b>: it compares patients who are alike in the rest.</p>
+<div class="worked">
+<p><b>Worked problem: smokers.</b> Find the odds ratio and its 95% confidence interval.</p>
+<p><b>1. Estimate.</b> $e^{0.764} = 2.15$.</p>
+<p><b>2. Ends on the log scale.</b> $0.764 \pm 1.96 \times 0.292$ gives 0.192 and 1.336.</p>
+<p><b>3. Raise e to both.</b> $e^{0.192} = 1.21$ and $e^{1.336} = 3.80$.</p>
+<p><b>4. In words.</b> For equal age and an equally long operation, the odds of an infection were 2.15 times as high in smokers (95% confidence interval 1.21 to 3.80).</p>
+<p><b>5. Limits.</b> People choose to smoke, and smokers differ in other ways. The odds ratio is adjusted for two variables, not for all.</p>
+</div>
+<p>The interval is not symmetric around 2.15. That is normal for ratios. The null value is 1, not 0.</p>
+
+<h2>Pick a step that means something</h2>
+<p>For one minute the odds ratio is $e^{0.0117} = 1.012$. That looks like nothing, but operations differ by hours.</p>
+<div class="worked">
+<p><b>Worked problem: thirty minutes.</b> What is the odds ratio for an operation that takes half an hour longer?</p>
+<p><b>1. Multiply the coefficient.</b> $30 \times 0.0117 = 0.351$.</p>
+<p><b>2. Raise e.</b> $e^{0.351} = 1.42$. The odds are 42% higher.</p>
+<p><b>3. Interval.</b> The coefficient has the interval 0.0063 to 0.0171. Times 30, this is 0.189 to 0.513, so the odds ratio runs from 1.21 to 1.67.</p>
+<p><b>4. Check.</b> $1.0118^{30} = 1.42$. Odds ratios multiply from step to step.</p>
+</div>
+<figure id="fig-forest" data-fig="logistic-forest-infection"><figcaption>The step is part of the result. Without "30 more minutes" the number 1.42 has no meaning.</figcaption></figure>
+<p>For a category with several levels, each indicator gives an odds ratio against the reference level. With a single yes or no variable and nothing else, $e^b$ is exactly the odds ratio of the two-by-two table. That is also why logistic regression suits case-control studies: the odds ratio is right there too. The intercept is not, since the researchers set the share of cases.</p>
+
+<h2>Tests, and whether the model is any good</h2>
+<p>The output shows the <b>Wald test</b>, $z = \frac{b}{SE}$. The likelihood ratio test compares the model with and without the variable. For smoking, the log-likelihoods are −169.47 and −172.89, so the statistic is 6.84, close to $z^2 = 6.8$. In small samples the two can disagree, and the likelihood ratio is usually trusted more.</p>
+<table class="compare">
+<thead><tr><th>Question</th><th>Look at</th></tr></thead>
+<tbody>
+<tr><th>Is the sample large enough?</th><td><b>Events per variable</b>: 55 infections for 3 variables is 18. A rough guide asks for 10 or more.</td></tr>
+<tr><th>Does it separate people with and without the outcome?</th><td>The area under the ROC curve of the predicted probabilities</td></tr>
+<tr><th>Are the predicted risks the right size?</th><td><b>Calibration</b>: group people by predicted risk, and compare with the observed share</td></tr>
+</tbody>
+</table>
+<p>There is no true R² here. Programs print substitutes called pseudo R². Do not read them as "explained variation".</p>
+
+<h2>Odds are not risks</h2>
+<p>By this model, a smoker of 60 with a two-hour operation has a risk of 9.9%, and a similar nonsmoker 4.9%. The ratio of these risks is 2.03, close to the odds ratio of 2.15, because infections are rare. When the outcome is common, the odds ratio lies further from 1 than the risk ratio, and "twice as likely" is wrong. Give predicted probabilities as well.</p>
+
+<h2>Counts and rates: Poisson regression</h2>
+<p>If the response is a count, such as emergency visits in a day, <b>Poisson regression</b> fits a straight line to the logarithm of the expected count. The steps are the same, and $e^b$ is now a <b>rate ratio</b>.</p>
+<div class="worked">
+<p><b>Worked problem: smoky days.</b> Over 90 days, a town records visits for asthma and the smoke in the air (µg/m³). The model is $\ln(\text{expected visits}) = 1.99 + 0.0079 \times \text{smoke}$. The standard error of the slope is 0.0015.</p>
+<p><b>1. Ten more units.</b> $e^{0.079} = 1.08$: visits are 8% more frequent.</p>
+<p><b>2. Interval.</b> $0.0079 \pm 1.96 \times 0.0015$ is 0.0050 to 0.0108. For ten units, $e^{0.050} = 1.05$ to $e^{0.108} = 1.11$.</p>
+<p><b>3. A prediction.</b> At 30 units: $e^{1.99 + 0.237} = 9.3$ visits a day.</p>
+</div>
+<p>If the counts come from different amounts of time or people, the model includes that amount (an "offset") and compares rates. If the counts vary more than a Poisson distribution allows, the standard errors are too small. Then use a corrected standard error or negative binomial regression.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying an odds ratio by the number of units.</b> Multiply the coefficient, then raise e.</li>
+<li><b>Finding the interval as OR ± 1.96 × SE.</b> The standard error belongs to the logarithm.</li>
+<li><b>Looking for 0 in the interval of a ratio.</b> Look for 1.</li>
+<li><b>Calling an odds ratio a risk.</b> That is roughly fine for rare outcomes and for no others.</li>
+<li><b>Forgetting the reference level.</b> "Odds ratio 2.15" compared with whom?</li>
+</ul>

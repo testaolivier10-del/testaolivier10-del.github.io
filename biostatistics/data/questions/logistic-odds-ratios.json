@@ -1,0 +1,831 @@
+{
+ "stimuli": {
+  "logistic-odds-ratios-s1": {
+   "kind": "quantitative",
+   "title": "Falls in a nursing home",
+   "text": "For one year, a study follows 420 residents. In that time 97 have a bad fall. A logistic regression uses three variables from the start of the year.",
+   "invented": true,
+   "table": {
+    "caption": "Logistic regression, response 1 = bad fall, n = 420 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "p"
+    ],
+    "rows": [
+     [
+      "Sedating drug (1 = yes)",
+      "0.580",
+      "0.265",
+      "0.029"
+     ],
+     [
+      "Age (years)",
+      "0.0673",
+      "0.0162",
+      "below 0.001"
+     ],
+     [
+      "Walking group (1 = yes)",
+      "−0.203",
+      "0.257",
+      "0.43"
+     ]
+    ]
+   }
+  },
+  "logistic-odds-ratios-s2": {
+   "kind": "quantitative",
+   "title": "Rafts for ducks",
+   "text": "Wildlife officers compare 60 duck nests on rafts with 60 nests on the shore. They count the nests in which ducklings hatch. Then they fit a logistic regression with one indicator, raft = 1 or 0. Its output is: intercept −0.693, raft 1.099 (standard error 0.380).",
+   "invented": true,
+   "table": {
+    "caption": "Duck nests by place and result (invented data for practice)",
+    "cols": [
+     "Place",
+     "Hatched",
+     "Lost",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Raft",
+      "36",
+      "24",
+      "60"
+     ],
+     [
+      "Shore",
+      "20",
+      "40",
+      "60"
+     ]
+    ]
+   }
+  },
+  "logistic-odds-ratios-s3": {
+   "kind": "quantitative",
+   "title": "Seals and boats",
+   "text": "Observers watch a beach for whole hours and count how often seals dive in alarm. They watch 125 hours without boats nearby and 105 hours with boats. A Poisson regression has boats as an indicator (1 = boats) and accounts for the hours watched.",
+   "invented": true,
+   "table": {
+    "caption": "Alarm dives of seals (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Alarm dives",
+     "Hours watched"
+    ],
+    "rows": [
+     [
+      "Boats",
+      "145",
+      "105"
+     ],
+     [
+      "No boats",
+      "55",
+      "125"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-logistic-odds-ratios-1",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the adjusted odds ratio for a sedating drug.",
+   "stimulus": "logistic-odds-ratios-s1",
+   "why": {
+    "correct": "$e^{0.580} = 1.79$. For equal age and equal use of the walking group, the odds of a fall are 1.79 times as high with the drug."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0.58
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.58,
+      "why": "That is the logarithm of the odds ratio. Raise e to it."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        0.58
+       ]
+      },
+      "why": "The logarithm is the natural one. Use e, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-2",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the lower end of the 95% confidence interval for this odds ratio.",
+   "stimulus": "logistic-odds-ratios-s1",
+   "why": {
+    "correct": "$0.580 - 1.96 \\times 0.265 = 0.061$, and $e^{0.061} = 1.06$. The upper end is 3.00."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.58,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.265
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.786,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.265
+         ]
+        }
+       ]
+      },
+      "why": "Work out the ends on the log scale first. Then raise e to them."
+     },
+     {
+      "value": 0.0606,
+      "why": "That is the end on the log scale. Raise e to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-3",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the odds ratio that compares two residents who are 10 years apart in age and alike in the rest (older over younger). Then give its value.",
+   "stimulus": "logistic-odds-ratios-s1",
+   "why": {
+    "correct": "$e^{0.673} = 1.96$. Ten more years go with about twice the odds of a fall."
+   },
+   "setup": {
+    "answer": "exp(10 * 0.0673)",
+    "mistakes": [
+     {
+      "expr": "10 * exp(0.0673)",
+      "why": "Multiply the coefficient by 10 first. Odds ratios multiply, they do not add."
+     },
+     {
+      "expr": "10 * 0.0673",
+      "why": "That is the change in the log odds. Raise e to it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "exp",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         0.0673
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-4",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without age in the model, the odds ratio for the drug is 2.89. Which reading fits?",
+   "stimulus": "logistic-odds-ratios-s1",
+   "options": [
+    "The drug works differently in old and in very old residents",
+    "Older residents take the drug more often and fall more often",
+    "The model with age is overfitted, so its odds ratio is too small",
+    "The drug causes 2.89 falls for each fall without it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The adjusted odds ratio is 1.79. Other differences, such as illness, may remain.",
+    "options": [
+     "That would be a product term. These are two models without one.",
+     "Right: age confounds the crude odds ratio.",
+     "97 falls for three variables is plenty.",
+     "An odds ratio is no count of falls, and residents were not assigned to the drug."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-5",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Work out the odds ratio from the four counts, raft against shore.",
+   "stimulus": "logistic-odds-ratios-s2",
+   "why": {
+    "correct": "$\\frac{36 \\times 40}{24 \\times 20} = 3.0$, the same as $e^{1.099}$. With one yes or no variable, the model gives back the odds ratio of the table."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      36,
+      24,
+      20,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        36,
+        24,
+        20,
+        40
+       ]
+      },
+      "why": "That is the ratio of the proportions. The question asks for odds."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20,
+          40
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          36,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "That is shore against raft. The question puts the raft on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-6",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which odds of hatching does the intercept give, and for which nests? Enter the odds.",
+   "stimulus": "logistic-odds-ratios-s2",
+   "why": {
+    "correct": "$e^{-0.693} = 0.50$. These are the odds for nests on the shore, where the indicator is 0: 20/40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      -0.693
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": -0.693,
+      "why": "That is the log odds. Raise e to it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is the probability of hatching on the shore, 20/60. The odds are 20/40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-7",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Work out the standard error of the logarithm of the odds ratio from the four counts.",
+   "stimulus": "logistic-odds-ratios-s2",
+   "why": {
+    "correct": "$\\sqrt{\\frac{1}{36} + \\frac{1}{24} + \\frac{1}{20} + \\frac{1}{40}} = \\sqrt{0.1444} = 0.380$. This is the standard error in the output."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          36
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          24
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          36
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          24
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That is the variance. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          120
+         ]
+        }
+       ]
+      },
+      "why": "Each of the four counts adds its own term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-8",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A report says: \"Nests on rafts are three times as likely to hatch.\" What is right?",
+   "stimulus": "logistic-odds-ratios-s2",
+   "options": [
+    "Nothing needs to change, since the odds ratio is 3.0",
+    "They are 1.099 times as likely to hatch",
+    "They hatch 3% more often than the nests on the shore, which is a small gain",
+    "They hatch 1.8 times as often: 60% against 33%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With a common outcome, translate the model into probabilities for the reader.",
+    "options": [
+     "Odds and likelihood are not the same thing for a common outcome.",
+     "That is the coefficient, a logarithm.",
+     "A ratio of 3 has nothing to do with 3 percent.",
+     "Right: this is the ratio of the proportions. The odds are three times as high."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-9",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the rate ratio, boats against no boats.",
+   "stimulus": "logistic-odds-ratios-s3",
+   "why": {
+    "correct": "$\\frac{145/105}{55/125} = \\frac{1.381}{0.440} = 3.14$. The model gives the same: $e^{1.144}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        145,
+        105
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        55,
+        125
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        145,
+        55
+       ]
+      },
+      "why": "Divide each count by its hours first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          55,
+          125
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          145,
+          105
+         ]
+        }
+       ]
+      },
+      "why": "The question puts boats on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-10",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the model need the hours watched?",
+   "stimulus": "logistic-odds-ratios-s3",
+   "options": [
+    "A longer watch gives more dives, whatever the boats do",
+    "The hours are the response of the regression, and boats explain them",
+    "Hours are needed to turn the odds into probabilities",
+    "Without hours the counts would not be whole numbers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rate is a count over the time, area or population in which it was collected.",
+    "options": [
+     "Right: the model describes dives per hour. Programs call this an offset.",
+     "The response is the number of dives.",
+     "There are no odds in this model.",
+     "Counts are whole numbers anyway."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-11",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Seals dive in groups, so the counts vary much more than a Poisson distribution allows. What does this do to the output?",
+   "stimulus": "logistic-odds-ratios-s3",
+   "options": [
+    "The rate ratio becomes smaller than it should be",
+    "It has no effect on the output, since the hours are in the model",
+    "The standard errors and p-values come out too small",
+    "The counts have to be turned into yes or no first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the variance with the mean, as with a single Poisson sample.",
+    "options": [
+     "The estimate itself is hardly affected.",
+     "The hours correct for time, not for group behavior.",
+     "Right: the model thinks that the counts are steadier than they are.",
+     "Other count models exist, such as negative binomial regression."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-12",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an adjusted odds ratio of 0.70 for a vaccine mean?",
+   "options": [
+    "The odds of illness fall by 70% with the vaccine",
+    "The odds of illness are 30% lower with the vaccine, all else equal",
+    "Seventy percent of the vaccinated people stay healthy",
+    "The vaccine adds 0.70 to the log odds of illness, with other variables being equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below 1 means lower odds. The null value is 1.",
+    "options": [
+     "They fall by 30%, to 70% of what they are without it.",
+     "Right: 1 − 0.70 = 0.30.",
+     "An odds ratio compares two groups. It does not give a percent in one of them.",
+     "The coefficient is ln 0.70 = −0.36."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-13",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper gives an odds ratio of 0.62 for a hand rub and infection. What was the coefficient in the logistic regression?",
+   "why": {
+    "correct": "$\\ln(0.62) = -0.478$. An odds ratio below 1 goes with a negative coefficient."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ln",
+     "args": [
+      0.62
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        0.62
+       ]
+      },
+      "why": "Go the other way: take the logarithm of the odds ratio."
+     },
+     {
+      "from": {
+       "fn": "log10",
+       "args": [
+        0.62
+       ]
+      },
+      "why": "Use the natural logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-14",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these odds ratios with 95% confidence intervals would the test of the coefficient give p below 0.05? Select all that apply.",
+   "options": [
+    "1.80 (0.95 to 3.41)",
+    "0.55 (0.35 to 0.86)",
+    "1.02 (0.60 to 1.73)",
+    "1.04 (1.01 to 1.07)"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for 1 in the interval, not for 0. On the log scale it would be 0.",
+    "options": [
+     "The interval contains 1.",
+     "Right: 1 lies outside.",
+     "The interval contains 1.",
+     "Right: 1 lies outside. The ratio is close to 1, but it may be for one unit of a variable with a wide range."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-15",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a study of 2,000 births, 60 babies need intensive care. A rough guide asks for at least 10 events for each coefficient. How many coefficients can the model afford?",
+   "why": {
+    "correct": "The rarer result counts: $\\frac{60}{10} = 6$ coefficients, not counting the intercept."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Divide the events, not all births. The 1,940 healthy babies do not help here."
+     },
+     {
+      "value": 194,
+      "why": "Use the rarer of the two results."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-16",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A model predicts a 30% risk for a group of 200 patients. In fact, 24 of them have the outcome. Yet the model ranks patients well, with an area under the ROC curve of 0.85. What is wrong?",
+   "options": [
+    "Nothing, since the area under the ROC curve is high",
+    "The model has too few variables to rank patients",
+    "The model is poorly calibrated: it predicts 60 cases, and there are 24",
+    "The odds ratios of the model have the wrong sign"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good model separates people and also gets the size of the risk right. Check both.",
+    "options": [
+     "The area judges the ranking. It does not notice if all the risks are too high.",
+     "The ranking is good.",
+     "Right: the order is good, but the size of the risks is off.",
+     "Wrong signs would spoil the ranking."
+    ]
+   }
+  },
+  {
+   "id": "bst-logistic-odds-ratios-17",
+   "unit": "many-variables",
+   "topic": "logistic-odds-ratios",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A logistic regression of asthma attacks on dust has a coefficient of 0.047 for each µg/m³, 95% interval 0.010 to 0.084. Complete the report for a rise of 10 µg/m³.",
+   "why": {
+    "correct": "Choose a step that means something, and state it."
+   },
+   "specific": {
+    "frame": "For a rise of 10 µg/m³, the odds of an attack are multiplied by ___ (95% confidence interval ___).",
+    "slots": {
+     "a": {
+      "label": "Odds ratio",
+      "options": [
+       "1.60",
+       "1.05",
+       "10.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for a rise of 1. Multiply the coefficient by 10 before you raise e to it.",
+       "2": "Do not multiply the odds ratio by 10. Raise it to the power of 10."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "1.11 to 2.32",
+       "0.10 to 0.84",
+       "1.01 to 1.09"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the ends on the log scale. Raise e to them.",
+       "2": "That is the interval for a rise of 1."
+      }
+     }
+    },
+    "model": "For a rise of 10 µg/m³, the odds of an attack are multiplied by 1.60 (95% confidence interval 1.11 to 2.32)."
+   }
+  }
+ ]
+}
