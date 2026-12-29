@@ -2913,6 +2913,96 @@
    ]
   },
   {
+   "id": "cohort-study",
+   "term": "cohort study",
+   "aliases": [
+    "cohort studies",
+    "cohort"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "case-control-study",
+   "term": "case-control study",
+   "aliases": [
+    "case-control studies",
+    "case-control"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "cross-sectional-study",
+   "term": "cross-sectional study",
+   "aliases": [
+    "cross-sectional studies",
+    "cross-sectional"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "prospective-study",
+   "term": "prospective study",
+   "aliases": [
+    "prospective"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "cohort-study"
+   ]
+  },
+  {
+   "id": "retrospective-study",
+   "term": "retrospective study",
+   "aliases": [
+    "retrospective"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "case-control-study"
+   ]
+  },
+  {
+   "id": "recall-bias",
+   "term": "recall bias",
+   "aliases": [],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "case-control-study",
+    "measurement-bias"
+   ]
+  },
+  {
+   "id": "loss-to-follow-up",
+   "term": "loss to follow-up",
+   "aliases": [
+    "lost to follow-up"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "cohort-study"
+   ]
+  },
+  {
+   "id": "ecological-study",
+   "term": "ecological study (group-level data)",
+   "aliases": [
+    "ecological fallacy"
+   ],
+   "taughtIn": "cohort-case-control",
+   "dependsOn": [
+    "association"
+   ]
+  },
+  {
    "id": "prevalence",
    "term": "prevalence",
    "aliases": [
@@ -3280,6 +3370,43 @@
    "dependsOn": [
     "sensitivity",
     "specificity"
+   ]
+  },
+  {
+   "id": "positive-predictive-value",
+   "term": "positive predictive value",
+   "aliases": [
+    "PPV"
+   ],
+   "taughtIn": "predictive-values",
+   "dependsOn": [
+    "sensitivity",
+    "specificity",
+    "prevalence"
+   ]
+  },
+  {
+   "id": "negative-predictive-value",
+   "term": "negative predictive value",
+   "aliases": [
+    "NPV"
+   ],
+   "taughtIn": "predictive-values",
+   "dependsOn": [
+    "sensitivity",
+    "specificity",
+    "prevalence"
+   ]
+  },
+  {
+   "id": "base-rate-neglect",
+   "term": "base rate neglect",
+   "aliases": [
+    "base rate fallacy"
+   ],
+   "taughtIn": "predictive-values",
+   "dependsOn": [
+    "prevalence"
    ]
   },
   {

@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "cohort-case-control-s1": {
+   "kind": "quantitative",
+   "title": "Night shifts and gallstones",
+   "text": "6,000 nurses without gallstones join a study. 2,400 of them work nights and 3,600 work days. The study checks on them for 8 years.",
+   "invented": true,
+   "table": {
+    "caption": "Gallstones in 8 years (invented data for practice)",
+    "cols": [
+     "Shift",
+     "Nurses",
+     "Got gallstones within 8 years"
+    ],
+    "rows": [
+     [
+      "Nights",
+      "2,400",
+      "96"
+     ],
+     [
+      "Days",
+      "3,600",
+      "72"
+     ]
+    ]
+   }
+  },
+  "cohort-case-control-s2": {
+   "kind": "quantitative",
+   "title": "Pet birds and a rare lung disease",
+   "text": "A rare lung disease can come from breathing in dust from feathers. A team finds 120 people with the disease in hospital records. It picks 240 people without it from the same towns, of similar age. It asks everyone about birds at home.",
+   "invented": true,
+   "table": {
+    "caption": "Who kept birds? (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Kept birds"
+    ],
+    "rows": [
+     [
+      "Cases (disease)",
+      "120",
+      "78"
+     ],
+     [
+      "Controls (no disease)",
+      "240",
+      "48"
+     ]
+    ]
+   }
+  },
+  "cohort-case-control-s3": {
+   "kind": "quantitative",
+   "title": "Standing desks and back pain",
+   "text": "On one day, 800 office workers are asked two things: do you use a standing desk, and does your back hurt?",
+   "invented": true,
+   "table": {
+    "caption": "One survey, one day (invented data for practice)",
+    "cols": [
+     "Desk",
+     "Workers",
+     "Back pain now"
+    ],
+    "rows": [
+     [
+      "Standing",
+      "200",
+      "90"
+     ],
+     [
+      "Ordinary",
+      "600",
+      "180"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-cohort-case-control-1",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does a case-control study start?",
+   "options": [
+    "With people who have an exposure and people who do not",
+    "With a random sample measured once, on a single day",
+    "With volunteers who are given a treatment by lot",
+    "With people who have the disease and people who do not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Case\" means a person with the disease. The controls here are people without it, and not a group that got a placebo.",
+    "options": [
+     "That is the start of a cohort study.",
+     "That is a cross-sectional study.",
+     "That is an experiment.",
+     "Right: then it looks back to see what the two groups were exposed to."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-2",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the night nurses got gallstones?",
+   "stimulus": "cohort-case-control-s1",
+   "why": {
+    "correct": "$\\frac{96}{2400} = 0.040$, or 4 in 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      2400
+     ]
+    },
+    "prob": true,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        168
+       ]
+      },
+      "why": "That is the share of all gallstone cases who were night nurses. Divide by all the night nurses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-3",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is this proportion for night nurses as for day nurses? Write the setup, then give the number.",
+   "stimulus": "cohort-case-control-s1",
+   "why": {
+    "correct": "$\\frac{96}{2400} = 0.040$ and $\\frac{72}{3600} = 0.020$. The first is 2 times the second."
+   },
+   "setup": {
+    "answer": "(96 / 2400) / (72 / 3600)",
+    "mistakes": [
+     {
+      "expr": "(96 / 72) * 1",
+      "why": "There were more day nurses. Turn the counts into proportions first."
+     },
+     {
+      "expr": "(96 / 2400) - (72 / 3600)",
+      "why": "That is a difference. \"How many times\" asks for a division."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         96,
+         2400
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         72,
+         3600
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-4",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this design show that a single survey could not?",
+   "stimulus": "cohort-case-control-s1",
+   "options": [
+    "The shift work came before the gallstones",
+    "The shift work is the cause of the gallstones",
+    "The result holds for people in other jobs",
+    "The nurses told the truth about their shifts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cohort study fixes the order in time. It does not remove confounders.",
+    "options": [
+     "Right: all the nurses were free of gallstones when their shift was recorded.",
+     "Night nurses may differ in diet, age or sleep. The study is still observational.",
+     "Just nurses were studied.",
+     "The design does not check that."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-5",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "500 night nurses moved away, and the study could not learn whether they got gallstones. When would this make 4% too low?",
+   "stimulus": "cohort-case-control-s1",
+   "options": [
+    "If the 500 were a random part of the night nurses",
+    "If the 500 were healthier than the nurses who stayed",
+    "If ill nurses were more likely to leave",
+    "If day nurses had moved away as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loss to follow-up does harm when leaving is linked to the outcome. Long studies work hard to keep in touch.",
+    "options": [
+     "Then the remaining ones would still give a fair picture.",
+     "Then the remaining ones would look too ill, and 4% would be too high.",
+     "Right: the cases would go missing from the count while their names stayed in the total.",
+     "That would affect the other proportion, and not this one."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-6",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the cases kept birds?",
+   "stimulus": "cohort-case-control-s2",
+   "why": {
+    "correct": "$\\frac{78}{120} = 0.65$. Among the controls it is $\\frac{48}{240} = 0.20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      120
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        240
+       ]
+      },
+      "why": "That is the figure for the controls."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        126
+       ]
+      },
+      "why": "That is the share of bird keepers who are cases. Divide by the 120 cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-7",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of the 126 bird keepers in the study, 78 have the disease. Why may you not conclude that 62% of bird keepers get this disease?",
+   "stimulus": "cohort-case-control-s2",
+   "options": [
+    "126 bird keepers are too few for a percentage",
+    "The team chose how many sick people to include",
+    "Some bird keepers may keep more than one bird",
+    "The controls were picked from the same towns"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a case-control study the mix of sick and healthy people is made by the researchers. So you compare exposure between the groups, and not disease.",
+    "options": [
+     "A percentage can be formed. It just does not describe bird keepers.",
+     "Right: it took 120 cases on purpose. In the towns, sick people are very rare.",
+     "That does not change the share who are sick.",
+     "That is a strength. It makes the groups comparable."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-8",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the team had picked 1,200 controls, and the same 20% of them kept birds. What proportion of the bird keepers in the study would then be cases?",
+   "stimulus": "cohort-case-control-s2",
+   "why": {
+    "correct": "$0.20 \\times 1200 = 240$ controls keep birds, so $\\frac{78}{78 + 240} = 0.245$. It was 0.62 before. A figure that changes with the number of controls cannot be a fact about birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      {
+       "fn": "add",
+       "args": [
+        78,
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          1200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        126
+       ]
+      },
+      "why": "That is the figure with 240 controls. With 1,200 controls, 240 of them keep birds."
+     },
+     {
+      "value": 0.65,
+      "why": "That is the share of cases who keep birds. It does not depend on the controls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-9",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People with the disease have often been asked about birds by their doctors. What bias could this cause?",
+   "stimulus": "cohort-case-control-s2",
+   "options": [
+    "Recall bias: cases remember birds better than controls",
+    "Volunteer bias: cases chose to be in the hospital records",
+    "Loss to follow-up: cases may leave before the end",
+    "Undercoverage: controls were not on any list"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Records made before the disease, such as vet bills, would avoid it.",
+    "options": [
+     "Right: a healthy person may forget the canary of ten years ago.",
+     "Being in the records was not a choice to take part.",
+     "No one is followed here. The team looks back.",
+     "The question is about memory, and not about lists."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-10",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is back pain more common among users of standing desks?",
+   "stimulus": "cohort-case-control-s3",
+   "why": {
+    "correct": "$\\frac{90}{200} = 45$ percent and $\\frac{180}{600} = 30$ percent. The gap is 15 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          90,
+          200
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          180,
+          600
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the share among users of standing desks. Subtract the share among the others."
+     },
+     {
+      "value": -15,
+      "why": "The question asks how much more common it is among standing desk users."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-11",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the simplest reason to doubt that standing desks harm backs?",
+   "stimulus": "cohort-case-control-s3",
+   "options": [
+    "Three times as many workers use ordinary desks",
+    "Pain is not measured well by asking people",
+    "Office workers are not like other people",
+    "People may get such a desk because of their pain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With one snapshot, reverse causation stays possible.",
+    "options": [
+     "Proportions take care of different group sizes.",
+     "Asking is the usual way to learn about pain.",
+     "That limits who the result applies to. It does not explain the gap.",
+     "Right: the survey cannot tell which came first."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-12",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would be the best next step, without setting up an experiment?",
+   "stimulus": "cohort-case-control-s3",
+   "options": [
+    "Repeat the survey with 8,000 workers",
+    "Ask just the workers who have back pain",
+    "Follow pain-free workers and see who gets pain",
+    "Ask the workers which desk they like better"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Start with people who do not have the outcome yet. That is the core of a cohort study.",
+    "options": [
+     "A larger snapshot is still a snapshot.",
+     "Then there would be no one to compare them with.",
+     "Right: a cohort study that starts without pain settles the order in time.",
+     "Liking a desk says nothing about pain."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-13",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cancer strikes about 3 in 100,000 people a year. Which design can find a link to a chemical within a year or two?",
+   "options": [
+    "A cohort study of 2,000 workers",
+    "A case-control study with 90 cases",
+    "A cross-sectional survey of 2,000 people",
+    "An experiment with the chemical"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Case-control studies suit rare diseases, and cohort studies suit rare exposures.",
+    "options": [
+     "You would expect far less than one case a year.",
+     "Right: it starts with the cases, however rare they are.",
+     "It would probably find no one with the cancer.",
+     "Giving people a suspected poison is out of the question."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-14",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about cohort studies are right? Select all that apply.",
+   "options": [
+    "They start with people who already have the outcome",
+    "They can look at several outcomes of one exposure",
+    "They are quick and cheap for rare diseases",
+    "They can be built from old records"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "\"Cohort\" describes the direction, from exposure to outcome. The data may be collected now or taken from the past.",
+    "options": [
+     "They start with people who do not have it yet. Case-control studies start with cases.",
+     "Right: the same nurses can be checked for gallstones, asthma and falls.",
+     "They need huge numbers of people and many years for that.",
+     "Right: that is a retrospective cohort study. It still goes from exposure to outcome."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-15",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Countries where people eat more cheese have more bicycle accidents. A news site writes, \"Cheese eaters fall off their bikes more often.\" What is wrong?",
+   "options": [
+    "Data on countries were used to describe single people",
+    "Data on cheese were taken from people with accidents",
+    "Data on countries are less exact than data on towns",
+    "Data on accidents were collected before those on cheese"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A richer country may have more of both. Within the country, the two habits may have nothing to do with each other.",
+    "options": [
+     "Right: this is the ecological fallacy. The cheese eaters need not be the ones who fall.",
+     "No one with an accident was asked anything.",
+     "Exactness is not the issue here.",
+     "Nothing is said about the order."
+    ]
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-16",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hospital pulls the 1990 to 2000 records of all its X-ray staff and of its office staff. It then checks which of them had cataracts by 2025. Complete the statement.",
+   "why": {
+    "correct": "Direction and timing are two separate questions."
+   },
+   "specific": {
+    "frame": "This is a ___ study, because it goes from ___. It is ___, since the data come from the past.",
+    "slots": {
+     "a": {
+      "label": "Design",
+      "options": [
+       "cohort",
+       "case-control",
+       "cross-sectional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A case-control study would start with people who have cataracts.",
+       "2": "Exposure and outcome are not measured at one moment."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "exposure to outcome",
+       "outcome to exposure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It starts with the kind of work and then looks at the eyes."
+      }
+     },
+     "c": {
+      "label": "Timing",
+      "options": [
+       "retrospective",
+       "prospective"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A prospective study would start today and wait."
+      }
+     }
+    },
+    "model": "This is a cohort study, because it goes from exposure to outcome. It is retrospective, since the data come from the past."
+   }
+  },
+  {
+   "id": "bst-cohort-case-control-17",
+   "unit": "study-design",
+   "topic": "cohort-case-control",
+   "type": "single",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which design is a snapshot of one moment?",
+   "options": [
+    "A cohort study",
+    "A case-control study",
+    "A cross-sectional study",
+    "A crossover design"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Large health surveys are often of this kind. They are good at showing how common things are.",
+    "options": [
+     "It follows people over time.",
+     "It looks back from the disease to earlier exposures.",
+     "Right: exposure and outcome are recorded at the same time.",
+     "That is an experiment in which each person gets both treatments."
+    ]
+   }
+  }
+ ]
+}
