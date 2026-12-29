@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "chi-square-goodness-of-fit-s1": {
+   "kind": "quantitative",
+   "title": "Falls on a hospital ward",
+   "text": "A ward records each time a patient falls. In one year there were 90 falls. The three shifts are equally long, so the null hypothesis says that a fall is equally likely in each shift.",
+   "invented": true,
+   "table": {
+    "caption": "Falls by shift (invented data for practice)",
+    "cols": [
+     "Shift",
+     "Falls"
+    ],
+    "rows": [
+     [
+      "Day",
+      "24"
+     ],
+     [
+      "Evening",
+      "27"
+     ],
+     [
+      "Night",
+      "39"
+     ],
+     [
+      "Total",
+      "90"
+     ]
+    ]
+   }
+  },
+  "chi-square-goodness-of-fit-s2": {
+   "kind": "quantitative",
+   "title": "Who joined a sleep study?",
+   "text": "A sleep study recruits 200 adults from one county. The team wants to know whether the ages of its volunteers fit the ages of adults in the county.",
+   "invented": true,
+   "table": {
+    "caption": "Volunteers and county shares (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Volunteers",
+     "Share of the county"
+    ],
+    "rows": [
+     [
+      "18 to 39",
+      "58",
+      "40%"
+     ],
+     [
+      "40 to 64",
+      "72",
+      "35%"
+     ],
+     [
+      "65 and over",
+      "70",
+      "25%"
+     ]
+    ]
+   }
+  },
+  "chi-square-goodness-of-fit-s3": {
+   "kind": "quantitative",
+   "title": "First flower for a hawkmoth",
+   "text": "Each of 60 hawkmoths is released alone in a tent with five paper flowers of different colors. The researchers write down the first flower that it visits. The null hypothesis says that all five colors are equally likely.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a goodness-of-fit test, df = 4, p = 0.065 (invented data for practice)",
+    "cols": [
+     "Color",
+     "Observed",
+     "Expected",
+     "Contribution"
+    ],
+    "rows": [
+     [
+      "White",
+      "20",
+      "12",
+      "5.333"
+     ],
+     [
+      "Yellow",
+      "14",
+      "12",
+      "0.333"
+     ],
+     [
+      "Pink",
+      "10",
+      "12",
+      "0.333"
+     ],
+     [
+      "Blue",
+      "9",
+      "12",
+      "0.750"
+     ],
+     [
+      "Red",
+      "7",
+      "12",
+      "2.083"
+     ],
+     [
+      "Total",
+      "60",
+      "60",
+      "8.833"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-chi-square-goodness-of-fit-1",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many falls does the null hypothesis predict for the night shift?",
+   "stimulus": "chi-square-goodness-of-fit-s1",
+   "why": {
+    "correct": "Each shift should get one third of the falls: $\\frac{90}{3} = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "39 is the observed count. The expected count comes from the null hypothesis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-2",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the chi-square statistic. Then give its value.",
+   "stimulus": "chi-square-goodness-of-fit-s1",
+   "why": {
+    "correct": "$\\frac{36}{30} + \\frac{9}{30} + \\frac{81}{30} = 1.2 + 0.3 + 2.7 = 4.2$."
+   },
+   "setup": {
+    "answer": "(24 - 30)^2/30 + (27 - 30)^2/30 + (39 - 30)^2/30",
+    "mistakes": [
+     {
+      "expr": "(24 - 30)/30 + (27 - 30)/30 + (39 - 30)/30",
+      "why": "Square each difference first. Without squares the differences cancel to 0."
+     },
+     {
+      "expr": "(24 - 30)^2/24 + (27 - 30)^2/27 + (39 - 30)^2/39",
+      "why": "Divide by the expected count, 30, not by the observed count."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "chiSquare",
+      "args": [
+       [
+        24,
+        27,
+        39
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-3",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The p-value is 0.12. What should the ward conclude at α = 0.05?",
+   "stimulus": "chi-square-goodness-of-fit-s1",
+   "options": [
+    "Falls are equally likely in each shift",
+    "The data do not show a difference in falls",
+    "Night staff take less care, since 39 is the largest count",
+    "There is a 12% chance that the shifts have equal risk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "p is above 0.05, so fail to reject. A real difference may still be there.",
+    "options": [
+     "That would claim that the null hypothesis is true. The test cannot show that.",
+     "Right: a gap this large comes up by chance about 12 times in 100.",
+     "The test does not support a difference, and it says nothing about causes.",
+     "The p-value is worked out as if the risks were equal. It is not the chance of that."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-4",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Next year the ward counts 180 falls: 48, 54 and 78. The proportions are the same as before. What happens to the chi-square statistic?",
+   "stimulus": "chi-square-goodness-of-fit-s1",
+   "options": [
+    "It stays at 4.2, since the proportions are the same",
+    "It is cut in half to 2.1, since the sample is larger",
+    "It grows by a factor of 4 to 16.8, since gaps are squared",
+    "It doubles to 8.4, which is now above the critical value of 5.99"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If all counts are multiplied by the same number, so is chi-square.",
+    "options": [
+     "Chi-square works with counts, and the counts have changed.",
+     "A larger sample makes the same pattern stronger evidence, not weaker.",
+     "The squares grow by a factor of 4, but you divide by expected counts that are twice as large.",
+     "Right: the same pattern in twice as many falls gives twice the chi-square."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-5",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the expected number of volunteers aged 65 and over.",
+   "stimulus": "chi-square-goodness-of-fit-s2",
+   "why": {
+    "correct": "$200 \\times 0.25 = 50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        3
+       ]
+      },
+      "why": "The groups are not equally large in the county. Use the 25% that the null hypothesis states."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-6",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the group aged 65 and over contribute to chi-square?",
+   "stimulus": "chi-square-goodness-of-fit-s2",
+   "why": {
+    "correct": "$\\frac{(70 - 50)^2}{50} = \\frac{400}{50} = 8$. This is more than half of the total, 14.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiTerm",
+     "args": [
+      70,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        70
+       ]
+      },
+      "why": "Divide by the expected count, 50, not by the observed count."
+     },
+     {
+      "value": 20,
+      "why": "20 is just the difference. Square it, then divide by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-7",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many degrees of freedom does this test have?",
+   "stimulus": "chi-square-goodness-of-fit-s2",
+   "why": {
+    "correct": "Three categories, so $3 - 1 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        200,
+        1
+       ]
+      },
+      "why": "In this test the degrees of freedom come from the number of categories, not from the number of people."
+     },
+     {
+      "value": 3,
+      "why": "One is lost, because the counts have to add up to 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-8",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chi-square is 14.1 and p = 0.0009. What does this mean for the study?",
+   "stimulus": "chi-square-goodness-of-fit-s2",
+   "options": [
+    "Its volunteers do not match the ages of the county",
+    "Older adults in this county sleep worse than younger adults do",
+    "The county should correct its published shares of the age groups",
+    "The sample of 200 adults was too small for a test of this kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A goodness-of-fit test can check whether a sample resembles its population in one known respect.",
+    "options": [
+     "Right: older adults are overrepresented and young adults are underrepresented.",
+     "The test looked at who joined. No sleep was measured.",
+     "The shares of the county are the stated standard. The sample is what differs.",
+     "The expected counts are 80, 70 and 50, which is plenty."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-9",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which color is furthest from what the null hypothesis predicts?",
+   "stimulus": "chi-square-goodness-of-fit-s3",
+   "options": [
+    "Red, because it has the lowest count",
+    "Yellow, because its count of 14 is above 12",
+    "White, because it adds the most",
+    "Pink, because it is close to 12"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The contributions show where a misfit comes from.",
+    "options": [
+     "Its contribution, 2.083, is the second largest.",
+     "Its contribution is just 0.333.",
+     "Right: 5.333 of the total of 8.833 comes from white.",
+     "Being close to the expected count means that it fits well."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-10",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of p = 0.065?",
+   "stimulus": "chi-square-goodness-of-fit-s3",
+   "options": [
+    "The moths choose at random, with no color preference",
+    "White is preferred, since its contribution is above 3.84",
+    "The test is not valid, since the counts differ so much",
+    "The evidence against equal preference is weak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fail to reject at α = 0.05, and say what was seen: white led with 20 of 60.",
+    "options": [
+     "The test did not show that. It just failed to rule it out.",
+     "A single category was not tested here. The test judged all five together.",
+     "Unequal counts are what the test is for. The expected counts are all 12.",
+     "Right: 0.065 is not far above 0.05, and 60 moths are not many for five colors."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-11",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose 120 moths had given exactly the same percentages. What would chi-square be?",
+   "stimulus": "chi-square-goodness-of-fit-s3",
+   "why": {
+    "correct": "All counts double, so chi-square doubles: $2 \\times 8.833 = 17.7$. With 4 degrees of freedom that gives p = 0.001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       40,
+       28,
+       20,
+       18,
+       14
+      ],
+      [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8.8333,
+        4
+       ]
+      },
+      "why": "The squared gaps are 4 times as large, but the expected counts are twice as large."
+     },
+     {
+      "value": 8.833,
+      "why": "Chi-square works with counts, so it does not stay the same."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-12",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a goodness-of-fit test compare?",
+   "options": [
+    "The means of several groups",
+    "The counts in the categories of one variable with stated proportions",
+    "The counts of two categorical variables with each other",
+    "The standard deviation of a sample with that of a population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One sample, one categorical variable, and one set of proportions from outside the data.",
+    "options": [
+     "The data here are counts in categories, not measurements.",
+     "Right: one categorical variable, and proportions named in advance.",
+     "That needs a table with rows and columns, a later topic.",
+     "The test is about how units fall into categories."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-13",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these questions calls for a goodness-of-fit test?",
+   "options": [
+    "Do male and female newts differ in mean length?",
+    "Does a sample of 25 fish have a mean mercury level of 0.3 ppm?",
+    "Do gulls use four types of roof in proportion to their area?",
+    "Does the height of a tree go with its age?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for counts in categories and a set of proportions that comes from outside the sample.",
+    "options": [
+     "A numerical variable in two groups: a two-sample t-test.",
+     "One mean against a stated value: a one-sample t-test.",
+     "Right: one categorical variable, with proportions given by the areas.",
+     "Two numerical variables call for other methods."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-14",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student plans a goodness-of-fit test. Which of these plans would make the result invalid? Select all that apply.",
+   "options": [
+    "Entering the percentages in place of the counts",
+    "Using expected proportions that are unequal",
+    "Counting ten bites from the same mosquito as ten units",
+    "Having six categories in place of three or four"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Use counts of independent units.",
+    "options": [
+     "Right: the size of the sample is then lost, and chi-square comes out as if there were 100 units.",
+     "That is fine. They just have to add up to 1.",
+     "Right: bites by one insect are not independent.",
+     "More categories add degrees of freedom. Nothing else changes."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-15",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A null hypothesis gives four categories the proportions 0.50, 0.30, 0.15 and 0.05. What is the smallest sample that gives each category an expected count of at least 5?",
+   "why": {
+    "correct": "The rarest category decides: $0.05 \\times n \\ge 5$, so $n = \\frac{5}{0.05} = 100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        0.5
+       ]
+      },
+      "why": "That works for the most common category. The rarest one, 5%, needs the most units."
+     },
+     {
+      "value": 20,
+      "why": "20 units give a total of 20, but the rarest category would expect just 1 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-16",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does chi-square use just the upper tail, even though the question is \"does it differ in any direction?\"",
+   "options": [
+    "Squaring turns a gap in either direction into a larger value",
+    "The alternative hypothesis names one direction in advance",
+    "The lower tail holds results with too few units to be tested",
+    "Counts are positive numbers, so one tail has to be left out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So there is no \"two-sided\" version, and you never double the p-value.",
+    "options": [
+     "Right: too many and too few both push chi-square up.",
+     "The alternative says that at least one proportion differs, in any way.",
+     "A small chi-square means that the counts lie close to the expected ones.",
+     "The differences O − E can be negative. It is the square that removes the sign."
+    ]
+   }
+  },
+  {
+   "id": "bst-chi-square-goodness-of-fit-17",
+   "unit": "categorical-tests",
+   "topic": "chi-square-goodness-of-fit",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A park is 60% meadow, 30% wood and 10% marsh. Of 150 frog spawn clumps, 72 are in meadow, 45 in wood and 33 in marsh. Chi-square is 23.2 with p below 0.001. Complete the report.",
+   "why": {
+    "correct": "Report the decision, then where the misfit is and in which direction."
+   },
+   "specific": {
+    "frame": "The clumps ___ spread in proportion to area. The largest contribution comes from the ___, with ___ clumps than expected.",
+    "slots": {
+     "a": {
+      "label": "Decision",
+      "options": [
+       "are not",
+       "are"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p is below 0.001, so the null hypothesis is rejected."
+      }
+     },
+     "b": {
+      "label": "Habitat",
+      "options": [
+       "marsh",
+       "meadow",
+       "wood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Meadow contributes (72 − 90)² ÷ 90 = 3.6. The marsh contributes 21.6.",
+       "2": "Wood has exactly the 45 clumps that were expected."
+      }
+     },
+     "c": {
+      "label": "Direction",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The marsh was expected to hold 15 clumps, and it holds 33."
+      }
+     }
+    },
+    "model": "The clumps are not spread in proportion to area. The largest contribution comes from the marsh, with more clumps than expected."
+   }
+  }
+ ]
+}

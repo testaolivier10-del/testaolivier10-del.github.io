@@ -1,0 +1,63 @@
+<p>Each of 120 wolf spiders is put alone into a box with four equally large hiding places: bark, leaves, stones and moss. An hour later 41 are under bark, 33 in the leaves, 19 under stones and 27 in the moss (invented data). If spiders did not care, you would expect 30 in each. Do they care?</p>
+
+<h2>One variable, several categories</h2>
+<p>With two categories you could test one proportion, as in the binomial test. Here there are four. Testing each on its own would give four separate answers. We want one answer for the whole set: do these counts fit the stated proportions? That is a <b>goodness-of-fit test</b>.</p>
+<ul>
+<li><b><i>H</i><sub>0</sub>:</b> the proportions in the population are the stated ones. Here each is 0.25.</li>
+<li><b><i>H</i><sub>A</sub>:</b> at least one proportion is different. The alternative does not say which one.</li>
+</ul>
+<p>The stated proportions come from outside the data: an even split, a known population, the area of each habitat, a theory.</p>
+
+<h2>Expected counts</h2>
+<p>Take the null hypothesis at its word and ask what it predicts. The expected count is the total times the stated proportion: $E = 120 \times 0.25 = 30$. An expected count is an average over many imagined studies, so it does not have to be a whole number. Do not round it.</p>
+<figure id="fig-spiders" data-fig="chi-square-spiders"><figcaption>Bark lies 11 above the line and stones 11 below. How large is the misfit as a whole?</figcaption></figure>
+
+<h2>The chi-square statistic</h2>
+<p>To sum up all the gaps in one number, add the <b>contribution</b> of each category:</p>
+<p>$$\chi^2 = \sum \frac{(O - E)^2}{E}$$</p>
+<p>The sign χ is the Greek letter chi (say "kye"). This sum is called the <b>Pearson chi-square</b> statistic, after Karl Pearson, or just chi-square. The square keeps gaps above and below from canceling. Dividing by $E$ puts each gap in proportion: missing by 11 is a lot when you expect 30, and little when you expect 3,000.</p>
+<div class="worked">
+<p><b>Worked problem: spiders.</b> Test at α = 0.05 whether the four places are equally popular.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: each place has proportion 0.25. <i>H</i><sub>A</sub>: at least one proportion differs.</p>
+<p><b>2. Conditions.</b> One spider per box, so the choices are independent. Each expected count is 30, well above 5.</p>
+<p><b>3. Contributions.</b> $\frac{11^2}{30} = 4.03$, $\frac{3^2}{30} = 0.30$, $\frac{(-11)^2}{30} = 4.03$ and $\frac{(-3)^2}{30} = 0.30$.</p>
+<p><b>4. Statistic.</b> $\chi^2 = 4.03 + 0.30 + 4.03 + 0.30 = 8.67$, from unrounded parts.</p>
+<p><b>5. Degrees of freedom.</b> $4 - 1 = 3$.</p>
+<p><b>6. Decision.</b> The critical value is 7.815, and p = 0.034. Reject.</p>
+<p><b>7. Conclusion.</b> The spiders do not use the four places equally. More than expected chose bark, and fewer chose stones.</p>
+<p><b>8. What it does not show.</b> The test does not say why. Bark may be darker, warmer or just easier to climb under.</p>
+</div>
+
+<h2>Why categories minus 1?</h2>
+<p>Once you know that 41, 33 and 19 of 120 spiders sit in three places, the fourth count has to be 27. Three counts are free, so there are 3 degrees of freedom. Note what is missing: the number of spiders. In a t-test the degrees of freedom grow with the sample. Here they depend on the number of categories.</p>
+<p>If the null hypothesis is true and the counts are large enough, the statistic follows a chi-square distribution (from Tests and intervals for variances) with these degrees of freedom. The curve starts at 0, leans to the right, and has its mean at df. With 3 degrees of freedom, values around 3 are ordinary.</p>
+<figure id="fig-curve" data-fig="chi-square-curve-three-df"><figcaption>Large values are evidence against the null hypothesis. So the p-value is the area to the right, and it is never doubled.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>df</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><th>Critical value, α = 0.05</th><td>3.841</td><td>5.991</td><td>7.815</td><td>9.488</td><td>11.070</td></tr></tbody>
+</table>
+
+<h2>When the proportions are not equal</h2>
+<div class="worked">
+<p><b>Worked problem: mussels on a riverbed.</b> The bed of a river is 50% gravel, 30% sand and 20% rock. In random plots, biologists find 80 mussels: 29 on gravel, 33 on sand and 18 on rock. Do mussels settle in proportion to area?</p>
+<p><b>1. Expected.</b> $80 \times 0.50 = 40$, $80 \times 0.30 = 24$ and $80 \times 0.20 = 16$. They add up to 80.</p>
+<p><b>2. Statistic.</b> $\frac{(29 - 40)^2}{40} + \frac{(33 - 24)^2}{24} + \frac{(18 - 16)^2}{16} = 3.03 + 3.38 + 0.25 = 6.65$.</p>
+<p><b>3. Decision.</b> df = 2, the critical value is 5.991, and p = 0.036. Reject.</p>
+<p><b>4. Conclusion.</b> Mussels are not spread in proportion to area. Sand holds more than its share and gravel less. This is a pattern in one river. It does not show that mussels choose sand, since more of them may die on gravel.</p>
+</div>
+
+<h2>What the test needs</h2>
+<ul>
+<li><b>Counts of independent units.</b> Each unit falls into exactly one category. If mussels sit in clumps, 80 mussels are not 80 separate pieces of evidence.</li>
+<li><b>Expected counts that are not too small.</b> The usual rule asks for at least 5 in each category. Some classes allow a few between 1 and 5. The rule is about expected counts, so an observed count of 0 is no problem in itself.</li>
+</ul>
+<p>With small expected counts, collect more data, join categories that belong together, or use an exact test on a computer.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using percents.</b> 40% of 10 units and 40% of 1,000 units are very different evidence. Use counts.</li>
+<li><b>Dividing by the observed count.</b> The expected count goes below the line.</li>
+<li><b>Taking df from the sample size.</b> Count categories.</li>
+<li><b>Saying "the data fit, so the theory is right".</b> Say that the counts are compatible with it.</li>
+<li><b>Stopping at the p-value.</b> Name the categories that stand out, and the direction.</li>
+</ul>
