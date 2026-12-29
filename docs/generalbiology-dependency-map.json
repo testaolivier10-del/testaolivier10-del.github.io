@@ -13946,6 +13946,96 @@
    ]
   },
   {
+   "id": "osmoregulation",
+   "term": "osmoregulation",
+   "aliases": [],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "osmosis",
+    "osmolarity"
+   ]
+  },
+  {
+   "id": "osmoconformer",
+   "term": "osmoconformer",
+   "aliases": [
+    "osmoconformers",
+    "osmoregulator",
+    "osmoregulators"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "osmoregulation"
+   ]
+  },
+  {
+   "id": "salt-gland",
+   "term": "salt gland",
+   "aliases": [
+    "salt glands"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "osmoregulation",
+    "active-transport"
+   ]
+  },
+  {
+   "id": "nitrogenous-waste",
+   "term": "nitrogenous waste",
+   "aliases": [
+    "nitrogenous wastes"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "urea-waste",
+   "term": "urea (nitrogen waste)",
+   "aliases": [
+    "ammonia (nitrogen waste)"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "nitrogenous-waste"
+   ]
+  },
+  {
+   "id": "uric-acid",
+   "term": "uric acid",
+   "aliases": [],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "nitrogenous-waste"
+   ]
+  },
+  {
+   "id": "protonephridium",
+   "term": "protonephridium",
+   "aliases": [
+    "protonephridia",
+    "metanephridium",
+    "metanephridia"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "osmoregulation"
+   ]
+  },
+  {
+   "id": "malpighian-tubule",
+   "term": "Malpighian tubule",
+   "aliases": [
+    "Malpighian tubules"
+   ],
+   "taughtIn": "osmoregulation-nitrogen-waste",
+   "dependsOn": [
+    "osmoregulation"
+   ]
+  },
+  {
    "id": "innate-immunity",
    "term": "innate immunity",
    "aliases": [
@@ -15148,6 +15238,108 @@
    "aliases": [],
    "taughtIn": "mutualism-parasitism",
    "dependsOn": []
+  },
+  {
+   "id": "species-diversity",
+   "term": "species diversity",
+   "aliases": [],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": []
+  },
+  {
+   "id": "species-richness",
+   "term": "species richness",
+   "aliases": [],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "species-diversity"
+   ]
+  },
+  {
+   "id": "relative-abundance-species",
+   "term": "relative abundance (of a species)",
+   "aliases": [
+    "species evenness"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "species-diversity"
+   ]
+  },
+  {
+   "id": "shannon-index",
+   "term": "Shannon diversity index",
+   "aliases": [
+    "Shannon index",
+    "Shannon diversity"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "trophic-level",
+   "term": "trophic level",
+   "aliases": [
+    "trophic levels"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": []
+  },
+  {
+   "id": "producer-consumer",
+   "term": "producer (primary)",
+   "aliases": [
+    "primary consumer",
+    "secondary consumer",
+    "tertiary consumer"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "trophic-level"
+   ]
+  },
+  {
+   "id": "food-web",
+   "term": "food web (of a community)",
+   "aliases": [
+    "food chain (of a community)"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "trophic-level"
+   ]
+  },
+  {
+   "id": "foundation-species",
+   "term": "foundation species",
+   "aliases": [
+    "dominant species",
+    "ecosystem engineer"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": []
+  },
+  {
+   "id": "keystone-species",
+   "term": "keystone species",
+   "aliases": [],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": []
+  },
+  {
+   "id": "trophic-cascade",
+   "term": "trophic cascade",
+   "aliases": [
+    "trophic cascades",
+    "top-down control",
+    "bottom-up control"
+   ],
+   "taughtIn": "food-webs-keystone-species",
+   "dependsOn": [
+    "trophic-level"
+   ]
   }
  ],
  "circularDependencies": []

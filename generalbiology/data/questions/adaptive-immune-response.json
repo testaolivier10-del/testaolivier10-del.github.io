@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "adaptive-immune-response-s1": {
+   "kind": "quantitative",
+   "title": "Who needs whom?",
+   "text": "B cells and T cells that fit one protein are grown in dishes, with or without this protein. In dish 5 a fine filter keeps the two kinds of cell apart, but fluid and small proteins pass through.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody made in five dishes (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Cells",
+     "Protein added",
+     "Antibody after 5 days (units)"
+    ],
+    "rows": [
+     [
+      "1",
+      "B cells",
+      "yes",
+      "2"
+     ],
+     [
+      "2",
+      "B cells and helper T cells",
+      "yes",
+      "84"
+     ],
+     [
+      "3",
+      "B cells and helper T cells",
+      "no",
+      "3"
+     ],
+     [
+      "4",
+      "B cells and cytotoxic T cells",
+      "yes",
+      "3"
+     ],
+     [
+      "5",
+      "B cells and helper T cells, filter between",
+      "yes",
+      "9"
+     ]
+    ]
+   }
+  },
+  "adaptive-immune-response-s2": {
+   "kind": "quantitative",
+   "title": "Who gets killed?",
+   "text": "Cytotoxic T cells are taken from a mouse of strain K that has recovered from virus A. They are mixed with target cells for four hours. Strain L has other MHC molecules.",
+   "invented": true,
+   "table": {
+    "caption": "Target cells after four hours (invented data for practice)",
+    "cols": [
+     "Target cells",
+     "Infected with",
+     "Dead targets (%)"
+    ],
+    "rows": [
+     [
+      "Strain K",
+      "virus A",
+      "64"
+     ],
+     [
+      "Strain K",
+      "virus B",
+      "10"
+     ],
+     [
+      "Strain K",
+      "nothing",
+      "10"
+     ],
+     [
+      "Strain L",
+      "virus A",
+      "11"
+     ],
+     [
+      "Strain K, no T cells added",
+      "virus A",
+      "10"
+     ]
+    ]
+   }
+  },
+  "adaptive-immune-response-s3": {
+   "kind": "quantitative",
+   "title": "How strong is the serum?",
+   "text": "Serum is the clear part of clotted blood and holds the antibodies. Serum of a recovered patient is diluted and mixed with a virus. The mix goes on a layer of cells, and each infection leaves a small hole.",
+   "invented": true,
+   "table": {
+    "caption": "Virus infections with and without serum (invented data for practice)",
+    "cols": [
+     "Serum",
+     "Holes in the layer"
+    ],
+    "rows": [
+     [
+      "none",
+      "80"
+     ],
+     [
+      "diluted 1 in 10,000",
+      "78"
+     ],
+     [
+      "diluted 1 in 1,000",
+      "40"
+     ],
+     [
+      "diluted 1 in 100",
+      "4"
+     ],
+     [
+      "diluted 1 in 10",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-adaptive-immune-response-1",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do dishes 1, 2 and 4 show together?",
+   "stimulus": "adaptive-immune-response-s1",
+   "options": [
+    "B cells make plenty of antibody without any help",
+    "Any kind of T cell can help the B cells",
+    "B cells need help from helper T cells",
+    "Helper T cells make the antibody themselves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For most protein antigens, a B cell needs two signals: the antigen and a helper T cell.",
+    "options": [
+     "Dish 1 gave just 2 units.",
+     "Cytotoxic T cells did not, in dish 4.",
+     "Right: antibody is high in the dish where both are present.",
+     "These dishes alone do not rule it out, but antibodies come from the B cell line."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-2",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does dish 5 add to the story?",
+   "stimulus": "adaptive-immune-response-s1",
+   "options": [
+    "Contact between the cells matters",
+    "Cytokines from T cells have no effect",
+    "The protein could not reach the B cells",
+    "The filter killed the helper T cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The helper T cell touches the B cell and talks to it with surface proteins and cytokines.",
+    "options": [
+     "Right: cytokines pass the filter, yet the yield fell from 84 to 9.",
+     "The yield of 9 is above that of dish 1, so they may help a little.",
+     "Small proteins pass through the filter.",
+     "Nothing shows that, and a filter alone does not harm cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-3",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of dishes shows that the protein itself is needed?",
+   "stimulus": "adaptive-immune-response-s1",
+   "options": [
+    "Dishes 1 and 2",
+    "Dishes 1 and 5",
+    "Dishes 2 and 5",
+    "Dishes 2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the pair in which one thing differs.",
+    "options": [
+     "They differ in the T cells.",
+     "They differ in the T cells and the filter.",
+     "They differ in the filter.",
+     "Right: same cells, with and without the protein."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-4",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does a B cell get the piece of protein that it shows to the helper T cell?",
+   "stimulus": "adaptive-immune-response-s1",
+   "options": [
+    "The T cell hands it over",
+    "It takes in the protein bound to its receptor",
+    "It reads the gene for the protein",
+    "It takes it from a plasma cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why the B cell and its helper respond to the same antigen, though often to different parts of it.",
+    "options": [
+     "The T cell is the one that needs to see it.",
+     "Right: it cuts the protein up and shows pieces on MHC class II.",
+     "The B cell has no such gene.",
+     "Plasma cells come later and release antibodies."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-5",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 10% of the targets die without any T cells. Of the other 90%, what percent did the T cells kill in the first row?",
+   "stimulus": "adaptive-immune-response-s2",
+   "why": {
+    "correct": "$\\frac{64 - 10}{90} = \\frac{54}{90} = 0.60$, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        10
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "You removed the 10% that die anyway. Now divide by the 90% that were left to kill."
+     },
+     {
+      "value": 64,
+      "why": "Take off the 10% that die without T cells first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-6",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Strain L cells with virus A are not killed. Why?",
+   "stimulus": "adaptive-immune-response-s2",
+   "options": [
+    "Virus A does not infect strain L",
+    "The T cells had already died",
+    "The pieces sit on other MHC molecules",
+    "Strain L cells have no MHC molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "T cells recognize a foreign piece on their own kind of plate.",
+    "options": [
+     "The table says that they are infected.",
+     "The same T cells killed strain K cells.",
+     "Right: a T cell receptor binds the piece and the MHC molecule together.",
+     "They have a different version."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-7",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which result shows that the killing is specific for one virus?",
+   "stimulus": "adaptive-immune-response-s2",
+   "options": [
+    "64% against 10% with virus B",
+    "64% against 11% with strain L",
+    "10% without T cells",
+    "10% without a virus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each row answers its own question.",
+    "options": [
+     "Right: same strain, other virus, no killing above the background.",
+     "That shows the need for the right MHC molecule.",
+     "That is the background.",
+     "That shows that healthy cells are spared."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-8",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does serum diluted 1 in 100 cut the number of infections?",
+   "stimulus": "adaptive-immune-response-s3",
+   "why": {
+    "correct": "$\\frac{80 - 4}{80} = 0.95$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        4
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share of infections that still happen. The cut is the rest."
+     },
+     {
+      "value": 76,
+      "why": "That is the number of holes prevented. Divide it by 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-9",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the antibodies most likely doing here?",
+   "stimulus": "adaptive-immune-response-s3",
+   "options": [
+    "Punching holes in the layer of cells",
+    "Covering the parts the virus attaches with",
+    "Calling macrophages to the dish",
+    "Killing the cells that are infected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No other immune cell is needed for this effect.",
+    "options": [
+     "The holes come from the virus. More antibody means fewer of them.",
+     "Right: a covered virus cannot enter. This is neutralization.",
+     "The dish holds one kind of cell.",
+     "Then holes would appear all the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-10",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You need 5 mL of serum diluted 1 in 1,000. How many µL of serum do you take? (1 mL = 1,000 µL)",
+   "stimulus": "adaptive-immune-response-s3",
+   "why": {
+    "correct": "5 mL are 5,000 µL, and $\\frac{5000}{1000} = 5$ µL. Then add fluid up to 5 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "µL",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That would be a dilution of 1 in 100."
+     },
+     {
+      "value": 0.005,
+      "why": "That is in mL. Multiply by 1,000 for µL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-11",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second patient’s serum cuts the holes to 40 when diluted 1 in 100. How do the two compare?",
+   "stimulus": "adaptive-immune-response-s3",
+   "options": [
+    "The second has 10 times as many of these antibodies",
+    "Both have equal amounts, since both reach 40",
+    "The second has no antibodies against the virus",
+    "The first is about 10 times as strong"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The more you can dilute a serum, the more antibody it holds, or the better its antibodies bind.",
+    "options": [
+     "It has to be used stronger, so it is weaker.",
+     "They reach it at different dilutions.",
+     "It halves the infections, so it has some.",
+     "Right: it does the same job when diluted ten times more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-12",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of a plasma cell?",
+   "options": [
+    "Swallowing bacteria in the tissue",
+    "Releasing large numbers of antibodies",
+    "Killing cells that hold a virus",
+    "Showing pieces of antigen to T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Structure fits function: a factory for one exported protein.",
+    "options": [
+     "That is a phagocyte.",
+     "Right: it is packed with rough endoplasmic reticulum for this.",
+     "That is a cytotoxic T cell.",
+     "That is an antigen-presenting cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-13",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two kinds of T cell, two kinds of plate.",
+   "why": {
+    "correct": "A memory aid: 4 × 2 = 8 and 8 × 1 = 8."
+   },
+   "specific": {
+    "frame": "A helper T cell carries ___ and reads pieces on MHC class ___. A cytotoxic T cell carries CD8 and reads pieces on MHC class ___.",
+    "slots": {
+     "a": {
+      "label": "Marker",
+      "options": [
+       "CD4",
+       "CD8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That marks cytotoxic T cells."
+      }
+     },
+     "b": {
+      "label": "Helper reads",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class I shows what a cell makes inside. That is for killers."
+      }
+     },
+     "c": {
+      "label": "Killer reads",
+      "options": [
+       "I",
+       "II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class II is on a few immune cells, which should be helped and not killed."
+      }
+     }
+    },
+    "model": "A helper T cell carries CD4 and reads MHC class II. A cytotoxic T cell carries CD8 and reads MHC class I."
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-14",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus has just entered lung cells and is copying itself there. Which defender can end this at the source?",
+   "options": [
+    "Antibodies in the blood plasma",
+    "Lysozyme in the mucus",
+    "Cytotoxic T cells",
+    "Plasma cells in the bone marrow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antibodies for what is outside, T cells for what is hidden inside.",
+    "options": [
+     "They do not get into cells. They catch viruses outside.",
+     "It cuts bacterial walls.",
+     "Right: they find the pieces on MHC class I and make the infected cells go through apoptosis.",
+     "They release antibodies, which stay outside the infected cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-15",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can antibodies do once they have bound a bacterium? Select all that apply.",
+   "options": [
+    "Mark it so that phagocytes grab it",
+    "Cut its DNA into pieces",
+    "Enter it and stop its ribosomes",
+    "Switch on the complement system"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Antibodies mostly mark and block. Others do the killing.",
+    "options": [
+     "Right: this is opsonization. Phagocytes have receptors for the stem of the Y.",
+     "Not right: antibodies bind. They are not enzymes that cut DNA.",
+     "Not right: they stay on the outside.",
+     "Right: this can lead to holes in the membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-16",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In untreated HIV infection, CD4 cells are lost. Why do antibody responses to new microbes also become weak?",
+   "options": [
+    "B cells need help from CD4 cells",
+    "Antibodies are made by CD4 cells",
+    "HIV destroys the antibodies",
+    "CD4 cells turn into B cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One lost cell type weakens both arms, because it directs both.",
+    "options": [
+     "Right: most B cell responses need a helper T cell. So do strong responses of cytotoxic T cells.",
+     "They are made by plasma cells, which come from B cells.",
+     "The number of helpers falls. The antibodies themselves are not the target.",
+     "The two lines are separate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-adaptive-immune-response-17",
+   "unit": "immune-system",
+   "topic": "adaptive-immune-response",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pregnancy test needs antibodies that all grip one exact hormone and nothing similar. Which source is best?",
+   "options": [
+    "Serum of an animal that got the hormone",
+    "Complement proteins from human blood",
+    "Macrophages grown with the hormone",
+    "A single clone that makes antibodies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One clone, one epitope, the same in each batch.",
+    "options": [
+     "It holds a mix from many clones, and some may grip similar hormones.",
+     "They are not specific for one hormone.",
+     "They do not make antibodies.",
+     "Right: these are monoclonal antibodies, all alike."
+    ]
+   }
+  }
+ ]
+}

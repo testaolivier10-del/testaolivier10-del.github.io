@@ -1,0 +1,71 @@
+{
+ "topic": "adaptive-immune-response",
+ "hook": "A virus is inside a cell in your lung. Antibodies drift by on the outside and cannot get in. How does your body notice what is going on behind a closed membrane?",
+ "prereq": [
+  {
+   "q": "What does MHC class I show on the cell surface?",
+   "options": [
+    "Pieces of proteins made inside the cell",
+    "Whole viruses",
+    "Antibodies"
+   ],
+   "correct": 0,
+   "why": "So a cell with a virus inside gives itself away.",
+   "review": "antigens-b-t-cells"
+  },
+  {
+   "q": "What is apoptosis?",
+   "options": [
+    "An orderly death of a cell from within",
+    "The bursting of a cell in pure water",
+    "The fusion of two cells"
+   ],
+   "correct": 0,
+   "why": "It is how a killed infected cell ends, without spilling much.",
+   "review": "signal-transduction"
+  }
+ ],
+ "figure": {
+  "figure": "adaptive-immune-response-route",
+  "caption": "Follow the arrows. Which cell stands at the fork?"
+ },
+ "chain": [
+  {
+   "cause": "A dendritic cell swallows a virus and moves to a lymph node",
+   "effect": "it shows pieces on MHC class II"
+  },
+  {
+   "cause": "A helper T cell that fits is switched on",
+   "effect": "it divides and releases cytokines"
+  },
+  {
+   "cause": "B cells with help become plasma cells",
+   "effect": "antibodies catch viruses outside cells"
+  },
+  {
+   "cause": "CD8 T cells become killers",
+   "effect": "infected cells go through apoptosis"
+  }
+ ],
+ "ideas": [
+  "Helper T cells (CD4, class II) direct. Cytotoxic T cells (CD8, class I) kill infected cells.",
+  "Humoral means antibodies in fluids. Cell-mediated means T cells attack cells.",
+  "Antibodies block, tag and call complement. They seldom kill by themselves.",
+  "The class of an antibody sets where it works: IgM first, IgG in blood, IgA in mucus and milk, IgE in allergy."
+ ],
+ "misconception": {
+  "wrong": "Antibodies enter infected cells and destroy the virus there.",
+  "right": "Antibodies work outside cells. Infected cells are found and killed by cytotoxic T cells."
+ },
+ "check": [
+  "gbi-adaptive-immune-response-1",
+  "gbi-adaptive-immune-response-2",
+  "gbi-adaptive-immune-response-5",
+  "gbi-adaptive-immune-response-6",
+  "gbi-adaptive-immune-response-8",
+  "gbi-adaptive-immune-response-11",
+  "gbi-adaptive-immune-response-13",
+  "gbi-adaptive-immune-response-14"
+ ],
+ "summary": "The adaptive response starts when a dendritic cell shows pieces of an antigen to a helper T cell. The helper switches on two arms. In the humoral arm B cells become plasma cells, whose antibodies block and mark microbes outside cells. In the cell-mediated arm cytotoxic T cells kill body cells that show foreign pieces on MHC class I. Monoclonal antibodies use this precision in tests and medicines."
+}
