@@ -3,7 +3,7 @@
   "cancer-vaccines-cytokines-s1": {
    "kind": "quantitative",
    "title": "A vaccine given before the cancer",
-   "text": "A country follows 1.7 million young women. About 528,000 had been vaccinated against human papillomavirus between 2006 and 2017 and about 1.14 million had not. Cervical cancer was found in 19 of the vaccinated and 538 of the unvaccinated women.",
+   "text": "A country follows 1.7 million young women. About 528,000 had been vaccinated against human papillomavirus between 2006 and 2017 and about 1.145 million had not. Cervical cancer was found in 19 of the vaccinated and 538 of the unvaccinated women.",
    "source": "Lei and colleagues, New England Journal of Medicine 2020, as reported by Karolinska Institutet",
    "table": {
     "caption": "Cervical cancer in one country",
@@ -20,7 +20,7 @@
      ],
      [
       "not vaccinated",
-      "1,140,000",
+      "1,145,000",
       "538"
      ]
     ]
@@ -140,17 +140,17 @@
    "q": "Write the setup for the rate in the unvaccinated group, in cases per 100,000 women. Then give the number.",
    "stimulus": "cancer-vaccines-cytokines-s1",
    "why": {
-    "correct": "$\\frac{538}{1{,}140{,}000} \\times 100{,}000 = 47$ per 100,000."
+    "correct": "$\\frac{538}{1{,}145{,}000} \\times 100{,}000 = 47$ per 100,000."
    },
    "setup": {
-    "answer": "538 / 1140000 * 100000",
+    "answer": "538 / 1145000 * 100000",
     "mistakes": [
      {
-      "expr": "538 / 1140000 * 1000",
+      "expr": "538 / 1145000 * 1000",
       "why": "That gives a rate per 1,000 women. The question asks per 100,000."
      },
      {
-      "expr": "1140000 / 538 * 100000",
+      "expr": "1145000 / 538 * 100000",
       "why": "The cases go above the line and the women below it."
      }
     ],
@@ -159,7 +159,7 @@
       "fn": "rate",
       "args": [
        538,
-       1140000,
+       1145000,
        100000
       ]
      },
@@ -423,7 +423,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A virus that bursts tumor cells is injected into one of three tumors in a patient. Tumors that were not injected also shrink. Why?",
+   "q": "A virus that bursts tumor cells is injected into one of three tumors in a patient. Tumors that were not injected also shrink, and no virus is found in them. Why?",
    "stimulus": "cancer-vaccines-cytokines-s3",
    "options": [
     "The bursting cells release antigens",
@@ -438,7 +438,7 @@
      "Right: T cells primed against them find the other tumors. The burst works as a vaccine made inside the body.",
      "They were tumors of the same cancer.",
      "No such signal is known.",
-     "Most of it stays where it was injected, and antibodies against it rise."
+     "Then it would have been found in them."
     ]
    }
   },
