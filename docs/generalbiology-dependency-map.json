@@ -4293,6 +4293,95 @@
    ]
   },
   {
+   "id": "prokaryote",
+   "term": "prokaryote",
+   "aliases": [
+    "prokaryotic",
+    "prokaryotic cell"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "cell"
+   ]
+  },
+  {
+   "id": "eukaryote",
+   "term": "eukaryote",
+   "aliases": [
+    "eukaryotic",
+    "eukaryotic cell"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "cell",
+    "organelle"
+   ]
+  },
+  {
+   "id": "archaea",
+   "term": "archaea",
+   "aliases": [
+    "archaeon",
+    "archaeal"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "prokaryote"
+   ]
+  },
+  {
+   "id": "plasma-membrane",
+   "term": "plasma membrane",
+   "aliases": [
+    "cell membrane"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "phospholipid-bilayer"
+   ]
+  },
+  {
+   "id": "cytoplasm",
+   "term": "cytoplasm",
+   "aliases": [
+    "cytosol",
+    "cytoplasmic"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "plasma-membrane"
+   ]
+  },
+  {
+   "id": "nucleoid",
+   "term": "nucleoid",
+   "aliases": [],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "prokaryote"
+   ]
+  },
+  {
+   "id": "ribosome",
+   "term": "ribosome",
+   "aliases": [
+    "ribosomal"
+   ],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "rna"
+   ]
+  },
+  {
+   "id": "cell-wall",
+   "term": "cell wall",
+   "aliases": [],
+   "taughtIn": "prokaryotic-eukaryotic",
+   "dependsOn": [
+    "plasma-membrane"
+   ]
+  },
+  {
    "id": "selective-permeability",
    "term": "selective permeability",
    "aliases": [
@@ -4354,6 +4443,78 @@
    "dependsOn": [
     "integral-protein",
     "carbohydrate"
+   ]
+  },
+  {
+   "id": "concentration-gradient",
+   "term": "concentration gradient",
+   "aliases": [],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "solute",
+    "molarity"
+   ]
+  },
+  {
+   "id": "diffusion",
+   "term": "diffusion",
+   "aliases": [
+    "simple diffusion"
+   ],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "concentration-gradient"
+   ]
+  },
+  {
+   "id": "dynamic-equilibrium",
+   "term": "dynamic equilibrium",
+   "aliases": [],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "diffusion"
+   ]
+  },
+  {
+   "id": "passive-transport",
+   "term": "passive transport",
+   "aliases": [],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "diffusion",
+    "selective-permeability"
+   ]
+  },
+  {
+   "id": "facilitated-diffusion",
+   "term": "facilitated diffusion",
+   "aliases": [],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "passive-transport",
+    "channel-protein",
+    "carrier-protein"
+   ]
+  },
+  {
+   "id": "channel-protein",
+   "term": "channel protein",
+   "aliases": [
+    "ion channel",
+    "gated channel"
+   ],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "integral-protein"
+   ]
+  },
+  {
+   "id": "carrier-protein",
+   "term": "carrier protein",
+   "aliases": [],
+   "taughtIn": "diffusion-channels",
+   "dependsOn": [
+    "integral-protein"
    ]
   },
   {

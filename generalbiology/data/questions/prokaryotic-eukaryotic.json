@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "prokaryotic-eukaryotic-s1": {
+   "kind": "quantitative",
+   "title": "Four cells from a hot spring",
+   "text": "A student collects cells at a hot spring and in the cooler pool below it, and looks at them under a microscope.",
+   "invented": true,
+   "table": {
+    "caption": "Four cells and what the student saw (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Width (µm)",
+     "Nucleus",
+     "Cell wall",
+     "Where it was found"
+    ],
+    "rows": [
+     [
+      "A",
+      "1.2",
+      "No",
+      "Yes",
+      "Cool pool"
+     ],
+     [
+      "B",
+      "45",
+      "Yes",
+      "Yes",
+      "Cool pool, green"
+     ],
+     [
+      "C",
+      "30",
+      "Yes",
+      "No",
+      "Cool pool, moving"
+     ],
+     [
+      "D",
+      "0.9",
+      "No",
+      "Yes",
+      "Spring water at 82 °C"
+     ]
+    ]
+   }
+  },
+  "prokaryotic-eukaryotic-s2": {
+   "kind": "quantitative",
+   "title": "Counting ribosomes",
+   "text": "A lab estimates the volume and the number of ribosomes of two cells that are growing quickly.",
+   "invented": true,
+   "table": {
+    "caption": "Ribosomes in two cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Volume (µm³)",
+     "Ribosomes"
+    ],
+    "rows": [
+     [
+      "Bacterium",
+      "1.5",
+      "30,000"
+     ],
+     [
+      "Mouse cell",
+      "4,000",
+      "8,000,000"
+     ]
+    ]
+   }
+  },
+  "prokaryotic-eukaryotic-s3": {
+   "kind": "quantitative",
+   "title": "Two drugs that block ribosomes",
+   "text": "The table shows how much of each drug is needed to cut protein building in half, using ribosomes from bacteria and ribosomes from human cells.",
+   "invented": true,
+   "table": {
+    "caption": "Amount of drug that halves protein building (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Bacterial ribosomes (µM)",
+     "Human ribosomes (µM)"
+    ],
+    "rows": [
+     [
+      "R",
+      "0.5",
+      "400"
+     ],
+     [
+      "S",
+      "0.4",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "prokaryotic-eukaryotic-s4": {
+   "kind": "quantitative",
+   "title": "Where does it glow?",
+   "text": "A lab adds two dyes to living cells. One glows red on DNA and the other glows green on ribosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Glow seen in two kinds of cell (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Red glow (DNA)",
+     "Green glow (ribosomes)"
+    ],
+    "rows": [
+     [
+      "1",
+      "One round spot with a sharp edge",
+      "Everywhere outside the spot"
+     ],
+     [
+      "2",
+      "A loose patch near the middle",
+      "Everywhere, right up to the patch and into its edges"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-prokaryotic-eukaryotic-1",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between a prokaryotic and a eukaryotic cell?",
+   "options": [
+    "A prokaryotic cell has no DNA, and a eukaryotic cell has some",
+    "A prokaryotic cell has no ribosomes, and a eukaryotic cell has many",
+    "A prokaryotic cell has no plasma membrane, and a eukaryotic cell has one",
+    "A prokaryotic cell has no nucleus, and a eukaryotic cell has one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The names say it. In Greek, <i>karyon</i> means kernel, which stands for the nucleus.",
+    "options": [
+     "Both kinds of cell carry DNA.",
+     "Both kinds need ribosomes to build proteins.",
+     "A cell of either kind is enclosed by a plasma membrane.",
+     "Right: in a prokaryote the DNA lies in the open, in the nucleoid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-2",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cells are prokaryotes?",
+   "stimulus": "prokaryotic-eukaryotic-s1",
+   "options": [
+    "B and C",
+    "A and D",
+    "A and B",
+    "C and D"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check for a nucleus first. Small size fits, but it is the nucleus that decides.",
+    "options": [
+     "Both have a nucleus.",
+     "Right: neither has a nucleus, and both are about 1 µm wide.",
+     "Cell B has a nucleus.",
+     "Cell C has a nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-3",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times wider is cell B than cell D?",
+   "stimulus": "prokaryotic-eukaryotic-s1",
+   "why": {
+    "correct": "$\\frac{45}{0.9} = 50$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      0.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 44.1,
+      "why": "That is the difference in µm. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-4",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cell C is placed in pure water. It swells and bursts, but cell B does not. Which feature in the table best explains this?",
+   "stimulus": "prokaryotic-eukaryotic-s1",
+   "options": [
+    "The nucleus, because it holds the contents of B together",
+    "The green color, because light keeps cell B from filling",
+    "The cell wall, because it holds B firmly from the outside",
+    "The width, because a wider cell takes in less water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two rows and look for the feature that differs and could do the job.",
+    "options": [
+     "Both cells have a nucleus, so it cannot explain the difference.",
+     "Nothing here links light to the swelling.",
+     "Right: a wall resists the push of the water that enters.",
+     "The widths are similar, and width does not stop a cell from bursting."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-5",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The student thinks cell D is an archaeon and not a bacterium. Which test would help most?",
+   "stimulus": "prokaryotic-eukaryotic-s1",
+   "options": [
+    "Find out which lipids make up its membrane",
+    "Check whether the cell has any ribosomes",
+    "Measure its length to the nearest 0.1 µm",
+    "Look for a membrane around its DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Living in hot water is a hint, but some bacteria do that too. Test something that differs between the groups.",
+    "options": [
+     "Right: archaea have membrane lipids that are built differently from those of bacteria.",
+     "Both groups have ribosomes, so this tells nothing.",
+     "Bacteria and archaea have the same range of sizes.",
+     "Neither group has one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-6",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many ribosomes does the bacterium have in each µm³?",
+   "stimulus": "prokaryotic-eukaryotic-s2",
+   "why": {
+    "correct": "$\\frac{30{,}000}{1.5} = 20{,}000$ per µm³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30000,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "ribosomes/µm³",
+    "askUnit": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 45000,
+      "why": "Divide by the volume to get the number in one µm³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-7",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more tightly packed are the ribosomes in the bacterium than in the mouse cell?",
+   "stimulus": "prokaryotic-eukaryotic-s2",
+   "why": {
+    "correct": "The mouse cell has 8,000,000 ÷ 4,000 = 2,000 per µm³. $\\frac{20{,}000}{2{,}000} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        30000,
+        1.5
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        8000000,
+        4000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is upside down. The bacterium has more in each µm³."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8000000,
+        30000
+       ]
+      },
+      "why": "That compares the totals. Divide each by its volume first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-8",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this suggest about the two cells?",
+   "stimulus": "prokaryotic-eukaryotic-s2",
+   "options": [
+    "The bacterium makes more protein in total each hour than the mouse cell",
+    "The mouse cell has no need for proteins outside its nucleus",
+    "The bacterium can make a lot of protein for its size",
+    "The mouse cell keeps its ribosomes in its nucleoid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare number per volume, not just number.",
+    "options": [
+     "The mouse cell has far more ribosomes in total.",
+     "It has eight million ribosomes making them.",
+     "Right: many ribosomes in each µm³ let a small cell grow and divide quickly.",
+     "A mouse cell is a eukaryote. It has a nucleus, not a nucleoid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-9",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of these bacteria would match the volume of one mouse cell?",
+   "stimulus": "prokaryotic-eukaryotic-s2",
+   "why": {
+    "correct": "$\\frac{4000}{1.5} = 2667$, so about 2,700 bacteria."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4000,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "Divide the large volume by the small one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-10",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of drug R is needed to affect the human ribosomes than the bacterial ones?",
+   "stimulus": "prokaryotic-eukaryotic-s3",
+   "why": {
+    "correct": "$\\frac{400}{0.5} = 800$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Dividing by 0.5 doubles the number. It does not halve it."
+     },
+     {
+      "value": 399.5,
+      "why": "That is the difference. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-11",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can one drug act on bacterial ribosomes and hardly touch human ones?",
+   "stimulus": "prokaryotic-eukaryotic-s3",
+   "options": [
+    "The two kinds of ribosome differ in some of their parts",
+    "Human cells have no ribosomes, so the drug has nothing to act on",
+    "Bacterial ribosomes are kept in a nucleus, where the drug collects",
+    "Human ribosomes are made of lipid, so the drug slides off them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Differences between our cells and theirs are what many antibiotics rely on.",
+    "options": [
+     "Right: a drug can fit a part that human ribosomes shape differently.",
+     "Human cells have millions of them.",
+     "Bacteria have no nucleus.",
+     "Ribosomes of every cell are RNA and protein."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-12",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug is the better starting point for a medicine against bacteria?",
+   "stimulus": "prokaryotic-eukaryotic-s3",
+   "options": [
+    "Drug S, because it needs the smallest amount to act on bacteria",
+    "Drug R, because there is a wide gap between the two amounts",
+    "Drug S, because it treats both kinds of cell in the same way",
+    "Neither, because both drugs act on human ribosomes at some amount"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for harm to the microbe at an amount that spares the patient.",
+    "options": [
+     "That amount would affect human ribosomes nearly as much.",
+     "Right: a dose can stop the bacteria and stay far below what affects human cells.",
+     "That is the problem with it, not a benefit.",
+     "Nearly any substance does something at a high enough amount. The gap is what matters."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-13",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which structures give the red glow in cells 1 and 2?",
+   "stimulus": "prokaryotic-eukaryotic-s4",
+   "options": [
+    "A nucleoid in cell 1 and a nucleus in cell 2",
+    "A ribosome in cell 1 and a nucleoid in cell 2",
+    "A cell wall in cell 1 and a nucleus in cell 2",
+    "A nucleus in cell 1 and a nucleoid in cell 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sharp border means that something encloses the DNA.",
+    "options": [
+     "The sharp edge belongs to the nucleus, so this is reversed.",
+     "The red dye marks DNA. Ribosomes glow green.",
+     "Cell walls hold no DNA.",
+     "Right: a membrane gives a sharp edge, and a nucleoid has none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-14",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ribosomes build a protein by reading an RNA copy of a stretch of DNA. In which cell can they start reading the RNA while it is still being copied?",
+   "stimulus": "prokaryotic-eukaryotic-s4",
+   "options": [
+    "Cell 1, because its ribosomes are outside the spot",
+    "Cell 2, because no membrane keeps ribosomes from the DNA",
+    "Both cells, because RNA is copied from DNA in both",
+    "Neither cell, because RNA has to be finished first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A nucleus separates two steps in space. That slows things down a little and gives the cell more control.",
+    "options": [
+     "Outside the spot is where the RNA has not yet arrived.",
+     "Right: in a prokaryote both steps can run at once, in one place.",
+     "That is true, but in cell 1 the RNA must first leave the nucleus.",
+     "That holds for cell 1. In cell 2 nothing forces the wait."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-15",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab treats both cells with a soap that dissolves membranes. What should happen to the red glow of cell 1?",
+   "stimulus": "prokaryotic-eukaryotic-s4",
+   "options": [
+    "It spreads, because the layer around the DNA is gone",
+    "It turns green, because the DNA becomes a ribosome",
+    "It stays sharp, because the nucleus has a cell wall",
+    "It vanishes, because soap breaks DNA into nucleotides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This uses phospholipids from Lipids: soap mixes with their tails and pulls membranes apart.",
+    "options": [
+     "Right: the nucleus is enclosed by membrane, and soap breaks membranes apart.",
+     "DNA does not turn into ribosomes.",
+     "The nucleus is enclosed by membrane, not by a wall.",
+     "Soap breaks up lipids. It does not cut the backbone of DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-16",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would you find in a bacterium and also in one of your skin cells? Select all that apply.",
+   "options": [
+    "Ribosomes",
+    "A plasma membrane",
+    "A nucleus",
+    "A cell wall"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Four things are shared by all cells: plasma membrane, cytosol, DNA and ribosomes.",
+    "options": [
+     "Right: every cell builds proteins.",
+     "Right: every cell has this boundary.",
+     "Not in both. The bacterium has none.",
+     "Not in both. Animal cells have none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-17",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these organisms has prokaryotic cells? Select all that apply.",
+   "options": [
+    "Baker's yeast, a fungus",
+    "A moss growing on a stone",
+    "A bacterium that turns milk into yogurt",
+    "A mosquito"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Single-celled does not mean prokaryotic. Yeast is the classic trap.",
+    "options": [
+     "Not this one. Yeast is a single cell, but it has a nucleus.",
+     "Not this one. Mosses are plants, so they are eukaryotes.",
+     "Right: bacteria are prokaryotes.",
+     "Not this one. Animals are eukaryotes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-18",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2022 biologists described a bacterium from a mangrove swamp that grows to about 1 cm long. What does this show about how we tell prokaryotes from eukaryotes?",
+   "options": [
+    "It is a eukaryote, because its cell can be seen without a microscope",
+    "The two groups should be merged, because their sizes now overlap",
+    "Size is a useful clue, but how the cell is built decides",
+    "It is not a living cell, because no cell can be that large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Typical sizes are a guide, not a definition.",
+    "options": [
+     "Size does not decide it.",
+     "Sizes overlap in other cases as well. The cells are still built differently.",
+     "Right: its structure, DNA and ribosomes show that it is a bacterium.",
+     "A cell can be long. An egg yolk is larger still."
+    ]
+   }
+  },
+  {
+   "id": "gbi-prokaryotic-eukaryotic-19",
+   "unit": "cell-structure",
+   "topic": "prokaryotic-eukaryotic",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare where the DNA is kept. Complete the statement.",
+   "why": {
+    "correct": "<i>Nucleoid</i> means \"like a nucleus\". It is a region, not a container."
+   },
+   "specific": {
+    "frame": "In a bacterium the DNA lies in the ___, with ___ around it. In a plant cell it is kept in the ___.",
+    "slots": {
+     "a": {
+      "label": "Place in a bacterium",
+      "options": [
+       "nucleoid",
+       "nucleus",
+       "cell wall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A bacterium has no nucleus.",
+       "2": "The wall is on the outside and holds no DNA."
+      }
+     },
+     "b": {
+      "label": "Around it",
+      "options": [
+       "no membrane",
+       "two membranes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true of a nucleus."
+      }
+     },
+     "c": {
+      "label": "Place in a plant cell",
+      "options": [
+       "nucleus",
+       "nucleoid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plants are eukaryotes, so their DNA is enclosed."
+      }
+     }
+    },
+    "model": "In a bacterium the DNA lies in the nucleoid, with no membrane around it. In a plant cell it is kept in the nucleus."
+   }
+  }
+ ]
+}
