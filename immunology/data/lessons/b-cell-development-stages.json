@@ -1,0 +1,76 @@
+{
+ "topic": "b-cell-development-stages",
+ "hook": "A B cell must build a two-part receptor. If it built both parts and tested them at the end, most of the work would be wasted. So it builds the first part, borrows a stand-in for the second, and asks: does this hold together?",
+ "prereq": [
+  {
+   "q": "What is a productive rearrangement?",
+   "options": [
+    "A joint that leaves the gene in frame",
+    "A joint that used a D segment",
+    "A joint without N nucleotides"
+   ],
+   "correct": 0,
+   "why": "Only a joint in frame can be read through to a whole chain.",
+   "review": "receptor-diversity"
+  },
+  {
+   "q": "What happens once a B cell has a working heavy chain?",
+   "options": [
+    "The other heavy chain copy is closed",
+    "Both copies are used",
+    "The cell starts to release IgG"
+   ],
+   "correct": 0,
+   "why": "That is allelic exclusion.",
+   "review": "allelic-exclusion"
+  }
+ ],
+ "figure": {
+  "figure": "b-cell-development-stages-line",
+  "caption": "Heavy chain first, a test, division, then the light chain."
+ },
+ "chain": [
+  {
+   "cause": "A pro-B cell joins V, D and J",
+   "effect": "a heavy chain can be made if the joint is in frame"
+  },
+  {
+   "cause": "The heavy chain pairs with the surrogate light chain",
+   "effect": "a pre-B cell receptor signals: this one works"
+  },
+  {
+   "cause": "RAG goes down, the other copy is closed, the cell divides",
+   "effect": "one good heavy chain is shared by many daughters"
+  },
+  {
+   "cause": "RAG comes back in each small pre-B cell",
+   "effect": "each joins a light chain of its own"
+  },
+  {
+   "cause": "Heavy and light chain fit",
+   "effect": "IgM reaches the surface: an immature B cell"
+  }
+ ],
+ "ideas": [
+  "Order: heavy chain, test, division, light chain, IgM.",
+  "Pro-B: no receptor. Pre-B: pre-B cell receptor. Immature: IgM.",
+  "RAG is on twice, with a pause while the cells divide.",
+  "No antigen takes part up to here.",
+  "A block tells you which signal was missing: look at the last stage that is full."
+ ],
+ "misconception": {
+  "wrong": "The pre-B cell receptor binds an antigen that tells the cell to go on.",
+  "right": "It needs no antigen. A heavy chain that folds and pairs with the surrogate light chain is enough to start the signal."
+ },
+ "check": [
+  "imm-b-cell-development-stages-1",
+  "imm-b-cell-development-stages-2",
+  "imm-b-cell-development-stages-3",
+  "imm-b-cell-development-stages-5",
+  "imm-b-cell-development-stages-6",
+  "imm-b-cell-development-stages-9",
+  "imm-b-cell-development-stages-11",
+  "imm-b-cell-development-stages-13"
+ ],
+ "summary": "B cells develop in the bone marrow, held and fed by stromal cells. A pro-B cell joins its heavy chain. The new chain is tested with a surrogate light chain, as the pre-B cell receptor. If it signals, the cell divides several times. Each daughter then joins a light chain, and the first IgM appears on an immature B cell. Cells that fail a step die there, which is why a missing part shows up as a block at one stage."
+}

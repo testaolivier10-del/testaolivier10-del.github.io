@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "b-cell-development-stages-s1": {
+   "kind": "quantitative",
+   "title": "Four cell samples in the wrong order",
+   "text": "Cells of the B line are sorted from healthy bone marrow into four samples. Each sample is one stage.",
+   "invented": true,
+   "table": {
+    "caption": "Four stages of B cell development (invented data for practice)",
+    "cols": [
+     "Sample",
+     "RAG protein",
+     "Heavy chain inside",
+     "IgM on the surface",
+     "Dividing (%)"
+    ],
+    "rows": [
+     [
+      "W",
+      "low",
+      "yes",
+      "no",
+      "72"
+     ],
+     [
+      "X",
+      "high",
+      "no",
+      "no",
+      "18"
+     ],
+     [
+      "Y",
+      "low",
+      "yes",
+      "yes",
+      "3"
+     ],
+     [
+      "Z",
+      "high",
+      "yes",
+      "no",
+      "4"
+     ]
+    ]
+   }
+  },
+  "b-cell-development-stages-s2": {
+   "kind": "quantitative",
+   "title": "Where does the line stop?",
+   "text": "The bone marrow of several mouse strains is compared with that of complete mice. Counts are given as a percentage of the count in complete mice.",
+   "invented": true,
+   "table": {
+    "caption": "B line cells in the bone marrow (% of complete mice) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Pro-B cells",
+     "Pre-B cells",
+     "Immature B cells"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "RAG missing",
+      "115",
+      "0",
+      "0"
+     ],
+     [
+      "λ5 missing",
+      "108",
+      "4",
+      "5"
+     ],
+     [
+      "Both light chain loci missing",
+      "97",
+      "120",
+      "0"
+     ]
+    ]
+   }
+  },
+  "b-cell-development-stages-s3": {
+   "kind": "quantitative",
+   "title": "A day on the production line",
+   "text": "In a small piece of marrow, 54,000 pro-B cells finish their heavy chain tries on one day. Of these, 5/9 have a heavy chain in frame. Of the in-frame heavy chains, 60% pair well with the surrogate light chain. Each cell that passes divides 5 times. After that, 75% of the daughters make a light chain that fits.",
+   "invented": true,
+   "table": {
+    "caption": "The steps and their yields (invented data for practice)",
+    "cols": [
+     "Step",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Heavy chain in frame",
+      "5/9"
+     ],
+     [
+      "Pairs with the surrogate light chain",
+      "60%"
+     ],
+     [
+      "Divisions after that",
+      "5"
+     ],
+     [
+      "Fitting light chain",
+      "75%"
+     ]
+    ]
+   }
+  },
+  "b-cell-development-stages-s4": {
+   "kind": "quantitative",
+   "title": "A family with an X-linked condition",
+   "text": "Several boys in one family have hardly any B cells. The cause is a mutation in the gene for Bruton tyrosine kinase (BTK) on the X chromosome. In each cell of a woman, one of her two X chromosomes is switched off at random early in life. The mother of the boys is healthy and has one mutated copy.",
+   "invented": true,
+   "table": {
+    "caption": "Which X chromosome is in use (invented data for practice)",
+    "cols": [
+     "Cells of the mother",
+     "Cells that use the X with the mutation (%)"
+    ],
+    "rows": [
+     [
+      "Neutrophils",
+      "47"
+     ],
+     [
+      "T cells",
+      "52"
+     ],
+     [
+      "B cells in the blood",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-b-cell-development-stages-1",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the surrogate light chain do?",
+   "options": [
+    "It lets a new heavy chain be tested before a light chain exists",
+    "It carries the antigen to young B cells in the bone marrow",
+    "It serves as the light chain of the antibodies that plasma cells release",
+    "It adds random bases where the light chain segments are joined"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same in all cells, so what is tested is the heavy chain.",
+    "options": [
+     "Right: it pairs with the heavy chain, so the pair can reach the membrane and signal.",
+     "This stage needs no antigen. The stand-in is part of a receptor.",
+     "Antibodies have a true kappa or lambda chain. The stand-in is gone by then.",
+     "TdT adds random bases, and it is an enzyme."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-2",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which order do the four samples follow each other?",
+   "stimulus": "b-cell-development-stages-s1",
+   "options": [
+    "W, X, Z, Y",
+    "Z, X, W, Y",
+    "X, Z, W, Y",
+    "X, W, Z, Y"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what each stage has already made: nothing, a heavy chain, or the whole receptor.",
+    "options": [
+     "W has a heavy chain. A cell without one must come before it.",
+     "Z already has a heavy chain, and X has none, so X is earlier.",
+     "Division comes straight after the heavy chain works. RAG comes back on after that.",
+     "Right: no heavy chain yet, then a heavy chain and division, then rest with RAG back on, then IgM."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-3",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the cells of sample Z doing with their RAG protein?",
+   "stimulus": "b-cell-development-stages-s1",
+   "options": [
+    "Changing the constant region from IgM to IgG",
+    "Joining V and J of a light chain gene",
+    "Joining V and DJ of the second heavy chain copy",
+    "Joining D and J of a heavy chain gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "RAG is on twice: once for the heavy chain, once for the light chain.",
+    "options": [
+     "That step does not use RAG and comes after a mature B cell meets antigen.",
+     "Right: the heavy chain is there, and IgM is still missing. Only the light chain remains to be made.",
+     "Allelic exclusion closes that copy once one heavy chain works.",
+     "That is over. A heavy chain is already inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-4",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose RAG stayed high in the cells of sample W. What would be the main risk?",
+   "stimulus": "b-cell-development-stages-s1",
+   "options": [
+    "Too little IgM on the surface of the next stage",
+    "Broken DNA in cells that are copying it",
+    "A return of the cell to the stage of a stem cell",
+    "A surrogate light chain that turns into a kappa chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells keep cutting and dividing apart. RAG protein is broken down when a cell starts to divide.",
+    "options": [
+     "More RAG would not block a light chain from being made later.",
+     "Right: W cells divide fast. A cut chromosome that is copied or pulled apart can be damaged for good.",
+     "Joined genes stay joined, and RAG does not reverse development.",
+     "They come from different genes. RAG cannot turn one into the other."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-5",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step does a cell without λ5 usually fail to take?",
+   "stimulus": "b-cell-development-stages-s2",
+   "options": [
+    "From pre-B cell to immature B cell",
+    "From pro-B cell to pre-B cell",
+    "From stem cell to pro-B cell",
+    "From immature B cell to the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without λ5 there is no surrogate light chain, so the heavy chain cannot report.",
+    "options": [
+     "The numbers fall before that, from 108% to 4%.",
+     "Right: pro-B cells are plentiful and pre-B cells almost absent.",
+     "Then the pro-B column would be low. It is 108%.",
+     "The loss is seen long before, inside the marrow."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-6",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A finished heavy chain gene is added to the strain without RAG. What do you expect in its marrow?",
+   "stimulus": "b-cell-development-stages-s2",
+   "options": [
+    "Immature B cells appear without pre-B cells",
+    "Pre-B cells appear, and immature B cells do not",
+    "Pre-B cells and immature B cells both appear",
+    "No cells beyond the pro-B stage appear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give back one product and see how far the cells get. This shows what each step waits for.",
+    "options": [
+     "The light chain is still missing, so IgM cannot be made.",
+     "Right: the heavy chain and the surrogate chain signal. But no light chain gene can be joined without RAG.",
+     "An immature B cell needs a light chain, and that takes RAG or a second added gene.",
+     "The missing heavy chain was what held them back, and now it is there."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-7",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the strain without light chain loci, pre-B cells rise to 120%. What is the simplest reading?",
+   "stimulus": "b-cell-development-stages-s2",
+   "options": [
+    "The heavy chain takes over the job of the light chain",
+    "Pre-B cells collect because the next step is closed",
+    "Light chains normally kill most of the pre-B cells",
+    "Pre-B cells divide more when they have two light chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stage just before a block is often a little too full.",
+    "options": [
+     "Then IgM would reach the surface, and it does not.",
+     "Right: cells keep arriving and cannot move on until they die.",
+     "A light chain lets a cell go on. It is not a poison.",
+     "These cells have no light chain at all."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-8",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A complete mouse has 25 million pre-B cells in its marrow. How many million would a mouse without λ5 have?",
+   "stimulus": "b-cell-development-stages-s2",
+   "why": {
+    "correct": "$25 \\times 0.04 = 1.0$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        0.05
+       ]
+      },
+      "why": "You used the column for immature B cells. Pre-B cells are at 4%."
+     },
+     {
+      "value": 24,
+      "why": "That is how many are missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-9",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 54,000 cells receive the signal of the pre-B cell receptor?",
+   "stimulus": "b-cell-development-stages-s3",
+   "why": {
+    "correct": "$54{,}000 \\times \\frac{5}{9} = 30{,}000$, and $30{,}000 \\times 0.60 = 18{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      54000,
+      "5/9",
+      0.6
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 30000,
+      "why": "These have a heavy chain in frame. It must also pair with the surrogate light chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-10",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the number of immature B cells that come from this day. Then give the number.",
+   "stimulus": "b-cell-development-stages-s3",
+   "why": {
+    "correct": "$54{,}000 \\times \\frac{5}{9} \\times 0.6 = 18{,}000$. Five divisions give $\\times 2^5 = 32$, so 576,000. Then $\\times 0.75 = 432{,}000$."
+   },
+   "setup": {
+    "answer": "54000 * 5/9 * 0.6 * 2^5 * 0.75",
+    "mistakes": [
+     {
+      "expr": "54000 * 5/9 * 0.6 * 5 * 0.75",
+      "why": "Five divisions multiply by 2 five times, which is 32, and not by 5."
+     },
+     {
+      "expr": "54000 * 5/9 * 0.6 * 0.75",
+      "why": "You left out the divisions."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       18000,
+       32,
+       0.75
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-11",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Division comes after the heavy chain test and before the light chain is made. What does this order gain?",
+   "stimulus": "b-cell-development-stages-s3",
+   "options": [
+    "A good heavy chain is tried with many light chains",
+    "Each daughter can try a new heavy chain of its own instead",
+    "The daughters end up with one and the same receptor",
+    "The cells save the energy of making a light chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the division came last, a family would share one receptor. If it came first, cells with failed heavy chains would be copied too.",
+    "options": [
+     "Right: each daughter joins its own light chain, so one success gives a family of different receptors.",
+     "The heavy chain is settled. The other copy is closed.",
+     "They share the heavy chain. Their light chains differ.",
+     "Every daughter still has to make one."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-12",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do none of the mother's B cells use the X with the mutation?",
+   "stimulus": "b-cell-development-stages-s4",
+   "options": [
+    "The mutation was repaired while the B cells divided",
+    "B cells need both of the X chromosomes to be on",
+    "Cells that used it could not develop into B cells",
+    "B cells switch off the mutated X on purpose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A random start and a one-sided end point to selection on the way.",
+    "options": [
+     "Nothing repairs it. T cells and neutrophils still carry it in use.",
+     "Men have one X and make B cells.",
+     "Right: they stopped in the marrow. The B cells she has come from cells with the working copy.",
+     "The choice of X is random. Neutrophils and T cells show the even split."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-13",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "BTK passes on the signal of the pre-B cell receptor. At which step do you expect the boys' cells to be held up most?",
+   "stimulus": "b-cell-development-stages-s4",
+   "options": [
+    "Where a heavy chain signals that it works",
+    "Where RAG first appears in the pro-B cell",
+    "Where the first D segment joins a J segment",
+    "Where a plasma cell releases its antibody"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In mice a missing BTK does less harm. Human B cells depend on it far more.",
+    "options": [
+     "Right: the receptor is built but its message does not get through, so few cells become pre-B cells.",
+     "RAG comes on before any receptor is made.",
+     "That step does not wait for a receptor signal.",
+     "So few B cells are made that hardly any get that far."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-14",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A carrier mother has another child. Before the sex is known, what is the chance that it is a boy with the condition, as a percentage?",
+   "stimulus": "b-cell-development-stages-s4",
+   "why": {
+    "correct": "Half of her children are boys, and half of the boys get the X with the mutation: $\\frac{1}{2} \\times \\frac{1}{2} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the chance for a child already known to be a boy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-15",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which events take place in the bone marrow without any antigen? Select all that apply.",
+   "options": [
+    "Signaling by the pre-B cell receptor",
+    "Release of antibody by plasma cells",
+    "Joining of heavy chain segments",
+    "Clonal expansion of a B cell that fits a virus"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The marrow makes B cells of all kinds in advance. Antigen chooses among them later.",
+    "options": [
+     "The signal starts as soon as the receptor is assembled. No antigen is needed.",
+     "That follows a meeting with antigen.",
+     "This happens in pro-B cells.",
+     "That needs the virus. It takes place in a lymph node or the spleen."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-16",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A young B cell has a joined heavy chain gene in frame, yet it dies as a pro-B cell. Which findings could explain this? Select all that apply.",
+   "options": [
+    "Its second heavy chain copy is still at DJ",
+    "It has met no antigen in the marrow",
+    "Its heavy chain does not pair with the surrogate light chain",
+    "It has not yet joined a kappa gene"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In frame is not enough. The protein must also fold, pair and signal.",
+    "options": [
+     "That is usual after a good first try.",
+     "This checkpoint does not depend on antigen.",
+     "Then no pre-B cell receptor forms, and the cell gets no signal.",
+     "Cells at this stage are not expected to have one."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-development-stages-17",
+   "unit": "lymphocyte-development",
+   "topic": "b-cell-development-stages",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow one B cell through the marrow.",
+   "why": {
+    "correct": "Heavy, test, divide, light."
+   },
+   "specific": {
+    "frame": "In the ___ stage the heavy chain is joined. It is tested with the ___. If it works, the cell divides and then joins its ___. The first complete receptor is ___.",
+    "slots": {
+     "a": {
+      "label": "Stage",
+      "options": [
+       "pro-B",
+       "immature B"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the last stage in the marrow, when the whole receptor is there."
+      }
+     },
+     "b": {
+      "label": "Partner",
+      "options": [
+       "surrogate light chain",
+       "kappa chain",
+       "antigen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Kappa is not joined yet.",
+       "2": "No antigen is needed here."
+      }
+     },
+     "c": {
+      "label": "Next genes",
+      "options": [
+       "light chain genes",
+       "second heavy chain copy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That copy is closed by then."
+      }
+     },
+     "d": {
+      "label": "Receptor",
+      "options": [
+       "IgM",
+       "IgG"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgG needs a further change after antigen."
+      }
+     }
+    },
+    "model": "Pro-B: heavy chain. Test with the surrogate light chain. Divide. Pre-B: light chain. Then IgM."
+   }
+  }
+ ]
+}
