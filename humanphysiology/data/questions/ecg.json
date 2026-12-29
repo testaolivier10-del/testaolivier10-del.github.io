@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "ecg-s1": {
+   "kind": "quantitative",
+   "title": "Four resting ECGs",
+   "text": "Four adults had an ECG at rest. All rhythms were regular, with one P wave before every QRS complex. Usual limits: PR interval 0.12 to 0.20 s, QRS complex under 0.12 s.",
+   "invented": true,
+   "table": {
+    "caption": "ECG measurements (invented data for practice)",
+    "cols": [
+     "Person",
+     "R to R (s)",
+     "PR interval (s)",
+     "QRS width (s)",
+     "QT interval (s)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "0.81",
+      "0.16",
+      "0.08",
+      "0.38"
+     ],
+     [
+      "Bo",
+      "1.20",
+      "0.26",
+      "0.09",
+      "0.42"
+     ],
+     [
+      "Cy",
+      "0.75",
+      "0.15",
+      "0.15",
+      "0.41"
+     ],
+     [
+      "Dee",
+      "0.64",
+      "0.14",
+      "0.08",
+      "0.44"
+     ]
+    ]
+   }
+  },
+  "ecg-s2": {
+   "kind": "visual",
+   "title": "Four rhythm strips",
+   "text": "Each strip lasts 4 seconds. One large square is 0.20 s wide.",
+   "invented": true,
+   "figure": "ecg-strips"
+  },
+  "ecg-s3": {
+   "kind": "quantitative",
+   "title": "Three leads, one heart",
+   "text": "Three electrodes sit on the right arm, left arm and left leg. Lead I is left arm minus right arm. Lead II is left leg minus right arm. Lead III is left leg minus left arm. The table gives the height of the QRS complex, with a minus sign when it points down.",
+   "invented": true,
+   "table": {
+    "caption": "QRS height in three leads (invented data for practice)",
+    "cols": [
+     "Person",
+     "Lead I (mV)",
+     "Lead II (mV)",
+     "Lead III (mV)"
+    ],
+    "rows": [
+     [
+      "Eli",
+      "0.7",
+      "1.2",
+      "?"
+     ],
+     [
+      "Fay",
+      "−0.3",
+      "?",
+      "0.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-ecg-1",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the T wave record?",
+   "options": [
+    "The ventricles relaxing their grip on the blood",
+    "The ventricles repolarizing",
+    "The atria repolarizing",
+    "The signal waiting in the AV node"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Depolarize, then repolarize: the QRS complex is the first for the ventricles and the T wave is the second.",
+    "options": [
+     "An ECG records voltage, not movement. Relaxation follows the T wave.",
+     "Right: it is the ventricles returning to their resting voltage.",
+     "That happens during the QRS complex and is hidden by it.",
+     "That gives a flat line between the P wave and the QRS complex."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-2",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the heart rate of Cy, in beats per minute?",
+   "stimulus": "ecg-s1",
+   "why": {
+    "correct": "One beat takes 0.75 s, and a minute has 60 s: 60/0.75 = 80 beats/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That multiplies 60 by 0.75. Divide the minute by the time of one beat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-3",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose signal is slowed between the atria and the ventricles?",
+   "stimulus": "ecg-s1",
+   "options": [
+    "Ana, with a PR interval of 0.16 s",
+    "Bo, with a PR interval of 0.26 s",
+    "Cy, with a QRS complex of 0.15 s",
+    "Dee, with a PR interval of 0.14 s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The PR interval covers the trip from the atria through the AV node. This pattern is called first-degree heart block.",
+    "options": [
+     "That is inside the usual range.",
+     "Right: the delay before the QRS complex is longer than 0.20 s, yet every beat still gets through.",
+     "A wide QRS complex means slow spread inside the ventricles.",
+     "That is inside the usual range."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-4",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What most likely explains the record of Cy?",
+   "stimulus": "ecg-s1",
+   "options": [
+    "The SA node fires too slowly to reach the ventricles in time",
+    "The AV node holds the signal back much longer than it should",
+    "One bundle branch is blocked, so the wave crosses that side slowly",
+    "The ventricles recover too slowly after each beat they produce"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A narrow QRS complex needs both bundle branches. Without one, that ventricle is reached late and the complex is wide.",
+    "options": [
+     "The rate is 80 beats/min, and every P wave is followed by a QRS complex.",
+     "The PR interval is 0.15 s, which is usual.",
+     "Right: muscle cell to muscle cell is several times slower than the Purkinje route.",
+     "Slow recovery would lengthen the QT interval. The QRS complex shows the wave spreading."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-5",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The QT interval shortens when the heart beats faster, so it is corrected. One common rule (Bazett) divides the QT interval by the square root of the R to R time, both in seconds. Write the setup for Dee. Then give the number, in seconds.",
+   "stimulus": "ecg-s1",
+   "why": {
+    "correct": "√0.64 = 0.80, and 0.44/0.80 = 0.55 s."
+   },
+   "setup": {
+    "answer": "0.44 / sqrt(0.64)",
+    "mistakes": [
+     {
+      "expr": "sqrt(0.64) / 0.44",
+      "why": "Upside down. The QT interval goes on top."
+     },
+     {
+      "expr": "0.44 * sqrt(0.64)",
+      "why": "Divide by the root. At a rate above 60, the corrected value is longer than the measured one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.44,
+       {
+        "fn": "sqrt",
+        "args": [
+         0.64
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    },
+    "units": [
+     "s"
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-6",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Usual upper limits for the corrected QT are about 0.45 s in men and 0.46 s in women. What does the result for Dee suggest about the ventricular cells?",
+   "stimulus": "ecg-s1",
+   "options": [
+    "Their action potentials last longer than usual",
+    "Their upstroke is far slower than is usual",
+    "Their resting voltage is more negative than usual",
+    "Their gap junctions pass current too slowly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The QT interval runs from the first ventricular cell firing to the last one recovering, so it follows the length of the action potential.",
+    "options": [
+     "Right: 0.55 s means late repolarization, so the plateau or phase 3 is stretched.",
+     "That would widen the QRS complex, which is 0.08 s here.",
+     "The QT interval measures time, not the level of the resting voltage.",
+     "Slow spread would widen the QRS complex."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-7",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which strip do the atria fibrillate, with no organized wave of their own?",
+   "stimulus": "ecg-s2",
+   "options": [
+    "Strip 1",
+    "Strip 2",
+    "Strip 3",
+    "Strip 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In atrial fibrillation many small waves reach the AV node at random, so the ventricles beat irregularly.",
+    "options": [
+     "Every QRS complex has a P wave in front of it, and the spacing is even.",
+     "P waves are present and evenly spaced. One of them has no QRS complex after it.",
+     "Right: a shaky baseline without P waves, and QRS complexes at uneven intervals.",
+     "P waves come before the narrow beats. The odd wide beat has none."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-8",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in strip 2?",
+   "stimulus": "ecg-s2",
+   "options": [
+    "The SA node skips a beat, so no wave of any kind appears",
+    "The ventricles fire early and reset the rhythm of the atria",
+    "The atria and the ventricles beat with no link between them",
+    "The PR interval grows until one signal fails in the AV node"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "P wave without a QRS complex: the signal started but did not get through. This pattern is a second-degree heart block.",
+    "options": [
+     "A P wave is there. The SA node fired on time.",
+     "No early or wide QRS complex appears.",
+     "Most P waves are followed by a QRS complex, so there is still a link.",
+     "Right: the delay gets longer beat by beat, and then one P wave stands alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-9",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the odd beat in strip 4 wide?",
+   "stimulus": "ecg-s2",
+   "options": [
+    "It began in ventricular muscle and spread from cell to cell",
+    "It was held up in the AV node on the way down from the atria",
+    "It was made by the atria and the ventricles firing together",
+    "It came from an SA node that fired earlier than it should have"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Width tells you the route. Narrow means the fast fibers were used, and wide means muscle cell to muscle cell.",
+    "options": [
+     "Right: it did not use the Purkinje fibers, so it took longer to cover the ventricles.",
+     "A delay in the AV node moves the QRS complex later. It does not make it wider.",
+     "Two events at once would not triple the width of the complex.",
+     "An early beat from the SA node goes down the usual route and is narrow."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-10",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the heart rate in strip 1, in beats per minute? Measure from one R spike to the next.",
+   "stimulus": "ecg-s2",
+   "why": {
+    "correct": "Neighboring R spikes are 4 large squares apart: 4 × 0.20 = 0.80 s. Then 60/0.80 = 75 beats/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        4
+       ]
+      },
+      "why": "Turn squares into seconds first: 4 squares are 0.80 s."
+     },
+     {
+      "value": 300,
+      "why": "That is the rate for spikes one square apart. Here they are 4 apart, so divide 300 by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-11",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing value for Eli, in mV?",
+   "stimulus": "ecg-s3",
+   "why": {
+    "correct": "Lead II minus lead I is (leg − right arm) − (left arm − right arm) = leg − left arm, which is lead III: 1.2 − 0.7 = 0.5 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.2,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "Leads I and III add up to lead II, so lead III is II minus I."
+     },
+     {
+      "value": -0.5,
+      "why": "Check the order: lead III is II minus I, which is positive here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-12",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing value for Fay, in mV?",
+   "stimulus": "ecg-s3",
+   "why": {
+    "correct": "Lead I + lead III = lead II: −0.3 + 0.9 = 0.6 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -0.3,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "Keep the minus sign of lead I."
+     },
+     {
+      "value": -1.2,
+      "why": "Add the two leads. Lead II is I plus III."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-13",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the negative QRS complex in lead I say about Fay?",
+   "stimulus": "ecg-s3",
+   "options": [
+    "The heart is depolarizing in the reverse order, ventricles first",
+    "The main wave through the ventricles heads toward the right arm",
+    "The ventricles are repolarizing during the time of the spike",
+    "The heart is beating too weakly to make a positive voltage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In lead I the left arm is the positive side. Toward it is up, and away from it is down. A thick right ventricle can turn the main wave to the right.",
+    "options": [
+     "Lead I shows direction from side to side, not the order of the chambers.",
+     "Right: a wave moving away from the positive electrode of a lead gives a downward spike.",
+     "The QRS complex is depolarization. Its sign depends on the direction of travel.",
+     "The ECG does not measure force. A strong heart can give a downward spike in some leads."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-14",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The slow part of the path through an AV node is 5.0 mm long and conducts at 0.05 m/s. How long is the delay, in ms?",
+   "why": {
+    "correct": "5.0 mm is 0.0050 m. Time is distance over speed: 0.0050/0.05 = 0.10 s = 100 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.005,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is in seconds. Multiply by 1000."
+     },
+     {
+      "value": 100000,
+      "why": "The distance is in mm and the speed in m/s. Turn 5.0 mm into 0.0050 m first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-15",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The AV node stops conducting altogether, and the SA node still fires at 75 per minute. What do you expect?",
+   "options": [
+    "No ventricular beats, because the ventricles need the SA node",
+    "Ventricular beats at 75 per minute, but with wide QRS complexes",
+    "Ventricular beats faster than 75, because the brake is gone",
+    "Ventricular beats near 30 to 40, with no link to the P waves"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is third-degree, or complete, heart block. Backup pacemakers are slower the farther down they lie.",
+    "options": [
+     "Cells below the block can act as pacemakers of their own.",
+     "Nothing gets through, so the SA node no longer sets the ventricular rate.",
+     "The backup pacemakers drift more slowly than the SA node.",
+     "Right: a slower pacemaker below the block takes over, and the atria run on their own."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-16",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A wave can circle a scar for ever if every cell on the loop has recovered by the time the wave comes back. The loop is 9.0 cm long and the wave travels at 0.30 m/s. How long is one lap, in ms?",
+   "why": {
+    "correct": "0.090 m at 0.30 m/s takes 0.30 s, or 300 ms. If the refractory period is shorter than 300 ms, the wave keeps finding cells that can fire."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.09,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Check the units: 9.0 cm is 0.090 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-17",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change would stop a wave that keeps circling a loop? Select all that apply.",
+   "options": [
+    "A slower wave on the same loop",
+    "A longer refractory period in the cells of the loop",
+    "A longer path around the same scar",
+    "A shorter action potential in the cells of the loop"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The wave survives when lap time is longer than the refractory period. This circling is called re-entry, and it drives many fast rhythms.",
+    "options": [
+     "Not right: slower travel gives the cells ahead more time to recover.",
+     "Right: the wave meets cells that cannot fire yet, and it dies.",
+     "Not right: a longer lap also gives cells more time to recover.",
+     "Not right: they would be ready again sooner, which helps the wave."
+    ]
+   }
+  },
+  {
+   "id": "hph-ecg-18",
+   "unit": "heart-physiology",
+   "topic": "ecg",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can be read from an ECG? Select all that apply.",
+   "options": [
+    "The time the signal takes to pass from atria to ventricles",
+    "The volume of blood pumped with each beat",
+    "The pressure in the left ventricle",
+    "Whether a beat began in the ventricles"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The ECG is about electrical timing and route. Pumping has to be measured another way.",
+    "options": [
+     "Right: that is the PR interval.",
+     "Not right: the ECG shows voltage. A heart can fire normally and pump poorly.",
+     "Not right: that needs a catheter or an estimate by ultrasound.",
+     "Right: such a beat is wide and has no P wave leading to it."
+    ]
+   }
+  }
+ ]
+}
