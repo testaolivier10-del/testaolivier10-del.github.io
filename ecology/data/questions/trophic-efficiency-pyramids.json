@@ -1,0 +1,711 @@
+{
+ "stimuli": {
+  "trophic-efficiency-pyramids-s1": {
+   "kind": "quantitative",
+   "title": "Caterpillars on birches",
+   "text": "Yearly energy flows in a birch wood, in kJ per m².",
+   "invented": true,
+   "table": {
+    "caption": "Energy through caterpillars (invented data for practice)",
+    "cols": [
+     "Flow",
+     "kJ per m² per year"
+    ],
+    "rows": [
+     [
+      "Leaves produced",
+      "8,000"
+     ],
+     [
+      "Leaves eaten by caterpillars",
+      "640"
+     ],
+     [
+      "Lost in droppings",
+      "384"
+     ],
+     [
+      "Used by caterpillars in respiration",
+      "154"
+     ],
+     [
+      "New caterpillar mass",
+      "102"
+     ]
+    ]
+   }
+  },
+  "trophic-efficiency-pyramids-s2": {
+   "kind": "quantitative",
+   "title": "Who turns food into flesh?",
+   "text": "Average production efficiencies of wild animal populations: the share of assimilated energy that becomes new body mass.",
+   "source": "W. F. Humphreys, Journal of Animal Ecology 48 (1979), rounded",
+   "table": {
+    "caption": "Production efficiency by group",
+    "cols": [
+     "Group",
+     "Production efficiency (%)"
+    ],
+    "rows": [
+     [
+      "Birds",
+      "1.3"
+     ],
+     [
+      "Small mammals",
+      "1.5"
+     ],
+     [
+      "Fish and social insects",
+      "10"
+     ],
+     [
+      "Other insects",
+      "41"
+     ]
+    ]
+   }
+  },
+  "trophic-efficiency-pyramids-s3": {
+   "kind": "quantitative",
+   "title": "From algae to the fish market",
+   "text": "In a sea area, 10% of the production of each level is passed on to the next. Algae are at level 1. All values are in tonnes of the same kind of mass.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of fish (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Trophic position"
+    ],
+    "rows": [
+     [
+      "Anchovy",
+      "2.0 (it mostly eats algae here)"
+     ],
+     [
+      "Mackerel",
+      "3.0"
+     ],
+     [
+      "Bluefin tuna",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "trophic-efficiency-pyramids-s4": {
+   "kind": "quantitative",
+   "title": "Off Plymouth",
+   "text": "The average living mass under a square meter of the English Channel, in g of dry organic matter.",
+   "source": "H. W. Harvey, Journal of the Marine Biological Association 29 (1950), rounded",
+   "table": {
+    "caption": "Living mass off Plymouth",
+    "cols": [
+     "Group",
+     "Living mass (g/m²)",
+     "Production (g per m² per day)"
+    ],
+    "rows": [
+     [
+      "Phytoplankton",
+      "4",
+      "0.45"
+     ],
+     [
+      "Zooplankton",
+      "1.5",
+      "0.15"
+     ],
+     [
+      "Fish",
+      "2.9",
+      "very small"
+     ],
+     [
+      "Animals of the sea floor",
+      "17",
+      "not given here"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-trophic-efficiency-pyramids-1",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does trophic efficiency compare?",
+   "options": [
+    "The food eaten by a level with the droppings of that level",
+    "The production of one level with the production of the level below",
+    "The living mass of one level with the number of animals that make up this mass",
+    "The heat lost by a level with the light that falls on the plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It says how much of what one level makes turns into the next level.",
+    "options": [
+     "This is part of assimilation efficiency.",
+     "Right: new body mass at one step over new mass at the step before.",
+     "That would give the average size of an animal.",
+     "Heat is the main loss, but this is not the comparison."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-2",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the consumption efficiency, in percent?",
+   "stimulus": "trophic-efficiency-pyramids-s1",
+   "why": {
+    "correct": "$\\frac{640}{8000} = 8\\%$. The other 92% fall in autumn."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      640,
+      8000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        102,
+        640
+       ]
+      },
+      "why": "That is growth over food. Consumption is food eaten over leaves produced."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-3",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the assimilation efficiency, in percent?",
+   "stimulus": "trophic-efficiency-pyramids-s1",
+   "why": {
+    "correct": "Taken into the body: $640 - 384 = 256$. $\\frac{256}{640} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        640,
+        384
+       ]
+      },
+      640
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the share lost in droppings."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        256,
+        8000
+       ]
+      },
+      "why": "Divide by the food eaten, 640, not by all leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-4",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the production efficiency, in percent?",
+   "stimulus": "trophic-efficiency-pyramids-s1",
+   "why": {
+    "correct": "$\\frac{102}{256} = 40\\%$. The other 60% of the assimilated energy is respired."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      102,
+      256
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        102,
+        640
+       ]
+      },
+      "why": "You divided by the food eaten. Droppings never entered the body, so divide by 256."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-5",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The trophic efficiency is the product of the three efficiencies: 0.08, 0.40 and 0.40. Write the setup and give the answer in percent.",
+   "stimulus": "trophic-efficiency-pyramids-s1",
+   "why": {
+    "correct": "$0.08 \\times 0.40 \\times 0.40 = 0.0128$, or 1.3%. Check: $\\frac{102}{8000} = 1.3\\%$."
+   },
+   "setup": {
+    "answer": "0.08 * 0.40 * 0.40 * 100",
+    "mistakes": [
+     {
+      "expr": "(0.08 + 0.40 + 0.40) * 100",
+      "why": "Efficiencies in a row are multiplied. Each step keeps a share of the step before."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       8,
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-6",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Small mammals assimilate 6,000 kJ. How many kJ become new body mass?",
+   "stimulus": "trophic-efficiency-pyramids-s2",
+   "why": {
+    "correct": "$6{,}000 \\times 0.015 = 90$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6000,
+      0.015
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 900,
+      "why": "You used 15%. The table says 1.5%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-7",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are birds and mammals so far below insects?",
+   "stimulus": "trophic-efficiency-pyramids-s2",
+   "options": [
+    "They digest their food less well than insects do",
+    "They live longer, so that they have no time to grow",
+    "They are eaten more often, so that the mass is lost",
+    "They burn most of the energy to keep a warm body"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You know endotherms and ectotherms from the topic on heat balance.",
+    "options": [
+     "The table starts from what has already been assimilated.",
+     "A long life is not what uses the energy.",
+     "Mass that is eaten has been produced and counts.",
+     "Right: birds and mammals are endotherms. Heat takes nearly all of the budget."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-8",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A meadow can feed either voles or grasshoppers. Both assimilate the same amount of energy. Which animal leaves more food for predators, and by about how much?",
+   "stimulus": "trophic-efficiency-pyramids-s2",
+   "options": [
+    "Grasshoppers, by a factor of nearly 30",
+    "Voles, by a factor of nearly 30",
+    "Voles, since each of them is larger",
+    "Neither, since both assimilate the same amount"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is one reason why many predators live on insects.",
+    "options": [
+     "Right: 41% against 1.5%.",
+     "Voles respire 98.5% of what they assimilate.",
+     "Size of the body does not matter here. The yearly production does.",
+     "What is left after respiration differs greatly."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-9",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many tonnes of algae production stand behind 1 tonne of tuna?",
+   "stimulus": "trophic-efficiency-pyramids-s3",
+   "why": {
+    "correct": "Three steps lie between level 1 and level 4: $\\frac{1}{0.10^3} = 1{,}000$ tonnes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 10000,
+      "why": "You counted four steps. From level 1 to level 4 there are three."
+     },
+     {
+      "value": 30,
+      "why": "Multiply by 10 at each step. Do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-10",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the efficiency were 15%, not 10%, how many tonnes of algae production would stand behind 1 tonne of tuna?",
+   "stimulus": "trophic-efficiency-pyramids-s3",
+   "why": {
+    "correct": "$\\frac{1}{0.15^3} = \\frac{1}{0.003375} = 296$ tonnes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.15,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 667,
+      "why": "You divided 1,000 by 1.5 once. The change acts at each of the three steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-11",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this say about feeding people from the sea?",
+   "stimulus": "trophic-efficiency-pyramids-s3",
+   "options": [
+    "It makes no difference to the sea which fish people eat",
+    "Tuna feed more people, since each fish is larger",
+    "The same algae support far more anchovy than tuna",
+    "The sea can give any amount of either fish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same reasoning holds on land for grain and grain-fed meat. How much to weigh it against taste, jobs or nature is a choice, not a calculation.",
+    "options": [
+     "A tonne of tuna needs 100 times the algae of a tonne of anchovy.",
+     "Large size has a large cost: more steps.",
+     "Right: with anchovy two steps with a loss of 90% each are left out.",
+     "Production at the bottom sets a limit."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-12",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times the mass of the phytoplankton is the mass of all animals together?",
+   "stimulus": "trophic-efficiency-pyramids-s4",
+   "why": {
+    "correct": "Animals: $1.5 + 2.9 + 17 = 21.4$ g/m². $\\frac{21.4}{4} = 5.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.5,
+        2.9,
+        17
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        21.4
+       ]
+      },
+      "why": "You turned the ratio over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-13",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the turnover time of the phytoplankton, in days?",
+   "stimulus": "trophic-efficiency-pyramids-s4",
+   "why": {
+    "correct": "$\\frac{4}{0.45} = 8.9$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "residence",
+     "args": [
+      4,
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "You multiplied. Divide the mass by the daily production."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-14",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can 4 g of algae carry 21 g of animals?",
+   "stimulus": "trophic-efficiency-pyramids-s4",
+   "options": [
+    "The animals live on food from other places alone",
+    "The algae are renewed every nine days or so",
+    "The animals pass energy on without loss",
+    "The weights were measured in different seasons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pyramid of biomass stands on its head. The pyramid of energy does not.",
+    "options": [
+     "They live mostly on the algae, alive or dead.",
+     "Right: over a year the algae make some 160 g, far more than 4 g, while the animals live for months or years.",
+     "Each step loses most of the energy.",
+     "They are averages for the year."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-15",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pyramids can be narrower at the bottom than one step higher? Select all that apply.",
+   "options": [
+    "The pyramid of energy for a year",
+    "The pyramid of numbers",
+    "The pyramid of yearly production, in joules",
+    "The pyramid of biomass"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Numbers and mass are stocks at one moment. Energy is a flow, and losses at each step are certain.",
+    "options": [
+     "No level can pass on more energy than it received.",
+     "Right: one oak can feed thousands of caterpillars.",
+     "Production is a flow of energy too, and it shrinks at each step.",
+     "Right: this happens in open water, where algae are eaten as fast as they grow."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-16",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a lioness and a wolf spider.",
+   "why": {
+    "correct": "Two different efficiencies: one is about the gut, the other about the cost of living."
+   },
+   "specific": {
+    "frame": "Both eat other animals, which are easy to digest, so their assimilation efficiency is ___. The lioness has a warm body, so her production efficiency is ___. Of the energy she assimilates, most leaves her body as ___.",
+    "slots": {
+     "a": {
+      "label": "Assimilation",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Meat is digested far better than leaves or wood."
+      }
+     },
+     "b": {
+      "label": "Production",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Keeping warm costs a great deal of energy."
+      }
+     },
+     "c": {
+      "label": "Where it goes",
+      "options": [
+       "heat",
+       "droppings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Droppings are not assimilated at all."
+      }
+     }
+    },
+    "model": "Assimilation efficiency is high. The production efficiency of the lioness is low, and most of her energy leaves as heat."
+   }
+  }
+ ]
+}
