@@ -1,0 +1,55 @@
+<p>A questionnaire for sleep apnea gives a score from 0 to 8. The higher the score, the more likely the condition. Where should "positive" begin? At 3, few cases are missed, but many healthy people are sent for a night in the sleep lab. At 6 it is the reverse. A single pair of sensitivity and specificity describes just one of these choices. To judge the score itself, look at all of them.</p>
+<figure id="fig-groups" data-fig="roc-two-groups-cutoff"><figcaption>The groups overlap, so any line makes mistakes. Slide it to the left, and the orange area shrinks while the blue one grows.</figcaption></figure>
+
+<h2>All cutoffs in one picture</h2>
+<table class="compare">
+<thead><tr><th>Positive if the score is</th><th>Sensitivity</th><th>Specificity</th><th>False positive rate</th></tr></thead>
+<tbody>
+<tr><td>2 or more</td><td>0.98</td><td>0.30</td><td>0.70</td></tr>
+<tr><td>3 or more</td><td>0.92</td><td>0.52</td><td>0.48</td></tr>
+<tr><td>4 or more</td><td>0.80</td><td>0.74</td><td>0.26</td></tr>
+<tr><td>5 or more</td><td>0.60</td><td>0.90</td><td>0.10</td></tr>
+<tr><td>6 or more</td><td>0.35</td><td>0.97</td><td>0.03</td></tr>
+</tbody>
+</table>
+<p>Plot the sensitivity (up) against the false positive rate (across), one point for each row (invented data). Join the points, and you have a <b>ROC curve</b>. The letters stand for "receiver operating characteristic", a name from the early days of radar.</p>
+<figure id="fig-roc" data-fig="roc-curve-five-cutoffs"><figcaption>The curve starts at the bottom left, where nobody is called positive, and ends at the top right, where everybody is.</figcaption></figure>
+<p>The top left corner is a perfect test: it finds everyone and raises no false alarm. The dashed diagonal is a useless test, in which ill and healthy people are called positive equally often. A good curve bends toward the corner.</p>
+
+<h2>The area under the curve</h2>
+<p>The <b>area under the ROC curve</b> (AUC) sums up the bend. It has a plain meaning. Pick one ill and one healthy person at random. The area is the chance that the ill one has the higher score, with ties counted as half. Here it is about 0.85. An area of 0.5 is the diagonal, and 1 is perfect.</p>
+<p>The area helps to compare two tests. It does not tell you which cutoff to use, and it can hide what matters. Two curves with the same area can cross, and then one test is better where false alarms are costly and the other where missed cases are.</p>
+
+<h2>Picking a cutoff</h2>
+<p>If both mistakes matter equally, people often use the <b>Youden index</b>, which is sensitivity + specificity − 1. For the five rows it is 0.28, 0.44, 0.54, 0.50 and 0.32, so 4 or more wins. On the graph it is the height of a point above the diagonal. If a missed case is much worse than a false alarm, take a lower cutoff, whatever the index says.</p>
+
+<h2>Likelihood ratios: how much a result should move you</h2>
+<p>Once the cutoff is fixed, ask how much more often a result turns up in ill people than in healthy people.</p>
+<p>$$\text{LR}+ = \frac{\text{sensitivity}}{1 - \text{specificity}} \qquad \text{LR}- = \frac{1 - \text{sensitivity}}{\text{specificity}}$$</p>
+<p>With a cutoff of 5, the <b>positive likelihood ratio</b> is 0.60/0.10 = 6: a score this high is six times as common in people with sleep apnea. The <b>negative likelihood ratio</b> is 0.40/0.90 = 0.44. A ratio of 1 tells you nothing. Many books call a ratio above 10 or below 0.1 strong evidence.</p>
+<p>The chance of the condition before the test is the <b>pretest probability</b>. Afterward it is the <b>post-test probability</b>. The likelihood ratio links them, but it works on odds (from Odds and the odds ratio):</p>
+<p>$$\text{post-test odds} = \text{pretest odds} \times \text{likelihood ratio}$$</p>
+<div class="worked">
+<p><b>Worked problem: a positive result.</b> Among people who come to a clinic because of loud snoring, 40% have sleep apnea. One of them scores 6, with a cutoff of 5. What is the chance of sleep apnea now?</p>
+<p><b>1. Probability to odds:</b> 0.40/0.60 = 0.667.</p>
+<p><b>2. Multiply by LR+:</b> 0.667 × 6 = 4.</p>
+<p><b>3. Back to a probability:</b> 4/(1 + 4) = 0.80.</p>
+<p><b>4. Read it.</b> The result moved the chance from 40% to 80%.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: a negative result.</b> Another person from the same clinic scores 3. What is the chance now?</p>
+<p><b>1. Odds:</b> 0.667 again.</p>
+<p><b>2. Multiply by LR−:</b> 0.667 × 0.444 = 0.296.</p>
+<p><b>3. Back:</b> 0.296/1.296 = 0.23.</p>
+<p><b>4. Read it.</b> The chance fell from 40% to 23%. That is not low enough to send the person home without a second thought.</p>
+<p><b>5. Check with counts.</b> Of 1,000 such people, 400 have the condition and 160 of them score below 5. Of the 600 others, 540 do. And 160/700 = 0.23.</p>
+</div>
+<p>This gives the same answer as the predictive values of the last topic. The gain is speed: one number for each result, usable with any pretest probability. It also works for tests with more than two results. Each range of scores can have its own likelihood ratio.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying the probability.</b> 0.40 × 6 is 2.4, which is impossible. Go through the odds.</li>
+<li><b>Plotting specificity across.</b> The horizontal axis is 1 − specificity. (Some programs print specificity from 1 down to 0, which gives the same picture.)</li>
+<li><b>Reading the area as "percent correct".</b> It is about pairs of people.</li>
+<li><b>Choosing the cutoff on the same data that you report.</b> The result looks better than it will be on new people.</li>
+</ul>

@@ -3410,6 +3410,95 @@
    ]
   },
   {
+   "id": "roc-curve",
+   "term": "ROC curve",
+   "aliases": [
+    "receiver operating characteristic",
+    "ROC curves"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "sensitivity",
+    "false-positive-rate",
+    "test-cutoff"
+   ]
+  },
+  {
+   "id": "area-under-roc",
+   "term": "area under the ROC curve",
+   "aliases": [
+    "AUC",
+    "c-statistic"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "roc-curve"
+   ]
+  },
+  {
+   "id": "youden-index",
+   "term": "Youden index",
+   "aliases": [
+    "Youden's index",
+    "Youden's J"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "sensitivity",
+    "specificity"
+   ]
+  },
+  {
+   "id": "positive-likelihood-ratio",
+   "term": "positive likelihood ratio",
+   "aliases": [
+    "LR+"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "sensitivity",
+    "false-positive-rate"
+   ]
+  },
+  {
+   "id": "negative-likelihood-ratio",
+   "term": "negative likelihood ratio",
+   "aliases": [
+    "LR−"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "false-negative-rate",
+    "specificity"
+   ]
+  },
+  {
+   "id": "pretest-probability",
+   "term": "pretest probability",
+   "aliases": [
+    "pre-test probability",
+    "pretest odds"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "prevalence",
+    "odds"
+   ]
+  },
+  {
+   "id": "post-test-probability",
+   "term": "post-test probability",
+   "aliases": [
+    "posttest probability",
+    "post-test odds"
+   ],
+   "taughtIn": "roc-likelihood-ratios",
+   "dependsOn": [
+    "pretest-probability",
+    "positive-likelihood-ratio"
+   ]
+  },
+  {
    "id": "hypothesis-test",
    "term": "hypothesis test",
    "aliases": [
