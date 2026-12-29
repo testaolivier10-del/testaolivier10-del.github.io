@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "calvin-cycle-s1": {
+   "kind": "quantitative",
+   "title": "Sugar for a beet",
+   "text": "A sugar beet leaf builds sucrose, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, and sends it to the root. All of its carbon comes from the Calvin cycle.",
+   "invented": true,
+   "table": {
+    "caption": "Cost for each carbon dioxide (invented data for practice)",
+    "cols": [
+     "To fix 1 CO₂ and remake the RuBP",
+     "Number used"
+    ],
+    "rows": [
+     [
+      "ATP",
+      "3"
+     ],
+     [
+      "NADPH",
+      "2"
+     ]
+    ]
+   }
+  },
+  "calvin-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Two sudden changes",
+   "text": "Algae photosynthesize at a steady rate. Then one thing is changed, and 30 seconds later two molecules of the Calvin cycle are measured. The steady level is set to 1.0. The design follows experiments done by Melvin Calvin and his coworkers in the 1950s.",
+   "invented": true,
+   "table": {
+    "caption": "Levels 30 seconds after the change (invented data for practice)",
+    "cols": [
+     "Change",
+     "3-PGA",
+     "RuBP"
+    ],
+    "rows": [
+     [
+      "None",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "Light switched off, CO₂ still there",
+      "1.7",
+      "0.3"
+     ],
+     [
+      "CO₂ removed, light still on",
+      "0.3",
+      "1.9"
+     ]
+    ]
+   }
+  },
+  "calvin-cycle-s3": {
+   "kind": "quantitative",
+   "title": "A greenhouse in January",
+   "text": "A grower measures CO₂ uptake by cucumber leaves and changes one thing at a time. The starting point is dim winter light, 400 parts per million of CO₂ and 20 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake under six settings (invented data for practice)",
+    "cols": [
+     "Setting",
+     "CO₂ uptake (µmol per m² each second)"
+    ],
+    "rows": [
+     [
+      "Starting point",
+      "6.0"
+     ],
+     [
+      "More CO₂",
+      "6.4"
+     ],
+     [
+      "Warmer (25 °C)",
+      "6.1"
+     ],
+     [
+      "More light",
+      "13.5"
+     ],
+     [
+      "More light and more CO₂",
+      "21.0"
+     ],
+     [
+      "More light and warmer",
+      "14.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-calvin-cycle-1",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the enzyme rubisco do in the Calvin cycle?",
+   "options": [
+    "It splits water to release oxygen and electrons",
+    "It joins CO<sub>2</sub> to a sugar with five carbons",
+    "It turns ADP into ATP as H<sup>+</sup> flows past",
+    "It joins two G3P to make a molecule of glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rubisco is the door through which almost all the carbon in living things has come.",
+    "options": [
+     "That is done at photosystem II.",
+     "Right: the sugar is RuBP, and this step is carbon fixation.",
+     "That is ATP synthase.",
+     "Other enzymes use G3P after it has left the cycle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-2",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What leaves the Calvin cycle as its product?",
+   "options": [
+    "Glucose, with six carbons",
+    "RuBP, with five carbons",
+    "G3P, with three carbons",
+    "Pyruvate, with three carbons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many summaries say \"glucose\" to keep it short. The molecule that leaves is G3P.",
+    "options": [
+     "The plant makes glucose later, from what leaves the cycle.",
+     "RuBP is remade and stays in the cycle.",
+     "Right: two G3P can be joined to make one six carbon sugar.",
+     "Pyruvate is the product of glycolysis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-3",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many CO<sub>2</sub> have to be fixed for one sucrose?",
+   "stimulus": "calvin-cycle-s1",
+   "why": {
+    "correct": "Sucrose has 12 carbons, and each CO<sub>2</sub> brings one: 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is enough for one glucose. Sucrose is made of two simple sugars."
+     },
+     {
+      "value": 24,
+      "why": "Each CO<sub>2</sub> brings one carbon, not half of one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-4",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP does the cycle use to do this?",
+   "stimulus": "calvin-cycle-s1",
+   "why": {
+    "correct": "12 CO<sub>2</sub> × 3 ATP = 36. Joining the parts into sucrose takes a little more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the NADPH: two for each CO<sub>2</sub>."
+     },
+     {
+      "value": 4,
+      "why": "Multiply by three. Each CO<sub>2</sub> costs three ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-5",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many G3P must leave the cycle for one sucrose?",
+   "stimulus": "calvin-cycle-s1",
+   "why": {
+    "correct": "Each G3P carries three carbons out: $\\frac{12}{3} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Each G3P holds three carbons, so fewer are needed."
+     },
+     {
+      "value": 2,
+      "why": "Two G3P make one six carbon sugar. Sucrose has two of those."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-6",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Linear electron flow gives one O<sub>2</sub> for every two NADPH. How many O<sub>2</sub> are released while the NADPH for one sucrose is made?",
+   "stimulus": "calvin-cycle-s1",
+   "why": {
+    "correct": "12 CO<sub>2</sub> need 24 NADPH, and $\\frac{24}{2} = 12$ O<sub>2</sub>. One O<sub>2</sub> out for each CO<sub>2</sub> in, as the overall equation says."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the number of NADPH. Two of them go with each O<sub>2</sub>."
+     },
+     {
+      "value": 48,
+      "why": "Divide by two. Each O<sub>2</sub> goes with two NADPH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-7",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does 3-PGA rise when the light goes off?",
+   "stimulus": "calvin-cycle-s2",
+   "options": [
+    "It is still being made for a moment, but turning it into G3P needs ATP and NADPH",
+    "It is made by the light reactions, which release it when the light goes off",
+    "It is what G3P turns into as soon as the leaf gets cold and dark at night",
+    "It is made from starch, which algae break down after each change of light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what is still made and what can no longer be used up.",
+    "options": [
+     "Right: rubisco needs no light energy itself, so it goes on until RuBP runs low.",
+     "3-PGA is made in the Calvin cycle, by rubisco.",
+     "The change took 30 seconds, and no cooling was described.",
+     "The data do not show this, and the pathway gives a simpler reason."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-8",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does RuBP rise when CO<sub>2</sub> is removed?",
+   "stimulus": "calvin-cycle-s2",
+   "options": [
+    "RuBP is made from CO<sub>2</sub>, so less CO<sub>2</sub> gives more RuBP",
+    "RuBP leaves the cycle as a product and collects in the stroma",
+    "RuBP is made faster because the light has become stronger",
+    "RuBP is still remade, but there is no CO<sub>2</sub> to join it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same reasoning as before, one step further around the ring.",
+    "options": [
+     "Less raw material does not give more product.",
+     "G3P is what leaves.",
+     "The light did not change.",
+     "Right: supply goes on while use has stopped."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-9",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect 30 seconds after adding a chemical that stops NADPH from being made, with light and CO<sub>2</sub> still there?",
+   "stimulus": "calvin-cycle-s2",
+   "options": [
+    "3-PGA falls and RuBP rises, as when CO<sub>2</sub> is removed",
+    "3-PGA rises and RuBP falls, as when the light is off",
+    "Both stay at 1.0, because the light is still on",
+    "Both rise, because the cycle makes more of each"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For the Calvin cycle, \"light off\" means \"no ATP and no NADPH\".",
+    "options": [
+     "CO<sub>2</sub> is still there, so RuBP goes on being used.",
+     "Right: without NADPH, 3-PGA cannot become G3P, and RuBP is not remade.",
+     "Light helps the cycle only by way of ATP and NADPH.",
+     "With a step blocked, the cycle as a whole slows down."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-10",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What limits the leaves at the starting point?",
+   "stimulus": "calvin-cycle-s3",
+   "options": [
+    "Carbon dioxide, since plants build sugar from it",
+    "Temperature, since enzymes work faster when warm",
+    "Light, since raising it alone gives the largest gain",
+    "Water, since greenhouses are dry in winter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing at a time. The one that moves the rate is the limiting factor.",
+    "options": [
+     "Raising it alone gave only 0.4 more.",
+     "Raising it alone gave only 0.1 more.",
+     "Right: from 6.0 to 13.5.",
+     "Water was not tested."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-11",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Once there is more light, by what percentage does extra CO<sub>2</sub> raise the uptake?",
+   "stimulus": "calvin-cycle-s3",
+   "why": {
+    "correct": "$\\frac{21.0 - 13.5}{13.5} = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          21,
+          13.5
+         ]
+        },
+        13.5
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            21,
+            6
+           ]
+          },
+          6
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That compares with the starting point. Compare with more light alone."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the gain itself. Divide it by 13.5 for a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-12",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Extra CO<sub>2</sub> did little in dim light but a lot in bright light. What does this show?",
+   "stimulus": "calvin-cycle-s3",
+   "options": [
+    "When one shortage is fixed, a different factor can become the limit",
+    "When light is bright, the leaves no longer need the light reactions",
+    "When CO<sub>2</sub> is high, the leaves can build sugar without any light",
+    "When light is dim, the leaves close their chloroplasts to CO<sub>2</sub> from the air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is like a kitchen: a second cook does not help if there is one stove.",
+    "options": [
+     "Right: in bright light there is ATP and NADPH to spare, and CO<sub>2</sub> now sets the pace.",
+     "The light reactions are what the brighter light speeds up.",
+     "The dim leaves were given more CO<sub>2</sub> and barely changed.",
+     "Nothing in the table suggests that. Dim light means little ATP and NADPH."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-13",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the main events of the Calvin cycle in order, starting with CO<sub>2</sub>.",
+   "options": [
+    "CO<sub>2</sub> is joined to RuBP",
+    "Two molecules of 3-PGA form",
+    "ATP and NADPH turn 3-PGA into G3P",
+    "Some G3P leaves, and the rest is used to remake RuBP"
+   ],
+   "why": {
+    "correct": "Fix, reduce, remake. The remaking closes the ring."
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-14",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Calvin cycle is sometimes called the \"dark reactions\". Which statement about it at night is true for most plants? Select all that apply.",
+   "options": [
+    "It runs faster, because darkness turns its enzymes on",
+    "It stops soon after dark, because ATP and NADPH run out",
+    "It releases the oxygen that plants give off at night",
+    "It breaks down starch to feed the roots"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A better name is light-independent reactions, and even that can mislead.",
+    "options": [
+     "Not true. Several of its enzymes are switched on by light.",
+     "Right: it needs no light directly, but it lives on the products of the light reactions.",
+     "Not true. The cycle releases no O<sub>2</sub>, and at night plants use O<sub>2</sub>.",
+     "Not true. Other enzymes do that. The Calvin cycle builds sugar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-15",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the G3P that leaves the cycle? Select all that apply.",
+   "options": [
+    "Some is made into sucrose and sent to other parts of the plant",
+    "Some is stored as starch in the chloroplast",
+    "It is released from the leaf as a gas",
+    "Some is built into cellulose for cell walls",
+    "It is turned back into CO<sub>2</sub> before it can be used",
+    "It is changed into chlorophyll by rubisco"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Nearly every organic molecule in a plant starts from here.",
+    "options": [
+     "Right: sucrose travels in the veins.",
+     "Right: starch made in the day is used at night.",
+     "Not true. O<sub>2</sub> and water vapor leave as gases. G3P does not.",
+     "Right: cellulose is a chain of glucose.",
+     "Not true for most of it. Respiration does use part of the sugar later.",
+     "Not true. Rubisco works on RuBP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-calvin-cycle-16",
+   "unit": "photosynthesis",
+   "topic": "calvin-cycle",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Count the carbons for three turns of the cycle.",
+   "why": {
+    "correct": "18 − 3 = 15, and 15 carbons are three RuBP. The books balance."
+   },
+   "specific": {
+    "frame": "Three CO<sub>2</sub> join three RuBP and give six 3-PGA, which hold ___ carbons. One G3P leaves with ___ carbons. The rest remake ___ RuBP.",
+    "slots": {
+     "a": {
+      "label": "Carbons in six 3-PGA",
+      "options": [
+       "18",
+       "15"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the carbon in three RuBP. Add the three from CO₂."
+      }
+     },
+     "b": {
+      "label": "Carbons that leave",
+      "options": [
+       "3",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One G3P has three carbons. Six would need six turns."
+      }
+     },
+     "c": {
+      "label": "RuBP remade",
+      "options": [
+       "three",
+       "five"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Five G3P are used, with 15 carbons. That makes three RuBP."
+      }
+     }
+    },
+    "model": "Three CO₂ join three RuBP and give six 3-PGA, which hold 18 carbons. One G3P leaves with 3 carbons. The rest remake three RuBP."
+   }
+  }
+ ]
+}
