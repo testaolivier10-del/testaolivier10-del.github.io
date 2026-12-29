@@ -1,0 +1,60 @@
+<p>A pasture feeds 900 rabbits. Then 100 goats arrive. How many rabbits can stay? Adding heads does not help, because a goat eats about as much as six rabbits. But once you know that, it is easy: 100 goats take the place of 600 rabbits, and 300 rabbits can stay. The number 6 is all that the Lotka-Volterra model adds to what you know about logistic growth.</p>
+
+<h2>The exchange rate α</h2>
+<p>A <b>competition coefficient</b>, written α (alpha), turns individuals of one species into individuals of the other. With two species there are two of them:</p>
+<ul>
+<li>α<sub>12</sub> is the effect <i>on</i> species 1 <i>of</i> one individual of species 2.</li>
+<li>α<sub>21</sub> is the effect <i>on</i> species 2 <i>of</i> one individual of species 1.</li>
+</ul>
+<p>Some books write α and β for the two. Check which way they point.</p>
+<table class="compare">
+<thead><tr><th>α<sub>12</sub></th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Species 2 does not affect species 1.</td></tr>
+<tr><td>Between 0 and 1</td><td>One of species 2 is a lighter burden than one of its own kind.</td></tr>
+<tr><td>1</td><td>The two are equal burdens.</td></tr>
+<tr><td>Above 1</td><td>One of species 2 is a heavier burden than one of its own kind.</td></tr>
+</tbody>
+</table>
+
+<h2>The equations</h2>
+<p>In the logistic model the room used up is <i>N</i>. Now it is <i>N</i><sub>1</sub> plus the rivals, turned into units of species 1. This gives the <b>Lotka-Volterra competition model</b>:</p>
+<p>$$\frac{dN_1}{dt} = r_1N_1\left(1 - \frac{N_1 + \alpha_{12}N_2}{K_1}\right)$$</p>
+<p>$$\frac{dN_2}{dt} = r_2N_2\left(1 - \frac{N_2 + \alpha_{21}N_1}{K_2}\right)$$</p>
+<p>You may also see the bracket as (<i>K</i><sub>1</sub> − <i>N</i><sub>1</sub> − α<sub>12</sub><i>N</i><sub>2</sub>)/<i>K</i><sub>1</sub>. It is the same. If α<sub>12</sub> is zero, the first equation is the logistic one again.</p>
+<figure id="fig-room" data-fig="lotka-volterra-competition-room"><figcaption>A bay with 300 of goby 1 and 200 of goby 2 (invented). Each species has its own bar, because each has its own <i>K</i> and its own α.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two gobies.</b> Goby 1 has <i>r</i> = 0.30 per year, <i>K</i> = 1,000 and α<sub>12</sub> = 2. Goby 2 has <i>r</i> = 0.20 per year, <i>K</i> = 600 and α<sub>21</sub> = 0.25. There are 300 of goby 1 and 200 of goby 2. How fast does each change?</p>
+<p><b>1. Room used, seen by goby 1:</b> 300 + 2 × 200 = 700.</p>
+<p><b>2. Growth of goby 1:</b> 0.30 × 300 × (1 − 0.70) = 27 per year.</p>
+<p><b>3. Room used, seen by goby 2:</b> 200 + 0.25 × 300 = 275.</p>
+<p><b>4. Growth of goby 2:</b> 0.20 × 200 × (1 − 0.458) = 21.7 per year.</p>
+<p><b>5. Read it:</b> both grow today. That does not mean that both will last, since each new goby 2 costs goby 1 two places.</p>
+</div>
+
+<h2>What happens in the end</h2>
+<p>You could step forward year by year with a computer. The figure shows the result for these gobies, and for a bay in which α<sub>12</sub> is 0.8 and all else is the same.</p>
+<figure id="fig-time" data-fig="lotka-volterra-competition-time"><figcaption>Computed from the equations. The two graphs differ in one number, α<sub>12</sub>.</figcaption></figure>
+<p>There is a short way to see it coming. Ask whether a species can <b>invade when rare</b>. Let the rival sit at its carrying capacity and add a few of the other. The newcomers take up almost no room themselves, so species 1 can grow if</p>
+<p>$$K_1 > \alpha_{12}K_2$$</p>
+<p>and species 2 can grow if <i>K</i><sub>2</sub> is larger than α<sub>21</sub><i>K</i><sub>1</sub>.</p>
+<div class="worked">
+<p><b>Worked problem: use the test on the gobies.</b></p>
+<p><b>1. Goby 1 among 600 of goby 2:</b> α<sub>12</sub><i>K</i><sub>2</sub> = 2 × 600 = 1,200. That is more than 1,000, so goby 1 cannot get in.</p>
+<p><b>2. Goby 2 among 1,000 of goby 1:</b> α<sub>21</sub><i>K</i><sub>1</sub> = 0.25 × 1,000 = 250. That is less than 600, so goby 2 can.</p>
+<p><b>3. Conclusion:</b> goby 2 takes over the bay, as on the left.</p>
+<p><b>4. With α<sub>12</sub> = 0.8:</b> 0.8 × 600 = 480, less than 1,000. Now each can grow when rare, and both stay, as on the right.</p>
+</div>
+<p>If each species can grow when rare, neither can be pushed out. If one can and the other cannot, the first one takes over. If neither can, the one that fills the place first keeps it. The next topic shows the same three stories as pictures.</p>
+
+<h2>Where α comes from</h2>
+<p>Hold species 2 at several fixed numbers and let species 1 settle. It settles at <i>K</i><sub>1</sub> − α<sub>12</sub><i>N</i><sub>2</sub>. Plot the result against <i>N</i><sub>2</sub>: the line starts at <i>K</i><sub>1</sub>, and each step to the right costs α<sub>12</sub>. For the other coefficient, swap the roles.</p>
+<p>The model sums up all competition in one number. It does not say whether the cause is food, space or fighting. It also assumes that α stays the same at all densities, that the place is the same everywhere and that crowding acts at once.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping the two α values.</b> The first number is the species that suffers.</li>
+<li><b>Using the wrong <i>K</i>.</b> Each equation has its own.</li>
+<li><b>Adding heads.</b> <i>N</i><sub>1</sub> + <i>N</i><sub>2</sub> is right only if α is 1.</li>
+<li><b>Betting on the larger <i>r</i>.</b> In this model <i>r</i> is not part of the test for who can stay.</li>
+</ul>

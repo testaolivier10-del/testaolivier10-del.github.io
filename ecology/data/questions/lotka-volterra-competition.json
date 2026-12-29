@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "lotka-volterra-competition-s1": {
+   "kind": "quantitative",
+   "title": "Two beetles in stored barley",
+   "text": "Beetle 1 has <i>r</i><sub>1</sub> = 0.50 per week, <i>K</i><sub>1</sub> = 800 and α<sub>12</sub> = 1.5. Beetle 2 has <i>r</i><sub>2</sub> = 0.40 per week, <i>K</i><sub>2</sub> = 600 and α<sub>21</sub> = 0.50. A bin now holds 200 of each.",
+   "invented": true,
+   "table": {
+    "caption": "Barley beetles (invented data for practice)",
+    "cols": [
+     "Value",
+     "Beetle 1",
+     "Beetle 2"
+    ],
+    "rows": [
+     [
+      "Growth rate, per week",
+      "0.50",
+      "0.40"
+     ],
+     [
+      "Carrying capacity",
+      "800",
+      "600"
+     ],
+     [
+      "Effect of one of the other species",
+      "1.5",
+      "0.50"
+     ],
+     [
+      "Number now",
+      "200",
+      "200"
+     ]
+    ]
+   }
+  },
+  "lotka-volterra-competition-s2": {
+   "kind": "quantitative",
+   "title": "Finding α from a pond test",
+   "text": "A researcher keeps water fern in tubs at fixed amounts by adding or taking fronds. Duckweed in the same tubs grows until it stops.",
+   "invented": true,
+   "table": {
+    "caption": "Duckweed next to water fern (invented data for practice)",
+    "cols": [
+     "Fern fronds held at",
+     "Duckweed fronds in the end"
+    ],
+    "rows": [
+     [
+      "0",
+      "500"
+     ],
+     [
+      "100",
+      "420"
+     ],
+     [
+      "200",
+      "340"
+     ],
+     [
+      "300",
+      "260"
+     ]
+    ]
+   }
+  },
+  "lotka-volterra-competition-s3": {
+   "kind": "quantitative",
+   "title": "Can a newcomer get in?",
+   "text": "In each pair a few individuals of one species arrive where the other is at its carrying capacity. The table gives the values of the model.",
+   "invented": true,
+   "table": {
+    "caption": "Three pairs of species (invented data for practice)",
+    "cols": [
+     "Pair",
+     "<i>K</i><sub>1</sub>",
+     "<i>K</i><sub>2</sub>",
+     "α<sub>12</sub>",
+     "α<sub>21</sub>"
+    ],
+    "rows": [
+     [
+      "Mosses",
+      "500",
+      "400",
+      "0.5",
+      "0.6"
+     ],
+     [
+      "Mites",
+      "500",
+      "400",
+      "1.5",
+      "0.6"
+     ],
+     [
+      "Ants",
+      "500",
+      "400",
+      "1.5",
+      "1.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-lotka-volterra-competition-1",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the competition equations for species 1, what does α<sub>12</sub> = 0.4 mean?",
+   "options": [
+    "Species 1 grows 0.4 times as fast as species 2",
+    "40% of species 1 are killed by species 2",
+    "One of species 2 burdens species 1 as much as 0.4 of its own kind",
+    "One of species 1 burdens species 2 as much as 0.4 of its own kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the two numbers as \"on 1, from 2\".",
+    "options": [
+     "Growth rates are given by <i>r</i>.",
+     "α compares burdens. It is not a share killed.",
+     "Right: α<sub>12</sub> turns individuals of 2 into equal numbers of 1.",
+     "That is the other direction, α<sub>21</sub>."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-2",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the growth of beetle 1 now, in beetles per week. Then give the number.",
+   "stimulus": "lotka-volterra-competition-s1",
+   "why": {
+    "correct": "Room used up: $200 + 1.5 \\times 200 = 500$. Free share: $1 - 500/800 = 0.375$. Growth: $0.50 \\times 200 \\times 0.375 = 37.5$ beetles per week."
+   },
+   "setup": {
+    "answer": "0.50*200*(1-(200+1.5*200)/800)",
+    "mistakes": [
+     {
+      "expr": "0.50*200*(1-200/800)",
+      "why": "That leaves out beetle 2. Add 1.5 × 200 to the 200."
+     },
+     {
+      "expr": "0.50*200*(1-(200+200)/800)",
+      "why": "Each beetle 2 counts for 1.5, not for 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "lvRate",
+      "args": [
+       0.5,
+       200,
+       200,
+       800,
+       1.5
+      ]
+     },
+     "prob": false,
+     "unit": "beetles/week",
+     "askUnit": false,
+     "tol": 0.3
+    },
+    "units": [
+     "beetles",
+     "week"
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-3",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "And the growth of beetle 2 now, in beetles per week?",
+   "stimulus": "lotka-volterra-competition-s1",
+   "why": {
+    "correct": "$200 + 0.50 \\times 200 = 300$, and $1 - 300/600 = 0.50$. Growth: $0.40 \\times 200 \\times 0.50 = 40$ beetles per week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lvRate",
+     "args": [
+      0.4,
+      200,
+      200,
+      600,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "beetles/week",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "lvRate",
+       "args": [
+        0.4,
+        200,
+        200,
+        600,
+        1.5
+       ]
+      },
+      "why": "Use α<sub>21</sub> = 0.50, the effect <i>on</i> beetle 2."
+     },
+     {
+      "from": {
+       "fn": "lvRate",
+       "args": [
+        0.4,
+        200,
+        200,
+        800,
+        0.5
+       ]
+      },
+      "why": "Use the carrying capacity of beetle 2, 600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-4",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With 200 of beetle 1 in the bin, how many of beetle 2 would bring the growth of beetle 1 to a stop?",
+   "stimulus": "lotka-volterra-competition-s1",
+   "why": {
+    "correct": "Growth stops when $200 + 1.5N_2 = 800$, so $N_2 = 600/1.5 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "beetles",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the room left, counted in beetle 1. Divide by 1.5."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        1.5
+       ]
+      },
+      "why": "Take away the 200 of beetle 1 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-5",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the model say about beetle 1 when there are 200 of it and 500 of beetle 2?",
+   "stimulus": "lotka-volterra-competition-s1",
+   "options": [
+    "It grows, since 200 is far below its <i>K</i> of 800",
+    "It declines, since 200 + 750 is above 800",
+    "It holds steady, since 700 beetles fit into the bin",
+    "It grows, since its <i>r</i> is higher than that of beetle 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Turn beetle 2 into units of beetle 1, add, and compare with <i>K</i><sub>1</sub>.",
+    "options": [
+     "Beetle 2 fills the room too: 200 + 750 = 950.",
+     "Right: the bracket is negative.",
+     "Do not add the two species as if they were alike. Beetle 2 counts for 1.5 each.",
+     "<i>r</i> sets the speed. The bracket sets the direction."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-6",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is α, the effect of one fern frond on duckweed?",
+   "stimulus": "lotka-volterra-competition-s2",
+   "why": {
+    "correct": "Each 100 fern fronds take the place of 80 duckweed fronds: $\\alpha = 80/100 = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        420
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        80
+       ]
+      },
+      "why": "That is upside down. Ask how many duckweed fronds one fern frond replaces."
+     },
+     {
+      "value": 80,
+      "why": "That is for 100 fern fronds. Divide by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-7",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many fern fronds would keep duckweed out of the tub, if the line goes on?",
+   "stimulus": "lotka-volterra-competition-s2",
+   "why": {
+    "correct": "Duckweed reaches 0 when $500 - 0.80F = 0$, so $F = 500/0.80 = 625$ fronds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "fronds",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "One fern frond replaces less than one duckweed frond, so more than 500 are needed."
+     },
+     {
+      "value": 400,
+      "why": "500 × 0.80 would be right if α were turned round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-8",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this test leave open?",
+   "stimulus": "lotka-volterra-competition-s2",
+   "options": [
+    "The carrying capacity of duckweed",
+    "Whether fern harms duckweed",
+    "Whether the effect rises with the amount of fern",
+    "How strongly duckweed affects fern"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "α<sub>12</sub> and α<sub>21</sub> are measured in two separate tests.",
+    "options": [
+     "It is 500, the value with no fern.",
+     "The falling numbers show that it does.",
+     "Four amounts of fern were tried, and the effect was in proportion.",
+     "Right: fern was held fixed, so its response was hidden. The two effects need not be equal."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-9",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take <i>r</i><sub>1</sub> = 0.60 per year. What is the growth per head of moss 1 when it is very rare and moss 2 stands at its <i>K</i>?",
+   "stimulus": "lotka-volterra-competition-s3",
+   "why": {
+    "correct": "Moss 1 itself takes almost no room. Moss 2 takes $0.5 \\times 400 = 200$ of the 500. So $0.60 \\times (1 - 200/500) = 0.36$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            400
+           ]
+          },
+          500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is with no moss 2 around."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.2
+       ]
+      },
+      "why": "Turn the 400 into units of moss 1 first: 0.5 × 400 = 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-10",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In which pair can each species get in when it is rare?",
+   "stimulus": "lotka-volterra-competition-s3",
+   "options": [
+    "The mosses",
+    "The mites",
+    "The ants",
+    "Both the mosses and the mites"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Species 1 gets in if <i>K</i><sub>1</sub> is larger than α<sub>12</sub><i>K</i><sub>2</sub>. Swap the numbers for species 2.",
+    "options": [
+     "Right: 0.5 × 400 = 200 is below 500, and 0.6 × 500 = 300 is below 400.",
+     "Mite 1 faces 1.5 × 400 = 600, more than its 500.",
+     "Both are shut out: 600 is above 500, and 700 is above 400.",
+     "Mite 2 can get in, but mite 1 cannot."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-11",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows for the two ants?",
+   "stimulus": "lotka-volterra-competition-s3",
+   "options": [
+    "They live side by side",
+    "Ant 1 wins wherever it goes, with its larger <i>K</i>",
+    "Whichever fills the place first keeps the other out",
+    "Both die out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If both are shut out when rare, history decides.",
+    "options": [
+     "For that, each must be able to grow when rare.",
+     "It cannot get in where ant 2 is at its <i>K</i>.",
+     "Right: neither can grow from a few individuals against a full population of the other.",
+     "Each does well on its own."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-12",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the values of α.",
+   "why": {
+    "correct": "α compares competition between species with competition within species 1."
+   },
+   "specific": {
+    "frame": "If α<sub>12</sub> = 1, one of species 2 burdens species 1 ___ one of its own kind. If α<sub>12</sub> is below 1, its own kind is ___. If α<sub>12</sub> = 0, species 1 grows by the ___ equation.",
+    "slots": {
+     "a": {
+      "label": "At 1",
+      "options": [
+       "as much as",
+       "more than",
+       "less than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is α above 1.",
+       "2": "That is α below 1."
+      }
+     },
+     "b": {
+      "label": "Below 1, its own kind is",
+      "options": [
+       "the heavier burden",
+       "the lighter burden"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then one of species 2 would count for more than 1."
+      }
+     },
+     "c": {
+      "label": "At 0",
+      "options": [
+       "logistic",
+       "exponential"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its own numbers still limit it."
+      }
+     }
+    },
+    "model": "If α₁₂ = 1, one of species 2 burdens species 1 as much as one of its own kind. If α₁₂ is below 1, its own kind is the heavier burden. If α₁₂ = 0, species 1 grows by the logistic equation."
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-13",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a heath, one sheep eats as much as eight hares. The heath can feed 2,000 hares. There are 150 sheep. Write the setup for the number of hares at which hare growth stops. Then give the number.",
+   "why": {
+    "correct": "The sheep take the place of $8 \\times 150 = 1{,}200$ hares. $2{,}000 - 1{,}200 = 800$ hares."
+   },
+   "setup": {
+    "answer": "2000-8*150",
+    "mistakes": [
+     {
+      "expr": "2000-150",
+      "why": "One sheep counts as eight hares."
+     },
+     {
+      "expr": "2000-150/8",
+      "why": "Turn sheep into hares by multiplying: 150 × 8."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       2000,
+       1200
+      ]
+     },
+     "prob": false,
+     "unit": "hares",
+     "askUnit": false,
+     "tol": 2
+    },
+    "units": [
+     "hares"
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-14",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sheep and hares eat just the same plants, and one sheep eats as much as eight hares. What is α for the effect of one hare on the sheep?",
+   "why": {
+    "correct": "One hare is worth an eighth of a sheep: $1/8 = 0.125$. If two species share one food in the same way, the two α values are the inverse of each other."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the effect of one sheep on the hares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-15",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Warmer water doubles <i>r</i> for two competing pond snails. Their <i>K</i> and α values stay as they were. What changes in the model?",
+   "options": [
+    "Which snail holds on in the end",
+    "The numbers at which the two settle",
+    "The burden that one snail puts on the other",
+    "How fast the numbers move"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the brackets, which decide between growth and decline, there is no <i>r</i>.",
+    "options": [
+     "The test uses <i>K</i> and α, and these are the same.",
+     "Growth is zero at the same numbers, whatever <i>r</i> is.",
+     "That is α, which did not change.",
+     "Right: each growth rate doubles, and the end is reached sooner."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-16",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the simple model assume? Select all that apply.",
+   "options": [
+    "α stays the same at any density",
+    "The two species live on different foods",
+    "The place is the same all over and in each year",
+    "The larger species has the larger <i>r</i>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Each assumption can fail in nature. The failures often help species to live side by side.",
+    "options": [
+     "Right: the hundredth rival does as much harm as the first.",
+     "Then they would not compete for food at all.",
+     "Right: <i>K</i> and α do not vary in space or time.",
+     "The model makes no such link."
+    ]
+   }
+  },
+  {
+   "id": "eco-lotka-volterra-competition-17",
+   "unit": "competition-species",
+   "topic": "lotka-volterra-competition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student fits the model to two mussels and finds that α<sub>12</sub> is negative. What does that suggest?",
+   "options": [
+    "Mussel 1 has died out in the plots",
+    "Mussel 2 helps mussel 1 to grow",
+    "Mussel 2 harms mussel 1 more than usual",
+    "The carrying capacity is below zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put a negative α into the bracket: the free share goes up with <i>N</i><sub>2</sub>.",
+    "options": [
+     "Then there would be no growth to fit.",
+     "Right: a minus sign means that more of species 2 leaves more room, perhaps through shelter.",
+     "A stronger harm is a larger positive value.",
+     "<i>K</i> is a number of mussels and stays positive."
+    ]
+   }
+  }
+ ]
+}
