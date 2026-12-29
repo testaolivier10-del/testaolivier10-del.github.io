@@ -33,3 +33,9 @@ By course:
 
 Notes added while building: `R('t1', ..., pick='p.two')` picks one result. Biostatistics chapter 8 owns "critical value", "test statistic", "null distribution" and "one-sided
 confidence bound"; the z-test for a mean with a known σ is in significance-critical-values. A written unit such as "bpm" that the grader refuses is a one line fix in `normUnit`.
+
+**Web pages:** the owner is asleep, and a page he has to approve stops you. Open with WebFetch only an address that came out of your own WebSearch, exactly as returned; never one you recall or
+build. If a page is refused, use the search result text or another source, or list the fact as unconfirmed. Use no other web tool.
+**Own folder:** work in `/tmp/<key>/<chapter>/`; the course folder is shared and scripts there were overwritten.
+**Terms:** before `concepts(...)`, read the map's concepts of the whole course: a term already claimed is used, never claimed twice, and a term a later topic owns gets plain words instead.
+A common word the reader knows from daily life (hormone names used as examples, "patient") may go in `everydayWords`; say so in the report. Superscripts in centered SVG text: place them as separate text.

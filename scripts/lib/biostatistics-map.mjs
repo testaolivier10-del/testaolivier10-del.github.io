@@ -317,7 +317,7 @@ export function scanPage(map, html, topicId) {
   const previewed = new Set();
   const topic = map.topics.find(t => t.id === topicId);
   for (const p of (topic && topic.previews) || [])
-    if (new RegExp(`class="[^"]*\\benv-preview\\b[^"]*"[^>]*\\bdata-concept="${p.concept}"`).test(html)) previewed.add(p.concept);
+    if (new RegExp(`class="[^"]*\\bbst-preview\\b[^"]*"[^>]*\\bdata-concept="${p.concept}"`).test(html)) previewed.add(p.concept);
   const lower = text.toLowerCase();
   for (const { c, there, terms } of scanList(map)) {
     if (there <= here || previewed.has(c.id)) continue;
