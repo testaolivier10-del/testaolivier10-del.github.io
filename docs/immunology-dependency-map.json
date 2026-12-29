@@ -3442,6 +3442,67 @@
    ]
   },
   {
+   "id": "affinity",
+   "term": "affinity",
+   "aliases": [
+    "affinities"
+   ],
+   "taughtIn": "affinity-avidity",
+   "dependsOn": [
+    "epitope",
+    "fab-fragment"
+   ]
+  },
+  {
+   "id": "dissociation-constant",
+   "term": "dissociation constant",
+   "aliases": [
+    "Kd",
+    "K_d"
+   ],
+   "taughtIn": "affinity-avidity",
+   "dependsOn": [
+    "affinity"
+   ]
+  },
+  {
+   "id": "valence",
+   "term": "valence",
+   "aliases": [
+    "valency",
+    "bivalent",
+    "multivalent"
+   ],
+   "taughtIn": "affinity-avidity",
+   "dependsOn": [
+    "fab-fragment"
+   ]
+  },
+  {
+   "id": "avidity",
+   "term": "avidity",
+   "aliases": [],
+   "taughtIn": "affinity-avidity",
+   "dependsOn": [
+    "affinity",
+    "valence"
+   ]
+  },
+  {
+   "id": "cross-reactivity",
+   "term": "cross-reactivity",
+   "aliases": [
+    "cross-reactive",
+    "cross-react",
+    "cross-reacts"
+   ],
+   "taughtIn": "affinity-avidity",
+   "dependsOn": [
+    "epitope",
+    "affinity"
+   ]
+  },
+  {
    "id": "antiserum",
    "term": "antiserum",
    "aliases": [
@@ -3594,6 +3655,83 @@
    "dependsOn": [
     "precipitation-reaction"
    ]
+  },
+  {
+   "id": "elisa",
+   "term": "ELISA",
+   "aliases": [
+    "enzyme-linked immunosorbent assay"
+   ],
+   "taughtIn": "elisa-assay",
+   "dependsOn": []
+  },
+  {
+   "id": "secondary-antibody",
+   "term": "secondary antibody",
+   "aliases": [
+    "secondary antibodies",
+    "primary antibody"
+   ],
+   "taughtIn": "elisa-assay",
+   "dependsOn": []
+  },
+  {
+   "id": "indirect-elisa",
+   "term": "indirect ELISA",
+   "aliases": [],
+   "taughtIn": "elisa-assay",
+   "dependsOn": [
+    "elisa",
+    "secondary-antibody"
+   ]
+  },
+  {
+   "id": "sandwich-elisa",
+   "term": "sandwich ELISA",
+   "aliases": [
+    "capture antibody"
+   ],
+   "taughtIn": "elisa-assay",
+   "dependsOn": [
+    "elisa"
+   ]
+  },
+  {
+   "id": "competitive-elisa",
+   "term": "competitive ELISA",
+   "aliases": [],
+   "taughtIn": "elisa-assay",
+   "dependsOn": [
+    "elisa"
+   ]
+  },
+  {
+   "id": "standard-curve",
+   "term": "standard curve",
+   "aliases": [],
+   "taughtIn": "elisa-assay",
+   "dependsOn": [
+    "elisa"
+   ]
+  },
+  {
+   "id": "lateral-flow-test",
+   "term": "lateral flow test",
+   "aliases": [],
+   "taughtIn": "elisa-assay",
+   "dependsOn": [
+    "sandwich-elisa"
+   ]
+  },
+  {
+   "id": "test-sensitivity",
+   "term": "test sensitivity",
+   "aliases": [
+    "test specificity",
+    "predictive value"
+   ],
+   "taughtIn": "elisa-assay",
+   "dependsOn": []
   },
   {
    "id": "gene-segment",
