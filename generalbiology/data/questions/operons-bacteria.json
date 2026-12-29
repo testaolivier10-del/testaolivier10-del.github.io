@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "operons-bacteria-s1": {
+   "kind": "quantitative",
+   "title": "Eating seaweed",
+   "text": "A sea bacterium breaks down a sugar from kelp with enzymes that come from one operon. A repressor controls it. The amount of enzyme is measured in the wild type and in three mutants, with and without the sugar.",
+   "invented": true,
+   "table": {
+    "caption": "Enzyme per cell (units) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "No kelp sugar",
+     "With kelp sugar"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "3",
+      "240"
+     ],
+     [
+      "Mutant A",
+      "236",
+      "241"
+     ],
+     [
+      "Mutant B",
+      "0",
+      "0"
+     ],
+     [
+      "Mutant C",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  },
+  "operons-bacteria-s2": {
+   "kind": "quantitative",
+   "title": "Turning off production",
+   "text": "A soil bacterium makes the amino acid arginine with enzymes from a repressible operon. At time zero a lot of arginine is added. Transcription of the operon stops at once.",
+   "invented": true,
+   "table": {
+    "caption": "What happens after arginine is added (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Time in which half of the mRNA breaks down",
+      "3 minutes"
+     ],
+     [
+      "Time in which the cells double in number",
+      "40 minutes"
+     ],
+     [
+      "Breakdown of the enzyme itself",
+      "almost none"
+     ]
+    ]
+   }
+  },
+  "operons-bacteria-s3": {
+   "kind": "quantitative",
+   "title": "Milk and sugar in the gut",
+   "text": "<i>E. coli</i> prefers glucose. It uses the milk sugar lactose when glucose is short. The table gives the rate of transcription of the lac operon.",
+   "invented": true,
+   "table": {
+    "caption": "Transcription of the lac operon in four cases (invented data for practice)",
+    "cols": [
+     "Glucose",
+     "Lactose",
+     "Transcription (units)"
+    ],
+    "rows": [
+     [
+      "yes",
+      "no",
+      "1"
+     ],
+     [
+      "yes",
+      "yes",
+      "20"
+     ],
+     [
+      "no",
+      "no",
+      "1"
+     ],
+     [
+      "no",
+      "yes",
+      "1,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-operons-bacteria-1",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an operon?",
+   "options": [
+    "A protein that attaches to DNA and stops transcription",
+    "A group of genes that share one promoter",
+    "A stretch of RNA that is cut out before translation",
+    "A gene that has several promoters in a row"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The genes of an operon usually work on the same task, for example breaking down one sugar.",
+    "options": [
+     "That is a repressor.",
+     "Right: they are copied together into one mRNA and are switched on and off together.",
+     "That is an intron. Bacteria rarely have any.",
+     "It is the other way around: several genes and one promoter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-2",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of control does the wild type show?",
+   "stimulus": "operons-bacteria-s1",
+   "options": [
+    "Inducible: the sugar turns the operon on",
+    "Repressible: the sugar turns the operon off",
+    "Constant: the operon is on in both cases",
+    "Absent: the enzyme is made without a gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pathways that break something down are usually inducible. There is no use for the enzymes before the food arrives.",
+    "options": [
+     "Right: there is little enzyme until the sugar is there.",
+     "With the sugar the enzyme rises from 3 to 240.",
+     "The amounts differ 80 times.",
+     "Each enzyme needs a gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-3",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more enzyme does the wild type have with the sugar than without it?",
+   "stimulus": "operons-bacteria-s1",
+   "why": {
+    "correct": "240 ÷ 3 = 80 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 237,
+      "why": "That is the difference. Divide to get “how many times”."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-4",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change could explain mutant A?",
+   "stimulus": "operons-bacteria-s1",
+   "options": [
+    "A promoter that RNA polymerase does not recognize",
+    "A repressor that stays stuck to the DNA",
+    "A gene for the enzyme with an early stop codon",
+    "A repressor that can no longer attach to DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a strain is called constitutive: always on. A damaged operator would look the same.",
+    "options": [
+     "Then there would be no enzyme, as in mutant B.",
+     "Then the enzyme would stay low in both cases.",
+     "Then no working enzyme would be made.",
+     "Right: nothing holds the operon back, so it is on with or without the sugar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-5",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In mutant C the promoter, the operator and the enzyme genes are intact. What is the most likely change?",
+   "stimulus": "operons-bacteria-s1",
+   "options": [
+    "The repressor is no longer made",
+    "The operator has been lost from the DNA",
+    "The repressor can no longer bind the sugar",
+    "RNA polymerase copies the operon too fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A repressor has two places that matter: one for DNA and one for the small molecule. Damage to each has the opposite effect.",
+    "options": [
+     "Then the operon would be on all the time, as in mutant A.",
+     "Then the repressor could not attach, and the operon would be on.",
+     "Right: it stays on the operator even when the sugar is there.",
+     "Then there would be more enzyme, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-6",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the operon’s mRNA is left after 12 minutes?",
+   "stimulus": "operons-bacteria-s2",
+   "why": {
+    "correct": "12 minutes are 4 halvings: 100 → 50 → 25 → 12.5 → 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after 2 halvings. In 12 minutes there are 12 ÷ 3 = 4."
+     },
+     {
+      "value": 0,
+      "why": "Halving never brings the amount to zero in one step. Halve it four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-7",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The enzyme lasts, but it is shared out each time the cells divide. What percent of the starting amount per cell is left after 2 hours? Ignore the little that is made at the start.",
+   "stimulus": "operons-bacteria-s2",
+   "why": {
+    "correct": "2 hours are 120 ÷ 40 = 3 doublings. Each halves the amount per cell: 100 → 50 → 25 → 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          120,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "Each doubling halves the amount. Halve three times."
+     },
+     {
+      "value": 6.25,
+      "why": "That is four halvings. In 120 minutes there are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-8",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Arginine also blocks the first enzyme of its own pathway directly. Why is it useful to have both kinds of control?",
+   "stimulus": "operons-bacteria-s2",
+   "options": [
+    "One acts on bacteria, and the other acts on their food",
+    "One acts within seconds, and the other saves material",
+    "One removes the operon, and the other removes the enzyme",
+    "One works in the light, and the other works in the dark"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The direct block is feedback inhibition (from Enzyme activity, inhibitors and feedback). The operon is the slower control, and it lasts longer.",
+    "options": [
+     "Both act inside the same cell.",
+     "Right: blocking the enzyme stops the pathway at once. Turning off the operon saves the cost of making enzymes that are not needed.",
+     "Neither removes DNA.",
+     "Light plays no part here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-9",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which case is CAP on the DNA while the repressor is off it?",
+   "stimulus": "operons-bacteria-s3",
+   "options": [
+    "Glucose yes, lactose no",
+    "Glucose yes, lactose yes",
+    "Glucose no, lactose no",
+    "Glucose no, lactose yes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two questions decide: Is lactose there? (Repressor off.) Is glucose short? (CAP on.)",
+    "options": [
+     "Cyclic AMP is low, so CAP is off the DNA, and the repressor is on.",
+     "The repressor is off, but cyclic AMP is low, so CAP is off as well.",
+     "CAP is on the DNA, but the repressor blocks the way.",
+     "Right: the brake is off, and the helper is there. Transcription runs at full speed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-10",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the cases with lactose. What does CAP add?",
+   "stimulus": "operons-bacteria-s3",
+   "options": [
+    "It raises transcription about 50 times",
+    "It raises transcription about 1,000 times",
+    "It removes the repressor from the operator",
+    "It lowers transcription when glucose is short"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The lac promoter is weak by itself. That makes sense, because the cell has no need for lactose while it has glucose.",
+    "options": [
+     "Right: 1,000 ÷ 20 = 50. RNA polymerase attaches poorly to this promoter without help.",
+     "That compares “lactose alone” with “no lactose”, where the repressor is on the DNA.",
+     "Lactose does that. In the second row the repressor is off without CAP.",
+     "Transcription is highest when glucose is short."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-11",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant cannot make cyclic AMP. How will it grow in milk sugar without glucose?",
+   "stimulus": "operons-bacteria-s3",
+   "options": [
+    "As well as the wild type, since lactose removes the repressor",
+    "Better than the wild type, since its operon stays on",
+    "Poorly, since the operon runs at about 20 units instead of 1,000",
+    "Hardly, since the repressor stays on the operator"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cyclic AMP is the signal for “glucose is short”. A cell that cannot send it behaves as if glucose were there.",
+    "options": [
+     "The repressor is gone, but without cyclic AMP there is no help from CAP.",
+     "Without lactose its operon is off like that of the wild type.",
+     "Right: this is what the second row shows, a cell without CAP on its DNA.",
+     "The repressor responds to lactose, not to cyclic AMP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-12",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trp is the end product of the pathway that the trp operon codes for. What does it do when there is plenty of it?",
+   "options": [
+    "It attaches to the repressor, which then fits the operator",
+    "It attaches to the repressor, which then leaves the operator",
+    "It attaches to the operator and blocks RNA polymerase itself",
+    "It attaches to RNA polymerase and cuts the mRNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same parts, opposite logic. In one operon the small molecule removes the repressor. In the other it puts it in place.",
+    "options": [
+     "Right: without Trp this repressor cannot hold on to the DNA.",
+     "That is how lactose acts on the lac repressor.",
+     "It is far too small. The repressor protein does the blocking.",
+     "It acts through the repressor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-13",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bacterium spends about 4 ATP to add one amino acid to a chain. Three enzymes of an operon have 1,000, 400 and 200 amino acids, and a cell makes 3,000 copies of each. Write the setup for the ATP it saves by keeping the operon off. Then give the number.",
+   "why": {
+    "correct": "1,600 amino acids × 4 ATP × 3,000 copies = 19,200,000 ATP."
+   },
+   "setup": {
+    "answer": "(1000 + 400 + 200) * 4 * 3000",
+    "mistakes": [
+     {
+      "expr": "(1000 + 400 + 200) * 3000",
+      "why": "That counts amino acids. Each costs 4 ATP."
+     },
+     {
+      "expr": "1000 * 400 * 200 * 4 * 3000",
+      "why": "Add the lengths of the three enzymes. Do not multiply them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         1000,
+         400,
+         200
+        ]
+       },
+       4,
+       3000
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-14",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison of the two operons.",
+   "why": {
+    "correct": "Ask what the pathway does. Break down food: off until the food comes. Build a product: on until there is enough."
+   },
+   "specific": {
+    "frame": "The lac operon is usually ___ and is turned on by its ___. The trp operon is usually ___ and is turned off by its product.",
+    "slots": {
+     "a": {
+      "label": "lac",
+      "options": [
+       "off",
+       "on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without lactose the repressor sits on the operator."
+      }
+     },
+     "b": {
+      "label": "Turned on by",
+      "options": [
+       "inducer",
+       "corepressor",
+       "operator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A corepressor helps to turn an operon off.",
+       "2": "The operator is DNA. It is the place where the repressor attaches."
+      }
+     },
+     "c": {
+      "label": "trp",
+      "options": [
+       "on",
+       "off"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cell needs Trp all the time, unless it finds it in its food."
+      }
+     }
+    },
+    "model": "The lac operon is usually off and is turned on by its inducer. The trp operon is usually on and is turned off by its product."
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-15",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are advantages of having genes in an operon? Select all that apply.",
+   "options": [
+    "Each enzyme can be made in a separate cell",
+    "One switch controls all enzymes of a pathway",
+    "The enzymes appear at the same time",
+    "The genes are protected against mutation"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Eukaryotes rarely have operons. They switch related genes on together in another way, which comes two lessons from here.",
+    "options": [
+     "Not right: the whole operon is in one cell.",
+     "Right: one operator is enough.",
+     "Right: they are translated from one mRNA.",
+     "Not right: they mutate like other genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-operons-bacteria-16",
+   "unit": "gene-regulation",
+   "topic": "operons-bacteria",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation in the regulatory gene for the lac repressor stops the protein from being made. Lactose and glucose are both absent. What do you expect? Select all that apply.",
+   "options": [
+    "No lac mRNA, because there is no lactose",
+    "No lac mRNA, because CAP is not on the DNA",
+    "A repressor that sits on the promoter for good",
+    "Much lac mRNA, although it is of no use"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Go through the parts one by one: repressor, CAP, RNA polymerase.",
+    "options": [
+     "Not right: lactose matters only because it removes the repressor. Here there is none to remove.",
+     "Not right: glucose is absent, so cyclic AMP is high and CAP is on.",
+     "Not right: no repressor is made.",
+     "Right: no brake, and CAP helps. The cell wastes energy on enzymes that it does not need."
+    ]
+   }
+  }
+ ]
+}

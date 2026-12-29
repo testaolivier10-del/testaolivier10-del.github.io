@@ -1,0 +1,72 @@
+{
+ "topic": "operons-bacteria",
+ "hook": "A bacterium in your gut may wait hours for the next glass of milk. The enzymes that split milk sugar would be a waste of energy until then. So it keeps their genes switched off. Within minutes of the first sip it is making thousands of copies. The switch is a single protein on a short piece of DNA.",
+ "prereq": [
+  {
+   "q": "What does RNA polymerase attach to when it starts?",
+   "options": [
+    "The promoter",
+    "The stop codon",
+    "The ribosome"
+   ],
+   "correct": 0,
+   "why": "The promoter shows where to start and in which direction.",
+   "review": "transcription-basics"
+  },
+  {
+   "q": "A product blocks the first enzyme of its own pathway. What is this called?",
+   "options": [
+    "Feedback inhibition",
+    "Active transport",
+    "Denaturation"
+   ],
+   "correct": 0,
+   "why": "The pathway slows down when there is enough product.",
+   "review": "enzyme-rate-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "operons-bacteria-lac",
+  "caption": "P: promoter. O: operator. Purple: the repressor. Gold dot: the inducer."
+ },
+ "chain": [
+  {
+   "cause": "There is no lactose",
+   "effect": "the repressor sits on the operator, and transcription is blocked"
+  },
+  {
+   "cause": "Lactose enters, and some of it is turned into the inducer",
+   "effect": "the inducer binds the repressor, which changes shape and lets go"
+  },
+  {
+   "cause": "Glucose runs out as well",
+   "effect": "cyclic AMP rises, and CAP helps RNA polymerase to start"
+  },
+  {
+   "cause": "The lactose is used up",
+   "effect": "the repressor returns, and the operon goes off again"
+  }
+ ],
+ "ideas": [
+  "<b>Operator:</b> DNA. <b>Repressor:</b> protein. The protein sits on the DNA.",
+  "<b>Inducible</b> (lac): off until the food comes. <b>Repressible</b> (trp): on until there is enough.",
+  "Lactose removes the brake. CAP with cyclic AMP pushes the pedal.",
+  "Full speed needs both: lactose present and glucose short.",
+  "For a mutant, ask what each part would do now, one at a time."
+ ],
+ "misconception": {
+  "wrong": "Lactose turns on the operon by attaching to the DNA.",
+  "right": "It attaches to the repressor (as allolactose), and the repressor lets go of the DNA."
+ },
+ "check": [
+  "gbi-operons-bacteria-1",
+  "gbi-operons-bacteria-2",
+  "gbi-operons-bacteria-4",
+  "gbi-operons-bacteria-5",
+  "gbi-operons-bacteria-9",
+  "gbi-operons-bacteria-11",
+  "gbi-operons-bacteria-14",
+  "gbi-operons-bacteria-16"
+ ],
+ "summary": "Bacteria switch related genes on and off together in operons. A repressor on the operator blocks RNA polymerase. In an inducible operon such as lac, a small molecule removes the repressor. In a repressible operon such as trp, the end product helps the repressor to attach. Activators such as CAP add a second control, so that lactose is used at full speed only when glucose is short."
+}
