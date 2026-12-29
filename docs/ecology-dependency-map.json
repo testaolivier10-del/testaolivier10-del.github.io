@@ -5926,6 +5926,93 @@
    ]
   },
   {
+   "id": "sir-compartments",
+   "term": "SIR model",
+   "aliases": [],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "parasitism",
+    "ecological-model"
+   ]
+  },
+  {
+   "id": "transmission-rate",
+   "term": "transmission rate",
+   "aliases": [
+    "transmission coefficient"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "sir-compartments"
+   ]
+  },
+  {
+   "id": "basic-reproduction-number",
+   "term": "basic reproduction number",
+   "aliases": [
+    "basic reproductive number"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "sir-compartments",
+    "transmission-rate"
+   ]
+  },
+  {
+   "id": "effective-reproduction-number",
+   "term": "effective reproduction number",
+   "aliases": [
+    "effective reproductive number"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "basic-reproduction-number"
+   ]
+  },
+  {
+   "id": "epidemic-threshold",
+   "term": "threshold density",
+   "aliases": [
+    "epidemic threshold",
+    "threshold host density"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "basic-reproduction-number"
+   ]
+  },
+  {
+   "id": "herd-immunity",
+   "term": "herd immunity",
+   "aliases": [],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "basic-reproduction-number"
+   ]
+  },
+  {
+   "id": "endemic-disease",
+   "term": "endemic disease",
+   "aliases": [
+    "endemic infection"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "basic-reproduction-number"
+   ]
+  },
+  {
+   "id": "frequency-dependent-transmission",
+   "term": "frequency-dependent transmission",
+   "aliases": [
+    "density-dependent transmission"
+   ],
+   "taughtIn": "sir-model",
+   "dependsOn": [
+    "transmission-rate"
+   ]
+  },
+  {
    "id": "species-composition",
    "term": "species composition",
    "aliases": [],
@@ -6136,6 +6223,833 @@
    "dependsOn": [
     "shannon-index",
     "simpson-index"
+   ]
+  },
+  {
+   "id": "rank-abundance-curve",
+   "term": "rank abundance curve",
+   "aliases": [
+    "rank abundance curves",
+    "dominance-diversity curve"
+   ],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "geometric-series-abundance",
+   "term": "geometric series",
+   "aliases": [
+    "niche preemption"
+   ],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "rank-abundance-curve"
+   ]
+  },
+  {
+   "id": "log-series-abundance",
+   "term": "log series",
+   "aliases": [
+    "log-series"
+   ],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "rank-abundance-curve",
+    "singleton-species"
+   ]
+  },
+  {
+   "id": "lognormal-abundance",
+   "term": "lognormal distribution",
+   "aliases": [
+    "lognormal"
+   ],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "rank-abundance-curve"
+   ]
+  },
+  {
+   "id": "broken-stick-model",
+   "term": "broken stick model",
+   "aliases": [
+    "broken stick"
+   ],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "rank-abundance-curve"
+   ]
+  },
+  {
+   "id": "species-abundance-distribution",
+   "term": "species abundance distribution",
+   "aliases": [],
+   "taughtIn": "rank-abundance-curves",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "ecological-disturbance",
+   "term": "ecological disturbance",
+   "aliases": [],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": []
+  },
+  {
+   "id": "disturbance-regime",
+   "term": "disturbance regime",
+   "aliases": [
+    "disturbance regimes"
+   ],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "ecological-disturbance"
+   ]
+  },
+  {
+   "id": "return-interval",
+   "term": "return interval",
+   "aliases": [
+    "fire return interval"
+   ],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "disturbance-regime"
+   ]
+  },
+  {
+   "id": "fire-rotation",
+   "term": "fire rotation",
+   "aliases": [],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "return-interval"
+   ]
+  },
+  {
+   "id": "surface-crown-fire",
+   "term": "crown fire",
+   "aliases": [
+    "surface fire"
+   ],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "ecological-disturbance"
+   ]
+  },
+  {
+   "id": "serotiny",
+   "term": "serotiny",
+   "aliases": [
+    "serotinous"
+   ],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "surface-crown-fire"
+   ]
+  },
+  {
+   "id": "intermediate-disturbance",
+   "term": "intermediate disturbance hypothesis",
+   "aliases": [],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "ecological-disturbance",
+    "species-richness"
+   ]
+  },
+  {
+   "id": "prescribed-fire",
+   "term": "prescribed fire",
+   "aliases": [
+    "prescribed burn"
+   ],
+   "taughtIn": "disturbance-fire",
+   "dependsOn": [
+    "return-interval"
+   ]
+  },
+  {
+   "id": "succession",
+   "term": "ecological succession",
+   "aliases": [
+    "succession",
+    "successional"
+   ],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "ecological-disturbance"
+   ]
+  },
+  {
+   "id": "primary-succession",
+   "term": "primary succession",
+   "aliases": [],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "secondary-succession",
+   "term": "secondary succession",
+   "aliases": [],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "succession",
+    "seed-bank"
+   ]
+  },
+  {
+   "id": "pioneer-species",
+   "term": "pioneer species",
+   "aliases": [],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "chronosequence",
+   "term": "chronosequence",
+   "aliases": [
+    "space for time substitution",
+    "space-for-time substitution"
+   ],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "climax-community",
+   "term": "climax community",
+   "aliases": [],
+   "taughtIn": "primary-secondary-succession",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "facilitation-model",
+   "term": "facilitation model",
+   "aliases": [],
+   "taughtIn": "succession-mechanisms",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "tolerance-model",
+   "term": "tolerance model",
+   "aliases": [],
+   "taughtIn": "succession-mechanisms",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "inhibition-model",
+   "term": "inhibition model",
+   "aliases": [],
+   "taughtIn": "succession-mechanisms",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "late-successional",
+   "term": "late successional species",
+   "aliases": [
+    "early successional species",
+    "late-successional",
+    "early-successional"
+   ],
+   "taughtIn": "succession-mechanisms",
+   "dependsOn": [
+    "succession"
+   ]
+  },
+  {
+   "id": "initial-floristic-composition",
+   "term": "initial floristic composition",
+   "aliases": [],
+   "taughtIn": "succession-mechanisms",
+   "dependsOn": [
+    "succession",
+    "seed-bank"
+   ]
+  },
+  {
+   "id": "ecological-resistance",
+   "term": "ecological resistance",
+   "aliases": [],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "ecological-disturbance"
+   ]
+  },
+  {
+   "id": "ecological-resilience",
+   "term": "ecological resilience",
+   "aliases": [],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "ecological-disturbance"
+   ]
+  },
+  {
+   "id": "alternative-stable-states",
+   "term": "alternative stable states",
+   "aliases": [
+    "alternative stable state"
+   ],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "equilibrium",
+    "ecological-resilience"
+   ]
+  },
+  {
+   "id": "regime-shift",
+   "term": "regime shift",
+   "aliases": [],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "alternative-stable-states"
+   ]
+  },
+  {
+   "id": "hysteresis",
+   "term": "hysteresis",
+   "aliases": [],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "regime-shift",
+    "positive-feedback"
+   ]
+  },
+  {
+   "id": "critical-slowing-down",
+   "term": "critical slowing down",
+   "aliases": [
+    "early warning signal"
+   ],
+   "taughtIn": "resilience-stable-states",
+   "dependsOn": [
+    "regime-shift"
+   ]
+  },
+  {
+   "id": "biogeography",
+   "term": "biogeography",
+   "aliases": [
+    "biogeographer",
+    "biogeographic"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": []
+  },
+  {
+   "id": "biogeographic-realm",
+   "term": "biogeographic realm",
+   "aliases": [
+    "biogeographic region"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": [
+    "biogeography",
+    "endemic-species"
+   ]
+  },
+  {
+   "id": "continental-drift",
+   "term": "plate tectonics",
+   "aliases": [
+    "continental drift"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": []
+  },
+  {
+   "id": "vicariance",
+   "term": "vicariance",
+   "aliases": [
+    "vicariant"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": [
+    "continental-drift"
+   ]
+  },
+  {
+   "id": "wallace-line",
+   "term": "Wallace's line",
+   "aliases": [
+    "Wallace’s line",
+    "Wallace line"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": [
+    "biogeographic-realm"
+   ]
+  },
+  {
+   "id": "last-glacial-maximum",
+   "term": "last glacial maximum",
+   "aliases": [
+    "glacial period",
+    "glacial periods"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": []
+  },
+  {
+   "id": "glacial-refugium",
+   "term": "glacial refugium",
+   "aliases": [
+    "glacial refugia"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": [
+    "last-glacial-maximum"
+   ]
+  },
+  {
+   "id": "pollen-record",
+   "term": "pollen record",
+   "aliases": [
+    "fossil pollen"
+   ],
+   "taughtIn": "biogeographic-regions",
+   "dependsOn": [
+    "last-glacial-maximum"
+   ]
+  },
+  {
+   "id": "latitudinal-gradient",
+   "term": "latitudinal diversity gradient",
+   "aliases": [],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "diversification-rate",
+   "term": "diversification rate",
+   "aliases": [
+    "net diversification"
+   ],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "speciation"
+   ]
+  },
+  {
+   "id": "species-energy-hypothesis",
+   "term": "species-energy hypothesis",
+   "aliases": [
+    "species energy hypothesis"
+   ],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "latitudinal-gradient"
+   ]
+  },
+  {
+   "id": "mid-domain-effect",
+   "term": "mid-domain effect",
+   "aliases": [],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "latitudinal-gradient"
+   ]
+  },
+  {
+   "id": "climate-stability-hypothesis",
+   "term": "climate stability hypothesis",
+   "aliases": [],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "latitudinal-gradient",
+    "last-glacial-maximum"
+   ]
+  },
+  {
+   "id": "productivity-diversity",
+   "term": "productivity-diversity relationship",
+   "aliases": [
+    "hump-shaped diversity curve"
+   ],
+   "taughtIn": "diversity-gradients",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "species-area-relationship",
+   "term": "species-area relationship",
+   "aliases": [
+    "species-area curve"
+   ],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "power-law-species-area",
+   "term": "Arrhenius equation (species-area)",
+   "aliases": [
+    "species-area power law"
+   ],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "z-value",
+   "term": "z value",
+   "aliases": [],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "passive-sampling",
+   "term": "passive sampling effect",
+   "aliases": [
+    "sampling effect"
+   ],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "habitat-heterogeneity",
+   "term": "habitat heterogeneity",
+   "aliases": [
+    "heterogeneous habitat"
+   ],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "area-per-se",
+   "term": "area per se effect",
+   "aliases": [],
+   "taughtIn": "species-area-curves",
+   "dependsOn": [
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "equilibrium-theory-islands",
+   "term": "equilibrium theory of island biogeography",
+   "aliases": [
+    "theory of island biogeography",
+    "island biogeography"
+   ],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium",
+    "species-area-relationship"
+   ]
+  },
+  {
+   "id": "immigration-rate-islands",
+   "term": "immigration rate (species)",
+   "aliases": [
+    "immigration curve",
+    "extinction curve"
+   ],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium-theory-islands"
+   ]
+  },
+  {
+   "id": "species-turnover",
+   "term": "species turnover rate",
+   "aliases": [],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium-theory-islands"
+   ]
+  },
+  {
+   "id": "distance-effect",
+   "term": "distance effect",
+   "aliases": [
+    "area effect"
+   ],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium-theory-islands"
+   ]
+  },
+  {
+   "id": "source-pool",
+   "term": "source pool",
+   "aliases": [
+    "mainland pool"
+   ],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium-theory-islands"
+   ]
+  },
+  {
+   "id": "habitat-island",
+   "term": "habitat island",
+   "aliases": [],
+   "taughtIn": "island-biogeography",
+   "dependsOn": [
+    "equilibrium-theory-islands"
+   ]
+  },
+  {
+   "id": "landscape-ecology",
+   "term": "landscape ecology",
+   "aliases": [],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape"
+   ]
+  },
+  {
+   "id": "landscape-matrix",
+   "term": "landscape matrix",
+   "aliases": [],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "landscape-composition",
+   "term": "landscape composition",
+   "aliases": [
+    "landscape configuration"
+   ],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "grain-extent",
+   "term": "spatial grain",
+   "aliases": [
+    "spatial extent",
+    "spatial scale"
+   ],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "remote-sensing",
+   "term": "remote sensing",
+   "aliases": [
+    "NDVI",
+    "vegetation index"
+   ],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "gis",
+   "term": "geographic information system",
+   "aliases": [
+    "geographic information systems"
+   ],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "remote-sensing"
+   ]
+  },
+  {
+   "id": "landscape-legacy",
+   "term": "landscape legacy",
+   "aliases": [
+    "legacy effect"
+   ],
+   "taughtIn": "landscape-patterns",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "habitat-fragmentation",
+   "term": "habitat fragmentation",
+   "aliases": [
+    "fragmentation",
+    "fragmented"
+   ],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "landscape-ecology"
+   ]
+  },
+  {
+   "id": "edge-effect",
+   "term": "edge effect",
+   "aliases": [],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "habitat-fragmentation"
+   ]
+  },
+  {
+   "id": "core-area",
+   "term": "core area",
+   "aliases": [
+    "interior habitat",
+    "interior species"
+   ],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "edge-effect"
+   ]
+  },
+  {
+   "id": "habitat-corridor",
+   "term": "habitat corridor",
+   "aliases": [
+    "wildlife corridor",
+    "corridor"
+   ],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "habitat-fragmentation",
+    "dispersal"
+   ]
+  },
+  {
+   "id": "stepping-stone",
+   "term": "stepping stone habitat",
+   "aliases": [],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "habitat-corridor"
+   ]
+  },
+  {
+   "id": "landscape-connectivity",
+   "term": "landscape connectivity",
+   "aliases": [
+    "connectivity"
+   ],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "habitat-corridor"
+   ]
+  },
+  {
+   "id": "extinction-debt",
+   "term": "extinction debt",
+   "aliases": [],
+   "taughtIn": "fragmentation-corridors",
+   "dependsOn": [
+    "habitat-fragmentation",
+    "local-extinction"
+   ]
+  },
+  {
+   "id": "urban-ecology",
+   "term": "urban ecology",
+   "aliases": [
+    "urban ecosystem"
+   ],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "ecosystem"
+   ]
+  },
+  {
+   "id": "impervious-surface",
+   "term": "impervious surface",
+   "aliases": [
+    "impervious cover"
+   ],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "urban-ecology"
+   ]
+  },
+  {
+   "id": "urban-heat-island",
+   "term": "urban heat island",
+   "aliases": [],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "urban-ecology",
+    "impervious-surface"
+   ]
+  },
+  {
+   "id": "biotic-homogenization",
+   "term": "biotic homogenization",
+   "aliases": [],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "urban-ecology"
+   ]
+  },
+  {
+   "id": "agroecosystem",
+   "term": "agroecosystem",
+   "aliases": [],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "ecosystem"
+   ]
+  },
+  {
+   "id": "monoculture",
+   "term": "monoculture",
+   "aliases": [
+    "polyculture",
+    "intercropping"
+   ],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "agroecosystem"
+   ]
+  },
+  {
+   "id": "integrated-pest-management",
+   "term": "integrated pest management",
+   "aliases": [
+    "IPM"
+   ],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "agroecosystem"
+   ]
+  },
+  {
+   "id": "land-sparing",
+   "term": "land sparing",
+   "aliases": [
+    "land sharing"
+   ],
+   "taughtIn": "urban-farm-ecology",
+   "dependsOn": [
+    "agroecosystem"
    ]
   }
  ],
