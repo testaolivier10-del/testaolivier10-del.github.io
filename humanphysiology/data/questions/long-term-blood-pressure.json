@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "long-term-blood-pressure-s1": {
+   "kind": "quantitative",
+   "title": "Two kidneys, two diets",
+   "text": "Sodium intake and mean arterial pressure were measured after two weeks on each diet. In a steady state excretion equals intake.",
+   "invented": true,
+   "table": {
+    "caption": "Salt and pressure (invented data for practice)",
+    "cols": [
+     "Person",
+     "Sodium intake (mmol/day)",
+     "Mean arterial pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "Tom",
+      "100",
+      "90"
+     ],
+     [
+      "Tom",
+      "300",
+      "94"
+     ],
+     [
+      "Uma",
+      "100",
+      "96"
+     ],
+     [
+      "Uma",
+      "300",
+      "114"
+     ]
+    ]
+   }
+  },
+  "long-term-blood-pressure-s2": {
+   "kind": "quantitative",
+   "title": "Swapping kidneys between rats",
+   "text": "Strain H gets a high blood pressure with age. Strain N does not. Young rats of both strains got one kidney from another rat, and their own kidneys were removed. Pressure was measured months later.",
+   "invented": true,
+   "table": {
+    "caption": "Mean pressure after a kidney transplant (invented data for practice)",
+    "cols": [
+     "Rat",
+     "Kidney from",
+     "Mean arterial pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "N",
+      "N",
+      "101"
+     ],
+     [
+      "N",
+      "H",
+      "139"
+     ],
+     [
+      "H",
+      "H",
+      "146"
+     ],
+     [
+      "H",
+      "N",
+      "108"
+     ]
+    ]
+   }
+  },
+  "long-term-blood-pressure-s3": {
+   "kind": "quantitative",
+   "title": "Four people with high pressure",
+   "text": "All of them have a pressure around 165/100 mmHg. All values are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Looking for a cause (invented data for practice)",
+    "cols": [
+     "Person",
+     "Renin",
+     "Aldosterone",
+     "Plasma K<sup>+</sup>",
+     "Other finding"
+    ],
+    "rows": [
+     [
+      "Ann",
+      "High",
+      "High",
+      "Low",
+      "One renal artery is very narrow"
+     ],
+     [
+      "Ben",
+      "Low",
+      "High",
+      "Low",
+      "A small lump in one adrenal gland"
+     ],
+     [
+      "Cho",
+      "Normal",
+      "Normal",
+      "Normal",
+      "Both parents had high pressure"
+     ],
+     [
+      "Dov",
+      "Normal",
+      "Normal",
+      "Normal",
+      "Spells with sweating and a pounding heart, a lump in the adrenal medulla"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-long-term-blood-pressure-1",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is pressure natriuresis?",
+   "options": [
+    "More sodium in the urine when pressure rises",
+    "More sodium is held back when arterial pressure rises",
+    "More salt in the diet makes the pressure rise",
+    "More renin is released when arterial pressure rises"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Natriuresis</i> means sodium in the urine. Here pressure drives it.",
+    "options": [
+     "Right: water goes with it, volume falls, and the pressure comes back down.",
+     "That would push the pressure up further.",
+     "That is salt sensitivity. Pressure natriuresis is what the kidney does with pressure.",
+     "Renin falls when pressure rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-2",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Arterial pressure goes up a little and stays up. Put the answers in the order in which they reach their full effect.",
+   "options": [
+    "The baroreceptor reflex slows the heart and widens arterioles",
+    "Renin and angiotensin II fall",
+    "The kidneys lose more sodium and water for days until volume is lower"
+   ],
+   "why": {
+    "correct": "Seconds, then minutes to hours, then days. The last one is slow, and it does not give up."
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-3",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more sodium does Tom excrete for each extra mmHg? Give mmol/day per mmHg.",
+   "stimulus": "long-term-blood-pressure-s1",
+   "why": {
+    "correct": "200 mmol a day more at a pressure 4 mmHg higher: 50 mmol/day for each mmHg. The curve is steep."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day per mmHg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        200
+       ]
+      },
+      "why": "Excretion is what changes with pressure. Put 200 on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        18
+       ]
+      },
+      "why": "That is Uma. For Tom the pressure rises from 90 to 94."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-4",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Assume a straight line. What pressure would Uma settle at with 200 mmol a day, in mmHg?",
+   "stimulus": "long-term-blood-pressure-s1",
+   "why": {
+    "correct": "18 mmHg for 200 mmol is 0.090 mmHg per mmol. 100 mmol more than 100 gives 96 + 9 = 105 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      96,
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          18,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 92,
+      "why": "That is Tom at 200 mmol a day."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        96,
+        18
+       ]
+      },
+      "why": "That is the full step to 300 mmol a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-5",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes Uma salt-sensitive?",
+   "stimulus": "long-term-blood-pressure-s1",
+   "options": [
+    "Her pressure is higher than that of Tom on each of the two diets",
+    "She excretes less sodium than Tom on the same diet",
+    "Her kidneys need a large rise in pressure to excrete more",
+    "She eats more salt than Tom does"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Steep curve: salt hardly matters. Flat curve: it matters a lot.",
+    "options": [
+     "That shows a curve farther to the right. It says nothing about the answer to salt.",
+     "In a steady state both excrete what they eat.",
+     "Right: 18 mmHg for a step that costs Tom 4.",
+     "Both had the same two diets."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-6",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Uma takes a drug that widens her arterioles. The drug does not act on the kidneys at all, and her intake stays at 300 mmol a day. What happens over the weeks?",
+   "stimulus": "long-term-blood-pressure-s1",
+   "options": [
+    "Pressure falls and stays low, since resistance is lower",
+    "Pressure falls, then climbs back as sodium is kept",
+    "Pressure stays the same from the first day on",
+    "Pressure falls, and sodium excretion rises above intake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In real life most drugs that widen vessels also act on the kidney. If one causes swelling, a diuretic is often added.",
+    "options": [
+     "At a lower pressure she would excrete less than she eats. That cannot go on.",
+     "Right: the curve has not moved, so the balance point has not moved. Volume rises until pressure is back.",
+     "It falls at first, because resistance has dropped.",
+     "Excretion falls with the pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-7",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the blood pressure mostly follow?",
+   "stimulus": "long-term-blood-pressure-s2",
+   "options": [
+    "The strain of the rat that gets the kidney",
+    "The operation, since each rat had one",
+    "The number of kidneys",
+    "The strain of the kidney"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Experiments of this type are strong evidence that the kidney sets the long-term level.",
+    "options": [
+     "N rats have 101 or 139, depending on the kidney.",
+     "All four groups had it, so it cannot explain the differences.",
+     "Each rat has one.",
+     "Right: a kidney from H brings a high pressure, whichever rat carries it."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-8",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mmHg does the kidney from H raise the pressure in an N rat, compared with a kidney from N?",
+   "stimulus": "long-term-blood-pressure-s2",
+   "why": {
+    "correct": "139 − 101 = 38 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      139,
+      101
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        146,
+        101
+       ]
+      },
+      "why": "That compares two groups that differ in the kidney and also in the rat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-9",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "H rats with an N kidney reach 108 mmHg, a bit more than N rats with an N kidney. What is a careful conclusion?",
+   "stimulus": "long-term-blood-pressure-s2",
+   "options": [
+    "Something outside the kidney may add a small part",
+    "The kidney has no part in the high pressure of H rats",
+    "The N kidney turned into an H kidney",
+    "The measurement in the N rats is wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A large effect of one factor does not rule out a small effect of another.",
+    "options": [
+     "Right: nerves, vessels or hormones of the H rat could do that. With small groups it could also be chance.",
+     "The difference made by the kidney is 38 mmHg.",
+     "It would then have given a pressure near 146.",
+     "Nothing in the table points to that."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-10",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose high pressure is most likely primary hypertension?",
+   "stimulus": "long-term-blood-pressure-s3",
+   "options": [
+    "Ann",
+    "Ben",
+    "Cho",
+    "Dov"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Primary means that no single cause can be named. It is by far the most common form.",
+    "options": [
+     "A narrow renal artery is a clear cause.",
+     "A gland that makes aldosterone on its own is a clear cause.",
+     "Right: no single cause is found, and it runs in the family.",
+     "A lump that releases epinephrine and norepinephrine in bursts is a clear cause."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-11",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is renin high in Ann although her blood pressure is high?",
+   "stimulus": "long-term-blood-pressure-s3",
+   "options": [
+    "Her adrenal cortex releases it",
+    "The kidney past the narrow spot feels a low pressure",
+    "Her high plasma pressure stretches the arteriole",
+    "Her low plasma potassium drives renin up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sensor sits behind the block. It acts on what it feels.",
+    "options": [
+     "Renin comes from the kidney.",
+     "Right: this kidney feels a low pressure and calls for more, although the rest of the body has too much.",
+     "Stretch would hold renin back.",
+     "The low potassium is a result of the high aldosterone."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-12",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is likely to answer best to a drug that blocks ACE?",
+   "stimulus": "long-term-blood-pressure-s3",
+   "options": [
+    "Ann",
+    "Ben",
+    "Dov",
+    "Ann, Ben and Dov in equal measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A blocker helps most where the blocked signal is strong.",
+    "options": [
+     "Right: a lot of angiotensin II is what keeps her pressure up. (If both renal arteries were narrow, such a drug could let GFR fall dangerously.)",
+     "His renin and angiotensin II are already low.",
+     "Epinephrine and norepinephrine drive his spells.",
+     "The drug takes away angiotensin II, and the three have very different amounts of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-13",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean arterial pressure at 168/102 mmHg, in mmHg?",
+   "why": {
+    "correct": "102 + (168 − 102)/3 = 124 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "map",
+     "args": [
+      168,
+      102
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        168,
+        102
+       ]
+      },
+      "why": "The heart spends more time in diastole, so diastolic pressure counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-14",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Arterioles of a person with long-lasting high pressure are 6.0% narrower than before. By what factor has their resistance gone up?",
+   "why": {
+    "correct": "Resistance goes with 1/r<sup>4</sup>: 1/0.94<sup>4</sup> = 1.28. A change too small to see raises resistance by 28%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.94,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.94
+       ]
+      },
+      "why": "Resistance depends on the fourth power of the radius."
+     },
+     {
+      "value": 1.24,
+      "why": "That is 4 × 6%. It is close, but the exact value is 1/0.94⁴."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-15",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "High pressure that lasts for years harms the body. Which statements are right? Select all that apply.",
+   "options": [
+    "The wall of the left ventricle gets thicker",
+    "The risk of a stroke goes up",
+    "It usually causes a headache that warns the person",
+    "GFR rises year after year as the filters are pushed harder"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Damaged kidneys raise the pressure further. This is a harmful positive feedback.",
+    "options": [
+     "Right: each beat has to work against a higher afterload.",
+     "Right: arteries in the brain can get blocked or burst.",
+     "Not right: most people feel nothing. That is why it is measured.",
+     "Not right: the glomeruli scar, and GFR falls over the years."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-16",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What has to be true if a person keeps a high blood pressure for years while eating a constant diet? Select all that apply.",
+   "options": [
+    "The heart pumps far more than normal",
+    "The baroreceptors have stopped working",
+    "More sodium is eaten than excreted, day after day",
+    "The kidneys need the high pressure to excrete what is eaten"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Whatever started the problem, the renal function curve must have moved to the right.",
+    "options": [
+     "Not right: in most people with long-lasting high pressure the output is normal, and resistance is high.",
+     "Not right: they work, but have reset to the higher level.",
+     "Not right: then volume would grow without limit.",
+     "Right: if they could do it at a lower pressure, volume would fall until the pressure did too."
+    ]
+   }
+  },
+  {
+   "id": "hph-long-term-blood-pressure-17",
+   "unit": "fluid-acid-base",
+   "topic": "long-term-blood-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes an ACE inhibitor. Which pair of changes explains the lower pressure?",
+   "options": [
+    "Less renin is released, and the heart beats more weakly",
+    "Calcium channels close, and arterioles relax",
+    "More angiotensin II is made, and aldosterone rises",
+    "Arterioles widen, and less sodium is kept"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both parts of MAP = CO × TPR are touched, and the renal curve moves to the left.",
+    "options": [
+     "Renin goes up, because angiotensin II no longer holds it back. The heart is not the target.",
+     "That is how calcium channel blockers work.",
+     "The drug blocks the enzyme that makes angiotensin II.",
+     "Right: less angiotensin II means less resistance and less aldosterone."
+    ]
+   }
+  }
+ ]
+}
