@@ -30,3 +30,6 @@ By course:
 - Ecology: field studies named with source and date. Define each symbol with its unit. Climate and extinction figures dated and sourced. Policy neutral.
 - Immunology: cell, receptor, ligand, signal, result, place, time. Current names (CD numbers, cytokines). Vaccine facts from CDC or WHO, dated. Pathogens at
   the level of a general college course: how immunity meets them, never how a microbe could be changed to escape it.
+
+Notes added while building: `R('t1', ..., pick='p.two')` picks one result. Biostatistics chapter 8 owns "critical value", "test statistic", "null distribution" and "one-sided
+confidence bound"; the z-test for a mean with a known σ is in significance-critical-values. A written unit such as "bpm" that the grader refuses is a one line fix in `normUnit`.

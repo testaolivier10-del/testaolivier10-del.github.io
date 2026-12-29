@@ -6,7 +6,7 @@ def rep(x):
     if isinstance(x, list): return [rep(i) for i in x]
     if isinstance(x, dict): return {k: rep(v) for k, v in x.items()}
     return x
-R = lambda fn, *a: {'fn': fn, 'args': list(a)}
+R = lambda fn, *a, pick=None: {'fn': fn, 'args': list(a)} | ({'pick': pick} if pick is not None else {})
 class Topic:
     def __init__(s, course, px, chapter, tid): s.c, s.px, s.ch, s.t, s.items, s.stims, s.cur = course, px, chapter, tid, [], {}, None
     def put(s, rel, o):
