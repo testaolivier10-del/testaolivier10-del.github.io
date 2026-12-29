@@ -1,0 +1,190 @@
+{
+ "id": "frq-reproduction-two-reasons-no-sperm",
+ "type": "problem",
+ "points": 9,
+ "title": "Two men, no sperm, two causes",
+ "units": [
+  "reproductive-physiology"
+ ],
+ "topics": [
+  "testis-sperm-testosterone",
+  "sex-determination-differentiation",
+  "hypothalamus-pituitary-axes"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two men who hope for a child",
+  "invented": true,
+  "text": "Two men aged 30 have no sperm in their semen. Hormones were measured in the morning. Usual ranges are 10 to 35 nmol/L for testosterone, 1.5 to 9 IU/L for LH and 1.5 to 12 IU/L for FSH.",
+  "table": {
+   "caption": "Hormones and findings (invented data for practice)",
+   "cols": [
+    "",
+    "Man 1",
+    "Man 2"
+   ],
+   "rows": [
+    [
+     "Testosterone (nmol/L)",
+     "3",
+     "7"
+    ],
+    [
+     "LH (IU/L)",
+     "0.4",
+     "22"
+    ],
+    [
+     "FSH (IU/L)",
+     "0.6",
+     "35"
+    ],
+    [
+     "Testes",
+     "small",
+     "very small and firm"
+    ],
+    [
+     "Sense of smell",
+     "absent since birth",
+     "as usual"
+    ],
+    [
+     "Chromosomes",
+     "46,XY",
+     "47,XXY"
+    ],
+    [
+     "After 8 weeks of GnRH given in pulses",
+     "LH 5, testosterone 16",
+     "not tried"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is the fault of each man above the testes or in them? Use the two pituitary hormones.",
+   "rubric": [
+    {
+     "point": "Man 1: above the testes, because LH and FSH are low although testosterone is low.",
+     "accept": [
+      "hypothalamus or pituitary",
+      "secondary"
+     ]
+    },
+    {
+     "point": "Man 2: in the testes, because LH and FSH are high while testosterone is low.",
+     "accept": [
+      "primary disorder",
+      "the gland itself has failed"
+     ]
+    }
+   ],
+   "sample": "Man 1 has low testosterone, so feedback is weak and LH and FSH should be high. They are low, so the fault is above the testes. In man 2 the pituitary reacts as it should, with high LH and FSH, and the testes do not answer. His fault is in the testes."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which result shows that the pituitary of man 1 is healthy? Name the level that has failed.",
+   "rubric": [
+    {
+     "point": "With GnRH in pulses, LH rose from 0.4 to 5 IU/L.",
+     "accept": [
+      "the pituitary responds to GnRH"
+     ]
+    },
+    {
+     "point": "So the hypothalamus is at fault: it does not release enough GnRH.",
+     "accept": [
+      "GnRH is missing"
+     ]
+    }
+   ],
+   "sample": "When GnRH was given in pulses, LH went up from 0.4 to 5 IU/L, so the pituitary can work. It had not been getting GnRH. The hypothalamus is at fault. (Neurons for smell and for GnRH develop together, which is why both can be missing.)"
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "By what factor did the testosterone of man 1 rise with treatment? His doctor says that sperm should not be expected yet. Explain with a number.",
+   "rubric": [
+    {
+     "point": "16/3 = 5.3 times.",
+     "accept": [
+      "about 5 times"
+     ]
+    },
+    {
+     "point": "Sperm take about 74 days to form, and some more days in the epididymis. Eight weeks are only 56 days.",
+     "accept": [
+      "a little over two months are needed"
+     ]
+    }
+   ],
+   "sample": "16/3 = 5.3. Sperm need about 74 days in the testis and more time in the epididymis. Eight weeks are 56 days, so the first new sperm are not finished.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       16,
+       3
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "value": 13,
+       "why": "That is the difference in nmol/L. A factor is a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Man 1 could instead be given testosterone. Predict the effect on his muscles and on his sperm production.",
+   "rubric": [
+    {
+     "point": "Muscles and other tissues respond, because blood testosterone rises.",
+     "accept": [
+      "muscle mass increases"
+     ]
+    },
+    {
+     "point": "He still makes no sperm: LH and FSH stay low, so testosterone inside the testis stays far below what the tubules need.",
+     "accept": [
+      "no FSH and little testosterone in the testis"
+     ]
+    }
+   ],
+   "sample": "Testosterone in the blood would rise, so his muscles would respond. It would not give him sperm. LH and FSH would stay low, and the level inside the testis would remain far below the roughly hundredfold level that the tubules need."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Explain how a fault in meiosis in one of his parents could have led to the chromosomes of man 2.",
+   "rubric": [
+    {
+     "point": "Nondisjunction: X and Y stayed together in the first division in the father, or two X chromosomes stayed together in the mother.",
+     "accept": [
+      "a sperm with X and Y met an egg with X",
+      "an egg with two X met a sperm with Y"
+     ]
+    }
+   ],
+   "sample": "The sex chromosomes failed to part. For example, X and Y stayed together in the first division of meiosis in his father. That sperm carried both, and with the X of the egg this gives 47,XXY."
+  }
+ ]
+}

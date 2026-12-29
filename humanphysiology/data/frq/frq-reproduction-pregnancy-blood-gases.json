@@ -1,0 +1,226 @@
+{
+ "id": "frq-reproduction-pregnancy-blood-gases",
+ "type": "problem",
+ "points": 10,
+ "title": "Blood gases in late pregnancy",
+ "units": [
+  "reproductive-physiology"
+ ],
+ "topics": [
+  "placenta-pregnancy",
+  "fetal-newborn-circulation",
+  "menstrual-cycle-hormones"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A checkup at 34 weeks",
+  "invented": true,
+  "text": "A healthy woman is seen at 34 weeks. A trainee compares her values with the ranges printed for adults who are not pregnant and is worried. Take the p<i>K</i> as 6.1 and the solubility of CO<sub>2</sub> as 0.03 mM per mmHg.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "",
+    "Before pregnancy",
+    "At 34 weeks"
+   ],
+   "rows": [
+    [
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "40",
+     "31"
+    ],
+    [
+     "Bicarbonate (mM)",
+     "24",
+     "20"
+    ],
+    [
+     "Creatinine (mg/dL)",
+     "0.75",
+     "0.50"
+    ],
+    [
+     "Hematocrit (%)",
+     "39",
+     "34"
+    ],
+    [
+     "Fetus, umbilical vein: P<sub>O2</sub> (mmHg)",
+     "",
+     "31"
+    ],
+    [
+     "Fetus, umbilical vein: saturation (%)",
+     "",
+     "79"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate her arterial pH at 34 weeks. Is this an acidosis?",
+   "rubric": [
+    {
+     "point": "pH = 6.1 + log(20/(0.03 × 31)) = 7.43.",
+     "accept": [
+      "7.43",
+      "about 7.4"
+     ]
+    },
+    {
+     "point": "No. pH is slightly on the high side, and P<sub>CO2</sub> is low: a respiratory alkalosis with compensation.",
+     "accept": [
+      "not an acidosis",
+      "compensated respiratory alkalosis"
+     ]
+    }
+   ],
+   "sample": "pH = 6.1 + log(20/0.93) = 6.1 + 1.33 = 7.43. This is not an acidosis. P<sub>CO2</sub> is low, and the kidneys have lowered bicarbonate to match.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "bicarbonatePh",
+      "args": [
+       20,
+       31
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.015,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "bicarbonatePh",
+        "args": [
+         24,
+         31
+        ]
+       },
+       "why": "That uses the bicarbonate from before pregnancy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which hormone causes the low P<sub>CO2</sub>, and how does the change help the fetus?",
+   "rubric": [
+    {
+     "point": "Progesterone, which makes the control of breathing more sensitive to CO<sub>2</sub>.",
+     "accept": [
+      "progesterone increases ventilation"
+     ]
+    },
+    {
+     "point": "It makes the gradient for CO<sub>2</sub> from fetus to mother steeper.",
+     "accept": [
+      "fetal CO2 diffuses out more easily"
+     ]
+    }
+   ],
+   "sample": "Progesterone acts on the control of breathing, so she breathes more deeply. Her lower P<sub>CO2</sub> makes the gradient steeper, and CO<sub>2</sub> leaves the blood of the fetus more easily."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Creatinine production has not changed. By what factor has her GFR changed?",
+   "rubric": [
+    {
+     "point": "At steady state, GFR and creatinine are inversely related: 0.75/0.50 = 1.5 times.",
+     "accept": [
+      "GFR is up by 50%"
+     ]
+    }
+   ],
+   "sample": "Production = GFR × plasma creatinine. With the same production, GFR has gone up by 0.75/0.50 = 1.5 times.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.75,
+       0.5
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "value": 0.667,
+       "why": "That is upside down. Creatinine falls when GFR rises."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The trainee says that her hematocrit shows a loss of red cells. Give a better explanation.",
+   "rubric": [
+    {
+     "point": "Plasma volume rises by more than red cell mass, so the cells are diluted, although there are more of them.",
+     "accept": [
+      "dilutional anemia"
+     ]
+    }
+   ],
+   "sample": "Both have increased, but plasma volume has grown by nearly half and red cell mass by only about a quarter. The cells are diluted. Their total number has gone up."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The P<sub>O2</sub> in the umbilical vein is only 31 mmHg. Give two reasons why the fetus still gets enough oxygen.",
+   "rubric": [
+    {
+     "point": "Fetal hemoglobin binds oxygen more tightly, so it is 79% saturated at this pressure.",
+     "accept": [
+      "its curve lies to the left"
+     ]
+    },
+    {
+     "point": "The fetus has more hemoglobin per liter of blood, or a high cardiac output for its size.",
+     "accept": [
+      "high hemoglobin concentration",
+      "high blood flow"
+     ]
+    }
+   ],
+   "sample": "Fetal hemoglobin has a high affinity, so it is 79% full at 31 mmHg. The fetus also has much hemoglobin in each liter of blood, so the content is close to that of its mother. A high cardiac output for its size helps too."
+  },
+  {
+   "label": "f",
+   "points": 2,
+   "prompt": "Just after birth the baby breathes air. Explain why lung blood flow rises and why the foramen ovale closes.",
+   "rubric": [
+    {
+     "point": "Air and oxygen relax the lung vessels, so their resistance falls and flow rises.",
+     "accept": [
+      "pulmonary vascular resistance falls"
+     ]
+    },
+    {
+     "point": "More blood returns to the left atrium, its pressure rises above that of the right atrium, and the flap is pushed shut.",
+     "accept": [
+      "left atrial pressure exceeds right"
+     ]
+    }
+   ],
+   "sample": "With air and oxygen in the lungs their vessels relax, resistance falls and flow rises. More blood returns to the left atrium. Its pressure goes above that of the right atrium and presses the flap against the wall."
+  }
+ ]
+}
