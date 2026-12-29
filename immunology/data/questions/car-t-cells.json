@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "car-t-cells-s1": {
+   "kind": "quantitative",
+   "title": "Four receptors in one test",
+   "text": "T cells are given one of four built receptors against the same tumor protein and mixed with tumor cells. The lab measures killing on the first day, and how many of the cells are still alive after 20 days in a dish without added cytokines.",
+   "invented": true,
+   "table": {
+    "caption": "Four built receptors (invented data for practice)",
+    "cols": [
+     "Receptor",
+     "Parts inside the cell",
+     "Tumor cells killed on day 1 (%)",
+     "T cells alive on day 20 (%)"
+    ],
+    "rows": [
+     [
+      "A",
+      "signaling part alone",
+      "14",
+      "2"
+     ],
+     [
+      "B",
+      "CD28 part, then signaling part",
+      "71",
+      "9"
+     ],
+     [
+      "C",
+      "4-1BB part, then signaling part",
+      "64",
+      "38"
+     ],
+     [
+      "D",
+      "CD28 part, then signaling part; binding site removed",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  },
+  "car-t-cells-s2": {
+   "kind": "quantitative",
+   "title": "Making the cells",
+   "text": "A hospital follows one patient through a CAR T treatment. The table gives the main steps and days. Day 0 is the infusion.",
+   "invented": true,
+   "table": {
+    "caption": "One treatment, day by day (invented data for practice)",
+    "cols": [
+     "Day",
+     "Step"
+    ],
+    "rows": [
+     [
+      "−28",
+      "white blood cells taken from the blood"
+     ],
+     [
+      "−26",
+      "the gene for the receptor is put into the T cells"
+     ],
+     [
+      "−26 to −12",
+      "the cells are multiplied in a bag"
+     ],
+     [
+      "−12 to −7",
+      "tests of purity, number and safety"
+     ],
+     [
+      "−5 to −3",
+      "chemotherapy that lowers the patient's own lymphocytes"
+     ],
+     [
+      "0",
+      "the cells are infused"
+     ],
+     [
+      "+6",
+      "fever, low blood pressure, high IL-6"
+     ],
+     [
+      "+28",
+      "no leukemia cells found; B cells absent from the blood"
+     ]
+    ]
+   }
+  },
+  "car-t-cells-s3": {
+   "kind": "quantitative",
+   "title": "Why it came back",
+   "text": "Three children are in remission after a CAR T treatment against CD19. Months later the leukemia returns in each. The lab tests the new cells and the blood.",
+   "invented": true,
+   "table": {
+    "caption": "Three relapses (invented data for practice)",
+    "cols": [
+     "Child",
+     "CD19 on the leukemia cells",
+     "CAR T cells in the blood",
+     "B cells in the blood"
+    ],
+    "rows": [
+     [
+      "1",
+      "present",
+      "none found",
+      "present"
+     ],
+     [
+      "2",
+      "absent",
+      "many",
+      "absent"
+     ],
+     [
+      "3",
+      "present",
+      "many",
+      "absent"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-car-t-cells-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does receptor A show?",
+   "stimulus": "car-t-cells-s1",
+   "options": [
+    "The signaling part is not needed",
+    "The binding site is the one part that matters",
+    "T cells need no help once they are in a dish",
+    "Signal 1 alone is not enough"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first built receptors looked like A, and they worked badly in patients.",
+    "options": [
+     "Without it, nothing would be passed on at all.",
+     "Receptor D has the same inside parts and no binding site, and it does nothing at all.",
+     "They did poorly in this dish.",
+     "Right: the T cells kill little and do not last."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which receptor would you choose for a disease in which the cells must work for years?",
+   "stimulus": "car-t-cells-s1",
+   "options": [
+    "D, without a binding site",
+    "C, with the 4-1BB part",
+    "A, with the signaling part alone",
+    "B, with the CD28 part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both kinds are used in approved treatments. Products with the CD28 part act fast, and those with the 4-1BB part often last longer.",
+    "options": [
+     "It does nothing at all.",
+     "Right: 38% of the cells were still alive on day 20, far more than with the others.",
+     "Its cells kill little and vanish.",
+     "It kills a little faster at the start, and few cells remain."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the purpose of receptor D?",
+   "stimulus": "car-t-cells-s1",
+   "options": [
+    "To show that the tumor cells die by themselves",
+    "To show that T cells kill any cell in a dish",
+    "To show that the inside parts are not needed",
+    "To show that killing needs the binding site"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leave out one part at a time.",
+    "options": [
+     "That is close, but D is a receptor control, and a dish without T cells would be the test for it.",
+     "They killed only 3% here.",
+     "They are present in D.",
+     "Right: the same inside parts without a binding site give 3% instead of 71%."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more of the T cells with receptor C are alive on day 20 than of those with receptor B?",
+   "stimulus": "car-t-cells-s1",
+   "why": {
+    "correct": "$\\frac{38}{9} = 4.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "You subtracted. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is chemotherapy given on days −5 to −3?",
+   "stimulus": "car-t-cells-s2",
+   "options": [
+    "It kills the tumor, so that the cells have nothing to do",
+    "It prevents fever after the infusion",
+    "It puts the gene into the T cells",
+    "It makes room for the new cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This step is called lymphodepletion. Without it the new cells grow much less.",
+    "options": [
+     "Then the treatment itself would be unnecessary.",
+     "Fever appeared on day 6 all the same.",
+     "The gene is put in on day −26, in the laboratory.",
+     "Right: fewer of the patient's own lymphocytes mean more IL-7 and IL-15 for the ones that arrive."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely cause of the fever and low blood pressure on day 6?",
+   "stimulus": "car-t-cells-s2",
+   "options": [
+    "A reaction of IgE to the infused cells",
+    "The chemotherapy that was given on day −5",
+    "An infection with a common cold virus",
+    "A storm of cytokines"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An antibody that blocks the IL-6 receptor, tocilizumab, often helps within hours. It does not stop the cells from working.",
+    "options": [
+     "That would start within minutes and bring hives and wheezing.",
+     "Its effects on blood counts come later and do not look like this.",
+     "It would not raise IL-6 in this pattern on the day the cells expand, and it does not explain the low blood pressure.",
+     "Right: the cells have met the leukemia and multiply, and IL-6 from macrophages drives much of it."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "B cells are gone on day 28. What does this tell you about the target?",
+   "stimulus": "car-t-cells-s2",
+   "options": [
+    "It is a peptide on MHC class I",
+    "Normal B cells carry it too",
+    "It is a protein of leukemia cells alone",
+    "The cells have attacked the bone marrow stem cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Patients can live without B cells if they are given antibodies from donors regularly.",
+    "options": [
+     "A built receptor binds a whole protein on the surface, like an antibody.",
+     "Right: CD19 is on B cells from an early stage, so they are hit as well.",
+     "Then the normal B cells of this patient would still be there.",
+     "Those lack CD19, and blood cells of other kinds were not reported missing."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The patient gets 3.0 × 10<sup>6</sup> cells with the receptor. In the next 12 days they divide 8 times. How many are there then?",
+   "stimulus": "car-t-cells-s2",
+   "why": {
+    "correct": "$3.0 \\times 10^{6} \\times 2^{8} = 7.7 \\times 10^{8}$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divide",
+     "args": [
+      3000000.0,
+      8
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3000000.0,
+        8
+       ]
+      },
+      "why": "You multiplied by 8. Eight divisions multiply by $2^8 = 256$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long did the patient wait between giving cells and receiving them?",
+   "stimulus": "car-t-cells-s2",
+   "options": [
+    "4 weeks",
+    "2 weeks",
+    "6 days",
+    "5 days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a person whose leukemia is growing fast, these weeks are a real problem. Ready-made cells from donors are being tested for this reason.",
+    "options": [
+     "Right: from day −28 to day 0.",
+     "That is about the time in the bag alone.",
+     "That is when the fever came, after the infusion.",
+     "That is the chemotherapy."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which problem fits child 1?",
+   "stimulus": "car-t-cells-s3",
+   "options": [
+    "The leukemia lost the target",
+    "The leukemia hid behind lost MHC class I",
+    "The treatment cells were worn out but present",
+    "The cells did not last"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A second infusion can be tried, often with a different design.",
+    "options": [
+     "CD19 is present on its cells.",
+     "A built receptor binds CD19 directly and does not need class I.",
+     "None were found.",
+     "Right: no CAR T cells, and the return of normal B cells says the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which problem fits child 2?",
+   "stimulus": "car-t-cells-s3",
+   "options": [
+    "Antigen escape",
+    "An allergy to the treatment",
+    "Loss of the treatment cells",
+    "A second, unrelated cancer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most antigen escape after CD19 treatment keeps the leukemia and loses the protein.",
+    "options": [
+     "Right: the cells are still there and the target is gone.",
+     "That would appear at the infusion, not months later.",
+     "Many were found.",
+     "The leukemia came back, and CD19 loss explains it."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Child 3 still has CAR T cells and the leukemia still has CD19. Which explanation fits best?",
+   "stimulus": "car-t-cells-s3",
+   "options": [
+    "The cells no longer work",
+    "The patient makes antibodies against CD19",
+    "The leukemia cells have lost their MHC class I",
+    "The infused cells lacked the receptor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three questions in order: are the cells there, is the target there, do the cells still work?",
+    "options": [
+     "Right: long contact with antigen wears T cells out, and PD-1 and other brakes stay high.",
+     "That would hide the target, and the test found CD19 on the cells.",
+     "The receptor binds CD19 and does not read class I.",
+     "Then B cells would have returned, as they did in child 1."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of 100 children treated, 82 reach remission. Of these, 40% relapse within a year, and 3 in 4 of the relapses have lost CD19. How many children lose the antigen within a year?",
+   "stimulus": "car-t-cells-s3",
+   "why": {
+    "correct": "$82 \\times 0.40 = 32.8$ relapses, and $32.8 \\times 0.75 \\approx 25$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        82,
+        0.4
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        0.3
+       ]
+      },
+      "why": "Start from the 82 who reached remission, not from all 100."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        82,
+        0.4
+       ]
+      },
+      "why": "That is all relapses. Three quarters of them lose the antigen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a chimeric antigen receptor built from?",
+   "options": [
+    "Two T cell receptors joined end to end",
+    "A binding site outside, signaling parts inside",
+    "An MHC molecule with a fixed peptide",
+    "A whole antibody stuck to the cell surface"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chimeric means made of parts from different sources.",
+    "options": [
+     "It carries no T cell receptor chain at all.",
+     "Right: that is why it is called chimeric.",
+     "That would present an antigen, not recognize one.",
+     "Only the binding site is used, as a single chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement is true of a CAR T cell but <b>not</b> of a TCR-engineered T cell?",
+   "options": [
+    "It needs chemotherapy before the infusion",
+    "It is made from the patient's own T cells",
+    "It works whatever the HLA type of the patient",
+    "It can recognize a protein that stays inside the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surface protein, any HLA, or peptide inside the cell with one HLA type: that is the trade.",
+    "options": [
+     "Both are given after lymphodepletion.",
+     "Both are made that way.",
+     "Right: it binds a surface protein directly.",
+     "Only a T cell receptor can, through peptides on MHC."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are these treatments harder to use against solid tumors than against leukemia? Select all that apply.",
+   "options": [
+    "T cells must get into the tumor and survive there",
+    "Solid tumor cells have no surface proteins",
+    "T cells fail to divide outside the blood",
+    "Few targets are found on the tumor and on no important healthy tissue"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Leukemia cells float in the blood, and losing B cells can be lived with.",
+    "options": [
+     "The tumor microenvironment holds them back.",
+     "They have many. The problem is finding one that is safe.",
+     "They divide in tissues as well.",
+     "Healthy cells with a little of the target can be harmed."
+    ]
+   }
+  },
+  {
+   "id": "imm-car-t-cells-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "car-t-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which treatments use living cells that are given back to a patient? Select all that apply.",
+   "options": [
+    "An antibody that binds CD19 and CD3",
+    "T cells with a built receptor against CD19",
+    "An antibody that blocks PD-1",
+    "T cells from a tumor, multiplied in the lab"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A cell treatment is made for one patient and given once. An antibody comes from a vial and is given again and again.",
+    "options": [
+     "It is a protein drug, not a cell.",
+     "Right: this is a CAR T treatment.",
+     "Also a protein drug.",
+     "Right: tumor-infiltrating lymphocytes, approved in the United States for advanced melanoma in February 2024."
+    ]
+   }
+  }
+ ]
+}

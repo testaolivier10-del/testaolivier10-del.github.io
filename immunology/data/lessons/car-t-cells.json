@@ -1,0 +1,73 @@
+{
+ "topic": "car-t-cells",
+ "hook": "In 2012 a girl with a leukemia that had come back twice was given her own T cells, changed in a laboratory to carry a receptor against a protein of B cells. She became very ill within a week, and an antibody against the IL-6 receptor pulled her through. Her leukemia has not returned. One treatment, given once, made of her own cells.",
+ "prereq": [
+  {
+   "q": "What does the zeta chain of the T cell receptor complex do?",
+   "options": [
+    "It passes signal 1 into the cell",
+    "It binds the peptide",
+    "It holds the T cell to the target"
+   ],
+   "correct": 0,
+   "why": "Its ITAMs are phosphorylated and start the cascade.",
+   "review": "t-cell-receptor-signaling"
+  },
+  {
+   "q": "What does CD28 add to signal 1?",
+   "options": [
+    "Signal 2, which lets the cell grow and last",
+    "A second peptide",
+    "A brake on the response"
+   ],
+   "correct": 0,
+   "why": "Without it a T cell becomes anergic.",
+   "review": "costimulation-cd28"
+  }
+ ],
+ "figure": {
+  "figure": "car-t-cells-receptors",
+  "caption": "The left receptor needs no MHC. The right one does."
+ },
+ "chain": [
+  {
+   "cause": "A binding site from an antibody is joined to T cell signaling parts",
+   "effect": "the T cell can bind a whole protein on a tumor cell"
+  },
+  {
+   "cause": "Costimulatory parts are added inside",
+   "effect": "the cell divides, lasts and keeps working"
+  },
+  {
+   "cause": "The gene is put into the patient's T cells, which are multiplied and infused",
+   "effect": "they find the tumor and kill it"
+  },
+  {
+   "cause": "They also hit healthy cells that carry the target",
+   "effect": "B cells vanish, and a storm of cytokines can follow"
+  }
+ ],
+ "ideas": [
+  "CAR: antibody binding site outside, costimulatory part and CD3 zeta inside.",
+  "No MHC needed, so a tumor cannot hide by losing class I.",
+  "TCR-engineered T cells read peptides inside the cell, and need a matching HLA type.",
+  "Steps: collect, add the gene, grow, lymphodeplete, infuse.",
+  "Main risks: cytokine release syndrome, effects on the brain, loss of B cells.",
+  "Relapse: cells gone, antigen gone, or cells worn out."
+ ],
+ "misconception": {
+  "wrong": "A CAR T cell recognizes its target in the same way as a normal T cell.",
+  "right": "It binds a whole protein on the surface, like an antibody. A normal T cell reads a peptide held by an MHC molecule."
+ },
+ "check": [
+  "imm-car-t-cells-1",
+  "imm-car-t-cells-2",
+  "imm-car-t-cells-5",
+  "imm-car-t-cells-6",
+  "imm-car-t-cells-9",
+  "imm-car-t-cells-10",
+  "imm-car-t-cells-12",
+  "imm-car-t-cells-15"
+ ],
+ "summary": "Adoptive cell therapy gives a patient living cells. A chimeric antigen receptor joins an antibody binding site to the signaling parts of a T cell, so the cell kills any cell that carries the target protein, whatever its HLA type. CAR T treatments against CD19 and BCMA have changed the care of some blood cancers. The costs are weeks of making, a cytokine storm in many patients, loss of the healthy cells that share the target, and relapses when the cells or the antigen are gone."
+}

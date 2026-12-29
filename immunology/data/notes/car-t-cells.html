@@ -1,0 +1,55 @@
+<p>A tumor that has lost MHC class I is safe from cytotoxic T cells. What if you could give a T cell a receptor that does not ask about MHC at all? Zelig Eshhar's group in Israel built one in the late 1980s: an antibody binding site outside the cell, joined to signaling parts inside. It took about twenty five years to turn the idea into a treatment that works.</p>
+
+<h2>The receptor</h2>
+<p>A <b>chimeric antigen receptor</b> has three parts.</p>
+<ul>
+<li><b>Outside:</b> the two variable regions of a monoclonal antibody, joined into one chain. It binds a whole protein on the surface of the target cell.</li>
+<li><b>Middle:</b> a hinge and a piece that crosses the membrane.</li>
+<li><b>Inside:</b> the CD3 zeta chain with its ITAMs, which gives signal 1, and, in every product in use, a costimulatory part from CD28 or 4-1BB, which gives signal 2.</li>
+</ul>
+<figure id="fig-receptors" data-fig="car-t-cells-receptors"><figcaption>Both cells are T cells of the patient. Only the receptor differs.</figcaption></figure>
+<p>The first receptors, with the zeta chain alone, worked in a dish and died out in patients. Adding the costimulatory part made the difference. Products with the CD28 part tend to act fast and strongly. Those with the 4-1BB part tend to last longer, and some patients still have the cells years later.</p>
+<p>The other way to aim a T cell is a <b>TCR-engineered T cell</b>: a chosen T cell receptor is put into the cell. It reads peptides, so it can go after proteins that never reach the surface. The price is that it works only in patients with the matching HLA type. One such treatment, against an antigen of the MAGE family, was approved in the United States in August 2024 for a sarcoma, in patients with certain HLA types. Tumors shrank in 19 of 44 people in the study behind it.</p>
+
+<h2>How a treatment runs</h2>
+<figure id="fig-journey" data-fig="car-t-cells-journey"><figcaption>Three to five weeks pass between step 1 and step 4.</figcaption></figure>
+<p><b>Leukapheresis</b> takes white blood cells from the patient. A viral vector carries the gene for the receptor into the T cells and joins it to their DNA, so every daughter cell keeps it. The cells are multiplied for one to two weeks and tested. <b>Lymphodepletion</b> with chemotherapy lowers the patient's own lymphocytes, which leaves IL-7 and IL-15 for the new cells. Then the cells are infused, and they divide again in the body when they meet the antigen.</p>
+<div class="worked">
+<p><b>Worked problem: how much growth is needed?</b> A bag holds 7 × 10<sup>5</sup> T cells carrying the receptor. The dose is 1.5 × 10<sup>8</sup> cells. The cells divide once a day. How long does the bag need?</p>
+<p><b>1. Fold:</b> 1.5 × 10<sup>8</sup> / 7 × 10<sup>5</sup> = 214.</p>
+<p><b>2. Divisions:</b> $\frac{\log 214}{\log 2} = \frac{2.33}{0.301} = 7.7$, so 8.</p>
+<p><b>3. Time:</b> about 8 days of growth, plus the days for the gene transfer and the tests.</p>
+<p><b>4. Why it matters:</b> a patient whose leukemia doubles every few days may not have those weeks.</p>
+</div>
+
+<h2>What they are used for</h2>
+<p>By the end of 2026, several CAR T products are approved in the United States. Those against CD19 are used for B cell leukemias and lymphomas, and those against BCMA for multiple myeloma. In children and young adults with a B cell leukemia that has come back, remission rates above 80% were reported, in people for whom little else was left.</p>
+<p>Solid tumors are harder. The T cells must enter the tumor, survive the microenvironment and find a target that healthy organs do not carry. Trials are running, and no CAR T treatment for a solid tumor is approved in the United States at the end of 2026.</p>
+<p>The same tools are being turned on autoimmune disease. CAR T cells against CD19 remove B cells deeply, and small studies in lupus and in nerve and muscle diseases have been striking. In December 2026 the US regulator accepted the first application of this kind, for stiff person syndrome, with a decision due in June 2027. None is approved yet.</p>
+
+<h2>What can go wrong</h2>
+<table class="compare">
+<thead><tr><th>Problem</th><th>What happens</th><th>What is done</th></tr></thead>
+<tbody>
+<tr><th>Cytokine release syndrome</th><td>fever, low blood pressure, trouble breathing, days after the infusion; IL-6 is high</td><td>an antibody against the IL-6 receptor, and corticosteroids if needed</td></tr>
+<tr><th>Effects on the brain</th><td>confusion, trouble finding words, seizures</td><td>corticosteroids and careful watching</td></tr>
+<tr><th>Loss of healthy cells with the target</th><td>B cells vanish and antibody levels fall</td><td>antibodies from donors</td></tr>
+<tr><th>Relapse</th><td>the cells are gone, the antigen is gone, or the cells are worn out</td><td>another product, another target, or two targets at once</td></tr>
+</tbody>
+</table>
+<p>Patients are watched for about two weeks after the infusion and stay near the hospital. Because the gene is inserted into the DNA, everyone treated is followed for years; second cancers of the treated cells themselves have been reported in a few people out of tens of thousands.</p>
+<div class="worked">
+<p><b>Worked problem: why aim at two targets?</b> In an invented group, 1 leukemia cell in 10<sup>4</sup> lacks antigen X, and 1 in 10<sup>4</sup> lacks antigen Y, independently. A tumor holds 10<sup>9</sup> cells. How many cells could escape a treatment against X alone, and how many against both?</p>
+<p><b>1. Against X:</b> 10<sup>9</sup> / 10<sup>4</sup> = 10<sup>5</sup> cells.</p>
+<p><b>2. Against both:</b> a cell must lack X and Y: $\frac{1}{10^4} \times \frac{1}{10^4} = 10^{-8}$. So 10<sup>9</sup> × 10<sup>-8</sup> = 10 cells.</p>
+<p><b>3. Reading it:</b> 10<sup>5</sup> cells regrow a tumor easily. Ten might be cleared.</p>
+<p><b>4. The catch:</b> the two faults are treated as independent here. If one change removes both proteins, the gain disappears.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that a CAR reads peptides.</b> It binds a surface protein, as an antibody does.</li>
+<li><b>Expecting the target to be on tumor cells alone.</b> CD19 is on normal B cells too, and that is accepted.</li>
+<li><b>Taking a cytokine storm for an infection.</b> Both bring fever. The timing and IL-6 help to tell them apart.</li>
+<li><b>Treating these as drugs from a vial.</b> They are living cells, made for one person, given once, and they go on dividing.</li>
+</ul>
