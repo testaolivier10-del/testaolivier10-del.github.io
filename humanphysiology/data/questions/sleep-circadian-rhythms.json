@@ -1,0 +1,596 @@
+{
+ "stimuli": {
+  "sleep-circadian-rhythms-s1": {
+   "kind": "visual",
+   "title": "One night",
+   "text": "The graph shows the sleep stages of a healthy 22-year-old from lights out at 23:00. Time in REM sleep is drawn as a thick bar.",
+   "invented": true,
+   "figure": "sleep-circadian-rhythms-night"
+  },
+  "sleep-circadian-rhythms-s2": {
+   "kind": "visual",
+   "title": "Four traces",
+   "text": "Each trace shows two seconds of EEG from one person in four different states. All are drawn to the same scale.",
+   "invented": true,
+   "figure": "sleep-circadian-rhythms-eeg"
+  },
+  "sleep-circadian-rhythms-s3": {
+   "kind": "quantitative",
+   "title": "Without a clock on the wall",
+   "text": "A volunteer lives in dim light with no clue to the time of day and sleeps when tired.",
+   "invented": true,
+   "table": {
+    "caption": "Bedtimes in constant dim light (invented data for practice)",
+    "cols": [
+     "Day",
+     "Falls asleep at"
+    ],
+    "rows": [
+     [
+      "1",
+      "23:00"
+     ],
+     [
+      "6",
+      "00:00"
+     ],
+     [
+      "11",
+      "01:00"
+     ],
+     [
+      "16",
+      "02:00"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-sleep-circadian-rhythms-1",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How is N3, the deepest stage, spread over the night?",
+   "stimulus": "sleep-circadian-rhythms-s1",
+   "options": [
+    "Mostly in the first three hours",
+    "Evenly, with the same amount in each hour",
+    "Mostly in the last three hours",
+    "In one single stretch at the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Deep sleep comes first. REM sleep comes later.",
+    "options": [
+     "Right: most of it comes early, when the need for sleep is greatest.",
+     "The deep dips come early.",
+     "There the graph moves between N2 and REM.",
+     "It returns in the second and third cycle."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-2",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do the REM periods change through the night?",
+   "stimulus": "sleep-circadian-rhythms-s1",
+   "options": [
+    "They get shorter and closer together",
+    "They stay about the same length",
+    "They get longer toward the morning",
+    "They come only in the second half"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why you often wake up out of a dream.",
+    "options": [
+     "The bars get longer.",
+     "The first is short and the last ones are long.",
+     "Right: from about 8 minutes to about 40.",
+     "The first one comes more than an hour after sleep begins."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-3",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first REM period starts at about 0:24, the second at about 1:44. How long is that sleep cycle, in minutes?",
+   "stimulus": "sleep-circadian-rhythms-s1",
+   "why": {
+    "correct": "From 0:24 to 1:44 is 80 minutes. Cycles run from about 80 to 110 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      104,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "1:44 is 1 hour 44 minutes after midnight, which is 104 minutes. Subtract 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-4",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In this night the person slept 456 minutes and spent 128 of them in REM sleep. What percent is that?",
+   "stimulus": "sleep-circadian-rhythms-s1",
+   "why": {
+    "correct": "128/456 = 28%. This is a little above the usual 20 to 25% for young adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      128,
+      456
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          128,
+          328
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the time in non-REM sleep. Divide by all of the sleep."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-5",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace 2 has 20 waves in two seconds. What is its frequency, in hertz (Hz)?",
+   "stimulus": "sleep-circadian-rhythms-s2",
+   "why": {
+    "correct": "20 waves / 2 s = 10 Hz. That is in the alpha band, 8 to 13 Hz: awake and relaxed with the eyes closed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "You multiplied. Frequency is waves divided by seconds."
+     },
+     {
+      "value": 20,
+      "why": "That is the number in two seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-6",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which trace comes from deep non-REM sleep?",
+   "stimulus": "sleep-circadian-rhythms-s2",
+   "options": [
+    "Trace 1",
+    "Trace 2",
+    "Trace 3",
+    "Trace 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The deeper the sleep, the larger and slower the waves.",
+    "options": [
+     "Small, fast waves mean an active cortex.",
+     "Regular waves at 10 Hz come with relaxed waking.",
+     "Small and fast again, much like trace 1.",
+     "Right: large waves of less than 4 Hz."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-7",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the waves in trace 4 so large?",
+   "stimulus": "sleep-circadian-rhythms-s2",
+   "options": [
+    "Each neuron makes larger action potentials",
+    "Many neurons change their voltage at the same time",
+    "More neurons are active than when awake",
+    "The skull conducts better during sleep"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stadium that claps in time is louder than one where each person claps alone.",
+    "options": [
+     "They are all-or-none, and the EEG hardly picks them up.",
+     "Right: small potentials in step add up at the scalp.",
+     "They are not more active. They are more in step.",
+     "The skull does not change."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-8",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Traces 1 and 3 look alike. In state 3 the person's muscles are limp and the eyes dart about. What is state 3?",
+   "stimulus": "sleep-circadian-rhythms-s2",
+   "options": [
+    "Awake with the eyes open",
+    "Stage N2 of non-REM sleep",
+    "REM sleep",
+    "A coma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The EEG alone does not separate waking from REM sleep. Sleep labs record the eyes and the muscle tone as well.",
+    "options": [
+     "The muscles would not be limp.",
+     "Its waves are slower, and the eyes are still.",
+     "Right: an active cortex in a body that is switched off.",
+     "The EEG would be slow or very flat."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-9",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the period of this person's body clock, in hours? Give one decimal.",
+   "stimulus": "sleep-circadian-rhythms-s3",
+   "why": {
+    "correct": "Bedtime moves 60 minutes later in 5 days, so 12 minutes a day. The cycle is 24 h 12 min = 24.2 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "The hour of delay took five days. Divide it by 5."
+     },
+     {
+      "value": 23.8,
+      "why": "Bedtime gets later, so the cycle is longer than 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-10",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this show about the rhythm?",
+   "stimulus": "sleep-circadian-rhythms-s3",
+   "options": [
+    "It is a response to sunrise and sunset",
+    "The body makes it, and outside cues set it",
+    "It depends on meals at fixed times",
+    "It stops after about two weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Circadian comes from Latin for \"about a day\".",
+    "options": [
+     "There was no such signal, and the rhythm went on.",
+     "Right: alone it runs at its own pace, slightly off 24 hours.",
+     "The volunteer had no fixed times.",
+     "It was still regular on day 16."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-11",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The volunteer goes back to normal life. What keeps the clock at 24.0 hours from then on?",
+   "stimulus": "sleep-circadian-rhythms-s3",
+   "options": [
+    "Morning light, which shifts it earlier",
+    "Melatonin, released by the liver in daylight",
+    "A lower body temperature at night",
+    "The need for sleep, which resets it to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Light in the late evening does the opposite and shifts the clock later.",
+    "options": [
+     "Right: light reaches the clock from special cells in the eye.",
+     "The body's melatonin comes from the pineal gland, and the clock controls it.",
+     "That is a result of the clock.",
+     "Sleep pressure is a separate process."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-12",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is the main clock of the body?",
+   "options": [
+    "In the pineal gland",
+    "In the cerebellum",
+    "In the thalamus",
+    "In the hypothalamus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good place for it: right next to the path of light from the eyes.",
+    "options": [
+     "It releases melatonin on orders from the clock.",
+     "It coordinates movement.",
+     "It passes signals to the cortex.",
+     "Right: in the suprachiasmatic nucleus, just above where the optic nerves cross."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-13",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person drinks coffee with 160 mg of caffeine at 16:00. Its half-life in this person is 5 hours. How much is left at 23:00, in mg?",
+   "why": {
+    "correct": "7 hours is 1.4 half-lives: 160 × 0.5<sup>1.4</sup> = 61 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      160,
+      7,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "Loss is not a straight line. Each half-life removes half of what is left."
+     },
+     {
+      "value": 40,
+      "why": "That is after two half-lives, 10 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-14",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Caffeine blocks receptors for adenosine. What happens to the adenosine itself while a person stays awake on coffee?",
+   "options": [
+    "It is broken down by the caffeine",
+    "It keeps building up, unnoticed",
+    "It falls, as during sleep",
+    "It turns into caffeine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Caffeine is an antagonist. It hides sleep pressure and does not lower it.",
+    "options": [
+     "Caffeine only sits on its receptors.",
+     "Right: so the tiredness comes back in full when the caffeine is gone.",
+     "It falls during sleep. The person is awake.",
+     "The two only share a similar shape."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-15",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of REM sleep? Select all that apply.",
+   "options": [
+    "The EEG looks much like that of a person who is awake",
+    "It makes up most of the night in adults",
+    "It is the first stage after falling asleep",
+    "Most skeletal muscles are almost paralyzed"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Busy brain, still body.",
+    "options": [
+     "Right: small, fast waves.",
+     "It is about a fifth to a quarter.",
+     "Sleep normally starts with N1 and N2.",
+     "Right: the brainstem inhibits their motor neurons. The eyes and the diaphragm still move."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-16",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In narcolepsy with sudden loss of muscle tone, most of the orexin neurons are gone. Which statements fit? Select all that apply.",
+   "options": [
+    "The person cannot sleep at all",
+    "Waking and sleep switch over too easily",
+    "The body clock has stopped",
+    "REM sleep has disappeared"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Orexin keeps the switch from flipping. Without it, bits of sleep slip into the day.",
+    "options": [
+     "The trouble is the opposite: staying awake.",
+     "Right: orexin steadies the waking state.",
+     "The clock is in other neurons, and it still runs.",
+     "It breaks in too soon and at the wrong times."
+    ]
+   }
+  },
+  {
+   "id": "hph-sleep-circadian-rhythms-17",
+   "unit": "synapses-brain",
+   "topic": "sleep-circadian-rhythms",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for a bright screen late in the evening.",
+   "why": {
+    "correct": "Evening light makes it harder to fall asleep and harder to get up."
+   },
+   "specific": {
+    "frame": "Light reaches the ___ through the eyes. The pineal gland releases ___ melatonin, and the clock shifts ___.",
+    "slots": {
+     "a": {
+      "label": "Clock",
+      "options": [
+       "suprachiasmatic nucleus",
+       "cerebellum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That corrects movement. The clock is in the hypothalamus."
+      }
+     },
+     "b": {
+      "label": "Amount",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Melatonin is released in the dark. Light holds it back."
+      }
+     },
+     "c": {
+      "label": "Shift",
+      "options": [
+       "later",
+       "earlier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Morning light does that. Evening light tells the clock that the day is not over."
+      }
+     }
+    },
+    "model": "Light reaches the suprachiasmatic nucleus through the eyes. The pineal gland releases less melatonin, and the clock shifts later."
+   }
+  }
+ ]
+}

@@ -6730,6 +6730,97 @@
    "dependsOn": [
     "peritubular-capillaries"
    ]
+  },
+  {
+   "id": "glomerular-filtration-rate",
+   "term": "GFR",
+   "aliases": [
+    "glomerular filtration rate"
+   ],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "glomerular-filtration"
+   ]
+  },
+  {
+   "id": "podocyte",
+   "term": "podocyte",
+   "aliases": [
+    "podocytes",
+    "filtration slit",
+    "filtration slits"
+   ],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "glomerulus"
+   ]
+  },
+  {
+   "id": "afferent-arteriole",
+   "term": "afferent arteriole",
+   "aliases": [
+    "efferent arteriole",
+    "afferent and efferent arterioles"
+   ],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "arteriole",
+    "glomerulus"
+   ]
+  },
+  {
+   "id": "renal-plasma-flow",
+   "term": "renal plasma flow",
+   "aliases": [
+    "renal blood flow"
+   ],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "glomerulus",
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "filtration-fraction",
+   "term": "filtration fraction",
+   "aliases": [],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "glomerular-filtration-rate",
+    "renal-plasma-flow"
+   ]
+  },
+  {
+   "id": "filtered-load",
+   "term": "filtered load",
+   "aliases": [],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "glomerular-filtration-rate",
+    "mass-flow"
+   ]
+  },
+  {
+   "id": "macula-densa",
+   "term": "macula densa",
+   "aliases": [
+    "juxtaglomerular apparatus"
+   ],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "tubule-segments",
+    "afferent-arteriole"
+   ]
+  },
+  {
+   "id": "tubuloglomerular-feedback",
+   "term": "tubuloglomerular feedback",
+   "aliases": [],
+   "taughtIn": "gfr-autoregulation",
+   "dependsOn": [
+    "macula-densa",
+    "negative-feedback"
+   ]
   }
  ],
  "circularDependencies": []
