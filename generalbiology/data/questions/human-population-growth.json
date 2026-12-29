@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "human-population-growth-s1": {
+   "kind": "quantitative",
+   "title": "Thailand over seventy years",
+   "text": "The table gives United Nations estimates for Thailand, each an average over five years. Rates are per 1,000 people per year. Moves in and out of the country are left out.",
+   "source": "United Nations Population Division, estimates by five-year periods",
+   "table": {
+    "caption": "Births and deaths in Thailand",
+    "cols": [
+     "Years",
+     "Births per 1,000",
+     "Deaths per 1,000",
+     "Children per woman"
+    ],
+    "rows": [
+     [
+      "1950 to 1955",
+      "42.5",
+      "15.6",
+      "6.1"
+     ],
+     [
+      "1970 to 1975",
+      "34.6",
+      "8.9",
+      "5.1"
+     ],
+     [
+      "1990 to 1995",
+      "18.0",
+      "5.4",
+      "2.0"
+     ],
+     [
+      "2020 to 2025",
+      "9.5",
+      "8.3",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "human-population-growth-s2": {
+   "kind": "quantitative",
+   "title": "Eight billions",
+   "text": "The table shows about when the number of people on Earth reached each billion.",
+   "source": "United Nations (dates before 1950 are rough estimates)",
+   "table": {
+    "caption": "Dates of the billions",
+    "cols": [
+     "Billion",
+     "Year"
+    ],
+    "rows": [
+     [
+      "1",
+      "1804"
+     ],
+     [
+      "2",
+      "1927"
+     ],
+     [
+      "3",
+      "1960"
+     ],
+     [
+      "4",
+      "1974"
+     ],
+     [
+      "5",
+      "1987"
+     ],
+     [
+      "6",
+      "1999"
+     ],
+     [
+      "7",
+      "2011"
+     ],
+     [
+      "8",
+      "2022"
+     ]
+    ]
+   }
+  },
+  "human-population-growth-s3": {
+   "kind": "visual",
+   "title": "Two countries by age",
+   "text": "The graph shows two invented countries of 10 million people each. Each bar is the share of the population in an age group of ten years.",
+   "figure": "human-population-growth-pyramids",
+   "invented": true
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-human-population-growth-1",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the total fertility rate count?",
+   "options": [
+    "Births per 1,000 people in a year",
+    "Births in a country in a year",
+    "Children per woman over a lifetime",
+    "Women who are able to have children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A total fertility rate of 2.3 was the world average in 2024 (United Nations).",
+    "options": [
+     "That is the crude birth rate.",
+     "That depends on the size of the country.",
+     "Right: worked out from the birth rates of the present year.",
+     "The word is about births, not about ability."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-2",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percent did the population grow each year in 1950 to 1955?",
+   "stimulus": "human-population-growth-s1",
+   "why": {
+    "correct": "$42.5 - 15.6 = 26.9$ per 1,000. Per hundred that is 2.69%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        42.5,
+        15.6
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 26.9,
+      "why": "That is per 1,000. Divide by 10 for percent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42.5,
+        10
+       ]
+      },
+      "why": "Subtract the deaths first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-3",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fertility was already below 2.1 in the early 1990s. Why were there still more births than deaths thirty years later?",
+   "stimulus": "human-population-growth-s1",
+   "options": [
+    "People had begun to have more children again",
+    "Many people were of parent age",
+    "Hardly anyone died in those years",
+    "The rates were measured in different years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fertility counts children per woman. Growth also depends on how many women there are.",
+    "options": [
+     "Fertility fell further, to 1.5.",
+     "Right: large earlier generations were having children, and few people were old. This is population momentum.",
+     "The death rate was 5 to 8 per 1,000.",
+     "Each line uses the same years for births and deaths."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-4",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The death rate rose from 5.4 to 8.3 while people were living longer. How can both be true?",
+   "stimulus": "human-population-growth-s1",
+   "options": [
+    "Health care became worse for the young",
+    "More babies died than in the past",
+    "One of the two numbers has to be wrong",
+    "A larger share of the people was old"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "“Crude” means that ages are ignored. So do not judge health by the crude death rate.",
+    "options": [
+     "Then people would not live longer.",
+     "Infant deaths fell strongly.",
+     "They measure different things.",
+     "Right: in an older population more people die each year, even if each lives longer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-5",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the average per capita growth rate from 4 to 5 billion, in percent per year? Use $r = \\frac{\\ln(N_t/N_0)}{t}$.",
+   "stimulus": "human-population-growth-s2",
+   "why": {
+    "correct": "$\\ln \\frac{5}{4} = 0.223$, divided by 13 years: 0.0172 per year, or 1.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "rFromCounts",
+       "args": [
+        4,
+        5,
+        13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "ln",
+         "args": [
+          1.25
+         ]
+        }
+       ]
+      },
+      "why": "That is the growth over all 13 years. Divide by 13."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        13
+       ]
+      },
+      "why": "25% spread evenly over 13 years ignores that growth builds on growth. Use the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-6",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The last three billions took 12, 12 and 11 years. What does this say about the growth rate per head?",
+   "stimulus": "human-population-growth-s2",
+   "options": [
+    "It has been falling",
+    "It has been steady",
+    "It has been rising",
+    "It has been zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Growth per head was highest in the 1960s, at a little over 2% a year. Now it is below 1%.",
+    "options": [
+     "Right: a billion is a smaller share of 7 than of 5. The same gain from a larger number is a lower rate.",
+     "A steady rate would make each billion come faster than the last.",
+     "Then the times would shrink quickly.",
+     "Then no billion would be added."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-7",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 2024 the world population grew by about 0.9% a year. How long would a doubling take at that rate, in years?",
+   "stimulus": "human-population-growth-s2",
+   "why": {
+    "correct": "$\\frac{0.693}{0.009} = 77$ years. The United Nations does not expect it: the rate keeps falling, and the number may peak in the 2080s at about 10.3 billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "doubling",
+     "args": [
+      0.009
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.009
+       ]
+      },
+      "why": "Use 0.693, the logarithm of 2, not 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.693,
+        0.9
+       ]
+      },
+      "why": "0.9% is 0.009, not 0.9. Turn the percent into a decimal first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-8",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which country is likely to grow faster in the next 20 years?",
+   "stimulus": "human-population-growth-s3",
+   "options": [
+    "Westria, since more of its people are adults",
+    "Lumora, since a large share is young",
+    "Both alike, since each has 10 million people",
+    "Westria, since its people live longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A wide base points to growth, a narrow base to decline.",
+    "options": [
+     "Many of them are past the age of having children.",
+     "Right: these children will soon be parents.",
+     "Size today says little about growth.",
+     "Long lives add some, but few children follow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-9",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which need will probably grow most in Westria over the next 20 years?",
+   "stimulus": "human-population-growth-s3",
+   "options": [
+    "More places in elementary schools",
+    "More hospital wards for births",
+    "More jobs for people leaving school",
+    "More care for people over 70"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Age pyramids let planners see decades ahead: the people are already born.",
+    "options": [
+     "The youngest groups are the smallest.",
+     "Fewer women will reach the age of having children.",
+     "Fewer young people will leave school.",
+     "Right: the largest groups are now 40 to 60."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-10",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that fertility in Lumora falls to 2.1 tomorrow. What happens to its population?",
+   "stimulus": "human-population-growth-s3",
+   "options": [
+    "It grows for decades and then levels off",
+    "It stops growing within a year",
+    "It starts to shrink within a few years",
+    "It grows as fast as before for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Momentum works in both directions. A country with few young people goes on shrinking for a while even if fertility rises.",
+    "options": [
+     "Right: the large young groups will still have their two children each.",
+     "The number of future parents is already set.",
+     "Few people are old, so deaths stay low.",
+     "The births per woman have dropped, so growth slows."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-11",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the demographic transition, which change usually comes first?",
+   "options": [
+    "Birth rates fall",
+    "Birth rates rise",
+    "Death rates fall",
+    "Death rates rise"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the gap between falling deaths and falling births the population grows fast.",
+    "options": [
+     "Families usually become smaller some decades later.",
+     "They are high already.",
+     "Right: clean water, more food, vaccines and medicine keep children alive.",
+     "That happens later, when the population has become old."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-12",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country of 50 million people uses 4.0 global hectares per person. Its land and waters provide 120 million global hectares. How many times its own biocapacity does it use?",
+   "why": {
+    "correct": "$50 \\times 4.0 = 200$ million gha. $\\frac{200}{120} = 1.7$ times. The rest comes from imports, from using up stocks, and from carbon dioxide that stays in the air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        4
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the footprint in million gha. Compare it with 120."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        200
+       ]
+      },
+      "why": "You turned the ratio around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-13",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes tend to go along with falling birth rates? Select all that apply.",
+   "options": [
+    "A rising infant mortality rate",
+    "More years of school for girls",
+    "Easier access to birth control",
+    "More families that live from farm work"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "These are links across many countries. In each country several work together.",
+    "options": [
+     "Not right: families tend to have fewer children when more of them survive.",
+     "Right: this is among the strongest links that have been found.",
+     "Right: people can choose the number and the timing.",
+     "Not right: birth rates tend to fall when people move to cities."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-14",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is replacement-level fertility a little above 2?",
+   "options": [
+    "Some families have more than two children",
+    "Some girls die before they can have children",
+    "People move from one country to another",
+    "Parents live longer than their children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where many children die, replacement is well above 2.1.",
+    "options": [
+     "This is part of the average already.",
+     "Right: and slightly more boys than girls are born. So two per woman is not quite enough.",
+     "Moves are not part of fertility.",
+     "They do not, as a rule."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-15",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a country 650,000 babies are born in a year, and 14,300 die before their first birthday. What is the infant mortality rate per 1,000 births?",
+   "why": {
+    "correct": "$\\frac{14{,}300}{650{,}000} = 0.022$, times 1,000 is 22 per 1,000 live births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        14300,
+        650000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14300,
+          650000
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the percent. The rate is given per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-16",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country has 41 births and 12 deaths per 1,000 people. Thirty years ago it had 43 and 24. Where is it in the demographic transition?",
+   "options": [
+    "Before it, with high rates of both",
+    "Late, with births close to deaths",
+    "After it, with low rates of both",
+    "Early, with falling deaths"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at both rates and at how each has changed.",
+    "options": [
+     "Its death rate has already been cut in half.",
+     "The gap is 29 per 1,000, which is very wide.",
+     "41 births per 1,000 is very high.",
+     "Right: deaths have dropped, births hardly yet. So the population grows fast."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-population-growth-17",
+   "unit": "population-ecology",
+   "topic": "human-population-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Country S has 12 million people with a footprint of 7.0 global hectares each. Country T has 60 million with 1.1 each. Which has the larger total footprint?",
+   "options": [
+    "S, with 84 million global hectares",
+    "T, since it has five times the people",
+    "T, with 66 million global hectares",
+    "Both have the same total footprint"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neither the number of people nor the use per person tells the whole story alone.",
+    "options": [
+     "Right: $12 \\times 7.0 = 84$, against $60 \\times 1.1 = 66$.",
+     "Its people use less than a sixth as much each.",
+     "The number is right, but S has more.",
+     "Multiply people by use for each country."
+    ]
+   }
+  }
+ ]
+}
