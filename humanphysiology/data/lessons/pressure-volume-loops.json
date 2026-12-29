@@ -1,0 +1,72 @@
+{
+ "topic": "pressure-volume-loops",
+ "hook": "One closed loop on a graph tells a cardiologist how full a ventricle gets, how well it empties, how strong it is, how stiff it is and how much work it does. You already know every piece of it.",
+ "prereq": [
+  {
+   "q": "What happens to volume during isovolumetric contraction?",
+   "options": [
+    "It stays the same, because the valves are shut",
+    "It falls, because blood is leaving",
+    "It rises, because the atria are still pushing"
+   ],
+   "correct": 0,
+   "why": "With all valves shut, blood can neither enter nor leave.",
+   "review": "cardiac-cycle"
+  },
+  {
+   "q": "Afterload rises and nothing else changes. What happens to the end-systolic volume?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The muscle shortens less against a heavier load, so more blood is left.",
+   "review": "contractility-afterload"
+  }
+ ],
+ "figure": {
+  "figure": "pressure-volume-loops-labeled",
+  "caption": "Start at the bottom left and go counterclockwise: fill, squeeze, eject, relax."
+ },
+ "chain": [
+  {
+   "cause": "Preload rises",
+   "effect": "the right side moves right and the loop gets wider"
+  },
+  {
+   "cause": "Afterload rises",
+   "effect": "the loop gets taller and its left side moves right"
+  },
+  {
+   "cause": "Contractility rises",
+   "effect": "the top left line gets steeper and the left side moves left"
+  },
+  {
+   "cause": "The loop gets larger",
+   "effect": "the heart does more work in each beat"
+  }
+ ],
+ "ideas": [
+  "Right side = EDV. Left side = ESV. Width = stroke volume. Area = stroke work.",
+  "Corners are valves: mitral shuts, aortic opens, aortic shuts, mitral opens.",
+  "<b>ESPVR</b> (top left line): steeper means stronger muscle.",
+  "<b>EDPVR</b> (bottom curve): higher means a stiffer wall.",
+  "ESV = <i>V</i><sub>0</sub> + end-systolic pressure / slope."
+ ],
+ "misconception": {
+  "wrong": "A loop shows time running from left to right.",
+  "right": "There is no time on either axis. The loop runs counterclockwise, and a beat at any rate can trace the same loop."
+ },
+ "check": [
+  "hph-pressure-volume-loops-1",
+  "hph-pressure-volume-loops-2",
+  "hph-pressure-volume-loops-3",
+  "hph-pressure-volume-loops-4",
+  "hph-pressure-volume-loops-6",
+  "hph-pressure-volume-loops-7",
+  "hph-pressure-volume-loops-8",
+  "hph-pressure-volume-loops-14"
+ ],
+ "summary": "A pressure-volume loop runs counterclockwise through filling, isovolumetric contraction, ejection and isovolumetric relaxation. Its right side is EDV, its left side ESV, its width stroke volume and its area stroke work. Preload moves the right side. Afterload and contractility move the left side. The top left line shows the strength of the muscle and the bottom curve its stiffness."
+}
