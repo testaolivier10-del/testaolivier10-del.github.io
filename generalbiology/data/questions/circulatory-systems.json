@@ -502,15 +502,15 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A small molecule takes about 1 second to diffuse 0.1 mm in water. Diffusion time grows with the square of the distance. About how many seconds does it take over 2 mm?",
+   "q": "A small molecule takes about 5 seconds to diffuse 0.1 mm in water. Diffusion time grows with the square of the distance. About how many seconds does it take over 2 mm?",
    "why": {
-    "correct": "The distance is $\\frac{2}{0.1} = 20$ times as long, so the time is $20^2 = 400$ times as long: about 400 seconds, close to 7 minutes."
+    "correct": "The distance is $\\frac{2}{0.1} = 20$ times as long, so the time is $20^2 = 400$ times as long: $400 \\times 5 = 2{,}000$ seconds, more than half an hour."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      1,
+      5,
       {
        "fn": "pow",
        "args": [
@@ -529,11 +529,15 @@
     "prob": false,
     "unit": "s",
     "askUnit": false,
-    "tol": 2,
+    "tol": 10,
     "mistakes": [
      {
-      "value": 20,
+      "value": 100,
       "why": "You let time grow in step with distance. It grows with the square: $20^2$."
+     },
+     {
+      "value": 400,
+      "why": "That is how many times as long it takes. Multiply it by 5 seconds."
      }
     ]
    }
