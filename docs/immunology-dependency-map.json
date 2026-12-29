@@ -5669,6 +5669,63 @@
    ]
   },
   {
+   "id": "high-affinity-il-2-receptor",
+   "term": "high-affinity IL-2 receptor",
+   "aliases": [
+    "IL-2 receptor"
+   ],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": [
+    "common-gamma-chain"
+   ]
+  },
+  {
+   "id": "cd25",
+   "term": "CD25",
+   "aliases": [],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": [
+    "high-affinity-il-2-receptor"
+   ]
+  },
+  {
+   "id": "aerobic-glycolysis",
+   "term": "aerobic glycolysis",
+   "aliases": [
+    "Warburg effect"
+   ],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": []
+  },
+  {
+   "id": "oxidative-phosphorylation",
+   "term": "oxidative phosphorylation",
+   "aliases": [],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": []
+  },
+  {
+   "id": "glut1",
+   "term": "GLUT1",
+   "aliases": [],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": [
+    "aerobic-glycolysis"
+   ]
+  },
+  {
+   "id": "mtor",
+   "term": "mTOR",
+   "aliases": [
+    "rapamycin",
+    "mTORC1"
+   ],
+   "taughtIn": "il2-clonal-expansion",
+   "dependsOn": [
+    "cd28"
+   ]
+  },
+  {
    "id": "th1-cell",
    "term": "Th1 cell",
    "aliases": [
@@ -6633,6 +6690,70 @@
    "taughtIn": "somatic-hypermutation",
    "dependsOn": [
     "somatic-hypermutation-term"
+   ]
+  },
+  {
+   "id": "class-switch-recombination-term",
+   "term": "class switch recombination",
+   "aliases": [
+    "class switching",
+    "isotype switching",
+    "class switch",
+    "CSR"
+   ],
+   "taughtIn": "class-switch-recombination",
+   "dependsOn": [
+    "isotype",
+    "aid-enzyme",
+    "constant-region-exon"
+   ]
+  },
+  {
+   "id": "switch-region",
+   "term": "switch region",
+   "aliases": [
+    "switch regions",
+    "S region"
+   ],
+   "taughtIn": "class-switch-recombination",
+   "dependsOn": [
+    "class-switch-recombination-term"
+   ]
+  },
+  {
+   "id": "sterile-transcript",
+   "term": "germline transcript",
+   "aliases": [
+    "germline transcripts",
+    "sterile transcript"
+   ],
+   "taughtIn": "class-switch-recombination",
+   "dependsOn": [
+    "switch-region"
+   ]
+  },
+  {
+   "id": "switch-circle",
+   "term": "switch circle",
+   "aliases": [
+    "switch circles"
+   ],
+   "taughtIn": "class-switch-recombination",
+   "dependsOn": [
+    "switch-region"
+   ]
+  },
+  {
+   "id": "hyper-igm-syndrome",
+   "term": "hyper-IgM syndrome",
+   "aliases": [
+    "hyper-IgM",
+    "hyper IgM syndrome"
+   ],
+   "taughtIn": "class-switch-recombination",
+   "dependsOn": [
+    "class-switch-recombination-term",
+    "cd40-ligand"
    ]
   },
   {

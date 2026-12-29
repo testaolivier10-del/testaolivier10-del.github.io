@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "class-switch-recombination-s1": {
+   "kind": "quantitative",
+   "title": "A map with distances",
+   "text": "The drawing shows the heavy chain constant region genes on one human chromosome, in their real order. The distances are rounded and simplified. A B cell now makes IgM.",
+   "invented": true,
+   "table": {
+    "caption": "Switch regions along the chromosome (invented data for practice)",
+    "cols": [
+     "Switch region in front of",
+     "Distance from the V exon (kb)"
+    ],
+    "rows": [
+     [
+      "μ (IgM)",
+      "6"
+     ],
+     [
+      "γ3 (IgG3)",
+      "65"
+     ],
+     [
+      "γ1 (IgG1)",
+      "92"
+     ],
+     [
+      "α1 (IgA1)",
+      "126"
+     ],
+     [
+      "γ2 (IgG2)",
+      "172"
+     ],
+     [
+      "γ4 (IgG4)",
+      "194"
+     ],
+     [
+      "ε (IgE)",
+      "214"
+     ],
+     [
+      "α2 (IgA2)",
+      "224"
+     ]
+    ]
+   }
+  },
+  "class-switch-recombination-s2": {
+   "kind": "quantitative",
+   "title": "Which cytokine, which class?",
+   "text": "Mouse B cells are woken with a signal through CD40. The lab adds one cytokine and after five days counts cells by the class on their surface.",
+   "invented": true,
+   "table": {
+    "caption": "Classes after five days (invented data for practice)",
+    "cols": [
+     "Added cytokine",
+     "IgM (%)",
+     "IgG1 (%)",
+     "IgG2a (%)",
+     "IgE (%)",
+     "IgA (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "93",
+      "4",
+      "2",
+      "0",
+      "1"
+     ],
+     [
+      "IL-4",
+      "55",
+      "36",
+      "0",
+      "8",
+      "1"
+     ],
+     [
+      "interferon gamma",
+      "70",
+      "2",
+      "26",
+      "0",
+      "2"
+     ],
+     [
+      "TGF-β, with IL-5",
+      "72",
+      "3",
+      "2",
+      "0",
+      "23"
+     ]
+    ]
+   }
+  },
+  "class-switch-recombination-s3": {
+   "kind": "quantitative",
+   "title": "Much IgM, little IgG",
+   "text": "Three patients have repeated infections, high or normal IgM and very little IgG. The lab reads V exons of their B cells that have met antigen. It also gives their B cells CD40 ligand and IL-4 in a dish and asks whether they make IgE.",
+   "invented": true,
+   "table": {
+    "caption": "Three patients with little IgG (invented data for practice)",
+    "cols": [
+     "Person",
+     "IgM (g/L)",
+     "IgG (g/L)",
+     "Mutations in V exons",
+     "Germinal centers",
+     "IgE in the dish"
+    ],
+    "rows": [
+     [
+      "unaffected",
+      "1.2",
+      "11",
+      "many, of all kinds",
+      "present",
+      "yes"
+     ],
+     [
+      "1",
+      "2.1",
+      "0.6",
+      "very few",
+      "missing",
+      "yes"
+     ],
+     [
+      "2",
+      "9.0",
+      "0.4",
+      "none",
+      "large",
+      "no"
+     ],
+     [
+      "3",
+      "7.5",
+      "0.7",
+      "many, nearly all C to T or G to A",
+      "large",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-class-switch-recombination-1",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kb of DNA are cut out when this cell switches from IgM to IgE?",
+   "stimulus": "class-switch-recombination-s1",
+   "why": {
+    "correct": "The cuts fall in the switch regions of μ and ε: $214 - 6 = 208$ kb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      214,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 214,
+      "why": "You counted from the V exon. The first cut is in the switch region of μ, 6 kb farther on."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        224,
+        6
+       ]
+      },
+      "why": "That is the switch to IgA2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-2",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another cell has switched from IgM to IgG1. Which switch is still open to it on this chromosome?",
+   "stimulus": "class-switch-recombination-s1",
+   "options": [
+    "To IgD",
+    "To IgG3",
+    "To IgA2",
+    "Back to IgM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Switching goes one way along the chromosome.",
+    "options": [
+     "δ lies next to μ and has gone with it.",
+     "γ3 lies between μ and γ1. It was cut out in the first switch.",
+     "Right: the genes behind γ1 are still there, and α2 is the last of them.",
+     "The μ gene has been cut out as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-3",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell goes from IgM to IgG1 and later to IgE. Its sister goes from IgM to IgE directly. How do their working heavy chain genes differ in the end?",
+   "stimulus": "class-switch-recombination-s1",
+   "options": [
+    "Hardly at all: V exon, then ε, in both",
+    "The first one has a longer constant region",
+    "The first one still holds γ1 next to ε, and makes both",
+    "The first one has another V exon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The path can differ and the result be the same.",
+    "options": [
+     "Right: both have lost everything between. The first cell may keep a trace of γ1 at the joint.",
+     "Each heavy chain has the constant region of one class.",
+     "γ1 is cut out in the second switch.",
+     "Neither switch touches the V exon."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-4",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cytokine leads mouse B cells to IgE here?",
+   "stimulus": "class-switch-recombination-s2",
+   "options": [
+    "TGF-β",
+    "IL-5",
+    "IL-4",
+    "Interferon gamma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IL-4 is the main cytokine of Th2 cells, so Th2 help and IgE go together.",
+    "options": [
+     "It leads to IgA.",
+     "IL-5 is in the IgA row and there is no IgE in it.",
+     "Right: with it 8% of the cells carry IgE. In all other rows it is 0%.",
+     "It leads to IgG2a and keeps IgE at 0%."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-5",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish with IL-4 holds 400,000 cells after five days. How many of them are no longer IgM cells?",
+   "stimulus": "class-switch-recombination-s2",
+   "why": {
+    "correct": "$100 - 55 = 45$%. $400{,}000 \\times 0.45 = 180{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400000,
+      0.45
+     ]
+    },
+    "prob": false,
+    "tol": 500,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400000,
+        0.55
+       ]
+      },
+      "why": "These still carry IgM."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400000,
+        0.36
+       ]
+      },
+      "why": "You counted IgG1 alone. IgE and IgA belong to it too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-6",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The test is repeated with B cells that lack STAT6. What do you expect in the row with IL-4?",
+   "stimulus": "class-switch-recombination-s2",
+   "options": [
+    "More IgE than before",
+    "No living cells",
+    "Values close to the row without a cytokine",
+    "Values close to the row with interferon gamma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cytokine picks the gene by way of a STAT. (See JAK-STAT signaling.)",
+    "options": [
+     "The signal that opens the ε gene is missing.",
+     "The CD40 signal is there, and cells also live without IL-4 in the first row.",
+     "Right: STAT6 carries the IL-4 signal. Without it the cell does not hear IL-4.",
+     "That signal runs through STAT1 and was not given."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-7",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion does the table support?",
+   "stimulus": "class-switch-recombination-s2",
+   "options": [
+    "Cytokines steer the choice of class",
+    "Cytokines act in the same way in mice and people",
+    "Cytokines change what the antibody binds",
+    "Cytokines turn each cell to the new class"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steering means shifting the odds.",
+    "options": [
+     "Right: the B cells and the first signal are the same, and the classes differ with the cytokine.",
+     "Just mouse cells were tested.",
+     "Binding was not measured, and switching leaves the V exon alone.",
+     "More than half of the cells keep IgM in each row."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-8",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which protein is most likely missing in patient 1?",
+   "stimulus": "class-switch-recombination-s3",
+   "options": [
+    "AID in B cells",
+    "The ε gene in B cells",
+    "UNG in B cells",
+    "CD40 ligand"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a missing signal is added and the cells respond, the fault lies with the sender.",
+    "options": [
+     "Then the B cells would not switch in the dish either.",
+     "The B cells make IgE in the dish.",
+     "Then there would be many mutations of the C to T kind, and no IgE in the dish.",
+     "Right: given this signal from outside, the B cells switch. So the B cells are fine."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-9",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patients 2 and 3 both fail to switch. What sets them apart?",
+   "stimulus": "class-switch-recombination-s3",
+   "options": [
+    "Patient 2 has no B cells",
+    "Patient 3 lacks CD40, and patient 2 lacks CD40 ligand",
+    "Patient 2 has AID and lacks UNG",
+    "Patient 3 has AID and lacks UNG"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "AID, then UNG, then a cut: patient 2 fails at the first step and patient 3 at the next.",
+    "options": [
+     "IgM is 9.0 g/L, so there are many antibody-making cells.",
+     "Without this pair germinal centers would be missing. Here they are large.",
+     "Patient 2 has no mutations at all, so the first step is missing.",
+     "Right: C to T changes show that AID makes uracil. Without UNG it is not removed, and few breaks form."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-10",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "All three get regular infusions of IgG from donors. In which patient does the treatment leave a further large gap in the defense?",
+   "stimulus": "class-switch-recombination-s3",
+   "options": [
+    "Patient 2, since T cells also need AID to kill",
+    "Neither patient 1 nor the others, since IgG replaces CD40 ligand",
+    "Patient 1, since T cells also fail to arm macrophages",
+    "Patient 3, since UNG is the main weapon of phagocytes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same blood values can come from faults of different reach.",
+    "options": [
+     "T cells do not use AID to kill.",
+     "IgG does the work of antibody. It does not signal to macrophages through CD40.",
+     "Right: macrophages need CD40 ligand too. Certain infections that antibody does not prevent remain a risk.",
+     "UNG repairs DNA. Phagocytes use other weapons."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-11",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What changes when a B cell switches class, and what stays?",
+   "options": [
+    "The V exon changes, and the heavy chain constant region stays",
+    "The RNA is spliced in a new way, and the DNA stays as it was",
+    "The light chain changes from kappa to lambda, and the rest stays",
+    "The heavy chain constant region changes, and the V exon stays"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same arms, new stem.",
+    "options": [
+     "That would be a new target with the same class.",
+     "That is how IgM and IgD are made side by side. Switching cuts DNA.",
+     "The light chain has no part in it.",
+     "Right: new class, same target."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-12",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a switch from IgM to IgG1 in order.",
+   "options": [
+    "CD40 ligand and cytokines reach the B cell",
+    "RNA is made from the switch regions of μ and γ1",
+    "AID turns C into U in both switch regions",
+    "UNG and other enzymes turn the uracils into breaks",
+    "The two ends are joined, and the DNA between them is lost as a circle"
+   ],
+   "why": {
+    "correct": "Signal, open, damage, cut, join."
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-13",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these changes the DNA of a B cell? Select all that apply.",
+   "options": [
+    "Making IgM and IgD at the same time",
+    "Moving to the light zone",
+    "Class switch recombination",
+    "Changing from membrane IgM to secreted IgM",
+    "Somatic hypermutation"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "DNA changes last and pass to daughter cells. RNA choices can be made anew each day.",
+    "options": [
+     "One long RNA is spliced in two ways.",
+     "That is movement of the cell.",
+     "DNA between two switch regions is cut out.",
+     "The RNA is finished in another way.",
+     "Single bases of the V exons are changed."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-14",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clone of B cells makes IgM against a flu protein. Some daughters now make IgA against it. What do the two antibodies share? Select all that apply.",
+   "options": [
+    "The parts of the body where they are found",
+    "The number of binding sites when released",
+    "The Fc receptors that hold them",
+    "The V, D and J segments of the heavy chain"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A class is an address and a set of tools. The target comes from the arms.",
+    "options": [
+     "IgM is mostly in blood, IgA mostly in the linings.",
+     "IgM has ten and IgA four in secretions.",
+     "These depend on the class.",
+     "The V exon moves along with the new constant region."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-15",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A man takes a drug that blocks IL-4 and IL-13 signals. Which class of new antibody would you expect to fall most?",
+   "options": [
+    "IgA",
+    "IgM",
+    "IgG1",
+    "IgE"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such drugs exist and are used for some allergic diseases. The levels fall slowly, since plasma cells that already make IgE go on for a while.",
+    "options": [
+     "TGF-β leads to IgA.",
+     "It is the starting point and needs no switch.",
+     "In people IL-21 and other signals also lead to IgG1.",
+     "Right: these two cytokines open the ε gene."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-16",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "V(D)J joints have to be exact to within the reading frame. Switch joints can fall anywhere in a long stretch. Why?",
+   "options": [
+    "Switch regions code for a flexible part of the antibody",
+    "Switch joints are corrected by RAG later on",
+    "Switch regions lie in introns, which are spliced out",
+    "Switch joints change the light chain, which has no frame"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where a cut may fall depends on what the DNA there codes for.",
+    "options": [
+     "They code for no part of the protein.",
+     "RAG is off in these cells and does not correct joints.",
+     "Right: a sloppy joint there does not reach the protein.",
+     "The light chain gene is on another chromosome and is not cut."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-switch-recombination-17",
+   "unit": "b-cell-responses",
+   "topic": "class-switch-recombination",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two cut and join events in the life of a B cell.",
+   "why": {
+    "correct": "Both end with a joining step that uses the general repair of DNA breaks."
+   },
+   "specific": {
+    "frame": "V(D)J recombination takes place in the ___ and uses the enzyme ___. Class switching takes place in lymph nodes and spleen and uses ___.",
+    "slots": {
+     "a": {
+      "label": "Place",
+      "options": [
+       "bone marrow",
+       "germinal center",
+       "thymus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then the receptor is complete.",
+       "2": "T cells join their segments there."
+      }
+     },
+     "b": {
+      "label": "Enzyme 1",
+      "options": [
+       "RAG",
+       "AID",
+       "TAP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "AID is made after the B cell has met antigen.",
+       "2": "TAP carries peptides into the ER."
+      }
+     },
+     "c": {
+      "label": "Enzyme 2",
+      "options": [
+       "AID",
+       "RAG",
+       "TdT"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "RAG is off in a mature B cell.",
+       "2": "TdT adds bases when segments are joined."
+      }
+     }
+    },
+    "model": "Bone marrow and RAG for the first, AID for the second."
+   }
+  }
+ ]
+}

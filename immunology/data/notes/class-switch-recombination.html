@@ -1,0 +1,67 @@
+<p>A child has had pneumonia five times. Her blood holds plenty of IgM and almost no IgG or IgA. Her B cells are there, and they can make antibody. They are stuck at the first model. To see what may have gone wrong, you need to know how a B cell changes its class.</p>
+
+<h2>One target, a new set of tools</h2>
+<p>A naive B cell carries IgM and IgD. From IgG, IgM, IgA, IgE and IgD you know that each class has its own places and jobs. An activated B cell can move its V exon in front of another constant region gene. This is <b>class switch recombination</b>, or class switching for short. Some books say isotype switching.</p>
+<figure id="fig-classes" data-fig="class-switch-recombination-classes"><figcaption>The main cytokines in people. The effect of a cytokine shifts the odds. It gives no guarantee.</figcaption></figure>
+
+<h2>How the DNA is cut</h2>
+<p>The constant region genes lie in a row on chromosome 14. In people the order is μ, δ, γ3, γ1, α1, γ2, γ4, ε, α2. In front of each one, except δ, lies a <b>switch region</b>, a few thousand base pairs of repeats that are rich in G and C.</p>
+<ol>
+<li><b>Open.</b> A cytokine signal starts transcription at the switch region of one gene. The RNA is a <b>germline transcript</b>. It makes no antibody. What counts is that the DNA strands are open. The switch region of μ is open already.</li>
+<li><b>Damage.</b> AID turns many C into U in both switch regions.</li>
+<li><b>Cut.</b> UNG and other repair enzymes remove the uracils. So many nicks lie close together that both strands break.</li>
+<li><b>Join.</b> The general repair of broken ends, which you met in RAG and V(D)J recombination, joins the μ side to the new gene. The DNA between them leaves as a <b>switch circle</b> and is lost.</li>
+</ol>
+<figure id="fig-loop" data-fig="class-switch-recombination-loop"><figcaption>Not to scale. The whole row of genes covers more than 200,000 base pairs.</figcaption></figure>
+<p>The joint lies in an intron, so its exact place does not matter for the protein. And since the genes between are gone, a cell cannot go back. It can switch again to a gene farther along, for example from IgG1 to IgE.</p>
+<div class="worked">
+<p><b>Worked problem: which switches are possible?</b> A B cell has switched to IgA1. Can it still make IgG3, IgG2, IgE or IgM?</p>
+<p><b>1. Write the row:</b> μ, δ, γ3, γ1, α1, γ2, γ4, ε, α2.</p>
+<p><b>2. Cross out what was cut out:</b> μ, δ, γ3, γ1.</p>
+<p><b>3. What is left:</b> α1 (in use), γ2, γ4, ε, α2.</p>
+<p><b>4. Answer:</b> IgG2 and IgE are possible. IgG3 and IgM are not.</p>
+</div>
+
+<h2>Who gives the order?</h2>
+<p>Two messages come from the helper T cell. <b>CD40 ligand</b> tells the B cell to make AID. <b>Cytokines</b> open one gene or another.</p>
+<table class="compare">
+<thead><tr><th>Cytokine</th><th>In people</th><th>In mice</th></tr></thead>
+<tbody>
+<tr><th>IL-4 (IL-13 in people)</th><td>IgE, IgG4</td><td>IgE, IgG1</td></tr>
+<tr><th>Interferon gamma</th><td>IgG1, IgG3 (less clear)</td><td>IgG2a (IgG2c in some strains)</td></tr>
+<tr><th>IL-21, IL-10</th><td>IgG1, IgG3</td><td>IgG1 (IL-21)</td></tr>
+<tr><th>TGF-β</th><td>IgA</td><td>IgA, IgG2b</td></tr>
+</tbody>
+</table>
+<p>So the kind of helper T cell shapes the antibody. The IgG subclasses of mice and people share names and not jobs. Do not match them by number.</p>
+<p>Much class switching takes place early. A 2019 study in mice found that most of it happened when B cells first met T cells, before germinal centers were in full swing. Older books place all of it in the germinal center. Without T cells some switching occurs too, for example to IgA in the gut, with help from BAFF and a relative of it.</p>
+
+<h2>Three changes of B cell DNA</h2>
+<table class="compare">
+<thead><tr><th></th><th>V(D)J recombination</th><th>Hypermutation</th><th>Class switching</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>bone marrow</td><td>germinal center</td><td>lymph node, spleen, gut</td></tr>
+<tr><th>Antigen needed?</th><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><th>Enzyme</th><td>RAG</td><td>AID</td><td>AID</td></tr>
+<tr><th>DNA</th><td>cut and joined</td><td>single bases changed</td><td>cut and joined</td></tr>
+<tr><th>Result</th><td>a receptor</td><td>better (or worse) binding</td><td>a new class</td></tr>
+</tbody>
+</table>
+
+<h2>When switching fails</h2>
+<p>Back to the child with too much IgM. Conditions like hers are called <b>hyper-IgM syndromes</b>. The most common form is due to a missing CD40 ligand. Its gene is on the X chromosome, so mostly boys are affected. Their T cells cannot give the order, germinal centers do not form, and macrophages get less help too. Other forms lie in the B cell: AID or UNG is missing.</p>
+<div class="worked">
+<p><b>Worked problem: sender or receiver?</b> The child is a girl. Her V exons have no mutations, and her lymph nodes are large, with big germinal centers. Her B cells get CD40 ligand and IL-4 in a dish and still make nothing but IgM. What is missing?</p>
+<p><b>1. Signal added, no switch:</b> the fault lies in the B cells. CD40 ligand from her T cells is not the problem.</p>
+<p><b>2. Germinal centers present:</b> CD40 works, and T cell help arrives.</p>
+<p><b>3. No mutations either:</b> hypermutation and switching both fail. They share AID.</p>
+<p><b>4. Conclude:</b> AID is missing. With UNG missing there would be mutations, nearly all of them C to T or G to A.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that the antibody gets a new target.</b> The arms stay.</li>
+<li><b>Counting IgD as a switch.</b> IgM and IgD come from one long RNA by alternative splicing.</li>
+<li><b>Thinking that a plasma cell changes class at will.</b> The switch comes first, while the B cell is active and dividing.</li>
+<li><b>Swapping the two T cell messages.</b> CD40 ligand is the general order. The cytokine picks the class.</li>
+</ul>
