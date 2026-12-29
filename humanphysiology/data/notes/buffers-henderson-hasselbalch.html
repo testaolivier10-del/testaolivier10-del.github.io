@@ -1,0 +1,62 @@
+<p>Pour a spoonful of vinegar into a glass of pure water and the pH crashes. Pour it into a glass of milk and little happens. The proteins in milk catch the acid. Your blood is better still. It takes up acid all day, and its pH stays between 7.35 and 7.45.</p>
+
+<h2>Two kinds of acid</h2>
+<ul>
+<li><b>Volatile acid.</b> CO<sub>2</sub> makes H<sup>+</sup> with water. Cells make about 15,000 mmol a day. That is a huge amount, but it leaves as a gas.</li>
+<li><b>Nonvolatile acid</b> (also called fixed acid). Sulfuric acid from the sulfur in protein, phosphoric acid, lactic acid and others. On a usual American diet about 1 mmol per kg of body weight a day is left over. It cannot be breathed out. The kidneys have to deal with it.</li>
+</ul>
+<table class="compare">
+<thead><tr><th>Line of defense</th><th>Speed</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><th>Buffers</th><td>Seconds</td><td>Bind H<sup>+</sup>, but remove nothing</td></tr>
+<tr><th>Lungs</th><td>Minutes</td><td>Breathe out more or less CO<sub>2</sub></td></tr>
+<tr><th>Kidneys</th><td>Hours to days</td><td>Excrete acid and make new bicarbonate</td></tr>
+</tbody>
+</table>
+
+<h2>How a buffer works</h2>
+<p>A <b>weak acid</b> lets go of only part of its H<sup>+</sup>. So the acid HA and its base A<sup>−</sup> live side by side:</p>
+<p>HA ⇌ H<sup>+</sup> + A<sup>−</sup></p>
+<p>Add H<sup>+</sup>, and A<sup>−</sup> picks most of it up. Take H<sup>+</sup> away, and HA gives some off. The pair is a <b>buffer</b>. The pH at which there is as much acid as base is its <b>p<i>K</i><sub>a</sub></b>. There the buffer is strongest, and it is useful within about one unit on each side.</p>
+<p>The <b>Henderson-Hasselbalch equation</b> puts this into numbers:</p>
+<p>$$pH = pK_a + \log\frac{[\text{base}]}{[\text{acid}]}$$</p>
+<p>The buffers of the body are:</p>
+<ul>
+<li><b>Bicarbonate,</b> the main one in the extracellular fluid.</li>
+<li><b>Proteins,</b> above all through the amino acid histidine. Hemoglobin does more than all plasma proteins together.</li>
+<li><b>Phosphate</b> (p<i>K</i><sub>a</sub> 6.8), weak in plasma, since there is little of it, but strong inside cells and in urine.</li>
+<li><b>Bone,</b> which gives off carbonate when acid builds up for weeks.</li>
+</ul>
+
+<h2>The bicarbonate pair</h2>
+<p>Its acid is dissolved CO<sub>2</sub>. By Henry's law that is 0.03 mmol/L for each mmHg. The p<i>K</i><sub>a</sub> is 6.1. So for blood:</p>
+<p>$$pH = 6.1 + \log\frac{[HCO_3^-]}{0.03 \times P_{CO_2}}$$</p>
+<p>With 24 mmol/L and 40 mmHg the ratio is 24/1.2 = 20. The log of 20 is 1.3, and the pH is 7.4.</p>
+<figure id="fig-ratio" data-fig="buffers-henderson-hasselbalch-ratio"><figcaption>The amounts can change a lot. As long as the ratio is near 20, pH is near 7.4.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: find the pH.</b> An arterial sample has 18 mmol/L of HCO<sub>3</sub><sup>−</sup> and a P<sub>CO2</sub> of 48 mmHg. What is the pH?</p>
+<p><b>1. Dissolved CO<sub>2</sub>.</b> 0.03 × 48 = 1.44 mmol/L.</p>
+<p><b>2. Ratio.</b> 18/1.44 = 12.5. This is below 20, so the pH must be below 7.4.</p>
+<p><b>3. Log.</b> log 12.5 = 1.10, and the pH is 7.20.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: find the bicarbonate.</b> The pH is 7.46 and P<sub>CO2</sub> is 34 mmHg. What is HCO<sub>3</sub><sup>−</sup>?</p>
+<p><b>1. Ratio from the pH.</b> 10<sup>7.46 − 6.1</sup> = 10<sup>1.36</sup> = 22.9.</p>
+<p><b>2. Dissolved CO<sub>2</sub>.</b> 0.03 × 34 = 1.02 mmol/L.</p>
+<p><b>3. Multiply.</b> 22.9 × 1.02 = 23.4 mmol/L.</p>
+<p><b>4. Check without logs.</b> Another form of the same equation is [H<sup>+</sup>] = 24 × P<sub>CO2</sub>/[HCO<sub>3</sub><sup>−</sup>] in nmol/L. 24 × 34/23.4 = 34.9 nmol/L, and pH 7.46 is 34.7. Good.</p>
+</div>
+
+<h2>Why such an odd buffer works so well</h2>
+<p>A p<i>K</i><sub>a</sub> of 6.1 is more than one unit away from 7.4. In a bottle this pair would be a poor choice. In the body it is an <b>open buffer system</b>. When H<sup>+</sup> meets HCO<sub>3</sub><sup>−</sup>, CO<sub>2</sub> is formed, and the lungs take it away.</p>
+<figure id="fig-open" data-fig="buffers-henderson-hasselbalch-open"><figcaption>Computed from the equation. The green band is the healthy range. The real body does better, since proteins help and breathing speeds up.</figcaption></figure>
+<p>The two ends of the ratio have two caretakers. The lungs set P<sub>CO2</sub>. The kidneys set HCO<sub>3</sub><sup>−</sup>. Some teachers write it as a picture: pH goes like <i>kidneys over lungs</i>.</p>
+<p>All buffers in one fluid share the same H<sup>+</sup>. So if you know one pair, you know the pH for all of them. That is why a lab needs only P<sub>CO2</sub> and HCO<sub>3</sub><sup>−</sup> and can ignore the rest. (Books call this the isohydric principle.)</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the 0.03.</b> The equation needs dissolved CO<sub>2</sub> in mmol/L.</li>
+<li><b>Turning the ratio over.</b> Base on top. More base, higher pH.</li>
+<li><b>Thinking that a normal pH means normal blood.</b> Both parts may be off by the same factor.</li>
+<li><b>Thinking that buffers remove acid.</b> They store it until the lungs or kidneys act.</li>
+</ul>

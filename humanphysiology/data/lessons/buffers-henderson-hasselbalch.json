@@ -1,0 +1,72 @@
+{
+ "topic": "buffers-henderson-hasselbalch",
+ "hook": "Every day your cells make about 15 moles of carbon dioxide, and each one can turn into acid. Still, your blood pH moves by only a few hundredths. Buffers catch the acid. But they would be used up within days if your lungs and kidneys did not empty and refill them.",
+ "prereq": [
+  {
+   "q": "What does the bicarbonate reaction make from CO<sub>2</sub> and water?",
+   "options": [
+    "H<sup>+</sup> and HCO<sub>3</sub><sup>−</sup>",
+    "O<sub>2</sub> and glucose",
+    "OH<sup>−</sup> and CO"
+   ],
+   "correct": 0,
+   "why": "Carbonic anhydrase speeds it up in red cells.",
+   "review": "carbon-dioxide-transport"
+  },
+  {
+   "q": "pH falls from 7.4 to 7.1. What happens to the H<sup>+</sup> concentration?",
+   "options": [
+    "It doubles",
+    "It rises by 4%",
+    "It falls by half"
+   ],
+   "correct": 0,
+   "why": "0.3 units is a factor of 10<sup>0.3</sup> = 2.",
+   "review": "body-molecules-ph"
+  }
+ ],
+ "figure": {
+  "figure": "buffers-henderson-hasselbalch-open",
+  "caption": "Compare the two bicarbonate lines. The chemistry is the same. What is different?"
+ },
+ "chain": [
+  {
+   "cause": "Cells release acid into the blood",
+   "effect": "bicarbonate and proteins bind most of the H<sup>+</sup> within seconds"
+  },
+  {
+   "cause": "Bicarbonate turns into CO<sub>2</sub>",
+   "effect": "the lungs breathe it out within minutes"
+  },
+  {
+   "cause": "Bicarbonate is lower than before",
+   "effect": "pH is a little low, because the ratio has fallen"
+  },
+  {
+   "cause": "The kidneys make new bicarbonate over days",
+   "effect": "the buffer is refilled"
+  }
+ ],
+ "ideas": [
+  "A <b>buffer</b> is a weak acid with its base. It works best within about 1 unit of its p<i>K</i><sub>a</sub>.",
+  "<b>Volatile acid:</b> CO<sub>2</sub>, about 15,000 mmol a day, leaves by the lungs. <b>Nonvolatile acid:</b> about 70 mmol a day, leaves by the kidneys.",
+  "$pH = 6.1 + \\log\\frac{[HCO_3^-]}{0.03 \\times P_{CO_2}}$",
+  "Usual blood: 24/1.2 = 20, and log 20 = 1.3, so pH is 7.4.",
+  "pH depends on the <b>ratio</b>. Lungs set the bottom, kidneys the top."
+ ],
+ "misconception": {
+  "wrong": "Buffers get rid of acid.",
+  "right": "They only hide it for a while. The acid leaves the body through the lungs or the kidneys, and the used base has to be replaced."
+ },
+ "check": [
+  "hph-buffers-henderson-hasselbalch-1",
+  "hph-buffers-henderson-hasselbalch-2",
+  "hph-buffers-henderson-hasselbalch-3",
+  "hph-buffers-henderson-hasselbalch-6",
+  "hph-buffers-henderson-hasselbalch-7",
+  "hph-buffers-henderson-hasselbalch-8",
+  "hph-buffers-henderson-hasselbalch-12",
+  "hph-buffers-henderson-hasselbalch-14"
+ ],
+ "summary": "Blood is buffered by bicarbonate, hemoglobin and other proteins. The bicarbonate pair is special, because the lungs control its acid and the kidneys its base. The Henderson-Hasselbalch equation turns this into a number: pH is 6.1 plus the log of bicarbonate over dissolved CO<sub>2</sub>."
+}

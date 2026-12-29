@@ -1,0 +1,801 @@
+{
+ "stimuli": {
+  "buffers-henderson-hasselbalch-s1": {
+   "kind": "quantitative",
+   "title": "Four arterial samples",
+   "text": "Healthy values are a pH of 7.35 to 7.45, a P<sub>CO2</sub> of 35 to 45 mmHg and an HCO<sub>3</sub><sup>−</sup> of 22 to 26 mmol/L.",
+   "invented": true,
+   "table": {
+    "caption": "Blood gases with gaps (invented data for practice)",
+    "cols": [
+     "Person",
+     "pH",
+     "P<sub>CO2</sub> (mmHg)",
+     "HCO<sub>3</sub><sup>−</sup> (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Aya",
+      "?",
+      "40",
+      "24"
+     ],
+     [
+      "Bo",
+      "?",
+      "25",
+      "15"
+     ],
+     [
+      "Cy",
+      "7.33",
+      "60",
+      "?"
+     ],
+     [
+      "Dee",
+      "7.52",
+      "?",
+      "25"
+     ]
+    ]
+   }
+  },
+  "buffers-henderson-hasselbalch-s2": {
+   "kind": "quantitative",
+   "title": "A flask with a lid, a flask without",
+   "text": "Three flasks hold salt water with 24 mmol/L of HCO<sub>3</sub><sup>−</sup> and 1.2 mmol/L of dissolved CO<sub>2</sub>, like plasma. Strong acid is added, 8 mmol for each liter. Each H<sup>+</sup> turns one HCO<sub>3</sub><sup>−</sup> into CO<sub>2</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "The same acid in three flasks (invented data for practice)",
+    "cols": [
+     "Flask",
+     "HCO<sub>3</sub><sup>−</sup> after (mmol/L)",
+     "Dissolved CO<sub>2</sub> after (mmol/L)"
+    ],
+    "rows": [
+     [
+      "1: tight lid, no gas space",
+      "16",
+      "9.2"
+     ],
+     [
+      "2: open, gas kept at P<sub>CO2</sub> 40 mmHg",
+      "16",
+      "1.2"
+     ],
+     [
+      "3: open, gas kept at P<sub>CO2</sub> 29 mmHg",
+      "16",
+      "0.87"
+     ]
+    ]
+   }
+  },
+  "buffers-henderson-hasselbalch-s3": {
+   "kind": "quantitative",
+   "title": "Phosphate in three places",
+   "text": "The pair H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup> has a p<i>K</i><sub>a</sub> of 6.8.",
+   "invented": true,
+   "table": {
+    "caption": "One buffer pair, three places (invented data for practice)",
+    "cols": [
+     "Place",
+     "pH",
+     "Total phosphate (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Plasma",
+      "7.4",
+      "1.2"
+     ],
+     [
+      "Muscle cell",
+      "7.1",
+      "15"
+     ],
+     [
+      "Urine",
+      "5.8",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-buffers-henderson-hasselbalch-1",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a buffer do when a little strong acid is added?",
+   "options": [
+    "It removes the acid from the solution",
+    "It holds the pH exactly where it was",
+    "Its base binds most of the added H<sup>+</sup>",
+    "Its acid gives up more H<sup>+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Free H<sup>+</sup> sets the pH. Bound H<sup>+</sup> does not count.",
+    "options": [
+     "The acid stays. Most of its H<sup>+</sup> is bound to the base of the pair.",
+     "pH still falls, but much less.",
+     "Right: the base turns into the weak acid, and few H<sup>+</sup> stay free.",
+     "That happens when a base is added."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-2",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pH in Bo?",
+   "stimulus": "buffers-henderson-hasselbalch-s1",
+   "why": {
+    "correct": "pH = 6.1 + log(15/(0.03 × 25)) = 6.1 + log 20 = 7.40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      15,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        15,
+        25
+       ]
+      },
+      "why": "Turn P<sub>CO2</sub> into dissolved CO₂ first: multiply by 0.03."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        0.75,
+        15
+       ]
+      },
+      "why": "The ratio is upside down. Bicarbonate goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-3",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aya and Bo have the same pH. How is that possible?",
+   "stimulus": "buffers-henderson-hasselbalch-s1",
+   "options": [
+    "The ratio of bicarbonate to dissolved CO<sub>2</sub> is 20 in both",
+    "The amount of bicarbonate is the same in both",
+    "The P<sub>CO2</sub> has no effect on pH",
+    "The kidneys of Bo have added acid until the pH was normal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two abnormal values can give a normal pH. So a pH alone is not enough.",
+    "options": [
+     "Right: 24/1.2 and 15/0.75 are both 20. pH depends on the ratio.",
+     "It is 24 in one and 15 in the other.",
+     "A lower P<sub>CO2</sub> alone would raise the pH.",
+     "What has happened is that both parts of the ratio fell."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-4",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the bicarbonate level in Cy, in mmol/L?",
+   "stimulus": "buffers-henderson-hasselbalch-s1",
+   "why": {
+    "correct": "The ratio is 10<sup>7.33 − 6.1</sup> = 17.0. Dissolved CO<sub>2</sub> is 0.03 × 60 = 1.8 mmol/L, so HCO<sub>3</sub><sup>−</sup> is 17.0 × 1.8 = 31 mmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "ratio",
+       "args": [
+        7.33,
+        6.1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.03,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratio",
+       "args": [
+        7.33,
+        6.1
+       ]
+      },
+      "why": "That is the ratio. Multiply it by the dissolved CO₂."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "ratio",
+         "args": [
+          7.33,
+          6.1
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Use the dissolved CO₂, 0.03 × 60, and not the pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-5",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the P<sub>CO2</sub> in Dee, in mmHg?",
+   "stimulus": "buffers-henderson-hasselbalch-s1",
+   "why": {
+    "correct": "The ratio is 10<sup>1.42</sup> = 26.3. So dissolved CO<sub>2</sub> is 25/26.3 = 0.95 mmol/L, and 0.95/0.03 = 32 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      {
+       "fn": "mul",
+       "args": [
+        0.03,
+        {
+         "fn": "ratio",
+         "args": [
+          7.52,
+          6.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        {
+         "fn": "ratio",
+         "args": [
+          7.52,
+          6.1
+         ]
+        }
+       ]
+      },
+      "why": "That is dissolved CO₂ in mmol/L. Divide by 0.03 to get the pressure."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          25,
+          {
+           "fn": "ratio",
+           "args": [
+            7.52,
+            6.1
+           ]
+          }
+         ]
+        },
+        0.03
+       ]
+      },
+      "why": "Bicarbonate divided by the ratio gives the dissolved CO₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-6",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH in flask 1?",
+   "stimulus": "buffers-henderson-hasselbalch-s2",
+   "why": {
+    "correct": "6.1 + log(16/9.2) = 6.1 + 0.24 = 6.34. No one could live with that in the blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      6.1,
+      16,
+      9.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        16,
+        1.2
+       ]
+      },
+      "why": "That is flask 2. With a lid, the new CO₂ stays in the water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-7",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH in flask 2?",
+   "stimulus": "buffers-henderson-hasselbalch-s2",
+   "why": {
+    "correct": "6.1 + log(16/1.2) = 6.1 + 1.12 = 7.22. The only difference from flask 1 is that the new CO<sub>2</sub> could leave."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      6.1,
+      16,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        16,
+        9.2
+       ]
+      },
+      "why": "That is flask 1. Here the dissolved CO₂ is back at 1.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-8",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does flask 3 stand for in the body?",
+   "stimulus": "buffers-henderson-hasselbalch-s2",
+   "options": [
+    "Slower breathing, which keeps CO<sub>2</sub> in the blood",
+    "Kidneys that make new bicarbonate",
+    "A closed airway",
+    "Faster breathing, which lowers P<sub>CO2</sub> below 40"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acid in the blood drives breathing through the peripheral chemoreceptors.",
+    "options": [
+     "That would raise the P<sub>CO2</sub> above 40.",
+     "The bicarbonate is 16 in all three flasks.",
+     "That is closer to flask 1.",
+     "Right: the pH climbs to 7.36, although bicarbonate is still low."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-9",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many HPO<sub>4</sub><sup>2−</sup> are there for each H<sub>2</sub>PO<sub>4</sub><sup>−</sup> in plasma?",
+   "stimulus": "buffers-henderson-hasselbalch-s3",
+   "why": {
+    "correct": "10<sup>7.4 − 6.8</sup> = 10<sup>0.6</sup> = 4.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      7.4,
+      6.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratio",
+       "args": [
+        6.8,
+        7.4
+       ]
+      },
+      "why": "That is upside down. The pH is above the pKa, so the form without the extra H+ is more common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-10",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Phosphate enters the tubule at pH 7.4 and leaves in urine at pH 5.8. How much H<sup>+</sup> does the phosphate in one liter of urine carry out, in mmol?",
+   "stimulus": "buffers-henderson-hasselbalch-s3",
+   "why": {
+    "correct": "At pH 7.4 the base is 80% of 30 mmol, or 24.0. At pH 5.8 it is 9%, or 2.7. The difference, 21 mmol, has picked up H<sup>+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "fractionBase",
+         "args": [
+          7.4,
+          6.8
+         ]
+        },
+        {
+         "fn": "fractionBase",
+         "args": [
+          5.8,
+          6.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "fractionBase",
+         "args": [
+          7.4,
+          6.8
+         ]
+        }
+       ]
+      },
+      "why": "Some of the base is still without H+ at pH 5.8. Subtract it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          5.8,
+          6.8
+         ]
+        }
+       ]
+      },
+      "why": "Part of the phosphate already carried H+ at pH 7.4. Subtract that part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-11",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which place does phosphate do the most to hold the pH steady for each liter?",
+   "stimulus": "buffers-henderson-hasselbalch-s3",
+   "options": [
+    "Plasma, since the pH there is the most tightly held",
+    "Muscle cells, since there is a lot of it and pH is near 6.8",
+    "Urine, since the pH there is the lowest",
+    "Plasma and muscle cells equally, since the p<i>K</i><sub>a</sub> is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In plasma, bicarbonate and proteins do most of the work.",
+    "options": [
+     "There is little phosphate, only 1.2 mmol/L.",
+     "Right: a buffer needs a high concentration and a pH close to its p<i>K</i><sub>a</sub>.",
+     "At 5.8 most of the base is used up.",
+     "The amounts differ twelvefold."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-12",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a pH of 7.18 and a P<sub>CO2</sub> of 28 mmHg. Write the setup for the bicarbonate level in mmol/L. Then give the number.",
+   "why": {
+    "correct": "Dissolved CO<sub>2</sub> is 0.84 mmol/L. The ratio is 10<sup>1.08</sup> = 12.0. So HCO<sub>3</sub><sup>−</sup> is 10.1 mmol/L."
+   },
+   "setup": {
+    "answer": "0.03*28*10^(7.18-6.1)",
+    "mistakes": [
+     {
+      "expr": "0.03*28/10^(7.18-6.1)",
+      "why": "The ratio is bicarbonate over CO₂, so multiply the CO₂ by it."
+     },
+     {
+      "expr": "28*10^(7.18-6.1)",
+      "why": "Turn the pressure into dissolved CO₂ with 0.03."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.03,
+         28
+        ]
+       },
+       {
+        "fn": "ratio",
+        "args": [
+         7.18,
+         6.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mmol/L",
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-13",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An adult makes 70 mmol of nonvolatile acid a day. The extracellular fluid (15 L) has 24 mmol/L of HCO<sub>3</sub><sup>−</sup>. If no other buffer helped and nothing was replaced, how many days would the bicarbonate last?",
+   "why": {
+    "correct": "15 × 24 = 360 mmol, and 360/70 = 5.1 days. So buffers only buy time. The kidneys have to replace what is used."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        24
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        70
+       ]
+      },
+      "why": "Multiply the concentration by the 15 L first."
+     },
+     {
+      "value": 360,
+      "why": "That is the store in mmol. Divide by the daily use."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-14",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the bicarbonate pair so useful in blood although its p<i>K</i><sub>a</sub>, 6.1, is far from 7.4? Select all that apply.",
+   "options": [
+    "Because its p<i>K</i><sub>a</sub> moves to 7.4 inside the body",
+    "Because the lungs can remove or keep its acid, CO<sub>2</sub>",
+    "Because the kidneys can make or excrete its base, HCO<sub>3</sub><sup>−</sup>",
+    "Because there is more dissolved CO<sub>2</sub> than bicarbonate"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In a closed bottle it would be a poor buffer at pH 7.4.",
+    "options": [
+     "Not right: it stays near 6.1.",
+     "Right: the product of buffering is blown off.",
+     "Right: both ends of the pair are under control.",
+     "Not right: there is 20 times more bicarbonate."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-15",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add nonvolatile acid to the body? Select all that apply.",
+   "options": [
+    "Holding your breath",
+    "Eating a lot of fruit and vegetables",
+    "Vomiting stomach contents",
+    "Breaking down the amino acids of a steak"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "On a usual American diet about 1 mmol for each kg of body weight is made a day.",
+    "options": [
+     "Not right: this keeps CO<sub>2</sub>, the volatile acid.",
+     "Not right: burning their organic salts makes bicarbonate.",
+     "Not right: acid leaves the body.",
+     "Right: the sulfur in some amino acids ends up as sulfuric acid."
+    ]
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-16",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person makes lactic acid in a hard sprint. Put the answers in the order in which they reach their full effect.",
+   "options": [
+    "Bicarbonate and proteins bind H<sup>+</sup>",
+    "Faster breathing lowers P<sub>CO2</sub>",
+    "The kidneys bring bicarbonate back to normal"
+   ],
+   "why": {
+    "correct": "Seconds, minutes, then hours to days. After a sprint the liver also turns the lactate back into glucose, and that frees bicarbonate again."
+   }
+  },
+  {
+   "id": "hph-buffers-henderson-hasselbalch-17",
+   "unit": "fluid-acid-base",
+   "topic": "buffers-henderson-hasselbalch",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab reports pH 7.40, P<sub>CO2</sub> 40 mmHg and HCO<sub>3</sub><sup>−</sup> 14 mmol/L for one sample. What should you think?",
+   "options": [
+    "The person is healthy, since the pH is normal",
+    "The person breathes too fast, since HCO<sub>3</sub><sup>−</sup> is low",
+    "One of the three numbers is wrong",
+    "The buffer pair has a different p<i>K</i><sub>a</sub> in this person"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three values, one equation: any two fix the third. Use it to catch mistakes.",
+    "options": [
+     "The bicarbonate is far too low for that.",
+     "The P<sub>CO2</sub> is a usual 40 mmHg.",
+     "Right: 14/1.2 = 11.7, and that gives pH 7.17. The three values do not fit the equation.",
+     "It is the same in every sample, close to 6.1."
+    ]
+   }
+  }
+ ]
+}
