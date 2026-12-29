@@ -1,0 +1,732 @@
+{
+ "stimuli": {
+  "potassium-balance-s1": {
+   "kind": "quantitative",
+   "title": "A big plate of beans",
+   "text": "Two adults eat a meal with 50 mmol of potassium. Both have 14 L of extracellular fluid, and plasma potassium was 4.1 mmol/L before. Rafa is healthy. Sol was given drugs for a study that block β2 receptors and hold insulin at its fasting level.",
+   "invented": true,
+   "table": {
+    "caption": "Where did the potassium go? (invented data for practice)",
+    "cols": [
+     "4 hours after the meal",
+     "Rafa",
+     "Sol"
+    ],
+    "rows": [
+     [
+      "Potassium in urine since the meal (mmol)",
+      "22",
+      "21"
+     ],
+     [
+      "Plasma potassium (mmol/L)",
+      "4.3",
+      "5.1"
+     ]
+    ]
+   }
+  },
+  "potassium-balance-s2": {
+   "kind": "quantitative",
+   "title": "Potassium along the nephron",
+   "text": "Each number is the potassium still in the tubule, as a percentage of what was filtered. The adult has been on each diet for two weeks. The kidneys filter 700 mmol a day.",
+   "invented": true,
+   "table": {
+    "caption": "Potassium left in the tubule (%) (invented data for practice)",
+    "cols": [
+     "Place",
+     "Low potassium diet",
+     "Usual diet",
+     "High potassium diet"
+    ],
+    "rows": [
+     [
+      "End of the proximal tubule",
+      "34",
+      "33",
+      "34"
+     ],
+     [
+      "Start of the distal tubule",
+      "9",
+      "10",
+      "10"
+     ],
+     [
+      "Final urine",
+      "2",
+      "12",
+      "45"
+     ]
+    ]
+   }
+  },
+  "potassium-balance-s3": {
+   "kind": "quantitative",
+   "title": "Three levels of potassium",
+   "text": "A muscle cell has 145 mmol/L of K<sup>+</sup> inside. The resting potential was measured with three levels of K<sup>+</sup> outside.",
+   "invented": true,
+   "table": {
+    "caption": "Membrane and plasma potassium (invented data for practice)",
+    "cols": [
+     "K<sup>+</sup> outside (mmol/L)",
+     "Resting potential (mV)",
+     "Threshold (mV)"
+    ],
+    "rows": [
+     [
+      "2.4",
+      "−97",
+      "−64"
+     ],
+     [
+      "4.2",
+      "−88",
+      "−64"
+     ],
+     [
+      "8.0",
+      "−73",
+      "−64"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-potassium-balance-1",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of the potassium of the body?",
+   "options": [
+    "In the plasma",
+    "In the fluid between the cells",
+    "Inside the cells",
+    "In the bones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A blood test samples the small part outside. That part decides how nerves and muscles work.",
+    "options": [
+     "Plasma has about 12 mmol of the 3500 mmol in the body.",
+     "The whole extracellular fluid holds about 2% of the total.",
+     "Right: about 98%, at a concentration near 140 to 150 mmol/L.",
+     "Bone holds a little. Muscle cells hold the most."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-2",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would plasma potassium be if all 50 mmol had stayed in the extracellular fluid, in mmol/L?",
+   "stimulus": "potassium-balance-s1",
+   "why": {
+    "correct": "50/14 = 3.6 mmol/L on top of 4.1 gives 7.7 mmol/L. That level can stop a heart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4.1,
+      {
+       "fn": "div",
+       "args": [
+        50,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        14
+       ]
+      },
+      "why": "That is the rise. Add it to 4.1."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        4.1,
+        {
+         "fn": "div",
+         "args": [
+          50,
+          42
+         ]
+        }
+       ]
+      },
+      "why": "The question asks for the case in which it stays outside the cells, in 14 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-3",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much of the 50 mmol is inside the cells of Rafa after 4 hours, in mmol?",
+   "stimulus": "potassium-balance-s1",
+   "why": {
+    "correct": "22 mmol are in the urine. Outside the cells there are (4.3 − 4.1) × 14 = 2.8 mmol more. The rest, 25 mmol, moved into cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        22
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "Part of what was not excreted is still outside the cells: 0.2 × 14 = 2.8 mmol."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          14
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the 22 mmol in the urine as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-4",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Sol end up with a higher level than Rafa?",
+   "stimulus": "potassium-balance-s1",
+   "options": [
+    "Less potassium left with the urine",
+    "Less potassium moved into cells",
+    "More potassium came out of the cells",
+    "More potassium was in the meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After a meal the cells act as a buffer. The kidneys need hours to finish the job.",
+    "options": [
+     "21 and 22 mmol are nearly the same.",
+     "Right: insulin and epinephrine both speed up the sodium-potassium pump. Without them 15 mmol went in, not 25.",
+     "There was still a net movement into the cells.",
+     "Both ate 50 mmol."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-5",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much potassium leaves with the urine on the usual diet, in mmol per day?",
+   "stimulus": "potassium-balance-s2",
+   "why": {
+    "correct": "0.12 × 700 = 84 mmol a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.12,
+      700
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.88,
+        700
+       ]
+      },
+      "why": "That is what was taken back. 12% is left in the urine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-6",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where along the nephron is potassium excretion decided?",
+   "stimulus": "potassium-balance-s2",
+   "options": [
+    "In the proximal tubule, which takes back the most",
+    "In the loop of Henle, where NKCC2 takes in potassium",
+    "In the glomerulus, where potassium is filtered",
+    "After the start of the distal tubule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The last segments decide. This is the same pattern as with sodium and water.",
+    "options": [
+     "It takes back about two thirds on every diet.",
+     "What leaves the loop is about 10% on every diet.",
+     "The same 700 mmol are filtered on every diet.",
+     "Right: up to there the three columns agree. Beyond it they range from 2% to 45%."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-7",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On the high potassium diet, how much potassium do the last segments add to the tubule fluid (net), in mmol per day?",
+   "stimulus": "potassium-balance-s2",
+   "why": {
+    "correct": "The share rises from 10% to 45% of 700 mmol: 0.35 × 700 = 245 mmol a day by secretion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.45,
+        0.1
+       ]
+      },
+      700
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.45,
+        700
+       ]
+      },
+      "why": "10% was already there at the start of the distal tubule. Subtract it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.45,
+          0.34
+         ]
+        },
+        700
+       ]
+      },
+      "why": "Compare with the start of the distal tubule, and not with the end of the proximal tubule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-8",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in the last segments on the low potassium diet?",
+   "stimulus": "potassium-balance-s2",
+   "options": [
+    "Net reabsorption: 9% enters and 2% leaves",
+    "Net secretion: 2% is added to the 9%",
+    "No transport, since potassium is being saved",
+    "Filtration of less potassium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The kidney cannot bring the loss to zero. Weeks without potassium lead to a deficit.",
+    "options": [
+     "Right: intercalated cells take K<sup>+</sup> back in exchange for H<sup>+</sup>, and secretion nearly stops.",
+     "The share falls from 9% to 2%.",
+     "The fall from 9% to 2% shows transport.",
+     "Filtration takes place in the glomerulus."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-9",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium potential of K<sup>+</sup> at 8.0 mmol/L outside, in mV at 37 °C?",
+   "stimulus": "potassium-balance-s3",
+   "why": {
+    "correct": "$E_K = 61.5 \\times \\log\\frac{8.0}{145} = -77$ mV. The measured −73 is close to it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      8,
+      145
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        145,
+        8
+       ]
+      },
+      "why": "That is upside down. The outside concentration goes on top."
+     },
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        4.2,
+        145
+       ]
+      },
+      "why": "That is the value for 4.2 mmol/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-10",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does low plasma potassium do to the resting membrane?",
+   "stimulus": "potassium-balance-s3",
+   "options": [
+    "It brings the membrane closer to threshold",
+    "It takes the membrane further from threshold",
+    "It moves the threshold and leaves the resting potential",
+    "It leaves the resting potential, since the cell has the same potassium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Muscles get weak. In the heart, low potassium also slows repolarization, and that invites extra beats.",
+    "options": [
+     "That is the effect of high potassium.",
+     "Right: at 2.4 the gap is 33 mV. At 4.2 it is 24.",
+     "The threshold is the same in all three rows.",
+     "The potential depends on the ratio of outside to inside."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-11",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 8.0 mmol/L the membrane is close to threshold, but the muscle soon becomes weak. Why?",
+   "stimulus": "potassium-balance-s3",
+   "options": [
+    "The sodium-potassium pump stops when potassium is high",
+    "The threshold moves up by as much as the resting potential",
+    "Many sodium channels stay inactivated",
+    "Calcium stays locked in the sarcoplasmic reticulum"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the heart this means slow conduction and, in the end, no organized beat.",
+    "options": [
+     "High K<sup>+</sup> outside makes the pump run faster.",
+     "It is −64 mV in all rows.",
+     "Right: they recover only at a very negative potential. A membrane that rests at −73 mV has fewer ready channels.",
+     "The problem is one step earlier, at the action potential."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-12",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person drinks several glasses of orange juice, which has a lot of potassium. Put the steps in order.",
+   "options": [
+    "Plasma potassium rises a little",
+    "The adrenal cortex releases more aldosterone",
+    "More sodium channels and pumps work in principal cells",
+    "The tubule side gets more negative and more K<sup>+</sup> leaves the cells",
+    "More potassium is excreted and its plasma level falls"
+   ],
+   "why": {
+    "correct": "Potassium acts on the adrenal cortex directly. Renin is not needed."
+   }
+  },
+  {
+   "id": "hph-potassium-balance-13",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water rushes through the collecting duct after a drug has blocked NaCl transport in the loop of Henle. What happens to potassium?",
+   "options": [
+    "Less is secreted, since the fluid passes too quickly",
+    "Less is secreted, since less sodium reaches the principal cells",
+    "It stays the same, since the drug acts on the loop",
+    "More is secreted, since flow and sodium entry are high"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why some water pills lower plasma potassium.",
+    "options": [
+     "Fast flow washes K<sup>+</sup> away and keeps the gradient steep.",
+     "The blocked loop sends more sodium on.",
+     "What happens in the loop changes what arrives further down.",
+     "Right: more Na<sup>+</sup> enters, the tubule gets more negative, and K<sup>+</sup> is carried off quickly."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-14",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these move potassium out of cells and into the plasma? Select all that apply.",
+   "options": [
+    "Crushed muscle after an accident",
+    "Hard exercise",
+    "An injection of insulin",
+    "Epinephrine acting on β2 receptors"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Extra H<sup>+</sup> in the blood can also push K<sup>+</sup> out of cells.",
+    "options": [
+     "Right: broken cells spill their 140 mmol/L.",
+     "Right: each repolarization lets K<sup>+</sup> out, and the pump lags behind.",
+     "Not right: it drives K<sup>+</sup> into cells, which is why it is used in emergencies.",
+     "Not right: it speeds up the pump and moves K<sup>+</sup> in."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-15",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blood sample is shaken hard, and many red cells break. What will the lab find? Select all that apply.",
+   "options": [
+    "A potassium that is too low, since red cells take it up",
+    "A sodium that is far too high",
+    "A potassium that is too high, although the person is well",
+    "A normal potassium, since red cells hold very little"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Always ask whether a surprising potassium value could come from the tube.",
+    "options": [
+     "Not right: broken cells release what they hold.",
+     "Not right: red cells hold little sodium.",
+     "Right: this false result is common. The test is repeated.",
+     "Not right: they hold about 100 mmol per liter of cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-16",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A urine sample has 63 mmol/L of K<sup>+</sup> and 140 mg/dL of creatinine. Plasma has 4.2 mmol/L of K<sup>+</sup> and 0.90 mg/dL of creatinine. What percentage of the filtered potassium is excreted?",
+   "why": {
+    "correct": "$\\frac{63 \\times 0.90}{4.2 \\times 140} = 0.096$, or 9.6%. That is usual for potassium. For sodium it would be about 1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fracExcretion",
+       "args": [
+        63,
+        4.2,
+        140,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4.2,
+            140
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            63,
+            0.9
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. Urine K+ and plasma creatinine go on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        63,
+        4.2
+       ]
+      },
+      "why": "That compares two concentrations. Water has left the tubule as well, and creatinine shows how much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-potassium-balance-17",
+   "unit": "fluid-acid-base",
+   "topic": "potassium-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug closes ENaC in the principal cells. What happens to the potassium in the plasma, and why?",
+   "options": [
+    "It rises: with less Na<sup>+</sup> entering, the tubule is less negative",
+    "It falls: more Na<sup>+</sup> stays in the tubule and is swapped for K<sup>+</sup>",
+    "It falls: more fluid passes the principal cells and washes K<sup>+</sup> away",
+    "It stays the same: ENaC lets no K<sup>+</sup> through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drugs of this kind are called potassium-sparing. They come up again with the diuretics.",
+    "options": [
+     "Right: the pull on K<sup>+</sup> gets weaker, and less of it is secreted.",
+     "No carrier swaps the two here. They are linked by voltage and by the pump.",
+     "Flow rises a little, but the lost voltage counts for more.",
+     "The channel matters for K<sup>+</sup> through the voltage that it makes."
+    ]
+   }
+  }
+ ]
+}
