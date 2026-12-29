@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "sampling-methods-s1": {
+   "kind": "quantitative",
+   "title": "Charts from four wards",
+   "text": "A hospital wants to know how often allergies are missing from its charts. It has 1,200 charts from last year and time to read 100 of them.",
+   "invented": true,
+   "table": {
+    "caption": "Charts by ward (invented data for practice)",
+    "cols": [
+     "Ward",
+     "Charts"
+    ],
+    "rows": [
+     [
+      "Medicine",
+      "600"
+     ],
+     [
+      "Surgery",
+      "360"
+     ],
+     [
+      "Maternity",
+      "180"
+     ],
+     [
+      "Pediatrics",
+      "60"
+     ]
+    ]
+   }
+  },
+  "sampling-methods-s2": {
+   "kind": "quantitative",
+   "title": "Worms in village children",
+   "text": "Health workers want to know what share of children in a district have hookworm. There is no list of children, but there is a list of the 90 villages. They draw 4 villages at random and test every child there.",
+   "invented": true,
+   "table": {
+    "caption": "Hookworm in four villages (invented data for practice)",
+    "cols": [
+     "Village drawn",
+     "Children tested",
+     "Children with hookworm"
+    ],
+    "rows": [
+     [
+      "17",
+      "62",
+      "31"
+     ],
+     [
+      "38",
+      "85",
+      "17"
+     ],
+     [
+      "54",
+      "48",
+      "30"
+     ],
+     [
+      "81",
+      "55",
+      "22"
+     ]
+    ]
+   }
+  },
+  "sampling-methods-s3": {
+   "kind": "visual",
+   "title": "Plots in a salt marsh",
+   "text": "A marsh is divided into 96 plots, and 12 of them will be searched for crabs. The green half is high marsh and the blue half is low marsh. Dark plots are the ones drawn.",
+   "invented": true,
+   "figure": "sampling-four-plans"
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sampling-methods-1",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a sample of 40 patients a simple random sample?",
+   "options": [
+    "The 40 patients were met by accident in the waiting room",
+    "The 40 patients look like a fair mix of ages",
+    "Each doctor in the clinic picked the same number of patients",
+    "Every group of 40 patients had the same chance of being drawn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Random\" describes how the sample was drawn. You cannot see it by looking at the sample.",
+    "options": [
+     "That is a convenience sample. Being unplanned is not the same as being drawn by chance.",
+     "A good mix is pleasant, but the method decides, not the look of the result.",
+     "People chose here. Chance did not.",
+     "Right: that is the definition, and it needs a list and a chance device."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-2",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The team draws charts at random inside each ward, so that every ward is in the sample. What is this method?",
+   "stimulus": "sampling-methods-s1",
+   "options": [
+    "Stratified sampling",
+    "Cluster sampling",
+    "Systematic sampling",
+    "Convenience sampling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In stratified sampling every group is visited, and a part of each group is taken.",
+    "options": [
+     "Right: the wards are the strata, and chance picks charts inside each.",
+     "That would draw a few whole wards and read every chart in them.",
+     "That would take every 12th chart from one long list.",
+     "Chance still picks the charts here, so it is a random method."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-3",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The 100 charts are shared out in proportion to ward size. How many come from Surgery?",
+   "stimulus": "sampling-methods-s1",
+   "why": {
+    "correct": "Surgery holds $\\frac{360}{1200} = 0.30$ of the charts, so it gets $0.30 \\times 100 = 30$ of the 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        360,
+        1200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "charts",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That gives each ward the same number. In proportion to size, a larger ward gets more."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        360,
+        0.1
+       ]
+      },
+      "why": "You took one chart in ten. 100 of 1,200 is one chart in twelve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-4",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another plan puts all 1,200 charts in one list, starts at random and takes every <i>k</i>-th chart until it has 100. What is <i>k</i>?",
+   "stimulus": "sampling-methods-s1",
+   "why": {
+    "correct": "$k = \\frac{1200}{100} = 12$. Draw a start from 1 to 12, then add 12 each time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200,
+      100
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        1200
+       ]
+      },
+      "why": "That is upside down. Divide the length of the list by the sample size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-5",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A simple random sample of 100 charts is drawn from the whole list instead. What could go wrong for Pediatrics?",
+   "stimulus": "sampling-methods-s1",
+   "options": [
+    "Its charts would have a smaller chance than the others",
+    "Its charts would be drawn twice as often as planned",
+    "By luck it could get just one or two charts",
+    "It would have to be left out of the list"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A stratified sample guarantees that small groups are heard. That is its main use.",
+    "options": [
+     "Each chart on the list has the same chance, 100 in 1,200.",
+     "Nothing in the method favors them.",
+     "Right: about 5 are expected, but chance can give far fewer. A stratified plan fixes the number.",
+     "It stays on the list. The question is how many of its charts come up."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-6",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of sample is this?",
+   "stimulus": "sampling-methods-s2",
+   "options": [
+    "A stratified sample",
+    "A cluster sample",
+    "A simple random sample",
+    "A systematic sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clusters are handy when there is a list of groups but no list of individuals.",
+    "options": [
+     "That would take some children from each of the 90 villages.",
+     "Right: whole villages were drawn at random, and every child in them was tested.",
+     "That needs a list of all the children, which does not exist.",
+     "That would take every <i>k</i>-th child or village along a list."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-7",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of the tested children had hookworm?",
+   "stimulus": "sampling-methods-s2",
+   "why": {
+    "correct": "$31 + 17 + 30 + 22 = 100$ of $62 + 85 + 48 + 55 = 250$ children: $\\hat{p} = \\frac{100}{250} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      250
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         0.5,
+         0.2,
+         0.625,
+         0.4
+        ]
+       ]
+      },
+      "why": "You averaged the four village proportions. The villages differ in size, so add up the children first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-8",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sample of 250 children spread over the whole district would probably give a better estimate. Why?",
+   "stimulus": "sampling-methods-s2",
+   "options": [
+    "Children in one village share the same soil and water, so they tend to be alike",
+    "Testing so many children in one village makes the test itself less accurate",
+    "A cluster sample leaves the choice of village to the health workers",
+    "Drawing whole villages gives each child in the district no chance to be drawn"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cluster samples save travel. The price is less information from the same number of individuals.",
+    "options": [
+     "Right: the 62nd child in a village adds little that the first 61 did not show.",
+     "The test works the same. The problem is which children are tested.",
+     "The villages were drawn at random.",
+     "Each child could be drawn, if the village came up."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-9",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The team can still test about 250 children. Which change would improve the estimate most?",
+   "stimulus": "sampling-methods-s2",
+   "options": [
+    "Test the children in the two largest villages",
+    "Test each child twice in the four villages",
+    "Draw 12 villages, then about 20 children in each",
+    "Let each village send its own volunteers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With clusters, the number of clusters matters more than the number of individuals in each.",
+    "options": [
+     "Fewer villages means that more depends on which ones come up.",
+     "That checks the test. It does not reach other villages.",
+     "Right: more villages are seen. Drawing in two steps makes it a multistage sample.",
+     "Volunteers are not drawn by chance, so this adds a new problem."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-10",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plan splits the marsh into high and low and draws the same number of plots in each?",
+   "stimulus": "sampling-methods-s3",
+   "options": [
+    "Plan 1",
+    "Plan 2",
+    "Plan 3",
+    "Plan 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the split that is made before anything is drawn.",
+    "options": [
+     "Its 12 plots came from the whole marsh at once. High and low got what chance gave.",
+     "Its plots are evenly spaced along a count.",
+     "Right: six plots were drawn in the high marsh and six in the low marsh. That is stratified.",
+     "It drew three blocks of four neighbors."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-11",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan would be the least walking for the crew?",
+   "stimulus": "sampling-methods-s3",
+   "options": [
+    "Plan 1",
+    "Plan 2",
+    "Plan 3",
+    "Plan 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why cluster samples are popular in the field. Neighboring plots tend to be alike, though.",
+    "options": [
+     "Its plots are scattered over the whole marsh.",
+     "Its plots are spread evenly over the whole marsh.",
+     "It has to cover both halves, with plots scattered in each.",
+     "Right: the 12 plots sit in three groups, so there are three stops."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-12",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Creeks cross the marsh at regular distances. Which plan could be badly misled by that?",
+   "stimulus": "sampling-methods-s3",
+   "options": [
+    "Plan 1",
+    "Plan 2",
+    "Plan 3",
+    "Plan 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A systematic sample is easy and usually works well. Its weak point is a pattern that repeats with the same step.",
+    "options": [
+     "Chance places the plots, so they will not keep step with the creeks.",
+     "Right: if the spacing of the plots matches the spacing of the creeks, the plots may all fall near a creek, or none may.",
+     "Inside each half, chance places the plots.",
+     "Three blocks could miss the creeks by bad luck, but not because of a repeating pattern."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-13",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A systematic sample takes every 15th patient who arrives. The random start is patient 4. Write the setup for the number of the 10th patient in the sample. Then give the number.",
+   "why": {
+    "correct": "The first is patient 4. Nine more steps of 15 lead to the 10th: $4 + 9 \\times 15 = 139$."
+   },
+   "setup": {
+    "answer": "4 + 9 * 15",
+    "mistakes": [
+     {
+      "expr": "4 + 10 * 15",
+      "why": "Patient 4 is already the first one, so you take nine steps, not ten."
+     },
+     {
+      "expr": "0 + 10 * 15",
+      "why": "You left out the random start. The count begins at patient 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       4,
+       {
+        "fn": "mul",
+        "args": [
+         9,
+         15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "bst-sampling-methods-14",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixty tagged frogs are numbered 01 to 60. You read these random digits in pairs: 47 83 06 47 19 92 33 58. Which are the first four frogs drawn?",
+   "options": [
+    "47, 83, 06, 47",
+    "47, 06, 19, 33",
+    "47, 06, 47, 19",
+    "06, 19, 33, 47, since order matters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Skip numbers that are off the list and numbers already drawn. That is sampling without replacement, the usual way.",
+    "options": [
+     "There is no frog 83, and frog 47 cannot be used twice.",
+     "Right: skip 83 and 92, which are not on the list, and skip the second 47.",
+     "Frog 47 is already in the sample. Skip it the second time.",
+     "The frogs are right, but nothing is sorted here, and the order of drawing does not matter."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-15",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are random samples? Select all that apply.",
+   "options": [
+    "A diver swims around a reef and picks 30 corals \"at random\" by eye",
+    "A computer draws 30 of the 412 numbered corals on a map",
+    "A diver measures the first 30 corals along the shore",
+    "A website asks divers to send in photos of 30 corals"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"I had no plan\" is haphazard, not random. Random needs a chance device.",
+    "options": [
+     "The eye favors large, bright and easy corals. No chance device was used.",
+     "Right: there is a list, and chance picks from it.",
+     "Those are the easiest ones to reach. It is a convenience sample.",
+     "The divers choose what to send."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-16",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A county draws a random sample from its list of licensed dogs to learn how many dogs in the county are vaccinated against rabies. What is the sampling frame?",
+   "options": [
+    "The list of licensed dogs",
+    "The dogs that live in the county",
+    "The dogs that were drawn",
+    "The vaccine records"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The frame and the population are often not the same. Here dogs without a license, which may also lack vaccines, have no chance to be drawn.",
+    "options": [
+     "Right: it is the list the sample is drawn from. Dogs without a license are not on it.",
+     "That is the population the county asks about.",
+     "Those are the sample.",
+     "They hold the answer for each dog. The sample was not drawn from them."
+    ]
+   }
+  },
+  {
+   "id": "bst-sampling-methods-17",
+   "unit": "data-samples",
+   "topic": "sampling-methods",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A national survey draws counties at random, then blocks inside those counties, then homes, then people. Complete the statement.",
+   "why": {
+    "correct": "The step from large units to small ones means that crews visit a few places, not the whole country."
+   },
+   "specific": {
+    "frame": "This is a ___ sample. It is used because ___. Within a county, the blocks are drawn ___.",
+    "slots": {
+     "a": {
+      "label": "Method",
+      "options": [
+       "multistage",
+       "convenience",
+       "simple random"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chance is used at every step, so it is a random method.",
+       "2": "Then any set of people in the country could be drawn at once, from one list."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "there is no single list of everyone",
+       "people in one home are all different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People in one home tend to be alike, which is a drawback here."
+      }
+     },
+     "c": {
+      "label": "How",
+      "options": [
+       "at random",
+       "by the interviewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If the interviewer chose, easy and pleasant blocks would be favored."
+      }
+     }
+    },
+    "model": "This is a multistage sample. It is used because there is no single list of everyone. Within a county, the blocks are drawn at random."
+   }
+  }
+ ]
+}

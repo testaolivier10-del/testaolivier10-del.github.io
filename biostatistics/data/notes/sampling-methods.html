@@ -1,0 +1,58 @@
+<p>Ask a friend to pick a plant "at random" in a field. The friend will walk to one that is tall, healthy and close to the path. Nobody wants to do this, and almost everybody does. If the plants people pick are taller than most, then the average height in the sample will be too large, and measuring with more care will not fix it. The cure is to let chance choose.</p>
+
+<h2>What random means here</h2>
+<p>In <b>random sampling</b> a chance device picks the units: a computer, a table of random digits, numbered slips in a box. Two things are needed first.</p>
+<ul>
+<li>A <b>sampling frame</b>: the list or map the sample is drawn from. It can be patient numbers, tagged frogs, or squares on a map.</li>
+<li>A rule fixed in advance for how chance picks from it.</li>
+</ul>
+<p>The frame is often not quite the population. A phone list leaves out people without phones. Whoever is not in the frame has no chance to be in the sample.</p>
+<p>Picking without a plan is <b>haphazard</b>, and it is not random. You cannot tell the two apart by looking at the sample. You have to know how it was drawn.</p>
+
+<h2>The simple random sample</h2>
+<p>In a <b>simple random sample</b> every group of <i>n</i> units has the same chance of being the sample. Each unit then has the same chance too, and drawing one does not make another more or less likely to come along with it. Most methods in this course assume a sample like this one.</p>
+<div class="worked">
+<p><b>Worked problem: draw a simple random sample by hand.</b> A shelter has 85 cats, and a vet wants to test 5 of them. Use the random digits 72914 08360 50729 91247 3.</p>
+<p><b>1. Number the frame:</b> 01 to 85.</p>
+<p><b>2. Read in pairs,</b> since 85 has two digits: 72, 91, 40, 83, 60, 50, 72, 99, 12, 47.</p>
+<p><b>3. Skip what does not fit:</b> 91 and 99 are not on the list, and the second 72 is a repeat.</p>
+<p><b>4. Keep the first five:</b> cats 72, 40, 83, 60 and 50.</p>
+</div>
+<p>Skipping repeats means sampling <b>without replacement</b>: a unit that was drawn does not go back. That is the usual way in biology.</p>
+
+<h2>Other random methods</h2>
+<p>Sometimes there is no full list, or a small group must not be missed, or travel costs too much. Then one of these helps.</p>
+<table class="compare">
+<thead><tr><th>Method</th><th>How</th><th>Good when</th><th>Weak point</th></tr></thead>
+<tbody>
+<tr><th>Systematic</th><td>random start, then every <i>k</i>-th unit</td><td>units come in a line or a stream</td><td>a pattern that repeats every <i>k</i> units</td></tr>
+<tr><th>Stratified</th><td>split into groups, draw some from <i>every</i> group</td><td>groups differ, or a small group matters</td><td>you must know each unit's group first</td></tr>
+<tr><th>Cluster</th><td>draw <i>some</i> groups, take everyone in them</td><td>there is a list of groups but not of units</td><td>members of a group are alike</td></tr>
+<tr><th>Multistage</th><td>draw groups, then smaller groups, then units</td><td>the population is huge and spread out</td><td>harder to plan and to analyze</td></tr>
+</tbody>
+</table>
+<figure id="fig-plans" data-fig="sampling-four-plans"><figcaption>Twelve plots drawn in four ways. Plan 1: simple random. Plan 2: systematic. Plan 3: stratified by high and low marsh. Plan 4: a cluster sample of three blocks.</figcaption></figure>
+<p>The groups in a stratified sample are called <b>strata</b> (one is a <b>stratum</b>). Students mix up strata and clusters more than anything else in this topic. Ask one question: <i>were all the groups visited?</i> If yes, it is stratified. If just a few groups were drawn and measured whole, it is a cluster sample.</p>
+<p>The two also want opposite things. Strata work best when each is alike inside and different from the others, such as high and low marsh. Clusters work best when each one is a small copy of the whole population.</p>
+<div class="worked">
+<p><b>Worked problem: share out a stratified sample.</b> A lake has 150 hectares of open water, 40 hectares of reeds and 10 hectares of stream mouth. A crew can set 60 traps. How many go in each zone if they are shared in proportion to area?</p>
+<p><b>1. Total area:</b> $150 + 40 + 10 = 200$ hectares.</p>
+<p><b>2. Share of each zone:</b> 0.75, 0.20 and 0.05.</p>
+<p><b>3. Times 60:</b> 45, 12 and 3 traps. Check: they add to 60.</p>
+<p><b>4. Think about the small zone.</b> Three traps say little about the stream mouth. If that zone matters, the crew can put more there on purpose. The lake average then needs weights, so that the stream mouth does not count for more than its 5%.</p>
+</div>
+
+<h2>A real multistage sample</h2>
+<p>The National Health and Nutrition Examination Survey (NHANES) measures the health of people in the United States. According to the CDC, it draws counties first, then blocks inside them, then homes, and then people in those homes. That way crews visit about 15 places a year.</p>
+
+<h2>Samples that chance did not choose</h2>
+<p>A <b>convenience sample</b> takes whoever is easiest to reach: patients in today's waiting room, students in one class, trees beside the road. A <b>voluntary sample</b> is made of people who chose to answer. Such samples can be useful for a first look or for testing a method. They cannot be trusted to show what the population is like, and no formula repairs them afterward.</p>
+<p>Lab studies often use the animals or volunteers at hand. Then the honest question is whom the result can stand for, as in <i>Populations, samples, parameters and statistics</i>.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a haphazard sample random.</b> Look for the frame and the chance device.</li>
+<li><b>Swapping strata and clusters.</b> Some from all is stratified. All from some is a cluster sample.</li>
+<li><b>Thinking an equal chance for each unit is enough.</b> A systematic sample gives each unit the same chance, but two neighbors on the list can never both be drawn. It is random, and it is not a simple random sample.</li>
+<li><b>Judging a method by its result.</b> A random sample can look odd, and a poor one can look fine.</li>
+</ul>
