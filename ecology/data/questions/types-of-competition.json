@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "types-of-competition-s1": {
+   "kind": "quantitative",
+   "title": "Snails on stone tiles",
+   "text": "Ramshorn snails and pond snails graze algae on stone tiles in trays. Trays hold them in different mixes for six weeks. Then the mean mass of one snail is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of snails (invented data for practice)",
+    "cols": [
+     "Tray holds",
+     "Mass of a ramshorn (g)",
+     "Mass of a pond snail (g)"
+    ],
+    "rows": [
+     [
+      "15 ramshorns",
+      "0.50",
+      "none"
+     ],
+     [
+      "30 ramshorns",
+      "0.40",
+      "none"
+     ],
+     [
+      "15 pond snails",
+      "none",
+      "2.00"
+     ],
+     [
+      "30 pond snails",
+      "none",
+      "1.50"
+     ],
+     [
+      "15 of each",
+      "0.20",
+      "1.90"
+     ]
+    ]
+   }
+  },
+  "types-of-competition-s2": {
+   "kind": "quantitative",
+   "title": "Two shrimps at a food drip",
+   "text": "In flow tanks, food drifts past a small shrimp. A larger species is added in two ways. Growth of the small shrimp is measured over a month.",
+   "invented": true,
+   "table": {
+    "caption": "Shrimp growth (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Growth of the small shrimp (mm)"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "10"
+     ],
+     [
+      "Large shrimp upstream, behind a net",
+      "7"
+     ],
+     [
+      "Large shrimp in the same space",
+      "3"
+     ]
+    ]
+   }
+  },
+  "types-of-competition-s3": {
+   "kind": "quantitative",
+   "title": "Wolves and coyotes",
+   "text": "Wolves were brought back to Yellowstone National Park in 1995 and 1996. Kim Berger and Eric Gese compared coyotes in places and times with and without wolves.",
+   "source": "Berger and Gese 2007, Journal of Animal Ecology 76 (abstract)",
+   "table": {
+    "caption": "Coyotes near wolves",
+    "cols": [
+     "Comparison",
+     "Finding"
+    ],
+    "rows": [
+     [
+      "Yellowstone, after wolves came back",
+      "Coyote density 39% lower"
+     ],
+     [
+      "Grand Teton, sites with many wolves and sites without",
+      "Density 33% lower with wolves"
+     ],
+     [
+      "Coyotes without a territory, sites with many wolves",
+      "Moved away at a rate 117% higher"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-types-of-competition-1",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which case is exploitation competition between two species?",
+   "options": [
+    "A wasp drives bees away from a feeder",
+    "Moss covers and smothers a lichen on a rock",
+    "Night moths empty flowers that bees visit by day",
+    "A lizard eats a smaller lizard of another species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In exploitation the harm travels through the shared resource.",
+    "options": [
+     "That is direct action: interference.",
+     "Overgrowing a rival is interference.",
+     "Right: the two never meet, but the bees find less nectar.",
+     "That is feeding on prey, not competing for a resource."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-2",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does adding 15 pond snails lower the mass of a ramshorn?",
+   "stimulus": "types-of-competition-s1",
+   "why": {
+    "correct": "From 0.50 to 0.20 g is a drop of $\\frac{0.30}{0.50} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the effect of adding 15 more <i>ramshorns</i>: from 0.50 to 0.40 g."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the drop in grams. Divide by 0.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-3",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a ramshorn, which kind of neighbor is worse?",
+   "stimulus": "types-of-competition-s1",
+   "options": [
+    "Another ramshorn, since it needs just the same food",
+    "A pond snail, since it costs more growth",
+    "Both alike, since each of these trays holds 30",
+    "Neither, since the snails lived in each tray"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare trays with the same number of neighbors. The kind of neighbor is then the only difference.",
+    "options": [
+     "In this test, 15 more ramshorns cost 20% and 15 pond snails cost 60%.",
+     "Right: 60% against 20% for the same number of neighbors.",
+     "The number is the same, but the masses are 0.40 and 0.20 g.",
+     "Slower growth is harm too, and small snails lay fewer eggs."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-4",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do 15 ramshorns lower the mass of a pond snail?",
+   "stimulus": "types-of-competition-s1",
+   "why": {
+    "correct": "$\\frac{2.00 - 1.90}{2.00} = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the effect of 15 more pond snails: from 2.00 to 1.50 g."
+     },
+     {
+      "value": 10,
+      "why": "Divide the drop of 0.10 by 2.00, not by 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-5",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two species' results show when you put them side by side?",
+   "stimulus": "types-of-competition-s1",
+   "options": [
+    "Harm runs in one direction, so this is not competition",
+    "The two species harm each other equally",
+    "Ramshorns win, since they are smaller and need less",
+    "Competition is asymmetric here"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Field experiments find such unequal results often.",
+    "options": [
+     "The pond snails lose a little as well.",
+     "60% and 5% are far apart.",
+     "They lose more than half of their growth.",
+     "Right: ramshorns lose 60%, pond snails 5%."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-6",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What causes the drop from 10 to 7 mm?",
+   "stimulus": "types-of-competition-s2",
+   "options": [
+    "Food eaten upstream before it arrives",
+    "Fights with the large shrimp",
+    "Crowding by its own species",
+    "A shorter time for growth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The net removes contact and leaves the shared food. What is left is exploitation.",
+    "options": [
+     "Right: the net keeps the two apart, so the harm comes through the food.",
+     "They cannot touch through the net.",
+     "No small shrimp were added.",
+     "Each treatment lasted one month."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-7",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the total loss of growth, with both together, needs direct contact?",
+   "stimulus": "types-of-competition-s2",
+   "why": {
+    "correct": "The total loss is $10 - 3 = 7$ mm. Food alone explains $10 - 7 = 3$ mm. The other 4 mm need contact: $4/7 = 57\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "Divide the 4 mm by the total loss, 7 mm, not by the 10 mm of growth alone."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          7
+         ]
+        }
+       ]
+      },
+      "why": "That is the part from eaten food."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-8",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which extra treatment tests interference with no effect through food?",
+   "stimulus": "types-of-competition-s2",
+   "options": [
+    "Small shrimp alone with half the food",
+    "Two small shrimps in the same space",
+    "Large shrimp with it, eaten food replaced",
+    "Large shrimp downstream, behind a net"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hold the resource steady and leave the rival in.",
+    "options": [
+     "That tests the effect of less food.",
+     "That tests competition within the species.",
+     "Right: the small one gets as much food as when alone, so harm comes from contact.",
+     "It can take neither food nor space there. That is another control."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-9",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Suppose a valley had 50 coyotes per 100 km² before the wolves came. With the Yellowstone finding, what density do you expect after?",
+   "stimulus": "types-of-competition-s3",
+   "why": {
+    "correct": "$50 \\times (1 - 0.39) = 30.5$ per 100 km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.61
+     ]
+    },
+    "prob": false,
+    "unit": "per 100 km²",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19.5,
+      "why": "That is the drop. Take it away from 50."
+     },
+     {
+      "value": 11,
+      "why": "39% lower does not mean 39 fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-10",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the rate of moving away rise at sites with many wolves?",
+   "stimulus": "types-of-competition-s3",
+   "why": {
+    "correct": "117% higher means $1 + 1.17 = 2.17$ times the rate at sites without wolves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1.17
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.17,
+      "why": "That would be 17% higher. Add 1 for the original rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-11",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Wolves chase and sometimes kill coyotes, but seldom eat them. Coyotes near wolves also leave more often. Which label fits best?",
+   "stimulus": "types-of-competition-s3",
+   "options": [
+    "Exploitation, since both of them eat elk",
+    "Interference, since the harm is done directly",
+    "Intraspecific competition, since both are canids",
+    "Contest competition within one species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Name the way in which the harm is done.",
+    "options": [
+     "They share some food, but the evidence here is about chases and leaving.",
+     "Right: driving off or killing a rival is direct action.",
+     "Wolves and coyotes are different species.",
+     "That word is for members of one species."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-12",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it helpful to have both the Yellowstone and the Grand Teton comparison?",
+   "stimulus": "types-of-competition-s3",
+   "options": [
+    "Together they give a larger total number of coyotes",
+    "One park has a cold climate and the other a warm one",
+    "The first shows a cause and the second just a pattern",
+    "One compares times, the other places"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two imperfect comparisons agree, a hidden cause becomes less likely.",
+    "options": [
+     "More animals do not fix a weak comparison.",
+     "They are neighbors with much the same climate.",
+     "Neither one is an experiment with lots.",
+     "Right: years differ in weather and sites differ in habitat, and one flaw rarely explains both."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-13",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a black walnut tree and tomato plants. Assume its roots release a substance that slows the growth of tomatoes.",
+   "why": {
+    "correct": "In the field the two are hard to tell apart, since roots do both at once."
+   },
+   "specific": {
+    "frame": "If the tomatoes suffer from the substance, the competition is by ___, and the name for it is ___. If they suffer because the walnut takes the water, it is by ___.",
+    "slots": {
+     "a": {
+      "label": "Substance",
+      "options": [
+       "interference",
+       "exploitation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A poison acts directly. It is not a shared resource."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "allelopathy",
+       "self-thinning",
+       "contest competition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is death by crowding within one stand.",
+       "2": "That word is for winners and losers within one species."
+      }
+     },
+     "c": {
+      "label": "Water",
+      "options": [
+       "exploitation",
+       "interference"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Using up water harms the other through the resource."
+      }
+     }
+    },
+    "model": "If the tomatoes suffer from the substance, the competition is by interference, and the name for it is allelopathy. If they suffer because the walnut takes the water, it is by exploitation."
+   }
+  },
+  {
+   "id": "eco-types-of-competition-14",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tree crowns take 75% of the sunlight. Shrubs below take 60% of what is left. Write the setup for the percent of full sunlight that reaches the seedlings on the ground. Then give the number.",
+   "why": {
+    "correct": "$100 \\times 0.25 \\times 0.40 = 10\\%$. The tall plants shade the short ones and not the other way round, so competition for light is strongly asymmetric."
+   },
+   "setup": {
+    "answer": "100*(1-0.75)*(1-0.60)",
+    "mistakes": [
+     {
+      "expr": "100*(1-0.75-0.60)",
+      "why": "The shrubs take 60% of what is left, not 60% of full sunlight."
+     },
+     {
+      "expr": "100*0.75*0.60",
+      "why": "Multiply the shares that pass through, not the shares taken."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       0.25,
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-types-of-competition-15",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these would you expect <i>no</i> competition between two species, even though both use it? Select all that apply.",
+   "options": [
+    "Nest holes in an old forest with few dead trees",
+    "Oxygen in the air above a meadow",
+    "Nitrate in poor, sandy soil",
+    "Rock surface on a crowded shore"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Sharing is not enough. The resource must be in short supply.",
+    "options": [
+     "Holes are scarce, so one bird's gain is another's loss.",
+     "Right: it is used but far from scarce, so it limits neither.",
+     "Scarce and used up by both.",
+     "Space can be a limiting resource for animals that sit still."
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-16",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a replacement design, pots hold 12 plants in all. Pure pots yield 36 g of ryegrass or 24 g of clover. A pot with 6 of each yields 24 g of ryegrass and 9 g of clover. If each plant did as well as in a pure pot, how much clover would the mixed pot yield, in grams?",
+   "why": {
+    "correct": "In pure pots one clover plant yields $24/12 = 2$ g. Six would give 12 g. They gave 9 g, so clover did worse next to ryegrass than next to clover."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        24,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is what was measured. The question asks what to expect if neighbors made no difference."
+     },
+     {
+      "value": 24,
+      "why": "That is a pot of 12 clover plants. The mixed pot has 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-types-of-competition-17",
+   "unit": "competition-species",
+   "topic": "types-of-competition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Thomas Schoener reviewed well over 150 field experiments in 1983 and found competition in 90% of the studies. Why might this overstate how common competition is in nature?",
+   "options": [
+    "Researchers tend to test pairs that look like rivals",
+    "Field experiments miss competition for food",
+    "So many studies are too much for one review",
+    "Most of the species in the studies were alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how the cases got into the sample.",
+    "options": [
+     "Right: a sample of likely pairs is not a sample of all pairs.",
+     "Removing a rival also frees its food, so it would show.",
+     "It can. The problem is how the studies were chosen.",
+     "Each study had at least two species."
+    ]
+   }
+  }
+ ]
+}

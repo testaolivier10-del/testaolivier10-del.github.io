@@ -3535,6 +3535,79 @@
    ]
   },
   {
+   "id": "basal-metabolic-rate",
+   "term": "basal metabolic rate",
+   "aliases": [
+    "BMR"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": [
+    "endotherm"
+   ]
+  },
+  {
+   "id": "allometry",
+   "term": "allometry",
+   "aliases": [
+    "allometric"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": []
+  },
+  {
+   "id": "kleibers-law",
+   "term": "Kleiber's law",
+   "aliases": [
+    "Kleiber’s law"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": [
+    "basal-metabolic-rate",
+    "allometry"
+   ]
+  },
+  {
+   "id": "mass-specific-metabolic-rate",
+   "term": "mass-specific metabolic rate",
+   "aliases": [],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": [
+    "kleibers-law"
+   ]
+  },
+  {
+   "id": "digestibility",
+   "term": "digestibility",
+   "aliases": [
+    "digestible"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": []
+  },
+  {
+   "id": "foregut-fermentation",
+   "term": "foregut fermentation",
+   "aliases": [
+    "foregut fermenter",
+    "ruminant"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": [
+    "digestibility"
+   ]
+  },
+  {
+   "id": "hindgut-fermentation",
+   "term": "hindgut fermentation",
+   "aliases": [
+    "hindgut fermenter"
+   ],
+   "taughtIn": "body-size-metabolism",
+   "dependsOn": [
+    "digestibility"
+   ]
+  },
+  {
    "id": "natural-selection",
    "term": "natural selection",
    "aliases": [],
@@ -5206,6 +5279,81 @@
    "taughtIn": "human-population-ecology",
    "dependsOn": [
     "ecological-footprint"
+   ]
+  },
+  {
+   "id": "interspecific-competition",
+   "term": "interspecific competition",
+   "aliases": [],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "intraspecific-competition"
+   ]
+  },
+  {
+   "id": "limiting-resource",
+   "term": "limiting resource",
+   "aliases": [
+    "limiting resources"
+   ],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "limiting-factor"
+   ]
+  },
+  {
+   "id": "exploitation-competition",
+   "term": "exploitation competition",
+   "aliases": [
+    "exploitative competition"
+   ],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "interspecific-competition",
+    "limiting-resource"
+   ]
+  },
+  {
+   "id": "interference-competition",
+   "term": "interference competition",
+   "aliases": [],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "interspecific-competition"
+   ]
+  },
+  {
+   "id": "asymmetric-competition",
+   "term": "asymmetric competition",
+   "aliases": [
+    "competitive asymmetry"
+   ],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "interspecific-competition"
+   ]
+  },
+  {
+   "id": "allelopathy",
+   "term": "allelopathy",
+   "aliases": [
+    "allelopathic"
+   ],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "interference-competition"
+   ]
+  },
+  {
+   "id": "replacement-design",
+   "term": "replacement design",
+   "aliases": [
+    "substitutive design",
+    "additive design"
+   ],
+   "taughtIn": "types-of-competition",
+   "dependsOn": [
+    "interspecific-competition"
    ]
   },
   {
