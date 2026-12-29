@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "sensory-receptors-chemical-s1": {
+   "kind": "quantitative",
+   "title": "A hair on a tarantula",
+   "text": "A tarantula feels moving air with fine hairs on its legs. A lab bends one hair by a set distance and records from the sensory neuron at its base.",
+   "invented": true,
+   "table": {
+    "caption": "Response of one hair (invented data for practice)",
+    "cols": [
+     "Bend (µm)",
+     "Receptor potential (mV)",
+     "Action potentials per second"
+    ],
+    "rows": [
+     [
+      "2",
+      "1",
+      "0"
+     ],
+     [
+      "5",
+      "4",
+      "0"
+     ],
+     [
+      "10",
+      "8",
+      "16"
+     ],
+     [
+      "20",
+      "14",
+      "38"
+     ],
+     [
+      "40",
+      "19",
+      "55"
+     ],
+     [
+      "80",
+      "20",
+      "57"
+     ]
+    ]
+   },
+   "figure": "sensory-receptors-chemical-code"
+  },
+  "sensory-receptors-chemical-s2": {
+   "kind": "quantitative",
+   "title": "Two bottles",
+   "text": "Animals choose between plain water and flavored water for a day. The table shows the share of the drinking that came from the flavored bottle. 50% means that the animal does not care.",
+   "invented": true,
+   "table": {
+    "caption": "Share of drinking from the flavored bottle (invented data for practice)",
+    "cols": [
+     "Flavor",
+     "Mouse",
+     "Cat",
+     "Parrot"
+    ],
+    "rows": [
+     [
+      "Sugar",
+      "86%",
+      "51%",
+      "79%"
+     ],
+     [
+      "A bitter plant extract",
+      "9%",
+      "14%",
+      "22%"
+     ],
+     [
+      "Capsaicin, the hot compound of chile peppers",
+      "7%",
+      "11%",
+      "49%"
+     ]
+    ]
+   }
+  },
+  "sensory-receptors-chemical-s3": {
+   "kind": "quantitative",
+   "title": "Following a scent",
+   "text": "Female moths release a scent, and males fly toward it. A lab counts the males that turn upwind.",
+   "invented": true,
+   "table": {
+    "caption": "Response of male moths (invented data for practice)",
+    "cols": [
+     "Males",
+     "Scent in the air (molecules per cm³)",
+     "Males that turn upwind"
+    ],
+    "rows": [
+     [
+      "Intact",
+      "0",
+      "2 of 50"
+     ],
+     [
+      "Intact",
+      "1,000",
+      "31 of 50"
+     ],
+     [
+      "Intact",
+      "100,000",
+      "47 of 50"
+     ],
+     [
+      "Antennae removed",
+      "100,000",
+      "3 of 50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sensory-receptors-chemical-1",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is sensory transduction?",
+   "options": [
+    "The trip of action potentials along a sensory axon to the brain",
+    "The brain’s work of giving a signal its meaning",
+    "The turning of a stimulus into a change in voltage",
+    "The fading of a response when a stimulus goes on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every sense begins with this step.",
+    "options": [
+     "That is conduction. It comes later.",
+     "That is perception, and it happens in the brain.",
+     "Right: light, pressure or a chemical ends up as a change in membrane potential.",
+     "That is sensory adaptation."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-2",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row for 5 µm show?",
+   "stimulus": "sensory-receptors-chemical-s1",
+   "options": [
+    "The hair does not respond to a small bend",
+    "Some receptor potentials stay below threshold",
+    "The neuron has used up its neurotransmitter",
+    "Action potentials shrink with a weak stimulus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The brain hears nothing of this bend.",
+    "options": [
+     "There is a receptor potential of 4 mV, so it does respond.",
+     "Right: it is a graded potential, and here it stays below threshold.",
+     "No action potential was fired, so none was used.",
+     "They are all or none. Here there are none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-3",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the rate of action potentials rise from 10 to 20 µm?",
+   "stimulus": "sensory-receptors-chemical-s1",
+   "why": {
+    "correct": "$\\frac{38}{16} = 2.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in the bend. Compare the rates."
+     },
+     {
+      "value": 22,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-4",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would the brain learn that the hair is bent by 40 µm and not by 20 µm?",
+   "stimulus": "sensory-receptors-chemical-s1",
+   "options": [
+    "The action potentials come more often",
+    "The action potentials are taller",
+    "The action potentials travel faster",
+    "The signal arrives at another part of the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Which neuron fires tells what and where. How often tells how much.",
+    "options": [
+     "Right: 55 instead of 38 per second.",
+     "Height stays the same along an axon.",
+     "Speed depends on the axon, not on the stimulus.",
+     "The place in the brain tells which hair it is, not how far it bends."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-5",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lab bends the hair by 160 µm. What do you predict?",
+   "stimulus": "sensory-receptors-chemical-s1",
+   "options": [
+    "About 114 action potentials per second",
+    "No action potentials, since the bend is too strong",
+    "About 30 per second, since the hair adapts",
+    "About 57 per second, since it levels off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every receptor has a range. Beyond it, stronger stimuli look alike.",
+    "options": [
+     "Doubling the bend from 40 to 80 µm added just two.",
+     "A strong stimulus does not silence it in this table.",
+     "Adaptation is a matter of time. No time is given.",
+     "Right: the receptor potential has almost reached its limit."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-6",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best explanation for the cat’s result with sugar?",
+   "stimulus": "sensory-receptors-chemical-s2",
+   "options": [
+    "Cats dislike sugar",
+    "Cats have no taste buds",
+    "Cats lack a working sweet receptor",
+    "Cats adapt to sugar within a second"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Animals that eat only meat can lose the receptor without harm.",
+    "options": [
+     "Then the share would be far below 50%.",
+     "They avoid the bitter extract, so they do taste.",
+     "Right: cats and other members of their family carry a broken gene for part of it.",
+     "They would still notice it at first and prefer it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-7",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In nature, parrots and other birds eat hot chiles that mice avoid. How does that help the chile plant?",
+   "stimulus": "sensory-receptors-chemical-s2",
+   "options": [
+    "Birds digest the seeds, which feeds the plant",
+    "Birds spread its seeds, while mice would chew them",
+    "Birds get more energy from hot fruit",
+    "Birds pollinate the plant while they are eating its fruit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bird’s version of the receptor does not bind capsaicin.",
+    "options": [
+     "Digested seeds do not grow.",
+     "Right: capsaicin drives off the seed eaters and leaves the birds, which do not feel the heat.",
+     "Capsaicin is not a source of energy to speak of.",
+     "Pollination happens at the flower, before there is a fruit."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-8",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Capsaicin opens channels in nerve endings that also open above about 43 °C. What does a mouse feel, and why?",
+   "stimulus": "sensory-receptors-chemical-s2",
+   "options": [
+    "Heat, because the same neurons fire",
+    "A sweet taste, because it is a plant compound",
+    "Cold, because its tongue loses heat",
+    "Nothing, because its tongue is not really hot"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Menthol does the same trick with cold.",
+    "options": [
+     "Right: the brain goes by which neuron fires, not by what set it off.",
+     "Sweet needs the cells with the sweet receptor.",
+     "The channels in question respond to heat.",
+     "The neurons fire all the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-9",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has about 400 kinds of olfactory receptor. Suppose each smell switched on exactly 2 kinds. How many different pairs are there?",
+   "why": {
+    "correct": "$\\frac{400 \\times 399}{2} = 79{,}800$ pairs. Real odors switch on more than two kinds, so the number of possible patterns is far larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      400,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        399
+       ]
+      },
+      "why": "That counts each pair twice, once in each order. Divide by 2."
+     },
+     {
+      "value": 800,
+      "why": "You multiplied 400 by 2. Count pairs: 400 choices, then 399."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-10",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You put on a ring in the morning and stop feeling it within a minute. What has happened?",
+   "options": [
+    "The nerve of the finger has been pinched off",
+    "The skin beneath it has lost its receptors",
+    "The brain has forgotten how rings feel",
+    "The receptors have adapted"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "News matters more than what stays the same.",
+    "options": [
+     "Then the whole finger would feel numb.",
+     "They are still there. Move the ring, and you feel it again.",
+     "You would recognize a ring at once.",
+     "Right: many touch receptors respond to change and fall silent when nothing changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-11",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these signals come from mechanoreceptors? Select all that apply.",
+   "options": [
+    "Lemon juice on the tongue",
+    "A tick that crawls over your arm",
+    "A full bladder that stretches its wall",
+    "Warm sunlight on your face"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Bend, stretch, press or shake: mechanoreceptors.",
+    "options": [
+     "Not right: acid is detected by chemoreceptors.",
+     "Right: the skin and its hairs are bent.",
+     "Right: stretch is a mechanical stimulus.",
+     "Not right: thermoreceptors report warmth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-12",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a real difference between taste and smell in mammals?",
+   "options": [
+    "Taste uses chemicals, and smell uses vibrations in the air",
+    "Smell cells are neurons, and taste cells are not",
+    "Taste tells apart far more qualities than smell",
+    "Smells are detected by the tongue when you chew"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That last fact is why food seems to have no flavor when your nose is blocked.",
+    "options": [
+     "Both detect chemicals.",
+     "Right: a smell neuron sends its own axon to the brain. A taste cell passes its signal to a neuron.",
+     "It is the other way round: five tastes, and a huge number of smells.",
+     "Odors from food rise through the back of the throat into the nose."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-13",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of intact males respond to 1,000 molecules per cm³?",
+   "stimulus": "sensory-receptors-chemical-s3",
+   "why": {
+    "correct": "$\\frac{31}{50} = 62\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        31,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the number of males. Divide it by 50."
+     },
+     {
+      "value": 94,
+      "why": "That is the row for 100,000 molecules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-14",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first and the last row show together?",
+   "stimulus": "sensory-receptors-chemical-s3",
+   "options": [
+    "Males without antennae can no longer fly",
+    "The scent works by sight at high amounts",
+    "Antennae make the scent",
+    "Males smell with their antennae"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first row gives the level of chance turns.",
+    "options": [
+     "The table counts turns, and a few males still turned.",
+     "Sight was not tested, and moths fly at night.",
+     "Females release it. The males’ antennae receive it.",
+     "Right: without them, even a lot of scent brings no more turns than clean air."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-15",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of sensory receptor is at work, and where?",
+   "stimulus": "sensory-receptors-chemical-s3",
+   "options": [
+    "Mechanoreceptors in the wings",
+    "Thermoreceptors on the antennae",
+    "Chemoreceptors on the antennae",
+    "Chemoreceptors on the feet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A scent is a chemical in the air.",
+    "options": [
+     "They would respond to the wind, which was the same in all rows.",
+     "The scent carries no heat worth noting.",
+     "Right: thousands of fine hairs hold neurons that bind the scent.",
+     "Many insects taste with their feet, but here the antennae matter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-16",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about pain are right? Select all that apply.",
+   "options": [
+    "Aspirin works on damaged tissue, not on the pan or thorn",
+    "Nociceptors fall silent within seconds, like touch receptors",
+    "Any receptor that is stimulated strongly enough reports pain",
+    "Animals without a sense of pain get injured more often"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Pain is unpleasant and useful.",
+    "options": [
+     "Right: it blocks the making of prostaglandins, which make nociceptors more sensitive.",
+     "Not right: they adapt little, so the warning goes on.",
+     "Not right: a very bright light or strong touch also needs nociceptors to hurt.",
+     "Right: people who are born without it get burns and broken bones without noticing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-17",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A touch neuron rests at −66 mV and fires at −52 mV. Each gram of push depolarizes it by 3.5 mV. Set up the smallest push, in grams, that brings it to threshold.",
+   "why": {
+    "correct": "It has to rise by $66 - 52 = 14$ mV. $\\frac{14}{3.5} = 4$ grams."
+   },
+   "setup": {
+    "answer": "(66-52)/3.5",
+    "mistakes": [
+     {
+      "expr": "52/3.5",
+      "why": "Use the distance from rest to threshold, not the threshold itself."
+     },
+     {
+      "expr": "(66-52)*3.5",
+      "why": "You multiplied. Each gram gives 3.5 mV, so divide the 14 mV by 3.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         66,
+         52
+        ]
+       },
+       3.5
+      ]
+     },
+     "prob": false,
+     "unit": "grams",
+     "askUnit": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "gbi-sensory-receptors-chemical-18",
+   "unit": "senses-movement",
+   "topic": "sensory-receptors-chemical",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the path of a smell.",
+   "why": {
+    "correct": "Smell receptors are G protein-coupled receptors."
+   },
+   "specific": {
+    "frame": "An odor molecule binds to a receptor protein on a smell ___. This starts a G protein pathway that opens channels, and the cell is ___. Its axon carries the signal to the olfactory ___.",
+    "slots": {
+     "a": {
+      "label": "Cell",
+      "options": [
+       "neuron",
+       "taste cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those sit on the tongue and respond to dissolved food."
+      }
+     },
+     "b": {
+      "label": "Voltage",
+      "options": [
+       "depolarized",
+       "hyperpolarized"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions flow in, so the inside becomes less negative."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "bulb",
+       "lobe",
+       "bud"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The frontal lobe gets the news later.",
+       "2": "Buds belong to taste."
+      }
+     }
+    },
+    "model": "An odor molecule binds to a receptor protein on a smell neuron. Channels open, the cell is depolarized, and its axon carries the signal to the olfactory bulb."
+   }
+  }
+ ]
+}
