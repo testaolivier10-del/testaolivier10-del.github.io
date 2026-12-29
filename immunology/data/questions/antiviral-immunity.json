@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "antiviral-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Taking one part away",
+   "text": "Mice are infected in the nose with a virus that grows in the airway lining. Each group lacks one part of the defense. Virus in the lung is measured in plaque-forming units (PFU) on days 2 and 8.",
+   "invented": true,
+   "table": {
+    "caption": "Virus in the lung in five groups of mice (invented data for practice)",
+    "cols": [
+     "Group",
+     "Virus on day 2 (PFU)",
+     "Virus on day 8 (PFU)"
+    ],
+    "rows": [
+     [
+      "normal",
+      "400,000",
+      "under 100"
+     ],
+     [
+      "no receptor for type I interferon",
+      "9,000,000",
+      "40,000"
+     ],
+     [
+      "no CD8 T cells",
+      "450,000",
+      "2,800,000"
+     ],
+     [
+      "no B cells",
+      "420,000",
+      "9,000"
+     ],
+     [
+      "no CD8 T cells and no B cells",
+      "460,000",
+      "31,000,000"
+     ]
+    ]
+   }
+  },
+  "antiviral-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Two routes to a damaged liver",
+   "text": "A virus grows in liver cells without killing them. Four invented patients are followed. The table shows virus in the blood and a blood marker of liver damage, where up to 40 units per liter is usual.",
+   "invented": true,
+   "table": {
+    "caption": "Virus and liver damage in four patients (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Virus in blood (copies/mL)",
+     "Liver damage marker (U/L)",
+     "T cell answer to viral peptides"
+    ],
+    "rows": [
+     [
+      "1",
+      "2,000,000,000",
+      "38",
+      "not detectable"
+     ],
+     [
+      "2",
+      "900",
+      "410",
+      "strong"
+     ],
+     [
+      "3",
+      "40,000,000",
+      "95",
+      "weak"
+     ],
+     [
+      "4",
+      "under 100",
+      "22",
+      "strong, memory only"
+     ]
+    ]
+   }
+  },
+  "antiviral-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of protection",
+   "text": "A vaccine against a respiratory virus is tested in 20,000 adults. Infection is checked by a swab every week, whether or not a person feels ill.",
+   "invented": true,
+   "table": {
+    "caption": "Infections and severe illness in a trial (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Any infection",
+     "Illness needing hospital care"
+    ],
+    "rows": [
+     [
+      "vaccine",
+      "10,000",
+      "1,100",
+      "9"
+     ],
+     [
+      "placebo",
+      "10,000",
+      "1,800",
+      "120"
+     ]
+    ]
+   }
+  },
+  "antiviral-immunity-s4": {
+   "kind": "quantitative",
+   "title": "A virus that stays",
+   "text": "After chickenpox, the virus keeps its genome in nerve cells of the spinal roots. Years later it can grow again and cause shingles along one strip of skin. The table gives invented numbers for 100,000 adults followed for a year.",
+   "invented": true,
+   "table": {
+    "caption": "Shingles and the T cell answer (invented data for practice)",
+    "cols": [
+     "Group",
+     "Cases of shingles per 100,000 per year",
+     "Average T cell answer to viral peptides (spots per million cells)"
+    ],
+    "rows": [
+     [
+      "age 30 to 39",
+      "180",
+      "290"
+     ],
+     [
+      "age 60 to 69",
+      "720",
+      "120"
+     ],
+     [
+      "age 70 and over",
+      "1,100",
+      "70"
+     ],
+     [
+      "taking a drug that lowers T cells, any age",
+      "2,300",
+      "35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antiviral-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which group shows that the early answer is carried by type I interferon?",
+   "stimulus": "antiviral-immunity-s1",
+   "options": [
+    "The group without CD8 T cells, on day 2",
+    "The group without the interferon receptor, day 2",
+    "The group without B cells, on day 8",
+    "The group lacking both, on day 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Interferon slows a virus within hours. It does not clear it.",
+    "options": [
+     "Its day 2 count matches the normal group, which is the point of that comparison.",
+     "Right: its day 2 count alone is far above the normal one.",
+     "Antibody acts later, and this group is only mildly worse at day 8.",
+     "Its day 2 count matches the normal group too."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the day 2 count without the interferon receptor than in normal mice?",
+   "stimulus": "antiviral-immunity-s1",
+   "why": {
+    "correct": "$\\frac{9{,}000{,}000}{400{,}000} = 22.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      9000000,
+      400000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8600000,
+      "why": "That is the difference in plaque-forming units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the clearest reading of the day 8 column?",
+   "stimulus": "antiviral-immunity-s1",
+   "options": [
+    "CD8 T cells do most of the clearing",
+    "Type I interferon does most of the clearing by day 8",
+    "B cells do most of the clearing in the lung tissue",
+    "The three parts share the clearing in equal measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Antibody is better at keeping a virus out than at removing one that is already inside cells.",
+    "options": [
+     "Right: their loss leaves millions of virus particles on day 8.",
+     "Its group reads 40,000 on day 8, better than the group without CD8 cells.",
+     "Without them day 8 reads 9,000 against under 100, a far smaller change.",
+     "Three very different day 8 values speak against an equal share."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the group lacking both CD8 T cells and B cells so much worse on day 8 than the group lacking CD8 T cells alone?",
+   "stimulus": "antiviral-immunity-s1",
+   "options": [
+    "B cells make type I interferon in the airway",
+    "Mice without B cells are short of interferon gamma",
+    "B cells kill infected cells when CD8 T cells are missing",
+    "Antibody still limits the spread of virus between cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each arm does less on its own than you would guess from removing it alone.",
+    "options": [
+     "Infected cells and plasmacytoid dendritic cells make most of it.",
+     "That cytokine comes from T cells and NK cells.",
+     "B cells make antibody; they do not kill infected cells.",
+     "Right: without it the virus seeds the whole lung, with no killing to stop it."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which patient shows the damage best explained by the immune response?",
+   "stimulus": "antiviral-immunity-s2",
+   "options": [
+    "Patient 4",
+    "Patient 3",
+    "Patient 2",
+    "Patient 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A virus that does not kill cells can still make a person very ill, through the killing done to clear it.",
+    "options": [
+     "Both readings are normal, and only memory is left of the response.",
+     "A weak answer and modest damage, in between the other two.",
+     "Virus almost gone, marker ten times the usual level, strong T cells.",
+     "The highest virus count sits beside a normal marker and no T cell answer."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does patient 1 tell you about this virus?",
+   "stimulus": "antiviral-immunity-s2",
+   "options": [
+    "It kills the cells it grows in within a few hours",
+    "It grows without killing the cells it grows in",
+    "It stays in the blood and enters no liver cells",
+    "It is cleared by antibody in people without T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Illness is not a measure of how many microbes there are.",
+    "options": [
+     "Then the marker would be high in the patient with the most virus.",
+     "Right: a huge amount of virus leaves the liver marker normal.",
+     "Two billion copies per milliliter come from somewhere, and that is the liver.",
+     "Patient 1 has no detectable T cell answer and is not clearing it."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times above the upper usual value of 40 U/L is the marker of patient 2?",
+   "stimulus": "antiviral-immunity-s2",
+   "why": {
+    "correct": "$\\frac{410}{40} = 10.25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      410,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 370,
+      "why": "That is the amount above 40, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Patient 3 is given a drug that lowers the amount of virus without touching T cells. Predict both readings after six months.",
+   "stimulus": "antiviral-immunity-s2",
+   "options": [
+    "Less virus, and the marker closer to the usual range",
+    "Less virus, and a much higher marker",
+    "More virus, and a much higher marker",
+    "No change in either, since the T cells decide everything"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Treating the virus lowers the immune damage too, because the damage follows the number of infected cells.",
+    "options": [
+     "Right: fewer infected cells mean fewer cells killed.",
+     "Fewer targets usually means less killing, not more.",
+     "The drug lowers the amount of virus, which is what it is for.",
+     "T cells kill infected cells, and the drug lowers how many there are."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the efficacy of the vaccine against any infection, as a percentage?",
+   "stimulus": "antiviral-immunity-s3",
+   "why": {
+    "correct": "Efficacy $= 1 - \\frac{1100/10{,}000}{1800/10{,}000} = 1 - 0.611 = 0.389$, so about 39%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "efficacy",
+       "args": [
+        1100,
+        10000,
+        1800,
+        10000
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "That is the difference in the number of cases, not an efficacy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the efficacy against illness needing hospital care?",
+   "stimulus": "antiviral-immunity-s3",
+   "why": {
+    "correct": "$1 - \\frac{9}{120} = 0.925$, so about 93%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "efficacy",
+       "args": [
+        9,
+        10000,
+        120,
+        10000
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 111,
+      "why": "That is the difference in cases. Efficacy compares the two rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are the two efficacy values so far apart?",
+   "stimulus": "antiviral-immunity-s3",
+   "options": [
+    "Severe illness was counted differently in the two groups",
+    "The vaccine causes mild infections in the vaccinated group",
+    "Antibody at the lining is patchy; T cells limit spread",
+    "The weekly swabs missed most infections in the placebo group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stopping infection outright needs neutralizing antibody waiting at the surface, in enough amount, on the day the virus arrives.",
+    "options": [
+     "The same rule was used in both groups, which is what a trial fixes.",
+     "Nothing here points to that, and hospital care is 13 times rarer with it.",
+     "Right: infection is often not prevented, and severe disease still is.",
+     "That would raise the measured efficacy against infection rather than lower it."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which result would show sterilizing immunity in this trial?",
+   "stimulus": "antiviral-immunity-s3",
+   "options": [
+    "A lower amount of virus in the swabs of vaccinated people",
+    "No hospital care in the vaccine group",
+    "No infections at all in the vaccine group",
+    "A strong T cell answer in everyone vaccinated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sterilizing immunity is rare and short for viruses that grow on the airway lining.",
+    "options": [
+     "Less virus still means an infection took hold.",
+     "That is protection against severe disease, which is a different claim.",
+     "Right: nothing takes hold, not even a swab-positive infection without symptoms.",
+     "T cells act after cells are already infected."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the two columns show together?",
+   "stimulus": "antiviral-immunity-s4",
+   "options": [
+    "Fewer T cells for the virus, more cases",
+    "The amount of antibody in the blood decides the risk here",
+    "More T cells for the virus go with more cases of shingles",
+    "Age makes no difference once the drug has been started"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the reason a shingles vaccine aims at the T cell answer rather than at antibody alone.",
+    "options": [
+     "Right: the two columns move in opposite directions in every row.",
+     "No antibody is measured, and people with shingles usually have plenty.",
+     "The row with the most T cells has the fewest cases of all.",
+     "The drug row is not split by age, so the table cannot say that."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the rate in people over 70 than in people aged 30 to 39?",
+   "stimulus": "antiviral-immunity-s4",
+   "why": {
+    "correct": "$\\frac{1{,}100}{180} \\approx 6.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1100,
+      180
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 920,
+      "why": "That is the difference in cases per 100,000, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the virus survive for decades in the nerve cells?",
+   "stimulus": "antiviral-immunity-s4",
+   "options": [
+    "It makes almost no protein for T cells to see",
+    "The genome sits in the nucleus, out of reach of class I",
+    "Antibody in the tissue shields the virus inside the cell",
+    "Nerve cells of the spinal roots carry no MHC class I"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Latency is a way of waiting that gives the immune system almost nothing to work on.",
+    "options": [
+     "Right: with no viral peptides on class I, a killer cell has no target.",
+     "Peptides come from proteins wherever they are made, and few are made here.",
+     "Antibody does not enter cells, and it does not shield a virus.",
+     "They carry little, which helps the virus, but the quiet is the main point."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which people would you expect to have more trouble with this group of viruses? Select all that apply.",
+   "stimulus": "antiviral-immunity-s4",
+   "options": [
+    "People with more neutrophils than usual",
+    "People with a little less IgG than usual",
+    "People whose T cell answers fall with age",
+    "People taking drugs that lower T cell numbers"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Ask which arm holds the virus down, then ask who is short of it.",
+    "options": [
+     "Neutrophils are not the arm that holds a latent virus in check.",
+     "Antibody plays a small part against a virus that moves inside nerve tissue.",
+     "Rates rise through the older age groups.",
+     "The table shows the highest rate in exactly that group."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a neutralizing antibody do to a virus?",
+   "options": [
+    "Stops the virus from copying its RNA",
+    "Blocks the part it uses to enter a cell",
+    "Kills the cell that the virus has entered",
+    "Cuts the viral genome into pieces"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antibody is the arm that works before entry. Everything after entry is for T cells.",
+    "options": [
+     "Copying happens inside the cell, beyond the reach of antibody.",
+     "Right: covered, the virus cannot get in.",
+     "Killing infected cells is the work of cytotoxic T cells.",
+     "Antibody binds surfaces and does not reach the genome."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person born without B cells gets severe infections with some viruses but handles chickenpox and measles well. What does this say?",
+   "options": [
+    "Antibody plays no part in the defense against viruses",
+    "Complement by itself clears these two viruses",
+    "T cells clear many viruses once cells are infected",
+    "Chickenpox and measles viruses grow outside our cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such people are protected against reinfection poorly and need antibody from donors, but they do recover.",
+    "options": [
+     "Without it, some viruses that spread through the blood are dangerous.",
+     "Complement helps, but it does not clear a virus from inside cells.",
+     "Right: the arm that was lost is the one that works before entry.",
+     "Both grow inside cells, which is why T cells matter so much for them."
+    ]
+   }
+  },
+  {
+   "id": "imm-antiviral-immunity-19",
+   "unit": "infection-evolution",
+   "topic": "antiviral-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Place each part of the antiviral defense in time.",
+   "why": {
+    "correct": "Each arm has its hour, and together they cover the whole infection."
+   },
+   "specific": {
+    "frame": "In the first hours, infected cells release ___, which puts neighboring cells into a state that slows copying. From about day 3, ___ kill infected cells. Antibody takes about a week in a first infection, and its best work is ___.",
+    "slots": {
+     "a": {
+      "label": "First hours",
+      "options": [
+       "type I interferon",
+       "IgG against the virus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A first antibody response takes about a week."
+      }
+     },
+     "b": {
+      "label": "From day 3",
+      "options": [
+       "NK cells, and then cytotoxic T cells",
+       "plasma cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plasma cells release antibody rather than killing cells."
+      }
+     },
+     "c": {
+      "label": "What antibody does best",
+      "options": [
+       "blocking the next round of entry",
+       "removing virus from inside infected cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibody does not enter cells."
+      }
+     }
+    },
+    "model": "Type I interferon; NK cells and then cytotoxic T cells; blocking entry."
+   }
+  }
+ ]
+}

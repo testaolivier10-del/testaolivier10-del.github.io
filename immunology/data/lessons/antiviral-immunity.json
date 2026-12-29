@@ -1,0 +1,72 @@
+{
+ "topic": "antiviral-immunity",
+ "hook": "A medical student takes a needlestick and later finds a liver test ten times too high. The strange part is the second result: the virus in her blood is almost gone. The virus never killed a single liver cell. Her own cytotoxic T cells did, while clearing it.",
+ "prereq": [
+  {
+   "q": "Which cytokine puts neighboring cells into an antiviral state?",
+   "options": [
+    "Type I interferon",
+    "IL-4",
+    "IL-17"
+   ],
+   "correct": 0,
+   "why": "Infected cells release it, and their neighbors switch on genes that block copying.",
+   "review": "interferons-antiviral-state"
+  },
+  {
+   "q": "How does a cytotoxic T cell recognize an infected cell?",
+   "options": [
+    "By a viral peptide on MHC class I",
+    "By a sugar on the cell surface",
+    "By the Fc region of antibody"
+   ],
+   "correct": 0,
+   "why": "Class I carries peptides made inside the cell.",
+   "review": "cytotoxic-t-cells"
+  }
+ ],
+ "figure": {
+  "figure": "antiviral-immunity-timeline",
+  "caption": "Each arm has its hours and days."
+ },
+ "chain": [
+  {
+   "cause": "A virus enters cells of the lining",
+   "effect": "infected cells release type I interferon and neighbors slow their copying"
+  },
+  {
+   "cause": "Infected cells show viral peptides on class I",
+   "effect": "NK cells, and from about day 4 cytotoxic T cells, kill them"
+  },
+  {
+   "cause": "B cells make neutralizing antibody over about a week",
+   "effect": "new rounds of entry are blocked and spread through the blood stops"
+  },
+  {
+   "cause": "Some viruses keep their genome quiet in long-lived cells",
+   "effect": "they are latent and can return when the T cell answer weakens"
+  }
+ ],
+ "ideas": [
+  "Interferon slows a virus in hours; T cells clear it in days; antibody guards the door.",
+  "Antibody prevents infection best. T cells limit disease once cells are infected.",
+  "Damage can come from the virus or from the response that clears it.",
+  "Latent viruses make almost no protein, so there is little for T cells to see.",
+  "Sterilizing immunity needs enough neutralizing antibody at the surface on the day the virus arrives."
+ ],
+ "misconception": {
+  "wrong": "A high amount of virus always means a sick person.",
+  "right": "Not for a noncytopathic virus. The patient with two billion copies per milliliter had a normal liver test, and the one who was clearing the virus was ill."
+ },
+ "check": [
+  "imm-antiviral-immunity-1",
+  "imm-antiviral-immunity-3",
+  "imm-antiviral-immunity-5",
+  "imm-antiviral-immunity-6",
+  "imm-antiviral-immunity-9",
+  "imm-antiviral-immunity-11",
+  "imm-antiviral-immunity-13",
+  "imm-antiviral-immunity-16"
+ ],
+ "summary": "Antiviral defense runs in order: type I interferon in the first hours, NK cells next, cytotoxic T cells from about day 4, and antibody from about a week. Antibody works before entry and can give sterilizing immunity; T cells work after entry and limit disease. A cytopathic virus damages tissue itself, while the harm from a noncytopathic one is immunopathology. Latent viruses wait quietly in long-lived cells and return when the T cell answer falls."
+}

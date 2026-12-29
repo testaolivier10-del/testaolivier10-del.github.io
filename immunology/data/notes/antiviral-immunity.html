@@ -1,0 +1,57 @@
+<p>Two people carry the same liver virus. One has two billion copies in every milliliter of blood and a completely normal liver test. The other has almost none left and a liver test ten times too high. The virus does not kill liver cells. The second person is ill because her cytotoxic T cells are killing the infected ones, which is also why she will be rid of it.</p>
+
+<h2>The order of events</h2>
+<p>A virus gets into a cell and starts to copy itself. What meets it comes in a fixed order, and each part does something the others cannot.</p>
+<figure id="fig-timeline" data-fig="antiviral-immunity-timeline"><figcaption>The bars overlap. The defense is a relay, not a single runner.</figcaption></figure>
+<ul>
+<li><b>Hours.</b> Infected cells sense viral nucleic acid and release type I interferon, which puts neighbors into the antiviral state of Chapter 3. Copying slows everywhere nearby.</li>
+<li><b>Days 1 to 5.</b> NK cells kill cells that have lost class I and release interferon gamma.</li>
+<li><b>From about day 4.</b> Cytotoxic T cells arrive, recognize viral peptides on class I and kill infected cells. In most acute infections this is what ends them.</li>
+<li><b>From about a week.</b> Antibody appears. Its best work is blocking entry: neutralizing antibody covers the protein the virus uses as a key.</li>
+</ul>
+<p>Removing one part at a time shows the division of labor. Mice without the interferon receptor are overrun in the first two days. Mice without CD8 T cells look normal on day 2 and still have millions of virus particles on day 8. Mice without B cells clear the lung nearly as well, but are poorly protected the next time.</p>
+
+<h2>Antibody keeps it out; T cells clean it up</h2>
+<p><b>Viremia</b>, virus in the blood, is how many viruses travel from the nose or gut to the organ they damage. Antibody in blood stops that journey, which is why antibody protects so well against polio, measles and yellow fever.</p>
+<p><b>Sterilizing immunity</b> means that nothing takes hold at all. It needs neutralizing antibody already sitting at the surface, in enough amount, on the day the virus arrives. For viruses that grow on the airway lining and spread from cell to cell this is hard to hold for long, which is why a vaccine can be far better at preventing severe illness than at preventing infection.</p>
+<div class="worked">
+<p><b>Worked problem: two efficacy numbers from one trial.</b> In 10,000 vaccinated people there are 1,100 infections and 9 hospital admissions; in 10,000 placebo people, 1,800 infections and 120 admissions. Work out both efficacy values and say what the gap means.</p>
+<p><b>1. Against infection:</b> rates are 0.110 and 0.180. Efficacy $= 1 - \frac{0.110}{0.180} = 0.39$, so 39%.</p>
+<p><b>2. Against hospital care:</b> rates are 0.0009 and 0.0120. Efficacy $= 1 - \frac{0.0009}{0.0120} = 0.925$, so 93%.</p>
+<p><b>3. Read it:</b> antibody at the lining is patchy, so infections still start. Memory T cells and memory B cells then act within a day or two and keep the infection small.</p>
+<p><b>4. A check:</b> both efficacy values use rates, not counts. Comparing 1,100 with 1,800 directly would only work because the groups are the same size.</p>
+</div>
+
+<h2>Who does the damage</h2>
+<p>A <b>cytopathic virus</b> kills the cells it grows in, and the illness tracks the amount of virus. A noncytopathic one leaves them alive, and the harm comes from <b>immunopathology</b>: the response, mostly cytotoxic T cells, killing infected cells to clear them.</p>
+<figure id="fig-damages" data-fig="antiviral-immunity-two-damages"><figcaption>Two routes, one raised liver test.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Weak T cell answer</th><th>Strong T cell answer</th></tr></thead>
+<tbody>
+<tr><th>Virus in blood</th><td>very high</td><td>falls to nearly nothing</td></tr>
+<tr><th>Liver damage</th><td>little</td><td>marked, for weeks</td></tr>
+<tr><th>Outcome</th><td>often a chronic infection</td><td>usually cleared</td></tr>
+</tbody>
+</table>
+<p>This is the shape of hepatitis B. A newborn whose T cell answer is weak often feels nothing and keeps the virus for life; an adult with a strong answer feels ill for weeks and usually clears it. A <b>chronic viral infection</b> is one in which virus keeps being made for months or years. T cells are usually still there, but after months of constant antigen they make less cytokine and kill less well, a worn-down state that Chapter 9 named.</p>
+
+<h2>Latency: hiding by being quiet</h2>
+<p><b>Viral latency</b> is a different trick. A herpesvirus keeps its genome in a long-lived cell, makes almost no protein, and waits. With few viral proteins made, few viral peptides reach class I, so a killer cell finds nothing to recognize. The chickenpox virus waits in nerve cells of the spinal roots, sometimes for 60 years, and returns as shingles along one strip of skin when the T cell answer falls with age or with a drug.</p>
+<div class="worked">
+<p><b>Worked problem: who gets shingles?</b> In an invented cohort the rate is 180 cases per 100,000 per year at ages 30 to 39, 720 at 60 to 69 and 1,100 at 70 and over. T cell answers to viral peptides are 290, 120 and 70 spots per million cells. What is the pattern, and what should a vaccine do?</p>
+<p><b>1. Risk ratio, oldest against youngest:</b> $\frac{1{,}100}{180} \approx 6.1$.</p>
+<p><b>2. T cell ratio, same two groups:</b> $\frac{290}{70} \approx 4.1$ times fewer in the older group.</p>
+<p><b>3. Direction:</b> the two move opposite ways, which fits T cells as the arm that holds the virus down.</p>
+<p><b>4. What a vaccine should aim at:</b> raising the T cell answer in older adults, not antibody alone. People with shingles already have antibody against the virus.</p>
+</div>
+
+<h2>What the gaps in people show</h2>
+<p>Someone born without B cells gets severe trouble from a few viruses that spread through the blood, and is poorly protected against reinfection, but recovers from chickenpox and measles. Someone whose T cells are few or weak has the opposite problem: herpesviruses, including cytomegalovirus, and warts caused by papillomaviruses. The pattern says the same thing twice. Antibody is the arm for keeping virus out and T cells are the arm for cleaning cells that are already infected.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high virus count as severe illness.</b> For a noncytopathic virus the two can run opposite ways.</li>
+<li><b>Expecting antibody to clear infected cells.</b> It blocks entry and tags free virus; it does not reach inside.</li>
+<li><b>Calling every long infection latency.</b> In latency almost no virus is made; in a chronic infection it is made all the time.</li>
+<li><b>Expecting sterilizing immunity from every vaccine.</b> Preventing severe disease is a different and easier target.</li>
+</ul>
