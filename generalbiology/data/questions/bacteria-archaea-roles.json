@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "bacteria-archaea-roles-s1": {
+   "kind": "quantitative",
+   "title": "How does it make a living?",
+   "text": "Four prokaryotes from a salt marsh are put into tubes with water and minerals. A plus sign means that the cells grew.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in four tubes (invented data for practice)",
+    "cols": [
+     "Microbe",
+     "Light, CO<sub>2</sub> only",
+     "Dark, CO<sub>2</sub> and H<sub>2</sub>S",
+     "Light, small organic acids",
+     "Dark, sugar"
+    ],
+    "rows": [
+     [
+      "1",
+      "+",
+      "no growth",
+      "+",
+      "no growth"
+     ],
+     [
+      "2",
+      "no growth",
+      "+",
+      "no growth",
+      "no growth"
+     ],
+     [
+      "3",
+      "no growth",
+      "no growth",
+      "+",
+      "no growth"
+     ],
+     [
+      "4",
+      "no growth",
+      "no growth",
+      "no growth",
+      "+"
+     ]
+    ]
+   }
+  },
+  "bacteria-archaea-roles-s2": {
+   "kind": "quantitative",
+   "title": "A tiny fern in the rice",
+   "text": "A small floating fern houses cyanobacteria in its leaves. They fix nitrogen. In a trial, rice is grown with and without a carpet of this fern on the water, and with fertilizer.",
+   "invented": true,
+   "table": {
+    "caption": "Rice harvest (invented data for practice)",
+    "cols": [
+     "Field",
+     "Nitrogen added (kg per hectare)",
+     "Rice (tonnes per hectare)"
+    ],
+    "rows": [
+     [
+      "Nothing added",
+      "0",
+      "2.4"
+     ],
+     [
+      "Fern",
+      "40 (from the fern)",
+      "4.0"
+     ],
+     [
+      "Fertilizer",
+      "40",
+      "4.1"
+     ],
+     [
+      "Fertilizer",
+      "80",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  "bacteria-archaea-roles-s3": {
+   "kind": "quantitative",
+   "title": "Along a hot stream",
+   "text": "Water at 92 °C leaves a spring and cools as it flows. Researchers read the ribosomal RNA genes in the mats on the stream bed.",
+   "invented": true,
+   "table": {
+    "caption": "Who lives where (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Archaea (%)",
+     "Bacteria (%)",
+     "Eukaryotes (%)",
+     "Green color?"
+    ],
+    "rows": [
+     [
+      "92",
+      "81",
+      "19",
+      "0",
+      "no"
+     ],
+     [
+      "76",
+      "40",
+      "60",
+      "0",
+      "no"
+     ],
+     [
+      "65",
+      "12",
+      "88",
+      "0",
+      "yes"
+     ],
+     [
+      "41",
+      "5",
+      "84",
+      "11",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-bacteria-archaea-roles-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is microbe 2?",
+   "stimulus": "bacteria-archaea-roles-s1",
+   "options": [
+    "A photoautotroph",
+    "A chemoautotroph",
+    "A photoheterotroph",
+    "A chemoheterotroph"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions: where does the energy come from, and where does the carbon come from?",
+    "options": [
+     "It grows in the dark, so light is not its source of energy.",
+     "Right: energy from H<sub>2</sub>S, carbon from CO<sub>2</sub>.",
+     "It needs neither light nor organic molecules.",
+     "It does not grow on sugar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Microbe 3 grows in light, but only with organic acids. Which source gives it what?",
+   "stimulus": "bacteria-archaea-roles-s1",
+   "options": [
+    "Light gives carbon, and the acids give energy",
+    "The acids give both energy and carbon",
+    "Light gives energy, the acids carbon",
+    "CO<sub>2</sub> gives carbon, and light gives energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Photo is for the energy. Hetero is for the carbon.",
+    "options": [
+     "Light has no carbon in it.",
+     "Then it would grow on them in the dark as well.",
+     "Right: it is a photoheterotroph.",
+     "Then it would grow in the first tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which microbe gets energy and carbon the way you do?",
+   "stimulus": "bacteria-archaea-roles-s1",
+   "options": [
+    "Microbe 1",
+    "Microbe 2",
+    "Microbe 3",
+    "Microbe 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Animals, fungi and most known bacteria are chemoheterotrophs.",
+    "options": [
+     "It lives on light and CO<sub>2</sub>, like a plant.",
+     "It lives on H<sub>2</sub>S and CO<sub>2</sub>.",
+     "It uses light for energy.",
+     "Right: sugar gives both energy and carbon."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All four are sealed in one jar in the dark with water, minerals, CO<sub>2</sub> and H<sub>2</sub>S. Which can grow at first, and which may follow?",
+   "stimulus": "bacteria-archaea-roles-s1",
+   "options": [
+    "Microbe 2 first, then 4 on what 2 makes",
+    "Microbe 1 first, then 3 on what 1 makes",
+    "Microbe 4 first, then 2 on what 4 makes",
+    "Microbe 3 first, then the others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Around hot vents on the dark sea floor whole communities live this way.",
+    "options": [
+     "Right: microbe 2 fixes carbon, and its dead cells and wastes are food for microbe 4.",
+     "Both need light.",
+     "At first there is no organic food for microbe 4.",
+     "It needs light and organic molecules, and the jar has neither."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the fern raise the harvest over the field with nothing added?",
+   "stimulus": "bacteria-archaea-roles-s2",
+   "why": {
+    "correct": "$\\frac{4.0 - 2.4}{2.4} = 0.67$, or 67%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.0,
+        2.4
+       ]
+      },
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.4,
+        4.0
+       ]
+      },
+      "why": "That is one harvest as a share of the other. Find the gain first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.6,
+        4.0
+       ]
+      },
+      "why": "Divide the gain by the starting value, 2.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the rows “Fern” and “Fertilizer, 40 kg” suggest together?",
+   "stimulus": "bacteria-archaea-roles-s2",
+   "options": [
+    "The fern harms the rice a little",
+    "Nitrogen from the fern is worth as much",
+    "Rice does not need nitrogen",
+    "The fern makes nitrogen out of sunlight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To the rice, nitrogen is nitrogen.",
+    "options": [
+     "The gap of 0.1 tonne is small, and no error bars are given.",
+     "Right: the same amount of nitrogen gave nearly the same harvest.",
+     "Both harvests are far above the field with nothing added.",
+     "Nitrogen comes from the air. An element cannot be made from light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many kilograms of extra rice per hectare came from each kilogram of nitrogen in the second 40 kg of fertilizer? One tonne is 1,000 kg.",
+   "stimulus": "bacteria-archaea-roles-s2",
+   "why": {
+    "correct": "From 40 to 80 kg the harvest rose by 0.9 tonnes, or 900 kg: $\\frac{900}{40} = 22.5$ kg per kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.0,
+          4.1
+         ]
+        },
+        1000
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            4.1,
+            2.4
+           ]
+          },
+          1000
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the gain from the first 40 kg."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            5.0,
+            2.4
+           ]
+          },
+          1000
+         ]
+        },
+        80
+       ]
+      },
+      "why": "That is the average over all 80 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What happens to the share of archaea as the water cools?",
+   "stimulus": "bacteria-archaea-roles-s3",
+   "options": [
+    "It rises steadily",
+    "It stays the same",
+    "It falls steadily",
+    "It falls and then rises again"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this stream archaea lead where it is hottest.",
+    "options": [
+     "It is highest at the spring.",
+     "It goes from 81% to 5%.",
+     "Right: 81, 40, 12 and 5%.",
+     "No step in the table goes up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The green color comes from cyanobacteria. What do the data say about photosynthesis?",
+   "stimulus": "bacteria-archaea-roles-s3",
+   "options": [
+    "Its limit lies between 65 and 76 °C",
+    "It needs at least 65 °C to work",
+    "It is done by archaea in this stream",
+    "It stops where eukaryotes appear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Data at a few points give a range for a limit and not an exact value.",
+    "options": [
+     "Right: it is there at 65 °C and gone at 76 °C. The limit known from real springs is about 73 °C.",
+     "There is green at 41 °C too.",
+     "Green appears where archaea are rare, and archaea do not make chlorophyll.",
+     "At 41 °C both are found."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions go too far for this table? Select all that apply.",
+   "stimulus": "bacteria-archaea-roles-s3",
+   "options": [
+    "No eukaryotes were found at 65 °C or above",
+    "Archaea live only in hot places",
+    "Bacteria were found from 92 °C down to 41 °C",
+    "Heat turns bacteria into archaea"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Stay with what the rows can show.",
+    "options": [
+     "Not one of them: that is just what the table shows.",
+     "This goes too far: they make up 5% at 41 °C, and many live in cool soil and sea water.",
+     "Not one of them: they are in each row.",
+     "This goes too far: the shares change because other species live there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do nitrogen-fixing prokaryotes do?",
+   "options": [
+    "They turn ammonia into nitrogen gas",
+    "They break down proteins from dead plants",
+    "They store nitrogen gas in bubbles for plants",
+    "They turn nitrogen gas into ammonia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Air is 78% nitrogen gas, but plants cannot use a bit of it directly.",
+    "options": [
+     "That is the reverse direction. Other microbes return nitrogen to the air.",
+     "That is the work of decomposers.",
+     "Plants cannot use the gas in any form.",
+     "Right: from ammonia, cells can make amino acids and nucleotides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which ways are archaea more like eukaryotes than like bacteria? Select all that apply.",
+   "options": [
+    "Their RNA polymerase and ribosomal proteins",
+    "They have no nucleus",
+    "They have one ring-shaped chromosome",
+    "Many wrap DNA around histones"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Similar outside, different inside.",
+    "options": [
+     "Right: the machinery for reading genes is similar.",
+     "Not right: this they share with bacteria.",
+     "Not right: that is typical of bacteria too.",
+     "Right: most bacteria have no histones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Archaea have walls without peptidoglycan. Penicillin blocks the building of peptidoglycan. What would it do to archaea?",
+   "options": [
+    "Kill them faster than bacteria",
+    "Leave them mostly unharmed",
+    "Turn them into bacteria",
+    "Stop their ribosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No archaeon is known for certain to cause a disease in people, so this seldom matters to doctors.",
+    "options": [
+     "There is no target for it.",
+     "Right: a drug without a target has little effect.",
+     "No drug turns one domain into another.",
+     "That is not how penicillin works."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient’s blood holds many Gram-negative bacteria. An antibiotic kills them quickly, and for a few hours the fever gets worse. What is the best explanation?",
+   "options": [
+    "The antibiotic is an endotoxin",
+    "The dying bacteria made new exotoxins",
+    "The broken cells set free endotoxin",
+    "Peptidoglycan became a poison in the air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Exotoxins are released proteins. Endotoxin is a part of the cell.",
+    "options": [
+     "An endotoxin is part of the bacteria.",
+     "Dead cells make no proteins.",
+     "Right: lipopolysaccharide comes loose when the outer membrane falls apart.",
+     "The bacteria are in the blood."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match the job.",
+   "why": {
+    "correct": "Most prokaryotes do jobs like these. Few cause disease."
+   },
+   "specific": {
+    "frame": "Bacteria that break down dead leaves are ___. Microbes that clean up spilled oil are used for ___. All the microbes in your gut together are your gut ___.",
+    "slots": {
+     "a": {
+      "label": "Dead leaves",
+      "options": [
+       "decomposers",
+       "pathogens"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those cause disease in living things."
+      }
+     },
+     "b": {
+      "label": "Spilled oil",
+      "options": [
+       "bioremediation",
+       "nitrogen fixation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That turns nitrogen gas into ammonia."
+      }
+     },
+     "c": {
+      "label": "In the gut",
+      "options": [
+       "microbiome",
+       "biosphere"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is all of life on Earth."
+      }
+     }
+    },
+    "model": "Decomposers break down dead material. Bioremediation uses living things to clean up. The microbes of the gut are its microbiome."
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Diesel has leaked into the soil of a truck yard. Bacteria there remove half of what is left every 30 days. The soil starts with 4,800 mg of diesel per kg. How many mg per kg are left after 120 days?",
+   "why": {
+    "correct": "120 days hold 4 halvings: 4,800, 2,400, 1,200, 600, 300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      4800,
+      30,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "That is after 2 halvings, or 60 days. There are 4 in 120 days."
+     },
+     {
+      "value": 0,
+      "why": "Half of what is left goes each time, so it does not reach zero in 60 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would you look for methanogens?",
+   "options": [
+    "In the foam of a fast mountain stream",
+    "On the sunny side of a dry rock",
+    "In the mud under a flooded rice field",
+    "In a tank through which air is bubbled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wet, airless and full of rotting material is what they need.",
+    "options": [
+     "That water is full of oxygen, which poisons them.",
+     "There is oxygen and no water.",
+     "Right: water shuts out the air, and decay uses up the oxygen.",
+     "The air brings oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacteria-archaea-roles-18",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacteria-archaea-roles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Food in a badly canned jar holds a poison made by bacteria. Boiling for 10 minutes makes the poison harmless, though some endospores survive. What kind of poison is it?",
+   "options": [
+    "An exotoxin, a released protein",
+    "Endotoxin, a lipid with sugars",
+    "The DNA of the bacteria",
+    "Peptidoglycan from dead cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is botulism. Doubtful jars belong in the trash all the same.",
+    "options": [
+     "Right: heat unfolds most proteins, and this one was in the food outside the cells.",
+     "That stands up to boiling, and it belongs to the outer membrane.",
+     "DNA in food is digested and is no poison.",
+     "That is wall material. It does not have this effect."
+    ]
+   }
+  }
+ ]
+}
