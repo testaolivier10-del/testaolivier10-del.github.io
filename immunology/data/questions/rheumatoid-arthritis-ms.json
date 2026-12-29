@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "rheumatoid-arthritis-ms-s1": {
+   "kind": "quantitative",
+   "title": "Four people with sore joints",
+   "text": "Four people come to a clinic with painful joints. Two blood tests are done: rheumatoid factor and the antibody against citrullinated proteins. In this clinic the second test is positive in 68 of 100 patients with the joint disease and in 2 of 100 people without it.",
+   "invented": true,
+   "table": {
+    "caption": "Four patients, two tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "Joints affected",
+     "Rheumatoid factor",
+     "Anti-citrullinated protein antibody"
+    ],
+    "rows": [
+     [
+      "A",
+      "both hands, symmetric, morning stiffness 2 hours",
+      "positive",
+      "positive"
+     ],
+     [
+      "B",
+      "one knee after a run",
+      "positive",
+      "negative"
+     ],
+     [
+      "C",
+      "both hands, symmetric, stiffness 90 minutes",
+      "negative",
+      "positive"
+     ],
+     [
+      "D",
+      "both hands, symmetric, stiffness 20 minutes",
+      "negative",
+      "negative"
+     ]
+    ]
+   }
+  },
+  "rheumatoid-arthritis-ms-s2": {
+   "kind": "quantitative",
+   "title": "Blocking one cytokine at a time",
+   "text": "Three antibody drugs are tested in three diseases. Each blocks one cytokine or its receptor. The table gives the share of patients who improved clearly by one year, against the share on placebo. The numbers are invented for practice.",
+   "invented": true,
+   "table": {
+    "caption": "Three drugs, three diseases (invented data for practice)",
+    "cols": [
+     "Drug blocks",
+     "Joint disease with pannus",
+     "Scaly skin plaques",
+     "Nerve sheath disease"
+    ],
+    "rows": [
+     [
+      "TNF",
+      "62% against 24%",
+      "58% against 12%",
+      "worse: more relapses"
+     ],
+     [
+      "IL-17",
+      "21% against 23%",
+      "84% against 8%",
+      "not tested"
+     ],
+     [
+      "IL-6 receptor",
+      "57% against 25%",
+      "19% against 11%",
+      "not tested"
+     ]
+    ]
+   }
+  },
+  "rheumatoid-arthritis-ms-s3": {
+   "kind": "quantitative",
+   "title": "Twelve years with a nerve sheath disease",
+   "text": "A patient has attacks in which vision or walking is affected for weeks and then improves. The table follows her attacks and her lasting difficulty, scored from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Attacks fall, difficulty rises (invented data for practice)",
+    "cols": [
+     "Years",
+     "Attacks in the period",
+     "Lasting difficulty score"
+    ],
+    "rows": [
+     [
+      "0 to 3",
+      "4",
+      "0.5"
+     ],
+     [
+      "3 to 6",
+      "3",
+      "1.5"
+     ],
+     [
+      "6 to 9",
+      "2",
+      "3.0"
+     ],
+     [
+      "9 to 12",
+      "1",
+      "5.5"
+     ],
+     [
+      "on starting treatment at year 3",
+      "-",
+      "-"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-rheumatoid-arthritis-ms-1",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person B has a positive rheumatoid factor. Why does that not settle much?",
+   "stimulus": "rheumatoid-arthritis-ms-s1",
+   "options": [
+    "It binds the wrong part of the antibody molecule",
+    "It is found in other illnesses too",
+    "One joint sore after a run is not inflamed",
+    "It is measured at too low a titer to count"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test positive in many conditions cannot pick one of them.",
+    "options": [
+     "Binding the Fc region is what rheumatoid factor does.",
+     "Right: long infections, other autoimmune diseases and age all raise it.",
+     "It may well be, and the question is what caused it there.",
+     "No titer is given, and the problem is what the test means."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-2",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the figures given, what is the specificity of the antibody test against citrullinated proteins?",
+   "stimulus": "rheumatoid-arthritis-ms-s1",
+   "why": {
+    "correct": "Specificity is the share of people without the disease who test negative: $\\frac{98}{98 + 2} = 0.98$, or 98%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificity",
+     "args": [
+      98,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sensitivity",
+       "args": [
+        68,
+        32
+       ]
+      },
+      "why": "That is the sensitivity, the share of patients who test positive."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of false positives out of 100, not the specificity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-3",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does person C’s result pattern allow you to say?",
+   "stimulus": "rheumatoid-arthritis-ms-s1",
+   "options": [
+    "Nothing, because rheumatoid factor is negative",
+    "The diagnosis is ruled out by the negative test",
+    "Both tests should be repeated before anything is said",
+    "The specific test is positive, which counts for a lot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sensitivity rules out, specificity rules in, as in <i>ELISA</i>.",
+    "options": [
+     "The more specific test carries the weight here.",
+     "A negative rheumatoid factor is common in patients with the disease.",
+     "Repeating is sometimes useful and would not change what this pattern means.",
+     "Right: few people without the disease carry this antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-4",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person A’s hands later show the joint lining thickened and growing over the cartilage. What follows if this is not treated?",
+   "stimulus": "rheumatoid-arthritis-ms-s1",
+   "options": [
+    "The joint becomes numb and painless",
+    "The thickened lining hardens into new bone and the joint is fixed",
+    "The lining returns to normal once the swelling settles",
+    "The invading tissue eats into cartilage and bone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the argument for treating early and hard in this disease.",
+    "options": [
+     "The joint stays painful as it is damaged.",
+     "Loss of bone, not its growth, is what the films show.",
+     "Once erosion has started, the structure does not grow back.",
+     "Right: this is pannus, and the erosions it leaves do not fill in again."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-5",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three columns together show about these diseases?",
+   "stimulus": "rheumatoid-arthritis-ms-s2",
+   "options": [
+    "Each has its own leading cytokines",
+    "The placebo responses show the trials were poorly run",
+    "Each of the three is driven by TNF",
+    "The drugs work by lowering inflammation in general"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The skin disease answers IL-17 strongly, the joint disease answers TNF and IL-6, and the nerve disease answers neither.",
+    "options": [
+     "Right: the same word, autoimmune, covers quite different machinery.",
+     "A placebo response of this size is usual in these diseases.",
+     "IL-17 blockade does little in the joint disease and much in the skin.",
+     "Then each would help in all three, which is not what the table shows."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-6",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the skin disease, how many percentage points better than placebo is the drug blocking IL-17?",
+   "stimulus": "rheumatoid-arthritis-ms-s2",
+   "why": {
+    "correct": "$84 - 8 = 76$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      84,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        8,
+        84
+       ]
+      },
+      "why": "That is the ratio of the two, not the difference in points."
+     },
+     {
+      "value": 92,
+      "why": "You added the two shares. Subtract the placebo share from the drug share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-7",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Blocking TNF made the nerve sheath disease worse in trials. What does that teach?",
+   "stimulus": "rheumatoid-arthritis-ms-s2",
+   "options": [
+    "The dose used in the trial was probably too low",
+    "Antibody drugs do not reach nerve tissue",
+    "A cytokine can act differently in different tissues",
+    "TNF has no part in that disease"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Results that go the wrong way are among the most useful in immunology.",
+    "options": [
+     "A low dose would be expected to do nothing, not to make things worse.",
+     "Enough reached the patients to produce a clear effect.",
+     "Right: the result was unexpected, and it changed how that disease is treated.",
+     "Something it does there appears to be protective."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-8",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a TNF blocker is started, patients are tested for past infection with the tuberculosis bacterium. Why?",
+   "stimulus": "rheumatoid-arthritis-ms-s2",
+   "options": [
+    "Tuberculosis makes the antibody drug break down faster",
+    "TNF blockers kill the bacterium, so a test shows if one is needed",
+    "TNF holds the granuloma together",
+    "The test shows whether the drug will work on the joints"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From <i>Th1 cells, activated macrophages and granulomas</i>: take away the cytokine and the wall can fail.",
+    "options": [
+     "The reason is the risk to the patient, not the drug level.",
+     "These drugs have no action on bacteria.",
+     "Right: blocking it can let a walled-off infection restart, so the skin test or blood test comes first.",
+     "Nothing about tuberculosis predicts the joint response."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-9",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the lasting difficulty rise while the attacks become fewer?",
+   "stimulus": "rheumatoid-arthritis-ms-s3",
+   "options": [
+    "Each attack is more severe than the last",
+    "The treatment given at year 3 causes the difficulty",
+    "The scoring scale becomes stricter over time",
+    "Damage that does not recover adds up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treatments that lower attacks help most when they are started early, before the second process is under way.",
+    "options": [
+     "The table counts attacks and does not grade them.",
+     "The treatment lowered the attack rate, and the rise continues a trend already present.",
+     "The same scale is used throughout.",
+     "Right: early attacks recover well, and later the nerve fibers themselves are lost."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-10",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was her attack rate per year in the first three years?",
+   "stimulus": "rheumatoid-arthritis-ms-s3",
+   "why": {
+    "correct": "$\\frac{4}{3} = 1.3$ attacks per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "1/a",
+    "units": [
+     "per year",
+     "/year",
+     "1/year"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of attacks in three years."
+     },
+     {
+      "value": 3,
+      "why": "That is the number of years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-11",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fluid from around her spinal cord shows a few sharp antibody bands that are not in her blood. What does that show?",
+   "stimulus": "rheumatoid-arthritis-ms-s3",
+   "options": [
+    "She has an infection of the fluid at this moment",
+    "Her plasma cells have stopped working",
+    "Her blood antibody has crossed into the fluid",
+    "Plasma cells are at work inside the nervous system"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Oligoclonal bands are the classic laboratory support for this diagnosis.",
+    "options": [
+     "Bands of this kind persist for years without infection.",
+     "Antibody is being made, which is what the bands show.",
+     "Then the same bands would appear in both samples.",
+     "Right: bands present there and absent in blood cannot have leaked in."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-12",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One treatment for this disease is an antibody that blocks an integrin used by lymphocytes to leave the blood. Why would that help?",
+   "stimulus": "rheumatoid-arthritis-ms-s3",
+   "options": [
+    "It stops plasma cells from making antibody",
+    "Fewer lymphocytes cross into the nervous system",
+    "It replaces the myelin that has been lost",
+    "The antibody destroys myelin-reactive T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Another drug for the same disease holds lymphocytes inside lymph nodes, which you met as fingolimod.",
+    "options": [
+     "Plasma cells are not the target of an integrin blocker.",
+     "Right: the adhesion step is blocked, as in <i>Chemokines and leukocyte extravasation</i>.",
+     "An antibody cannot rebuild a sheath.",
+     "It blocks a molecule on the cell surface and leaves the cell alive."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-13",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Smoking raises the risk of the joint disease in people carrying certain HLA alleles. Which steps make sense of that? Select all that apply.",
+   "options": [
+    "T cells that recognize those peptides help B cells make antibody against them",
+    "Smoke carries bacteria into the joints",
+    "Certain HLA molecules hold citrullinated peptides well",
+    "Smoke changes proteins in the lung by turning arginine into citrulline",
+    "The changed proteins travel from the lung to the joints as complexes"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A chemical change, a groove that fits it, and help for a B cell: a whole mechanism in three steps.",
+    "options": [
+     "The antibodies are found years before the joints become sore.",
+     "The joints are not infected in this disease.",
+     "What can be presented decides what can be responded to.",
+     "This change creates new shapes that the system has never been taught to ignore.",
+     "The link runs through the response, and complexes of this kind are not what is found."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-14",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the two antibody tests in the joint disease are right? Select all that apply.",
+   "options": [
+    "Rheumatoid factor is an antibody against the Fc region of IgG",
+    "The antibody against citrullinated proteins is the more specific of the two",
+    "A negative rheumatoid factor rules the disease out",
+    "Both tests measure the same antibody"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "One test is old and broad, the other newer and narrow.",
+    "options": [
+     "It is usually IgM, so each molecule can bind several IgG stems.",
+     "Few people without the disease carry it.",
+     "A fair share of patients are negative for it.",
+     "They bind different targets."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-15",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Scaly skin plaques in this topic are driven mostly by one pair of cytokines. Which?",
+   "options": [
+    "IL-10 and TGF-beta",
+    "IL-4 and IL-5",
+    "Interferon gamma and IL-12",
+    "IL-23 and IL-17"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The skin disease is the clearest clinical demonstration of the type 17 arm.",
+    "options": [
+     "Those two damp responses rather than driving them.",
+     "Those drive type 2 responses, which show as allergy and worm defense.",
+     "Those drive the Th1 arm, which is not the leading one here.",
+     "Right: drugs blocking either one clear the plaques in most patients."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-16",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single observation best shows that B cells matter in the nerve sheath disease, which was long thought to be driven by T cells alone? Select all that apply.",
+   "options": [
+    "The disease is more common in women",
+    "A drug that removes B cells lowers the attack rate",
+    "Antibody bands are found in the fluid around the brain",
+    "T cells against myelin can be grown from patients"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A treatment that removes one cell type is an experiment in people.",
+    "options": [
+     "Sex ratios say nothing about which cell drives it.",
+     "Removing one cell type and seeing the disease improve is the direct test.",
+     "They show B cell descendants are present, not that they drive attacks.",
+     "That speaks to T cells, not B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-17",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient on a drug that blocks IL-17 develops repeated mild yeast infections of the mouth. How should this be read?",
+   "options": [
+    "Evidence that the yeast caused the skin disease",
+    "An expected cost of removing that cytokine",
+    "A sign that the drug has stopped working",
+    "A reason to double the dose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every effective blockade removes a defense somewhere. The question is whether the trade is worth it.",
+    "options": [
+     "The infections began after treatment started.",
+     "Right: it guards linings, so the side effect shows the drug is working as designed.",
+     "The skin response and the side effect come from the same blockade.",
+     "Raising the dose would deepen the same blockade."
+    ]
+   }
+  },
+  {
+   "id": "imm-rheumatoid-arthritis-ms-18",
+   "unit": "autoimmune-disease",
+   "topic": "rheumatoid-arthritis-ms",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two diseases.",
+   "why": {
+    "correct": "Name the tissue, the damage, and the test that shows it."
+   },
+   "specific": {
+    "frame": "In the joint disease, the inflamed lining grows into a ___ that erodes cartilage and bone. In the nerve sheath disease, the attack causes ___, so signals are slowed or blocked, and fluid from around the spinal cord shows ___.",
+    "slots": {
+     "a": {
+      "label": "Joint",
+      "options": [
+       "pannus",
+       "granuloma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A granuloma walls off what cannot be cleared; it does not erode a joint."
+      }
+     },
+     "b": {
+      "label": "Nerve",
+      "options": [
+       "demyelination",
+       "more myelin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sheath is lost, not added."
+      }
+     },
+     "c": {
+      "label": "Fluid",
+      "options": [
+       "oligoclonal bands",
+       "no antibody at all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibody is present, in a few sharp bands."
+      }
+     }
+    },
+    "model": "A pannus, demyelination, and oligoclonal bands."
+   }
+  }
+ ]
+}
