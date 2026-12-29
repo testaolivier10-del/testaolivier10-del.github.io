@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | 7.1 redox-respiration-overview | 18 | 12 | 2 | 8 |
 | 7.2 glycolysis-steps | 17 | 10 | 2 | 5 |
-| 7.3 citric-acid-cycle | 16 | 10 | 2 | 4 |
+| 7.3 citric-acid-cycle | 17 | 10 | 2 | 4 |
 | 7.4 electron-transport-chemiosmosis | 17 | 10 | 2 | 6 |
 | 7.5 fermentation-other-fuels | 17 | 11 | 2 | 6 |
 

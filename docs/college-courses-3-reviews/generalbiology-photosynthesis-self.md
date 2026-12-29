@@ -4,8 +4,8 @@
 |---|---|---|---|---|
 | 8.1 light-pigments | 17 | 11 | 2 | 9 |
 | 8.2 photosynthesis-light-reactions | 17 | 10 | 2 | 7 |
-| 8.3 calvin-cycle | 16 | 10 | 2 | 6 |
-| 8.4 photorespiration-c4-cam | 16 | 10 | 2 | 6 |
+| 8.3 calvin-cycle | 17 | 10 | 2 | 6 |
+| 8.4 photorespiration-c4-cam | 17 | 10 | 2 | 6 |
 
 Written problem: `frq-two-forage-crops-dry-valley` (8 points). Every calculated key was printed and compared with its explanation.
 
