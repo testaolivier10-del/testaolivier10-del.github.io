@@ -1,0 +1,252 @@
+{
+ "id": "frq-gases-blood-after-six-weeks-up-high",
+ "type": "problem",
+ "points": 10,
+ "title": "Oxygen in the blood after six weeks at 4,500 m",
+ "units": [
+  "gas-exchange-transport"
+ ],
+ "topics": [
+  "alveolar-gas-equation",
+  "oxygen-transport",
+  "gas-laws-partial-pressure"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The same person, low and high",
+  "invented": true,
+  "text": "An invented cook is tested at rest at sea level and again after six weeks of work in a camp at 4,500 m. Oxygen use is 250 mL/min and cardiac output 5.0 L/min both times. Take 0.8 for the respiratory quotient, 1.34 mL of oxygen for each gram of hemoglobin and 0.003 mL/dL dissolved for each mmHg.",
+  "table": {
+   "caption": "Tests at two altitudes (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Sea level",
+    "4,500 m"
+   ],
+   "rows": [
+    [
+     "Barometric pressure (mmHg)",
+     "760",
+     "433"
+    ],
+    [
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "40",
+     "25"
+    ],
+    [
+     "Arterial P<sub>O2</sub> (mmHg)",
+     "95",
+     "45"
+    ],
+    [
+     "Oxygen saturation (%)",
+     "97",
+     "80"
+    ],
+    [
+     "Hemoglobin (g/dL)",
+     "14.5",
+     "18.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the alveolar P<sub>O2</sub> at 4,500 m. What would it be if P<sub>CO2</sub> had stayed at 40 mmHg?",
+   "rubric": [
+    {
+     "point": "0.21 × (433 − 47) − 25/0.8 = 81 − 31 = 50 mmHg.",
+     "accept": [
+      "50"
+     ]
+    },
+    {
+     "point": "With 40 mmHg: 81 − 50 = 31 mmHg.",
+     "accept": [
+      "31"
+     ]
+    }
+   ],
+   "sample": "Moist inspired oxygen is 0.21 × (433 − 47) = 81 mmHg. With P<sub>CO2</sub> 25: 81 − 25/0.8 = 50 mmHg. With P<sub>CO2</sub> 40: 81 − 50 = 31 mmHg. The extra breathing is worth about 19 mmHg of oxygen.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "alveolarO2",
+      "args": [
+       0.21,
+       433,
+       25
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "partial",
+        "args": [
+         0.21,
+         433,
+         47
+        ]
+       },
+       "why": "That is the moist inspired value. Subtract 25/0.8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the arterial oxygen content at both places, in mL/dL.",
+   "rubric": [
+    {
+     "point": "Sea level: 1.34 × 14.5 × 0.97 + 0.003 × 95 = 19.1 mL/dL.",
+     "accept": [
+      "19.1"
+     ]
+    },
+    {
+     "point": "4,500 m: 1.34 × 18.0 × 0.80 + 0.003 × 45 = 19.4 mL/dL.",
+     "accept": [
+      "19.4"
+     ]
+    },
+    {
+     "point": "The contents are nearly equal, because more hemoglobin makes up for the lower saturation.",
+     "accept": [
+      "more hemoglobin offsets lower saturation"
+     ]
+    }
+   ],
+   "sample": "Sea level: 1.34 × 14.5 × 0.97 = 18.8, plus 0.003 × 95 = 0.3, together 19.1 mL/dL. At 4,500 m: 1.34 × 18.0 × 0.80 = 19.3, plus 0.1, together 19.4 mL/dL. The saturation is lower, but there is more hemoglobin to carry oxygen, so the content is about the same.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "o2content",
+      "args": [
+       18,
+       0.8,
+       45
+      ]
+     },
+     "prob": false,
+     "unit": "mL/dL",
+     "tol": 0.25,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1.34,
+         18
+        ]
+       },
+       "why": "That is the oxygen-carrying capacity. Multiply by the saturation, 0.80, and add the dissolved part."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much oxygen does each dL of blood give up at rest, and what is the content of mixed venous blood at 4,500 m?",
+   "rubric": [
+    {
+     "point": "250 mL/min ÷ 50 dL/min = 5.0 mL per dL.",
+     "accept": [
+      "5 mL/dL"
+     ]
+    },
+    {
+     "point": "19.4 − 5.0 = 14.4 mL/dL.",
+     "accept": [
+      "14.4"
+     ]
+    }
+   ],
+   "sample": "A cardiac output of 5.0 L/min is 50 dL/min. 250/50 = 5.0 mL of oxygen for each dL. At 4,500 m, mixed venous blood holds 19.4 − 5.0 = 14.4 mL/dL.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "o2content",
+        "args": [
+         18,
+         0.8,
+         45
+        ]
+       },
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "mL/dL",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "o2content",
+          "args": [
+           18,
+           0.8,
+           45
+          ]
+         },
+         50
+        ]
+       },
+       "why": "5.0 L/min is 50 dL/min. Divide 250 by 50 to get 5.0 mL per dL."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "With the same content, is the supply to the cells as good as at sea level? Explain with the partial pressure, and say what a rise in 2,3-BPG does in the tissues and in the lungs.",
+   "rubric": [
+    {
+     "point": "No: oxygen moves into cells down its partial pressure, and the blood starts at 45 mmHg in place of 95, so the driving difference is smaller.",
+     "accept": [
+      "lower pressure means slower diffusion to distant cells"
+     ]
+    },
+    {
+     "point": "In the tissues more 2,3-BPG lowers the affinity of hemoglobin, so more oxygen comes off at a given P<sub>O2</sub>.",
+     "accept": [
+      "right shift helps unloading"
+     ]
+    },
+    {
+     "point": "In the lungs the same shift makes loading harder, because at this low alveolar P<sub>O2</sub> blood is on the steep part of the curve.",
+     "accept": [
+      "less loading in the lungs"
+     ]
+    }
+   ],
+   "sample": "No. Content tells how much oxygen is on board, but partial pressure drives it into the cells. Arterial blood starts at 45 mmHg in place of 95, so the difference that pushes oxygen to the farthest cells is smaller. More 2,3-BPG lowers the affinity of hemoglobin. In the tissues, more oxygen comes off at the same P<sub>O2</sub>. In the lungs, the shift costs some loading, because an alveolar P<sub>O2</sub> of 50 mmHg lies on the steep part of the curve."
+  }
+ ]
+}

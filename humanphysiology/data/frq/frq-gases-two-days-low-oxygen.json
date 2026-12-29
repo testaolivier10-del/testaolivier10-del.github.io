@@ -1,0 +1,239 @@
+{
+ "id": "frq-gases-two-days-low-oxygen",
+ "type": "problem",
+ "points": 10,
+ "title": "Low oxygen on two days: the same cause?",
+ "units": [
+  "gas-exchange-transport"
+ ],
+ "topics": [
+  "alveolar-gas-equation",
+  "ventilation-perfusion",
+  "oxygen-transport",
+  "control-of-breathing"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One patient, two days",
+  "invented": true,
+  "text": "An invented patient breathes room air at sea level (760 mmHg). On Monday the patient is very sleepy from a strong pain drug. By Thursday the drug is gone, but a lobe of one lung has filled with fluid. On Thursday blood contents were measured as well: oxygen content is 19.6 mL/dL in blood leaving healthy alveoli, 17.0 in arteries and 13.0 in mixed venous blood. Take 0.8 for the respiratory quotient.",
+  "table": {
+   "caption": "Arterial blood gases in mmHg (invented data for practice)",
+   "cols": [
+    "Day",
+    "Arterial P<sub>CO2</sub>",
+    "Arterial P<sub>O2</sub>",
+    "Arterial P<sub>O2</sub> on pure oxygen"
+   ],
+   "rows": [
+    [
+     "Monday",
+     "64",
+     "62",
+     "not tried"
+    ],
+    [
+     "Thursday",
+     "32",
+     "54",
+     "68"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the alveolar P<sub>O2</sub> and the A–a difference for both days.",
+   "rubric": [
+    {
+     "point": "Monday: 0.21 × 713 − 64/0.8 = 150 − 80 = 70 mmHg.",
+     "accept": [
+      "69.7",
+      "70"
+     ]
+    },
+    {
+     "point": "Thursday: 150 − 32/0.8 = 110 mmHg.",
+     "accept": [
+      "109.7",
+      "110"
+     ]
+    },
+    {
+     "point": "A–a differences: 8 mmHg on Monday and 56 mmHg on Thursday.",
+     "accept": [
+      "8 and 56"
+     ]
+    }
+   ],
+   "sample": "Moist inspired oxygen is 0.21 × (760 − 47) = 150 mmHg. Monday: 150 − 64/0.8 = 70 mmHg, and 70 − 62 = 8 mmHg. Thursday: 150 − 32/0.8 = 110 mmHg, and 110 − 54 = 56 mmHg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "alveolarO2",
+        "args": [
+         0.21,
+         760,
+         32
+        ]
+       },
+       54
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "partial",
+          "args": [
+           0.21,
+           760,
+           47
+          ]
+         },
+         54
+        ]
+       },
+       "why": "That starts from the inspired pressure. Subtract 32/0.8 to get the alveolar value first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the cause of the low oxygen on each day and give the evidence.",
+   "rubric": [
+    {
+     "point": "Monday: hypoventilation, because P<sub>CO2</sub> is high and the A–a difference is normal.",
+     "accept": [
+      "too little alveolar ventilation"
+     ]
+    },
+    {
+     "point": "Thursday: a problem inside the lung, with a large A–a difference. The poor response to pure oxygen points to a shunt.",
+     "accept": [
+      "right-to-left shunt",
+      "blood passes alveoli without air"
+     ]
+    }
+   ],
+   "sample": "Monday: hypoventilation. Arterial P<sub>CO2</sub> is 64 mmHg, and the lungs pass on what they get, with a difference of only 8 mmHg. Thursday: a shunt. The A–a difference is 56 mmHg, and pure oxygen raises arterial P<sub>O2</sub> only from 54 to 68 mmHg."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "What percent of the cardiac output was shunted on Thursday? Explain why pure oxygen helped so little.",
+   "rubric": [
+    {
+     "point": "(19.6 − 17.0)/(19.6 − 13.0) = 2.6/6.6 = 39%.",
+     "accept": [
+      "0.39",
+      "39 to 40%"
+     ]
+    },
+    {
+     "point": "Shunted blood meets no fresh air, so the extra oxygen never reaches it.",
+     "accept": [
+      "no contact with the gas"
+     ]
+    },
+    {
+     "point": "Blood from healthy alveoli was already almost full, so it can add only a little dissolved oxygen.",
+     "accept": [
+      "hemoglobin is near 100% saturated"
+     ]
+    }
+   ],
+   "sample": "Shunt = (19.6 − 17.0)/(19.6 − 13.0) = 2.6/6.6 = 39%. Blood in the filled lobe meets no gas, so it leaves as venous blood whatever the patient breathes. Blood from the healthy alveoli carries hemoglobin that is already almost full. It gains only a little dissolved oxygen, too little to make up for the shunted part.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         19.6,
+         17
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         19.6,
+         13
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           17,
+           13
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           19.6,
+           13
+          ]
+         }
+        ]
+       },
+       "why": "That is the share that did pick up oxygen. The shunt is the rest."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "On Thursday P<sub>CO2</sub> was below 40 mmHg. Which sensors drove the extra breathing, and which ones held it back?",
+   "rubric": [
+    {
+     "point": "The peripheral chemoreceptors (carotid bodies) fired because arterial P<sub>O2</sub> was below about 60 mmHg.",
+     "accept": [
+      "carotid bodies"
+     ]
+    },
+    {
+     "point": "The central chemoreceptors were less active, because low P<sub>CO2</sub> makes less acid in the brain fluid.",
+     "accept": [
+      "central chemoreceptors"
+     ]
+    }
+   ],
+   "sample": "Arterial P<sub>O2</sub> was 54 mmHg, below the level of about 60 where the carotid bodies respond strongly. They drove the extra breathing. That lowered P<sub>CO2</sub> to 32 mmHg, so less acid formed in the fluid around the medulla. The central chemoreceptors were less active and held breathing back."
+  }
+ ]
+}

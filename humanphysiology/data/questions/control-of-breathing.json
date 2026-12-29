@@ -1,0 +1,761 @@
+{
+ "stimuli": {
+  "control-of-breathing-s1": {
+   "kind": "visual",
+   "title": "Two answers to carbon dioxide",
+   "text": "Invented volunteers breathed gas mixtures that raised arterial P<sub>CO2</sub> step by step. This was done once with an arterial P<sub>O2</sub> of 100 mmHg and once with 50 mmHg.",
+   "invented": true,
+   "figure": "control-of-breathing-co2"
+  },
+  "control-of-breathing-s2": {
+   "kind": "quantitative",
+   "title": "With and without carotid bodies",
+   "text": "Some patients lose the function of both carotid bodies after surgery on the neck. Invented values for ventilation in L/min, after three minutes on each gas.",
+   "invented": true,
+   "table": {
+    "caption": "Ventilation on three gases (invented data for practice)",
+    "cols": [
+     "Gas breathed",
+     "Healthy adults",
+     "Adults without carotid bodies"
+    ],
+    "rows": [
+     [
+      "Room air",
+      "6.0",
+      "5.5"
+     ],
+     [
+      "Low oxygen (10%)",
+      "11.0",
+      "5.2"
+     ],
+     [
+      "Air with 5% carbon dioxide",
+      "22.0",
+      "17.0"
+     ]
+    ]
+   }
+  },
+  "control-of-breathing-s3": {
+   "kind": "quantitative",
+   "title": "Acid that did not come from carbon dioxide",
+   "text": "An invented patient makes too much of an acid that cannot cross the blood-brain barrier quickly. Cerebrospinal fluid (CSF) was sampled as well.",
+   "invented": true,
+   "table": {
+    "caption": "Breathing with extra acid in the blood (invented data for practice)",
+    "cols": [
+     "Time",
+     "Arterial pH",
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "CSF pH",
+     "Ventilation (L/min)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "7.40",
+      "40",
+      "7.32",
+      "6.0"
+     ],
+     [
+      "1 hour",
+      "7.31",
+      "34",
+      "7.36",
+      "7.2"
+     ],
+     [
+      "1 day",
+      "7.33",
+      "28",
+      "7.32",
+      "8.8"
+     ]
+    ]
+   }
+  },
+  "control-of-breathing-s4": {
+   "kind": "quantitative",
+   "title": "Breathing in exercise",
+   "text": "An invented cyclist is measured at three levels of work.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and breathing in exercise (invented data for practice)",
+    "cols": [
+     "",
+     "Rest",
+     "Moderate",
+     "Very hard"
+    ],
+    "rows": [
+     [
+      "Ventilation (L/min)",
+      "7",
+      "48",
+      "135"
+     ],
+     [
+      "Arterial P<sub>CO2</sub> (mmHg)",
+      "40",
+      "39",
+      "31"
+     ],
+     [
+      "Arterial P<sub>O2</sub> (mmHg)",
+      "95",
+      "95",
+      "93"
+     ],
+     [
+      "Arterial lactate (mmol/L)",
+      "1.0",
+      "1.4",
+      "9.5"
+     ]
+    ]
+   }
+  },
+  "control-of-breathing-s5": {
+   "kind": "quantitative",
+   "title": "How long can you hold it?",
+   "text": "Invented volunteers sat in a laboratory with a doctor present and held their breath as long as they could, three times. Gas pressures are arterial, at the moment they had to breathe.",
+   "invented": true,
+   "table": {
+    "caption": "Three breath holds (invented data for practice)",
+    "cols": [
+     "What they did first",
+     "Time held (s)",
+     "P<sub>CO2</sub> at the end (mmHg)",
+     "P<sub>O2</sub> at the end (mmHg)"
+    ],
+    "rows": [
+     [
+      "Breathed as usual",
+      "65",
+      "49",
+      "66"
+     ],
+     [
+      "Breathed fast and deep for a minute",
+      "125",
+      "46",
+      "44"
+     ],
+     [
+      "Breathed pure oxygen for a minute",
+      "170",
+      "58",
+      "380"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-control-of-breathing-1",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the basic rhythm of breathing start?",
+   "options": [
+    "In the diaphragm, which fires by itself like the heart",
+    "In the cortex, which decides on each breath in turn",
+    "In a small group of neurons in the medulla",
+    "In the carotid bodies, which sense oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Unlike the heart, the muscles of breathing need a nerve signal for every single breath.",
+    "options": [
+     "The diaphragm is skeletal muscle. Without its nerve it stays still.",
+     "You can take over for a while, but you breathe in deep sleep too.",
+     "Right: the pre-Bötzinger complex fires in bursts and passes them on.",
+     "They adjust the rhythm. They do not make it."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-2",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a P<sub>O2</sub> of 100 mmHg, by how much does ventilation rise for each mmHg of P<sub>CO2</sub>? Answer in L/min per mmHg.",
+   "stimulus": "control-of-breathing-s1",
+   "why": {
+    "correct": "From 6 L/min at 40 to 31 L/min at 50 mmHg: 25/10 = 2.5 L/min per mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        6
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "L/min/mmHg",
+    "units": [
+     "L/min per mmHg",
+     "L/(min mmHg)"
+    ],
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.62,
+      "why": "That divides 31 by 50. Use the change along the line."
+     },
+     {
+      "value": 4.5,
+      "why": "That is the steeper line, at an oxygen pressure of 50 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-3",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Breathing falls off for a moment, and arterial P<sub>CO2</sub> rises from 40 to 42 mmHg with P<sub>O2</sub> at 100. What does ventilation become, in L/min?",
+   "stimulus": "control-of-breathing-s1",
+   "why": {
+    "correct": "6 + 2.5 × 2 = 11 L/min. A rise of 5% in P<sub>CO2</sub> nearly doubles breathing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 6.3,
+      "why": "That raises ventilation by 5% as well. The line is far steeper than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-4",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the second line show about low oxygen?",
+   "stimulus": "control-of-breathing-s1",
+   "options": [
+    "It adds the same fixed amount of ventilation at each P<sub>CO2</sub>",
+    "It makes the response to carbon dioxide steeper",
+    "It moves the resting P<sub>CO2</sub> up, so breathing gets weaker",
+    "It takes over, so carbon dioxide no longer matters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The carotid bodies sense both, and each stimulus makes them answer the other more strongly.",
+    "options": [
+     "Then the lines would be parallel.",
+     "Right: 4.5 against 2.5 L/min per mmHg. Together they do more than the two alone.",
+     "Ventilation is higher at each P<sub>CO2</sub>.",
+     "The line still climbs, and faster."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-5",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the carotid bodies do that nothing else can do?",
+   "stimulus": "control-of-breathing-s2",
+   "options": [
+    "They set the rhythm of breathing at rest",
+    "They sense carbon dioxide in arterial blood",
+    "They make the breathing muscles contract",
+    "They raise breathing when oxygen is low"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In people the fast response to low oxygen comes almost entirely from the carotid bodies.",
+    "options": [
+     "Breathing goes on at 5.5 L/min without them.",
+     "Much of that response is left without them.",
+     "Nerves from the spinal cord do that.",
+     "Right: without them the response is gone, and breathing even drops a little."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-6",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the healthy response to carbon dioxide is left without the carotid bodies?",
+   "stimulus": "control-of-breathing-s2",
+   "why": {
+    "correct": "Healthy: 22.0 − 6.0 = 16.0. Without: 17.0 − 5.5 = 11.5. 11.5/16.0 = 72%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        17,
+        5.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        17,
+        22
+       ]
+      },
+      "why": "Compare the rises above room air, not the final values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-7",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sensors account for the part that is left?",
+   "stimulus": "control-of-breathing-s2",
+   "options": [
+    "Sensors in the medulla",
+    "Stretch receptors in the airways",
+    "Aortic baroreceptors",
+    "Irritant receptors in the airways"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Books give the central share as about 70 to 80% of the response.",
+    "options": [
+     "Right: they answer to the acid that carbon dioxide makes in the brain.",
+     "They respond to how full the lungs are.",
+     "They respond to stretch by blood pressure.",
+     "They respond to smoke, dust and cold air."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-8",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did breathing on 10% oxygen go down a little without carotid bodies?",
+   "stimulus": "control-of-breathing-s2",
+   "options": [
+    "The lungs swell and take up less air with each breath",
+    "Low oxygen lowers the carbon dioxide that the tissues make",
+    "Low oxygen weakens neurons, and the alarm is missing",
+    "Hemoglobin holds more oxygen, so less air is needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Central chemoreceptors do not respond to a lack of oxygen. It depresses them, as it does other neurons.",
+    "options": [
+     "Three minutes of low oxygen do not do that.",
+     "Resting metabolism hardly changes at this level.",
+     "Right: brain cells work less well, and nothing calls for more air.",
+     "Saturation falls when inspired oxygen falls."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-9",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sensors raise ventilation in the first hour?",
+   "stimulus": "control-of-breathing-s3",
+   "options": [
+    "Central ones, because the CSF has become more acid",
+    "Peripheral ones, because the blood is more acid",
+    "Central ones, because arterial P<sub>CO2</sub> has gone up",
+    "Peripheral ones, because arterial P<sub>O2</sub> has gone down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "H<sup>+</sup> hardly crosses into the brain. CO<sub>2</sub> crosses at once.",
+    "options": [
+     "The CSF pH went up, so it is less acid.",
+     "Right: carotid bodies are in direct contact with arterial blood.",
+     "It went down, from 40 to 34.",
+     "Extra breathing raises it. Acid is the stimulus here."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-10",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the CSF become less acid while the blood became more acid?",
+   "stimulus": "control-of-breathing-s3",
+   "options": [
+    "The acid was pumped from the brain into the blood",
+    "The brain made bicarbonate from the acid in the blood",
+    "The CSF was thinned with water from the plasma",
+    "Carbon dioxide left the CSF as arterial P<sub>CO2</sub> fell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two signals now disagree: the blood calls for more air, and the brain calls for less. That holds breathing back at first.",
+    "options": [
+     "It was made in the body and had not entered the brain.",
+     "The acid did not reach it in the first hour.",
+     "Water does not explain a change in this direction in an hour.",
+     "Right: extra breathing blew off carbon dioxide, and it moves freely out of the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-11",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Carbon dioxide production did not change. By what factor did alveolar ventilation rise after a day?",
+   "stimulus": "control-of-breathing-s3",
+   "why": {
+    "correct": "Alveolar P<sub>CO2</sub> is proportional to 1/ventilation: 40/28 = 1.43 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8.8,
+        6
+       ]
+      },
+      "why": "That is total ventilation, which includes dead space. Use the carbon dioxide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        40
+       ]
+      },
+      "why": "Upside down. Less carbon dioxide means more ventilation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-12",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two columns show about the control of breathing?",
+   "stimulus": "control-of-breathing-s4",
+   "options": [
+    "The rise does not follow a change in arterial gases",
+    "The rise is driven by a fall in arterial oxygen",
+    "The rise is driven by a large rise in carbon dioxide",
+    "The rise is too small to match the extra metabolism"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Signals from the motor cortex and from sensors in moving limbs raise breathing at the start, before the blood has changed. This is feedforward control. Chemoreceptors then fine tune it.",
+    "options": [
+     "Right: ventilation is seven times higher and both gases are where they were.",
+     "It is 95 mmHg in both columns.",
+     "It is 40 and 39 mmHg.",
+     "Then P<sub>CO2</sub> would have gone up."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-13",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the extra breathing in the last column?",
+   "stimulus": "control-of-breathing-s4",
+   "options": [
+    "Low arterial oxygen, which is below 50 mmHg",
+    "High carbon dioxide, which has to be blown off",
+    "Acid from hard work, sensed by the carotid bodies",
+    "Full lungs, which set off the stretch receptors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "By the definition in \"Dead space and alveolar ventilation\", this is hyperventilation: P<sub>CO2</sub> falls.",
+    "options": [
+     "It is 93 mmHg.",
+     "It is lower than at rest.",
+     "Right: the acid that comes with lactate drives breathing past what carbon dioxide alone would need.",
+     "These end breaths. They do not raise ventilation."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-14",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In moderate work, 40 of the 48 L/min reach the alveoli. How much CO<sub>2</sub> does the cyclist give off, in mL/min? Use P<sub>CO2</sub> = 863 × CO<sub>2</sub> made/alveolar ventilation, both in mL/min.",
+   "stimulus": "control-of-breathing-s4",
+   "why": {
+    "correct": "Turn the equation around: 39 × 40,000/863 = 1810 mL/min, about nine times the value at rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        39,
+        40000
+       ]
+      },
+      863
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "rel": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          39,
+          48000
+         ]
+        },
+        863
+       ]
+      },
+      "why": "Use the alveolar ventilation, 40 L/min. Air in the dead space carries out no carbon dioxide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          39,
+          40
+         ]
+        },
+        863
+       ]
+      },
+      "why": "Change 40 L/min into 40,000 mL/min first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-15",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After fast, deep breathing the hold lasted twice as long. What was different at the start?",
+   "stimulus": "control-of-breathing-s5",
+   "options": [
+    "The blood held twice as much oxygen as before",
+    "The P<sub>CO2</sub> was low and took long to climb",
+    "The cells had stopped making carbon dioxide",
+    "The central chemoreceptors had been destroyed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fast breathing hardly adds oxygen. It takes away the signal that would have ended the hold.",
+    "options": [
+     "Hemoglobin was almost full already, so it could gain very little.",
+     "Right: the urge to breathe came late, near the same P<sub>CO2</sub> as before.",
+     "They go on at the resting rate.",
+     "They work as before. Their stimulus was missing."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-16",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which column shows why the second kind of breath hold is dangerous, above all under water?",
+   "stimulus": "control-of-breathing-s5",
+   "options": [
+    "The time, because a hold of two minutes damages the lungs",
+    "The P<sub>CO2</sub>, because 46 mmHg is enough to poison the brain",
+    "The P<sub>CO2</sub>, because it has fallen far below its usual value",
+    "The P<sub>O2</sub>, because a person may faint near 44 mmHg"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People have drowned this way: they pass out with no warning. Nobody should try it in or near water.",
+    "options": [
+     "The lungs are not harmed by the time itself.",
+     "That is only a little above the usual 40.",
+     "It was low at the start and has climbed back by the end.",
+     "Right: oxygen ran low before carbon dioxide gave the alarm."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-17",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With pure oxygen, people went on until P<sub>CO2</sub> was 58 mmHg. Why did they not have to stop near 49?",
+   "stimulus": "control-of-breathing-s5",
+   "options": [
+    "The carotid bodies were quiet, so the signal was weaker",
+    "The oxygen turned the carbon dioxide into water",
+    "The central sensors respond to oxygen as well",
+    "The lungs were larger after a minute of oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The urge to breathe adds up both alarms. With one of them silent, the other has to get louder.",
+    "options": [
+     "Right: high oxygen makes the response to carbon dioxide less steep.",
+     "No such reaction goes on in the blood.",
+     "They do not. They still report the carbon dioxide.",
+     "The size of the lungs did not change."
+    ]
+   }
+  },
+  {
+   "id": "hph-control-of-breathing-18",
+   "unit": "gas-exchange-transport",
+   "topic": "control-of-breathing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the firing of the carotid bodies? Select all that apply.",
+   "options": [
+    "An arterial P<sub>O2</sub> of 45 mmHg",
+    "Mild anemia with a P<sub>O2</sub> of 95 mmHg",
+    "An arterial pH of 7.25",
+    "An arterial P<sub>CO2</sub> of 30 mmHg"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Low oxygen pressure, high carbon dioxide and acid. Oxygen content is not on the list.",
+    "options": [
+     "Right: firing climbs steeply below about 60.",
+     "Not right: they sense oxygen pressure, and it is normal here.",
+     "Right: they respond to acid in the blood.",
+     "Not right: a low value quiets them."
+    ]
+   }
+  }
+ ]
+}
