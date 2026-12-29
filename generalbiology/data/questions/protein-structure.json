@@ -95,36 +95,41 @@
   },
   "protein-structure-s4": {
    "kind": "quantitative",
-   "title": "Four changed proteins",
-   "text": "A protein unfolds halfway at 62 °C. A lab makes four versions of it, each with one amino acid swapped, and measures where each unfolds halfway.",
+   "title": "One protein from four living things",
+   "text": "The same protein is taken from four living things. A lab counts two kinds of link between side chains and measures the temperature at which half of the protein is unfolded.",
    "invented": true,
    "table": {
-    "caption": "Four versions of one protein (invented data for practice)",
+    "caption": "Links and heat in four versions of a protein (invented data for practice)",
     "cols": [
-     "Swap",
-     "Place",
-     "Unfolds halfway at (°C)"
+     "Source",
+     "Disulfide bridges",
+     "Pairs of + and − side chains",
+     "Half unfolded at (°C)"
     ],
     "rows": [
      [
-      "Valine to aspartic acid",
-      "Buried",
+      "Cod",
+      "0",
+      "4",
       "41"
      ],
      [
-      "Valine to leucine (also nonpolar)",
-      "Buried",
-      "60"
+      "Hen",
+      "1",
+      "6",
+      "58"
      ],
      [
-      "Lysine to arginine (also positive)",
-      "Surface",
-      "62"
+      "Desert lizard",
+      "1",
+      "9",
+      "66"
      ],
      [
-      "Cysteine to serine",
-      "Disulfide bridge",
-      "50"
+      "Bacterium from a hot spring",
+      "2",
+      "17",
+      "91"
      ]
     ]
    }
@@ -545,17 +550,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By how many °C does losing the disulfide bridge lower the halfway point?",
+   "q": "How many °C higher is the halfway point of the hot spring protein than that of the hen protein?",
    "stimulus": "protein-structure-s4",
    "why": {
-    "correct": "62 − 50 = 12 °C. The covalent bridge was helping to hold the fold."
+    "correct": "91 − 58 = 33 °C."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      62,
-      50
+      91,
+      58
      ]
     },
     "prob": false,
@@ -564,7 +569,11 @@
     "mistakes": [
      {
       "value": 50,
-      "why": "That is the new halfway point. Compare it with 62 °C."
+      "why": "That compares it with the cod protein, at 41 °C."
+     },
+     {
+      "value": 91,
+      "why": "That is the halfway point itself. Compare it with 58 °C."
      }
     ]
    }
@@ -577,22 +586,22 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the first swap do the most harm?",
+   "q": "What best explains why the hot spring protein keeps its shape at 80 °C?",
    "stimulus": "protein-structure-s4",
    "options": [
-    "Aspartic acid makes the chain one amino acid longer",
-    "A negative side chain now sits among nonpolar ones",
-    "Aspartic acid forms weaker peptide bonds with the amino acids next to it",
-    "Valine was the part that held the oxygen"
+    "Its peptide bonds are stronger than those in the cod protein",
+    "It has more links between side chains to hold the fold",
+    "It has no primary structure that heat could damage",
+    "It is built from amino acids that animals do not have"
    ],
    "correct": 1,
    "why": {
-    "correct": "A buried charge has nothing to pair with. That is a poor place for it.",
+    "correct": "The fold is held by many links between side chains. More of them means that more heat is needed to shake it apart.",
     "options": [
-     "A swap keeps the length the same.",
-     "Right: the charge is pulled toward water, and that helps the chain open.",
-     "The peptide bond is the same for every common amino acid.",
-     "Nothing in the table is about oxygen. Valine is a nonpolar side chain."
+     "Peptide bonds are alike in proteins of all kinds, and they do not break at these temperatures.",
+     "Right: it has the most disulfide bridges and the most pairs of opposite charge.",
+     "Any chain has an order of amino acids, and that is its primary structure.",
+     "Living things build proteins from the same common amino acids."
     ]
    }
   },
@@ -604,22 +613,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The lab plans a fifth version: serine to threonine, on the surface. Threonine is also small and has an –OH group. What is the best prediction?",
+   "q": "The lab swaps the two cysteines of one bridge in the hot spring protein for serines, which have –OH in place of –SH. What is the best prediction?",
    "stimulus": "protein-structure-s4",
    "options": [
-    "It unfolds near 41 °C",
-    "It unfolds near 50 °C",
-    "It unfolds near 25 °C",
-    "It unfolds near 62 °C"
+    "It is no longer made, because serine cannot form peptide bonds",
+    "It unfolds at a higher temperature, because serine is polar",
+    "It unfolds at 91 °C as before, because the two are about the same size",
+    "It unfolds at a lower temperature, because a covalent link is gone"
    ],
    "correct": 3,
    "why": {
-    "correct": "Use the closest case in the data. Like for like on the surface changed nothing.",
+    "correct": "A disulfide bridge needs an –SH group on both sides. Take these away and the fold has lost one of its strongest links.",
     "options": [
-     "That is what a charge in the core did. This swap is on the surface between similar groups.",
-     "That came from losing a covalent bridge. None is lost here.",
-     "Nothing in the table drops that low, and this swap is mild.",
-     "Right: similar side chains on the surface, like lysine to arginine."
+     "Serine is an amino acid like the others and joins the chain in the same way.",
+     "A polar side chain does not make up for a lost covalent link.",
+     "Size is similar, but serine has no sulfur and cannot form the bridge.",
+     "Right: the other links still hold, but the fold gives way sooner."
     ]
    }
   },

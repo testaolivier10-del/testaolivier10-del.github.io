@@ -33,36 +33,31 @@
   },
   "acids-bases-buffers-s2": {
    "kind": "quantitative",
-   "title": "Drops of acid into two beakers",
-   "text": "Each beaker holds 100 mL. The same acid is added drop by drop to both.",
+   "title": "Lemon juice meets saliva",
+   "text": "Equal samples of three liquids each get the same small amount of lemon juice. Chewing makes saliva flow faster and adds bicarbonate to it.",
    "invented": true,
    "table": {
-    "caption": "pH as acid is added (invented data for practice)",
+    "caption": "pH before and after lemon juice (invented data for practice)",
     "cols": [
-     "Drops of acid",
-     "pH in beaker 1",
-     "pH in beaker 2"
+     "Liquid",
+     "pH at the start",
+     "pH after the juice"
     ],
     "rows": [
      [
-      "0",
+      "Pure water",
       "7.0",
-      "7.0"
+      "3.0"
      ],
      [
-      "5",
-      "3.3",
+      "Saliva at rest",
+      "6.8",
+      "5.3"
+     ],
+     [
+      "Saliva while chewing",
+      "7.4",
       "6.9"
-     ],
-     [
-      "10",
-      "3.0",
-      "6.8"
-     ],
-     [
-      "20",
-      "2.7",
-      "6.6"
      ]
     ]
    }
@@ -289,22 +284,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "Which beaker holds a buffer, and how can you tell?",
+   "q": "Which liquid is the strongest buffer here, and how can you tell?",
    "stimulus": "acids-bases-buffers-s2",
    "options": [
-    "Beaker 1, because its pH reached the lowest value",
-    "Beaker 2, because its pH changed very little",
-    "Beaker 2, because its pH started at exactly 7.0",
-    "Neither, because the pH went down in both of them"
+    "Pure water, because its pH reached the lowest value",
+    "Saliva while chewing, because its pH changed the least",
+    "Saliva while chewing, because its pH was the highest at the start",
+    "Saliva at rest, because its pH ended between the other two"
    ],
    "correct": 1,
    "why": {
-    "correct": "A buffer resists. Compare the size of the change.",
+    "correct": "A buffer resists. Compare the size of the change, not the start or the end.",
     "options": [
-     "A buffer resists change. This one changed by more than 4 units.",
-     "Right: it fell by 0.4 units, while the other fell by 4.3.",
-     "Both started at 7.0.",
-     "A buffer slows the change. It does not stop it completely."
+     "A buffer resists change. Pure water changed by 4 units, the most of the three.",
+     "Right: it fell by 0.5 units, against 1.5 and 4.",
+     "The start does not show how well a liquid resists added acid.",
+     "It fell by 1.5 units, three times as far as the saliva while chewing."
     ]
    }
   },
@@ -316,10 +311,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor did the H<sup>+</sup> concentration in beaker 1 rise from 0 to 10 drops?",
+   "q": "By what factor did the H<sup>+</sup> concentration in the saliva at rest rise?",
    "stimulus": "acids-bases-buffers-s2",
    "why": {
-    "correct": "From pH 7.0 to 3.0 is 4 units: 10<sup>4</sup> = 10,000 times."
+    "correct": "The pH fell by 6.8 − 5.3 = 1.5 units: 10<sup>1.5</sup> = 32 times."
    },
    "numeric": {
     "from": {
@@ -328,13 +323,13 @@
       {
        "fn": "hFromPh",
        "args": [
-        3
+        5.3
        ]
       },
       {
        "fn": "hFromPh",
        "args": [
-        7
+        6.8
        ]
       }
      ]
@@ -342,11 +337,15 @@
     "prob": false,
     "unit": "times",
     "askUnit": false,
-    "rel": 0.01,
+    "rel": 0.03,
     "mistakes": [
      {
-      "value": 4,
-      "why": "That is the change in pH. Each unit is a factor of 10."
+      "value": 1.5,
+      "why": "That is the change in pH. Raise 10 to this power."
+     },
+     {
+      "value": 15,
+      "why": "Each unit multiplies by 10, so 1.5 units is 10^1.5, not 1.5 × 10."
      }
     ]
    }
@@ -359,22 +358,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Where did most of the added H<sup>+</sup> go in beaker 2?",
+   "q": "What does the bicarbonate in saliva do with the H<sup>+</sup> from the juice?",
    "stimulus": "acids-bases-buffers-s2",
    "options": [
-    "It left the beaker as hydrogen gas",
-    "It turned back into the acid that was added",
-    "It was picked up by the base part of the buffer",
-    "It was spread thin by the extra water in the beaker"
+    "It turns the H<sup>+</sup> into hydrogen gas, which leaves",
+    "It pushes the H<sup>+</sup> back into the molecules of the juice",
+    "It takes up H<sup>+</sup> and becomes carbonic acid",
+    "It adds water, so that the H<sup>+</sup> is spread thinner"
    ],
    "correct": 2,
    "why": {
-    "correct": "A buffer has two parts: a base that takes up H<sup>+</sup> and an acid that can release it.",
+    "correct": "Bicarbonate is the base part of a buffer. It binds H<sup>+</sup>, and pH counts only the H<sup>+</sup> that is free.",
     "options": [
-     "No bubbles are needed to explain this. The H<sup>+</sup> stayed in the liquid, bound to something.",
-     "Strong acids do not take their H<sup>+</sup> back in water.",
-     "Right: bound H<sup>+</sup> is no longer free, and pH counts only free H<sup>+</sup>.",
-     "Both beakers held 100 mL, so dilution is the same in both."
+     "No hydrogen gas forms. The H<sup>+</sup> ends up bound to something in the liquid.",
+     "The acid has already given up this H<sup>+</sup>. Something else picks it up.",
+     "Right: HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup> gives H<sub>2</sub>CO<sub>3</sub>.",
+     "The samples were equal in size, so extra water is not the reason."
     ]
    }
   },
@@ -386,12 +385,12 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What would happen in beaker 2 if hundreds of drops of acid were added?",
+   "q": "What would happen to the saliva from chewing if far more juice were added?",
    "stimulus": "acids-bases-buffers-s2",
    "options": [
-    "The pH would drop fast once the base part was used up",
-    "The pH would stay close to 6.6 for as long as you add acid",
-    "The pH would climb back to 7.0 when the acid ran out",
+    "The pH would drop fast once the bicarbonate was used up",
+    "The pH would stay close to 6.9 for as long as you add juice",
+    "The pH would climb back to 7.4 when the juice ran out",
     "The pH would rise, because the buffer would overreact"
    ],
    "correct": 0,
@@ -399,7 +398,7 @@
     "correct": "The amount of acid or base that a buffer can handle is its capacity.",
     "options": [
      "Right: a buffer can take up a limited amount of H<sup>+</sup>.",
-     "The base part runs out, and after that nothing holds the pH.",
+     "The bicarbonate runs out, and after that nothing holds the pH.",
      "A buffer does not pull the pH back to where it began.",
      "Added acid never raises the pH of a buffer."
     ]

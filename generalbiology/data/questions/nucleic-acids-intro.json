@@ -2,13 +2,13 @@
  "stimuli": {
   "nucleic-acids-intro-s1": {
    "kind": "quantitative",
-   "title": "Counting bases in four samples",
-   "text": "A lab breaks DNA from four sources into nucleotides and counts the share of each base. One number is missing for sample 2.",
+   "title": "One strand at a time",
+   "text": "A lab pulls the two strands of a piece of DNA apart, keeps strand 1, and counts its bases. Strand 2 was lost.",
    "invented": true,
    "table": {
-    "caption": "Share of each base in DNA (invented data for practice)",
+    "caption": "Share of each base (invented data for practice)",
     "cols": [
-     "Sample",
+     "Strand",
      "A (%)",
      "T (%)",
      "G (%)",
@@ -16,32 +16,18 @@
     ],
     "rows": [
      [
-      "1: a soil bacterium",
-      "18",
-      "18",
-      "32",
-      "32"
-     ],
-     [
-      "2: a fern",
-      "?",
-      "?",
-      "19",
-      "?"
-     ],
-     [
-      "3: a small virus",
-      "35",
-      "22",
-      "16",
-      "27"
-     ],
-     [
-      "4: a sea snail",
+      "Strand 1",
       "30",
-      "30",
-      "20",
+      "14",
+      "36",
       "20"
+     ],
+     [
+      "Strand 2",
+      "?",
+      "?",
+      "?",
+      "?"
      ]
     ]
    }
@@ -171,29 +157,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Sample 2 is ordinary DNA with two paired strands. What percent of its bases are A?",
+   "q": "What percent of the bases of strand 2 are A?",
    "stimulus": "nucleic-acids-intro-s1",
    "why": {
-    "correct": "G pairs with C, so C is 19% too. That leaves 100 − 38 = 62% for A and T, which are equal: 31% each."
+    "correct": "Each A in strand 2 stood opposite a T in strand 1. T is 14% of strand 1, so A is 14% of strand 2."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "add",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        100,
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          19
-         ]
-        }
-       ]
-      },
-      2
+      14,
+      0
      ]
     },
     "prob": false,
@@ -201,16 +175,12 @@
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 19,
-      "why": "A is equal to T, not to G."
+      "value": 30,
+      "why": "That is the A of strand 1. Those stood opposite the T of strand 2."
      },
      {
-      "value": 62,
-      "why": "That is A and T together. Split it between the two."
-     },
-     {
-      "value": 81,
-      "why": "Take away C as well as G, then halve what is left."
+      "value": 22,
+      "why": "That is the share in both strands taken together."
      }
     ]
    }
@@ -223,22 +193,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which sample is most likely DNA with a single strand?",
+   "q": "A classmate looks at strand 1 and says that the lab made a mistake, because A and T are not equal. What is the best answer?",
    "stimulus": "nucleic-acids-intro-s1",
    "options": [
-    "Sample 1, because it has more G and C than A and T",
-    "Sample 2, because two of the bases are missing",
-    "Sample 3, because A does not equal T and G does not equal C",
-    "Sample 4, because A and T make up more than half"
+    "The classmate is right, because A equals T in each strand of DNA",
+    "The classmate is right, because a strand has equal parts of the four bases",
+    "A equals T when both strands are counted. One strand alone need not match",
+    "A and T are unequal here, so strand 1 has to be RNA and not DNA"
    ],
    "correct": 2,
    "why": {
-    "correct": "The matching amounts come from pairing. No pairing, no reason to match.",
+    "correct": "The matching amounts come from pairing between two strands. Inside one strand nothing pairs up the counts.",
     "options": [
-     "Here A equals T, and G equals C, as they should in paired strands.",
-     "They were not reported. Nothing says that they do not match.",
-     "Right: with no partner strand, nothing forces the bases to match.",
-     "More A and T is fine as long as A equals T."
+     "The rule is about the two strands together.",
+     "No rule sets the four bases to equal parts, in one strand or in two.",
+     "Right: the missing partners of these A bases were in strand 2.",
+     "RNA has U in place of T, and strand 1 has T."
     ]
    }
   },
@@ -250,17 +220,17 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "The strands of samples 1 and 4 are pulled apart by gentle heating. Which needs the higher temperature, if the lengths are the same?",
+   "q": "A second piece of DNA has the same length, and 40% of its bases are G or C. Both pieces are warmed slowly. Which needs the higher temperature to come apart?",
    "stimulus": "nucleic-acids-intro-s1",
    "options": [
-    "Sample 1, because it has more G–C pairs",
-    "Sample 4, because it has more A–T pairs",
+    "The first piece, because it has more G–C pairs",
+    "The second piece, because it has more A–T pairs",
     "Both the same, because each has two strands",
     "Neither, because covalent bonds join the strands"
    ],
    "correct": 0,
    "why": {
-    "correct": "G–C pairs hold a little more tightly than A–T pairs. Close stacking of the bases adds to this.",
+    "correct": "G and C make up 36 + 20 = 56% of strand 1, and so 56% of the whole first piece. G–C pairs hold a little more tightly. Close stacking of the bases adds to this.",
     "options": [
      "Right: a G–C pair has three hydrogen bonds and an A–T pair has two.",
      "A–T pairs have fewer hydrogen bonds, so they come apart more easily.",
@@ -277,17 +247,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the bases in sample 4 are purines?",
+   "q": "Now count both strands of the first piece together. What percent of all the bases are A?",
    "stimulus": "nucleic-acids-intro-s1",
    "why": {
-    "correct": "The purines are A and G: 30 + 20 = 50%. In paired DNA this is true every time, because each pair has one purine and one pyrimidine."
+    "correct": "Strand 1 is 30% A and strand 2 is 14% A. The strands are equally long, so the share in both is (30 + 14) ÷ 2 = 22%. T is 22% as well, as it must be in paired DNA."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "mean",
      "args": [
-      30,
-      20
+      [
+       30,
+       14
+      ]
      ]
     },
     "prob": false,
@@ -295,12 +267,12 @@
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 60,
-      "why": "That adds A and T. T is a pyrimidine."
+      "value": 44,
+      "why": "That adds the two shares. Each is a share of half of the bases, so take their mean."
      },
      {
-      "value": 40,
-      "why": "That adds G and C. C is a pyrimidine."
+      "value": 30,
+      "why": "That is strand 1 alone."
      }
     ]
    }

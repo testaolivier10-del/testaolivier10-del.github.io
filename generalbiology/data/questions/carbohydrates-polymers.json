@@ -70,31 +70,31 @@
   },
   "carbohydrates-polymers-s3": {
    "kind": "quantitative",
-   "title": "Free ends and speed",
-   "text": "Muscle cells release glucose from a storage chain one unit at a time, and only from the free ends. In this model, every free end gives up 2 glucose per second at the start.",
+   "title": "Branches on branches",
+   "text": "In a simple model of glycogen, one chain sits in the center. Each chain carries two more chains, and each of those carries two more. The outermost layer holds the free ends, and muscle cells take glucose from free ends only.",
    "invented": true,
    "table": {
-    "caption": "Three storage molecules of the same size (invented data for practice)",
+    "caption": "Chains in each layer of the model (invented data for practice)",
     "cols": [
-     "Storage molecule",
-     "Glucose units",
-     "Free ends"
+     "Layer",
+     "Chains in this layer"
     ],
     "rows": [
      [
-      "K",
-      "6,000",
+      "1",
       "1"
      ],
      [
-      "L",
-      "6,000",
-      "75"
+      "2",
+      "2"
      ],
      [
-      "M",
-      "6,000",
-      "300"
+      "3",
+      "4"
+     ],
+     [
+      "4",
+      "8"
      ]
     ]
    }
@@ -166,29 +166,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many water molecules are released when 25 glucose molecules join into one straight chain?",
+   "q": "One straight chain of glucose has a mass of 5,850 daltons. A unit inside a chain counts for 162 daltons (180 − 18), and the two ends of the chain together keep one extra water, 18 daltons. How many glucose units does the chain have?",
    "stimulus": "carbohydrates-polymers-s1",
    "why": {
-    "correct": "Each new bond releases one water, and 25 links in a line need 24 bonds."
+    "correct": "Take off the extra water, then divide: (5,850 − 18) ÷ 162 = 5,832 ÷ 162 = 36 units."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "div",
      "args": [
-      25,
-      1
+      {
+       "fn": "sub",
+       "args": [
+        5850,
+        18
+       ]
+      },
+      162
      ]
     },
     "prob": false,
     "tol": 0,
     "mistakes": [
      {
-      "value": 25,
-      "why": "The first glucose has nothing to join to. A line of 25 has 24 joints."
+      "value": 32.5,
+      "why": "That divides by 180, the mass of a free glucose. Each unit in the chain has lost a water, so use 162."
      },
      {
-      "value": 50,
-      "why": "One water is released per bond, not per glucose end."
+      "value": 35,
+      "why": "That is the number of bonds. A straight chain has one more unit than it has bonds."
      }
     ]
    }
@@ -201,48 +207,36 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the mass of that chain of 25 glucose molecules, in daltons?",
+   "q": "How much lighter is that chain than the same number of separate glucose molecules, in daltons?",
    "stimulus": "carbohydrates-polymers-s1",
    "why": {
-    "correct": "25 × 180 = 4500 for the sugars. Take away 24 waters: 24 × 18 = 432. The chain is 4068 daltons."
+    "correct": "A chain of 36 has 35 bonds, and a water left for each: 35 × 18 = 630 daltons. Check: 36 × 180 = 6,480, and 6,480 − 5,850 = 630."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        25,
-        180
-       ]
-      },
-      {
-       "fn": "mul",
-       "args": [
-        24,
-        18
-       ]
-      }
+      35,
+      18
      ]
     },
     "prob": false,
     "unit": "daltons",
-    "units": [
-     "dalton",
-     "Da"
-    ],
     "askUnit": false,
     "tol": 1,
     "mistakes": [
      {
-      "value": 4500,
-      "why": "That forgets the water that leaves each time two sugars join."
+      "value": 648,
+      "why": "That takes away 36 waters. A line of 36 has 35 bonds."
      },
      {
-      "value": 4050,
-      "why": "That takes away 25 waters. A line of 25 has 24 bonds."
+      "value": 18,
+      "why": "That is one water. One left for each bond in the chain."
      }
+    ],
+    "units": [
+     "dalton",
+     "Da"
     ]
    }
   },
@@ -426,31 +420,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many glucose molecules per second does molecule M release at the start?",
+   "q": "How many chains are in layer 8 of this model?",
    "stimulus": "carbohydrates-polymers-s3",
    "why": {
-    "correct": "300 ends × 2 per second = 600 glucose per second."
+    "correct": "The number doubles with each layer, and there are 7 doublings from layer 1 to layer 8: 2<sup>7</sup> = 128 chains."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pow",
      "args": [
-      300,
-      2
+      2,
+      7
      ]
     },
     "prob": false,
-    "unit": "glucose/s",
+    "unit": "chains",
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 300,
-      "why": "That is the number of ends. Each one gives up 2 per second."
+      "value": 16,
+      "why": "That multiplies 8 by 2. The number doubles at every step."
      },
      {
-      "value": 2,
-      "why": "That is the rate at one end."
+      "value": 256,
+      "why": "That is 8 doublings. Layer 1 has 1 chain, so layer 8 comes after 7."
      }
     ]
    }
@@ -463,32 +457,42 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "How long would molecule K need to release 100 glucose, in seconds?",
+   "q": "A molecule has 8 layers, so its free ends are the 128 chains of layer 8. Each free end gives up 3 glucose per second. How many seconds does the molecule need to give up 1,152 glucose?",
    "stimulus": "carbohydrates-polymers-s3",
    "why": {
-    "correct": "One end releases 2 per second, so $\\frac{100}{2} = 50$ s. Molecule M needs about 0.17 s."
+    "correct": "128 ends × 3 per second = 384 glucose per second. $\\frac{1152}{384} = 3$ s. A straight chain with one free end would need 384 s."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      100,
+      1152,
       {
        "fn": "mul",
        "args": [
-        1,
-        2
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          7
+         ]
+        },
+        3
        ]
       }
      ]
     },
     "prob": false,
     "unit": "s",
-    "tol": 0.5,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 200,
-      "why": "Divide the amount by the rate. Do not multiply."
+      "value": 384,
+      "why": "That is a straight chain with one free end, or the number released in one second. Here 128 ends work at once."
+     },
+     {
+      "value": 9,
+      "why": "That leaves out the 3 glucose per second at each end."
      }
     ]
    }
@@ -501,21 +505,21 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "Glycogen looks most like molecule M. Why does that suit a running animal?",
+   "q": "Why does this build suit a running animal?",
    "stimulus": "carbohydrates-polymers-s3",
    "options": [
-    "Many branches make the molecule lighter, so it is easier to carry",
+    "Many branches make each glucose unit lighter to carry",
     "Many branches give many free ends, so glucose comes out fast",
-    "Many branches hold more glucose in each molecule of storage",
+    "Many branches keep the glucose in store until the animal rests",
     "Many branches make the bonds between glucose units weaker"
    ],
    "correct": 1,
    "why": {
-    "correct": "Structure fits function: branching turns one slow exit into hundreds.",
+    "correct": "Structure fits function: branching turns one slow exit into more than a hundred.",
     "options": [
-     "The three molecules have the same number of glucose units, so their masses are about the same.",
+     "A glucose unit weighs the same wherever it sits.",
      "Right: the speed depends on the number of ends.",
-     "All three hold 6,000 units.",
+     "It is the reverse. The branches help it out while the animal runs.",
      "They are the same kind of covalent bond. There are just more places to start."
     ]
    }
@@ -639,9 +643,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Two molecules of C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> join by one dehydration reaction. How many hydrogen atoms does the product have?",
+   "q": "Three molecules of C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> join into one straight chain. How many oxygen atoms does the product have?",
    "why": {
-    "correct": "2 × 12 = 24, and one H<sub>2</sub>O leaves with two of them: 22. The product is C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>."
+    "correct": "3 × 6 = 18 oxygen atoms. Two bonds form, so two H<sub>2</sub>O leave with one oxygen each: 18 − 2 = 16. The product is C<sub>18</sub>H<sub>32</sub>O<sub>16</sub>."
    },
    "numeric": {
     "from": {
@@ -650,8 +654,8 @@
       {
        "fn": "mul",
        "args": [
-        2,
-        12
+        3,
+        6
        ]
       },
       2
@@ -661,12 +665,12 @@
     "tol": 0,
     "mistakes": [
      {
-      "value": 24,
-      "why": "One water molecule leaves, and it takes two hydrogens with it."
+      "value": 18,
+      "why": "Each new bond releases a water, and each water takes an oxygen with it."
      },
      {
-      "value": 23,
-      "why": "Water carries away two hydrogens, one from each part of H–O–H."
+      "value": 15,
+      "why": "Three sugars in a line have two bonds between them, so two waters leave."
      }
     ]
    }

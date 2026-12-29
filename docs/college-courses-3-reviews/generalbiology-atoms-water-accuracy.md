@@ -14,6 +14,11 @@ Nothing here was checked against a source tonight.
 - covalent-bonds-polarity hook: "oil warms much more slowly" in a microwave depends on the amount. Now: oil takes in far less of the energy.
 - solutions-concentration opening and one line of acids-bases-buffers were too close to our General Chemistry and AP® Chemistry notes. Rewritten.
 - Glossary, radioactive isotope: "atomic nucleus", the term the chapter uses.
+- acids-bases-buffers 6 to 9: two beakers, one buffered, was the same design as an AP® Biology set, with close numbers. New set: lemon juice added to water and to saliva.
+
+## Overlap
+Compared by 8-word runs with every course and set by set with AP® Biology, Biochemistry, Human Physiology (body molecules) and Cell Biology (cell chemistry). Left as they are, since only
+the skill is shared: heat carried off by sweat, vitamins between water and oil. Not compared set by set: AP® and General Chemistry, A&P.
 
 ## Generality
 Polar cutoffs are given in the question. Octet for hydrogen, van der Waals or London, third shell of 8 "for the light elements", 6.02 × 10²³: fine as written.
@@ -21,8 +26,8 @@ Polar cutoffs are given in the question. Octet for hydrogen, van der Waals or Lo
 
 ## Needs a source
 1. Blood limits of 7.0 and 7.8 in the hook of 2.6, and the normal range 7.35 to 7.45.
-2. Iodine 0.15 mg a day. 3. Half-lives (6 hours, 8 days, 5,730 years). 4. Heat of vaporization of ethanol, 0.92 kJ/g. 5. pH of a raptor's blood and stomach.
+2. Iodine 0.15 mg a day. 3. Half-lives (6 hours, 8 days, 5,730 years). 4. Heat of vaporization of ethanol, 0.92 kJ/g. 5. Chewing raises the bicarbonate and pH of saliva. 6. pH of a raptor's blood and stomach.
 
 ## Lookalike search still to do
-1. The long, hot climb (written problem). 2. Two beakers, drops of acid, one buffered. 3. Three tubes from a 2.0 M stock. 4. Technetium activity 800, 400, 200.
+1. The long, hot climb (written problem). 2. Lemon juice and saliva. 3. Three tubes from a 2.0 M stock. 4. Technetium activity 800, 400, 200.
 5. Mussel shells at pH 8.1 and 7.8.

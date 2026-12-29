@@ -7,12 +7,13 @@ were recomputed (mean 20, SD 1.7 and 6.9). Nothing here was checked against a so
 - characteristics-of-life 19, notes, glossary: "every cell carries DNA" is not true of mature red blood cells. Now "every organism", with one line on the exception.
 - hypotheses-experiments notes: some classes call the whole "if, then" sentence the hypothesis. Said in one line, so the reader is not marked wrong elsewhere.
 - levels-of-organization glossary, "community": same wording as our AP® Environmental Science entry. Rewritten.
+- graphs-error-bars 8: slope, value between points, extrapolation was the same trio as an AP® Biology set. Item 8 now compares the early and the late rate (7.5 times).
 
 ## Generality
 Viruses (both views), 2 or 1.96 standard errors, `n − 1`, five or eight features of life: each is either accepted or named in the question. Nothing else found.
 
 ## Overlap
-Compared by 8-word runs with every course, and by setting. Only standard definitions and grader phrases match. Within this course, the Masada date seed opens three
+Compared by 8-word runs with every course, by setting, and set by set with AP® Biology and part of Biostatistics (not with AP® Statistics set by set). Within this course, the Masada date seed opens three
 lessons: 1.1, gymnosperms-seeds and seeds-fruits-asexual. The two later ones should get another hook (left to the reviewers of those chapters).
 
 ## Needs a source
