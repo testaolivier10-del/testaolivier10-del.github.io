@@ -1,0 +1,57 @@
+<p>Two mouse strains, one dose of purified LPS. In one strain nearly all the mice die. In the other nothing happens. For decades nobody knew why. In 1998 the group of Bruce Beutler traced the difference to a single amino acid in one receptor, TLR4. Two years earlier, Jules Hoffmann’s group had shown that a related gene in flies, <i>Toll</i>, protects them from mold. Both discoveries were honored with a Nobel Prize in 2011.</p>
+
+<h2>Ten receptors, two places</h2>
+<p>People have ten <b>Toll-like receptors</b> (TLRs). Each is a protein that crosses a membrane once. The part that meets the microbe is curved like a horseshoe. The part inside the cell passes the signal on. TLRs work in pairs: a trigger brings two together.</p>
+<table class="compare">
+<thead><tr><th>Receptor</th><th>Place</th><th>Detects</th><th>Typical source</th></tr></thead>
+<tbody>
+<tr><th>TLR2 with TLR1 or TLR6</th><td>Surface</td><td>Lipoproteins</td><td>Many bacteria; some fungal molecules too</td></tr>
+<tr><th>TLR4 (with MD-2)</th><td>Surface, then vesicle</td><td>LPS</td><td>Gram-negative bacteria</td></tr>
+<tr><th>TLR5</th><td>Surface</td><td>Flagellin</td><td>Swimming bacteria</td></tr>
+<tr><th>TLR3</th><td>Vesicle</td><td>Double-stranded RNA</td><td>Viruses</td></tr>
+<tr><th>TLR7, TLR8</th><td>Vesicle</td><td>Single-stranded RNA</td><td>RNA viruses, some bacteria</td></tr>
+<tr><th>TLR9</th><td>Vesicle</td><td>DNA with unmethylated CpG</td><td>Bacteria, DNA viruses</td></tr>
+</tbody>
+</table>
+<p>The role of TLR10 is less clear. Mice have a slightly different set, which matters when results are carried from mice to people.</p>
+<p>The rule behind the table: molecules on the <i>outside</i> of a microbe are met at the surface. Molecules from its <i>inside</i> are met in vesicles, after the microbe has been swallowed and broken open. Our own RNA and DNA seldom reach these vesicles, and this lowers the risk of a false alarm.</p>
+
+<h2>From receptor to gene</h2>
+<p>A TLR has no enzyme of its own. It calls in an adaptor, a protein that connects it to the next step.</p>
+<ul>
+<li><b>MyD88</b> serves all of them except TLR3. It gathers kinases, which end by marking the inhibitor of <b>NF-κB</b> for destruction. NF-κB is a transcription factor that was waiting in the cytoplasm. Now it enters the nucleus and switches on hundreds of genes. Many code for <b>cytokines</b>, signal proteins that call and direct other cells.</li>
+<li><b>TRIF</b> serves TLR3, and TLR4 once it has moved from the surface into a vesicle. It leads to <b>IRF3</b>, which switches on <b>type I interferon</b>, the cytokines that warn about viruses. TRIF also starts a later wave of NF-κB.</li>
+</ul>
+<figure id="fig-tlr" data-fig="tlr-map-pathways"><figcaption>Two places, two adaptors, two main outcomes. dsRNA and ssRNA mean double-stranded and single-stranded RNA.</figcaption></figure>
+<p>One more connection is useful. In some cells, TLR7 and TLR9 also lead to type I interferon, by way of MyD88 and a relative of IRF3 called IRF7. So "MyD88 means NF-κB" is a first rule with exceptions.</p>
+<div class="worked">
+<p><b>Worked problem: find the missing part.</b> Cells from a patient respond normally to double-stranded RNA. They do not respond to flagellin, to lipoproteins or to CpG DNA. Where is the fault?</p>
+<p><b>1. List the receptors:</b> flagellin TLR5, lipoproteins TLR2, CpG DNA TLR9. Three different genes are unlikely to fail at once.</p>
+<p><b>2. Look for what they share:</b> all three use MyD88.</p>
+<p><b>3. Check against what works:</b> double-stranded RNA uses TLR3 and TRIF, which need no MyD88. NF-κB works too, since the TRIF route uses it.</p>
+<p><b>4. Conclude:</b> the fault is MyD88 or a kinase right after it. In real patients both MyD88 and the kinase IRAK4 can be affected, and they look alike.</p>
+</div>
+
+<h2>What the signal does</h2>
+<ul>
+<li>Macrophages release cytokines that open vessels, call neutrophils and raise body temperature.</li>
+<li>Lining cells make more antimicrobial peptides.</li>
+<li>Dendritic cells mature and leave for the lymph node. There they show T cells what they found, together with the news that it came with danger. This is how innate sensing starts adaptive immunity.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: dose and response.</b> Macrophages release 40 pg/mL of a cytokine with no LPS, 440 with 1 ng/mL and 840 with 10 ng/mL. How much does a tenfold higher dose add?</p>
+<p><b>1. Subtract the background:</b> 440 − 40 = 400 and 840 − 40 = 800.</p>
+<p><b>2. Compare:</b> 800/400 = 2 times.</p>
+<p><b>3. Read it:</b> ten times more LPS only doubled the output. The cells react strongly to a trace and level off soon. A sensor for danger should do that.</p>
+</div>
+
+<h2>Too much of a good thing</h2>
+<p>LPS is hardly toxic by itself. Large amounts in the blood trigger TLR4 on cells all over the body, and the flood of cytokines can cause shock. The mutant mice that ignore LPS survive it, but a few living gram-negative bacteria kill them. Detection must be fast, and it must be limited.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Placing TLR9 on the surface.</b> Receptors for RNA and DNA sit in vesicles.</li>
+<li><b>Giving TLR3 the adaptor MyD88.</b> It is the one that does not use it.</li>
+<li><b>Saying that NF-κB is made in response to LPS.</b> It is already there and gets released.</li>
+<li><b>Thinking that a TLR kills microbes.</b> It detects them. Other tools do the killing.</li>
+</ul>

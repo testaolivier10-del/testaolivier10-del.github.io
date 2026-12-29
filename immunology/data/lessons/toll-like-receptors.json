@@ -1,0 +1,71 @@
+{
+ "topic": "toll-like-receptors",
+ "hook": "In 1996 researchers looked at flies without a gene called Toll and saw them covered in a fur of mold. A gene known for shaping the embryo was also guarding the adult.",
+ "prereq": [
+  {
+   "q": "What does lipopolysaccharide point to?",
+   "options": [
+    "Gram-negative bacteria",
+    "Fungi",
+    "Damaged human cells"
+   ],
+   "correct": 0,
+   "why": "LPS is part of their outer membrane.",
+   "review": "pattern-recognition-receptors"
+  },
+  {
+   "q": "Why do some sensors sit in vesicles?",
+   "options": [
+    "Swallowed microbes are opened there",
+    "Vesicles store histamine",
+    "Vesicles hold the cell’s DNA"
+   ],
+   "correct": 0,
+   "why": "RNA and DNA inside a microbe can be seen only after it is broken open.",
+   "review": "pattern-recognition-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "tlr-map-pathways",
+  "caption": "Surface receptors see the outside of a microbe. Vesicle receptors see what was inside it."
+ },
+ "chain": [
+  {
+   "cause": "A microbial molecule brings two receptors together",
+   "effect": "their inner ends can hold an adaptor protein"
+  },
+  {
+   "cause": "MyD88 passes the signal to kinases",
+   "effect": "the inhibitor of NF-κB is broken down"
+  },
+  {
+   "cause": "NF-κB moves into the nucleus",
+   "effect": "genes for alarm cytokines and defense proteins switch on"
+  },
+  {
+   "cause": "In vesicles TRIF passes the signal to IRF3",
+   "effect": "type I interferon is made and warns about viruses"
+  }
+ ],
+ "ideas": [
+  "Surface: TLR1, 2, 4, 5, 6, for lipids and proteins. Vesicle: TLR3, 7, 8, 9, for RNA and DNA.",
+  "All but TLR3 use MyD88. TLR3 uses TRIF. TLR4 uses both.",
+  "MyD88 to NF-κB: alarm cytokines. TRIF to IRF3: type I interferon.",
+  "LPS harms through the reaction of the host."
+ ],
+ "misconception": {
+  "wrong": "LPS kills because it is a poison to cells.",
+  "right": "LPS is dangerous because TLR4 detects it and the body reacts, sometimes too strongly. Mice without working TLR4 survive doses that kill others."
+ },
+ "check": [
+  "imm-toll-like-receptors-1",
+  "imm-toll-like-receptors-2",
+  "imm-toll-like-receptors-4",
+  "imm-toll-like-receptors-5",
+  "imm-toll-like-receptors-7",
+  "imm-toll-like-receptors-8",
+  "imm-toll-like-receptors-10",
+  "imm-toll-like-receptors-11"
+ ],
+ "summary": "Toll-like receptors detect microbial lipids and proteins at the surface and microbial RNA and DNA in vesicles. Most signal through MyD88 to NF-κB, which switches on alarm cytokines. TLR3 and internal TLR4 signal through TRIF to IRF3, which switches on type I interferon. Losing one part removes some responses and leaves others."
+}
