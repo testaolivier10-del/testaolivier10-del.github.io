@@ -2,31 +2,31 @@
  "stimuli": {
   "barriers-antimicrobial-peptides-s1": {
    "kind": "quantitative",
-   "title": "Donor microbes and a stubborn infection",
-   "text": "<i>Clostridioides difficile</i> can overgrow the gut after antibiotics. In a trial in the Netherlands, patients with repeated infection were assigned at random to three treatments.",
-   "source": "van Nood and colleagues, New England Journal of Medicine, 2013",
+   "title": "Chicks with an empty gut",
+   "text": "Invented data. Chicks from an incubator hatch with hardly any gut microbes. On their first day they are fed one of three things. On day 2 each chick swallows a small dose of a <i>Salmonella</i> strain that does not make chicks ill. On day 9 its gut is tested.",
+   "invented": true,
    "table": {
-    "caption": "Result after one round of treatment",
+    "caption": "<i>Salmonella</i> in the gut on day 9 (invented data for practice)",
     "cols": [
-     "Treatment",
-     "Patients",
-     "Cured without relapse"
+     "Fed on day 1",
+     "Chicks",
+     "Chicks that carry <i>Salmonella</i>"
     ],
     "rows": [
      [
-      "Short antibiotic course, bowel wash, then donor stool",
-      "16",
-      "13"
-     ],
-     [
-      "Antibiotic for 14 days",
-      "13",
-      "4"
-     ],
-     [
-      "Antibiotic for 14 days and bowel wash",
-      "13",
+      "Living gut microbes from a healthy hen",
+      "25",
       "3"
+     ],
+     [
+      "Salt water",
+      "25",
+      "19"
+     ],
+     [
+      "The same microbes, killed by heat",
+      "25",
+      "18"
      ]
     ]
    }
@@ -160,27 +160,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the patients given donor stool were cured after one round?",
+   "q": "What percent of the chicks fed living microbes carry <i>Salmonella</i> on day 9?",
    "stimulus": "barriers-antimicrobial-peptides-s1",
    "why": {
-    "correct": "13/16 = 81%."
+    "correct": "3/25 = 0.12, or 12%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      13,
-      16
+      3,
+      25
      ]
     },
     "prob": false,
     "unit": "%",
     "askUnit": false,
-    "tol": 0.6,
+    "tol": 0.4,
     "mistakes": [
      {
-      "value": 13,
-      "why": "That is the number of patients. Divide by 16."
+      "value": 3,
+      "why": "That is the number of chicks. Divide by 25."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        25
+       ]
+      },
+      "why": "That is the share that stayed free of it."
      }
     ]
    }
@@ -193,10 +203,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By how many percentage points did donor stool beat the antibiotic alone?",
+   "q": "By how many percentage points did living microbes lower the share of carriers, compared with salt water?",
    "stimulus": "barriers-antimicrobial-peptides-s1",
    "why": {
-    "correct": "81.3% − 30.8% = 50.5 percentage points."
+    "correct": "Salt water: 19/25 = 76%. Living microbes: 12%. The difference is 76 − 12 = 64 percentage points."
    },
    "numeric": {
     "from": {
@@ -205,15 +215,15 @@
       {
        "fn": "pct",
        "args": [
-        13,
-        16
+        19,
+        25
        ]
       },
       {
        "fn": "pct",
        "args": [
-        4,
-        13
+        3,
+        25
        ]
       }
      ]
@@ -221,17 +231,11 @@
     "prob": false,
     "unit": "%",
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.6,
     "mistakes": [
      {
-      "from": {
-       "fn": "sub",
-       "args": [
-        13,
-        4
-       ]
-      },
-      "why": "The groups have different sizes. Compare percents."
+      "value": 16,
+      "why": "That is the difference in chicks. Turn each count into a percent of 25 first."
      }
     ]
    }
@@ -247,19 +251,19 @@
    "q": "Why does the third group matter?",
    "stimulus": "barriers-antimicrobial-peptides-s1",
    "options": [
-    "It shows that the antibiotic is harmful",
-    "It shows how many patients recover with no treatment",
-    "It makes the trial large enough",
-    "It shows that washing the bowel is not the cure"
+    "It shows that heat makes microbes harmful",
+    "It shows how many chicks become carriers with no treatment",
+    "It makes the other two groups larger",
+    "It shows that the microbes must be alive"
    ],
    "correct": 3,
    "why": {
-    "correct": "What is left as the active part is the living community of microbes.",
+    "correct": "The dead microbes bring the same molecules but cannot grow, eat or take up space.",
     "options": [
-     "Its result is close to that of the antibiotic alone.",
-     "All three groups were treated.",
+     "Its result is close to that of salt water, so there is no added harm.",
+     "The salt water group shows that.",
      "Adding a group does not enlarge the others.",
-     "Right: the wash without donor stool cured 3 of 13."
+     "Right: the same microbes, killed, left 18 of 25 as carriers."
     ]
    }
   },
@@ -276,17 +280,17 @@
    "options": [
     "The gut is free of bacteria until an infection starts",
     "A normal microbiota keeps some pathogens out",
-    "Antibiotics strengthen the microbiota",
-    "Donor cells become part of the patient’s immune system"
+    "<i>Salmonella</i> helps the normal microbes to settle",
+    "Microbes from the hen turn into immune cells of the chick"
    ],
    "correct": 1,
    "why": {
     "correct": "The microbes already in the gut take up the food and the places a newcomer needs.",
     "options": [
-     "A healthy gut holds trillions of bacteria.",
-     "Right: resident microbes use up food and space and make substances that hold others back.",
-     "They often damage it, which is how the infection got its chance.",
-     "The active material is microbes, not immune cells."
+     "A healthy gut holds huge numbers of bacteria.",
+     "Right: where living residents had settled, far fewer chicks became carriers.",
+     "The microbes came first, and <i>Salmonella</i> fared worse where they were.",
+     "They stay microbes. They protect by living there."
     ]
    }
   },
