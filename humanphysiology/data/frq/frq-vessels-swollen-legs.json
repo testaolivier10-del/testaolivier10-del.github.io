@@ -1,0 +1,186 @@
+{
+ "id": "frq-vessels-swollen-legs",
+ "type": "problem",
+ "points": 8,
+ "title": "Two people with swollen legs",
+ "units": [
+  "blood-vessels"
+ ],
+ "topics": [
+  "capillary-exchange-starling",
+  "lymph-edema",
+  "venous-return"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Forces across the capillary wall at the calf",
+  "invented": true,
+  "text": "Two invented patients have swollen calves. The pressures are averages over the capillary, measured lying down. The wall holds back protein fully (reflection coefficient 1) in all three people.",
+  "table": {
+   "caption": "Average pressures in mmHg (invented data for practice)",
+   "cols": [
+    "Pressure",
+    "Healthy person",
+    "Patient 1",
+    "Patient 2"
+   ],
+   "rows": [
+    [
+     "Blood pressure in the capillary",
+     "17",
+     "28",
+     "16"
+    ],
+    [
+     "Pressure of the tissue fluid",
+     "−3",
+     "2",
+     "1"
+    ],
+    [
+     "Protein pull of plasma",
+     "27",
+     "26",
+     "14"
+    ],
+    [
+     "Protein pull of the tissue fluid",
+     "8",
+     "4",
+     "3"
+    ],
+    [
+     "Right atrial pressure",
+     "2",
+     "14",
+     "1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Calculate the net filtration pressure in all three people.",
+   "rubric": [
+    {
+     "point": "Healthy: (17 + 3) − (27 − 8) = 1 mmHg.",
+     "accept": [
+      "1"
+     ]
+    },
+    {
+     "point": "Patient 1: (28 − 2) − (26 − 4) = 4 mmHg.",
+     "accept": [
+      "4"
+     ]
+    },
+    {
+     "point": "Patient 2: (16 − 1) − (14 − 3) = 4 mmHg.",
+     "accept": [
+      "4"
+     ]
+    }
+   ],
+   "sample": "Healthy: (17 − (−3)) − (27 − 8) = 20 − 19 = 1 mmHg. Patient 1: (28 − 2) − (26 − 4) = 26 − 22 = 4 mmHg. Patient 2: (16 − 1) − (14 − 3) = 15 − 11 = 4 mmHg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "starling",
+      "args": [
+       1,
+       28,
+       2,
+       1,
+       26,
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "starling",
+        "args": [
+         1,
+         28,
+         -2,
+         1,
+         26,
+         4
+        ]
+       },
+       "why": "The tissue pressure of patient 1 is +2, so it pushes back. Subtract it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Both patients have the same net filtration pressure. Name the force that started the swelling in each, and suggest one possible cause for each.",
+   "rubric": [
+    {
+     "point": "Patient 1: high capillary pressure, passed back from a high right atrial pressure, as when the heart pumps weakly.",
+     "accept": [
+      "high venous pressure",
+      "heart failure"
+     ]
+    },
+    {
+     "point": "Patient 2: a weak protein pull of plasma, as in liver disease or when the kidneys lose protein.",
+     "accept": [
+      "low plasma protein",
+      "low albumin"
+     ]
+    }
+   ],
+   "sample": "Patient 1 has a capillary pressure of 28 mmHg. Right atrial pressure is 14, so blood backs up in the veins, for example because the heart is weak. Patient 2 has a normal capillary pressure, but the plasma pulls with only 14 mmHg. The liver may make too little albumin, or the kidneys may lose it."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In both patients the pressure of the tissue fluid is higher and its protein pull lower than in the healthy person. Explain how each of these came about and how it affects the swelling.",
+   "rubric": [
+    {
+     "point": "Extra fluid fills the tissue and raises its pressure, which pushes back against more loss.",
+     "accept": [
+      "higher tissue pressure opposes filtration"
+     ]
+    },
+    {
+     "point": "The protein-poor fluid dilutes and washes out tissue protein, so less water is pulled out of the capillary.",
+     "accept": [
+      "dilution of tissue protein opposes filtration"
+     ]
+    }
+   ],
+   "sample": "The fluid that leaves fills the tissue, so its pressure rises. That pushes against the capillary wall and slows further loss. The fluid contains little protein, so it dilutes the protein in the tissue, and faster lymph flow carries some of it away. The pull outward gets weaker. Both are safety factors that limit the swelling."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The net filtration pressure is still above normal, and yet the calves of patient 1 have stopped getting bigger. What must be true of the lymph flow? Explain.",
+   "rubric": [
+    {
+     "point": "Lymph flow has risen until it equals the net loss from the capillaries, so the tissue is in a steady state.",
+     "accept": [
+      "inflow equals outflow",
+      "lymph carries away as much as leaves the capillaries"
+     ]
+    }
+   ],
+   "sample": "If the volume no longer changes, as much fluid leaves as enters. The capillaries lose fluid faster than normal, so lymph flow must be above normal by the same amount. The calf is swollen, but in a steady state."
+  }
+ ]
+}
