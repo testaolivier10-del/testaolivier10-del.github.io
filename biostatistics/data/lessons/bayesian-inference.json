@@ -1,0 +1,72 @@
+{
+ "topic": "bayesian-inference",
+ "hook": "A friend with a good ear says that the next bus is late. A stranger says the same. You believe your friend a little more, because you knew something before. Bayesian statistics puts this \"before\" into the calculation, in the open, where others can argue with it.",
+ "prereq": [
+  {
+   "q": "A prior probability is 0.2. What does Bayes' theorem turn it into, after evidence?",
+   "options": [
+    "A posterior probability",
+    "A p-value",
+    "A confidence level"
+   ],
+   "correct": 0,
+   "why": "Prior before the evidence, posterior after it.",
+   "review": "bayes-rule-events"
+  },
+  {
+   "q": "What does a 95% confidence level describe?",
+   "options": [
+    "How often the method covers the true value in many samples",
+    "The chance that this interval holds the true value",
+    "The share of the data inside the interval"
+   ],
+   "correct": 0,
+   "why": "It is a property of the method.",
+   "review": "confidence-interval-meaning"
+  }
+ ],
+ "figure": {
+  "figure": "bayesian-prior-data-posterior",
+  "caption": "The posterior lies between the prior and the data, and it is narrower than either."
+ },
+ "chain": [
+  {
+   "cause": "You state what you know before, as a prior distribution",
+   "effect": "others can see and question it"
+  },
+  {
+   "cause": "The data come in, and each value of the parameter gets a likelihood",
+   "effect": "values that predicted the data well gain"
+  },
+  {
+   "cause": "Prior × likelihood, scaled to a total of 1",
+   "effect": "you have the posterior distribution"
+  },
+  {
+   "cause": "More data arrive",
+   "effect": "the posterior gets narrower, and the prior matters less"
+  }
+ ],
+ "ideas": [
+  "Multiply prior × likelihood for each value, then divide by the sum: that is the posterior.",
+  "For a proportion: start with Beta(<i>a</i>, <i>b</i>), add the successes to <i>a</i> and the failures to <i>b</i>.",
+  "A 95% credible interval holds the parameter with a probability of 95%, given the prior and the data.",
+  "Posterior odds = prior odds × Bayes factor.",
+  "Show the result for more than one prior."
+ ],
+ "misconception": {
+  "wrong": "A 95% confidence interval and a 95% credible interval are two names for one thing.",
+  "right": "The numbers can be nearly equal, but the meaning differs. The first describes how often a method succeeds. The second describes the parameter, and it needs a prior."
+ },
+ "check": [
+  "bst-bayesian-inference-1",
+  "bst-bayesian-inference-2",
+  "bst-bayesian-inference-4",
+  "bst-bayesian-inference-7",
+  "bst-bayesian-inference-8",
+  "bst-bayesian-inference-10",
+  "bst-bayesian-inference-14",
+  "bst-bayesian-inference-15"
+ ],
+ "summary": "Bayesian statistics treats what we know about a parameter as a distribution. It starts with a prior, multiplies by the likelihood of the data, and ends with a posterior. From that you read a mean, a credible interval, or the probability of a claim. The result depends on the prior when data are few, so good reports explain it and try others."
+}

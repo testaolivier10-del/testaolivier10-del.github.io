@@ -1,0 +1,59 @@
+<p>A physiotherapist tries a stretching routine for stiff necks. From earlier routines, about half of the patients improve. Now 16 of 20 do. Is the true share 0.80? The therapist doubts it: "I have never seen a routine that good." A confidence interval has no place for this remark. <b>Bayesian statistics</b> does.</p>
+
+<h2>Two meanings of probability</h2>
+<p>All tests and intervals so far were <b>frequentist</b>. The parameter is a fixed, unknown number, and a probability says how often something would happen over many samples. So a p-value is a chance for data, never for a hypothesis.</p>
+<p>In Bayesian statistics, probability also describes how sure we are. A parameter can then have a distribution, and "the share is above 0.5 with a probability of 0.99" is a proper sentence.</p>
+<table class="compare">
+<thead><tr><th></th><th>Frequentist</th><th>Bayesian</th></tr></thead>
+<tbody>
+<tr><th>Probability is about</th><td>repeated samples</td><td>what we know</td></tr>
+<tr><th>Needs a prior</th><td>no</td><td>yes</td></tr>
+<tr><th>Interval</th><td>confidence interval: the method covers the truth in 95% of samples</td><td>credible interval: the parameter lies inside with a probability of 95%</td></tr>
+<tr><th>Evidence against a hypothesis</th><td>p-value</td><td>posterior probability, or Bayes factor</td></tr>
+</tbody>
+</table>
+
+<h2>Bayes' theorem for a parameter</h2>
+<p>You know the rule for events. For a parameter it reads:</p>
+<p>$$\text{posterior} = \frac{\text{prior} \times \text{likelihood}}{\text{sum over all values}}$$</p>
+<p>Multiply for each possible value, then divide by the sum, so that the total is 1. The <b>prior distribution</b> says how plausible each value was before. The likelihood says how well each value predicted the data. The <b>posterior distribution</b> is what you believe after.</p>
+<div class="worked">
+<p><b>Worked problem: three possible shares.</b> To keep it simple, allow three values for the share of patients who improve: 0.5, 0.7 and 0.9, with prior probabilities 0.5, 0.4 and 0.1. In a first group, 4 of 5 improve. Update.</p>
+<p><b>1. Likelihoods</b> (binomial, 4 of 5): $5 \times 0.5^4 \times 0.5 = 0.156$, $5 \times 0.7^4 \times 0.3 = 0.360$, $5 \times 0.9^4 \times 0.1 = 0.328$.</p>
+<p><b>2. Prior × likelihood:</b> 0.078, 0.144 and 0.033.</p>
+<p><b>3. Sum:</b> 0.255.</p>
+<p><b>4. Divide:</b> 0.31, 0.56 and 0.13. These are the posterior probabilities, and they add up to 1.</p>
+<p><b>5. Read it.</b> 0.7 is now the most plausible of the three. 0.9 predicted the data almost as well, but it started low.</p>
+</div>
+
+<h2>All shares at once: the beta distribution</h2>
+<p>A share can be any number from 0 to 1, so the prior should be a curve. The <b>beta distribution</b> is made for this. Think of Beta(<i>a</i>, <i>b</i>) as knowledge worth <i>a</i> successes and <i>b</i> failures. Beta(1, 1) is a <b>flat prior</b>: all shares are equally plausible. The update is just adding:</p>
+<p>$$\text{Beta}(a, b) \;\rightarrow\; \text{Beta}(a + \text{successes}, \; b + \text{failures}) \qquad \text{mean} = \frac{a}{a + b}$$</p>
+<div class="worked">
+<p><b>Worked problem: the stretching routine.</b> The therapist's prior is Beta(5, 5): about one half, but far from sure. 16 of 20 patients improve.</p>
+<p><b>1. Add.</b> $5 + 16 = 21$ and $5 + 4 = 9$. The posterior is Beta(21, 9).</p>
+<p><b>2. Mean.</b> $\frac{21}{30} = 0.70$. The data said 0.80 and the prior 0.50. The data count twice as much, since 20 patients weigh twice as much as a prior worth 10.</p>
+<p><b>3. Interval.</b> A program gives the middle 95% of Beta(21, 9): 0.53 to 0.85. This is the 95% <b>credible interval</b>.</p>
+<p><b>4. A probability for the claim.</b> The same program says that 0.988 of the curve lies above 0.5.</p>
+<p><b>5. Limits.</b> There was no control group. Necks also get better on their own, and no prior can repair that.</p>
+</div>
+<figure id="fig-three" data-fig="bayesian-prior-data-posterior"><figcaption>The stretching routine. "Data alone" is the posterior that starts from a flat prior. The shaded area holds 95% of the posterior.</figcaption></figure>
+
+<h2>When does the prior matter?</h2>
+<p>With few data, a lot. With many data, very little. After 1,600 of 2,000 patients, the prior Beta(5, 5) gives a mean of $\frac{1605}{2010} = 0.799$, and the flat prior gives 0.800.</p>
+<p>Critics say that a prior is a matter of opinion. The reply is that it stands in the open, and that you can test it. A <b>skeptical prior</b> sits near "no effect". If even a skeptic is convinced in the end, the evidence is strong. Good reports show the result for several priors.</p>
+<p>For a mean, prior and data are combined as a weighted mean, with weights of 1 divided by the squared standard deviation or standard error. The one that is more precise counts more.</p>
+
+<h2>The Bayes factor</h2>
+<p>To compare two hypotheses, work with odds:</p>
+<p>$$\text{posterior odds} = \text{prior odds} \times \text{Bayes factor}$$</p>
+<p>The <b>Bayes factor</b> says how many times more likely the data are under one hypothesis than under the other. You met the same rule as the likelihood ratio of a medical test. With prior odds of 1 to 10 and a Bayes factor of 5, the posterior odds are 0.5, a probability of $\frac{0.5}{1.5} = 0.33$. As a rough custom, a Bayes factor from 1 to 3 is weak evidence, and one above 10 is strong. A factor below 1 speaks for the other hypothesis.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a confidence interval as a credible one.</b> With a flat prior the numbers may agree. The sentences do not.</li>
+<li><b>Adding n to the second number.</b> Add the failures.</li>
+<li><b>Choosing the prior after seeing the data.</b> That uses the data twice.</li>
+<li><b>Giving a value a prior probability of 0.</b> No data can bring it back.</li>
+<li><b>Taking a Bayes factor for posterior odds.</b> You still need the prior odds.</li>
+</ul>
