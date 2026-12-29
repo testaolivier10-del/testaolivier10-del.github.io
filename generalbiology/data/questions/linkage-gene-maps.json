@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "linkage-gene-maps-s1": {
+   "kind": "quantitative",
+   "title": "Stripes and fins in a fish",
+   "text": "In a line of small fish, stripes (<i>S</i>) are dominant over spots (<i>s</i>), and long fins (<i>L</i>) over short (<i>l</i>). A true-breeding striped, long-finned fish was crossed with a spotted, short-finned one. Their <i>SsLl</i> offspring were testcrossed with <i>ssll</i> fish.",
+   "invented": true,
+   "table": {
+    "caption": "500 offspring (invented data for practice)",
+    "cols": [
+     "Offspring of the testcross",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Striped, long",
+      "218"
+     ],
+     [
+      "Spotted, short",
+      "212"
+     ],
+     [
+      "Striped, short",
+      "36"
+     ],
+     [
+      "Spotted, long",
+      "34"
+     ]
+    ]
+   }
+  },
+  "linkage-gene-maps-s2": {
+   "kind": "quantitative",
+   "title": "Three genes of a sunflower",
+   "text": "Three genes of a sunflower were tested in pairs, each time in a testcross with thousands of offspring.",
+   "invented": true,
+   "table": {
+    "caption": "Three testcrosses (invented data for practice)",
+    "cols": [
+     "Genes",
+     "Recombination frequency"
+    ],
+    "rows": [
+     [
+      "<i>b</i> and <i>k</i>",
+      "8%"
+     ],
+     [
+      "<i>k</i> and <i>t</i>",
+      "15%"
+     ],
+     [
+      "<i>b</i> and <i>t</i>",
+      "22%"
+     ]
+    ]
+   }
+  },
+  "linkage-gene-maps-s3": {
+   "kind": "quantitative",
+   "title": "Same genes, different partners",
+   "text": "In cucumbers, spines (<i>N</i>) are dominant over smooth skin (<i>n</i>), and resistance to a mold (<i>M</i>) is dominant over no resistance (<i>m</i>). The genes are 10 map units apart. Two plants are <i>NnMm</i>, but they got their alleles from different parents. Each is testcrossed with an <i>nnmm</i> plant.",
+   "invented": true,
+   "table": {
+    "caption": "Chromosomes of the two plants (invented data for practice)",
+    "cols": [
+     "Plant",
+     "One chromosome",
+     "Its homolog"
+    ],
+    "rows": [
+     [
+      "1",
+      "<i>N</i> and <i>M</i>",
+      "<i>n</i> and <i>m</i>"
+     ],
+     [
+      "2",
+      "<i>N</i> and <i>m</i>",
+      "<i>n</i> and <i>M</i>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-linkage-gene-maps-1",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that two genes are linked?",
+   "options": [
+    "Their alleles tend to be inherited together",
+    "Both genes affect the same trait",
+    "Both genes are on one of the sex chromosomes",
+    "One gene hides the effect of the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "“Linked” is about place on a chromosome. “Sex-linked” is about which chromosome.",
+    "options": [
+     "Right: they are close together on one chromosome, so a crossover rarely comes between them.",
+     "That can be true of genes on different chromosomes.",
+     "That is sex linkage. Linked genes can be on any chromosome.",
+     "That is epistasis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-2",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which offspring are recombinant?",
+   "stimulus": "linkage-gene-maps-s1",
+   "options": [
+    "Striped, long and spotted, short",
+    "Striped, long and striped, short",
+    "Striped, short and spotted, long",
+    "Spotted, short and spotted, long"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare with the first pair of fish. For linked genes the recombinants are the small classes.",
+    "options": [
+     "These look like the two original fish, so they are parental.",
+     "One of these is parental. Look at both traits at once.",
+     "Right: neither original parent had these combinations.",
+     "One of these is parental."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-3",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the recombination frequency, in percent?",
+   "stimulus": "linkage-gene-maps-s1",
+   "why": {
+    "correct": "$\\frac{36 + 34}{500} = 0.14$, or 14%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      70,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 86,
+      "why": "That is the parental share. Recombinants go on top."
+     },
+     {
+      "value": 7.2,
+      "why": "That is one of the two recombinant classes. Add both."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        70,
+        430
+       ]
+      },
+      "why": "You divided by the parental offspring. Divide by all 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-4",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many striped, short offspring would you expect if the genes assorted independently?",
+   "stimulus": "linkage-gene-maps-s1",
+   "why": {
+    "correct": "A testcross then gives 1:1:1:1, so $\\frac{500}{4} = 125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          16
+         ]
+        }
+       ]
+      },
+      "why": "That is 3 in 16, for two <i>SsLl</i> parents. One parent here is <i>ssll</i>."
+     },
+     {
+      "value": 36,
+      "why": "That is the number counted. It is far below 125, which points to linkage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-5",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened in the cells that led to the striped, short offspring?",
+   "stimulus": "linkage-gene-maps-s1",
+   "options": [
+    "The <i>S</i> and <i>L</i> chromosomes lined up separately in metaphase I",
+    "A crossover fell between the two genes in prophase I",
+    "The allele <i>L</i> changed into <i>l</i> in the egg",
+    "A crossover fell outside the stretch between the two genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Only a crossover between the two genes gives recombinants for them.",
+    "options": [
+     "The two genes are on one chromosome, so they cannot line up separately.",
+     "Right: it joined <i>S</i> with <i>l</i> on one chromatid and <i>s</i> with <i>L</i> on another.",
+     "Changes in DNA are far too rare to explain 36 of 500.",
+     "Then <i>S</i> and <i>L</i> would stay together."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-6",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order of the genes?",
+   "stimulus": "linkage-gene-maps-s2",
+   "options": [
+    "<i>k</i> – <i>b</i> – <i>t</i>",
+    "<i>b</i> – <i>t</i> – <i>k</i>",
+    "The data fit any order",
+    "<i>b</i> – <i>k</i> – <i>t</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the largest value first. Those two genes are on the outside.",
+    "options": [
+     "Then <i>k</i> and <i>t</i> would be the farthest apart.",
+     "Then <i>b</i> and <i>k</i> would be the farthest apart, but they are the closest.",
+     "The largest distance belongs to the two outer genes.",
+     "Right: <i>b</i> and <i>t</i> are farthest apart, so <i>k</i> lies between them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-7",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best estimate of the map distance from <i>b</i> to <i>t</i>, in map units?",
+   "stimulus": "linkage-gene-maps-s2",
+   "why": {
+    "correct": "Add the two short stretches: $8 + 15 = 23$ map units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "map units",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the direct count. It misses pairs of crossovers, so the sum of short stretches is better."
+     },
+     {
+      "value": 7,
+      "why": "You subtracted. That would put <i>b</i> between the other two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-8",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the direct value for <i>b</i> and <i>t</i>, 22%, smaller than 8% + 15%?",
+   "stimulus": "linkage-gene-maps-s2",
+   "options": [
+    "Double crossovers between them look parental",
+    "Genes that are far apart cross over less often",
+    "The gene <i>k</i> blocks some of the crossovers",
+    "A testcross counts each recombinant offspring twice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Maps are built from short distances because of this.",
+    "options": [
+     "Right: two crossovers bring the old allele pair back together, so they are not counted.",
+     "They cross over more often. Some of it just does not show.",
+     "A gene in the middle does not stop crossing over.",
+     "Then the value would be too large, not too small."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-9",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant has <i>K</i> and <i>T</i> on one chromosome and <i>k</i> and <i>t</i> on the other. It is testcrossed and gives 400 offspring. How many do you expect to be <i>Kt</i>/<i>kt</i>?",
+   "stimulus": "linkage-gene-maps-s2",
+   "why": {
+    "correct": "Recombinants are 15% of 400, which is 60. They split evenly into two kinds: 30 each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      400,
+      0.15,
+      "recombinant"
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is both recombinant kinds together. <i>Kt</i> is one of the two."
+     },
+     {
+      "value": 170,
+      "why": "That is one of the parental kinds."
+     },
+     {
+      "value": 100,
+      "why": "That holds for unlinked genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-10",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Out of 600 offspring of plant 1, how many do you expect to be smooth and not resistant?",
+   "stimulus": "linkage-gene-maps-s3",
+   "why": {
+    "correct": "<i>nm</i> is a parental kind of gamete. Parental kinds make up 90%, so each is 45%: $600 \\times 0.45 = 270$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      600,
+      0.1,
+      "parental"
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is right for plant 2, where <i>nm</i> needs a crossover."
+     },
+     {
+      "value": 540,
+      "why": "That is both parental kinds together."
+     },
+     {
+      "value": 150,
+      "why": "That holds for unlinked genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-11",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Out of 600 offspring of plant 2, how many do you expect to be smooth and not resistant?",
+   "stimulus": "linkage-gene-maps-s3",
+   "why": {
+    "correct": "In plant 2, <i>nm</i> arises by a crossover. Recombinants are 10%, 5% for each kind: $600 \\times 0.05 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      600,
+      0.1,
+      "recombinant"
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "That is right for plant 1. Look at which alleles share a chromosome in plant 2."
+     },
+     {
+      "value": 60,
+      "why": "That is both recombinant kinds together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-12",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A breeder wants smooth, resistant cucumbers. Which plant gives more of them in the testcross, and why?",
+   "stimulus": "linkage-gene-maps-s3",
+   "options": [
+    "Plant 1, since it has <i>N</i> and <i>M</i> together",
+    "Plant 2, since <i>n</i> and <i>M</i> share a chromosome",
+    "Both alike, since both are <i>NnMm</i>",
+    "Both alike, since the distance is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For linked genes you need to know which alleles share a chromosome.",
+    "options": [
+     "That gives many spiny, resistant plants. Smooth and resistant needs a crossover here.",
+     "Right: <i>nM</i> is a parental kind, 45% of its gametes.",
+     "The genotype is the same, but the alleles are arranged differently.",
+     "The distance sets how often crossovers come. The arrangement sets what they make."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-13",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A testcross gives 162 and 158 parental offspring and 41 and 39 recombinant offspring. Write the setup for the recombination frequency in percent. Then give the number.",
+   "why": {
+    "correct": "$\\frac{41 + 39}{400} \\times 100 = 20\\%$."
+   },
+   "setup": {
+    "answer": "(41 + 39) / (162 + 158 + 41 + 39) * 100",
+    "mistakes": [
+     {
+      "expr": "(41 + 39) / (162 + 158) * 100",
+      "why": "Divide by all of the offspring, recombinants included."
+     },
+     {
+      "expr": "(162 + 158) / (162 + 158 + 41 + 39) * 100",
+      "why": "That is the parental share. Recombinants go on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mapDistance",
+      "args": [
+       80,
+       400
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-14",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two genes lie at opposite ends of a long chromosome and give a recombination frequency of 50%. What does a testcross of these genes look like?",
+   "options": [
+    "Half of the offspring die",
+    "There are no parental offspring",
+    "It looks the same as for genes 5 map units apart",
+    "It looks the same as for genes on different chromosomes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fifty percent is the ceiling. Genes on one chromosome can still assort independently.",
+    "options": [
+     "The value has nothing to do with survival.",
+     "Half of the offspring are parental.",
+     "That would give 5% recombinants.",
+     "Right: 1:1:1:1 in both cases, so counts alone cannot tell them apart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-15",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Distance on this kind of map is measured in crossovers."
+   },
+   "specific": {
+    "frame": "The farther apart two genes are, the ___ often a crossover falls between them. A recombination frequency of 1% equals ___. The value never goes above ___.",
+    "slots": {
+     "a": {
+      "label": "How often",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A longer stretch has more room for a crossover."
+      }
+     },
+     "b": {
+      "label": "Unit",
+      "options": [
+       "1 map unit",
+       "100 map units"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One percent is one unit."
+      }
+     },
+     "c": {
+      "label": "Ceiling",
+      "options": [
+       "50%",
+       "100%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Even with many crossovers, half of the chromatids come out parental on average."
+      }
+     }
+    },
+    "model": "The farther apart two genes are, the more often a crossover falls between them. A recombination frequency of 1% equals 1 map unit. The value never goes above 50%."
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-16",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A testcross of an <i>AaBb</i> plant gives 25% of each of the four kinds of offspring. Which conclusion is supported? Select all that apply.",
+   "options": [
+    "The genes are on different chromosomes",
+    "The genes are 25 map units apart",
+    "The genes assort independently",
+    "No crossing over took place"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "State what the counts show and stop there.",
+    "options": [
+     "Not proved: genes far apart on one chromosome give the same result.",
+     "Not right: the recombinants are two classes, 50% together.",
+     "Right: that is what 1:1:1:1 shows.",
+     "Not right: the counts say nothing of the kind. For distant genes many crossovers happened."
+    ]
+   }
+  },
+  {
+   "id": "gbi-linkage-gene-maps-17",
+   "unit": "chromosome-inheritance",
+   "topic": "linkage-gene-maps",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Genes <i>P</i> and <i>Q</i> are 3 map units apart. Genes <i>P</i> and <i>R</i> are 30 map units apart. What follows? Select all that apply.",
+   "options": [
+    "A crossover falls more often between <i>P</i> and <i>R</i>",
+    "<i>R</i> is on another chromosome than <i>Q</i>",
+    "<i>P</i> and <i>R</i> are exactly 10 times as many DNA letters apart",
+    "<i>Q</i> and <i>R</i> are either about 27 or about 33 map units apart"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A genetic map gives order and rough spacing. It does not count DNA letters.",
+    "options": [
+     "Right: more recombinants means more crossovers in between.",
+     "Not right: <i>Q</i> is linked to <i>P</i>, and <i>P</i> is linked to <i>R</i>.",
+     "Not right: crossovers are more common in some stretches of DNA than in others.",
+     "Right: it depends on whether <i>Q</i> lies toward <i>R</i> or away from it."
+    ]
+   }
+  }
+ ]
+}

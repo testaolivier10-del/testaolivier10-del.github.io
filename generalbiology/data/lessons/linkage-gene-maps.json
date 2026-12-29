@@ -1,0 +1,71 @@
+{
+ "topic": "linkage-gene-maps",
+ "hook": "In 1911 a student in Morgan’s lab, Alfred Sturtevant, took home a pile of fly counts. Instead of doing his homework, he stayed up most of the night and drew a line with genes on it in the right order. Nobody had seen a gene. He had used nothing but percentages.",
+ "prereq": [
+  {
+   "q": "What does a testcross of <i>AaBb</i> give when the genes assort independently?",
+   "options": [
+    "1:1:1:1",
+    "9:3:3:1",
+    "3:1"
+   ],
+   "correct": 0,
+   "why": "The parent makes four kinds of gametes in equal shares.",
+   "review": "dihybrid-independent-assortment"
+  },
+  {
+   "q": "What does crossing over do?",
+   "options": [
+    "It swaps matching pieces between homologs",
+    "It doubles the number of chromosomes",
+    "It moves genes to another pair"
+   ],
+   "correct": 0,
+   "why": "Alleles from two parents end up on one chromatid.",
+   "review": "meiosis-stages"
+  }
+ ],
+ "figure": {
+  "figure": "linkage-gene-maps-crossover",
+  "caption": "Teal carries <i>S</i> and <i>L</i>, gold carries <i>s</i> and <i>l</i>. A crossover matters only if it falls between the two genes."
+ },
+ "chain": [
+  {
+   "cause": "Two genes sit close together on one chromosome",
+   "effect": "their alleles usually go into the same gamete"
+  },
+  {
+   "cause": "A crossover sometimes falls between them",
+   "effect": "new combinations appear, but in small numbers"
+  },
+  {
+   "cause": "A longer stretch has more room for crossovers",
+   "effect": "more recombinants means a greater distance"
+  },
+  {
+   "cause": "Compare the genes in pairs",
+   "effect": "the numbers give their order on the chromosome"
+  }
+ ],
+ "ideas": [
+  "Recombination frequency = recombinants / all offspring × 100.",
+  "1% recombinants = 1 map unit (centimorgan).",
+  "The two largest classes of a testcross are parental, the two smallest recombinant.",
+  "50% is the ceiling. It means independent assortment."
+ ],
+ "misconception": {
+  "wrong": "The recombinants are the offspring that show the recessive traits.",
+  "right": "Recombinants are the ones with a <i>combination</i> that neither original parent had. Which one that is depends on the parents."
+ },
+ "check": [
+  "gbi-linkage-gene-maps-1",
+  "gbi-linkage-gene-maps-2",
+  "gbi-linkage-gene-maps-3",
+  "gbi-linkage-gene-maps-5",
+  "gbi-linkage-gene-maps-6",
+  "gbi-linkage-gene-maps-7",
+  "gbi-linkage-gene-maps-13",
+  "gbi-linkage-gene-maps-14"
+ ],
+ "summary": "Genes that are close together on one chromosome are linked: their alleles tend to travel together. Crossing over separates them now and then. The share of recombinant offspring in a testcross measures how far apart the genes are, and comparing several pairs gives a map."
+}
