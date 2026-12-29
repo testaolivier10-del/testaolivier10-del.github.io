@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "ears-hearing-balance-s1": {
+   "kind": "quantitative",
+   "title": "Places and pitches",
+   "text": "The figure shows which part of the basilar membrane each pitch moves most in a young adult. The table shows the weakest sound that two people can hear at each pitch, in decibels (dB). A higher number means that the sound has to be louder.",
+   "invented": true,
+   "table": {
+    "caption": "Weakest sound heard (invented data for practice)",
+    "cols": [
+     "Pitch (hertz)",
+     "Person 1, age 20 (dB)",
+     "Person 2, age 61 (dB)"
+    ],
+    "rows": [
+     [
+      "200",
+      "8",
+      "10"
+     ],
+     [
+      "1,000",
+      "4",
+      "9"
+     ],
+     [
+      "5,000",
+      "6",
+      "41"
+     ],
+     [
+      "12,000",
+      "14",
+      "78"
+     ]
+    ]
+   },
+   "figure": "ears-hearing-balance-place"
+  },
+  "ears-hearing-balance-s2": {
+   "kind": "quantitative",
+   "title": "A bat on the hunt",
+   "text": "A bat calls and listens for the echo from a moth. Sound travels at 340 m/s in air. Between call and echo, it goes to the moth and back.",
+   "invented": true,
+   "table": {
+    "caption": "Three calls of one bat (invented data for practice)",
+    "cols": [
+     "Call",
+     "Time until the echo (ms)",
+     "Time since the first call (ms)"
+    ],
+    "rows": [
+     [
+      "1",
+      "14",
+      "0"
+     ],
+     [
+      "2",
+      "10",
+      "120"
+     ],
+     [
+      "3",
+      "4",
+      "260"
+     ]
+    ]
+   }
+  },
+  "ears-hearing-balance-s3": {
+   "kind": "quantitative",
+   "title": "A shrimp and a magnet",
+   "text": "A shrimp has a statocyst at the base of each antenna. When it molts, it loses the grains inside and picks up new ones from the sand. In a tank, the only grains on offer are of iron. Later a magnet is held near the shrimp.",
+   "invented": true,
+   "table": {
+    "caption": "How the shrimp holds itself (invented data for practice)",
+    "cols": [
+     "Grains",
+     "Magnet",
+     "Position of the shrimp"
+    ],
+    "rows": [
+     [
+      "sand",
+      "above",
+      "upright"
+     ],
+     [
+      "iron",
+      "none",
+      "upright"
+     ],
+     [
+      "iron",
+      "above",
+      "upside down"
+     ],
+     [
+      "iron",
+      "left side",
+      "leans, back away from the magnet"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-ears-hearing-balance-1",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order does sound pass through the ear?",
+   "options": [
+    "Eardrum, cochlea, middle ear bones",
+    "Eardrum, middle ear bones, cochlea",
+    "Middle ear bones, eardrum, cochlea",
+    "Cochlea, middle ear bones, eardrum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Air, then bone, then fluid.",
+    "options": [
+     "The bones lie between the eardrum and the cochlea.",
+     "Right: air moves the eardrum, the bones move, and then the fluid of the cochlea.",
+     "Sound meets the eardrum first.",
+     "That is the path backward."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-2",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where in the cochlea has person 2 most likely lost hair cells?",
+   "stimulus": "ears-hearing-balance-s1",
+   "options": [
+    "Close to the entrance",
+    "Close to the far end",
+    "Evenly along the whole length",
+    "In the semicircular canals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hearing loss with age or noise usually starts with the high pitches.",
+    "options": [
+     "Right: the high pitches, which this person hears badly, are read there.",
+     "Low pitches are read there, and those are heard almost as well as by person 1.",
+     "Then all pitches would be affected alike.",
+     "They sense turning, not sound."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-3",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two notes, 300 and 3,000 hertz, are equally loud. How does the brain tell them apart?",
+   "stimulus": "ears-hearing-balance-s1",
+   "options": [
+    "By the size of the action potentials",
+    "By which ear hears them first",
+    "By which hair cells send signals",
+    "By the number of middle ear bones that move"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Place codes pitch. This is the same rule as for the other senses: which neuron fires tells what.",
+    "options": [
+     "They have the same size in every axon.",
+     "That tells where the sound comes from.",
+     "Right: each pitch moves its own place on the basilar membrane most.",
+     "All three move together with each sound."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-4",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug harms the outermost hair cells near the 31 mm mark. Which sound would be hard to hear?",
+   "stimulus": "ears-hearing-balance-s1",
+   "options": [
+    "The squeak of a bat",
+    "A cricket at 5,000 hertz",
+    "A whistle at 1,000 hertz",
+    "A deep hum at 200 hertz"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the figure from the bottom up: 31 mm belongs to about 200 hertz.",
+    "options": [
+     "That is above 20,000 hertz, beyond the range of people.",
+     "It is read at about 10 mm.",
+     "It is read at about 21 mm.",
+     "Right: low pitches move the far end most."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-5",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the distance to the moth at call 1, in meters.",
+   "stimulus": "ears-hearing-balance-s2",
+   "why": {
+    "correct": "14 ms is 0.014 s. The sound covers $340 \\times 0.014 = 4.76$ m, there and back. Half of it is 2.38 m."
+   },
+   "setup": {
+    "answer": "340*0.014/2",
+    "mistakes": [
+     {
+      "expr": "340*0.014",
+      "why": "That is the way there and back. Divide by 2."
+     },
+     {
+      "expr": "340*14/2",
+      "why": "The time is in ms. Turn it into seconds: 0.014."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         340,
+         0.014
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-6",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast did the bat close in on the moth between calls 1 and 2, in m/s?",
+   "stimulus": "ears-hearing-balance-s2",
+   "why": {
+    "correct": "At call 2 the distance is $\\frac{340 \\times 0.010}{2} = 1.70$ m. It shrank by $2.38 - 1.70 = 0.68$ m in 0.12 s: $\\frac{0.68}{0.12} = 5.7$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          340,
+          {
+           "fn": "sub",
+           "args": [
+            0.014,
+            0.01
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          340,
+          {
+           "fn": "sub",
+           "args": [
+            0.014,
+            0.01
+           ]
+          }
+         ]
+        },
+        0.12
+       ]
+      },
+      "why": "You used the way there and back. Halve the distances."
+     },
+     {
+      "value": 0.68,
+      "why": "That is the change in distance. Divide it by 0.12 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-7",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some moths have ears with just one to four sensory neurons, tuned to the calls of bats. What can such an ear do?",
+   "stimulus": "ears-hearing-balance-s2",
+   "options": [
+    "Tell the pitch of many different calls apart",
+    "Warn the moth that a bat is near",
+    "Send out calls that confuse the bat",
+    "Keep the moth level in flight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A simple ear that fires at the right moment can save a life.",
+    "options": [
+     "That takes many neurons, each tuned to its own pitch.",
+     "Right: a few neurons are enough to say “bat” and roughly how loud.",
+     "An ear receives. Some moths do click back, with other organs.",
+     "That is the job of balance organs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-8",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the shrimp with iron grains turn upside down when the magnet is above it?",
+   "stimulus": "ears-hearing-balance-s3",
+   "options": [
+    "The magnet lifts its whole body",
+    "The magnet stops its neurons from firing",
+    "The iron poisons its muscles",
+    "The grains press on the upper receptor cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the statocyst, down is where the grain lies.",
+    "options": [
+     "A shrimp with sand grains stays upright under the same magnet.",
+     "It still takes up a clear, steady position.",
+     "Without a magnet it swims like any other.",
+     "Right: the animal reads the side that is pressed as “down”."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-9",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows that iron grains alone do not disturb the animal?",
+   "stimulus": "ears-hearing-balance-s3",
+   "options": [
+    "Sand, magnet above",
+    "Iron, no magnet",
+    "Iron, magnet above",
+    "Iron, magnet on the left side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two controls are needed: magnet without iron, and iron without magnet.",
+    "options": [
+     "That row tests the magnet without iron.",
+     "Right: iron is present, the magnet is not, and the shrimp is upright.",
+     "Both are present there.",
+     "Both are present there too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-10",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of your own inner ear works most like a statocyst?",
+   "stimulus": "ears-hearing-balance-s3",
+   "options": [
+    "The utricle",
+    "The cochlea",
+    "A semicircular canal",
+    "The eardrum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alois Kreidl did this experiment with real shrimps in 1893.",
+    "options": [
+     "Right: crystals lie on a layer of hair cells and shift when the head tilts.",
+     "It responds to vibrations of its fluid.",
+     "It responds to fluid that lags behind in a turn, with no grains.",
+     "It is a sheet that moves with sound, in the outer part of the ear."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-11",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a guinea pig, the eardrum has an area of 24 mm² and the stapes pushes on a window of 1.2 mm². The force is passed on unchanged. By what factor does the pressure rise? (Pressure is force divided by area.)",
+   "why": {
+    "correct": "The same force acts on a smaller area: $\\frac{24}{1.2} = 20$ times the pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        24
+       ]
+      },
+      "why": "That is upside down. A smaller area means a higher pressure."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24,
+        1.2
+       ]
+      },
+      "why": "You multiplied. Pressure rises by the ratio of the areas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-12",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The three bones of the middle ear stiffen with age in some people. Why does that make sounds fainter?",
+   "options": [
+    "The brain stops listening to that ear",
+    "The hair cells die",
+    "Less vibration reaches the fluid",
+    "The eardrum no longer lets air through"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A hearing aid or a tiny artificial bone can help, because the cochlea still works.",
+    "options": [
+     "The signals are weak before they reach the brain.",
+     "They are still healthy. Too little movement reaches them.",
+     "Right: most sound in air would bounce off the fluid without the bones.",
+     "An intact eardrum does not let air pass."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-13",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You spin on a chair for a minute and stop. For a few seconds you feel that you are turning the other way. Why?",
+   "options": [
+    "The fluid in the canals keeps moving",
+    "The crystals in the utricle have fallen off",
+    "The hair cells have died and send random signals",
+    "The eyes send signals to the ears in reverse"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At the start of a turn, the fluid lags behind. At the end, it runs on.",
+    "options": [
+     "Right: after your head stops, it bends the hair cells the other way.",
+     "They stay in place. They report tilt and straight movement.",
+     "They work well. They report a real movement of the fluid.",
+     "You feel it with closed eyes as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-14",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A worker stands beside a loud machine for years. A hearing test shows a loss near 4,000 hertz, and neither surgery on the middle ear nor rest brings it back. What was damaged?",
+   "options": [
+    "The eardrum, which has a hole in it",
+    "Hair cells at one place in the cochlea",
+    "The tube between middle ear and throat",
+    "The crystals of the utricle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Distance, less time near the machine and ear protection keep hair cells alive.",
+    "options": [
+     "A hole weakens many pitches, and it often heals or can be repaired.",
+     "Right: the loss is limited to certain pitches and does not recover.",
+     "That would cause pressure in the ear, not a loss at one pitch.",
+     "They serve balance."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-15",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about hair cells are right? Select all that apply.",
+   "options": [
+    "Their rods are real hairs made by the skin",
+    "Bending toward the tallest rod raises the rate of signals",
+    "In people, lost hair cells of the cochlea grow back in a few weeks",
+    "They fire no signals when they are upright"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A middle rate lets one cell report two directions.",
+    "options": [
+     "Not right: they are stiff extensions of the cell, filled with actin.",
+     "Right: channels are pulled open and K<sup>+</sup> flows in.",
+     "Not right: they are not replaced. Birds and fishes can replace theirs.",
+     "Not right: some channels are open, so there is a middle rate that can go up or down."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-16",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these use mechanoreceptors with hair cells or similar cells? Select all that apply.",
+   "options": [
+    "The lateral line of a trout",
+    "The heat pit of a rattlesnake",
+    "The semicircular canals of a hawk",
+    "The taste buds of a catfish"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One invention, many uses: moving water, sound and balance.",
+    "options": [
+     "Right: it feels moving water.",
+     "Not right: it senses warmth.",
+     "Right: they sense turning.",
+     "Not right: those are chemoreceptors."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ears-hearing-balance-17",
+   "unit": "senses-movement",
+   "topic": "ears-hearing-balance",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the story of a tone.",
+   "why": {
+    "correct": "Vibration, bending, channels, voltage."
+   },
+   "specific": {
+    "frame": "The stapes pushes on the fluid of the ___. A wave runs along the ___ membrane and moves it most at one place. There, hair cells bend, and ___ flows into them.",
+    "slots": {
+     "a": {
+      "label": "Organ",
+      "options": [
+       "cochlea",
+       "semicircular canals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These sense turning of the head."
+      }
+     },
+     "b": {
+      "label": "Membrane",
+      "options": [
+       "basilar",
+       "tympanic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the eardrum, which moves earlier."
+      }
+     },
+     "c": {
+      "label": "Ion",
+      "options": [
+       "K<sup>+</sup>",
+       "Na<sup>+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fluid around the rods is rich in potassium, which is unusual outside cells."
+      }
+     }
+    },
+    "model": "The stapes pushes on the fluid of the cochlea. A wave runs along the basilar membrane, hair cells bend at one place, and K<sup>+</sup> flows into them."
+   }
+  }
+ ]
+}
