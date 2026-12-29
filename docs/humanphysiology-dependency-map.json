@@ -2169,7 +2169,9 @@
    "testosterone",
    "neuron",
    "hormone",
-   "hormones"
+   "hormones",
+   "acetylcholine",
+   "histamine"
   ]
  },
  "concepts": [
@@ -2761,6 +2763,87 @@
    "dependsOn": [
     "maximal-rate",
     "affinity"
+   ]
+  },
+  {
+   "id": "atp-hydrolysis",
+   "term": "ATP hydrolysis",
+   "aliases": [
+    "hydrolysis of ATP"
+   ],
+   "taughtIn": "cellular-energy",
+   "dependsOn": []
+  },
+  {
+   "id": "glycolysis",
+   "term": "glycolysis",
+   "aliases": [],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "atp-hydrolysis"
+   ]
+  },
+  {
+   "id": "citric-acid-cycle",
+   "term": "citric acid cycle",
+   "aliases": [
+    "Krebs cycle",
+    "TCA cycle"
+   ],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "electron-transport-chain",
+   "term": "electron transport chain",
+   "aliases": [],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "citric-acid-cycle"
+   ]
+  },
+  {
+   "id": "oxidative-phosphorylation",
+   "term": "oxidative phosphorylation",
+   "aliases": [],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "aerobic-metabolism",
+   "term": "aerobic metabolism",
+   "aliases": [
+    "aerobic"
+   ],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "oxidative-phosphorylation"
+   ]
+  },
+  {
+   "id": "anaerobic-metabolism",
+   "term": "anaerobic metabolism",
+   "aliases": [
+    "anaerobic"
+   ],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "lactate",
+   "term": "lactate",
+   "aliases": [
+    "lactic acid"
+   ],
+   "taughtIn": "cellular-energy",
+   "dependsOn": [
+    "anaerobic-metabolism"
    ]
   },
   {
@@ -3425,6 +3508,122 @@
    "taughtIn": "types-of-signals",
    "dependsOn": [
     "paracrine-signal"
+   ]
+  },
+  {
+   "id": "signal-receptor",
+   "term": "receptor (signaling)",
+   "aliases": [],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "target-cell"
+   ]
+  },
+  {
+   "id": "agonist",
+   "term": "agonist",
+   "aliases": [],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "receptor-antagonist",
+   "term": "receptor antagonist",
+   "aliases": [
+    "receptor blocker",
+    "antagonist drug"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "competitive-antagonist",
+   "term": "competitive antagonist",
+   "aliases": [
+    "competitive antagonism"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "receptor-antagonist"
+   ]
+  },
+  {
+   "id": "partial-agonist",
+   "term": "partial agonist",
+   "aliases": [],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "agonist",
+    "efficacy"
+   ]
+  },
+  {
+   "id": "dose-response-curve",
+   "term": "dose-response curve",
+   "aliases": [
+    "dose response curve",
+    "concentration-response curve"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "agonist"
+   ]
+  },
+  {
+   "id": "half-maximal-dose",
+   "term": "EC50",
+   "aliases": [
+    "half-maximal response"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "dose-response-curve"
+   ]
+  },
+  {
+   "id": "potency",
+   "term": "potency",
+   "aliases": [],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "half-maximal-dose"
+   ]
+  },
+  {
+   "id": "efficacy",
+   "term": "efficacy",
+   "aliases": [],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "dose-response-curve"
+   ]
+  },
+  {
+   "id": "receptor-regulation",
+   "term": "down-regulation",
+   "aliases": [
+    "up-regulation",
+    "receptor desensitization",
+    "desensitization"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "spare-receptors",
+   "term": "spare receptors",
+   "aliases": [
+    "receptor reserve"
+   ],
+   "taughtIn": "receptors-dose-response",
+   "dependsOn": [
+    "dose-response-curve"
    ]
   },
   {

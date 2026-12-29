@@ -1,0 +1,61 @@
+<p>Hay fever tablets do not remove pollen, and they do not stop your cells from releasing histamine. They sit on the histamine receptor and do nothing there. That is enough. The seat is taken, so histamine cannot use it, and your nose itches less.</p>
+
+<h2>Binding is not the same as turning on</h2>
+<p>A <b>receptor</b> is a protein that binds a signal and starts a response. Three properties come straight from Protein binding and enzymes: it is <b>specific</b>, it has an <b>affinity</b> for its ligand (a K<sub>d</sub>), and it can be <b>saturated</b>. What is new is what happens after binding.</p>
+<figure id="fig-ligands" data-fig="receptors-dose-response-ligands"><figcaption>All three bind. They differ in how well they turn the receptor on.</figcaption></figure>
+<ul>
+<li>An <b>agonist</b> binds and turns the receptor on. Your own hormones and neurotransmitters are agonists.</li>
+<li>An <b>antagonist</b> binds and does not turn it on. It works only by keeping the agonist out.</li>
+<li>A <b>partial agonist</b> turns it on weakly. Alone, it gives a small response. Next to a strong agonist, it lowers the response, because it takes seats and does less with them.</li>
+</ul>
+<p>(Some receptors are a little active with no signal at all. A drug that turns them down below that level is called an inverse agonist.)</p>
+
+<h2>The dose-response curve</h2>
+<p>Give more and more agonist and measure the response. On a log scale the points make an S shape. For the simplest case, where the response follows the filled share of receptors:</p>
+<p>$$response = max \times \frac{C}{C + EC_{50}}$$</p>
+<figure id="fig-curves" data-fig="receptors-dose-response-curves"><figcaption>Computed curves of three invented drugs that share a receptor.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Potency</th><th>Efficacy</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>How little is needed?</td><td>How large can the effect get?</td></tr>
+<tr><th>Read from</th><td>EC<sub>50</sub>, the concentration for half of its own maximum</td><td>The height of the top</td></tr>
+<tr><th>On the graph</th><td>Farther left is more potent</td><td>Higher is more effective</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: use the curve.</b> A drug has an EC<sub>50</sub> of 25 nM and a top of 100%. What response does 75 nM give? What concentration gives 90%?</p>
+<p><b>1. At 75 nM.</b> 75 ÷ (75 + 25) = 0.75, so 75%.</p>
+<p><b>2. For 90%.</b> 0.90 = C/(C + 25). Then 0.90C + 22.5 = C, so 0.10C = 22.5 and C = 225 nM.</p>
+<p><b>3. Notice the pattern.</b> 90% takes 9 times the EC<sub>50</sub>, and 10% takes one ninth of it. Going from 10% to 90% needs an 81-fold rise. That is why a log scale is used.</p>
+</div>
+
+<h2>Two kinds of blocker</h2>
+<figure id="fig-blockers" data-fig="receptors-dose-response-blockers"><figcaption>A shift to the right with the same top means competition.</figcaption></figure>
+<ul>
+<li>A <b>competitive antagonist</b> comes and goes at the agonist's own site. Add enough agonist and it wins the site back, so the top is the same and the curve moves right. The agonist needed rises by a factor of 1 + [antagonist]/K<sub>d</sub>.</li>
+<li>Other blockers cannot be overcome. Some bind for good. Others sit at a different site and shut the receptor down. Some receptors are out of play whatever the agonist does, so the top falls. Books call these noncompetitive or irreversible.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: how far does the curve move?</b> An agonist has an EC<sub>50</sub> of 8 nM. A competitive antagonist with a K<sub>d</sub> of 2 nM is present at 10 nM. What is the new EC<sub>50</sub>?</p>
+<p><b>1. Factor.</b> 1 + 10/2 = 6.</p>
+<p><b>2. New value.</b> 6 × 8 = 48 nM.</p>
+<p><b>3. Meaning.</b> You need six times as much agonist for the same effect at every level, and the full effect can still be reached.</p>
+</div>
+
+<h2>Spare receptors</h2>
+<p>In many cells, the response reaches its top when only a small share of the receptors is filled. The rest are <b>spare receptors</b>. They are not a separate kind, and they are not wasted: with more receptors, a low level of hormone is enough to fill the number needed. So the EC<sub>50</sub> can be far below the K<sub>d</sub>. A cell with spares can also lose many receptors and keep its full response, though it takes more hormone to get there. The top falls only when the spares are gone.</p>
+
+<h2>Cells adjust their receptors</h2>
+<ul>
+<li><b>A long, strong signal:</b> within minutes, receptors may be uncoupled from the machinery inside (<b>desensitization</b>). Over hours, they are taken in from the surface and fewer are made (<b>down-regulation</b>). The cell becomes less sensitive. This is one reason why some drugs need larger doses with time.</li>
+<li><b>A long, weak signal:</b> the cell puts out more receptors (<b>up-regulation</b>) and becomes more sensitive. If a blocker is stopped suddenly, the normal signal can then have too much effect.</li>
+</ul>
+<p>Both changes oppose the trend, so they work like the negative feedback in chapter 1.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up potency and efficacy.</b> Left to right is potency. Up and down is efficacy.</li>
+<li><b>Thinking that an antagonist has an opposite effect of its own.</b> It only removes the effect of the agonist. With no agonist there, it does nothing.</li>
+<li><b>Reading EC<sub>50</sub> as half of 100%.</b> For a partial agonist it is half of <i>its own</i> top.</li>
+<li><b>Treating EC<sub>50</sub> and K<sub>d</sub> as one number.</b> K<sub>d</sub> is about binding and EC<sub>50</sub> is about response. They match only in the simplest case.</li>
+</ul>

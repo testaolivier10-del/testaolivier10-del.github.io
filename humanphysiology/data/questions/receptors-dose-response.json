@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "receptors-dose-response-s1": {
+   "kind": "visual",
+   "title": "Three drugs on a ring of airway muscle",
+   "text": "A ring of airway muscle is tightened, and three invented drugs that act on the same receptor are tested for how well they relax it. The curves show relaxation as a percent of the most that the ring can do.",
+   "invented": true,
+   "figure": "receptors-dose-response-curves"
+  },
+  "receptors-dose-response-s2": {
+   "kind": "quantitative",
+   "title": "Three ways to block",
+   "text": "Muscle from the gut contracts when acetylcholine, a neurotransmitter, is added. The test is repeated with each of three invented blockers. Then the blocker is washed away for an hour and the largest response is measured once more.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to block (invented data for practice)",
+    "cols": [
+     "Blocker",
+     "Acetylcholine for half of the response (nM)",
+     "Largest response (%)",
+     "Largest response after washing (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "50",
+      "100",
+      "100"
+     ],
+     [
+      "Orvane",
+      "500",
+      "100",
+      "100"
+     ],
+     [
+      "Pellin",
+      "55",
+      "40",
+      "41"
+     ],
+     [
+      "Quist",
+      "50",
+      "40",
+      "100"
+     ]
+    ]
+   }
+  },
+  "receptors-dose-response-s3": {
+   "kind": "quantitative",
+   "title": "A fat cell that loses its receptors",
+   "text": "A fat cell has 40,000 receptors for a hormone, with a K<sub>d</sub> of 20 nM. The response is already at its maximum when 2000 of them are filled. After a week in a strong dose of hormone, the cell has 8000 receptors left. Their K<sub>d</sub> has not changed.",
+   "invented": true,
+   "table": {
+    "caption": "A fat cell that loses its receptors (invented data for practice)",
+    "cols": [
+     "State",
+     "Receptors on the cell",
+     "Filled receptors needed for the full response"
+    ],
+    "rows": [
+     [
+      "Before",
+      "40,000",
+      "2000"
+     ],
+     [
+      "After a week",
+      "8000",
+      "2000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-receptors-dose-response-1",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which drug is the least potent?",
+   "stimulus": "receptors-dose-response-s1",
+   "options": [
+    "Arlen",
+    "Bexil",
+    "Corda",
+    "Arlen and Corda tie for last"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Potency is read along the bottom axis. A curve farther to the right means less potent.",
+    "options": [
+     "Its curve is far to the left, so it is highly potent.",
+     "Right: it needs ten times the concentration to reach half of its maximum.",
+     "Its top is low, but its EC<sub>50</sub> equals that of Arlen.",
+     "They tie for the most potent."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-2",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of drug is Corda?",
+   "stimulus": "receptors-dose-response-s1",
+   "options": [
+    "A competitive antagonist",
+    "A full agonist with a low potency",
+    "A drug that works on another receptor",
+    "A partial agonist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A low top with the receptor filled means low efficacy.",
+    "options": [
+     "An antagonist alone would give no relaxation.",
+     "Its potency matches that of Arlen. Its top is what is low.",
+     "All three act on the same one.",
+     "Right: it turns the receptor on, but its best response is 45%."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-3",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Arlen has an EC<sub>50</sub> of 10 nM, and its curve follows C/(C + EC<sub>50</sub>). What percent relaxation do you expect at 40 nM?",
+   "stimulus": "receptors-dose-response-s1",
+   "why": {
+    "correct": "40 ÷ (40 + 10) = 0.80, so 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        40,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Four times the EC50 is not enough for the full response. The curve approaches it slowly."
+     },
+     {
+      "value": 20,
+      "why": "That is the share still missing: 10 ÷ 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-4",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent relaxation does Corda give at 30 nM? Its top is 45% and its EC<sub>50</sub> is 10 nM.",
+   "stimulus": "receptors-dose-response-s1",
+   "why": {
+    "correct": "30 ÷ (30 + 10) = 0.75 of its own top: 0.75 × 45 = 34%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      45,
+      {
+       "fn": "bound",
+       "args": [
+        30,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the share of its own maximum. Its maximum is 45%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-5",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The ring is in a high level of Arlen and is 95% relaxed. Then a very high level of Corda is added, enough to take most of the receptors. What happens?",
+   "stimulus": "receptors-dose-response-s1",
+   "options": [
+    "Relaxation falls toward 45%, as Corda replaces Arlen",
+    "Relaxation rises to 140%, as the two effects add up",
+    "Relaxation stays at 95%, as Corda has no effect of its own",
+    "Relaxation falls to 0%, as Corda blocks the receptors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A partial agonist raises a low signal and lowers a high one.",
+    "options": [
+     "Right: receptors holding Corda give a weaker signal, so it acts as a brake here.",
+     "They share one set of receptors, and the ring cannot go past its maximum.",
+     "Corda has an effect of its own, a weak one, and it takes the place of Arlen.",
+     "Corda does turn the receptors on in part."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-6",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which blocker is a competitive antagonist?",
+   "stimulus": "receptors-dose-response-s2",
+   "options": [
+    "Pellin, because it lowers the largest response",
+    "Quist, because it can be washed away",
+    "Orvane, because enough acetylcholine overcomes it",
+    "No one of the three, because each is a blocker"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Competition shows as a shift to the right with the same top.",
+    "options": [
+     "A competitive blocker can be overcome, so the top stays at 100%.",
+     "Many blockers wash out. The key sign is what high agonist does.",
+     "Right: half of the response needs more acetylcholine, and the top is unchanged.",
+     "One of them shows the full pattern for competition."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-7",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation for Pellin?",
+   "stimulus": "receptors-dose-response-s2",
+   "options": [
+    "It competes for the site and leaves it within seconds",
+    "It binds receptors so tightly that they are out of action for hours",
+    "It breaks acetylcholine down before that reaches the muscle",
+    "It opens a second pathway that also contracts the muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With receptors lost for good, the response recovers only as the cell makes new ones.",
+    "options": [
+     "Then more acetylcholine would restore the top, and washing would too.",
+     "Right: the top falls and does not come back with washing.",
+     "Then more acetylcholine would overcome it.",
+     "The response falls. It does not rise."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-8",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a competitive antagonist, the agonist needed rises by a factor of 1 + [antagonist]/K<sub>d</sub>. Orvane was used at 180 nM and raised it from 50 to 500 nM. What is the K<sub>d</sub> of Orvane, in nM?",
+   "stimulus": "receptors-dose-response-s2",
+   "why": {
+    "correct": "The factor is 500 ÷ 50 = 10, so 180/K<sub>d</sub> = 9 and K<sub>d</sub> = 20 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          500,
+          50
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Take 1 off the factor first: 180 ÷ (10 − 1)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-9",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before the week, what percent of the receptors has to be filled for the full response?",
+   "stimulus": "receptors-dose-response-s3",
+   "why": {
+    "correct": "2000 ÷ 40,000 = 5%. The other 95% are spare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2000,
+      40000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "That is the share that can stay empty."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-10",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the week, what hormone concentration gives the full response? A filled share <i>f</i> needs a concentration of K<sub>d</sub> × <i>f</i>/(1 − <i>f</i>). Write the setup, then the number, in nM.",
+   "stimulus": "receptors-dose-response-s3",
+   "why": {
+    "correct": "Now 2000 of 8000 must be filled, so <i>f</i> = 0.25. 20 × 0.25/0.75 = 6.7 nM. Before, <i>f</i> was 0.05 and 1.05 nM was enough."
+   },
+   "setup": {
+    "answer": "20 * 0.25 / (1 - 0.25)",
+    "mistakes": [
+     {
+      "expr": "20 * 0.05 / (1 - 0.05)",
+      "why": "That is the share before the week. There are now fewer receptors, so a larger share is needed."
+     },
+     {
+      "expr": "20 * 0.25 * (1 - 0.25)",
+      "why": "Divide by the empty share. Do not multiply by it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       {
+        "fn": "div",
+        "args": [
+         0.25,
+         0.75
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nM",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-11",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the loss of receptors change the dose-response curve of this cell?",
+   "stimulus": "receptors-dose-response-s3",
+   "options": [
+    "It lowers the top and leaves the curve where it was",
+    "It moves the curve left, so less hormone is needed",
+    "It leaves the curve as it was, since the K<sub>d</sub> is the same",
+    "It moves the curve right and keeps the same top"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The top falls only when fewer than 2000 receptors are left.",
+    "options": [
+     "There are still enough receptors for a full response.",
+     "Fewer receptors make the cell less sensitive.",
+     "The K<sub>d</sub> is the same, but a larger share now has to be filled.",
+     "Right: more hormone is needed for the same response."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-12",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an antagonist do?",
+   "options": [
+    "It binds the receptor without turning it on",
+    "It binds the receptor and turns it on weakly",
+    "It binds the signal and carries it to the receptor",
+    "It causes the opposite response through the same receptor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An antagonist has affinity for the receptor and no efficacy.",
+    "options": [
+     "Right: it blocks the place of the signal.",
+     "That is a partial agonist.",
+     "No such carrier is meant by this word.",
+     "That would be an inverse agonist, a special case. A plain antagonist has no effect without a signal to block."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-13",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drug R works at 1 mg and drug S at 50 mg. At their best, S gives twice the pain relief of R. Which statement is right?",
+   "options": [
+    "R is more potent and has the higher efficacy",
+    "S is more potent and has the higher efficacy",
+    "R is more potent and S has the higher efficacy",
+    "There is no way to compare them, since the doses differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More potent does not mean better. It means that less is needed.",
+    "options": [
+     "S has the higher efficacy, since its best effect is larger.",
+     "S needs 50 times the dose, so it is less potent.",
+     "Right: small dose means potent, and large best effect means high efficacy.",
+     "Potency and efficacy are the way to compare them."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-14",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone takes a drug that blocks a receptor for months and then stops at once. The body's own signal now has an unusually strong effect. Why?",
+   "options": [
+    "The blocker has turned into an agonist over the months",
+    "The cells made more receptors while the signal was blocked",
+    "The cells lost receptors while the signal was being blocked",
+    "The signal piled up inside the receptor and is let go"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells adjust their receptor number against the trend. It is a kind of negative feedback.",
+    "options": [
+     "A drug does not change its action in this way.",
+     "Right: up-regulation leaves the cell extra sensitive when the block goes.",
+     "That follows a long strong signal, not a blocked one.",
+     "A receptor does not store its signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-15",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would you expect a cell to make during a long, strong signal? Select all that apply.",
+   "options": [
+    "Take receptors in from the surface",
+    "Make more copies of the receptor",
+    "Uncouple receptors from the machinery inside",
+    "Raise the affinity of the receptor for the signal"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This is desensitization and down-regulation. It is one cause of drug tolerance.",
+    "options": [
+     "Right: endocytosis lowers the number within minutes to hours.",
+     "That is the answer to a weak signal.",
+     "Right: often by adding phosphate to them, which can happen in seconds to minutes.",
+     "Cells turn a strong signal down, not up."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-16",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding shows that agonist X has a higher efficacy than agonist Y? Select all that apply.",
+   "options": [
+    "X has the lower EC<sub>50</sub>",
+    "X has the higher affinity for the receptor",
+    "X acts within a shorter time",
+    "X gives a larger response when both fill the receptors"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Efficacy is about what happens after binding.",
+    "options": [
+     "That shows potency.",
+     "That is about binding.",
+     "Speed is a separate matter.",
+     "Right: the height of the top is the efficacy."
+    ]
+   }
+  },
+  {
+   "id": "hph-receptors-dose-response-17",
+   "unit": "cell-signaling",
+   "topic": "receptors-dose-response",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Read the effect of a competitive antagonist on a dose-response curve.",
+   "why": {
+    "correct": "Both molecules come and go at one site, so the odds follow their concentrations."
+   },
+   "specific": {
+    "frame": "The curve moves to the ___. Its top ___. This happens because a high level of agonist ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "right",
+       "left"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A move to the left would mean that less agonist is needed."
+      }
+     },
+     "b": {
+      "label": "Top",
+      "options": [
+       "stays the same",
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The top falls with blockers that cannot be overcome.",
+       "2": "A blocker does not add to the response."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "wins the shared site",
+       "breaks the blocker down",
+       "adds new receptors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The agonist does not react with the blocker.",
+       "2": "That is not what the agonist does here."
+      }
+     }
+    },
+    "model": "The curve moves to the right. Its top stays the same. This happens because a high level of agonist wins the shared site."
+   }
+  }
+ ]
+}

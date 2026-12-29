@@ -1,0 +1,72 @@
+{
+ "topic": "receptors-dose-response",
+ "hook": "Two people take painkillers. One tablet holds 1 mg and the other 500 mg. The small one is not weaker, and it may not be stronger either. To compare drugs, or hormones, or neurotransmitters, you need two numbers, and both can be read from one curve.",
+ "prereq": [
+  {
+   "q": "Half of a protein's binding sites are filled. What does the ligand concentration equal?",
+   "options": [
+    "The K<sub>d</sub>",
+    "Twice the K<sub>d</sub>",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "K<sub>d</sub> is the concentration that fills half of the sites.",
+   "review": "protein-binding-enzymes"
+  },
+  {
+   "q": "Why does a hormone act on some cells and not on others?",
+   "options": [
+    "Only some cells have its receptor",
+    "Blood takes it only to some organs",
+    "Some cells break it down first"
+   ],
+   "correct": 0,
+   "why": "The receptor makes a cell a target.",
+   "review": "types-of-signals"
+  }
+ ],
+ "figure": {
+  "figure": "receptors-dose-response-curves",
+  "caption": "Dots mark half of each drug's own maximum. Read potency from their position and efficacy from the tops."
+ },
+ "chain": [
+  {
+   "cause": "An agonist binds",
+   "effect": "the receptor turns on"
+  },
+  {
+   "cause": "More receptors are filled",
+   "effect": "the response grows and then levels off"
+  },
+  {
+   "cause": "An antagonist takes sites",
+   "effect": "fewer receptors are turned on"
+  },
+  {
+   "cause": "A signal stays strong for days",
+   "effect": "the cell removes receptors and becomes less sensitive"
+  }
+ ],
+ "ideas": [
+  "<b>Agonist:</b> binds and turns on. <b>Antagonist:</b> binds and blocks. <b>Partial agonist:</b> turns on weakly.",
+  "<b>Potency:</b> how little is needed (EC<sub>50</sub>). <b>Efficacy:</b> how large the best effect is.",
+  "<b>Competitive antagonist:</b> curve shifts right, same top. More agonist overcomes it.",
+  "<b>Blocker that cannot be overcome:</b> the top falls.",
+  "Long strong signals lower the number of receptors. Long weak ones raise it."
+ ],
+ "misconception": {
+  "wrong": "The more potent drug is the better drug.",
+  "right": "Potency says how little is needed. A less potent drug can have the larger best effect, and the dose can be adjusted."
+ },
+ "check": [
+  "hph-receptors-dose-response-1",
+  "hph-receptors-dose-response-2",
+  "hph-receptors-dose-response-3",
+  "hph-receptors-dose-response-6",
+  "hph-receptors-dose-response-7",
+  "hph-receptors-dose-response-9",
+  "hph-receptors-dose-response-10",
+  "hph-receptors-dose-response-12"
+ ],
+ "summary": "Receptors turn binding into a response. Agonists turn them on and antagonists block them. A dose-response curve gives potency from its position and efficacy from its height. Competitive antagonists shift the curve right. Cells change their number of receptors to turn a long signal down or up."
+}
