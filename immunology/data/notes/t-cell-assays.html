@@ -1,0 +1,58 @@
+<p>You have a tube of blood from a person who was vaccinated ten days ago. In it are about a million T cells for each milliliter. Perhaps one in five thousand answers the vaccine. Under the microscope they look like all the others. This topic is about four ways to find them, and about the arithmetic that comes with each.</p>
+
+<h2>Four questions, four kinds of test</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Test</th><th>What you count</th><th>Cells alive afterward?</th></tr></thead>
+<tbody>
+<tr><th>How many fit this peptide?</th><td>MHC tetramer</td><td>stained cells in a flow cytometer</td><td>yes, they can be sorted</td></tr>
+<tr><th>How many make this cytokine?</th><td>ELISPOT</td><td>spots on a plate</td><td>not recovered as a pure group</td></tr>
+<tr><th>Which cells make which cytokines?</th><td>Intracellular cytokine staining</td><td>stained cells in a flow cytometer</td><td>no, they are fixed and opened</td></tr>
+<tr><th>Do they divide?</th><td>Dye dilution (CFSE)</td><td>cells in each brightness peak</td><td>yes</td></tr>
+<tr><th>Do they kill?</th><td>Chromium release and newer versions</td><td>dead targets</td><td>the killers are not separated</td></tr>
+</tbody>
+</table>
+
+<h2>Tetramers: counting by recognition</h2>
+<p>If a T cell receptor recognizes a peptide on MHC, why not use that complex as a stain? One copy does not work, because a T cell receptor lets go within seconds. John Altman, Mark Davis and their colleagues solved this in 1996. They joined four copies around one dye-marked protein. This is an <b>MHC tetramer</b>.</p>
+<figure id="fig-tetramer" data-fig="t-cell-assays-tetramer"><figcaption>Several weak bonds at once make a firm grip. You met this as avidity.</figcaption></figure>
+<p>A tetramer is good for one peptide on one MHC type. You must know both, and the person must carry that HLA type. It tells you that a cell fits, not that it works.</p>
+
+<h2>ELISPOT and staining inside the cell: counting by product</h2>
+<p>In an <b>ELISPOT</b>, the bottom of the well is coated with antibody to a cytokine, such as interferon gamma. Blood cells and the peptide are added. A cell that responds releases the cytokine, and the antibody around it catches it. After washing, a second antibody with an enzyme makes a colored spot. It is a sandwich ELISA in which each cell leaves its own mark. One spot is one cell.</p>
+<p>In <b>intracellular cytokine staining</b> a drug keeps the cytokine from leaving the cell. The cells are then fixed, opened and stained. A flow cytometer shows for each cell whether it is CD4 or CD8 and which cytokines it makes.</p>
+<p>A common blood test for tuberculosis infection uses the same idea. T cells that have met the bacterium release interferon gamma when they see its peptides again.</p>
+
+<h2>Dye dilution: a family history</h2>
+<p>CFSE is a dye that enters cells and stays there, bound to proteins. When a cell divides, each daughter gets half. After $n$ divisions the brightness has fallen $2^n$ times. About seven or eight divisions can be told apart before the dye is too weak.</p>
+<figure id="fig-dye" data-fig="t-cell-assays-dye"><figcaption>Invented data. The number above each peak is the number of divisions.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how many cells answered?</b> On day 3 a lab counts 6,000 undivided cells, 1,000 after one division and 2,000 after two. What share of the starting cells responded? This share is the <b>precursor frequency</b>. Assume that no cell died.</p>
+<p><b>1. Go back in time.</b> Cells after $n$ divisions came from 1/$2^n$ as many: 1,000/2 = 500 and 2,000/4 = 500.</p>
+<p><b>2. Starting cells:</b> 6,000 + 500 + 500 = 7,000.</p>
+<p><b>3. Share that responded:</b> 1,000/7,000 = 14%.</p>
+<p><b>4. Compare:</b> on day 3, 3,000 of 9,000 cells have divided, which is 33%. That number is larger because each responding cell is now counted two or four times.</p>
+</div>
+
+<h2>Killing: specific lysis</h2>
+<p>The <b>chromium release assay</b> dates from 1968. Target cells take up radioactive chromium. Then killer cells are added at a known <b>effector-to-target ratio</b>, such as 25:1. When a target dies, its chromium leaks into the fluid.</p>
+<p>Two more wells are needed. Targets alone give the <b>spontaneous release</b>, the leak without killers. Targets burst with detergent give the <b>maximum release</b>. Then:</p>
+<p>$$\text{specific lysis} = \frac{\text{sample} - \text{spontaneous}}{\text{maximum} - \text{spontaneous}} \times 100\%$$</p>
+<div class="worked">
+<p><b>Worked problem: from counts to percent.</b> Spontaneous release is 300 cpm, maximum 2,300 cpm. With NK cells at 10:1 the fluid holds 900 cpm. What is the specific lysis?</p>
+<p><b>1. Released because of the killers:</b> 900 − 300 = 600 cpm.</p>
+<p><b>2. Most that could be released because of killers:</b> 2,300 − 300 = 2,000 cpm.</p>
+<p><b>3. Divide:</b> 600/2,000 = 30%.</p>
+<p><b>4. Check the test:</b> the leak is 300/2,300 = 13% of the maximum. If targets leak much more than that, a real effect is hard to see. Many labs want it below about 20 to 30%.</p>
+</div>
+<p>Lysis is read at several ratios. A better group of killers reaches the same lysis with fewer cells. Because chromium is radioactive, many labs now use dyes or enzymes that leak out, or they count dead targets in a flow cytometer. The formula stays the same.</p>
+
+<h2>Reading results together</h2>
+<p>The tests can disagree, and the disagreement is often the finding. If 2% of CD8 T cells bind the tetramer and 0.3% make interferon gamma, many matching cells are there but silent. This is seen when a virus or a tumor has been present for a long time. The reverse needs care too: some cells release interferon gamma and do not kill.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the background.</b> Subtract the spontaneous release, above and below. Subtract the spots without peptide.</li>
+<li><b>Mixing up shares at the end and at the start.</b> Divide each CFSE peak by $2^n$ first.</li>
+<li><b>Reading spots per well as spots per million.</b> Check how many cells went into the well.</li>
+<li><b>Taking a tetramer count for a sign of function.</b> It shows recognition.</li>
+</ul>

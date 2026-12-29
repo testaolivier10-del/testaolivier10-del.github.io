@@ -1,0 +1,72 @@
+{
+ "topic": "t-cell-assays",
+ "hook": "A vaccine trial ends, and someone asks: did it work on T cells? Antibody can be measured in a drop of serum. A T cell response is made of cells, and only a few in a thousand of them matter. How do you count those, and how do you find out what they can do?",
+ "prereq": [
+  {
+   "q": "What does a flow cytometer measure?",
+   "options": [
+    "The dyes on each single cell",
+    "The weight of a tissue",
+    "The DNA sequence of a cell"
+   ],
+   "correct": 0,
+   "why": "Cells pass a laser one at a time, and the light from their dyes is recorded.",
+   "review": "flow-cytometry"
+  },
+  {
+   "q": "Why does a T cell receptor let go of its target quickly?",
+   "options": [
+    "Its grip on one peptide-MHC complex is weak",
+    "It is cut off by an enzyme",
+    "It has two binding sites"
+   ],
+   "correct": 0,
+   "why": "Its dissociation constant is about 1 to 100 µM.",
+   "review": "t-cell-receptor-structure"
+  }
+ ],
+ "figure": {
+  "figure": "t-cell-assays-dye",
+  "caption": "Four peaks tell a family history: 0, 1, 2 and 3 divisions."
+ },
+ "chain": [
+  {
+   "cause": "T cells are few and look alike",
+   "effect": "a test must pick them by what they recognize or do"
+  },
+  {
+   "cause": "A tetramer copies the target of one receptor",
+   "effect": "cells that fit are stained and counted"
+  },
+  {
+   "cause": "A peptide is added to living cells",
+   "effect": "those that fit release cytokines, divide or kill"
+  },
+  {
+   "cause": "Each of these is measured on its own",
+   "effect": "the number of cells and their abilities can be compared"
+  }
+ ],
+ "ideas": [
+  "Tetramer: how many fit?",
+  "ELISPOT and staining inside the cell: how many make a cytokine?",
+  "CFSE: how often did they divide?",
+  "Killing test: do targets die?",
+  "Subtract the background, and include a control that must work."
+ ],
+ "misconception": {
+  "wrong": "If the tetramer binds, the T cell works.",
+  "right": "The tetramer shows that the receptor fits. A cell can fit and still fail to respond."
+ },
+ "check": [
+  "imm-t-cell-assays-1",
+  "imm-t-cell-assays-2",
+  "imm-t-cell-assays-6",
+  "imm-t-cell-assays-7",
+  "imm-t-cell-assays-9",
+  "imm-t-cell-assays-12",
+  "imm-t-cell-assays-13",
+  "imm-t-cell-assays-15"
+ ],
+ "summary": "T cell responses are measured cell by cell. MHC tetramers count cells that fit a peptide. ELISPOT and intracellular staining count cells that make a cytokine. Dye dilution shows divisions, and dividing each group by two to the power of its divisions gives the number of cells at the start. Killing is measured as specific lysis, corrected for the leak without killers. No single test answers every question."
+}

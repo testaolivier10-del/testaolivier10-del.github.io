@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "t-cell-assays-s1": {
+   "kind": "quantitative",
+   "title": "Counting deaths by what leaks out",
+   "text": "Target cells filled with radioactive chromium are mixed with CD8 T cells. After four hours the radioactivity in the fluid is measured in counts per minute (cpm). Each well holds 10,000 targets.",
+   "invented": true,
+   "table": {
+    "caption": "Chromium release after four hours (invented data for practice)",
+    "cols": [
+     "Well",
+     "Chromium in the fluid (cpm)"
+    ],
+    "rows": [
+     [
+      "targets alone (spontaneous release)",
+      "420"
+     ],
+     [
+      "targets burst with detergent (maximum release)",
+      "2,820"
+     ],
+     [
+      "T cells at 50:1",
+      "2,100"
+     ],
+     [
+      "T cells at 25:1",
+      "1,620"
+     ],
+     [
+      "T cells at 50:1, targets with an unrelated peptide",
+      "492"
+     ]
+    ]
+   }
+  },
+  "t-cell-assays-s2": {
+   "kind": "quantitative",
+   "title": "Reading generations",
+   "text": "T cells are filled with the dye CFSE and stimulated with a peptide. Four days later a flow cytometer sorts the living cells by brightness. Suppose that no cells died.",
+   "invented": true,
+   "table": {
+    "caption": "CFSE after four days (invented data for practice)",
+    "cols": [
+     "Divisions",
+     "Brightness",
+     "Cells counted"
+    ],
+    "rows": [
+     [
+      "0",
+      "2,400",
+      "4,000"
+     ],
+     [
+      "1",
+      "1,200",
+      "800"
+     ],
+     [
+      "2",
+      "600",
+      "1,200"
+     ],
+     [
+      "3",
+      "300",
+      "1,600"
+     ]
+    ]
+   }
+  },
+  "t-cell-assays-s3": {
+   "kind": "quantitative",
+   "title": "Spots on a plate",
+   "text": "Blood cells from a vaccinated person go into wells coated with antibody to interferon gamma, 200,000 cells in each. After a day each cell that released it has left one spot.",
+   "invented": true,
+   "table": {
+    "caption": "ELISPOT for interferon gamma (invented data for practice)",
+    "cols": [
+     "Well",
+     "Spots in three wells"
+    ],
+    "rows": [
+     [
+      "no peptide",
+      "4, 6, 5"
+     ],
+     [
+      "peptide from the vaccine",
+      "45, 52, 47"
+     ],
+     [
+      "a substance that activates all T cells",
+      "too many to count"
+     ]
+    ]
+   }
+  },
+  "t-cell-assays-s4": {
+   "kind": "quantitative",
+   "title": "Present or working?",
+   "text": "CD8 T cells of two people are tested in two ways. A tetramer counts the cells that fit one viral peptide. Then the peptide is added, and the cells that make interferon gamma are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Two tests of the same cells (invented data for practice)",
+    "cols": [
+     "Person",
+     "Bind the tetramer (% of CD8 T cells)",
+     "Make interferon gamma (% of CD8 T cells)"
+    ],
+    "rows": [
+     [
+      "1: recovered from the virus",
+      "1.5",
+      "1.2"
+     ],
+     [
+      "2: has carried the virus for ten years",
+      "3.2",
+      "0.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-cell-assays-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the specific lysis at 25:1, in percent. Then give the number.",
+   "stimulus": "t-cell-assays-s1",
+   "why": {
+    "correct": "$\\frac{1620 - 420}{2820 - 420} \\times 100 = \\frac{1200}{2400} \\times 100 = 50\\%$."
+   },
+   "setup": {
+    "answer": "(1620 - 420) / (2820 - 420) * 100",
+    "mistakes": [
+     {
+      "expr": "1620 / 2820 * 100",
+      "why": "You left out the spontaneous release. Subtract it above and below."
+     },
+     {
+      "expr": "(1620 - 420) / 2820 * 100",
+      "why": "Subtract the spontaneous release from the maximum as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "specificLysis",
+      "args": [
+       1620,
+       420,
+       2820
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the specific lysis at 50:1, in percent?",
+   "stimulus": "t-cell-assays-s1",
+   "why": {
+    "correct": "$\\frac{2100 - 420}{2400} = \\frac{1680}{2400} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificLysis",
+     "args": [
+      2100,
+      420,
+      2820
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2100,
+        2820
+       ]
+      },
+      "why": "Subtract the 420 cpm that leak out without any T cells, above and below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row tell you?",
+   "stimulus": "t-cell-assays-s1",
+   "options": [
+    "The targets hold less chromium in this well",
+    "The T cells were dead when they were added",
+    "The killing depends on the right peptide",
+    "The detergent did not reach these targets"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "(492 − 420)/2,400 = 3%. This control belongs in each such test.",
+    "options": [
+     "What differs is the peptide. The low count shows that few cells died.",
+     "The same T cells kill 70% of the targets with the right peptide.",
+     "Right: with an unrelated peptide the lysis is only 3%, at the same number of T cells.",
+     "Detergent is used in another well, to find the maximum."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many T cells were added to a well at 25:1?",
+   "stimulus": "t-cell-assays-s1",
+   "why": {
+    "correct": "$25 \\times 10{,}000 = 250{,}000$ T cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      10000
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "You divided. The ratio gives 25 T cells for each target."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is the brightness of the last group one eighth of the first?",
+   "stimulus": "t-cell-assays-s2",
+   "options": [
+    "Each of three divisions halves the dye per cell",
+    "The dye fades by one eighth in four days",
+    "Peptide pushes the dye out of the cell",
+    "Each of eight divisions removes an equal amount"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two daughter cells share the dye of the mother cell.",
+    "options": [
+     "Right: $2^3 = 8$.",
+     "Then the undivided cells would have faded too.",
+     "The dye is fixed to proteins in the cell and shared out at division.",
+     "The group has divided three times, and each division halves the dye."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many of the cells at the start gave rise to the cells that have divided?",
+   "stimulus": "t-cell-assays-s2",
+   "why": {
+    "correct": "Divide each group by $2^n$: $\\frac{800}{2} + \\frac{1200}{4} + \\frac{1600}{8} = 400 + 300 + 200 = 900$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        800,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1200,
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1600,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 3600,
+      "why": "These are the cells on day 4. Each group has doubled $n$ times, so divide by $2^n$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3600,
+        8
+       ]
+      },
+      "why": "The groups have divided different numbers of times. Work group by group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What percentage of all the cells at the start responded by dividing?",
+   "stimulus": "t-cell-assays-s2",
+   "why": {
+    "correct": "At the start there were $4000 + 900 = 4900$ cells. $\\frac{900}{4900} = 18.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      900,
+      4900
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3600,
+        7600
+       ]
+      },
+      "why": "This is the share of divided cells on day 4. Go back to the cells at the start."
+     },
+     {
+      "value": 22.5,
+      "why": "You divided by the 4,000 undivided cells. The start also includes the 900."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On day 4, 47% of the cells have divided, but only about 18% of the starting cells responded. Why do the two numbers differ?",
+   "stimulus": "t-cell-assays-s2",
+   "options": [
+    "Cells that divide do so with other peptides later on",
+    "Cells that divide are counted many times over",
+    "Cells that did not divide were lost from the count",
+    "Cells that divide become brighter and easier to see"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The share at the end tells how many cells there are. The share at the start tells how common the matching cells were.",
+    "options": [
+     "There was one peptide in the dish.",
+     "Right: one responding cell leaves 2, 4 or 8 daughters, and a silent cell stays one.",
+     "The 4,000 undivided cells are in the table.",
+     "They become dimmer."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells per million respond to the vaccine peptide? Subtract the background first.",
+   "stimulus": "t-cell-assays-s3",
+   "why": {
+    "correct": "Means: 48 and 5. $48 - 5 = 43$ per 200,000, and $43 \\times 5 = 215$ per million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mean",
+         "args": [
+          45,
+          52,
+          47
+         ]
+        },
+        {
+         "fn": "mean",
+         "args": [
+          4,
+          6,
+          5
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "You left out the background of 5 spots per well."
+     },
+     {
+      "value": 43,
+      "why": "That is per 200,000 cells. A million is five times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the third kind of well for?",
+   "stimulus": "t-cell-assays-s3",
+   "options": [
+    "To count the T cells that fit the vaccine",
+    "To measure the background without peptide",
+    "To kill cells that would release interferon gamma",
+    "To show that the cells and the plate work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A positive control tells you that a low number is really low.",
+    "options": [
+     "It activates T cells whatever their receptor is.",
+     "That is what the first kind of well does.",
+     "It makes them release it.",
+     "Right: if this well stayed empty, no result from the plate could be trusted."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same cells are placed on a plate coated with antibody to IL-4, with the vaccine peptide. There are 5 spots, as without peptide. What is the best conclusion?",
+   "stimulus": "t-cell-assays-s3",
+   "options": [
+    "The vaccine blocks the gene for interferon gamma",
+    "The person has no T cells against the vaccine",
+    "The person lacks Th2 cells for any antigen",
+    "The response to this peptide is not of the Th2 kind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The method can also tell the kind of helper cell.",
+    "options": [
+     "The first plate shows much interferon gamma.",
+     "The interferon gamma plate shows about 215 per million.",
+     "The test covers one peptide. Other Th2 cells may exist.",
+     "Right: many cells answer with interferon gamma and none above background with IL-4."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In person 2, what percentage of the cells that fit the peptide make interferon gamma?",
+   "stimulus": "t-cell-assays-s4",
+   "why": {
+    "correct": "$\\frac{0.4}{3.2} = 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.4,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the value for person 1."
+     },
+     {
+      "value": 2.8,
+      "why": "That is the difference. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two tests together show about person 2?",
+   "stimulus": "t-cell-assays-s4",
+   "options": [
+    "The tetramer binds cells with the wrong receptor",
+    "Many cells fit, and most of them do not respond",
+    "Few cells fit, and most of them respond",
+    "Many cells fit, and each of them responds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After years of contact with a virus, T cells can lose their functions one by one.",
+    "options": [
+     "A tetramer can bind falsely, but the other person shows close agreement of the tests.",
+     "Right: person 2 has twice as many matching cells as person 1, and a third of the working ones.",
+     "3.2% is a high share of cells that fit.",
+     "0.4% is far less than 3.2%."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know whether the cells of person 2 can still kill. Which test answers this most directly?",
+   "stimulus": "t-cell-assays-s4",
+   "options": [
+    "An ELISA for antibody against the virus",
+    "A killing test with targets that carry the peptide",
+    "A larger tetramer count with more blood",
+    "A CFSE test with the same peptide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose the test by the question: how many, do they divide, what do they release, do they kill?",
+    "options": [
+     "Antibody comes from the B cell line.",
+     "Right: it measures the death of targets. Interferon gamma and killing do not always go together.",
+     "This would count cells more exactly and say nothing about what they do.",
+     "This would show whether they divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an MHC tetramer detect?",
+   "options": [
+    "T cells that release four cytokines at once",
+    "T cells that have divided four times",
+    "T cells that carry four different receptors",
+    "T cells that fit one peptide on one MHC"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It counts by recognition, not by function.",
+    "options": [
+     "Cytokines are found by staining inside the cell or by ELISPOT.",
+     "Division is followed with a dye such as CFSE.",
+     "A T cell has one kind of receptor, seldom two.",
+     "Right: it copies what the T cell would see on a presenting cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements explain why four joined copies work better than one? Select all that apply.",
+   "options": [
+    "Several bonds at once hold much longer",
+    "Four copies carry four different peptides",
+    "Four copies fit any T cell receptor",
+    "A single T cell receptor holds its target weakly"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Weak bonds, many at once: the same trick as in IgM.",
+    "options": [
+     "This is avidity.",
+     "All four carry the same peptide.",
+     "They fit receptors for that peptide on that MHC molecule.",
+     "A single copy falls off within seconds."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-assays-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-cell-assays",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab must send living T cells that recognize one peptide on to a further experiment. Which method gives them? Select all that apply.",
+   "options": [
+    "Tetramer staining and cell sorting",
+    "ELISPOT",
+    "Chromium release",
+    "Intracellular cytokine staining"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Staining inside a cell requires opening it.",
+    "options": [
+     "The cells are marked from outside and stay alive.",
+     "It leaves spots on a plate, not a tube of selected cells.",
+     "It measures dying targets and picks out no T cells.",
+     "The cells are fixed and their membranes opened, so they are dead."
+    ]
+   }
+  }
+ ]
+}
