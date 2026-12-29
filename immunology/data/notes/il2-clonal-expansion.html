@@ -1,0 +1,55 @@
+<p>A naive mouse has perhaps 100 CD8 T cells for one viral peptide. A week after infection it can have several million. The basic plan was drawn in Clonal selection and the adaptive response: find the match, copy it. This topic asks how a cell that has rested for months can suddenly do that.</p>
+
+<h2>Who fits, and how many</h2>
+<p>Of all naive T cells, often just 1 in 100,000 to 1 in a million fits a given peptide-MHC complex. A peptide with more fitting cells tends to get the larger response.</p>
+
+<h2>IL-2: the message and the ear</h2>
+<p>Signals 1 and 2 switch on two genes that belong together. One is for <b>IL-2</b>. The other is for <b>CD25</b>, the alpha chain of the IL-2 receptor.</p>
+<p>A resting T cell has a receptor of two chains, beta and the common gamma chain. It holds IL-2 weakly. With CD25 it becomes the <b>high-affinity IL-2 receptor</b>, which binds about 100 times more tightly.</p>
+<figure id="fig-receptor" data-fig="il2-clonal-expansion-receptor"><figcaption>Alpha improves the grip. Beta and gamma carry the signal.</figcaption></figure>
+<p>The signal takes the route you know from JAK-STAT signaling: JAK1 and JAK3, then STAT5. The cell survives, grows and divides. Since it can use its own IL-2, this is autocrine signaling, and it helps activated neighbors too. CD8 T cells often live on the IL-2 of CD4 T cells.</p>
+<p>One group of CD4 T cells, whose job is to hold others back, carries CD25 all the time. These cells soak up IL-2 and depend on it. So IL-2 feeds the response and also its control. Mice without IL-2 or CD25 do not simply have weak immunity. They develop autoimmunity.</p>
+<div class="worked">
+<p><b>Worked problem: who hears it?</b> Free IL-2 is at 5 pM. A cell needs 10% of its receptors filled to start dividing. K<sub>d</sub> is 10 pM with CD25 and 1,000 pM without. Which cells divide? At what level would a resting cell start?</p>
+<p><b>1. With CD25:</b> 5 / (5 + 10) = 33%. It divides.</p>
+<p><b>2. Without:</b> 5 / (5 + 1000) = 0.5%. It does not.</p>
+<p><b>3. Level for 10%:</b> L / (L + 1000) = 0.10, so L = 100 / 0.9 = 111 pM. That is more than 20 times the level here.</p>
+</div>
+
+<h2>The burst</h2>
+<p>For about a day after activation the cell only grows. Then the divisions come fast. In mice, times between 2 and 6 hours have been measured for CD8 T cells in the first days. CD4 T cells usually divide more slowly and fewer times.</p>
+<p>How can a lab count divisions? It loads the cells with a dye that sticks to their proteins. At each division both daughters get half. A cell with 1/16 of the brightness has divided 4 times.</p>
+<div class="worked">
+<p><b>Worked problem: count the ancestors.</b> After two days a sample holds 500 cells with full brightness, 200 with one half and 1,200 with one quarter. What share of the original cells divided, if none died?</p>
+<p><b>1. Go back to ancestors:</b> 500 / 1 = 500. 200 / 2 = 100. 1,200 / 4 = 300.</p>
+<p><b>2. Original cells:</b> 500 + 100 + 300 = 900.</p>
+<p><b>3. Divided:</b> 400 of 900 = 44%.</p>
+<p><b>4. Compare</b> with the raw count: 1,400 of 1,900 cells (74%) are daughters. The daughters make the response look more common than it was.</p>
+</div>
+
+<h2>Fuel and parts</h2>
+<p>A naive T cell lives quietly. It burns a little glucose and fat in its mitochondria, by <b>oxidative phosphorylation</b>. This gives about 30 ATP for each glucose.</p>
+<p>After activation CD28 and IL-2 turn on the kinase <b>mTOR</b>, which senses growth signals and food. The transporter <b>GLUT1</b> moves to the surface, and glucose pours in. Now something odd happens. Most of the glucose ends as lactate, for 2 ATP each, even though oxygen is there. This is <b>aerobic glycolysis</b>. Otto Warburg saw it in tumor cells in the 1920s.</p>
+<figure id="fig-fuel" data-fig="il2-clonal-expansion-fuel"><figcaption>The mitochondria of the effector cell work too. They are just not where most of the glucose ends.</figcaption></figure>
+<p>The point is building. On the way to lactate some of the carbon is drawn off to make DNA, lipids and amino acids. A cell that must double in 6 hours needs parts more than it needs thrift.</p>
+<table class="compare">
+<thead><tr><th></th><th>Naive</th><th>Memory</th><th>Effector</th></tr></thead>
+<tbody>
+<tr><th>Glucose uptake</th><td>low</td><td>low</td><td>high</td></tr>
+<tr><th>Main source of ATP</th><td>mitochondria</td><td>mitochondria, much of it from fat</td><td>glycolysis and mitochondria</td></tr>
+<tr><th>mTOR</th><td>quiet</td><td>quiet, quickly awakened</td><td>active</td></tr>
+<tr><th>Built for</th><td>waiting</td><td>long life, fast restart</td><td>growth and attack</td></tr>
+</tbody>
+</table>
+<p>This matters in disease. In a tumor, cancer cells and T cells compete for the same glucose. And rapamycin, a drug that blocks mTOR, holds T cells back after a transplant.</p>
+
+<h2>After the burst</h2>
+<p>When the antigen is gone, IL-2 falls. Without its survival signal most of the clone dies by apoptosis, some 90 to 95% of it. The rest are memory cells. A brake at the end is as much a part of the plan as the burst at the start.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving IL-2 to the dendritic cell.</b> Activated T cells make most of it.</li>
+<li><b>Thinking that alpha signals.</b> CD25 improves the grip. Beta and gamma signal.</li>
+<li><b>Confusing fold and divisions.</b> 1,000 times is about 10 divisions.</li>
+<li><b>Calling aerobic glycolysis a lack of oxygen.</b> "Aerobic" says that oxygen is there.</li>
+</ul>

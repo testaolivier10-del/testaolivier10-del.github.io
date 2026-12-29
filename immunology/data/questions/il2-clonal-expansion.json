@@ -1,0 +1,775 @@
+{
+ "stimuli": {
+  "il2-clonal-expansion-s1": {
+   "kind": "quantitative",
+   "title": "Two receptors for one cytokine",
+   "text": "Resting T cells carry few receptors, made of beta and the common gamma chain. Activated T cells add the alpha chain. During a response a lymph node holds about 20 pM of free IL-2.",
+   "source": "Kd values as given in the review PMC3405730; the IL-2 level is chosen for practice",
+   "table": {
+    "caption": "Binding of IL-2 (rounded)",
+    "cols": [
+     "Receptor",
+     "K<sub>d</sub> for IL-2 (pM)"
+    ],
+    "rows": [
+     [
+      "beta and gamma",
+      "1,000"
+     ],
+     [
+      "alpha, beta and gamma",
+      "10"
+     ]
+    ]
+   }
+  },
+  "il2-clonal-expansion-s2": {
+   "kind": "quantitative",
+   "title": "A dye that halves",
+   "text": "T cells are loaded with a dye that is shared equally between the daughters at each division. After three days the brightness of single cells is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Dye in T cells after three days (invented data for practice)",
+    "cols": [
+     "Brightness",
+     "Divisions",
+     "Cells counted"
+    ],
+    "rows": [
+     [
+      "1,600",
+      "0",
+      "300"
+     ],
+     [
+      "800",
+      "1",
+      "120"
+     ],
+     [
+      "400",
+      "2",
+      "400"
+     ],
+     [
+      "200",
+      "3",
+      "2,400"
+     ],
+     [
+      "100",
+      "4",
+      "6,400"
+     ]
+    ]
+   }
+  },
+  "il2-clonal-expansion-s3": {
+   "kind": "quantitative",
+   "title": "From a few to millions",
+   "text": "A mouse has 200 naive CD8 T cells that fit one viral peptide. Eight days after infection it has 3.0 million. Then the virus is gone, and 95% of these cells die within weeks.",
+   "invented": true,
+   "table": {
+    "caption": "One family of T cells (invented data for practice)",
+    "cols": [
+     "Time",
+     "Cells that fit the peptide"
+    ],
+    "rows": [
+     [
+      "Before infection",
+      "200"
+     ],
+     [
+      "Day 8",
+      "3,000,000"
+     ],
+     [
+      "Day 40",
+      "?"
+     ]
+    ]
+   }
+  },
+  "il2-clonal-expansion-s4": {
+   "kind": "quantitative",
+   "title": "Fuel for three kinds of T cells",
+   "text": "CD8 T cells are studied with oxygen present. For each glucose, full use in the mitochondria gives about 30 ATP, and turning it into lactate gives 2.",
+   "invented": true,
+   "table": {
+    "caption": "What T cells do with glucose (invented data for practice)",
+    "cols": [
+     "T cells",
+     "Glucose taken up (units)",
+     "Share turned into lactate (%)",
+     "Use of fat for energy"
+    ],
+    "rows": [
+     [
+      "Naive",
+      "10",
+      "10",
+      "some"
+     ],
+     [
+      "Effector",
+      "200",
+      "85",
+      "little"
+     ],
+     [
+      "Memory",
+      "12",
+      "15",
+      "much"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-il2-clonal-expansion-1",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does CD25 add to the IL-2 receptor of a T cell?",
+   "options": [
+    "The enzyme that starts the signal",
+    "A much tighter grip on IL-2",
+    "The gene for IL-2",
+    "A channel through which IL-2 enters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CD25 is the alpha chain. Its tail inside the cell is very short.",
+    "options": [
+     "JAK1 and JAK3 do that. They sit on beta and gamma.",
+     "Right: with alpha the receptor binds about 100 times more tightly.",
+     "CD25 is a surface protein. The IL-2 gene lies in the nucleus.",
+     "IL-2 signals from outside."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-2",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the three-chain receptors is filled at 20 pM?",
+   "stimulus": "il2-clonal-expansion-s1",
+   "why": {
+    "correct": "$\\frac{20}{20 + 10} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        20,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That is the empty share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-3",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the two-chain receptors is filled at the same level?",
+   "stimulus": "il2-clonal-expansion-s1",
+   "why": {
+    "correct": "$\\frac{20}{20 + 1000} = 2.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        20,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          20,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the receptor with alpha."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-4",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many resting T cells sit next to an activated one that releases IL-2. Why do they not divide?",
+   "stimulus": "il2-clonal-expansion-s1",
+   "options": [
+    "Hardly any of their receptors are filled",
+    "IL-2 acts on the cell that made it and does not spread",
+    "They destroy IL-2 with an enzyme on their surface",
+    "Their receptors are filled, but they lack a nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Activation gives both: the cytokine and the ear for it. Bystanders stay calm.",
+    "options": [
+     "Right: about 2%, against 67% on the activated cell.",
+     "It does reach neighbors. They do not notice so little of it.",
+     "No such enzyme is part of this story.",
+     "T cells have a nucleus at each stage."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-5",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell has a brightness of 25. How many times has it divided?",
+   "stimulus": "il2-clonal-expansion-s2",
+   "why": {
+    "correct": "$\\frac{1600}{25} = 64 = 2^6$, so 6 divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      25,
+      1600
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is the fold loss of dye. Ask how many halvings give it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-6",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the original cells gave rise to the 2,400 cells with a brightness of 200?",
+   "stimulus": "il2-clonal-expansion-s2",
+   "why": {
+    "correct": "Three divisions make 8 cells from one: $\\frac{2400}{8} = 300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "You divided by 3, the number of divisions. Each division doubles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-7",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of the original cells divided at least once? Assume that no cell died.",
+   "stimulus": "il2-clonal-expansion-s2",
+   "why": {
+    "correct": "Original cells: $300 + \\frac{120}{2} + \\frac{400}{4} + \\frac{2400}{8} + \\frac{6400}{16} = 300 + 60 + 100 + 300 + 400 = 1160$. Divided: 860. $\\frac{860}{1160} = 74\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        60,
+        100,
+        300,
+        400
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        300,
+        60,
+        100,
+        300,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9320,
+        9620
+       ]
+      },
+      "why": "You counted the daughters. Go back to the original cells first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-8",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same test is run with an antibody that covers CD25. What would change?",
+   "stimulus": "il2-clonal-expansion-s2",
+   "options": [
+    "More cells become dim",
+    "Nothing, since IL-2 is still made",
+    "The dye halves in resting cells",
+    "More cells stay bright"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such an antibody is used to lower the risk of rejection after a kidney transplant.",
+    "options": [
+     "That would mean more divisions.",
+     "It is made and hardly heard.",
+     "The dye is diluted by division alone.",
+     "Right: without the tight receptor they respond poorly to IL-2 and divide less."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-9",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many divisions are needed to get from 200 to 3.0 million if no cell dies? Give one decimal place.",
+   "stimulus": "il2-clonal-expansion-s3",
+   "why": {
+    "correct": "$\\frac{3{,}000{,}000}{200} = 15{,}000$, and $\\log_2 15{,}000 = 13.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      200,
+      3000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15000,
+      "why": "That is the fold increase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-10",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that 10% of the cells die in each round, so each round multiplies the number by 1.8. Write the setup for the number of rounds. Then give the number.",
+   "stimulus": "il2-clonal-expansion-s3",
+   "why": {
+    "correct": "$\\frac{\\log 15{,}000}{\\log 1.8} = \\frac{4.176}{0.2553} = 16.4$ rounds."
+   },
+   "setup": {
+    "answer": "log(3000000/200) / log(1.8)",
+    "mistakes": [
+     {
+      "expr": "log(3000000/200) / log(2)",
+      "why": "That is without deaths. Each round multiplies by 1.8 here."
+     },
+     {
+      "expr": "log(3000000/200) / log(0.9)",
+      "why": "0.9 is the share that survives. The factor per round is 2 × 0.9."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "log10",
+        "args": [
+         15000
+        ]
+       },
+       {
+        "fn": "log10",
+        "args": [
+         1.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-11",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more cells that fit are there on day 40 than before the infection?",
+   "stimulus": "il2-clonal-expansion-s3",
+   "why": {
+    "correct": "$3{,}000{,}000 \\times 0.05 = 150{,}000$. $\\frac{150{,}000}{200} = 750$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000000.0,
+        0.05
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 150000,
+      "why": "That is the number of cells. Compare it with the 200 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-12",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many units of ATP does an effector cell get from its 200 units of glucose?",
+   "stimulus": "il2-clonal-expansion-s4",
+   "why": {
+    "correct": "Lactate: $170 \\times 2 = 340$. Mitochondria: $30 \\times 30 = 900$. Together 1,240."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        0.85,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        0.15,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        30
+       ]
+      },
+      "why": "That would be full use of all the glucose. 85% ends as lactate."
+     },
+     {
+      "value": 340,
+      "why": "You left out the 15% that is used in the mitochondria."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-13",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Full use of the glucose would give far more ATP. Why do effector cells turn most of it into lactate?",
+   "stimulus": "il2-clonal-expansion-s4",
+   "options": [
+    "They need speed and building blocks",
+    "They have no oxygen in the dish",
+    "They have lost their mitochondria",
+    "They use the lactate as their DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "ATP is not the scarce item. Carbon to build with is.",
+    "options": [
+     "Right: a cell that doubles every 6 hours must make new protein, lipid and DNA, and glycolysis supplies the parts.",
+     "Oxygen is present, as the text says.",
+     "They still use some of the glucose there.",
+     "DNA is made from other parts, some of which branch off from glycolysis."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-14",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug that blocks mTOR is given in a low dose during the first week of an infection. In mice, what did researchers find in the CD8 T cells later on?",
+   "stimulus": "il2-clonal-expansion-s4",
+   "options": [
+    "More glycolysis",
+    "A new T cell receptor",
+    "More memory cells",
+    "Faster growth of each cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The drug is rapamycin, best known for holding the immune response down. Dose and timing matter.",
+    "options": [
+     "mTOR drives glycolysis. Blocking it has the opposite effect.",
+     "Metabolism does not change receptor genes.",
+     "Right: with less mTOR activity, more cells take the memory path.",
+     "mTOR drives growth, and here it is blocked."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-15",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the IL-2 story.",
+   "why": {
+    "correct": "Make it, hear it, grow on it."
+   },
+   "specific": {
+    "frame": "An activated T cell makes IL-2 and puts up ___, the alpha chain of its receptor. IL-2 then signals through JAK1 and JAK3 to ___. The kinase ___ helps the cell to grow. Much of its glucose ends as ___.",
+    "slots": {
+     "a": {
+      "label": "Chain",
+      "options": [
+       "CD25",
+       "CD28"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD28 reads CD80 and CD86."
+      }
+     },
+     "b": {
+      "label": "Messenger",
+      "options": [
+       "STAT5",
+       "NFAT"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "NFAT helped to make IL-2. It is not used to read it."
+      }
+     },
+     "c": {
+      "label": "Kinase",
+      "options": [
+       "mTOR",
+       "ZAP-70"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ZAP-70 belongs to the T cell receptor signal."
+      }
+     },
+     "d": {
+      "label": "Product",
+      "options": [
+       "lactate",
+       "IL-2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IL-2 is a protein made from amino acids."
+      }
+     }
+    },
+    "model": "CD25 completes the receptor. IL-2 signals through JAK1 and JAK3 to STAT5. mTOR drives growth, and much of the glucose ends as lactate."
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-16",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which events follow from activation with both signals within the first day? Select all that apply.",
+   "options": [
+    "The T cell receptor genes are joined again",
+    "Most of the cells of the clone die off",
+    "CD25 appears on the surface",
+    "More GLUT1 goes to the surface"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "For about a day the cell grows. Then the fast divisions start.",
+    "options": [
+     "That is over since the thymus.",
+     "That comes after the antigen has gone, a week or more later.",
+     "Together with beta and gamma it makes the high-affinity receptor.",
+     "The cell takes up more glucose before it divides."
+    ]
+   }
+  },
+  {
+   "id": "imm-il2-clonal-expansion-17",
+   "unit": "t-cell-activation",
+   "topic": "il2-clonal-expansion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "T cells lack JAK3. They are activated with both signals and make IL-2. What happens next?",
+   "options": [
+    "They hear no IL-2 and hardly multiply",
+    "They multiply as usual, driven by CD28",
+    "They stop showing the T cell receptor",
+    "They use NFAT in place of STAT5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "First a route through calcium makes the cytokine. Then a second route, through JAK and STAT, reads it.",
+    "options": [
+     "Right: JAK3 sits on the common gamma chain and is needed for the signal to STAT5.",
+     "CD28 raises IL-2. The IL-2 must still be heard.",
+     "The receptor does not depend on JAK3.",
+     "NFAT helped to make the IL-2. It does not carry the signal of IL-2."
+    ]
+   }
+  }
+ ]
+}

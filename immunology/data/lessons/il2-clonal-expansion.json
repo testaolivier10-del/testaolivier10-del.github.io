@@ -1,0 +1,76 @@
+{
+ "topic": "il2-clonal-expansion",
+ "hook": "A naive T cell is among the quietest cells of the body. It is barely larger than its own nucleus. A day after activation it has swollen to about twice its width. Then it divides, and its daughters divide, in mice about every 6 hours. Few cells of any tumor grow so fast.",
+ "prereq": [
+  {
+   "q": "Which switches turn on the IL-2 gene?",
+   "options": [
+    "NFAT, AP1 and NF-κB",
+    "STAT5 alone",
+    "AIRE"
+   ],
+   "correct": 0,
+   "why": "They come from calcium and DAG.",
+   "review": "t-cell-receptor-signaling"
+  },
+  {
+   "q": "Which chain do the receptors for IL-2, IL-4 and IL-7 share?",
+   "options": [
+    "The common gamma chain",
+    "CD3",
+    "CD28"
+   ],
+   "correct": 0,
+   "why": "JAK3 sits on it.",
+   "review": "cytokines-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "il2-clonal-expansion-receptor",
+  "caption": "One extra chain changes who can hear the message."
+ },
+ "chain": [
+  {
+   "cause": "Signals 1 and 2 reach the nucleus",
+   "effect": "the cell makes IL-2 and CD25"
+  },
+  {
+   "cause": "CD25 joins beta and gamma",
+   "effect": "the cell can hear picomolar amounts of IL-2"
+  },
+  {
+   "cause": "IL-2 signals through JAK1, JAK3 and STAT5, and mTOR is switched on",
+   "effect": "the cell grows, takes up glucose and divides"
+  },
+  {
+   "cause": "Fast divisions go on for several days",
+   "effect": "a few hundred cells become millions"
+  },
+  {
+   "cause": "Antigen and IL-2 run out",
+   "effect": "most of the cells die and some remain as memory cells"
+  }
+ ],
+ "ideas": [
+  "Alpha (CD25), beta and gamma: tight grip. Beta and gamma: weak grip.",
+  "Activated cells make IL-2 and the receptor for it. Bystanders cannot hear it.",
+  "A dye that halves shows how often a cell has divided.",
+  "Effector cells turn glucose into lactate to build fast. Naive and memory cells save fuel.",
+  "mTOR links growth signals to metabolism."
+ ],
+ "misconception": {
+  "wrong": "IL-2 makes any T cell nearby divide.",
+  "right": "Only T cells with the high-affinity receptor hear small amounts of IL-2. That receptor appears after activation."
+ },
+ "check": [
+  "imm-il2-clonal-expansion-1",
+  "imm-il2-clonal-expansion-2",
+  "imm-il2-clonal-expansion-4",
+  "imm-il2-clonal-expansion-5",
+  "imm-il2-clonal-expansion-6",
+  "imm-il2-clonal-expansion-9",
+  "imm-il2-clonal-expansion-11",
+  "imm-il2-clonal-expansion-13"
+ ],
+ "summary": "An activated T cell makes IL-2 and adds CD25 to its IL-2 receptor. The three-chain receptor grips IL-2 about 100 times more tightly, so activated cells hear it and bystanders do not. The signal runs through JAK1, JAK3 and STAT5. After a day of growth the cell divides many times. To build so fast it turns glucose into lactate, driven by CD28 and mTOR. When the antigen is gone, most of the clone dies."
+}

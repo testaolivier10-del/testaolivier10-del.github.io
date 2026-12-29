@@ -5570,10 +5570,7 @@
   {
    "id": "two-signal-model",
    "term": "two-signal model",
-   "aliases": [
-    "signal 1",
-    "signal 2"
-   ],
+   "aliases": [],
    "taughtIn": "costimulation-cd28",
    "dependsOn": [
     "costimulation"
@@ -5671,9 +5668,7 @@
   {
    "id": "high-affinity-il-2-receptor",
    "term": "high-affinity IL-2 receptor",
-   "aliases": [
-    "IL-2 receptor"
-   ],
+   "aliases": [],
    "taughtIn": "il2-clonal-expansion",
    "dependsOn": [
     "common-gamma-chain"
@@ -6797,6 +6792,78 @@
    "taughtIn": "immune-response-timeline",
    "dependsOn": [
     "lymph-node"
+   ]
+  },
+  {
+   "id": "central-memory-t-cell",
+   "term": "central memory T cell",
+   "aliases": [
+    "TCM",
+    "central memory"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "memory-cell",
+    "ccr7"
+   ]
+  },
+  {
+   "id": "effector-memory-t-cell",
+   "term": "effector memory T cell",
+   "aliases": [
+    "TEM",
+    "effector memory"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "memory-cell",
+    "ccr7"
+   ]
+  },
+  {
+   "id": "tissue-resident-memory-t-cell",
+   "term": "tissue-resident memory T cell",
+   "aliases": [
+    "TRM",
+    "resident memory T cell",
+    "resident memory cell"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "memory-cell"
+   ]
+  },
+  {
+   "id": "cd45ra",
+   "term": "CD45RA",
+   "aliases": [
+    "CD45RO"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "cd-marker"
+   ]
+  },
+  {
+   "id": "homeostatic-proliferation",
+   "term": "homeostatic proliferation",
+   "aliases": [
+    "homeostatic division"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "memory-cell"
+   ]
+  },
+  {
+   "id": "memory-precursor-cell",
+   "term": "memory precursor cell",
+   "aliases": [
+    "memory precursor"
+   ],
+   "taughtIn": "memory-t-cells",
+   "dependsOn": [
+    "contraction-phase"
    ]
   }
  ],
