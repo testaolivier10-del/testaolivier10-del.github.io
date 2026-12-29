@@ -1,0 +1,64 @@
+<p>Does rolling your legs on a foam roller make them less sore after a hard run? Four trials have asked. Three are significant, and the most precise one is not. Does the majority win? No. "Significant or not" is a poor summary of a study. Its estimate and its standard error say far more, and they can be combined.</p>
+
+<h2>First find the studies</h2>
+<p>A <b>systematic review</b> treats the search like an experiment. The steps are written down, and often registered, before it starts:</p>
+<ol>
+<li>State the question: which people, which treatment, compared with what, which outcome.</li>
+<li>Set the rules for which studies count.</li>
+<li>Search several databases, and look for unpublished results too.</li>
+<li>Let two people choose the studies and copy out the numbers, separately.</li>
+<li>Judge the quality of each study: random assignment, blinding, dropouts.</li>
+<li>Combine the numbers, if the studies are alike enough.</li>
+</ol>
+<p>The last step is the <b>meta-analysis</b>. An ordinary review, by contrast, may cite the studies that the author happens to know or like.</p>
+
+<h2>Then weigh them</h2>
+<p>A plain mean would treat a trial with 20 runners like one with 200. So each study gets an <b>inverse variance weight</b>:</p>
+<p>$$w = \frac{1}{SE^2} \qquad \text{combined effect} = \frac{\text{sum of } w \times \text{effect}}{\text{sum of } w} \qquad SE = \frac{1}{\sqrt{\text{sum of } w}}$$</p>
+<div class="worked">
+<p><b>Worked problem: combine four trials.</b> Effects are differences in soreness on a scale from 0 to 100, rolling minus no rolling (invented data): −8 (SE 4), −3 (SE 2), −5 (SE 2.5) and −12 (SE 5).</p>
+<p><b>1. Weights.</b> $\frac{1}{16} = 0.0625$, $\frac{1}{4} = 0.25$, $\frac{1}{6.25} = 0.16$ and $\frac{1}{25} = 0.04$. Sum: 0.5125.</p>
+<p><b>2. Weight × effect.</b> −0.50, −0.75, −0.80 and −0.48. Sum: −2.53.</p>
+<p><b>3. Combined effect.</b> $\frac{-2.53}{0.5125} = -4.9$ points.</p>
+<p><b>4. Standard error.</b> $\frac{1}{\sqrt{0.5125}} = 1.40$, smaller than the 2 of the best trial.</p>
+<p><b>5. 95% interval.</b> $-4.9 \pm 1.96 \times 1.40$, or −7.7 to −2.2.</p>
+<p><b>6. Read it.</b> Taken together, the trials point to a small drop in soreness. The first trial alone gave −15.8 to −0.2, and the second −6.9 to 0.9.</p>
+</div>
+<figure id="fig-forest" data-fig="meta-forest-foam-rolling"><figcaption>The four trials as a forest plot. The dashed line marks the combined effect.</figcaption></figure>
+<p>In a <b>forest plot</b>, each study is a square with its confidence interval. The size of the square shows the weight. The diamond is the combined effect, and its left and right tips are the ends of the interval. The vertical line is "no effect": 0 for differences, 1 for ratios. Risk ratios and odds ratios are combined as logs and then turned back.</p>
+
+<h2>Do the studies agree?</h2>
+<p>The calculation above is a <b>common-effect</b> model, also called fixed-effect. It assumes that all trials estimate the same true effect and differ by chance. Often that is doubtful, because people, doses and methods differ. Differences beyond chance are called <b>heterogeneity</b>.</p>
+<p>Q measures it: the sum of $w \times (\text{effect} - \text{combined effect})^2$. If chance is the only cause, Q lies near its degrees of freedom, the number of studies minus 1. From Q you get</p>
+<p>$$I^2 = \frac{Q - df}{Q} \times 100\%$$</p>
+<div class="worked">
+<p><b>Worked problem: chance or more?</b> For the four trials, Q = 3.5. For a review of nine trials of another treatment, Q = 27. Compare.</p>
+<p><b>1. Rolling.</b> df = 3, so $I^2 = \frac{3.5 - 3}{3.5} = 14\%$. Chance explains nearly all of the differences.</p>
+<p><b>2. The other review.</b> df = 8, so $I^2 = \frac{27 - 8}{27} = 70\%$. Most of the variation is more than chance.</p>
+<p><b>3. What to do.</b> In the second case, one common effect is hard to believe. Use random effects, and ask why the trials differ.</p>
+</div>
+<p>If Q is smaller than df, $I^2$ is set to 0%. As a rough guide, up to 40% may not matter much, and above 75% is a lot. With few studies, $I^2$ is itself very uncertain, so do not treat these numbers as strict cutoffs.</p>
+<table class="compare">
+<thead><tr><th></th><th>Common effect</th><th>Random effects</th></tr></thead>
+<tbody>
+<tr><th>Assumes</th><td>one true effect</td><td>true effects that vary around a mean</td></tr>
+<tr><th>Estimates</th><td>that effect</td><td>the mean of the effects</td></tr>
+<tr><th>Weights</th><td>1/SE²</td><td>more equal, so small studies count more</td></tr>
+<tr><th>Interval</th><td>narrower</td><td>wider, if the studies differ</td></tr>
+</tbody>
+</table>
+<p>Choose the model from what you know about the studies, not by which result looks better.</p>
+
+<h2>Which studies are missing?</h2>
+<p>Plot each effect against its standard error, with the precise studies at the top. Small studies scatter more, so the points form an upside-down funnel. If publication bias has removed small studies with weak results, a lower corner is empty and the combined effect is too large.</p>
+<figure id="fig-funnel" data-fig="meta-funnel-two"><figcaption>The same studies twice. On the right, small ones with weak results are missing. The dashed lines show where 95% of studies should fall.</figcaption></figure>
+<p>A lopsided <b>funnel plot</b> can have other causes. Small trials may have treated sicker people, for example. And with fewer than about ten studies, the plot shows little.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting votes.</b> "Three of five were significant" ignores size and precision.</li>
+<li><b>Weighting by SE.</b> The weight is one over its square.</li>
+<li><b>Averaging apples and bricks.</b> A mean over very different treatments answers no question.</li>
+<li><b>Trusting the diamond blindly.</b> Biased studies give a biased diamond.</li>
+<li><b>Reading the line at 1 as 0</b>, or the other way round. Check if the plot shows ratios or differences.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "meta-analysis",
+ "hook": "One trial says that foam rolling eases sore muscles. Another finds almost nothing. A third is in between. You could count the votes. It is far better to let each study speak as loudly as it is precise.",
+ "prereq": [
+  {
+   "q": "Study 1 has a standard error of 2, study 2 of 4. Which is more precise?",
+   "options": [
+    "Study 1",
+    "Study 2",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": "A smaller standard error means a more precise estimate.",
+   "review": "standard-error-bars"
+  },
+  {
+   "q": "What is publication bias?",
+   "options": [
+    "Significant results are published more often than the others",
+    "Journals print results with typing errors",
+    "Authors publish the same study twice"
+   ],
+   "correct": 0,
+   "why": "So the published studies are a biased sample of all studies.",
+   "review": "p-hacking-reproducibility"
+  }
+ ],
+ "figure": {
+  "figure": "meta-forest-foam-rolling",
+  "caption": "Square: one trial. Its size shows the weight. Diamond: all of them together."
+ },
+ "chain": [
+  {
+   "cause": "A plan fixes the question and the rules before the search",
+   "effect": "the choice of studies does not depend on their results"
+  },
+  {
+   "cause": "Each study gets the weight 1/SE²",
+   "effect": "precise studies pull the mean toward themselves"
+  },
+  {
+   "cause": "The weights add up",
+   "effect": "the combined estimate is more precise than any single one"
+  },
+  {
+   "cause": "The studies differ by more than chance",
+   "effect": "you use random effects, and look for the reason"
+  }
+ ],
+ "ideas": [
+  "Combined effect = sum of (weight × effect) ÷ sum of weights, with weight = 1/SE².",
+  "Its standard error is 1 ÷ √(sum of weights).",
+  "<i>I</i>² = (Q − df)/Q: the share of the variation beyond chance. Below 0, write 0%.",
+  "Ratios are combined on the log scale.",
+  "A lopsided funnel plot warns of missing small studies."
+ ],
+ "misconception": {
+  "wrong": "A meta-analysis is always stronger evidence than a single trial.",
+  "right": "It is as good as the studies in it and the search behind it. One large, careful trial can be worth more than ten small, biased ones."
+ },
+ "check": [
+  "bst-meta-analysis-1",
+  "bst-meta-analysis-2",
+  "bst-meta-analysis-4",
+  "bst-meta-analysis-6",
+  "bst-meta-analysis-7",
+  "bst-meta-analysis-10",
+  "bst-meta-analysis-14",
+  "bst-meta-analysis-16"
+ ],
+ "summary": "A systematic review collects all studies on a question by a plan. A meta-analysis combines their estimates, with weights of 1/SE². The forest plot shows each study and the total. Check for heterogeneity with Q and I², use random effects if true effects may differ, and look at the funnel plot for missing studies."
+}

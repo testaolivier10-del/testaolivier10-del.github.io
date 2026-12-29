@@ -1,0 +1,1139 @@
+{
+ "stimuli": {
+  "meta-analysis-s1": {
+   "kind": "quantitative",
+   "title": "Music at the dentist",
+   "text": "Three trials let patients at the dentist listen to music or not, by lot. The outcome is anxiety on a scale from 20 to 80 points. The effect is the difference in means, music minus no music, so a negative number favors music.",
+   "invented": true,
+   "table": {
+    "caption": "Three trials of music at the dentist (invented data for practice)",
+    "cols": [
+     "Trial",
+     "Effect (points)",
+     "Standard error",
+     "Weight 1/SE²"
+    ],
+    "rows": [
+     [
+      "1",
+      "−6",
+      "3.0",
+      "0.111"
+     ],
+     [
+      "2",
+      "−2",
+      "1.5",
+      "0.444"
+     ],
+     [
+      "3",
+      "−9",
+      "4.5",
+      "0.049"
+     ]
+    ]
+   }
+  },
+  "meta-analysis-s2": {
+   "kind": "quantitative",
+   "title": "Hand soap with a scent",
+   "text": "Six trials in schools test if scented soap lowers the number of pupils with a stomach bug. The effect is a risk ratio, so 1 means no difference. The authors expected schools to differ and planned a random-effects meta-analysis.",
+   "invented": true,
+   "table": {
+    "caption": "Trials of scented soap. I² = 70%, Q = 16.6, df = 5, p = 0.005 (invented data for practice)",
+    "cols": [
+     "Trial",
+     "Risk ratio",
+     "95% interval"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.45",
+      "0.27 to 0.75"
+     ],
+     [
+      "2",
+      "0.62",
+      "0.44 to 0.87"
+     ],
+     [
+      "3",
+      "0.95",
+      "0.80 to 1.13"
+     ],
+     [
+      "4",
+      "0.58",
+      "0.36 to 0.94"
+     ],
+     [
+      "5",
+      "1.10",
+      "0.78 to 1.55"
+     ],
+     [
+      "6",
+      "0.70",
+      "0.52 to 0.94"
+     ],
+     [
+      "Common-effect result",
+      "0.81",
+      "0.72 to 0.92"
+     ],
+     [
+      "Random-effects result",
+      "0.73",
+      "0.58 to 0.94"
+     ]
+    ]
+   }
+  },
+  "meta-analysis-s3": {
+   "kind": "quantitative",
+   "title": "Eight trials, from small to large",
+   "text": "A review of a balance game for older people lists the trials by size. The effect is Cohen's <i>d</i> for balance. A positive value favors the game.",
+   "invented": true,
+   "table": {
+    "caption": "Effect and precision (invented data for practice)",
+    "cols": [
+     "Trial",
+     "Standard error",
+     "Effect (<i>d</i>)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.46",
+      "0.92"
+     ],
+     [
+      "2",
+      "0.42",
+      "0.81"
+     ],
+     [
+      "3",
+      "0.38",
+      "0.70"
+     ],
+     [
+      "4",
+      "0.35",
+      "0.76"
+     ],
+     [
+      "5",
+      "0.25",
+      "0.45"
+     ],
+     [
+      "6",
+      "0.18",
+      "0.30"
+     ],
+     [
+      "7",
+      "0.09",
+      "0.14"
+     ],
+     [
+      "8",
+      "0.07",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "meta-analysis-s4": {
+   "kind": "quantitative",
+   "title": "From search to result",
+   "text": "A team reviews trials of a mouth rinse. The plan was registered in advance. The search finds 1,840 records in four databases.",
+   "invented": true,
+   "table": {
+    "caption": "Records at each step (invented data for practice)",
+    "cols": [
+     "Step",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Records found",
+      "1,840"
+     ],
+     [
+      "Copies of the same record removed",
+      "410"
+     ],
+     [
+      "Excluded after reading title and abstract",
+      "1,310"
+     ],
+     [
+      "Excluded after reading the full text",
+      "104"
+     ],
+     [
+      "Studies in the review",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-meta-analysis-1",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which percentage of the total weight does trial 2 carry?",
+   "stimulus": "meta-analysis-s1",
+   "why": {
+    "correct": "The weights add up to $0.111 + 0.444 + 0.049 = 0.605$, and $\\frac{0.444}{0.605} = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            1.5,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              3,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              1.5,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              4.5,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "That gives each trial the same weight. Precise trials count more."
+     },
+     {
+      "value": 44.4,
+      "why": "0.444 is the weight itself. Divide it by the sum of the three weights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-2",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the combined effect with inverse variance weights. Then give it in points.",
+   "stimulus": "meta-analysis-s1",
+   "why": {
+    "correct": "$\\frac{-6 \\times 0.111 - 2 \\times 0.444 - 9 \\times 0.049}{0.605} = \\frac{-2.0}{0.605} = -3.3$ points."
+   },
+   "setup": {
+    "answer": "(-6*0.111 + -2*0.444 + -9*0.049) / (0.111 + 0.444 + 0.049)",
+    "mistakes": [
+     {
+      "expr": "(-6 + -2 + -9) / 3",
+      "why": "That is the plain mean. It counts the least precise trial as much as the best one."
+     },
+     {
+      "expr": "(-6*3 + -2*1.5 + -9*4.5) / (3 + 1.5 + 4.5)",
+      "why": "These weights grow with the standard error. The weight is 1/SE²."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           -6,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               3,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           -2,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               1.5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           -9,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               4.5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             3,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             1.5,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             4.5,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "bst-meta-analysis-3",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The standard error of the combined effect is $\\frac{1}{\\sqrt{\\text{sum of weights}}}$. Work it out.",
+   "stimulus": "meta-analysis-s1",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{0.605}} = 1.29$ points, smaller than that of any single trial. The 95% interval is $-3.3 \\pm 2.5$, or −5.8 to −0.8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              3,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              1.5,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              4.5,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         3,
+         1.5,
+         4.5
+        ]
+       ]
+      },
+      "why": "That is the mean of the three standard errors. Combining makes the estimate more precise."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              3,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              1.5,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              4.5,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of the sum first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-4",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The test statistic for heterogeneity is Q = 3.17 with 2 degrees of freedom. Use $I^2 = \\frac{Q - df}{Q}$ and give it in percent.",
+   "stimulus": "meta-analysis-s1",
+   "why": {
+    "correct": "$\\frac{3.17 - 2}{3.17} = 0.37$, or 37%. By chance alone, Q would be near its df, 2. With just three trials this number is very uncertain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.17,
+          2
+         ]
+        },
+        3.17
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3.17
+         ]
+        }
+       ]
+      },
+      "why": "That is the share you would expect from chance. Subtract df from Q on the top."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1.17,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Divide by Q, not by the degrees of freedom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-5",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Trials 1 and 2 both have p-values: 0.046 and 0.18. A blogger writes, \"One trial says yes, one says no, so nobody knows.\" What is the better reading?",
+   "stimulus": "meta-analysis-s1",
+   "options": [
+    "Trial 1 is right, because its p-value is below 0.05",
+    "Trial 2 is right, because it carries the most weight",
+    "The trials agree in direction and point to a small benefit",
+    "The trials contradict each other, so it is wrong to combine any of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Combine estimates, not verdicts.",
+    "options": [
+     "Trial 2 is the more precise one.",
+     "It counts most, but the others add information.",
+     "Right: counting significant and not significant studies throws the estimates away.",
+     "The estimates differ by 4 points, which their standard errors can explain."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-6",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trial would have the largest square in the forest plot, if the squares show the common-effect weights?",
+   "stimulus": "meta-analysis-s2",
+   "options": [
+    "Trial 1, since its effect is the strongest",
+    "Trial 3, as its interval is narrowest",
+    "Trial 5, since its interval reaches the farthest right",
+    "Trial 6, since its result was reported last"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For ratios, the pooling is done with the logs, as you know from intervals for risk ratios.",
+    "options": [
+     "The square shows the weight, not the size of the effect.",
+     "Right: on the log scale it runs from 0.80 to 1.13, the shortest of the six.",
+     "That shows where the interval lies, not how precise it is.",
+     "The order in the table does not matter."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-7",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does <i>I</i>² = 70% say here?",
+   "stimulus": "meta-analysis-s2",
+   "options": [
+    "70% of the trials found a benefit",
+    "The soap prevents 70% of the stomach bugs",
+    "There is a 70% chance that the trials differ",
+    "Most of the variation goes beyond chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rough guide of the Cochrane Handbook calls 50% to 90% substantial, and it warns against strict cutoffs.",
+    "options": [
+     "Four of six intervals lie below 1, and I² does not count trials.",
+     "The size of the effect is given by the risk ratio.",
+     "I² is not the probability of a hypothesis.",
+     "Right: the trials seem to have different true effects."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-8",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the random-effects interval wider than the common-effect one?",
+   "stimulus": "meta-analysis-s2",
+   "options": [
+    "It allows for true effects that differ by school",
+    "It leaves out the trials with the most extreme results",
+    "It uses a confidence level of 99% in place of 95%",
+    "It gives still more weight to the largest of the trials"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The estimate moved as well, from 0.81 to 0.73, since the smaller trials with stronger effects count more.",
+    "options": [
+     "Right: that is a second source of uncertainty.",
+     "All six trials are in both calculations.",
+     "Both are 95% intervals.",
+     "The weights become more equal, not less."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-9",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most useful next step for the authors?",
+   "stimulus": "meta-analysis-s2",
+   "options": [
+    "Remove trials until I² falls below 25%",
+    "Report the common-effect result, since its interval is narrower",
+    "Look for reasons, such as the age of the pupils",
+    "Stop, since heterogeneity makes any review worthless"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reasons should be named in the plan. If they were found afterward, they are ideas for the next study.",
+    "options": [
+     "Then the choice depends on the results.",
+     "It assumes one true effect, and the data speak against that.",
+     "Right: a planned comparison of subgroups may explain why the effect differs.",
+     "The reason for the differences can be the most useful finding."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-10",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the pattern?",
+   "stimulus": "meta-analysis-s3",
+   "options": [
+    "The larger the trial, the larger the effect",
+    "The smaller the trial, the larger the effect",
+    "Effect and size of the trial are not related",
+    "Small trials scatter evenly around the large ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a funnel plot, the lower corner on the side of \"no benefit\" would be empty.",
+    "options": [
+     "The largest trials have the smallest standard errors, and their effects are 0.14 and 0.10.",
+     "Right: a standard error of 0.46 goes with 0.92, and one of 0.07 with 0.10.",
+     "They rise and fall together with the standard error.",
+     "None of the small trials lies below them."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-11",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the combined effect of the two largest trials, with inverse variance weights?",
+   "stimulus": "meta-analysis-s3",
+   "why": {
+    "correct": "The weights are $\\frac{1}{0.09^2} = 123$ and $\\frac{1}{0.07^2} = 204$: $\\frac{0.14 \\times 123 + 0.10 \\times 204}{327} = 0.115$. The common-effect result of all eight is 0.19, and the random-effects result is 0.30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.14,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              0.09,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              0.07,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.09,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.07,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "That is the plain mean. The more precise trial counts more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-12",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What could explain this pattern? Select all that apply.",
+   "stimulus": "meta-analysis-s3",
+   "options": [
+    "Small trials with weak results were never published",
+    "The trials were assigned at random to be small or large",
+    "Small trials used frailer people, who gain more from the game",
+    "A larger effect gives a study a larger standard error"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A lopsided funnel is a warning. It does not prove that studies are missing.",
+    "options": [
+     "Right: this is publication bias.",
+     "Not a reason: this would remove a pattern, not create one.",
+     "Right: a true difference between small and large trials gives the same picture.",
+     "Not a reason: the standard error depends on scatter and sample size."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-13",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many studies end up in the review?",
+   "stimulus": "meta-analysis-s4",
+   "why": {
+    "correct": "$1840 - 410 = 1430$ to screen, $1430 - 1310 = 120$ to read in full, and $120 - 104 = 16$ studies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1840,
+          410
+         ]
+        },
+        1310
+       ]
+      },
+      104
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "Those were read in full. 104 of them were then excluded."
+     },
+     {
+      "value": 426,
+      "why": "First take away the 410 copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-14",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people read all 1,430 titles separately and then compare their lists. What is this good for?",
+   "stimulus": "meta-analysis-s4",
+   "options": [
+    "It doubles the sample size of the review",
+    "It removes publication bias",
+    "It makes the studies more alike",
+    "It catches slips and personal leanings in the choice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rules for including a study are written before the search.",
+    "options": [
+     "The sample size comes from the studies.",
+     "Unpublished studies are not in the databases at all.",
+     "The studies are what they are.",
+     "Right: their agreement can be measured with kappa."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-15",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nine of the 16 studies did not hide which rinse people got. What does a meta-analysis do about that?",
+   "stimulus": "meta-analysis-s4",
+   "options": [
+    "Nothing: it averages the bias in with the rest",
+    "It cancels the bias, since errors go in both directions",
+    "It lowers the weight of those nine studies",
+    "It removes the bias if the random-effects model is used"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A precise average of biased studies is precisely wrong.",
+    "options": [
+     "Right: so the review has to judge each study and test if the result holds without the weak ones.",
+     "A lack of blinding tends to push all results the same way.",
+     "The usual weights look at precision, not at quality.",
+     "That model deals with differing effects, not with biased ones."
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-16",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two trials of the same treatment each have a standard error of 2.0 points. What is the standard error of their combined effect?",
+   "why": {
+    "correct": "Each weight is $\\frac{1}{2^2} = 0.25$. The sum is 0.50, and $\\frac{1}{\\sqrt{0.50}} = 1.41$ points. Two equal trials cut the standard error by a factor of $\\sqrt{2}$, not by half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              2,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              2,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Half would take four such trials. Add the weights, then take 1 over the square root."
+     },
+     {
+      "value": 4,
+      "why": "Combining makes the standard error smaller, not larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-meta-analysis-17",
+   "unit": "evidence-practice",
+   "topic": "meta-analysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a systematic review and a meta-analysis?",
+   "options": [
+    "The two words mean the same",
+    "The first is made of trials, and the second is made of cohort studies",
+    "The first finds and judges studies, the second combines them",
+    "The first is done before a study, and the second after it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A meta-analysis without a systematic search may combine a handpicked set.",
+    "options": [
+     "Many papers do both, but they are two things.",
+     "Both can use either kind.",
+     "Right: a review can stop before the calculation if the studies are too different.",
+     "Both come after the studies that they include."
+    ]
+   }
+  }
+ ]
+}
