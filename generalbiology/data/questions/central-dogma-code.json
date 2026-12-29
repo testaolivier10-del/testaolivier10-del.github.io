@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "central-dogma-code-s1": {
+   "kind": "quantitative",
+   "title": "Four strains of a cider yeast",
+   "text": "A yeast makes vitamin V in three steps: P becomes Q, Q becomes R, and R becomes V. Each step has its own enzyme. Without vitamin V the yeast does not grow. The wild type and three mutant strains, each with one broken gene, are put on food without the vitamin. One substance at a time is then added.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on food without vitamin V (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Nothing added",
+     "+ Q",
+     "+ R",
+     "+ V"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "grows",
+      "grows",
+      "grows",
+      "grows"
+     ],
+     [
+      "Strain 1",
+      "no",
+      "grows",
+      "grows",
+      "grows"
+     ],
+     [
+      "Strain 2",
+      "no",
+      "no",
+      "no",
+      "grows"
+     ],
+     [
+      "Strain 3",
+      "no",
+      "no",
+      "grows",
+      "grows"
+     ]
+    ]
+   }
+  },
+  "central-dogma-code-s2": {
+   "kind": "visual",
+   "title": "Reading a snail’s message",
+   "text": "A cone snail makes short poisons from amino acids. This made-up mRNA codes for a very short one:<br><b>5′-GCAUGUGGAAACGAUGCUAAGU-3′</b><br>Use the table to read it.",
+   "invented": true,
+   "figure": "central-dogma-code-table"
+  },
+  "central-dogma-code-s3": {
+   "kind": "quantitative",
+   "title": "Alphabets with more letters",
+   "text": "Biologists ask why codons have three bases. One way to look at it is to count the codons that an alphabet can make. Labs have also built DNA with extra kinds of bases. In 2019 one group reported DNA with eight.",
+   "source": "Counting; eight-letter DNA was reported by Hoshika and others, Science, 2019",
+   "table": {
+    "caption": "Four ways to write a code",
+    "cols": [
+     "Case",
+     "Kinds of bases",
+     "Bases in a codon"
+    ],
+    "rows": [
+     [
+      "W",
+      "4",
+      "2"
+     ],
+     [
+      "X",
+      "4",
+      "3"
+     ],
+     [
+      "Y",
+      "6",
+      "2"
+     ],
+     [
+      "Z",
+      "8",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-central-dogma-code-1",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the central dogma say about information in a cell?",
+   "options": [
+    "It flows from protein to RNA to DNA",
+    "It flows from RNA to DNA to protein in each cell",
+    "It flows from DNA to RNA to protein",
+    "It flows from DNA to protein, and the protein then makes RNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first step is transcription and the second is translation.",
+    "options": [
+     "That is the reverse. Cells do not read a protein back into bases.",
+     "DNA is the long-term store. RNA is made from it.",
+     "Right: DNA is copied into RNA, and the RNA is read to build a protein.",
+     "RNA comes in between. Ribosomes read RNA, not DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-2",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step is broken in strain 3?",
+   "stimulus": "central-dogma-code-s1",
+   "options": [
+    "P to Q",
+    "Q to R",
+    "R to V",
+    "P to Q and Q to R together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the first substance that rescues the strain. The broken step is the one just before it.",
+    "options": [
+     "If only this step failed, adding Q would be enough. Strain 3 does not grow with Q.",
+     "Right: it cannot use Q, but it grows when R is added. So the step between them fails.",
+     "It grows when R is added, so it can turn R into V.",
+     "It cannot be told from this test that P to Q fails, and one broken gene stops one step."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-3",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which substance is likely to pile up inside the cells of strain 2?",
+   "stimulus": "central-dogma-code-s1",
+   "options": [
+    "V",
+    "Q",
+    "P",
+    "R"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A broken step works like a closed gate. What stands in front of it builds up.",
+    "options": [
+     "V is the end product, and strain 2 cannot make it.",
+     "Its enzyme for turning Q into R still works.",
+     "Its enzyme for turning P into Q still works.",
+     "Right: only V rescues strain 2, so the last step is broken and R has nowhere to go."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-4",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab makes a strain with two broken genes, the one from strain 1 and the one from strain 3. Which added substance or substances will let it grow?",
+   "stimulus": "central-dogma-code-s1",
+   "options": [
+    "R or V",
+    "Any of Q, R and V",
+    "V alone",
+    "Q or R"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The strain needs something from beyond its last broken step.",
+    "options": [
+     "Right: steps P to Q and Q to R both fail. R comes after both of them.",
+     "Q cannot be used, because the step from Q to R is broken as well.",
+     "The last step still works, so R is enough.",
+     "Q lies before the second broken step."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-5",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results suggest about genes?",
+   "stimulus": "central-dogma-code-s1",
+   "options": [
+    "Each gene makes the vitamin directly from food",
+    "Each gene holds the instructions for one enzyme",
+    "Each strain needs its own kind of food to survive",
+    "Each step of the pathway needs the three genes together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "George Beadle and Edward Tatum reached this conclusion with a bread mold in 1941. Today we say that a gene codes for a polypeptide, or for an RNA with a job of its own.",
+    "options": [
+     "The vitamin is built in steps, and enzymes do the building.",
+     "Right: one broken gene stops one step, and one enzyme carries out that step.",
+     "They all need the same vitamin. They differ in which step fails.",
+     "Then the three strains would look alike."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-6",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids are in the peptide that this mRNA codes for?",
+   "stimulus": "central-dogma-code-s2",
+   "why": {
+    "correct": "Start at the first AUG: AUG UGG AAA CGA UGC UAA. That is five codons for amino acids and one stop codon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "amino acids",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "UAA is a stop codon. It adds no amino acid."
+     },
+     {
+      "value": 7,
+      "why": "22 bases hold 7 threes, but reading begins at AUG and ends at the stop codon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-7",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order of the amino acids?",
+   "stimulus": "central-dogma-code-s2",
+   "options": [
+    "Ala-Cys-Gly-Asn-Asp-Ala-Lys",
+    "Met-Trp-Lys-Arg-Cys-Stop-Val",
+    "Met-Trp-Lys-Arg-Cys",
+    "Met-Trp-Asn-Asp-Ala"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find AUG, mark off threes, and look each one up until a stop codon appears.",
+    "options": [
+     "This reads from the first base, GCA. Reading begins at AUG.",
+     "Nothing after the stop codon is read, and “stop” is not an amino acid.",
+     "Right: AUG, UGG, AAA, CGA and UGC, then UAA stops the reading.",
+     "After UGG come AAA, CGA and UGC. Do not skip a base."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-8",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which DNA strand could this mRNA have been copied from? The first eight bases of the mRNA are 5′-GCAUGUGG-3′.",
+   "stimulus": "central-dogma-code-s2",
+   "options": [
+    "3′-CGTACACC-5′",
+    "5′-CGTACACC-3′",
+    "3′-GCATGTGG-5′",
+    "3′-CGUACACC-5′"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "RNA is built by base pairing against one DNA strand. The two run in opposite directions.",
+    "options": [
+     "Right: each base is the partner of one in the mRNA, and the strand runs the other way.",
+     "The bases match, but paired strands run in opposite directions.",
+     "These are the same bases as in the mRNA. Paired bases are needed.",
+     "The bases pair, but DNA has T where RNA has U."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-9",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the third codon of the message changed from AAA to AAG. What would happen to the peptide?",
+   "stimulus": "central-dogma-code-s2",
+   "options": [
+    "It would end after two amino acids",
+    "It would have a different third amino acid",
+    "It would gain one amino acid",
+    "It would stay exactly the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most amino acids have more than one codon, so some changes in DNA do not change the protein.",
+    "options": [
+     "AAG is not a stop codon.",
+     "Look up AAG. It stands for the same amino acid as AAA.",
+     "The number of codons has not changed.",
+     "Right: AAA and AAG both stand for lysine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-10",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different codons are possible in case W?",
+   "stimulus": "central-dogma-code-s3",
+   "why": {
+    "correct": "Each of the two places can hold any of 4 bases: 4 × 4 = 16."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "codons",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Multiply the choices for each place, 4 × 4. Do not add them."
+     },
+     {
+      "value": 64,
+      "why": "That is for three bases in a codon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-11",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of codons in case Z. Then give the number.",
+   "stimulus": "central-dogma-code-s3",
+   "why": {
+    "correct": "Three places with 8 choices each: 8 × 8 × 8 = 512."
+   },
+   "setup": {
+    "answer": "8 * 8 * 8",
+    "mistakes": [
+     {
+      "expr": "8 * 3",
+      "why": "Each place has 8 choices, so multiply 8 by itself three times."
+     },
+     {
+      "expr": "3 * 3 * 3 * 3 * 3 * 3 * 3 * 3",
+      "why": "That is 3 to the power 8. The number of bases goes at the bottom and the length of a codon on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       8,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-12",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A code needs at least 20 codons for amino acids and one for “stop”. Which cases could work?",
+   "stimulus": "central-dogma-code-s3",
+   "options": [
+    "X alone",
+    "W, X, Y and Z",
+    "X, Y and Z",
+    "X and Z, because a codon needs three bases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With four bases, two in a codon are too few, and three are more than enough. That leaves room for several codons for one amino acid.",
+    "options": [
+     "6 × 6 = 36 is also enough.",
+     "Case W gives only 16 codons, which is too few.",
+     "Right: they give 64, 36 and 512 codons. Case W gives 16.",
+     "With six kinds of bases, two in a codon would be enough."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-13",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein in a limpet’s teeth has 170 amino acids. Write the setup for the number of bases in its mRNA from the start codon to the end of the stop codon. Then give the number.",
+   "why": {
+    "correct": "Each amino acid needs a codon, and the stop codon is one more: 171 codons × 3 bases = 513 bases."
+   },
+   "setup": {
+    "answer": "3 * (170 + 1)",
+    "mistakes": [
+     {
+      "expr": "3 * 170",
+      "why": "The stop codon is part of the message too. Count 171 codons."
+     },
+     {
+      "expr": "(170 + 1) / 3",
+      "why": "Three bases stand for one amino acid, so multiply by 3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "add",
+        "args": [
+         170,
+         1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-14",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From start codon to stop codon, both included, an mRNA has 963 bases. How many amino acids does its polypeptide have?",
+   "why": {
+    "correct": "963 ÷ 3 = 321 codons. The last one is the stop codon, so there are 320 amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        963,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "amino acids",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 321,
+      "why": "One of these codons is the stop codon. It adds no amino acid."
+     },
+     {
+      "value": 963,
+      "why": "It takes three bases for each amino acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-15",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene from a glowing sea animal is put into a zebrafish egg. The fish makes the same glowing protein that the sea animal makes. What does this show?",
+   "options": [
+    "The two animals have the same genes",
+    "The two animals read codons in the same way",
+    "The protein carried its own instructions into the egg",
+    "The fish and the sea animal have the same proteins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The code is shared by nearly all living things. That is strong evidence that they descend from common ancestors.",
+    "options": [
+     "The fish needed the extra gene. Without it, it does not glow.",
+     "Right: the fish turns the same bases into the same amino acids.",
+     "DNA was put in, not protein. The fish made the protein.",
+     "They share a code, not a set of proteins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-16",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the description of how a gene is used.",
+   "why": {
+    "correct": "Transcribe means to write out again in the same kind of language. Translate means to change the language, from bases to amino acids."
+   },
+   "specific": {
+    "frame": "DNA is copied into mRNA. This step is ___. The mRNA is read by ___, and the product is a ___.",
+    "slots": {
+     "a": {
+      "label": "Step",
+      "options": [
+       "transcription",
+       "translation",
+       "replication"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Translation is the second step, from mRNA to a chain of amino acids.",
+       "2": "Replication copies DNA into DNA."
+      }
+     },
+     "b": {
+      "label": "Who reads it",
+      "options": [
+       "ribosomes",
+       "chromosomes",
+       "lysosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chromosomes hold the DNA. They do not read mRNA.",
+       "2": "Lysosomes break things down."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "polypeptide",
+       "polysaccharide",
+       "new strand of DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a chain of sugars. Codons stand for amino acids.",
+       "2": "DNA is the start of the path, not its product."
+      }
+     }
+    },
+    "model": "DNA is copied into mRNA. This step is transcription. The mRNA is read by ribosomes, and the product is a polypeptide."
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-17",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the genetic code are right? Select all that apply.",
+   "options": [
+    "Several codons can stand for the same amino acid",
+    "One codon can stand for several amino acids at once",
+    "Neighboring codons share one base",
+    "A few codons mean “stop” and stand for no amino acid"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The code has spare codons, but it is not ambiguous. You can go from codon to amino acid with certainty, but not back again.",
+    "options": [
+     "Right: leucine, for example, has six.",
+     "Not right: in a given cell each codon has one meaning. If it had several, a message could not be read.",
+     "Not right: codons do not overlap. Each base belongs to one codon.",
+     "Right: these are UAA, UAG and UGA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-central-dogma-code-18",
+   "unit": "gene-to-protein",
+   "topic": "central-dogma-code",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell is given a poison that blocks transcription. The mRNA and the ribosomes that are already there are not harmed. What will happen over the next hour? Select all that apply.",
+   "options": [
+    "Translation will stop at once in the whole cell",
+    "Some proteins will still be made, but fewer as time goes on",
+    "The cell will read its DNA directly to make proteins",
+    "The cell will lose the genes that are no longer copied"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "mRNA is a working copy with a limited life. When no more is made, proteins that need fresh mRNA run low first.",
+    "options": [
+     "Not right: ribosomes can keep reading the mRNA that is already there.",
+     "Right: old mRNA is still read, but it breaks down and is not replaced.",
+     "Not right: ribosomes read RNA.",
+     "Not right: the DNA is unchanged."
+    ]
+   }
+  }
+ ]
+}
