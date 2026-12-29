@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "therapeutic-antibodies-s1": {
+   "kind": "quantitative",
+   "title": "One target, four versions",
+   "text": "Four versions of an antibody against the same protein are given once to volunteers. All reach 80 µg/mL in the blood at the start. The lab measures the half-life and how many people make antibodies against the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Four versions of one antibody (invented data for practice)",
+    "cols": [
+     "Version",
+     "Half-life (days)",
+     "People with antibodies against the drug (%)"
+    ],
+    "rows": [
+     [
+      "mouse",
+      "1.5",
+      "62"
+     ],
+     [
+      "mouse variable regions on human constant regions",
+      "10",
+      "14"
+     ],
+     [
+      "mouse binding loops in a human antibody",
+      "20",
+      "4"
+     ],
+     [
+      "human antibody",
+      "21",
+      "3"
+     ]
+    ]
+   }
+  },
+  "therapeutic-antibodies-s2": {
+   "kind": "quantitative",
+   "title": "A bridge between two cells",
+   "text": "A small bispecific antibody binds CD19 with one arm and CD3 with the other. T cells of a blood donor and leukemia cells are mixed for a day. The T cells were not chosen for any peptide.",
+   "invented": true,
+   "table": {
+    "caption": "Killing after 24 hours (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Bispecific antibody (ng/mL)",
+     "Leukemia cells killed (%)"
+    ],
+    "rows": [
+     [
+      "T cells + CD19 leukemia",
+      "0",
+      "4"
+     ],
+     [
+      "T cells + CD19 leukemia",
+      "1",
+      "58"
+     ],
+     [
+      "T cells + CD19 leukemia",
+      "10,000",
+      "21"
+     ],
+     [
+      "CD19 leukemia, no T cells",
+      "1",
+      "2"
+     ],
+     [
+      "T cells + leukemia without CD19",
+      "1",
+      "5"
+     ]
+    ]
+   }
+  },
+  "therapeutic-antibodies-s3": {
+   "kind": "quantitative",
+   "title": "A loaded antibody",
+   "text": "An antibody against a breast cancer protein carries a cell poison. Tumor cells of three kinds are treated in a dish for four days.",
+   "invented": true,
+   "table": {
+    "caption": "Killing by an antibody with and without poison (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Copies of the target per cell",
+     "Taken up in a day (%)",
+     "Antibody alone, killed (%)",
+     "Antibody with poison, killed (%)"
+    ],
+    "rows": [
+     [
+      "line 1",
+      "400,000",
+      "50",
+      "9",
+      "93"
+     ],
+     [
+      "line 2",
+      "400,000",
+      "2",
+      "8",
+      "15"
+     ],
+     [
+      "line 3",
+      "2,000",
+      "50",
+      "3",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-therapeutic-antibodies-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much of the last version, in µg/mL, is left after 42 days?",
+   "stimulus": "therapeutic-antibodies-s1",
+   "why": {
+    "correct": "42 days are two half-lives: $80 \\times \\left(\\frac{1}{2}\\right)^2 = 20$ µg/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      80,
+      42,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "µg/mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is one half-life. 42 days are two."
+     },
+     {
+      "value": 0,
+      "why": "Two half-lives leave a quarter. The drug does not run out in a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mouse antibody vanish so fast?",
+   "stimulus": "therapeutic-antibodies-s1",
+   "options": [
+    "Its arms bind the target more weakly than the others",
+    "Its light chains are lost in the kidney within a day",
+    "Its Fc region starts human complement in the blood",
+    "Its Fc region fits human FcRn poorly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Antibodies against the drug speed up the loss further.",
+    "options": [
+     "All four carry the same binding loops or an equal grip. The table is about the time in the blood.",
+     "A whole IgG is too large to pass the filter of the kidney.",
+     "Complement does not act on free IgG in the blood.",
+     "Right: FcRn saves IgG from being broken down, and it holds mouse IgG badly."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the third version called?",
+   "stimulus": "therapeutic-antibodies-s1",
+   "options": [
+    "A humanized antibody",
+    "A chimeric antibody",
+    "A polyclonal antibody",
+    "A bispecific antibody"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About 90% or more of a humanized antibody is human sequence.",
+    "options": [
+     "Right: only the binding loops come from the mouse.",
+     "That is the second version, with whole variable regions of the mouse.",
+     "Each version here is one kind of antibody.",
+     "That word counts targets. All four versions have one."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient gets the chimeric version for a year. At first it helps. Then the usual dose stops working, and hardly any drug is found in the blood before the next dose. What fits best?",
+   "stimulus": "therapeutic-antibodies-s1",
+   "options": [
+    "The drug has used up the B cells of the bone marrow",
+    "The patient now makes antibodies against the drug",
+    "The patient has become tolerant to the drug",
+    "The drug has changed the gene of its target protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even a fully human antibody can do this, because its binding loops are new to the patient.",
+    "options": [
+     "Nothing here says that it binds B cells, and that would not lower its level.",
+     "Right: they bind the drug, form complexes with it and clear it early.",
+     "Tolerance would leave the level of the drug unchanged.",
+     "An antibody binds proteins. It does not rewrite genes."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "These T cells have thousands of different receptors. How can they all attack the leukemia?",
+   "stimulus": "therapeutic-antibodies-s2",
+   "options": [
+    "The antibody loads the peptide of CD19 on MHC class I",
+    "The antibody pulls on CD3, which each T cell has",
+    "The leukemia cells show a different peptide to each T cell",
+    "The T cells rearranged their receptor genes during the day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CD3 is the signaling part of each T cell receptor. Pull it together, and the T cell reacts.",
+    "options": [
+     "It binds whole CD19 on the surface and CD3 on the T cell.",
+     "Right: signal 1 comes from the bridge, so the peptide on MHC does not matter.",
+     "Without the antibody only 4% were killed.",
+     "Receptor genes are joined in the thymus. They stay as they are later."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row shows that the antibody does not kill by itself?",
+   "stimulus": "therapeutic-antibodies-s2",
+   "options": [
+    "Leukemia with CD19, T cells and 10,000 ng/mL",
+    "Leukemia with CD19 and T cells, without antibody",
+    "Leukemia without CD19, with T cells and antibody",
+    "Leukemia with CD19 and antibody, without T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three parts, three controls: leave out one at a time.",
+    "options": [
+     "That shows what too much antibody does.",
+     "That shows that the T cells need the antibody.",
+     "That shows that the target is needed.",
+     "Right: 2% killed, so the T cells do the killing."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the highest dose work worse than a dose 10,000 times lower?",
+   "stimulus": "therapeutic-antibodies-s2",
+   "options": [
+    "Many T cells and leukemia cells each hold their own antibody",
+    "The highest dose has already killed the T cells",
+    "The highest dose removes CD19 from the genes",
+    "The highest dose makes the leukemia divide faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You know this pattern from agglutination: with too much antibody, the lattice falls apart.",
+    "options": [
+     "Right: when both sides are covered, hardly any antibody can connect the two.",
+     "CD3 antibodies do not poison T cells, and dead T cells would not explain 21%.",
+     "Antibodies do not touch genes.",
+     "No growth over one day could hide the effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Within hours of a first dose some patients get fever and low blood pressure, and their IL-6 rises. What is the likely cause?",
+   "stimulus": "therapeutic-antibodies-s2",
+   "options": [
+    "The drug blocked the receptor for IL-6",
+    "Many leukemia cells infected the lining of the vessels",
+    "Many T cells were activated at the same time",
+    "IgE against the drug emptied the mast cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the price of switching on T cells without asking what they recognize.",
+    "options": [
+     "Then the effects of IL-6 would become weaker.",
+     "Leukemia cells do not infect other cells.",
+     "Right: a cytokine storm. That is why the first doses are small.",
+     "That would cause histamine effects within minutes. IL-6 points to T cells and macrophages."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose each copy of the target binds one antibody and each antibody carries 4 molecules of poison. How many molecules of poison does a cell of line 1 take up in a day?",
+   "stimulus": "therapeutic-antibodies-s3",
+   "why": {
+    "correct": "$400{,}000 \\times 0.50 = 200{,}000$ antibodies go in, and $200{,}000 \\times 4 = 800{,}000$ molecules of poison."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        400000,
+        0.5
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 1600000,
+      "why": "You counted the antibodies that stay outside too. Only half are taken up."
+     },
+     {
+      "value": 200000,
+      "why": "That is the number of antibodies. Each carries 4 molecules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lines 1 and 2 have the same number of targets. Why does line 2 survive?",
+   "stimulus": "therapeutic-antibodies-s3",
+   "options": [
+    "It has no MHC class I on its surface",
+    "It hardly binds the antibody",
+    "It hardly takes the antibody up",
+    "It breaks down the poison outside the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good target for a loaded antibody is common on the tumor, rare elsewhere, and goes inside when bound.",
+    "options": [
+     "No T cells are in the dish, so class I plays no part.",
+     "It carries as many copies of the target as line 1.",
+     "Right: the poison is released inside the cell, in the lysosomes.",
+     "Nothing in the table shows this. The clear difference is the uptake."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some poisons can leave the dying cell and pass through membranes. In a tumor made of line 1 and line 3 cells side by side, what changes?",
+   "stimulus": "therapeutic-antibodies-s3",
+   "options": [
+    "Line 3 cells next to line 1 cells die as well",
+    "Line 1 cells are now killed by complement",
+    "Line 3 cells start to make more of the target",
+    "Line 1 cells survive, because they lose the poison"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It can be a benefit in a mixed tumor and a risk for healthy neighbors.",
+    "options": [
+     "Right: this is called the bystander effect. It reaches cells with little target.",
+     "No complement was added, and the poison has nothing to do with it.",
+     "The poison harms cells. It does not switch on this gene.",
+     "The poison acts before it leaves."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In patients, the antibody without poison works better than the 9% in the dish suggests. What is missing in the dish?",
+   "stimulus": "therapeutic-antibodies-s3",
+   "options": [
+    "B cells that make more of the antibody",
+    "A second antibody against the first",
+    "NK cells and macrophages",
+    "A peptide on MHC class II"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "ADCC and phagocytosis need partners.",
+    "options": [
+     "The drug is given in large amounts. B cells do not make it.",
+     "That would clear the drug, not help it.",
+     "Right: the Fc region calls them, and they do much of the killing in the body.",
+     "The antibody binds a whole protein on the surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a biosimilar have to show?",
+   "options": [
+    "That it binds two targets where the original binds one",
+    "That it is atom for atom the same as the original",
+    "That it works like the original drug",
+    "That it comes from the blood of a similar patient"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A generic is an exact copy of a small molecule. For an antibody \"very similar\" is the best that can be done.",
+    "options": [
+     "That would be a new, bispecific drug.",
+     "Living cells make antibodies, so small differences, for example in sugars, are normal.",
+     "Right: it must match in tests of structure, function, safety and effect, though it is not an exact copy.",
+     "It is made by cells in a tank."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An antibody drug binds TNF with K<sub>d</sub> = 0.10 nM. What percentage of TNF is bound when 0.90 nM of free drug is present?",
+   "why": {
+    "correct": "$\\frac{0.90}{0.90 + 0.10} = 0.90$, so 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        0.9,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.1,
+        1.0
+       ]
+      },
+      "why": "That is the share that stays free. The bound share is L/(L + K<sub>d</sub>)."
+     },
+     {
+      "value": 9,
+      "why": "You divided 0.90 by 0.10. Use L/(L + K<sub>d</sub>)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An antibody drug starts at 96 µg/mL and has a half-life of 20 days. Write the setup for the level after 60 days, in µg/mL. Then give the number.",
+   "why": {
+    "correct": "60 days are three half-lives: $96 \\times \\left(\\frac{1}{2}\\right)^{3} = 12$ µg/mL."
+   },
+   "setup": {
+    "answer": "96 * (1/2)^(60/20)",
+    "mistakes": [
+     {
+      "expr": "96 / (60/20)",
+      "why": "You divided by the number of half-lives. Each half-life halves what is left."
+     },
+     {
+      "expr": "96 * (1/2)^(20/60)",
+      "why": "The exponent is upside down. It counts half-lives: time divided by half-life."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "halfLife",
+      "args": [
+       96,
+       60,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some mice carry human antibody genes in place of their own. They are immunized with a human protein. Why are they useful?",
+   "options": [
+    "Their serum can be given to patients directly",
+    "Their T cells can be moved into any patient without rejection",
+    "Their B cells make human antibodies against it",
+    "Their antibodies are chimeric and need no further change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A human protein is foreign to a mouse, so the mouse responds to it well.",
+    "options": [
+     "A serum is a mixture with many mouse proteins. The drug comes from a single clone.",
+     "Only the antibody genes are human. The rest of the mouse is mouse.",
+     "Right: the mouse does the immunizing and affinity maturation, and the sequence is human.",
+     "The variable regions come from human gene segments, so nothing of the mouse is left in them."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug should block a cytokine and must <b>not</b> cause the killing of any cell. Which designs fit? Select all that apply.",
+   "options": [
+    "An IgG1 without the sugar fucose on its Fc region",
+    "A Fab fragment joined to a long inert polymer",
+    "An IgG4 with a changed Fc region that Fc receptors ignore",
+    "An IgG1 that carries a cell poison"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Choose the arms for the target and the stem for the job.",
+    "options": [
+     "That binds CD16 more tightly and strengthens killing by NK cells.",
+     "Right: no Fc region at all. The polymer keeps it in the blood longer.",
+     "Right: it blocks, and calls no killers.",
+     "It is built to kill."
+    ]
+   }
+  },
+  {
+   "id": "imm-therapeutic-antibodies-18",
+   "unit": "tumor-immunotherapy",
+   "topic": "therapeutic-antibodies",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rituximab binds CD20, which is found on B cells from the pre-B stage to the memory stage. Which effect do you expect after treatment? Select all that apply.",
+   "options": [
+    "Antibodies from long-lived plasma cells vanish within days",
+    "T cells nearly vanish from the blood for months",
+    "B cells nearly vanish from the blood for months",
+    "New vaccines work especially well"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask which cells carry the target, and which do not.",
+    "options": [
+     "These plasma cells have lost CD20 and go on working.",
+     "Nearly all T cells lack CD20.",
+     "Right: they return from stem cells, which lack CD20.",
+     "They work poorly while B cells are missing."
+    ]
+   }
+  }
+ ]
+}

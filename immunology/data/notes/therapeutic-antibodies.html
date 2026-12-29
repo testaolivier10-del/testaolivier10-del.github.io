@@ -1,0 +1,57 @@
+<p>In 1986 the first monoclonal antibody was approved as a drug in the United States. It was called muromonab-CD3, came from a mouse, and stopped T cells that were attacking a transplanted kidney. It worked for a week or two. Then many patients had made antibodies against the mouse protein, and a second round was useless. The antibody was right for the target and wrong for the patient.</p>
+
+<h2>Making a mouse antibody human</h2>
+<p>From Monoclonal and polyclonal antibodies you know how to get one pure antibody. The next task is to remove what looks foreign.</p>
+<figure id="fig-versions" data-fig="therapeutic-antibodies-versions"><figcaption>The binding loops must stay. Nearly all the rest can be exchanged.</figcaption></figure>
+<ul>
+<li>A <b>chimeric antibody</b> keeps the variable regions of the mouse. About a third of it is mouse.</li>
+<li>A <b>humanized antibody</b> keeps the binding loops and sometimes a few neighbors.</li>
+<li>A human antibody comes from phage display, from B cells of a person, or from mice that carry human antibody genes.</li>
+</ul>
+<p>Two things improve. FcRn holds a human Fc region well, so the half-life rises from a day or two to about three weeks. And fewer patients make <b>anti-drug antibodies</b>. They do not disappear, because the binding loops are new to each patient.</p>
+<p>The name tells you the version, at least for older drugs: -omab mouse, -ximab chimeric, -zumab humanized, -umab human. New names follow other rules. Since 2017 the letters for the source are left out, and since 2021 new antibody drugs get endings such as -tug and -bart, or -mig for those with two targets.</p>
+
+<h2>Four jobs</h2>
+<figure id="fig-jobs" data-fig="therapeutic-antibodies-jobs"><figcaption>The first job needs only the arms. The second needs the stem. The other two need engineering.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Drug (first US approval)</th><th>Target</th><th>Version</th><th>Main job</th><th>Used for, among others</th></tr></thead>
+<tbody>
+<tr><th>Rituximab (1997)</th><td>CD20</td><td>chimeric</td><td>flag B cells</td><td>B cell lymphoma, rheumatoid arthritis</td></tr>
+<tr><th>Trastuzumab (1998)</th><td>HER2</td><td>humanized</td><td>block a growth signal, flag the cell</td><td>breast cancer with much HER2</td></tr>
+<tr><th>Infliximab (1998)</th><td>TNF</td><td>chimeric</td><td>block</td><td>Crohn's disease, rheumatoid arthritis</td></tr>
+<tr><th>Adalimumab (2002)</th><td>TNF</td><td>human</td><td>block</td><td>rheumatoid arthritis, psoriasis</td></tr>
+<tr><th>Omalizumab (2003)</th><td>IgE</td><td>humanized</td><td>block</td><td>allergic asthma</td></tr>
+<tr><th>Tocilizumab (2010)</th><td>IL-6 receptor</td><td>humanized</td><td>block</td><td>rheumatoid arthritis, cytokine storm after T cell treatments</td></tr>
+<tr><th>Brentuximab vedotin (2011)</th><td>CD30</td><td>chimeric, with poison</td><td>deliver</td><td>Hodgkin lymphoma</td></tr>
+<tr><th>Blinatumomab (2014)</th><td>CD19 and CD3</td><td>two small binding parts</td><td>bridge</td><td>B cell leukemia</td></tr>
+</tbody>
+</table>
+<p>One review counted 159 antibody drugs approved in the United States from 1986 to the end of 2024. Of these, 14 were bispecific and 13 carried a poison.</p>
+
+<h2>Block or flag: choose the stem</h2>
+<p>To remove a cell, designers use IgG1, which binds Fc receptors and C1q well. Leaving out one sugar, fucose, makes CD16 hold it even better. To block a protein on a cell that should live, they use IgG4 or change the Fc region so that Fc receptors ignore it.</p>
+<div class="worked">
+<p><b>Worked problem: when is the next dose due?</b> A TNF blocker reaches 64 µg/mL after an infusion and has a half-life of 10 days. It works as long as the level stays above 4 µg/mL. A patient who makes anti-drug antibodies clears it with a half-life of 4 days. How long does one dose work in each case?</p>
+<p><b>1. Halvings:</b> 64, 32, 16, 8, 4. That is four half-lives.</p>
+<p><b>2. Without anti-drug antibodies:</b> 4 × 10 = 40 days.</p>
+<p><b>3. With them:</b> 4 × 4 = 16 days.</p>
+<p><b>4. What a lab can check:</b> a low drug level just before the next dose, together with anti-drug antibodies, explains why the drug "stopped working".</p>
+</div>
+
+<h2>Loaded and two-armed antibodies</h2>
+<p>An <b>antibody-drug conjugate</b> holds a poison that would be too harmful by itself. The cell takes up the antibody with its target, and the linker is cut or the antibody is digested in the lysosome. Healthy cells with a little of the target can be hit too. So can neighbors, if the poison leaks out.</p>
+<p>A <b>bispecific antibody</b> binds two targets. Those with one arm for CD3 are called T cell engagers. They give signal 1 to T cells without asking for a peptide, so MHC loss does not help the tumor against them. The strong activation can cause a cytokine storm. Doctors start with small doses and watch the patient.</p>
+<div class="worked">
+<p><b>Worked problem: which design for which tumor?</b> Tumor 1 has 300,000 copies of a surface protein that is quickly taken into the cell. Tumor 2 has a surface protein that stays outside, and there are healthy T cells in the patient. In tumor 3 the only odd protein is in the nucleus. Which antibody designs make sense?</p>
+<p><b>1. Tumor 1:</b> much target and fast uptake suit an antibody-drug conjugate.</p>
+<p><b>2. Tumor 2:</b> without uptake a poison stays outside. A plain IgG1 or a bispecific antibody that brings T cells fits better.</p>
+<p><b>3. Tumor 3:</b> no antibody reaches a protein in the nucleus. Its peptides on MHC class I are a matter for T cell receptors.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up chimeric and humanized.</b> Whole variable regions or only the loops.</li>
+<li><b>Mixing up two arms with two targets.</b> Each natural IgG has two arms for the <i>same</i> epitope. A bispecific antibody has two targets.</li>
+<li><b>Counting on ADCC from a blocker.</b> Look at the Fc region first.</li>
+<li><b>Calling a biosimilar a generic.</b> A <b>biosimilar</b> matches the original closely, but it is made by other cells and is not an exact copy.</li>
+</ul>
