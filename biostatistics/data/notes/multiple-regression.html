@@ -1,0 +1,59 @@
+<p>A nurse follows 16 patients until a leg wound has closed. She writes down the area of the wound in square centimeters, the age of the patient and the number of days (invented data). A line with age alone gives</p>
+<p>$$\widehat{\text{days}} = 4.47 + 0.298 \times \text{age}$$</p>
+<p>So ten more years go with three more days. But the older patients here also tend to have larger wounds. Is the slope about years, or about wounds?</p>
+
+<h2>Two variables, one equation</h2>
+<p><b>Multiple regression</b> puts several explanatory variables into one equation for a numerical response:</p>
+<p>$$\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + \dots + b_k x_k$$</p>
+<p>The program picks the coefficients that make the sum of the squared residuals as small as possible. This is the least squares rule that you know, with more than one slope. For the wounds it finds</p>
+<p>$$\widehat{\text{days}} = 1.95 + 1.99 \times \text{area} + 0.154 \times \text{age}$$</p>
+<p>The slope of age has fallen from 0.298 to 0.154. It now has a different meaning.</p>
+
+<h2>What a slope means now</h2>
+<p>A <b>partial regression coefficient</b>, or partial slope, is the change in the predicted response for one more unit of that variable <i>while the other variables in the model stay the same</i>. Of two patients with equal wounds, the one who is a year older is predicted to need 0.154 days more. Of two patients of equal age, the one with 1 cm² more is predicted to need 1.99 days more.</p>
+<figure id="fig-wounds" data-fig="multiple-regression-wounds"><figcaption>Larger dots are larger wounds. Along a solid line the wound size is fixed. The dashed line ignores wound size and is too steep, since large wounds are mostly at the right.</figcaption></figure>
+<p>Nobody held anything constant in the clinic. The arithmetic makes the comparison, and it relies on the model being about right. A variable that nobody measured is not held constant at all.</p>
+<div class="worked">
+<p><b>Worked problem: a prediction.</b> A patient is 60 and has a wound of 5 cm². How long will it take, by the model? How much longer for the same patient with 7 cm²?</p>
+<p><b>1. Put in the values.</b> $1.95 + 1.99 \times 5 + 0.154 \times 60 = 1.95 + 9.95 + 9.24 = 21.1$ days.</p>
+<p><b>2. Change one variable.</b> Two more cm² add $1.99 \times 2 = 3.98$, about 4 days. Age and intercept cancel.</p>
+<p><b>3. Check the range.</b> The data have areas from 1 to 8.5 cm² and ages from 32 to 76. Both patients lie inside. Beyond that range the model is a guess.</p>
+</div>
+<p>The intercept, 1.95, belongs to a patient of age 0 with no wound. It has no use here except to fix the height of the lines.</p>
+
+<h2>Reading the output</h2>
+<table class="compare">
+<thead><tr><th>Term</th><th>Coefficient</th><th>Standard error</th><th>t</th><th>p</th></tr></thead>
+<tbody>
+<tr><th>Intercept</th><td>1.95</td><td>1.95</td><td>1.00</td><td>0.33</td></tr>
+<tr><th>Area (cm²)</th><td>1.99</td><td>0.308</td><td>6.45</td><td>below 0.001</td></tr>
+<tr><th>Age (years)</th><td>0.154</td><td>0.041</td><td>3.77</td><td>0.002</td></tr>
+</tbody>
+</table>
+<p>Each row tests one null hypothesis: this coefficient is zero <i>when the other variables are in the model</i>. As in simple regression, <i>t</i> is the coefficient divided by its standard error. The degrees of freedom are $n - k - 1$, where <i>k</i> is the number of explanatory variables. Here that is $16 - 2 - 1 = 13$. A confidence interval is the coefficient ± the <i>t</i> multiplier × the standard error. For area it is $1.99 \pm 2.160 \times 0.308$, or 1.32 to 2.65 days for each cm².</p>
+<p>Do not rank variables by the size of their coefficients. Give the area in mm² and its coefficient becomes 100 times smaller, with the same <i>t</i> and the same p-value.</p>
+
+<h2>Judging the whole model</h2>
+<p>The <b>overall F-test</b> asks whether the model does anything: the null hypothesis says that all slopes are zero. It compares the explained and the unexplained variation, as ANOVA does.</p>
+<div class="worked">
+<p><b>Worked problem: the wounds.</b> The sum of squares is 457.5 for the regression and 50.5 for the residuals, 508.0 in total. Test the model and find both versions of <i>R</i>².</p>
+<p><b>1. Mean squares.</b> $\frac{457.5}{2} = 228.8$ and $\frac{50.5}{13} = 3.88$.</p>
+<p><b>2. F.</b> $\frac{228.8}{3.88} = 58.9$ with 2 and 13 degrees of freedom, p below 0.001. At least one slope is very probably not zero.</p>
+<p><b>3. <i>R</i>².</b> $\frac{457.5}{508.0} = 0.901$. Area and age together explain 90% of the variation in healing time.</p>
+<p><b>4. Adjusted.</b> $1 - (1 - 0.901) \times \frac{15}{13} = 0.886$.</p>
+</div>
+<p>Why adjust? <i>R</i>² never falls when a variable is added, even a useless one, because chance always lets it match a little noise. <b>Adjusted <i>R</i>²</b> charges a price for each variable:</p>
+<p>$$R^2_{\text{adj}} = 1 - (1 - R^2) \times \frac{n - 1}{n - k - 1}$$</p>
+<p>Use it to compare models with different numbers of variables. For "how much is explained", report <i>R</i>².</p>
+
+<h2>Conditions</h2>
+<p>They are those of simple regression: independent units, a straight-line relationship with each variable, about equal scatter of the residuals, and residuals that are roughly normal. Plot the residuals against the predicted values, and against each explanatory variable. You also need enough units. A common rough guide is 10 to 20 for each explanatory variable, so the 16 patients here are few.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out "with the others held constant".</b> Without it, a partial slope is misread.</li>
+<li><b>Using $n - 2$.</b> That is for one explanatory variable. Subtract one for each slope and one for the intercept.</li>
+<li><b>Reading a large p-value as "no effect".</b> The variable may add little to the others and still matter alone.</li>
+<li><b>Taking a slope as a cause.</b> Regression adjusts for what is in the model. It does not turn a survey into an experiment.</li>
+<li><b>Choosing the model with the largest <i>R</i>².</b> The largest model always wins that contest.</li>
+</ul>

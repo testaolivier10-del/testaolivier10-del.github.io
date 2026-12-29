@@ -1,0 +1,71 @@
+{
+ "topic": "multiple-regression",
+ "hook": "Older patients heal more slowly. But in this clinic the older patients also have larger wounds. Is it the years or the wound? One graph of healing time against age cannot say. Two variables in one equation can help.",
+ "prereq": [
+  {
+   "q": "In the line $\\hat{y} = 12 + 0.5x$, what is 0.5?",
+   "options": [
+    "The change in the predicted response for one more unit of <i>x</i>",
+    "The predicted response when <i>x</i> is 0",
+    "The share of the variation that is explained"
+   ],
+   "correct": 0,
+   "why": "The slope is a change for each unit of the explanatory variable.",
+   "review": "least-squares-line"
+  },
+  {
+   "q": "What is the residual of a data point?",
+   "options": [
+    "The observed value minus the predicted value",
+    "The predicted value minus the mean",
+    "The distance to the next point"
+   ],
+   "correct": 0,
+   "why": "Residuals show what the model misses.",
+   "review": "residuals-r-squared"
+  }
+ ],
+ "figure": {
+  "figure": "multiple-regression-wounds",
+  "caption": "Solid lines: patients with equal wounds. Dashed line: age alone, which borrows from the size of the wound."
+ },
+ "chain": [
+  {
+   "cause": "Two explanatory variables move together",
+   "effect": "a line with just one of them mixes both effects"
+  },
+  {
+   "cause": "Put both in one equation",
+   "effect": "each slope describes a change while the other stays the same"
+  },
+  {
+   "cause": "Divide a slope by its standard error",
+   "effect": "<i>t</i> tests what this variable adds to the rest"
+  },
+  {
+   "cause": "Compare explained and unexplained variation",
+   "effect": "the overall F-test asks whether the model does anything at all"
+  }
+ ],
+ "ideas": [
+  "$\\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + \\dots$",
+  "A partial slope is read \"with the other variables held constant\".",
+  "Each <i>t</i> has $n - k - 1$ degrees of freedom, with <i>k</i> explanatory variables.",
+  "<i>R</i>² never falls when you add a variable. Adjusted <i>R</i>² can."
+ ],
+ "misconception": {
+  "wrong": "A variable has one true slope, whatever else is in the model.",
+  "right": "The slope answers a different question in each model. With age alone it was 0.30. With the wound area held constant it was 0.15."
+ },
+ "check": [
+  "bst-multiple-regression-1",
+  "bst-multiple-regression-2",
+  "bst-multiple-regression-3",
+  "bst-multiple-regression-5",
+  "bst-multiple-regression-7",
+  "bst-multiple-regression-9",
+  "bst-multiple-regression-11",
+  "bst-multiple-regression-13"
+ ],
+ "summary": "Multiple regression predicts one numerical response from several explanatory variables. Each slope is the change for one more unit while the others stay the same, so it can differ from the slope in a simple regression. Test a slope with t, the whole model with F, and judge the fit with R squared or its adjusted version. Holding constant by calculation is not the same as an experiment."
+}

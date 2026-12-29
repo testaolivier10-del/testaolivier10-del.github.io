@@ -1,0 +1,807 @@
+{
+ "stimuli": {
+  "multiple-regression-s1": {
+   "kind": "quantitative",
+   "title": "Sprinting lizards",
+   "text": "A team times 30 lizards of one species on a track. The response is sprint speed in centimeters per second. The explanatory variables are the length of the hind leg (mm) and body temperature (°C). Temperatures ran from 26 to 38 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Regression output, n = 30, R² = 0.733 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "t",
+     "p"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "−62.8",
+      "30.5",
+      "−2.06",
+      "0.049"
+     ],
+     [
+      "Leg length (mm)",
+      "3.61",
+      "0.527",
+      "6.84",
+      "below 0.001"
+     ],
+     [
+      "Temperature (°C)",
+      "3.46",
+      "0.693",
+      "4.99",
+      "below 0.001"
+     ]
+    ]
+   }
+  },
+  "multiple-regression-s2": {
+   "kind": "quantitative",
+   "title": "What drives the breath of the soil?",
+   "text": "Soil gives off carbon dioxide. At 44 forest plots, ecologists measure this flow and three explanatory variables: soil temperature, soil moisture and soil pH. The regression output includes an ANOVA table.",
+   "invented": true,
+   "table": {
+    "caption": "ANOVA table of the regression, n = 44 (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "df",
+     "Mean square"
+    ],
+    "rows": [
+     [
+      "Regression",
+      "28.97",
+      "3",
+      "9.66"
+     ],
+     [
+      "Residual",
+      "26.55",
+      "40",
+      "0.664"
+     ],
+     [
+      "Total",
+      "55.52",
+      "43",
+      ""
+     ]
+    ]
+   }
+  },
+  "multiple-regression-s3": {
+   "kind": "quantitative",
+   "title": "Nest boxes near a road",
+   "text": "At 40 nest boxes, students note how many young fly out, the distance to the main road (km) and the number of caterpillars on a nearby branch. They fit two models for the number of young.",
+   "invented": true,
+   "table": {
+    "caption": "Two regressions for the number of young, n = 40 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Model 1: coefficient (SE)",
+     "Model 2: coefficient (SE)"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "3.02 (0.38)",
+      "2.30 (0.32)"
+     ],
+     [
+      "Distance (km)",
+      "0.484 (0.096)",
+      "0.007 (0.116)"
+     ],
+     [
+      "Caterpillars",
+      "not in the model",
+      "0.0735 (0.0139)"
+     ],
+     [
+      "R²",
+      "0.403",
+      "0.660"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-multiple-regression-1",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the predicted speed of a lizard with a 40 mm leg at 35 °C. Then give its value in cm/s.",
+   "stimulus": "multiple-regression-s1",
+   "why": {
+    "correct": "$-62.8 + 144.4 + 121.1 = 202.7$ cm/s. Each value is multiplied by its own coefficient."
+   },
+   "setup": {
+    "answer": "-62.8 + 3.61*40 + 3.46*35",
+    "mistakes": [
+     {
+      "expr": "-62.8 + 3.61*35 + 3.46*40",
+      "why": "The two values are swapped. Leg length goes with 3.61 and temperature with 3.46."
+     },
+     {
+      "expr": "3.61*40 + 3.46*35",
+      "why": "The intercept, −62.8, is part of the equation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       -62.8,
+       {
+        "fn": "mul",
+        "args": [
+         3.61,
+         40
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3.46,
+         35
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "bst-multiple-regression-2",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the coefficient 3.46 mean?",
+   "stimulus": "multiple-regression-s1",
+   "options": [
+    "One lizard that warms up by 1 °C will run 3.46 cm/s faster than it did before",
+    "Speed rises by 3.46% for each degree of body temperature, whatever the leg length",
+    "Of two lizards with equal legs, one that is 1 °C warmer runs 3.46 cm/s faster on average",
+    "Temperature explains 3.46 times as much as leg length"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Name the units, and say what is held constant.",
+    "options": [
+     "Each lizard was timed once. The model compares different lizards.",
+     "The coefficient is in cm/s for each degree, not in percent.",
+     "Right: the other variable in the model is held still.",
+     "Coefficients with different units cannot be compared like that."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-3",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom belong to each <i>t</i> in this table?",
+   "stimulus": "multiple-regression-s1",
+   "why": {
+    "correct": "$n - k - 1 = 30 - 2 - 1 = 27$. Three numbers were estimated: the intercept and two slopes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is for one explanatory variable. Here there are two slopes and an intercept."
+     },
+     {
+      "value": 29,
+      "why": "Three coefficients were estimated from the data, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-4",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The <i>t</i> multiplier for 27 degrees of freedom is 2.052. Find the upper end of the 95% confidence interval for the temperature coefficient.",
+   "stimulus": "multiple-regression-s1",
+   "why": {
+    "correct": "$3.46 + 2.052 \\times 0.693 = 4.88$. The interval is 2.04 to 4.88 cm/s for each degree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3.46,
+      {
+       "fn": "mul",
+       "args": [
+        2.052,
+        0.693
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3.46,
+        0.693
+       ]
+      },
+      "why": "One standard error is not enough. Multiply it by 2.052."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.46,
+        {
+         "fn": "mul",
+         "args": [
+          2.052,
+          0.693
+         ]
+        }
+       ]
+      },
+      "why": "That is the lower end. Add the margin of error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-5",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find <i>F</i> for the overall test.",
+   "stimulus": "multiple-regression-s2",
+   "why": {
+    "correct": "$F = \\frac{9.66}{0.664} = 14.5$ with 3 and 40 degrees of freedom. The p-value is far below 0.001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        28.97,
+        3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        26.55,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28.97,
+        26.55
+       ]
+      },
+      "why": "Divide the mean squares, not the sums of squares."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.664,
+        9.66
+       ]
+      },
+      "why": "The regression goes on top and the residual below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-6",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the variation in the flow does the model explain?",
+   "stimulus": "multiple-regression-s2",
+   "why": {
+    "correct": "$R^2 = \\frac{28.97}{55.52} = 0.522$, a little over half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      28.97,
+      55.52
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26.55,
+        55.52
+       ]
+      },
+      "why": "That is the part left over in the residuals."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28.97,
+        26.55
+       ]
+      },
+      "why": "Divide by the total sum of squares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-7",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find adjusted <i>R</i>². Use $R^2 = 0.522$.",
+   "stimulus": "multiple-regression-s2",
+   "why": {
+    "correct": "$1 - (1 - 0.522) \\times \\frac{43}{40} = 1 - 0.478 \\times 1.075 = 0.486$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "adjR2",
+     "args": [
+      0.522,
+      44,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "adjR2",
+       "args": [
+        0.522,
+        44,
+        1
+       ]
+      },
+      "why": "The model has three explanatory variables, so divide by 40."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.478,
+          {
+           "fn": "div",
+           "args": [
+            40,
+            43
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The factor is upside down. It is 43/40, which makes the unexplained part larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-8",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the same output, pH has a coefficient of 0.010 with standard error 0.148 and p = 0.94. What should the team write?",
+   "stimulus": "multiple-regression-s2",
+   "options": [
+    "Soil pH has no effect on the flow of carbon dioxide",
+    "With temperature and moisture in the model, the data show no clear link with pH",
+    "The model as a whole is not significant, since one of its three variables is not",
+    "The study shows that pH acts by way of temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test of one coefficient asks what this variable adds to the variables that are already there.",
+    "options": [
+     "That accepts the null hypothesis. The interval runs from about −0.29 to 0.31.",
+     "Right: the test is about what pH adds to the others.",
+     "The overall test gave F = 14.5 and a tiny p-value.",
+     "The output says nothing about how the variables act."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-9",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the coefficient of distance fall from 0.484 to 0.007?",
+   "stimulus": "multiple-regression-s3",
+   "options": [
+    "Boxes far from the road have more caterpillars, and model 1 gave distance the credit",
+    "Model 2 has more boxes, so its slope of distance is more precise than the one in model 1",
+    "Adding a variable makes the other slopes smaller by a fixed rule",
+    "Distance was measured with more error in model 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A slope depends on what else is in the model.",
+    "options": [
+     "Right: once caterpillars are held constant, distance has little left to add.",
+     "Both models use the same 40 boxes.",
+     "A slope can shrink, grow or change its sign.",
+     "The data are the same in both models."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-10",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By model 2, how many more young are predicted for a box with 20 more caterpillars at the same distance?",
+   "stimulus": "multiple-regression-s3",
+   "why": {
+    "correct": "$0.0735 \\times 20 = 1.47$ young. The distance does not change, so its term drops out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0735,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0735,
+      "why": "That is the change for one more caterpillar."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2.3,
+        {
+         "fn": "mul",
+         "args": [
+          0.0735,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "A difference between two boxes does not include the intercept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-11",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find <i>t</i> for the coefficient of caterpillars.",
+   "stimulus": "multiple-regression-s3",
+   "why": {
+    "correct": "$t = \\frac{0.0735}{0.0139} = 5.29$ with 37 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.0735,
+      0.0139
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.0139,
+        0.0735
+       ]
+      },
+      "why": "Turn it over: the coefficient divided by its standard error."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.007,
+        0.116
+       ]
+      },
+      "why": "That is the test for distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-12",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements does this study support? Select all that apply.",
+   "stimulus": "multiple-regression-s3",
+   "options": [
+    "Boxes farther from the road had more young, on average",
+    "The road has no effect on birds",
+    "Feeding caterpillars to a brood adds 0.0735 young for each one",
+    "Model 2 explains about 66% of the variation in the number of young"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Regression output describes associations. The design decides about causes.",
+    "options": [
+     "Right: that is what model 1 describes.",
+     "The interval for distance is wide, and the road might act through the caterpillars.",
+     "Nobody assigned caterpillars to boxes. Something else, such as old trees, may help both.",
+     "Right: this is what its R² of 0.660 says."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-13",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"holding the other variables constant\" mean in a regression with observational data?",
+   "options": [
+    "The researchers kept the other variables fixed in the field while they took the data",
+    "The other variables were left out of the model",
+    "The other variables have the same value for each unit",
+    "The model compares units that have equal values of the others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The adjustment is as good as the model and the variables in it.",
+    "options": [
+     "In an observational study nothing was fixed. The arithmetic does the work.",
+     "They must be in the model to be held constant.",
+     "They differ between units.",
+     "Right: this comparison is made by calculation."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-14",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student adds the last digit of each patient's phone number to a regression. What happens?",
+   "options": [
+    "R² falls, because the digit is useless",
+    "R² rises a little or stays the same",
+    "Adjusted R² rises by the same amount as R²",
+    "The overall F-test fails to run"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why R² alone cannot tell you whether a variable belongs in the model.",
+    "options": [
+     "R² cannot fall when a variable is added to the same data.",
+     "Right: some of the noise is matched by luck.",
+     "Adjusted R² charges for the extra variable.",
+     "The test works with any variable, useful or not."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-15",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model with 5 explanatory variables is planned. A teacher suggests at least 15 units for each explanatory variable. How many residual degrees of freedom would a study of just that size have?",
+   "why": {
+    "correct": "$n = 5 \\times 15 = 75$, and $75 - 5 - 1 = 69$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        15
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "The intercept is estimated too. Subtract one more."
+     },
+     {
+      "value": 75,
+      "why": "That is the number of units. Subtract the 6 coefficients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-16",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The overall F-test gives p = 0.0001. What may you conclude?",
+   "options": [
+    "Each slope differs from zero",
+    "The model predicts new cases well",
+    "At least one slope is probably not zero",
+    "The relationships are straight lines"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the overall test as a first look, then the coefficients with their intervals.",
+    "options": [
+     "One useful variable is enough for a small p-value.",
+     "The test does not measure the size of the errors.",
+     "Right: the null hypothesis said that all of them are zero.",
+     "The test assumes this. Look at the residuals to check it."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-regression-17",
+   "unit": "many-variables",
+   "topic": "multiple-regression",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of 90 adults, sleep (hours a night) is predicted from caffeine (cups a day) and age (years). The coefficient of caffeine is −0.30, 95% interval −0.45 to −0.15. Complete the sentence.",
+   "why": {
+    "correct": "A full sentence names the units, the direction, what is held constant and the uncertainty."
+   },
+   "specific": {
+    "frame": "Among adults of the same ___, each extra cup a day goes with ___ hours of sleep on average, and the data are ___ a true slope of zero.",
+    "slots": {
+     "a": {
+      "label": "Held constant",
+      "options": [
+       "age",
+       "sleep",
+       "caffeine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sleep is the response. It is what the model predicts.",
+       "2": "Caffeine is the variable that changes here."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "0.30 fewer",
+       "0.30 more",
+       "0.45 fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coefficient is negative.",
+       "2": "That is one end of the interval, not the estimate."
+      }
+     },
+     "c": {
+      "label": "Evidence",
+      "options": [
+       "hard to reconcile with",
+       "in good agreement with"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Zero lies outside the 95% interval."
+      }
+     }
+    },
+    "model": "Among adults of the same age, each extra cup a day goes with 0.30 fewer hours of sleep on average, and the data are hard to reconcile with a true slope of zero."
+   }
+  }
+ ]
+}
