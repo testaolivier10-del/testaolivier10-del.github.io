@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "lupus-autoantibodies-s1": {
+   "kind": "quantitative",
+   "title": "A year of flares",
+   "text": "A patient with lupus is followed for a year. Anti-dsDNA is given as a titer and C3 in mg/dL, where 90 to 180 is the usual range. The urine is checked for protein each visit.",
+   "invented": true,
+   "table": {
+    "caption": "One patient, five visits (invented data for practice)",
+    "cols": [
+     "Month",
+     "Anti-dsDNA titer",
+     "C3 (mg/dL)",
+     "Protein in urine",
+     "How she feels"
+    ],
+    "rows": [
+     [
+      "1",
+      "1:40",
+      "118",
+      "none",
+      "well"
+     ],
+     [
+      "4",
+      "1:160",
+      "96",
+      "trace",
+      "tired, aching joints"
+     ],
+     [
+      "6",
+      "1:640",
+      "44",
+      "large",
+      "swollen ankles"
+     ],
+     [
+      "9",
+      "1:160",
+      "82",
+      "small",
+      "better on treatment"
+     ],
+     [
+      "12",
+      "1:80",
+      "108",
+      "none",
+      "well"
+     ]
+    ]
+   }
+  },
+  "lupus-autoantibodies-s2": {
+   "kind": "quantitative",
+   "title": "Four people with a positive test",
+   "text": "Four people have an antinuclear antibody test. In this clinic the test is positive at a titer of 1:80 or above. About 10% of healthy adults are positive at that level, and nearly every patient with lupus is.",
+   "invented": true,
+   "table": {
+    "caption": "Four test results and what came with them (invented data for practice)",
+    "cols": [
+     "Person",
+     "ANA titer",
+     "Other findings"
+    ],
+    "rows": [
+     [
+      "P",
+      "1:80",
+      "no symptoms, tested before a routine operation"
+     ],
+     [
+      "Q",
+      "1:1280",
+      "rash on the cheeks, joint pain, protein in the urine, anti-dsDNA positive"
+     ],
+     [
+      "R",
+      "1:160",
+      "dry eyes and dry mouth for two years, antibodies to two nuclear proteins"
+     ],
+     [
+      "S",
+      "negative",
+      "tired for six months, aching joints"
+     ]
+    ]
+   }
+  },
+  "lupus-autoantibodies-s3": {
+   "kind": "quantitative",
+   "title": "Three systemic diseases, three pictures",
+   "text": "Three patients are seen in the same clinic. Each has a disease in which several organs are affected and the targets are molecules found in every cell.",
+   "invented": true,
+   "table": {
+    "caption": "Three patterns of systemic disease (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Main complaint",
+     "What a sample shows",
+     "Antibodies"
+    ],
+    "rows": [
+     [
+      "T",
+      "rash in sunlight, joint pain, protein in urine",
+      "complexes with complement in the kidney filters",
+      "against DNA and other nuclear molecules"
+     ],
+     [
+      "U",
+      "dry eyes, dry mouth, dental decay",
+      "lymphocytes crowding the tear and saliva glands",
+      "against two nuclear proteins"
+     ],
+     [
+      "V",
+      "tight, thickened skin on fingers and face, fingers white in the cold",
+      "extra collagen in the skin and damaged small vessels",
+      "against a nuclear enzyme"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-lupus-autoantibodies-1",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the anti-dsDNA titer rise between month 1 and month 6?",
+   "stimulus": "lupus-autoantibodies-s1",
+   "why": {
+    "correct": "$\\frac{640}{40} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "foldRise",
+     "args": [
+      40,
+      640
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the difference between the two titers. Titers are compared by dividing."
+     },
+     {
+      "value": 4,
+      "why": "That is how many doubling steps lie between them, not the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-2",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rising titer and the falling C3 at month 6 show together?",
+   "stimulus": "lupus-autoantibodies-s1",
+   "options": [
+    "The antibody binds C3 and removes it",
+    "The laboratory changed its method mid-year",
+    "The patient has stopped making complement",
+    "Complexes are forming and consuming complement"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Antibody up, complement down, protein in the urine: the picture of an active flare.",
+    "options": [
+     "The antibody binds DNA; the complement is used by the cascade the complexes start.",
+     "Both measures move together and then back, which a method change would not do.",
+     "C3 returns to 108 by month 12 with no change in the liver.",
+     "Right: the level tracks the activity of the disease from visit to visit."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-3",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does protein appear in the urine during the flare?",
+   "stimulus": "lupus-autoantibodies-s1",
+   "options": [
+    "Complexes settle in the kidney filters",
+    "The antibody is small enough to pass into the urine",
+    "The kidney makes extra protein during inflammation",
+    "The patient drinks less during a flare"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chapter 16 called this glomerulonephritis, and the same mechanism is at work here.",
+    "options": [
+     "Right: the filter leaks protein once complement and neutrophils damage it there.",
+     "What is lost is the body’s own protein from blood, not the antibody alone.",
+     "The kidney filters blood; it does not add protein to the urine.",
+     "Concentration does not create protein that was not filtered."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-4",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At month 14 the patient feels well, but her anti-dsDNA has risen to 1:320 and C3 has fallen to 70. What is the sensible reading?",
+   "stimulus": "lupus-autoantibodies-s1",
+   "options": [
+    "Treatment should be stopped because the titer moved",
+    "The numbers prove organ damage has happened",
+    "Activity may be rising before she feels it",
+    "She is cured, since she feels well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What to do about a rise without symptoms is still argued over, and the numbers are read beside the patient.",
+    "options": [
+     "A rising titer is not a reason to stop treatment.",
+     "They show activity, not damage that has already occurred.",
+     "Right: these measures often move ahead of symptoms, which is why they are followed.",
+     "Feeling well with a falling C3 is exactly the case for not relaxing."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-5",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does person P’s result mean?",
+   "stimulus": "lupus-autoantibodies-s2",
+   "options": [
+    "That lupus will develop within a year",
+    "That the test was run incorrectly",
+    "That the operation should be cancelled",
+    "Very little on its own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the test is ordered when something points to the disease, and not as a screen.",
+    "options": [
+     "Most healthy people with a positive test stay well.",
+     "A positive result at this titer is common in healthy people.",
+     "Nothing here points to a risk from surgery.",
+     "Right: a positive test at this titer, with no symptoms, is common in healthy adults."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-6",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does person S’s negative result tell you?",
+   "stimulus": "lupus-autoantibodies-s2",
+   "options": [
+    "That another autoimmune disease is present",
+    "Lupus is likely, since the test can be negative in disease",
+    "Lupus is very unlikely here",
+    "Nothing, because the test is unreliable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rule out with a sensitive test, rule in with a specific one.",
+    "options": [
+     "Tiredness and aching joints have many causes.",
+     "That would be true of a test with poor sensitivity, which this is not.",
+     "Right: nearly every patient is positive, so a negative result is a good way to rule it out.",
+     "A result that is positive in nearly every patient is informative when negative."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-7",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a group of 1,000 people with no symptoms, about how many would be positive at 1:80 or above?",
+   "stimulus": "lupus-autoantibodies-s2",
+   "why": {
+    "correct": "$0.10 \\times 1{,}000 = 100$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is 1% of the group. The figure given is 10%."
+     },
+     {
+      "value": 900,
+      "why": "That is the number who would be negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-8",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is anti-dsDNA more useful than the general test for confirming the diagnosis in person Q?",
+   "stimulus": "lupus-autoantibodies-s2",
+   "options": [
+    "It appears earlier in the disease",
+    "Far fewer healthy people carry it",
+    "It is measured at a higher titer",
+    "It binds more tightly to its target"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From <i>ELISA</i>: sensitivity and specificity answer two different questions.",
+    "options": [
+     "Appearing early would help with screening, not with confirming.",
+     "Right: a target found in few healthy people makes a positive result mean more.",
+     "The scale of a titer does not make a test specific.",
+     "Binding strength is not what decides the value of a test."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-9",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three have in common that makes them systemic?",
+   "stimulus": "lupus-autoantibodies-s3",
+   "options": [
+    "Their targets are present in every cell",
+    "Each is caused by complexes in the kidney",
+    "Each began after an infection the patient had",
+    "Each of them destroys a single gland"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare with the last topic, where a target made in one organ kept the damage there.",
+    "options": [
+     "Right: nothing limits the response to one organ, so several are affected at once.",
+     "The kidney damage is in patient T.",
+     "No infection is reported for any of them.",
+     "Only patient U has a disease centered on glands."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-10",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient U’s dryness has a mechanism worth stating. Which is it?",
+   "stimulus": "lupus-autoantibodies-s3",
+   "options": [
+    "The antibodies dissolve the tears and saliva already made",
+    "The complexes block the ducts of the glands",
+    "The patient drinks too little during the day",
+    "Lymphocytes crowd the glands and the cells are lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This disease also raises the risk of a lymphoma arising in those glands over many years.",
+    "options": [
+     "Antibodies bind targets; they do not dissolve secretions.",
+     "The sample shows cells in the glands rather than blocked ducts.",
+     "Two years of dryness with cells in the glands is not thirst.",
+     "Right: the glands are the target, so the fluid they made is no longer produced."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-11",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient V has too much collagen and damaged small vessels. Which treatment aim follows from that?",
+   "stimulus": "lupus-autoantibodies-s3",
+   "options": [
+    "Remove antibody as quickly as possible",
+    "Block histamine to open the small vessels",
+    "Protect the vessels and slow the fibrosis",
+    "Replace the hormone the affected organ no longer makes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Different systemic diseases need different aims, even though the word autoimmune covers all of them.",
+    "options": [
+     "Taking antibody away does not undo collagen already laid down.",
+     "Histamine has no role in this disease.",
+     "Right: the damage is fibrosis and vessel disease, so those are the targets of treatment.",
+     "No hormone-making organ has failed here."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-12",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient T’s C3 is 44 mg/dL against a usual lower limit of 90. By what percentage is it below that limit?",
+   "stimulus": "lupus-autoantibodies-s3",
+   "why": {
+    "correct": "$90 - 44 = 46$ mg/dL, and $\\frac{46}{90} = 51\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      46,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the gap in mg/dL, not a percentage."
+     },
+     {
+      "value": 44,
+      "why": "That is the measured value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-13",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "People who inherit a lack of C1q have a very high rate of lupus. What does that suggest about how the disease starts?",
+   "options": [
+    "Dying cells are cleared poorly",
+    "C1q normally destroys antinuclear antibodies",
+    "C1q is the target of the antibodies in lupus",
+    "Without C1q the kidney filter is weaker"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A missing part of the clearing system turns out to be one of the strongest single risks known.",
+    "options": [
+     "Right: early complement proteins help clear them, and what is left is eventually presented.",
+     "Complement does not destroy antibody.",
+     "The targets are nuclear molecules, and C1q is a complement protein.",
+     "The filter is damaged by complexes, not by a missing C1q."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-14",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings fit an active flare of lupus? Select all that apply.",
+   "options": [
+    "Protein and blood in the urine",
+    "A falling C3 and C4",
+    "A negative antinuclear antibody test",
+    "A rising C3 with a falling titer",
+    "A rising anti-dsDNA titer"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Antibody up, complement down, and something leaking.",
+    "options": [
+     "Complexes settle in the kidney filters.",
+     "Complexes consume complement.",
+     "Nearly every patient is positive.",
+     "That pattern fits a flare settling, not starting.",
+     "It often rises with activity."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-15",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many patients with lupus have blood cells with raised readings of genes switched on by type I interferon. Which statements fit? Select all that apply.",
+   "options": [
+    "The signature shows the patient has a viral infection",
+    "Interferon here comes from the liver",
+    "A drug blocking the receptor for type I interferon is a reasonable idea",
+    "Nucleic acids in complexes can be sensed inside cells"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "This is a clear line from a sensor in Chapter 2 to a treatment in the clinic.",
+    "options": [
+     "It is found without infection, driven by the patient’s own nucleic acids.",
+     "Plasmacytoid dendritic cells are a main source.",
+     "Blocking the pathway is being used in treatment.",
+     "The sensors from Chapter 2 read DNA and RNA wherever they find them."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-16",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single feature best separates a systemic disease from an organ-specific one? Select all that apply.",
+   "options": [
+    "The disease is more common in women",
+    "The disease runs in flares",
+    "The patient has autoantibodies",
+    "The target molecule is present in every cell"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask where the target molecule is found, and the rest follows.",
+    "options": [
+     "This is true of most of them, whichever kind.",
+     "Flares happen in both kinds.",
+     "Both kinds can have them.",
+     "That is what lets the damage appear in many places at once."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-17",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug taken for months brings on joint pain, a rash and a positive antinuclear antibody test, which all settle within months of stopping it. What is this?",
+   "options": [
+    "An allergy to the drug of the immediate kind",
+    "A complex disease against the drug itself, with no self targets",
+    "A drug-induced form, which resolves when the drug is stopped",
+    "The usual disease, which the drug happened to reveal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several drugs can do this, which is one reason a drug history is taken at the first visit.",
+    "options": [
+     "That would give hives and wheeze within minutes.",
+     "The antibodies found are against nuclear molecules.",
+     "Right: it differs from the usual disease in its antibody pattern and in ending with the drug.",
+     "Settling after the drug is stopped points to the drug as the cause."
+    ]
+   }
+  },
+  {
+   "id": "imm-lupus-autoantibodies-18",
+   "unit": "autoimmune-disease",
+   "topic": "lupus-autoantibodies",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the damage in lupus.",
+   "why": {
+    "correct": "Clearance, complexes, consumption: three words for the whole story."
+   },
+   "specific": {
+    "frame": "Nuclear molecules from dying cells are poorly ___. Antibody binds them, and the complexes settle in ___. Complement is used up, so blood C3 ___.",
+    "slots": {
+     "a": {
+      "label": "Clearance",
+      "options": [
+       "cleared",
+       "transcribed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Transcription has nothing to do with clearing dead cells."
+      }
+     },
+     "b": {
+      "label": "Where",
+      "options": [
+       "kidney filters, skin and joints",
+       "the thymus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The thymus is where T cells are selected, not where complexes settle."
+      }
+     },
+     "c": {
+      "label": "C3",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cascade that keeps running uses the protein up."
+      }
+     }
+    },
+    "model": "Poorly cleared, settling in kidney filters, skin and joints, and a falling C3."
+   }
+  }
+ ]
+}
