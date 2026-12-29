@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "human-evolution-s1": {
+   "kind": "quantitative",
+   "title": "One stretch of DNA in four apes",
+   "text": "The same stretch of 10,000 bases is read in four species. The table counts the bases that differ.",
+   "invented": true,
+   "table": {
+    "caption": "Bases that differ (invented data for practice)",
+    "cols": [
+     "",
+     "Human",
+     "Chimpanzee",
+     "Gorilla"
+    ],
+    "rows": [
+     [
+      "Chimpanzee",
+      "130",
+      "",
+      ""
+     ],
+     [
+      "Gorilla",
+      "170",
+      "170",
+      ""
+     ],
+     [
+      "Orangutan",
+      "330",
+      "330",
+      "330"
+     ]
+    ]
+   }
+  },
+  "human-evolution-s2": {
+   "kind": "quantitative",
+   "title": "Footprints in a dry lake",
+   "text": "Walkers left footprints in mud 90,000 years ago. As a rough rule, a foot is 15% as long as its owner is tall.",
+   "invented": true,
+   "table": {
+    "caption": "Three tracks (invented data for practice)",
+    "cols": [
+     "Track",
+     "Length of the prints (cm)",
+     "Prints",
+     "What is seen"
+    ],
+    "rows": [
+     [
+      "1",
+      "25.5",
+      "14",
+      "big toe in line, deep heel"
+     ],
+     [
+      "2",
+      "21.0",
+      "11",
+      "big toe in line, deep heel"
+     ],
+     [
+      "3",
+      "13.5",
+      "19",
+      "big toe in line, close beside track 2"
+     ]
+    ]
+   }
+  },
+  "human-evolution-s3": {
+   "kind": "quantitative",
+   "title": "Layers in a cave",
+   "text": "A team digs down through the floor of a cave in western Asia.",
+   "invented": true,
+   "table": {
+    "caption": "Finds by layer (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Age (years)",
+     "Finds"
+    ],
+    "rows": [
+     [
+      "A, top",
+      "12,000",
+      "bones of <i>Homo sapiens</i>, thin blades, beads"
+     ],
+     [
+      "B",
+      "44,000",
+      "stone tools, no bones"
+     ],
+     [
+      "C",
+      "61,000",
+      "two Neanderthal teeth, hearths"
+     ],
+     [
+      "D",
+      "78,000",
+      "no finds"
+     ],
+     [
+      "E",
+      "104,000",
+      "jaw of <i>Homo sapiens</i>, tools"
+     ]
+    ]
+   }
+  },
+  "human-evolution-s4": {
+   "kind": "quantitative",
+   "title": "A finger bone",
+   "text": "DNA from an old finger bone is compared with other genomes at 20,000 chosen sites.",
+   "invented": true,
+   "table": {
+    "caption": "DNA from the bone (invented data for practice)",
+    "cols": [
+     "Compared with",
+     "Sites that differ"
+    ],
+    "rows": [
+     [
+      "Neanderthal",
+      "1,900"
+     ],
+     [
+      "Denisovan",
+      "240"
+     ],
+     [
+      "Living person from West Africa",
+      "3,010"
+     ],
+     [
+      "Living person from Europe",
+      "2,980"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-human-evolution-1",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bases differ between human and chimpanzee here?",
+   "stimulus": "human-evolution-s1",
+   "why": {
+    "correct": "$\\frac{130}{10{,}000} = 0.013$, or 1.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      130,
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "Divide by 10,000 and then multiply by 100: 1.3."
+     },
+     {
+      "value": 98.7,
+      "why": "That is the share that is the same."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-2",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who is the closest relative of the chimpanzee among these?",
+   "stimulus": "human-evolution-s1",
+   "options": [
+    "The human",
+    "The gorilla",
+    "The orangutan",
+    "Gorilla and human equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Looks suggest the gorilla. DNA from whole genomes says the same as this table.",
+    "options": [
+     "Right: 130 differences, against 170 and 330.",
+     "It differs from the chimpanzee at 170 bases, more than we do.",
+     "It is the most distant one of the four.",
+     "The numbers are 170 and 130."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-3",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The orangutan differs by 330 from each of the other three. What does this pattern show?",
+   "stimulus": "human-evolution-s1",
+   "options": [
+    "The other three evolved from the orangutan",
+    "Its DNA has stopped changing",
+    "It is more primitive than the three others",
+    "Its line split off before theirs did"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An equal distance to a group is the mark of an outgroup.",
+    "options": [
+     "All four are alive today. None is the ancestor of the others.",
+     "Then the distances would be smaller, not larger.",
+     "Equal distances say nothing of this kind.",
+     "Right: the other three share the whole time since then, so each is equally far from it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-4",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how tall was walker 1, in cm?",
+   "stimulus": "human-evolution-s2",
+   "why": {
+    "correct": "$25.5 = 0.15 \\times h$, so $h = \\frac{25.5}{0.15} = 170$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25.5,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25.5,
+        0.15
+       ]
+      },
+      "why": "You took 15% of the foot. The foot is 15% of the height, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-5",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which finding tells you that the walkers were bipedal?",
+   "stimulus": "human-evolution-s2",
+   "options": [
+    "There are more than ten prints in each track",
+    "The mud was soft",
+    "Feet alone left prints, with a deep heel",
+    "Walker 3 was small"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A big toe that lies in line pushes the body forward. It does not grasp.",
+    "options": [
+     "A dog leaves many prints as well.",
+     "That explains why there are prints, not who made them.",
+     "Right: there are no marks of hands, and weight falls on the heel first in upright walking.",
+     "Small animals walk in all kinds of ways."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-6",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you conclude about walker 3? Select all that apply.",
+   "stimulus": "human-evolution-s2",
+   "options": [
+    "It was the child of walker 2",
+    "It was about 90 cm tall",
+    "It belonged to our species",
+    "It walked there on the same day as walker 1"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Tracks show size, gait and direction. Names and family ties need other evidence.",
+    "options": [
+     "Not right: size and closeness fit this, but the prints cannot show kinship.",
+     "Right: 13.5 / 0.15 = 90.",
+     "Not right: other hominins with a similar foot lived at that time.",
+     "Not right: mud can stay soft for days. The table gives no order."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-7",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years lie between the jaw in layer E and the Neanderthal teeth?",
+   "stimulus": "human-evolution-s3",
+   "why": {
+    "correct": "$104{,}000 - 61{,}000 = 43{,}000$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      104000,
+      61000
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        61000,
+        12000
+       ]
+      },
+      "why": "That is the time from the teeth to layer A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-8",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the order of the layers show?",
+   "stimulus": "human-evolution-s3",
+   "options": [
+    "Neanderthals were the ancestors of <i>Homo sapiens</i>",
+    "<i>Homo sapiens</i> was there before and after Neanderthals",
+    "The two groups lived together in the cave",
+    "Neanderthals came from layer E by evolution"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Finds of this kind come from real caves in this region. They speak against a ladder from Neanderthals to us.",
+    "options": [
+     "The jaw in layer E is older than the teeth.",
+     "Right: the cave was used by one group, then by the other, then by the first again.",
+     "They are in layers 43,000 years apart.",
+     "Layer E holds <i>Homo sapiens</i>, a sister group."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-9",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who made the tools in layer B?",
+   "stimulus": "human-evolution-s3",
+   "options": [
+    "<i>Homo sapiens</i>, because the layer is younger than C",
+    "Neanderthals, because layer C lies just below",
+    "<i>Homo erectus</i>, because no bones were found",
+    "The table cannot tell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "DNA from the soil of a layer can now sometimes answer such a question.",
+    "options": [
+     "Age alone does not tell. Neanderthals were still alive 44,000 years ago.",
+     "A lot can change in 17,000 years.",
+     "A lack of bones is no evidence for a certain species.",
+     "Right: both groups lived then, and both made fine stone tools."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-10",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "To which group did the owner of the bone belong?",
+   "stimulus": "human-evolution-s4",
+   "options": [
+    "To the Neanderthals",
+    "To living people from Europe",
+    "To the Denisovans",
+    "To a species unknown until now"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The Denisovans themselves were found in 2010 by the DNA of a finger bone.",
+    "options": [
+     "That number is about eight times as large as the smallest one.",
+     "2,980 is among the largest numbers.",
+     "Right: the bone differs from the Denisovan genome at the fewest sites.",
+     "The match to the Denisovan genome is close."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-11",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 2% of the genome of a living person from Europe comes from Neanderthals. A genome has about 3,000 million bases. How many million bases is that?",
+   "stimulus": "human-evolution-s4",
+   "why": {
+    "correct": "$3{,}000 \\times 0.02 = 60$ million bases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3000,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3000,
+        0.2
+       ]
+      },
+      "why": "You used 20%. Two percent is 0.02."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-12",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this 2% tell you about the past?",
+   "stimulus": "human-evolution-s4",
+   "options": [
+    "Some of our ancestors had children with Neanderthals",
+    "Our species evolved from Neanderthals",
+    "Neanderthals copied our genes",
+    "Their DNA and ours changed in the same way by chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two groups were close enough to have fertile children, and far enough apart to be told apart at a glance.",
+    "options": [
+     "Right: their DNA was passed on through these children.",
+     "Then nearly all of our DNA would come from them.",
+     "DNA is inherited. It is not taken up by copying.",
+     "Long matching stretches do not arise by chance."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-13",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Brain volume in the human line rose from about 450 mL in <i>Australopithecus</i>, 3 million years ago, to about 1,350 mL today. How many mL is that per 100,000 years, on average?",
+   "why": {
+    "correct": "The gain is 900 mL. Three million years are 30 stretches of 100,000 years: $\\frac{900}{30} = 30$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1350,
+        450
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "You divided the final volume by 30. Use the gain, 900 mL."
+     },
+     {
+      "value": 300,
+      "why": "That is the gain per million years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-14",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small fossil mammal has flat nails, a big toe that stands apart, and eye sockets that face forward. What way of life do these traits suggest?",
+   "options": [
+    "Digging in hard soil",
+    "Running over open plains",
+    "Swimming after fish",
+    "Climbing among thin branches"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These are traits of early primates.",
+    "options": [
+     "Diggers have strong claws and often tiny eyes.",
+     "Runners have feet that are long and firm, not feet that grasp.",
+     "Swimmers have paddles or webs.",
+     "Right: grasping feet hold a branch, and two forward eyes judge the distance to the next one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-15",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these came first in the human line?",
+   "options": [
+    "A brain of more than 1,000 mL",
+    "Walking on two legs",
+    "The control of fire",
+    "Cave paintings"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Walk first, think later, as far as size goes.",
+    "options": [
+     "This came over 4 million years after the first signs of walking.",
+     "Right: hominins walked upright millions of years before the brain became large.",
+     "The evidence for fire is much younger.",
+     "They were made in the last 100,000 years."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-evolution-16",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A skull without a face is found in Africa. Its brain space holds 460 mL. Read the evidence.",
+   "why": {
+    "correct": "The position of one hole tells how an animal held its head."
+   },
+   "specific": {
+    "frame": "The hole for the spinal cord lies under the middle of the skull, so the animal probably ___. The size of its brain is close to that of a ___. Both together fit ___.",
+    "slots": {
+     "a": {
+      "label": "Posture",
+      "options": [
+       "walked upright",
+       "walked on its knuckles",
+       "swam"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the hole would lie farther back.",
+       "2": "The hole says nothing about swimming."
+      }
+     },
+     "b": {
+      "label": "Brain like that of a",
+      "options": [
+       "chimpanzee",
+       "living human",
+       "Neanderthal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ours holds about 1,350 mL.",
+       "2": "Theirs was at least as large as ours."
+      }
+     },
+     "c": {
+      "label": "Group",
+      "options": [
+       "Australopithecus",
+       "Homo sapiens",
+       "a gorilla"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Our brain is three times as large.",
+       "2": "A gorilla does not have the hole under the middle of the skull."
+      }
+     }
+    },
+    "model": "It probably walked upright, and its brain was like that of a chimpanzee. This fits Australopithecus."
+   }
+  },
+  {
+   "id": "gbi-human-evolution-17",
+   "unit": "vertebrates",
+   "topic": "human-evolution",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about living people are right? Select all that apply.",
+   "options": [
+    "Any two people have the same base at about 999 of 1,000 places",
+    "Human groups are separate branches that split long ago",
+    "Most common variants are found in all parts of the world",
+    "Skin color shows how closely two people are related"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Our species is young, about 300,000 years old, and it has always been on the move.",
+    "options": [
+     "Right: humans vary little compared with many other species.",
+     "Not right: people have always moved and mixed.",
+     "Right: most of the variation lies within each population.",
+     "Not right: it follows the strength of sunlight where their ancestors lived."
+    ]
+   }
+  }
+ ]
+}
