@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "endangered-species-protection-s1": {
+   "kind": "quantitative",
+   "title": "Which category?",
+   "text": "The Red List has several tests. A species gets the highest category that any test gives. The table shows two of them in short form. The decline is counted over 10 years or three generations, whichever is longer.",
+   "source": "IUCN Red List Categories and Criteria, version 3.1 (criteria A2 and D)",
+   "table": {
+    "caption": "Two Red List tests, shortened",
+    "cols": [
+     "Category",
+     "Decline of at least",
+     "Or mature individuals fewer than"
+    ],
+    "rows": [
+     [
+      "Critically Endangered",
+      "80%",
+      "50"
+     ],
+     [
+      "Endangered",
+      "50%",
+      "250"
+     ],
+     [
+      "Vulnerable",
+      "30%",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "endangered-species-protection-s2": {
+   "kind": "quantitative",
+   "title": "The condor count",
+   "text": "In 1982 there were 22 California condors on Earth. By 1987 all of them were in captivity. Releases began in 1992. The table gives the state of things in 2025.",
+   "source": "U.S. Fish and Wildlife Service, 2025 California Condor Population Status",
+   "table": {
+    "caption": "California condors in 2025",
+    "cols": [
+     "California condors",
+     "Number"
+    ],
+    "rows": [
+     [
+      "In the world, end of 2025",
+      "607"
+     ],
+     [
+      "Of these, in the wild",
+      "392"
+     ],
+     [
+      "Young that fledged in the wild in 2025",
+      "16"
+     ],
+     [
+      "Captive-raised birds released in 2025",
+      "46"
+     ],
+     [
+      "Deaths in the wild in 2025",
+      "22"
+     ],
+     [
+      "Of these, confirmed lead poisoning",
+      "9"
+     ]
+    ]
+   }
+  },
+  "endangered-species-protection-s3": {
+   "kind": "quantitative",
+   "title": "Where should the money go?",
+   "text": "A stork population has λ = 0.96. For each rate the table gives the elasticity: the percent change of λ for a change of 1% in the rate. Three projects cost the same.",
+   "invented": true,
+   "table": {
+    "caption": "Three projects for storks (invented data for practice)",
+    "cols": [
+     "Project",
+     "Rate that it raises",
+     "Rise of the rate",
+     "Elasticity"
+    ],
+    "rows": [
+     [
+      "Safer power lines",
+      "Survival of adults",
+      "6%",
+      "0.75"
+     ],
+     [
+      "Nest platforms",
+      "Eggs per pair",
+      "25%",
+      "0.12"
+     ],
+     [
+      "Feeding of young birds",
+      "Survival in the first year",
+      "20%",
+      "0.12"
+     ]
+    ]
+   }
+  },
+  "endangered-species-protection-s4": {
+   "kind": "quantitative",
+   "title": "School for young parrots",
+   "text": "Captive-raised parrots are to be released in a valley with foxes. Before release, half of them, chosen by lot, met a model fox while hearing the alarm calls of wild parrots.",
+   "invented": true,
+   "table": {
+    "caption": "Parrots after one year (invented data for practice)",
+    "cols": [
+     "Group",
+     "Released",
+     "Alive after one year"
+    ],
+    "rows": [
+     [
+      "Trained",
+      "80",
+      "44"
+     ],
+     [
+      "Not trained",
+      "80",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-endangered-species-protection-1",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does the U.S. Endangered Species Act define an <i>endangered</i> species?",
+   "options": [
+    "In danger of extinction in all or a significant part of its range",
+    "Down to fewer than 50 adults that are able to breed in the wild",
+    "Traded across borders in amounts that harm its wild populations",
+    "Found in one country and in no other place on Earth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The law uses two classes: endangered and threatened. The Red List uses more, and its \"threatened\" is a wider word.",
+    "options": [
+     "Right. A species likely to get there in the foreseeable future is called threatened.",
+     "The act sets no number. A Red List rule does.",
+     "Trade is the subject of a treaty, CITES.",
+     "That is an endemic species. It may be common there."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-2",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A river turtle fell from 4,000 to 1,800 adults within three generations. What was the decline, in percent?",
+   "stimulus": "endangered-species-protection-s1",
+   "why": {
+    "correct": "$\\frac{4000 - 1800}{4000} = 55\\%$. This makes it Endangered by the first test."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4000,
+        1800
+       ]
+      },
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1800,
+        4000
+       ]
+      },
+      "why": "That is the share left. The decline is the share lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-3",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cave fish has had about 180 adults for as long as anyone has counted. Which category do these two tests give?",
+   "stimulus": "endangered-species-protection-s1",
+   "options": [
+    "No category, because its number is stable",
+    "Vulnerable, because it is below 1,000",
+    "Endangered, because it is below 250",
+    "Critically Endangered, because it lives in one cave"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small numbers are a risk even without a decline.",
+    "options": [
+     "The first test does not apply, but the second one does.",
+     "It is, but the highest category that fits is used.",
+     "Right: 180 lies between 50 and 250.",
+     "The table has no test for that, and 180 is above 50."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-4",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lark fell from 900,000 to 580,000 in 10 years and is rated Vulnerable. Why can a bird this common be threatened?",
+   "stimulus": "endangered-species-protection-s1",
+   "options": [
+    "More than half a million birds is a small number for a lark",
+    "A steep fall shows that something is wrong, whatever the number",
+    "It is rated by its number, and the limit differs between birds and fish",
+    "Its range is probably small, and this is what counts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The list looks at the risk ahead. Speed of decline is one of the best warnings.",
+    "options": [
+     "Neither test says so. The limit for numbers is 1,000.",
+     "Right: 36% in 10 years. Passenger pigeons were common, too.",
+     "The table has one limit for all.",
+     "A range test exists, but nothing here is said about the range."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-5",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the average factor by which the world population multiplied per year from 1982 to 2025. Then give the number.",
+   "stimulus": "endangered-species-protection-s2",
+   "why": {
+    "correct": "$\\left(\\frac{607}{22}\\right)^{1/43} = 27.6^{1/43} = 1.080$. That is about 8% a year."
+   },
+   "setup": {
+    "answer": "(607/22)^(1/43)",
+    "mistakes": [
+     {
+      "expr": "(607/22)/43",
+      "why": "Growth multiplies. Take the 43rd root, do not divide by 43."
+     },
+     {
+      "expr": "(607-22)/43",
+      "why": "That is the number of birds added per year."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         607,
+         22
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         1,
+         43
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-6",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Count young fledged in the wild and deaths in the wild, and leave out releases. What was the change in wild condors in 2025? Give the sign.",
+   "stimulus": "endangered-species-protection-s2",
+   "why": {
+    "correct": "$16 - 22 = -6$ birds. Without releases the wild flock would have shrunk."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16,
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "More died than fledged, so the change is negative."
+     },
+     {
+      "value": 40,
+      "why": "You counted the released birds. The question leaves them out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-7",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table best?",
+   "stimulus": "endangered-species-protection-s2",
+   "options": [
+    "The condor is recovered, since there are 27 times as many as in 1982",
+    "The program has failed, since condors still die in the wild",
+    "The program should stop breeding and wait for wild young",
+    "The birds depend on releases until deaths in the wild go down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A species that lasts just as long as people keep helping is called conservation reliant.",
+    "options": [
+     "Numbers are up, but the wild flock does not yet hold itself.",
+     "Without it there would probably be no condors at all.",
+     "Wild young do not yet make up for the deaths.",
+     "Right: births in the wild are fewer than deaths."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-8",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Condors eat dead animals and swallow bits of lead from bullets. They raise about one chick every other year. Why does cutting lead deaths help more than one more egg per nest would?",
+   "stimulus": "endangered-species-protection-s2",
+   "options": [
+    "The number of long-lived, slow breeders depends most on adult survival",
+    "Lead kills eggs, so more eggs would mean more dead eggs",
+    "More eggs would lower the genetic variety of the wild flock",
+    "Adults that eat no lead lay two or three eggs at a time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask which rate moves λ most, and then what threatens that rate.",
+    "options": [
+     "Right: one adult lost is many years of breeding lost.",
+     "The data are about flying birds.",
+     "Variety depends on the parents, not on the number of eggs.",
+     "Condors lay one egg."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-9",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do safer power lines raise λ?",
+   "stimulus": "endangered-species-protection-s3",
+   "why": {
+    "correct": "$6 \\times 0.75 = 4.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        0.75
+       ]
+      },
+      "why": "Multiply the rise by the elasticity."
+     },
+     {
+      "value": 6,
+      "why": "That is the rise in adult survival. λ changes by 0.75 of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-10",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does λ become with the nest platforms?",
+   "stimulus": "endangered-species-protection-s3",
+   "why": {
+    "correct": "The rise is $25\\% \\times 0.12 = 3\\%$, so $0.96 \\times 1.03 = 0.989$. The storks still decline."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.96,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          0.12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.96,
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          0.12
+         ]
+        }
+       ]
+      },
+      "why": "The 3% is a share of λ. Multiply 0.96 by 1.03."
+     },
+     {
+      "value": 1.2,
+      "why": "You raised λ by 25%. The elasticity cuts this down to 3%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-11",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There is money for one project. Which advice follows from the table?",
+   "stimulus": "endangered-species-protection-s3",
+   "options": [
+    "Nest platforms, since eggs rise by the largest percent",
+    "Power lines, since this alone brings λ above 1",
+    "Feeding, since young birds die more often than adults",
+    "Any of the three, since each of them raises λ"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protecting what is easiest to see, the nest, is not always what helps most.",
+    "options": [
+     "A large rise in a rate with low elasticity does little.",
+     "Right: $0.96 \\times 1.045 = 1.003$. The others give 0.989 and 0.983.",
+     "They do, but λ reacts little to it.",
+     "They do, but two of them leave the storks in decline."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-12",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points higher was survival in the trained group?",
+   "stimulus": "endangered-species-protection-s4",
+   "why": {
+    "correct": "$\\frac{44}{80} = 55\\%$ and $\\frac{24}{80} = 30\\%$. The difference is 25 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        44,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the difference in birds. Turn both counts into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-13",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The plan needs 110 birds alive after one year. How many trained parrots must be released, at this survival?",
+   "stimulus": "endangered-species-protection-s4",
+   "why": {
+    "correct": "$\\frac{110}{0.55} = 200$ parrots. Without training it would take 367."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      0.55
+     ]
+    },
+    "prob": false,
+    "unit": "parrots",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        110,
+        0.55
+       ]
+      },
+      "why": "More birds must be released than should be alive. Divide by 0.55."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        0.3
+       ]
+      },
+      "why": "That is for birds without training."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-14",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was it important to choose the trained birds by lot?",
+   "stimulus": "endangered-species-protection-s4",
+   "options": [
+    "So that the trained birds would be the stronger ones",
+    "So that the foxes could not tell the two groups apart",
+    "So that the groups are alike apart from the training",
+    "So that both groups would have the same number of birds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many release programs have never been tested like this, so failures teach little.",
+    "options": [
+     "That would spoil the comparison.",
+     "Foxes react to how a bird behaves, not to a lot.",
+     "Right: otherwise bolder or healthier birds might have ended up in one group.",
+     "Equal numbers can be had without a lot."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-15",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about three roles.",
+   "why": {
+    "correct": "One species can have more than one role."
+   },
+   "specific": {
+    "frame": "A panda on a poster that brings in donations is a ___ species. A grizzly bear whose protected range also holds hundreds of other species is an ___ species. A lichen that vanishes when the air is dirty is an ___ species.",
+    "slots": {
+     "a": {
+      "label": "The panda",
+      "options": [
+       "flagship",
+       "indicator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is chosen for its appeal, not for what it tells about air or water."
+      }
+     },
+     "b": {
+      "label": "The bear",
+      "options": [
+       "umbrella",
+       "indicator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its large range shelters others."
+      }
+     },
+     "c": {
+      "label": "The lichen",
+      "options": [
+       "indicator",
+       "umbrella"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It protects no others. It warns."
+      }
+     }
+    },
+    "model": "A panda on a poster that brings in donations is a flagship species. A grizzly bear whose protected range also holds hundreds of other species is an umbrella species. A lichen that vanishes when the air is dirty is an indicator species."
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-16",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are real limits of captive breeding? Select all that apply.",
+   "options": [
+    "It takes away the danger from predators in the zoo",
+    "Animals can get used to captivity over the generations",
+    "It raises numbers faster than nature does",
+    "It leaves the cause of the decline in the wild untouched"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It buys time. The time must be used to repair the home.",
+    "options": [
+     "That is a benefit, at least for a while.",
+     "Right: those that do well in cages leave more young, and wild skills fade.",
+     "That is the reason for doing it.",
+     "Right: released animals meet the same danger again."
+    ]
+   }
+  },
+  {
+   "id": "eco-endangered-species-protection-17",
+   "unit": "conservation-ecology",
+   "topic": "endangered-species-protection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A timber tree is not yet close to extinction, but uncontrolled trade could bring it there. What does CITES do in such a case?",
+   "options": [
+    "It bans the felling of the tree in the countries where it grows",
+    "It lists the tree in Appendix I and stops commercial trade",
+    "It pays the countries to plant more trees of the species",
+    "It lists the tree in Appendix II and asks for export permits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the step to the danger: control for species at risk from trade, a stop for those near extinction.",
+    "options": [
+     "CITES deals with trade across borders, not with use inside a country.",
+     "Appendix I is for species already threatened with extinction.",
+     "It is a treaty about permits. It does not pay for planting.",
+     "Right: trade goes on if it does not harm the species. About 97% of the listed species are in Appendix II."
+    ]
+   }
+  }
+ ]
+}
