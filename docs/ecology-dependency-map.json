@@ -1789,6 +1789,7 @@
    "photosynthesis",
    "respiration",
    "evolution",
+   "migration",
    "adaptation",
    "natural selection",
    "atom",
@@ -3207,6 +3208,91 @@
    "dependsOn": []
   },
   {
+   "id": "heat-balance",
+   "term": "heat balance",
+   "aliases": [
+    "heat budget"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": []
+  },
+  {
+   "id": "ectotherm",
+   "term": "ectotherm",
+   "aliases": [
+    "ectothermic"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": [
+    "heat-balance"
+   ]
+  },
+  {
+   "id": "endotherm",
+   "term": "endotherm",
+   "aliases": [
+    "endothermic"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": [
+    "heat-balance"
+   ]
+  },
+  {
+   "id": "homeotherm",
+   "term": "homeotherm",
+   "aliases": [
+    "poikilotherm",
+    "heterotherm"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": [
+    "endotherm",
+    "regulator"
+   ]
+  },
+  {
+   "id": "thermoneutral-zone",
+   "term": "thermoneutral zone",
+   "aliases": [
+    "lower critical temperature"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": [
+    "endotherm"
+   ]
+  },
+  {
+   "id": "surface-to-volume",
+   "term": "surface-to-volume ratio",
+   "aliases": [
+    "surface to volume ratio"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": []
+  },
+  {
+   "id": "countercurrent-exchange",
+   "term": "countercurrent exchange",
+   "aliases": [
+    "countercurrent heat exchange"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": []
+  },
+  {
+   "id": "torpor",
+   "term": "torpor",
+   "aliases": [
+    "hibernation"
+   ],
+   "taughtIn": "thermoregulation",
+   "dependsOn": [
+    "endotherm",
+    "dormancy"
+   ]
+  },
+  {
    "id": "natural-selection",
    "term": "natural selection",
    "aliases": [],
@@ -3751,6 +3837,81 @@
     "niche",
     "geographic-range"
    ]
+  },
+  {
+   "id": "dispersal",
+   "term": "dispersal",
+   "aliases": [],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": []
+  },
+  {
+   "id": "passive-dispersal",
+   "term": "passive dispersal",
+   "aliases": [
+    "dispersed passively"
+   ],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal"
+   ]
+  },
+  {
+   "id": "active-dispersal",
+   "term": "active dispersal",
+   "aliases": [],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal"
+   ]
+  },
+  {
+   "id": "natal-dispersal",
+   "term": "natal dispersal",
+   "aliases": [],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal"
+   ]
+  },
+  {
+   "id": "dispersal-kernel",
+   "term": "dispersal kernel",
+   "aliases": [],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal"
+   ]
+  },
+  {
+   "id": "long-distance-dispersal",
+   "term": "long-distance dispersal",
+   "aliases": [
+    "jump dispersal"
+   ],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal-kernel"
+   ]
+  },
+  {
+   "id": "dispersal-barrier",
+   "term": "dispersal barrier",
+   "aliases": [
+    "barrier to dispersal"
+   ],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": [
+    "dispersal",
+    "geographic-range"
+   ]
+  },
+  {
+   "id": "migration",
+   "term": "migration",
+   "aliases": [],
+   "taughtIn": "dispersal-migration",
+   "dependsOn": []
   },
   {
    "id": "geometric-growth",
@@ -4380,6 +4541,44 @@
    "taughtIn": "r-k-strategies",
    "dependsOn": [
     "life-history"
+   ]
+  },
+  {
+   "id": "allee-effect",
+   "term": "Allee effect",
+   "aliases": [
+    "Allee effects"
+   ],
+   "taughtIn": "allee-effects-chance",
+   "dependsOn": [
+    "per-capita-growth-rate"
+   ]
+  },
+  {
+   "id": "allee-threshold",
+   "term": "Allee threshold",
+   "aliases": [],
+   "taughtIn": "allee-effects-chance",
+   "dependsOn": [
+    "allee-effect"
+   ]
+  },
+  {
+   "id": "demographic-stochasticity",
+   "term": "demographic stochasticity",
+   "aliases": [],
+   "taughtIn": "allee-effects-chance",
+   "dependsOn": [
+    "stochastic-model"
+   ]
+  },
+  {
+   "id": "environmental-stochasticity",
+   "term": "environmental stochasticity",
+   "aliases": [],
+   "taughtIn": "allee-effects-chance",
+   "dependsOn": [
+    "stochastic-model"
    ]
   }
  ],

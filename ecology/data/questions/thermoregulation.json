@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "thermoregulation-s1": {
+   "kind": "quantitative",
+   "title": "A lizard on a rock at 9 a.m.",
+   "text": "A lizard of 0.20 kg sits in the morning sun. Its heat gains and losses are given in watts (joules per second).",
+   "invented": true,
+   "table": {
+    "caption": "Heat balance of the lizard (invented data for practice)",
+    "cols": [
+     "Path",
+     "Watts"
+    ],
+    "rows": [
+     [
+      "Heat from its own metabolism",
+      "+0.1"
+     ],
+     [
+      "Sunlight taken up",
+      "+6.0"
+     ],
+     [
+      "From the warm rock",
+      "+0.9"
+     ],
+     [
+      "Lost as infrared radiation (net)",
+      "−2.4"
+     ],
+     [
+      "Lost to moving air",
+      "−1.7"
+     ],
+     [
+      "Lost by evaporating water",
+      "−0.1"
+     ]
+    ]
+   }
+  },
+  "thermoregulation-s2": {
+   "kind": "visual",
+   "title": "Two animals in the cold",
+   "text": "Two mammals of the same mass have a body temperature of 38 °C and a resting metabolism of 20 W. The graph shows the heat they make at each air temperature. Below a certain point it follows $M = C(T_b - T_a)$, where $T_b$ is body temperature, $T_a$ air temperature, and $C$ says how easily heat leaks out: 0.5 W per °C with thick fur, 2.0 W per °C with thin fur.",
+   "invented": true,
+   "figure": "heat-metabolism-two-mammals"
+  },
+  "thermoregulation-s3": {
+   "kind": "quantitative",
+   "title": "A cold night for a small bird",
+   "text": "A hummingbird has to get through a night of 10 hours without food. At rest and warm it uses 1.6 kJ an hour. In torpor, with a cool body, it uses 0.2 kJ an hour. Warming up again costs 1.5 kJ once.",
+   "invented": true,
+   "table": {
+    "caption": "Two plans for one night (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Hours warm",
+     "Hours in torpor",
+     "Warming up"
+    ],
+    "rows": [
+     [
+      "Stay warm",
+      "10",
+      "0",
+      "no"
+     ],
+     [
+      "Use torpor",
+      "3",
+      "7",
+      "once"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-thermoregulation-1",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an animal an ectotherm?",
+   "options": [
+    "Its blood is cold by day and by night",
+    "It lives in a cold climate",
+    "Most of its body heat comes from outside",
+    "Its body temperature is the same day and night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ecto means outside, endo means inside. \"Cold-blooded\" is a poor word for this.",
+    "options": [
+     "A basking lizard can be warmer than you are.",
+     "Many ectotherms live in deserts and in the tropics.",
+     "Right: from the sun, warm ground, air or water.",
+     "A steady body temperature is what homeotherm means."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-2",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the heat that the lizard stores each second. Then give it in watts.",
+   "stimulus": "thermoregulation-s1",
+   "why": {
+    "correct": "Gains are 7.0 W and losses 4.2 W. The difference, 2.8 W, warms the body."
+   },
+   "setup": {
+    "answer": "0.1 + 6.0 + 0.9 - 2.4 - 1.7 - 0.1",
+    "mistakes": [
+     {
+      "expr": "0.1 + 6.0 + 0.9 + 2.4 + 1.7 + 0.1",
+      "why": "Losses have to be subtracted."
+     },
+     {
+      "expr": "6.0 + 0.9 - 2.4 - 1.7 - 0.1",
+      "why": "You left out metabolism. It is small here, but it is a gain."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         0.1,
+         6,
+         0.9
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         2.4,
+         1.7,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-thermoregulation-3",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "It takes 3,500 J to warm 1 kg of body by 1 °C. With 2.8 W stored, by how many °C does the lizard warm in 10 minutes?",
+   "stimulus": "thermoregulation-s1",
+   "why": {
+    "correct": "In 600 s it stores $2.8 \\times 600 = 1680$ J. One degree takes $0.20 \\times 3500 = 700$ J. So it warms by $\\frac{1680}{700} = 2.4$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.8,
+        600
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        3500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.8,
+          600
+         ]
+        },
+        3500
+       ]
+      },
+      "why": "That is for a body of 1 kg. The lizard has 0.20 kg."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.8,
+          10
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          3500
+         ]
+        }
+       ]
+      },
+      "why": "Watts are joules per second. Turn 10 minutes into 600 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-4",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By 10 a.m. the lizard has reached its best temperature. Which change would hold it there?",
+   "stimulus": "thermoregulation-s1",
+   "options": [
+    "Turning its side to the sun",
+    "Moving to the edge of the shade",
+    "Pressing its belly on the hot rock",
+    "Raising its metabolism"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ectotherms regulate by behavior. They steer the largest gains and losses.",
+    "options": [
+     "It would take up still more sunlight.",
+     "Right: with less sunlight taken up, gains and losses can match.",
+     "That adds heat from the rock.",
+     "Its metabolism gives only 0.1 W, and more would add heat."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-5",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the difference between this lizard and a mouse at the same spot?",
+   "stimulus": "thermoregulation-s1",
+   "options": [
+    "The lizard takes up no heat from the ground",
+    "The lizard loses most of its heat by evaporation",
+    "A mouse gains no heat from sunlight",
+    "Metabolism is a tiny part of the heat gain here"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A resting mammal burns several times as much energy as a lizard of the same mass and temperature.",
+    "options": [
+     "It takes up 0.9 W from the rock.",
+     "That is the smallest loss.",
+     "A mouse in the sun takes up heat as well.",
+     "Right: 0.1 of 7.0 W. In a mouse it would be the main source for most of the day."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-6",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat does the animal with thin fur have to make at 5 °C, in W?",
+   "stimulus": "thermoregulation-s2",
+   "why": {
+    "correct": "$2.0 \\times (38 - 5) = 2.0 \\times 33 = 66$ W, more than three times its resting level."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        38,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        33
+       ]
+      },
+      "why": "That is the leak of the animal with thick fur."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "What counts is the difference between body and air, $38 - 5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-7",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what air temperature does the animal with thick fur have to start making extra heat? Answer in °C.",
+   "stimulus": "thermoregulation-s2",
+   "why": {
+    "correct": "It starts when the leak equals 20 W: $20 = 0.5(38 - T_a)$, so $38 - T_a = 40$ and $T_a = -2$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38,
+      {
+       "fn": "div",
+       "args": [
+        20,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the animal with thin fur."
+     },
+     {
+      "value": 40,
+      "why": "That is the difference between body and air. Subtract it from 38."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-8",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both animals sit at 32 °C, inside their thermoneutral zones. What do they do as the air gets a little cooler?",
+   "stimulus": "thermoregulation-s2",
+   "options": [
+    "Fluff the fur and send less blood to the skin",
+    "Shiver to make more heat than they did before",
+    "Let their body temperature follow that of the air",
+    "Pant and sweat to get rid of the extra heat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The zone is the cheap range. Outside it, staying at 38 °C costs energy or water.",
+    "options": [
+     "Right: small changes in insulation are enough, and metabolism stays at rest.",
+     "That starts below the lower critical temperature.",
+     "They hold it at 38 °C.",
+     "That is the answer to heat, at the upper end."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-9",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does the night with torpor cost, in kJ?",
+   "stimulus": "thermoregulation-s3",
+   "why": {
+    "correct": "$3 \\times 1.6 + 7 \\times 0.2 + 1.5 = 4.8 + 1.4 + 1.5 = 7.7$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        1.6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        0.2
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          1.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "You left out the cost of warming up, 1.5 kJ."
+     },
+     {
+      "value": 16,
+      "why": "That is the night without torpor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-10",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bird goes to roost with 12 kJ of fat. What follows?",
+   "stimulus": "thermoregulation-s3",
+   "options": [
+    "It gets through the night with either plan",
+    "It gets through the night with neither plan",
+    "It gets through if it uses torpor, but not warm",
+    "It gets through if it stays warm, but not in torpor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A bird of 4 g has little room for fat and a large surface for its size.",
+    "options": [
+     "Staying warm costs 16 kJ, more than it has.",
+     "The night with torpor costs 7.7 kJ.",
+     "Right: 7.7 kJ is within its reserve, 16 kJ is not.",
+     "Staying warm uses more energy, not less."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-11",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a cost of torpor that the table does not show?",
+   "stimulus": "thermoregulation-s3",
+   "options": [
+    "The bird uses more energy in torpor than at rest",
+    "A cool, stiff bird is slow to flee from an enemy",
+    "The bird loses its feathers when its body cools",
+    "Its body can no longer be warmed up again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This helps to explain why birds with enough fat often stay warm.",
+    "options": [
+     "It uses one eighth as much.",
+     "Right: it takes many minutes to warm up before it can fly.",
+     "Feathers are not affected.",
+     "Many hummingbirds do it on cold nights again and again."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-12",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Model an animal as a cube. By what factor does the ratio of surface to volume fall when the side grows from 2 cm to 10 cm?",
+   "why": {
+    "correct": "For a cube, surface over volume is $\\frac{6s^2}{s^3} = \\frac{6}{s}$. That is 3 per cm at 2 cm and 0.6 per cm at 10 cm: a factor of 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is how much the surface grows. Divide surface by volume."
+     },
+     {
+      "value": 125,
+      "why": "That is how much the volume grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-13",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these help a large mammal in a hot desert to stay cool? Select all that apply.",
+   "options": [
+    "Large, thin ears with many blood vessels",
+    "A thick layer of fat under the whole skin",
+    "Shivering in the shade during the hottest hours",
+    "Being active at night and resting by day"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Evaporating water cools best of all, and it costs what a desert has least of.",
+    "options": [
+     "Right: warm blood flows close to a large surface.",
+     "Fat holds heat in. Desert animals often keep it in one place, such as a hump.",
+     "Shivering makes heat.",
+     "Right: it avoids the heat instead of paying for it with water."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-14",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the leg of a wading bird, arteries and veins lie side by side with blood flowing in opposite directions. What does this do in icy water? Select all that apply.",
+   "options": [
+    "It keeps the foot as warm as the body",
+    "It speeds up the flow of blood to the foot",
+    "It warms returning blood with heat that would be lost",
+    "It makes new heat in the wall of the arteries"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Dolphins have the same arrangement in their flippers, and tuna use it to keep their swimming muscles warm.",
+    "options": [
+     "The foot stays a few degrees above freezing. That is the point.",
+     "The arrangement passes heat. It does not push blood.",
+     "Right: heat passes from the artery to the vein and goes back to the body.",
+     "No heat is made. It is passed from one vessel to the other."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-15",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three animals by where their heat comes from and whether it stays constant.",
+   "why": {
+    "correct": "The fish has a constant temperature as well, but it does nothing to keep it. The water does."
+   },
+   "specific": {
+    "frame": "A deep-sea fish at a steady 2 °C is an ___. A wolf at 38 °C in winter is an ___ and a ___.",
+    "slots": {
+     "a": {
+      "label": "Fish",
+      "options": [
+       "ectotherm",
+       "endotherm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its heat comes from the water around it."
+      }
+     },
+     "b": {
+      "label": "Wolf, source of heat",
+      "options": [
+       "endotherm",
+       "ectotherm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A wolf makes its own heat."
+      }
+     },
+     "c": {
+      "label": "Wolf, body temperature",
+      "options": [
+       "homeotherm",
+       "poikilotherm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mean that its body temperature follows the air."
+      }
+     }
+    },
+    "model": "A deep-sea fish at a steady 2 °C is an ectotherm. A wolf at 38 °C in winter is an endotherm and a homeotherm."
+   }
+  },
+  {
+   "id": "eco-thermoregulation-16",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many desert plants have very small leaves. How does that help them in hot, still, dry air, apart from saving water?",
+   "options": [
+    "Small leaves reflect more light than large ones do",
+    "Small leaves pass their heat to the air more easily",
+    "Small leaves make their own cooling by photosynthesis",
+    "Small leaves hold more water for each gram of leaf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A large leaf can get 10 °C or more warmer than the air unless it evaporates water.",
+    "options": [
+     "Size alone does not change how much of the light is reflected.",
+     "Right: the layer of still air around a small leaf is thin, so it stays close to air temperature.",
+     "Photosynthesis uses little of the energy that a leaf takes up.",
+     "Thick leaves hold water. Small ones need not."
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-17",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bird has $C$ = 0.040 W per °C and a body temperature of 41 °C. Its nest box is at −4 °C. Five birds huddle in the box, and $C$ falls to 0.026 W per °C for each of them. How much heat does each bird save, in W?",
+   "why": {
+    "correct": "The difference to the air is $41 - (-4) = 45$ °C. Alone: $0.040 \\times 45 = 1.80$ W. Huddled: $0.026 \\times 45 = 1.17$ W. Each saves 0.63 W, or 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.04,
+        0.026
+       ]
+      },
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.026,
+        45
+       ]
+      },
+      "why": "That is what a huddled bird still needs. Subtract it from the need of a bird alone."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.04,
+          0.026
+         ]
+        },
+        37
+       ]
+      },
+      "why": "The air is at −4 °C, so the difference is 45 °C, not 37."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-thermoregulation-18",
+   "unit": "coping-environment",
+   "topic": "thermoregulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "You want to know whether lizards choose their body temperature or just end up at that of the air. What should you compare?",
+   "options": [
+    "Live lizards with lizard-shaped models left in random spots",
+    "Lizards in summer with lizards of the same species in winter",
+    "Large lizards with small lizards at the same time of day",
+    "The air in the shade with the air in the sun at noon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Copper models painted like the animal have been used in this way since the 1970s and 1980s.",
+    "options": [
+     "Right: the models show what a lizard would reach without choosing. If live ones are steadier, they choose.",
+     "Both the weather and the lizards change.",
+     "That tests the effect of size.",
+     "That leaves out the lizards."
+    ]
+   }
+  }
+ ]
+}
