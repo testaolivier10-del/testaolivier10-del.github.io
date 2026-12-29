@@ -1,0 +1,72 @@
+{
+ "topic": "population-density-survivorship",
+ "hook": "How do you count penguins on a coast that no one can reach in winter? In 2012 a British-led team counted emperor penguins from space. They looked for brown stains on the ice, zoomed in, and estimated about 595,000 birds in 46 colonies. That was roughly twice the earlier estimate. Most animals are harder to count than that.",
+ "prereq": [
+  {
+   "q": "What is a population?",
+   "options": [
+    "All members of one species in an area",
+    "All species in an area",
+    "All members of a species on Earth, wherever they live"
+   ],
+   "correct": 0,
+   "why": "From Levels of organization.",
+   "review": "levels-of-organization"
+  },
+  {
+   "q": "On which kind of axis does a constant percent change give a straight line?",
+   "options": [
+    "A log scale",
+    "An ordinary scale",
+    "No axis can show it"
+   ],
+   "correct": 0,
+   "why": "Equal steps on a log scale are equal multiplications: 1, 10, 100, 1,000.",
+   "review": "graphs-error-bars"
+  }
+ ],
+ "figure": {
+  "figure": "population-density-survivorship-curves",
+  "caption": "The scale is a log scale, so a straight line means the same risk at each age."
+ },
+ "chain": [
+  {
+   "cause": "You mark some animals and let them mix",
+   "effect": "the marked share of the next catch stands for the marked share of all"
+  },
+  {
+   "cause": "You follow a cohort from birth",
+   "effect": "a life table shows at which age most of them die"
+  },
+  {
+   "cause": "Parents make many tiny young, or few with much care",
+   "effect": "the survivorship curve is Type III or Type I"
+  },
+  {
+   "cause": "Many are young today",
+   "effect": "many will be parents soon, and the population tends to grow"
+  }
+ ],
+ "ideas": [
+  "Density = number divided by area or volume.",
+  "Mark-recapture: $N = \\frac{\\text{marked} \\times \\text{caught}}{\\text{recaptured}}$.",
+  "Clumped is the most common pattern. Uniform points to neighbors that keep apart.",
+  "Survivorship to an age = alive at that age divided by the number at birth.",
+  "Risk in one year = deaths in the year divided by those alive at its start."
+ ],
+ "misconception": {
+  "wrong": "A steady number means a healthy population.",
+  "right": "Look at the ages. If no young follow, a population of long-lived animals is dying out slowly."
+ },
+ "check": [
+  "gbi-population-density-survivorship-1",
+  "gbi-population-density-survivorship-2",
+  "gbi-population-density-survivorship-4",
+  "gbi-population-density-survivorship-6",
+  "gbi-population-density-survivorship-7",
+  "gbi-population-density-survivorship-8",
+  "gbi-population-density-survivorship-14",
+  "gbi-population-density-survivorship-15"
+ ],
+ "summary": "A population has a size, a density and a pattern of spacing. Size can be estimated from sample plots or by mark-recapture. A life table follows a cohort and gives the survivorship curve: Type I, II or III. Births and deaths by age, together with the age structure, tell whether a population is likely to grow or shrink."
+}

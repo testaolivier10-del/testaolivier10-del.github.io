@@ -1,0 +1,765 @@
+{
+ "stimuli": {
+  "population-density-survivorship-s1": {
+   "kind": "quantitative",
+   "title": "Butterflies in a meadow",
+   "text": "On Monday a team catches butterflies of one species in a meadow of 3 hectares, puts a small dot on a wing of each and lets them go. On Wednesday they catch butterflies there again.",
+   "invented": true,
+   "table": {
+    "caption": "Two days of catching (invented data for practice)",
+    "cols": [
+     "",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Marked and released on Monday",
+      "75"
+     ],
+     [
+      "Caught on Wednesday",
+      "90"
+     ],
+     [
+      "Of these, with a dot",
+      "15"
+     ]
+    ]
+   }
+  },
+  "population-density-survivorship-s2": {
+   "kind": "quantitative",
+   "title": "Four hundred fawns",
+   "text": "In a small deer, 400 female fawns born in one spring are followed until the last has died. “Daughters” is the mean number of female young per living female at that age.",
+   "invented": true,
+   "table": {
+    "caption": "Life table of a cohort (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Alive",
+     "Daughters per female"
+    ],
+    "rows": [
+     [
+      "0",
+      "400",
+      "0"
+     ],
+     [
+      "1",
+      "260",
+      "0"
+     ],
+     [
+      "2",
+      "234",
+      "0.8"
+     ],
+     [
+      "3",
+      "204",
+      "0.9"
+     ],
+     [
+      "4",
+      "120",
+      "0.7"
+     ],
+     [
+      "5",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "population-density-survivorship-s3": {
+   "kind": "quantitative",
+   "title": "Tortoises on three islands",
+   "text": "Rangers sort the giant tortoises of three islands by age.",
+   "invented": true,
+   "table": {
+    "caption": "Age groups (invented data for practice)",
+    "cols": [
+     "Island",
+     "Under 10 years (%)",
+     "10 to 50 years (%)",
+     "Over 50 years (%)"
+    ],
+    "rows": [
+     [
+      "Alta",
+      "55",
+      "35",
+      "10"
+     ],
+     [
+      "Brava",
+      "30",
+      "45",
+      "25"
+     ],
+     [
+      "Coral",
+      "2",
+      "28",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-population-density-survivorship-1",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a population density tell you?",
+   "options": [
+    "How many species live in an area",
+    "How many individuals an area holds",
+    "How fast a population is growing",
+    "How evenly the individuals are spaced"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two populations can have the same size and very different densities.",
+    "options": [
+     "That is a property of a community, not of one population.",
+     "Right: for example 12 deer per km². In water, volume can be used.",
+     "That is a growth rate. It needs two points in time.",
+     "That is the dispersion pattern."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-2",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many butterflies live in the meadow, as an estimate?",
+   "stimulus": "population-density-survivorship-s1",
+   "why": {
+    "correct": "15 of 90, or one sixth, carry a dot. So the 75 marked ones should be one sixth of all: $N = \\frac{75 \\times 90}{15} = 450$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "markRecapture",
+     "args": [
+      75,
+      90,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        75,
+        75
+       ]
+      },
+      "why": "You added the new, unmarked butterflies to the marked ones. That counts just those you have seen."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          75,
+          15
+         ]
+        },
+        90
+       ]
+      },
+      "why": "The number with a dot goes below the line: divide by 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-3",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What density is that, in butterflies per hectare?",
+   "stimulus": "population-density-survivorship-s1",
+   "why": {
+    "correct": "$\\frac{450}{3} = 150$ per hectare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "markRecapture",
+       "args": [
+        75,
+        90,
+        15
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "per hectare",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 450,
+      "why": "That is the whole meadow. Divide by its area."
+     },
+     {
+      "value": 1350,
+      "why": "You multiplied by the area. Density is number divided by area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-4",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some of the dots rubbed off between Monday and Wednesday. What does this do to the estimate?",
+   "stimulus": "population-density-survivorship-s1",
+   "options": [
+    "It comes out too high",
+    "It comes out too low",
+    "It stays the same",
+    "It becomes negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think it through: with 10 dots left instead of 15, $N = 75 \\times 90 / 10 = 675$.",
+    "options": [
+     "Right: fewer marked ones are found, so the marked share looks smaller and N larger.",
+     "You would need to find too many marked ones for that.",
+     "The number with a dot is in the formula, below the line.",
+     "All numbers in the formula are positive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-5",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What has to be true for the estimate to be good? Select all that apply.",
+   "stimulus": "population-density-survivorship-s1",
+   "options": [
+    "At least half of the butterflies are marked",
+    "Marked ones mix with the rest",
+    "The second catch is made at the same hour",
+    "Few fly in or out, hatch or die in between"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Marks must not harm the animals either, and must not make them easier or harder to catch.",
+    "options": [
+     "Not right: a small marked share is fine if the catch is large enough.",
+     "Right: otherwise the second catch is not a fair sample.",
+     "Not right: helpful perhaps, but not needed for the method.",
+     "Right: the population has to be nearly the same on both days."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-6",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of the cohort is alive at age 2?",
+   "stimulus": "population-density-survivorship-s2",
+   "why": {
+    "correct": "$\\frac{234}{400} = 0.585$, or 58.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      234,
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        234,
+        260
+       ]
+      },
+      "why": "That is the chance of living from age 1 to age 2. Divide by the 400 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-7",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of those alive at age 3 die before age 4?",
+   "stimulus": "population-density-survivorship-s2",
+   "why": {
+    "correct": "$204 - 120 = 84$ die. $\\frac{84}{204} = 0.41$, or 41%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        204,
+        120
+       ]
+      },
+      204
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        84,
+        400
+       ]
+      },
+      "why": "Divide by those alive at the start of that year, 204, not by the whole cohort."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        204
+       ]
+      },
+      "why": "That is the share that survives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-8",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which year of life is the risk of dying lowest?",
+   "stimulus": "population-density-survivorship-s2",
+   "options": [
+    "From 0 to 1",
+    "From 1 to 2",
+    "From 2 to 3",
+    "From 3 to 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare percentages of those still alive, not numbers of deaths.",
+    "options": [
+     "$140/400 = 35\\%$ die.",
+     "Right: $26/260 = 10\\%$ die.",
+     "$30/234 = 13\\%$ die.",
+     "$84/204 = 41\\%$ die."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-9",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many daughters does a newborn female have on average in her whole life? Write the setup: for each age, the fraction alive times the daughters. Then give the number.",
+   "stimulus": "population-density-survivorship-s2",
+   "why": {
+    "correct": "$0.585 \\times 0.8 + 0.51 \\times 0.9 + 0.30 \\times 0.7 = 0.468 + 0.459 + 0.21 = 1.14$. This is the net reproductive rate. Above 1, each female more than replaces herself, so the population can grow."
+   },
+   "setup": {
+    "answer": "234/400*0.8 + 204/400*0.9 + 120/400*0.7",
+    "mistakes": [
+     {
+      "expr": "0.8 + 0.9 + 0.7",
+      "why": "That is for a female that lives through all ages. Weight each age by the fraction still alive."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             234,
+             400
+            ]
+           },
+           0.8
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             204,
+             400
+            ]
+           },
+           0.9
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           120,
+           400
+          ]
+         },
+         0.7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-10",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which island will the population most likely grow in the next decades?",
+   "stimulus": "population-density-survivorship-s3",
+   "options": [
+    "Alta",
+    "Brava",
+    "Coral",
+    "The table gives no hint"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A broad base of young means many future parents.",
+    "options": [
+     "Right: many young tortoises will soon be old enough to breed.",
+     "Its shares are more even, so expect slower change.",
+     "Few young ones follow the old.",
+     "Age structure is one of the best hints there is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-11",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Coral has many adults that lay eggs, but few tortoises under 10. Which explanation fits best?",
+   "stimulus": "population-density-survivorship-s3",
+   "options": [
+    "The adults there are too young to breed",
+    "The island was settled a short time ago",
+    "Something kills the eggs or the young",
+    "Adults on Coral die earlier than elsewhere"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gap at one age shows when the trouble happens.",
+    "options": [
+     "70% are older than 50.",
+     "Then most would be young or of one age.",
+     "Right: introduced rats, for example, eat eggs and hatchlings, while adults are safe.",
+     "Then there would be fewer old ones, not more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-12",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On Coral, the number of tortoises has hardly changed in 20 years. A visitor says that all is well. What is the best answer?",
+   "stimulus": "population-density-survivorship-s3",
+   "options": [
+    "Yes, since a steady number means a healthy population",
+    "Yes, since old tortoises lay the most eggs",
+    "No, since the island is too small for tortoises",
+    "No, since hardly any young will replace the old"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In long-lived animals a problem can stay hidden for decades. Age structure shows it early.",
+    "options": [
+     "The number is steady just because old tortoises live long.",
+     "Eggs do not help if no young survive.",
+     "Nothing in the table points to space.",
+     "Right: when the old ones die, the number will fall fast."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-13",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "King penguins sit on their eggs about a pecking distance apart. Which dispersion pattern do the nests show, and why?",
+   "options": [
+    "Clumped, since food is found in patches",
+    "Random, since no bird affects another",
+    "Uniform, since each bird defends its spot",
+    "Uniform, since the ground is flat and even"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The scale matters. Seen from a plane, the same birds are clumped on one beach.",
+    "options": [
+     "The colony as a whole is a clump, but inside it the spacing is even.",
+     "They do affect each other: they peck.",
+     "Right: neighbors keep each other at a distance.",
+     "Even ground alone does not make even spacing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-14",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An oyster releases millions of eggs. Nearly all larvae are eaten within weeks. The few that settle on a rock can live for many years. Which survivorship curve is this?",
+   "options": [
+    "Type I",
+    "Type II",
+    "A mix of Types I and II",
+    "Type III"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many tiny young without care usually go with Type III.",
+    "options": [
+     "In Type I most die old.",
+     "In Type II the risk is the same at every age.",
+     "Most deaths come at the very start.",
+     "Right: the curve drops steeply at first and then flattens."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-15",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On a log scale, the survivorship curve of a small songbird is a straight line downward after the first year. What does that mean?",
+   "options": [
+    "The same number of birds dies each year",
+    "The same share of birds dies each year",
+    "No bird dies before it is old",
+    "The birds die faster as they age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Of 800 birds, 400, 200 and 100 are left after one, two and three years: always half.",
+    "options": [
+     "That gives a straight line on an ordinary scale.",
+     "Right: equal steps down on a log scale are equal fractions.",
+     "Then the line would be flat first.",
+     "Then the line would bend downward."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-16",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Divers count sea stars in eight squares of 25 m² each and find 28 in all. The bay has 12,000 m² of similar bottom. How many sea stars does it hold, as an estimate?",
+   "why": {
+    "correct": "The squares cover $8 \\times 25 = 200$ m². Density: $\\frac{28}{200} = 0.14$ per m². Bay: $0.14 \\times 12{,}000 = 1{,}680$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        28,
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          25
+         ]
+        }
+       ]
+      },
+      12000
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          28,
+          25
+         ]
+        },
+        12000
+       ]
+      },
+      "why": "You used the area of one square. The 28 were found in all eight, 200 m²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.5,
+        12000
+       ]
+      },
+      "why": "3.5 is the mean per square, not per m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-density-survivorship-17",
+   "unit": "population-ecology",
+   "topic": "population-density-survivorship",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one year a population of 300 geese gains 90 goslings and 25 geese that move in. It loses 70 that die and 45 that move away. Complete the statement.",
+   "why": {
+    "correct": "A steady number can hide a lot of coming and going."
+   },
+   "specific": {
+    "frame": "Births and immigration add ___ geese. Deaths and emigration remove ___. The population at the end of the year is ___.",
+    "slots": {
+     "a": {
+      "label": "Added",
+      "options": [
+       "115",
+       "90"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Geese that move in count as well: 90 + 25."
+      }
+     },
+     "b": {
+      "label": "Removed",
+      "options": [
+       "115",
+       "70"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Geese that move away are lost to this population too: 70 + 45."
+      }
+     },
+     "c": {
+      "label": "At the end",
+      "options": [
+       "300",
+       "320"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That counts just births and deaths. The moves take away 20 more than they bring."
+      }
+     }
+    },
+    "model": "Births and immigration add 115 geese. Deaths and emigration remove 115. The population at the end of the year is 300."
+   }
+  }
+ ]
+}
