@@ -607,22 +607,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "How can 4 g of algae carry 21 g of animals?",
+   "q": "The animals outweigh the algae that feed them by more than five to one. Which value explains how that can last?",
    "stimulus": "trophic-efficiency-pyramids-s4",
    "options": [
-    "The animals live on food from other places alone",
-    "The algae are renewed every nine days or so",
-    "The animals pass energy on without loss",
-    "The weights were measured in different seasons"
+    "The 17 g of animals on the sea floor",
+    "The 0.45 g of new algae per day",
+    "The 1.5 g of zooplankton",
+    "The 0.15 g of new zooplankton per day"
    ],
    "correct": 1,
    "why": {
     "correct": "The pyramid of biomass stands on its head. The pyramid of energy does not.",
     "options": [
-     "They live mostly on the algae, alive or dead.",
-     "Right: over a year the algae make some 160 g, far more than 4 g, while the animals live for months or years.",
-     "Each step loses most of the energy.",
-     "They are averages for the year."
+     "That is the largest part of the riddle, not its answer.",
+     "Right: over a year the algae make some 160 g, far more than the 4 g you see at one moment, while the animals live for months or years.",
+     "This is a stock. A stock does not tell you how much food arrives.",
+     "This shows how much the next level grows, not how the algae keep up."
     ]
    }
   },
@@ -715,20 +715,20 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "A marsh makes 12,000 kJ of plant matter per m² a year. The trophic efficiency is 8% from plants to insects and 12% from insects to spiders. What is the yearly production of the spiders, in kJ per m²?",
+   "q": "Small fish in a lake produce 27 kJ per m² a year. The trophic efficiency is 15% from algae to water fleas and 9% from water fleas to the fish. What is the yearly production of the algae, in kJ per m²?",
    "why": {
-    "correct": "Insects: $12{,}000 \\times 0.08 = 960$. Spiders: $960 \\times 0.12 = 115$ kJ per m²."
+    "correct": "Go down step by step and divide. Water fleas: $\\frac{27}{0.09} = 300$. Algae: $\\frac{300}{0.15} = 2{,}000$ kJ per m²."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      12000,
+      27,
       {
        "fn": "mul",
        "args": [
-        0.08,
-        0.12
+        0.15,
+        0.09
        ]
       }
      ]
@@ -736,19 +736,19 @@
     "prob": false,
     "unit": "kJ/m²",
     "askUnit": false,
-    "tol": 1.5,
+    "tol": 20,
     "mistakes": [
      {
-      "value": 960,
-      "why": "That is the production of the insects. Take one more step."
+      "value": 300,
+      "why": "That is the production of the water fleas. Go down one more step."
      },
      {
-      "value": 120,
+      "value": 2700,
       "why": "You used 10% twice. The question gives a value for each step."
      },
      {
-      "value": 2400,
-      "why": "You added 8% and 12%. Efficiencies in a row are multiplied."
+      "value": 112.5,
+      "why": "You added 15% and 9%. Efficiencies in a row are multiplied."
      }
     ]
    }

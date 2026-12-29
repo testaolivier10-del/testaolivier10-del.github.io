@@ -2,31 +2,35 @@
  "stimuli": {
   "keystone-foundation-species-s1": {
    "kind": "quantitative",
-   "title": "One species out at a time",
-   "text": "In fenced parts of a shallow lagoon, one species is removed. A year later the other species are counted. With nothing removed there are 24.",
+   "title": "Kept off the steppe",
+   "text": "On a dry steppe, one species at a time is kept out of some plots and left in others. After five years the other species of plants and animals are counted in both.",
    "invented": true,
    "table": {
-    "caption": "Removals in a lagoon (invented data for practice)",
+    "caption": "Plots with and without one species (invented data for practice)",
     "cols": [
-     "Species removed",
+     "Species",
      "Share of all living mass",
-     "Other species left"
+     "Other species where it lives",
+     "Other species where it is kept out"
     ],
     "rows": [
      [
-      "Triggerfish",
-      "0.5%",
-      "15"
+      "Marmot",
+      "0.3%",
+      "32",
+      "20"
      ],
      [
-      "Cordgrass",
-      "60%",
-      "6"
+      "Feather grass",
+      "48%",
+      "30",
+      "12"
      ],
      [
-      "Glass shrimp",
-      "4%",
-      "23"
+      "Hare",
+      "3%",
+      "28",
+      "27"
      ]
     ]
    }
@@ -125,10 +129,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Community importance is the relative change in species number divided by the share of the mass, as a decimal. What is it for the triggerfish?",
+   "q": "Community importance is the relative change in species number divided by the share of the mass, as a decimal. What is it for the marmot?",
    "stimulus": "keystone-foundation-species-s1",
    "why": {
-    "correct": "Change: $\\frac{24 - 15}{24} = 0.375$. Divided by the share: $\\frac{0.375}{0.005} = 75$."
+    "correct": "Change: $\\frac{32 - 20}{32} = 0.375$. Divided by the share: $\\frac{0.375}{0.003} = 125$."
    },
    "numeric": {
     "from": {
@@ -140,26 +144,26 @@
         {
          "fn": "sub",
          "args": [
-          24,
-          15
+          32,
+          20
          ]
         },
-        24
+        32
        ]
       },
-      0.005
+      0.003
      ]
     },
     "prob": false,
     "tol": 1,
     "mistakes": [
      {
-      "value": 0.75,
-      "why": "You used 0.5 as the share. As a decimal, 0.5% is 0.005."
+      "value": 1.25,
+      "why": "You used 0.3 as the share. As a decimal, 0.3% is 0.003."
      },
      {
-      "value": 1800,
-      "why": "You used the number of species lost, 9. Use the relative change, 9/24."
+      "value": 4000,
+      "why": "You used the number of species lost, 12. Use the relative change, 12/32."
      }
     ]
    }
@@ -172,10 +176,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What is the community importance of the cordgrass?",
+   "q": "What is the community importance of the feather grass?",
    "stimulus": "keystone-foundation-species-s1",
    "why": {
-    "correct": "$\\frac{24 - 6}{24} = 0.75$, and $\\frac{0.75}{0.60} = 1.25$."
+    "correct": "$\\frac{30 - 12}{30} = 0.60$, and $\\frac{0.60}{0.48} = 1.25$."
    },
    "numeric": {
     "from": {
@@ -187,22 +191,22 @@
         {
          "fn": "sub",
          "args": [
-          24,
-          6
+          30,
+          12
          ]
         },
-        24
+        30
        ]
       },
-      0.6
+      0.48
      ]
     },
     "prob": false,
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 0.75,
-      "why": "That is the relative change. Divide it by the share of the mass, 0.60."
+      "value": 0.6,
+      "why": "That is the relative change. Divide it by the share of the mass, 0.48."
      }
     ]
    }
@@ -218,19 +222,19 @@
    "q": "Which species is a keystone here?",
    "stimulus": "keystone-foundation-species-s1",
    "options": [
-    "Cordgrass, since most species vanish without it",
-    "Glass shrimp, since it is rarer than cordgrass",
-    "Triggerfish, since its effect is 75 times what its mass suggests",
-    "Both triggerfish and cordgrass, since the lagoon loses many species without them"
+    "Feather grass, since most species vanish without it",
+    "Hare, since it is rarer than feather grass",
+    "Marmot, since its effect is 125 times what its mass suggests",
+    "Both marmot and feather grass, since many species are lost without them"
    ],
    "correct": 2,
    "why": {
     "correct": "A value near 1 means an effect in proportion to mass. Far above 1 means keystone.",
     "options": [
      "Its effect is the largest, but so is its mass. Its importance is near 1.",
-     "One species of 24 is lost. That is a small effect.",
-     "Right: 0.5% of the mass, and 9 species depend on it.",
-     "A keystone has a large effect for its share. Cordgrass has the effect you expect from 60% of the mass."
+     "One species of 28 is lost. That is a small effect.",
+     "Right: 0.3% of the mass, and 12 species depend on it. Its burrows and grazing may be the reason.",
+     "A keystone has a large effect for its share. Feather grass has the effect you expect from half of the mass."
     ]
    }
   },
@@ -242,12 +246,12 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "What would you call the cordgrass?",
+   "q": "What would you call the feather grass?",
    "stimulus": "keystone-foundation-species-s1",
    "options": [
     "A keystone species, since it is important",
     "A foundation species",
-    "A guild of the lagoon",
+    "A guild of the steppe",
     "A primary consumer"
    ],
    "correct": 1,
@@ -255,7 +259,7 @@
     "correct": "Foundation species matter through their mass and shape, keystones in spite of a small mass.",
     "options": [
      "Important species come in more than one kind.",
-     "Right: it is common, and its stems and roots make the place where others live.",
+     "Right: it is common, and its tufts and roots make the place where others live.",
      "A guild is a group of species.",
      "Grass is a primary producer."
     ]

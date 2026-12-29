@@ -1,7 +1,7 @@
 # Ecology, chapter 13 (community-diversity): accuracy review (2026-12-29)
 
 Reviewed without any web tool. All 102 items and the written problem were solved before the keys were read, and the numbers redone by hand or in plain Python.
-All 12 figures looked at, none changed.
+All 12 figures looked at. `diversity-two-shores` printed the answer to the first check of its lesson (H′ = 1.24); it now shows the shares.
 
 ## Result
 - Wrong keys: none. No order failure.
