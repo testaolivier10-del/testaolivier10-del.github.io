@@ -1,0 +1,76 @@
+{
+ "topic": "cytotoxic-t-cells",
+ "hook": "A virus hides inside a lung cell. Antibody cannot get in, and the cell cannot be cured from outside. One option is left. The cell has to be destroyed before the virus is finished, and without harming the healthy cells next door.",
+ "prereq": [
+  {
+   "q": "Which MHC molecule shows peptides from inside nearly every cell with a nucleus?",
+   "options": [
+    "MHC class I",
+    "MHC class II",
+    "Neither of them"
+   ],
+   "correct": 0,
+   "why": "Class I shows a sample of the proteins made in the cell. CD8 T cells read it.",
+   "review": "class-i-presentation"
+  },
+  {
+   "q": "How does a CD8 response start against a virus that does not infect dendritic cells?",
+   "options": [
+    "By cross-presentation",
+    "By class II on lung cells",
+    "By complement"
+   ],
+   "correct": 0,
+   "why": "Dendritic cells take up remains of infected cells and show the peptides on class I.",
+   "review": "dendritic-cells-cross-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "cytotoxic-t-cells-steps",
+  "caption": "Recognize, aim, deliver, move on."
+ },
+ "chain": [
+  {
+   "cause": "A CD8 T cell recognizes a viral peptide on class I",
+   "effect": "it holds on to the infected cell"
+  },
+  {
+   "cause": "Granules move to the contact and open",
+   "effect": "perforin and granzymes enter a narrow gap"
+  },
+  {
+   "cause": "Perforin makes pores and granzymes enter",
+   "effect": "caspases are activated"
+  },
+  {
+   "cause": "Caspases cut proteins, and DNA is broken up",
+   "effect": "the cell dies in an orderly way, and unfinished virus is lost"
+  },
+  {
+   "cause": "The T cell lets go",
+   "effect": "it can kill again"
+  }
+ ],
+ "ideas": [
+  "Perforin opens the door. Granzymes give the order to die.",
+  "Fas ligand is a second route to the same program.",
+  "The hit is aimed, so neighbors are spared.",
+  "Naive cells need extra signals. Effector cells kill on antigen alone.",
+  "Interferon gamma and TNF reach further than the kill itself."
+ ],
+ "misconception": {
+  "wrong": "Cytotoxic T cells burst infected cells by punching big holes in them.",
+  "right": "The pores let granzymes in. The target then takes itself apart in an orderly way."
+ },
+ "check": [
+  "imm-cytotoxic-t-cells-1",
+  "imm-cytotoxic-t-cells-2",
+  "imm-cytotoxic-t-cells-3",
+  "imm-cytotoxic-t-cells-6",
+  "imm-cytotoxic-t-cells-9",
+  "imm-cytotoxic-t-cells-12",
+  "imm-cytotoxic-t-cells-15",
+  "imm-cytotoxic-t-cells-16"
+ ],
+ "summary": "A cytotoxic T cell recognizes a peptide on MHC class I, moves its granules to the contact and releases perforin and granzymes. Granzymes activate caspases, and the infected cell dies in an orderly way. Fas ligand is a second route. The T cell survives and moves on. It also releases interferon gamma and TNF. Without working perforin, infections and inflammation run out of control."
+}
