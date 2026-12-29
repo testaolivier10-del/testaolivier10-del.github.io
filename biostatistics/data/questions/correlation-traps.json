@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "correlation-traps-s1": {
+   "kind": "quantitative",
+   "title": "A calming sound for shelter dogs",
+   "text": "In a shelter the resting pulse of dogs has a mean of 100 beats per minute (bpm) in each week, with the same standard deviation. The correlation between two weeks is 0.70. Staff pick the most excited dogs in week 1. Their mean pulse is 130 bpm. Lots decide which half of them hears a calming sound every evening.",
+   "invented": true,
+   "table": {
+    "caption": "Pulse of the picked dogs (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean, week 1",
+     "Mean, week 2"
+    ],
+    "rows": [
+     [
+      "Sound",
+      "130 bpm",
+      "118 bpm"
+     ],
+     [
+      "No sound",
+      "130 bpm",
+      "122 bpm"
+     ]
+    ]
+   }
+  },
+  "correlation-traps-s2": {
+   "kind": "quantitative",
+   "title": "Which pups become search dogs?",
+   "text": "A school gives 300 pups a puzzle test. Later it lets them all train as search dogs and scores how well each one searches. Then it asks what would have happened if just the best pups had been trained.",
+   "invented": true,
+   "table": {
+    "caption": "Puzzle test and later search score (invented data for practice)",
+    "cols": [
+     "Group",
+     "Pups",
+     "<i>r</i>, puzzle and search score",
+     "SD of the puzzle score"
+    ],
+    "rows": [
+     [
+      "All pups",
+      "300",
+      "0.62",
+      "10"
+     ],
+     [
+      "Top 40 in the puzzle",
+      "40",
+      "0.30",
+      "4"
+     ]
+    ]
+   }
+  },
+  "correlation-traps-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of shrew",
+   "text": "A student weighs eight shrews and times how long each stays under water. Four are water shrews and four are pygmy shrews.",
+   "invented": true,
+   "table": {
+    "caption": "Mass and dive time (invented data for practice)",
+    "cols": [
+     "Species",
+     "Mass (g)",
+     "Dive (s)"
+    ],
+    "rows": [
+     [
+      "Pygmy",
+      "5",
+      "11"
+     ],
+     [
+      "Pygmy",
+      "6",
+      "10"
+     ],
+     [
+      "Pygmy",
+      "7",
+      "10"
+     ],
+     [
+      "Pygmy",
+      "8",
+      "9"
+     ],
+     [
+      "Water",
+      "11",
+      "18"
+     ],
+     [
+      "Water",
+      "12",
+      "17"
+     ],
+     [
+      "Water",
+      "13",
+      "17"
+     ],
+     [
+      "Water",
+      "14",
+      "16"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-correlation-traps-1",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With no treatment at all, what mean pulse would you expect for the picked dogs in week 2?",
+   "stimulus": "correlation-traps-s1",
+   "why": {
+    "correct": "They were 30 bpm above the mean. With <i>r</i> = 0.70 the expected distance is $0.70 \\times 30 = 21$, so $100 + 21 = 121$ bpm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        {
+         "fn": "sub",
+         "args": [
+          130,
+          100
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bpm",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "That would need a perfect correlation. Part of the high first value was chance."
+     },
+     {
+      "value": 100,
+      "why": "That would need a correlation of 0. The dogs do differ from each other."
+     },
+     {
+      "value": 91,
+      "why": "Multiply the distance from the mean by 0.70, not the pulse itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-2",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many bpm does the sound lower the mean pulse? Give the best estimate.",
+   "stimulus": "correlation-traps-s1",
+   "why": {
+    "correct": "Compare the two groups in week 2: $118 - 122 = -4$. The sound lowers the pulse by about 4 bpm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      122,
+      118
+     ]
+    },
+    "prob": false,
+    "unit": "bpm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the drop in the sound group. The group without sound dropped by 8 bpm too."
+     },
+     {
+      "value": 8,
+      "why": "That is the drop without any sound: regression toward the mean, and time in the shelter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-3",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the dogs without the sound calm down by 8 bpm?",
+   "stimulus": "correlation-traps-s1",
+   "options": [
+    "They heard the sound through the wall, so it helped them too",
+    "The staff measured them wrongly in week 1",
+    "They were picked in an unusually excited week",
+    "A pulse of 130 bpm lasts for a week at the most"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection for an extreme value is enough to make the next average less extreme.",
+    "options": [
+     "Possible in a real shelter, but a drop of about 9 bpm is expected with no sound at all.",
+     "No error is needed. A pulse goes up and down by itself.",
+     "Right: a value picked for being extreme is likely to be partly luck.",
+     "Some dogs stay high. It is the average that moves."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-4",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the staff had played the sound to all picked dogs. What would they have concluded, most likely?",
+   "stimulus": "correlation-traps-s1",
+   "options": [
+    "That the sound lowers the pulse by 12 bpm",
+    "That the sound has no effect on the pulse of dogs",
+    "That the sound makes calm dogs excited",
+    "Just the same: 4 bpm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before and after without a control group mixes the effect with regression toward the mean.",
+    "options": [
+     "Right: they would have credited the sound with the whole drop, three times its real effect.",
+     "The drop of 12 bpm would look impressive.",
+     "Calm dogs were not part of the study.",
+     "The 4 bpm come from the comparison with the group without sound."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-5",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is <i>r</i> lower among the top 40?",
+   "stimulus": "correlation-traps-s2",
+   "options": [
+    "The puzzle test does not work for clever pups",
+    "Their puzzle scores differ very little",
+    "A group of 40 pups is too small for a correlation",
+    "The top 40 were trained in a different way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With little spread in one variable, there is little left to go along with.",
+    "options": [
+     "The test does its job. The group was cut out by its own score.",
+     "Right: in a restricted range the scatter dominates, and the correlation falls.",
+     "A small sample makes <i>r</i> less certain. It does not push it down by itself.",
+     "All 300 pups had the same training."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-6",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "If the form and the scatter stay the same, cutting the spread by a factor <i>k</i> turns <i>r</i> into $\\frac{rk}{\\sqrt{1 - r^2 + r^2k^2}}$. Here $k = \\frac{4}{10}$. Write the setup, then give the expected <i>r</i> in the top 40.",
+   "stimulus": "correlation-traps-s2",
+   "why": {
+    "correct": "$\\frac{0.62 \\times 0.4}{\\sqrt{1 - 0.3844 + 0.3844 \\times 0.16}} = \\frac{0.248}{0.823} = 0.30$. The cut alone explains the drop."
+   },
+   "setup": {
+    "answer": "0.62 * 0.4 / sqrt(1 - 0.62^2 + 0.62^2 * 0.4^2)",
+    "mistakes": [
+     {
+      "expr": "0.62 * 0.4",
+      "why": "Divide by the square root as well. The total spread of the search score shrinks too."
+     },
+     {
+      "expr": "0.62 * 0.4 / sqrt(1 - 0.62^2)",
+      "why": "The part $r^2k^2$ is missing under the root."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.62,
+         0.4
+        ]
+       },
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             1,
+             0.3844
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             0.3844,
+             0.16
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "bst-correlation-traps-7",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper follows just the 40 best pups and writes that the puzzle test is nearly useless. What is the best reply?",
+   "stimulus": "correlation-traps-s2",
+   "options": [
+    "Right, since <i>r</i> = 0.30 is a weak correlation",
+    "Right, since the test missed some good search dogs",
+    "Wrong, since 40 pups are enough for a <i>p</i>-value",
+    "The test must sort all pups, so judge it on all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Judge a selection test in the group in which it has to select.",
+    "options": [
+     "The value is right for the 40. It does not judge the test for all pups.",
+     "No test with <i>r</i> = 0.62 is perfect. That is not the same as useless.",
+     "The size is not the problem.",
+     "Right: its job is to tell strong pups from weak ones."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-8",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For all eight shrews together, the products of deviations add up to 78. The squared deviations add up to 82 for mass and 102 for dive time. Find <i>r</i>.",
+   "stimulus": "correlation-traps-s3",
+   "why": {
+    "correct": "$r = \\frac{78}{\\sqrt{82 \\times 102}} = \\frac{78}{91.5} = 0.85$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "regress",
+     "args": [
+      [
+       5,
+       6,
+       7,
+       8,
+       11,
+       12,
+       13,
+       14
+      ],
+      [
+       11,
+       10,
+       10,
+       9,
+       18,
+       17,
+       17,
+       16
+      ]
+     ],
+     "pick": "r"
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        {
+         "fn": "add",
+         "args": [
+          82,
+          102
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the two sums and take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-9",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Within each species, <i>r</i> is −0.95. What does the value for all eight show?",
+   "stimulus": "correlation-traps-s3",
+   "options": [
+    "Heavier shrews of either species dive for longer",
+    "The two values contradict each other, so one is wrong",
+    "Water shrews are heavier and also dive for longer",
+    "Mass and dive time are not related in shrews"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two clouds side by side can look like one rising band. This is Simpson’s paradox with numbers.",
+    "options": [
+     "Within each species the heavier ones dive for a shorter time.",
+     "Both are right. They answer different questions.",
+     "Right: the gap between the species makes the rising pattern.",
+     "They are related within each species, and the species differ too."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-10",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the student do before reporting a correlation? Select all that apply.",
+   "stimulus": "correlation-traps-s3",
+   "options": [
+    "Mark the species with colors in the scatter plot",
+    "Leave out the species, since <i>r</i> needs numbers",
+    "Report the value farthest from 0",
+    "Work out <i>r</i> for each species on its own"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for groups in the cloud first.",
+    "options": [
+     "Right: the two clouds would show at once.",
+     "Leaving it out of the calculation is how the trap works.",
+     "The size of a number is no reason to report it.",
+     "Right: then the groups cannot pretend to be a trend."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-11",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Francis Galton (1886) found that grown children of unusually tall or short parents were, on average, about two-thirds as far from the mean height as the average of their parents. The parents’ average lies 4.5 inches above the mean. How far above the mean do you expect the children to be?",
+   "why": {
+    "correct": "$\\frac{2}{3} \\times 4.5 = 3.0$ inches. The children are still tall, just less extreme."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.5,
+      "2/3"
+     ]
+    },
+    "prob": false,
+    "unit": "in",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That would mean no regression at all."
+     },
+     {
+      "value": 1.5,
+      "why": "That is how far they moved toward the mean. They are still 3.0 inches above it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-12",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cows of a farm give 28 liters of milk a day on average. The farmer picks the cows with the least milk, which average 18 liters. The correlation between two months is 0.80. What mean do you expect for the picked cows next month?",
+   "why": {
+    "correct": "They were 10 liters below the mean. Next month expect $0.80 \\times 10 = 8$ liters below: $28 - 8 = 20$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      28,
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        {
+         "fn": "sub",
+         "args": [
+          18,
+          28
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        18
+       ]
+      },
+      "why": "Multiply the distance from the mean by 0.80, not the milk itself."
+     },
+     {
+      "value": 36,
+      "why": "They stay on the same side of the mean. Subtract the 8 liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-13",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People picked for high cholesterol are 40 mg/dL above the mean at the first test. Untreated, they are 26 mg/dL above it at the second test. The two tests have the same mean and spread. Estimate the correlation between them.",
+   "why": {
+    "correct": "The distance shrinks by the factor <i>r</i>, so $r = \\frac{26}{40} = 0.65$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        40
+       ]
+      },
+      "why": "That is the share of the distance that was lost. <i>r</i> is the share that stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-14",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If tall parents have less extreme children, will everyone have the same height after many generations?",
+   "options": [
+    "Yes, each generation lies closer to the mean",
+    "No, new extreme values appear in each generation",
+    "Yes, but it takes hundreds of generations",
+    "No, since tall people marry tall people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Those who are extreme now came, on average, from less extreme parents. The pattern works in both directions.",
+    "options": [
+     "The whole spread stays about the same from one generation to the next.",
+     "Right: some children of average parents turn out very tall or very short.",
+     "No amount of time does it. The spread is refilled every time.",
+     "That can matter for the correlation, but it is not needed for the answer."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-15",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 24 countries, mean sugar intake and mean number of bad teeth have <i>r</i> = 0.80. What can you say about single people?",
+   "options": [
+    "For single people <i>r</i> is 0.80 too",
+    "A person who eats much sugar has an 80% chance of bad teeth",
+    "Sugar has no effect on the teeth of a single person",
+    "Among people the link may be much weaker"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Moving from groups to persons is the ecological fallacy.",
+    "options": [
+     "Averages hide the scatter among people, so <i>r</i> for people is likely smaller.",
+     "<i>r</i> is not a chance.",
+     "The table of countries cannot show that either.",
+     "Right: a correlation of averages is no guide to its size for people."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-16",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 2005 to 2020 the number of phones in a town rose every year. The number of storks fell every year. <i>r</i> between the two is −0.97. What is the most likely reason?",
+   "options": [
+    "Both changed steadily with time, each for its own reasons",
+    "The signals of the phones drove the storks away",
+    "The storks were counted wrongly",
+    "With <i>r</i> this close to −1, chance made it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For data in time, compare the changes from year to year, not the levels.",
+    "options": [
+     "Right: any two steady trends give a correlation near 1 or −1.",
+     "Possible in theory, but the number gives no support for it.",
+     "No error is needed for this pattern.",
+     "It is not a chance scatter. Two trends make it, without any link."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-traps-17",
+   "unit": "correlation",
+   "topic": "correlation-traps",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic treats the patients with the worst scores in a questionnaire and sees a better mean a month later. There was no control group. Complete the comment.",
+   "why": {
+    "correct": "Both groups regress by the same amount, so the difference between them is the effect."
+   },
+   "specific": {
+    "frame": "The better mean may come from the treatment, or from ___. To tell them apart, the clinic needs ___.",
+    "slots": {
+     "a": {
+      "label": "Other reason",
+      "options": [
+       "regression toward the mean",
+       "a restricted range of treatments",
+       "too many patients"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A restricted range lowers a correlation. It does not improve a mean.",
+       "2": "More patients make the mean more certain. They do not improve it."
+      }
+     },
+     "b": {
+      "label": "Remedy",
+      "options": [
+       "a similar group without the treatment",
+       "a smaller p-value",
+       "a longer questionnaire"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p cannot tell the two reasons apart.",
+       "2": "It may help a little with random error, but the question stays open."
+      }
+     }
+    },
+    "model": "The better mean may come from the treatment, or from regression toward the mean. To tell them apart, the clinic needs a similar group without the treatment."
+   }
+  }
+ ]
+}
