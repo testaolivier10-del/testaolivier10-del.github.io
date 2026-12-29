@@ -53,3 +53,9 @@ Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Bi
 - **Lookalike search:** the authors searched only a few data sets and written problems, mostly by result titles. The session's search limit (1,000) ran out at about 00:10. Each self report and accuracy
   report lists what was not searched. Do this pass before launch, written problems first.
 - **Facts from memory:** listed the same way ("Needs a source").
+
+## Progress (2026-12-29, 00:35)
+Written: Biostatistics complete; the other four within a few topics of complete (count `<key>/data/questions/`). Second read: Biostatistics complete, no wrong keys; the others under way (a chapter is
+read when `docs/college-courses-3-reviews/<key>-<chapter>-accuracy.md` exists).
+Next, in order: 1. finish writing and reading. 2. Percent answers: `college_author.py` set `prob: false` on every number, so 16% for 0.16 is refused; set it true where the answer is a chance or a
+share of a whole. 3. Course wide order check. 4. Covers, tools, trial build of every page. 5. The searches listed above. 6. Olivier looks, then decides about going live.
