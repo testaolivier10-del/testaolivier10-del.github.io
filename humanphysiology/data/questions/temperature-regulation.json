@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "temperature-regulation-s1": {
+   "kind": "quantitative",
+   "title": "A cyclist on a test bench",
+   "text": "An invented cyclist rides indoors at a steady rate. Heat is given in watts (joules per second). The core has reached a steady temperature.",
+   "invented": true,
+   "table": {
+    "caption": "Heat balance on the bench (invented data for practice)",
+    "cols": [
+     "Heat flow",
+     "Watts"
+    ],
+    "rows": [
+     [
+      "Heat made by the body",
+      "640"
+     ],
+     [
+      "Lost by radiation and convection",
+      "190"
+     ],
+     [
+      "Lost with the breath",
+      "50"
+     ],
+     [
+      "Lost by evaporation of sweat",
+      "?"
+     ]
+    ]
+   }
+  },
+  "temperature-regulation-s2": {
+   "kind": "visual",
+   "title": "Three kinds of room",
+   "text": "The graph shows heat production and heat loss by evaporation in a resting, unclothed person at different air temperatures.",
+   "invented": true,
+   "figure": "temperature-regulation-zones"
+  },
+  "temperature-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Hot for two reasons",
+   "text": "Two invented patients are seen at the same moment. Both have a core temperature of 39.6 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Two people at 39.6 °C (invented data for practice)",
+    "cols": [
+     "",
+     "Iris: influenza, first hour",
+     "Jon: heavy work in a hot greenhouse"
+    ],
+    "rows": [
+     [
+      "Core temperature (°C)",
+      "39.6",
+      "39.6"
+     ],
+     [
+      "Set point of the brain (°C)",
+      "40.0",
+      "37.0"
+     ],
+     [
+      "Skin",
+      "pale and cool",
+      "red and wet"
+     ],
+     [
+      "Feels",
+      "cold",
+      "hot"
+     ],
+     [
+      "Muscles",
+      "shivering",
+      "relaxed"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-temperature-regulation-1",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What drives heat out of the skin by radiation and convection?",
+   "options": [
+    "A skin that is warmer than its surroundings",
+    "A core that is warmer than the skin",
+    "Air that holds little water vapor",
+    "Sweat that drips from the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the surroundings are warmer than the skin, these routes bring heat in.",
+    "options": [
+     "Right: heat runs down its gradient, like everything else.",
+     "This moves heat from the core to the skin, not away from the body.",
+     "Dry air helps evaporation.",
+     "Sweat that drips off takes almost no heat with it."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-2",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much heat must leave by sweat, in W?",
+   "stimulus": "temperature-regulation-s1",
+   "why": {
+    "correct": "At a steady temperature, gain equals loss: 640 − 190 − 50 = 400 W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      640,
+      {
+       "fn": "add",
+       "args": [
+        190,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        640,
+        190
+       ]
+      },
+      "why": "The breath takes heat as well. Subtract the 50 W."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        640,
+        190,
+        50
+       ]
+      },
+      "why": "The other losses are part of the total, so subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-3",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each gram of sweat that evaporates takes 2.4 kJ. Write the setup for how many grams must evaporate in an hour. Then give the number.",
+   "stimulus": "temperature-regulation-s1",
+   "why": {
+    "correct": "400 J/s × 3600 s = 1,440,000 J. Divided by 2400 J/g, that is 600 g, about 0.6 L."
+   },
+   "setup": {
+    "answer": "400 * 3600 / 2400",
+    "mistakes": [
+     {
+      "expr": "400 * 60 / 2400",
+      "why": "An hour has 3600 seconds."
+     },
+     {
+      "expr": "400 * 3600 / 2.4",
+      "why": "Use the same unit on both sides: 2.4 kJ is 2400 J."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         400,
+         3600
+        ]
+       },
+       2400
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 8
+    },
+    "units": [
+     "g"
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-4",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fan is turned on, and the cyclist keeps the same pace. The skin was wet, and some sweat had been dripping off. What happens?",
+   "stimulus": "temperature-regulation-s1",
+   "options": [
+    "Heat production falls, as the air cools the muscles",
+    "More heat leaves by convection, and less sweat is needed",
+    "Less heat leaves by radiation, and the core warms up",
+    "Nothing changes, because the air has the same temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Convection depends on the air speed as well as on the temperature gap.",
+    "options": [
+     "The work is the same, so heat production is the same.",
+     "Right: moving air raises dry loss and lets the sweat evaporate instead of dripping.",
+     "Radiation depends on the surface temperatures and changes little.",
+     "Moving air carries away the warm, damp layer at the skin."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-5",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The room is now warmed to 38 °C, above the temperature of the skin. The air stays dry. Which route still cools the body?",
+   "stimulus": "temperature-regulation-s1",
+   "options": [
+    "Radiation from the skin to the walls",
+    "Convection to the air that moves past",
+    "Conduction to the seat and the handlebars",
+    "Evaporation of sweat from the skin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the air is also humid, this last route closes, and the core temperature climbs.",
+    "options": [
+     "The walls are warmer now, so radiation brings heat in.",
+     "The air is warmer than the skin, so convection brings heat in.",
+     "They have warmed to the temperature of the room.",
+     "Right: it depends on water vapor, not on the temperature gap."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-6",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many watts has heat production risen at 15 °C, compared with the middle zone?",
+   "stimulus": "temperature-regulation-s2",
+   "why": {
+    "correct": "It reads about 180 W at 15 °C and 80 W in the middle zone: a rise of 100 W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      180,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "tol": 15,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is the whole heat production. Subtract the 80 W of the middle zone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-7",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the middle zone, both lines are flat. How does the body keep its temperature there as the air gets warmer?",
+   "stimulus": "temperature-regulation-s2",
+   "options": [
+    "It sweats a little more with each degree",
+    "It shivers a little less with each degree",
+    "It sends more blood to the skin",
+    "It lowers the set point of the brain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changing skin blood flow is the cheapest tool. It uses hardly any water or fuel.",
+    "options": [
+     "The evaporation line is flat in this zone.",
+     "Heat production is flat too.",
+     "Right: warmer skin keeps the gap to the air, so that heat still flows out.",
+     "The set point stays the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-8",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person puts on a thick coat. What happens to the lower end of the middle zone?",
+   "stimulus": "temperature-regulation-s2",
+   "options": [
+    "It moves to a higher air temperature",
+    "It moves to a lower air temperature",
+    "It stays, since the skin makes the same heat",
+    "It is gone, since a coat stops all heat loss"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clothes, fur and body fat all add resistance to heat flow. Flow = temperature gap/resistance.",
+    "options": [
+     "The coat holds heat in, so cold air is tolerated better.",
+     "Right: with less heat lost, shivering starts only in colder air.",
+     "What changes is the loss, not the production at rest.",
+     "A coat slows heat loss. It does not stop it."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-9",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The error signal is the core temperature minus the set point. How large is it in Jon, in °C?",
+   "stimulus": "temperature-regulation-s3",
+   "why": {
+    "correct": "39.6 − 37.0 = +2.6 °C. The body is far too warm for its set point, so all cooling responses are on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      39.6,
+      37
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -0.4,
+      "why": "That is Iris: 39.6 − 40.0. Her body still wants to be warmer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-10",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Iris shiver at 39.6 °C?",
+   "stimulus": "temperature-regulation-s3",
+   "options": [
+    "Her set point is higher still, so the brain reads the body as too cold",
+    "Her muscles have been damaged by the virus and twitch on their own",
+    "Her sensors have been switched off, so the brain guesses at the cold",
+    "Her skin loses so much heat that the core has begun to cool rapidly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fever is a shifted set point. Overheating is a load that is too large for the loop.",
+    "options": [
+     "Right: the same loop runs, with a new goal.",
+     "The shivering is ordered by the brain.",
+     "The sensors work. The comparison has changed.",
+     "The core is still warming, and the vessels in the skin are narrow."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-11",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the enzyme that makes prostaglandin E<sub>2</sub>. In whom does it bring the temperature down?",
+   "stimulus": "temperature-regulation-s3",
+   "options": [
+    "In both, since it cools the blood on its way to the brain",
+    "In Jon, since his temperature is above his set point",
+    "In Iris, since her set point goes back down",
+    "In neither, since both have a core of 39.6 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ibuprofen and similar drugs lower a fever but not a normal temperature or an overheated body.",
+    "options": [
+     "It does not remove heat. It changes the set point.",
+     "Jon has no extra prostaglandin to block. He needs to lose heat.",
+     "Right: then she is too warm for the new goal, so she sweats and flushes.",
+     "The same number has two different causes."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-12",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much heat would Jon, 70 kg, have to lose to get back to 37.0 °C, in kJ? The body takes 3.5 kJ to warm 1 kg by 1 °C.",
+   "stimulus": "temperature-regulation-s3",
+   "why": {
+    "correct": "70 × 3.5 × 2.6 = 637 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      70,
+      3.5,
+      2.6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        70,
+        3.5,
+        39.6
+       ]
+      },
+      "why": "Use the change in temperature, 2.6 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        70,
+        3.5
+       ]
+      },
+      "why": "That is for a change of 1 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-13",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person sits in a room at 21 °C with a skin temperature of 33 °C and loses 90 W of dry heat. A sweater raises the resistance to heat flow by half. How much dry heat is lost now, in W, if the skin stays at 33 °C?",
+   "why": {
+    "correct": "Heat flow = temperature gap/resistance. The gap is still 12 °C, and the resistance is 1.5 times as large: 90/1.5 = 60 W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That would be right for twice the resistance. Here it is 1.5 times."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        1.5
+       ]
+      },
+      "why": "More resistance lowers the flow, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-14",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A diver stands in cold water. The arteries in the arms lie next to the veins that return from the hands. What does this arrangement do?",
+   "options": [
+    "It warms the hands with blood straight from the core",
+    "It speeds up the return of the blood from the hands to the heart",
+    "It passes heat to the returning blood, so less reaches the water",
+    "It cools the arterial blood so that the brain can sense the cold early"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a countercurrent exchanger: heat takes a short cut from artery to vein.",
+    "options": [
+     "The arterial blood has cooled by the time it gets to the hands.",
+     "Speed depends on pressure and resistance, not on this heat exchange.",
+     "Right: the hands stay cold and the core keeps its heat.",
+     "The blood in the arm does not go to the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-15",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which nerve fibers make eccrine glands produce sweat?",
+   "options": [
+    "Parasympathetic fibers that release acetylcholine",
+    "Sympathetic fibers that release norepinephrine",
+    "Motor neurons of the spinal cord, by acetylcholine",
+    "Sympathetic fibers that release acetylcholine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a drug that blocks muscarinic receptors can stop sweating and let a person overheat.",
+    "options": [
+     "Sweat glands have no parasympathetic supply.",
+     "That is the usual sympathetic transmitter, but these glands are the exception.",
+     "These go to skeletal muscle.",
+     "Right: the receptors on the gland are muscarinic."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-16",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which responses to cold make more heat? Select all that apply.",
+   "options": [
+    "Narrowing of the vessels in the skin",
+    "Shivering",
+    "Hairs that stand on end",
+    "Burning fat in brown fat tissue"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Sort the responses into two groups: saving heat and making heat.",
+    "options": [
+     "Not right: this saves heat. It makes none.",
+     "Right: muscles contract against each other, and nearly all of the energy ends as heat.",
+     "Not right: in furry animals this traps air. In people it does almost nothing.",
+     "Right: its mitochondria let the hydrogen ions leak back and release heat instead of making ATP."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-17",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newborn cools faster than an adult in the same room. Which fact explains this best? Select all that apply.",
+   "options": [
+    "It has more surface for each kilogram",
+    "It has more brown fat",
+    "It has a lower set point",
+    "It has a lower metabolic rate per kilogram"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Newborns also have thin skin and little fat under it, and they hardly shiver.",
+    "options": [
+     "Right: heat is made in the mass and lost from the surface.",
+     "Not right: this is a defense and makes heat.",
+     "Not right: it is about the same.",
+     "Not right: the rate per kilogram is higher."
+    ]
+   }
+  },
+  {
+   "id": "hph-temperature-regulation-18",
+   "unit": "metabolism-temperature",
+   "topic": "temperature-regulation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You walk from a warm house into the snow. Complete the loop.",
+   "why": {
+    "correct": "The skin gives an early warning. This is feedforward: the response begins before the core has changed."
+   },
+   "specific": {
+    "frame": "Sensors in the ___ report first. Vessels in the skin ___, so the skin cools and ___ heat is lost.",
+    "slots": {
+     "a": {
+      "label": "Sensors",
+      "options": [
+       "skin",
+       "hypothalamus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The core has not cooled yet. These sensors would report later."
+      }
+     },
+     "b": {
+      "label": "Vessels",
+      "options": [
+       "narrow",
+       "widen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would bring warm blood to the cold surface."
+      }
+     },
+     "c": {
+      "label": "Heat loss",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cooler skin has a smaller gap to the air, so less heat flows."
+      }
+     }
+    },
+    "model": "Sensors in the skin report first. Vessels in the skin narrow, so the skin cools and less heat is lost."
+   }
+  }
+ ]
+}
