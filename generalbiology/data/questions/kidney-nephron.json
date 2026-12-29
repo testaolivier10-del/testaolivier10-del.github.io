@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "kidney-nephron-s1": {
+   "kind": "quantitative",
+   "title": "One day in the kidneys of a sheep",
+   "text": "A lab measures what enters the filtrate of a resting sheep in a day and what leaves with the urine.",
+   "invented": true,
+   "table": {
+    "caption": "Filtered and excreted (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Filtered per day",
+     "In the urine per day"
+    ],
+    "rows": [
+     [
+      "Water",
+      "110 L",
+      "1.1 L"
+     ],
+     [
+      "Sodium ions",
+      "16,000 mmol",
+      "80 mmol"
+     ],
+     [
+      "Glucose",
+      "380 mmol",
+      "0 mmol"
+     ],
+     [
+      "Urea",
+      "600 mmol",
+      "330 mmol"
+     ]
+    ]
+   }
+  },
+  "kidney-nephron-s2": {
+   "kind": "quantitative",
+   "title": "A hiker runs out of water",
+   "text": "A healthy hiker drinks half a liter and then nothing for ten hours. The table shows the blood level of ADH, the hormone that makes the collecting ducts let water through, and the urine made per hour.",
+   "invented": true,
+   "table": {
+    "caption": "Hormone and urine (invented data for practice)",
+    "cols": [
+     "Hours since the drink",
+     "ADH (picograms per mL)",
+     "Urine (mL per hour)",
+     "Osmolarity of urine (mOsm/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.8",
+      "200",
+      "200"
+     ],
+     [
+      "4",
+      "2.5",
+      "80",
+      "500"
+     ],
+     [
+      "10",
+      "6.0",
+      "40",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "kidney-nephron-s3": {
+   "kind": "quantitative",
+   "title": "Three rodents and their loops",
+   "text": "Three rodents of about the same mass each have to get rid of 24 mOsm of waste per day.",
+   "invented": true,
+   "table": {
+    "caption": "Loops of Henle and urine (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Home",
+     "Longest loops (mm)",
+     "Most concentrated urine (mOsm/L)"
+    ],
+    "rows": [
+     [
+      "Water vole",
+      "river bank",
+      "4",
+      "800"
+     ],
+     [
+      "Field mouse",
+      "meadow",
+      "9",
+      "2,400"
+     ],
+     [
+      "Desert mouse",
+      "dunes",
+      "13",
+      "6,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-kidney-nephron-1",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the filtered water is reabsorbed?",
+   "stimulus": "kidney-nephron-s1",
+   "why": {
+    "correct": "$110 - 1.1 = 108.9$ L go back. $\\frac{108.9}{110} = 0.99$, or 99%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        110,
+        1.1
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.1,
+        110
+       ]
+      },
+      "why": "That is the share that leaves with the urine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-2",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered urea is reabsorbed?",
+   "stimulus": "kidney-nephron-s1",
+   "why": {
+    "correct": "$600 - 330 = 270$ mmol go back. $\\frac{270}{600} = 0.45$, or 45%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        600,
+        330
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        330,
+        600
+       ]
+      },
+      "why": "That is the share in the urine. Subtract first."
+     },
+     {
+      "value": 270,
+      "why": "That is the amount in mmol. Divide it by the 600 that were filtered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-3",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The urine contains less urea than the filtrate did. Why does the concentration of urea rise so much on the way?",
+   "stimulus": "kidney-nephron-s1",
+   "options": [
+    "The tubule cells make new urea from glucose",
+    "Far more water than urea is taken back",
+    "Urea is too large to pass through the glomerulus",
+    "Urea is made when urine is stored in the bladder"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Concentration depends on both, the amount and the volume it is in.",
+    "options": [
+     "Urea is made in the liver.",
+     "Right: 99% of the water goes back but 45% of the urea.",
+     "It is small and passes easily. 600 mmol are filtered.",
+     "The bladder just stores."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-4",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another sheep, the filtrate gets twice as much glucose as usual, and glucose shows up in the urine. What explains this best?",
+   "stimulus": "kidney-nephron-s1",
+   "options": [
+    "The holes of the glomerulus have become too large",
+    "Glucose is made in the bladder",
+    "The proteins that take glucose back are all busy",
+    "Water has carried the extra glucose out by osmosis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why untreated diabetes was once found by sweet urine.",
+    "options": [
+     "Glucose passes the healthy glomerulus as well.",
+     "No glucose is made there.",
+     "Right: their number is limited, like the active sites of an enzyme.",
+     "Osmosis is the movement of water, not of glucose."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-5",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mOsm of dissolved particles leave with the urine per hour at hour 1?",
+   "stimulus": "kidney-nephron-s2",
+   "why": {
+    "correct": "200 mL is 0.200 L. $0.200 \\times 200 = 40$ mOsm per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/h",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 40000,
+      "why": "Change mL to liters before you multiply."
+     },
+     {
+      "value": 1,
+      "why": "You divided the two numbers. Volume times concentration gives the amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-6",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to this amount from hour 1 to hour 10?",
+   "stimulus": "kidney-nephron-s2",
+   "options": [
+    "It stays the same, in less and less water",
+    "It grows five times, as the osmolarity does",
+    "It falls to a fifth, as the volume does",
+    "It falls to zero, since the hiker did not eat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The kidney gets rid of the same waste and spends less water on it.",
+    "options": [
+     "Right: $0.080 \\times 500 = 40$ and $0.040 \\times 1{,}000 = 40$.",
+     "The volume falls to a fifth at the same time.",
+     "The osmolarity grows five times at the same time.",
+     "The product of volume and osmolarity stays at 40."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-7",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does ADH bring this about?",
+   "stimulus": "kidney-nephron-s2",
+   "options": [
+    "It makes the glomerulus filter faster",
+    "It pumps water out of the collecting duct with ATP",
+    "It breaks down urea",
+    "It adds aquaporins to the collecting ducts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "ADH opens the way. The gradient in the medulla does the pulling.",
+    "options": [
+     "Then more fluid would enter the tubule, not less urine.",
+     "Cells have no pumps for water. Water follows by osmosis.",
+     "ADH does not act on urea in this way.",
+     "Right: water then leaves toward the salty medulla."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-8",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another person’s collecting ducts have ADH receptors that do not work. How would the last row look for them?",
+   "stimulus": "kidney-nephron-s2",
+   "options": [
+    "Little urine of 1,000 mOsm per liter, as in the hiker",
+    "High ADH and still much dilute urine",
+    "No ADH and no urine",
+    "Low ADH and much urine of 1,000 mOsm per liter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This rare condition is a form of diabetes insipidus. It has nothing to do with blood sugar.",
+    "options": [
+     "This takes ducts that respond to ADH.",
+     "Right: the signal is sent, and the ducts do not hear it. The person must drink a lot.",
+     "The gland still releases ADH, and the kidney still filters.",
+     "ADH would be high, and the urine could not be concentrated."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-9",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mL of water does the desert mouse need at least to get rid of the waste of one day?",
+   "stimulus": "kidney-nephron-s3",
+   "why": {
+    "correct": "$\\frac{24}{6{,}000} = 0.004$ L, which is 4 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        6000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          800
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the water vole’s value, 30 mL."
+     },
+     {
+      "value": 250,
+      "why": "You divided 6,000 by 24. Amount divided by concentration gives volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-10",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do long loops allow such strong urine?",
+   "stimulus": "kidney-nephron-s3",
+   "options": [
+    "They filter more blood",
+    "They store urine until the water has evaporated",
+    "They build a stronger gradient",
+    "They have no aquaporins, so no water is lost"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Urine can get as concentrated as the deepest part of the medulla, and no more.",
+    "options": [
+     "Filtering happens in the glomerulus.",
+     "No water evaporates inside the body.",
+     "Right: the saltier the medulla, the more water leaves the collecting duct.",
+     "The descending limb is full of aquaporins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-11",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why has evolution not given the water vole loops of 13 mm as well?",
+   "stimulus": "kidney-nephron-s3",
+   "options": [
+    "Long loops would cost energy and gain nothing",
+    "Voles have no mutations in the genes for their kidneys",
+    "Long loops would make its blood too dilute",
+    "Its kidneys have no medulla"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A trait spreads where it pays.",
+    "options": [
+     "Right: pumping salt takes ATP. Selection does not favor what is not needed.",
+     "All animals have mutations.",
+     "Loops help to save water. The kidney would still adjust the blood.",
+     "Its loops of 4 mm run in a medulla too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-12",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a molecule of urea that ends up in the urine. Put the places in order.",
+   "options": [
+    "Glomerulus",
+    "Proximal tubule",
+    "Loop of Henle",
+    "Distal tubule",
+    "Collecting duct",
+    "Ureter"
+   ],
+   "why": {
+    "correct": "Filtered first, then along the tubule, into the collecting duct, and through the ureter to the bladder."
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-13",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The kidneys of an adult filter 125 mL per minute. How many liters is that per day?",
+   "why": {
+    "correct": "$125 \\times 60 \\times 24 = 180{,}000$ mL, or 180 L per day. Plasma makes up about 3 L, so it is filtered some 60 times a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        125,
+        60,
+        24
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L/d",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is per hour. Multiply by 24."
+     },
+     {
+      "value": 3,
+      "why": "That is 125 times 24. The rate is per minute, so multiply by 60 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-14",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which finding in a urine test points to damaged glomeruli? Select all that apply.",
+   "options": [
+    "Urea",
+    "A lot of protein",
+    "Sodium ions",
+    "A pale yellow color"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The filter sorts by size: small molecules pass, cells and most proteins do not.",
+    "options": [
+     "Not right: healthy urine contains it.",
+     "Right: healthy glomeruli hold large proteins back.",
+     "Not right: some always leave with the urine.",
+     "Not right: this is the usual color of dilute urine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-15",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the salt pumps in the ascending limb of the loop. What happens to the urine?",
+   "options": [
+    "It gets less and stronger",
+    "It gets sweet, since glucose stays in the tubule",
+    "It stays the same, since ADH is still there",
+    "It gets more and weaker"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such drugs, called loop diuretics, are used when the body holds too much fluid.",
+    "options": [
+     "That would need a saltier medulla.",
+     "Glucose has already been taken back in the proximal tubule.",
+     "ADH opens the duct for water, but without a gradient little water moves.",
+     "Right: the medulla loses its salt, so less water is drawn out of the duct."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-16",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In dialysis, blood flows past a membrane with a clean fluid on the other side. The fluid holds glucose at the same concentration as healthy blood. Why?",
+   "options": [
+    "Glucose cleans the membrane while the blood flows past it",
+    "Glucose would diffuse out of the blood otherwise",
+    "Glucose pulls urea through the membrane",
+    "It feeds the cells of the machine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What should stay gets no gradient. What should go, such as urea, is left out of the fluid.",
+    "options": [
+     "Glucose has no such effect.",
+     "Right: with equal concentrations on both sides there is no net movement.",
+     "Urea diffuses down its own gradient.",
+     "A dialysis machine has no cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-kidney-nephron-17",
+   "unit": "digestion-excretion",
+   "topic": "kidney-nephron",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person loses blood in an accident, and blood pressure falls. Which responses raise it again? Select all that apply.",
+   "options": [
+    "The kidneys release renin, and angiotensin II forms",
+    "The heart sends less blood per minute",
+    "Aldosterone makes the tubules take back more sodium ions",
+    "The glomeruli filter twice as much"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Narrower vessels at once, more volume over hours.",
+    "options": [
+     "Right: it narrows arterioles.",
+     "Not right: this would lower the pressure further.",
+     "Right: water follows, and the blood volume recovers.",
+     "Not right: more fluid would leave the blood."
+    ]
+   }
+  }
+ ]
+}
