@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "graft-rejection-s1": {
+   "kind": "quantitative",
+   "title": "Four kidneys that stopped working",
+   "text": "Four people have lost function of a transplanted kidney. A small piece of each is looked at under the microscope. The lab also looks for antibodies against the donor.",
+   "invented": true,
+   "table": {
+    "caption": "Biopsies of four kidneys (invented data for practice)",
+    "cols": [
+     "Kidney",
+     "Time after transplant",
+     "T cells between the tubules",
+     "C4d on small vessels",
+     "Main finding",
+     "Antibody against the donor"
+    ],
+    "rows": [
+     [
+      "1",
+      "20 minutes",
+      "none",
+      "yes",
+      "clots, blood cells leaking out",
+      "high before the operation"
+     ],
+     [
+      "2",
+      "12 days",
+      "very many",
+      "none",
+      "tubule cells dying",
+      "none"
+     ],
+     [
+      "3",
+      "3 weeks",
+      "few",
+      "yes",
+      "neutrophils in small vessels",
+      "new"
+     ],
+     [
+      "4",
+      "9 years",
+      "few",
+      "weak",
+      "narrow arteries, scars",
+      "low, for years"
+     ]
+    ]
+   }
+  },
+  "graft-rejection-s2": {
+   "kind": "quantitative",
+   "title": "Creatinine after a transplant",
+   "text": "Creatinine is a waste product that the kidneys remove. A high level in blood means poor function. A man gets a kidney on day 0. A biopsy on day 11 shows many T cells. He gets high doses of steroids from day 11 to day 13.",
+   "invented": true,
+   "table": {
+    "caption": "Creatinine in blood (invented data for practice)",
+    "cols": [
+     "Day",
+     "Creatinine (mg/dL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "9.2"
+     ],
+     [
+      "2",
+      "4.1"
+     ],
+     [
+      "6",
+      "1.4"
+     ],
+     [
+      "9",
+      "1.9"
+     ],
+     [
+      "11",
+      "3.0"
+     ],
+     [
+      "13",
+      "2.6"
+     ],
+     [
+      "20",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "graft-rejection-s3": {
+   "kind": "quantitative",
+   "title": "Five years with a new kidney",
+   "text": "A national report gives the share of transplanted kidneys that still worked after five years.",
+   "source": "OPTN/SRTR 2024 Annual Data Report: Kidney",
+   "table": {
+    "caption": "Kidneys that still worked after five years, transplants of 2017 to 2019, United States",
+    "cols": [
+     "Age of the recipient",
+     "Kidney from a living donor (%)",
+     "Kidney from a deceased donor (%)"
+    ],
+    "rows": [
+     [
+      "18 to 34",
+      "89.9",
+      "82.5"
+     ],
+     [
+      "65 and older",
+      "79.8",
+      "66.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-graft-rejection-1",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What causes hyperacute rejection?",
+   "options": [
+    "Bacteria that were carried along with the organ",
+    "Scar tissue that slowly closes the arteries",
+    "T cells that are activated in a lymph node",
+    "Antibodies made before the operation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Minutes are too short for a new immune response. The weapon must have been ready.",
+    "options": [
+     "An infection is another problem and does not strike within minutes.",
+     "This is chronic rejection, over months to years.",
+     "This takes days, and it is the path of acute rejection.",
+     "Right: they bind the vessels of the graft as soon as blood flows in."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-2",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kidney shows T cell-mediated acute rejection?",
+   "stimulus": "graft-rejection-s1",
+   "options": [
+    "Kidney 4",
+    "Kidney 2",
+    "Kidney 1",
+    "Kidney 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the attackers first, then use the time as a hint.",
+    "options": [
+     "Scars and narrow arteries after 9 years mean chronic rejection.",
+     "Right: many T cells, dying tubule cells and no sign of antibody.",
+     "It was lost within minutes, and no T cells are there.",
+     "C4d and a new antibody point to antibody as the cause."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-3",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does C4d on the vessels of kidney 3 tell you?",
+   "stimulus": "graft-rejection-s1",
+   "options": [
+    "The vessels have been without oxygen for too long",
+    "The recipient lacks the complement protein C4",
+    "Antibody has started the classical pathway there",
+    "T cells have released perforin at this place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a footprint. Antibody-mediated rejection can also occur with little C4d, so doctors look at all the findings.",
+    "options": [
+     "A lack of oxygen alone does not start the classical pathway.",
+     "C4d is a piece of C4, so C4 must be there.",
+     "Right: C1 cuts C4, and a piece of it stays bound to the vessel long after the antibody is gone.",
+     "Perforin does not leave C4d."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-4",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which treatment fits kidney 3 better than kidney 2?",
+   "stimulus": "graft-rejection-s1",
+   "options": [
+    "An antibiotic against bacteria in the urine",
+    "A high dose of steroids aimed at T cells",
+    "Removing antibodies from the plasma",
+    "More fluid to wash the clots out of the vessels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Name the attacker, then choose the treatment.",
+    "options": [
+     "Neither kidney shows an infection.",
+     "That suits kidney 2, where T cells do the damage.",
+     "Right: antibody is the attacker in kidney 3. In kidney 2 none was found.",
+     "Clots are the problem of kidney 1, and fluid would not clear them."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-5",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could the loss of kidney 1 have been prevented?",
+   "stimulus": "graft-rejection-s1",
+   "options": [
+    "By washing the kidney for longer before it was put in",
+    "By testing the serum on donor cells beforehand",
+    "By a higher dose of drugs against T cells in the first week",
+    "By a biopsy of the kidney on day 7"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With this test hyperacute rejection has become rare.",
+    "options": [
+     "The HLA and blood group molecules sit on the vessel wall and do not wash off.",
+     "Right: this crossmatch would have shown the antibody.",
+     "The kidney was lost in 20 minutes, without T cells.",
+     "By then it had been lost for a week."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-6",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does the first sign of rejection show in the blood?",
+   "stimulus": "graft-rejection-s2",
+   "options": [
+    "Between day 2 and day 6",
+    "Between day 6 and day 9",
+    "Between day 13 and day 20",
+    "Between day 0 and day 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The patient may feel nothing. This is why blood is tested so often after a transplant.",
+    "options": [
+     "The level falls to 1.4, its lowest point.",
+     "Right: the level had been falling and now rises from 1.4 to 1.9.",
+     "Here it falls again after treatment.",
+     "The level falls fast, so the new kidney works."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-7",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did creatinine rise from its lowest value to the value on day 11?",
+   "stimulus": "graft-rejection-s2",
+   "why": {
+    "correct": "$\\frac{3.0 - 1.4}{1.4} = 1.14$, a rise of 114%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.0,
+          1.4
+         ]
+        },
+        1.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.0,
+        1.4
+       ]
+      },
+      "why": "That is the new value as a percentage of the old one. Take away 100%."
+     },
+     {
+      "value": 53,
+      "why": "You divided by the new value. Divide by the starting value, 1.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-8",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the rejection need about a week to appear?",
+   "stimulus": "graft-rejection-s2",
+   "options": [
+    "The kidney shows no MHC molecules until a week after the operation",
+    "Antibodies from before the operation need a week to reach the kidney",
+    "Naive T cells must meet donor MHC, divide and travel to the kidney",
+    "Steroids given on day 11 had started the attack in advance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A second kidney with the same HLA types would be attacked sooner, by memory T cells.",
+    "options": [
+     "Its cells carry MHC from the start.",
+     "They would be there with the first drop of blood.",
+     "Right: this is the usual time for a first T cell response.",
+     "They were given after the rise and brought it down."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-9",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 400 people aged 18 to 34 who got a kidney from a deceased donor, how many would you expect to have lost it within five years?",
+   "stimulus": "graft-rejection-s3",
+   "why": {
+    "correct": "100% − 82.5% = 17.5%. $400 \\times 0.175 = 70$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.825
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 330,
+      "why": "That is how many still work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-10",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Kidneys from living donors last longer, though many of these donors are not related to the recipient. Which reason fits?",
+   "stimulus": "graft-rejection-s3",
+   "options": [
+    "Recipients of such kidneys take no drugs against rejection",
+    "They spend less time without any blood supply",
+    "Kidneys from living donors carry no HLA class I",
+    "Living donors match their recipients at each of the HLA genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Matching is one factor. The state of the organ is another.",
+    "options": [
+     "Nearly all of them do, unless the donor is an identical twin.",
+     "Right: less damage means fewer danger signals. The donors are also healthy, and the operation can be planned.",
+     "All kidneys carry it.",
+     "Unrelated donors rarely do. In this report fewer than 5% of pairs had no mismatch."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-11",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Older recipients lose more kidneys. Can you conclude that rejection is stronger at 65 and above?",
+   "stimulus": "graft-rejection-s3",
+   "options": [
+    "Yes, since the immune system becomes stronger with age",
+    "No, since the number of donors was the same in both groups",
+    "Yes, since the numbers for older people are lower in both columns",
+    "No, a graft also counts as lost when its owner dies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loss of a graft is an outcome. Rejection is one of its causes.",
+    "options": [
+     "T cell responses tend to get weaker with age.",
+     "Nothing in the table tells you the number of donors.",
+     "The numbers show loss. They do not show its cause.",
+     "Right: older people die more often, of heart disease, cancer or infection. Early acute rejection is in fact less common in them."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-12",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of hyperacute rejection in order.",
+   "options": [
+    "Blood of the recipient flows into the graft",
+    "Antibodies bind HLA or blood group sugars on the vessel wall",
+    "Complement is activated on the vessel",
+    "Vessel cells are damaged and clots form",
+    "The organ turns blue and dies for lack of blood"
+   ],
+   "why": {
+    "correct": "The antibodies were ready. The rest follows within minutes to hours."
+   }
+  },
+  {
+   "id": "imm-graft-rejection-13",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can a person come to have antibodies against HLA before a transplant? Select all that apply.",
+   "options": [
+    "Through a blood transfusion",
+    "Through an identical twin who gives a kidney",
+    "Through a pregnancy",
+    "Through a haircut"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Pregnancy, transfusion and an earlier transplant bring living foreign cells into contact with the immune system.",
+    "options": [
+     "White blood cells and platelets in it carry HLA.",
+     "The twin has the same HLA types.",
+     "The child carries HLA types from the father.",
+     "No foreign cells enter the body."
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-14",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In chronic rejection the opening of an artery shrinks from a radius of 1.0 mm to 0.40 mm. By what percentage does the area of the opening fall?",
+   "why": {
+    "correct": "Area goes with the square of the radius: $\\left(\\frac{0.40}{1.0}\\right)^2 = 0.16$. So 16% is left and 84% is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.4,
+            1.0
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the fall in radius. Square the ratio to get the area."
+     },
+     {
+      "value": 16,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-15",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At one center 3.0% of the kidneys that still work are lost each year. After how many years is half of them lost?",
+   "why": {
+    "correct": "$0.97^n = 0.5$, so $n = \\frac{\\log 0.5}{\\log 0.97} = 23$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        0.97
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16.7,
+      "why": "You divided 50% by 3%. The 3% is taken from what is left, so the loss slows down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-graft-rejection-16",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare acute and chronic rejection.",
+   "why": {
+    "correct": "High blood pressure, infections and damage by the drugs themselves add to the slow loss. So the name chronic rejection is used with care."
+   },
+   "specific": {
+    "frame": "Acute rejection by T cells can usually be ___ with stronger drugs. Chronic rejection leads to ___ arteries and scars. It is driven largely by antibodies and by the ___ route of recognition.",
+    "slots": {
+     "a": {
+      "label": "Outcome",
+      "options": [
+       "reversed",
+       "prevented for life",
+       "ignored"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No treatment can promise this.",
+       "2": "Without treatment the graft is lost."
+      }
+     },
+     "b": {
+      "label": "Arteries",
+      "options": [
+       "narrow",
+       "wide",
+       "missing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The inner layer thickens, so the opening gets smaller.",
+       "2": "The arteries are still there."
+      }
+     },
+     "c": {
+      "label": "Route",
+      "options": [
+       "indirect",
+       "direct",
+       "alternative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The dendritic cells of the donor are gone by then.",
+       "2": "That is a pathway of complement."
+      }
+     }
+    },
+    "model": "Acute rejection can usually be reversed. Chronic rejection leads to narrow arteries and is driven by the indirect route."
+   }
+  },
+  {
+   "id": "imm-graft-rejection-17",
+   "unit": "transplant-immunology",
+   "topic": "graft-rejection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A heart is transplanted between two people with matching HLA but the wrong blood group. The recipient is group O, the donor group A. What is likely without special treatment? Select all that apply.",
+   "options": [
+    "No rejection, since HLA matches",
+    "Hyperacute rejection, since O recipients have antibodies against A",
+    "Rejection after ten years or more",
+    "Attack by T cells within minutes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Blood groups are checked first. Infants, who hardly make these antibodies yet, are an exception.",
+    "options": [
+     "Blood group antibodies act apart from HLA.",
+     "A sugars sit on the walls of blood vessels too.",
+     "The antibodies are there from the start.",
+     "T cells need days, and they do not recognize these sugars."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "graft-rejection",
+ "hook": "The surgeon opens the clamp. Blood flows into the new kidney, and it turns pink, as it should. Ten minutes later it is blue. Nothing went wrong with the operation. The patient had three children, and her body had learned something from each of them.",
+ "prereq": [
+  {
+   "q": "What does IgG on a cell surface start?",
+   "options": [
+    "The classical complement pathway",
+    "V(D)J recombination",
+    "The MHC class I pathway"
+   ],
+   "correct": 0,
+   "why": "C1q binds the antibody, and C4 is cut next.",
+   "review": "complement-pathways"
+  },
+  {
+   "q": "What is indirect allorecognition?",
+   "options": [
+    "Recipient cells show peptides of donor proteins",
+    "T cells bind whole donor MHC",
+    "Antibodies bind bacteria on the graft"
+   ],
+   "correct": 0,
+   "why": "It lasts for as long as the graft is there.",
+   "review": "alloreactivity-graft-types"
+  }
+ ],
+ "figure": {
+  "figure": "graft-rejection-three",
+  "caption": "Ask who attacks, and where."
+ },
+ "chain": [
+  {
+   "cause": "Antibodies against the donor are there before the operation",
+   "effect": "complement and clots destroy the graft within hours"
+  },
+  {
+   "cause": "Without them, T cells are activated by donor MHC",
+   "effect": "after a week or more they enter the graft and kill its cells"
+  },
+  {
+   "cause": "B cells may make new antibodies against the donor",
+   "effect": "small vessels become inflamed"
+  },
+  {
+   "cause": "Low level attack goes on for years",
+   "effect": "arteries narrow, scars form, and function is lost slowly"
+  }
+ ],
+ "ideas": [
+  "<b>Hyperacute:</b> old antibodies. Prevented by a crossmatch.",
+  "<b>Acute, by T cells:</b> days to months. Mostly reversible.",
+  "<b>Acute, by antibody:</b> C4d and donor-specific antibody are the clues.",
+  "<b>Chronic:</b> years. Narrow arteries and scars. Hard to stop.",
+  "The mechanism defines the kind. The clock is only a hint."
+ ],
+ "misconception": {
+  "wrong": "Acute rejection means that the graft is lost.",
+  "right": "Acute rejection by T cells can be reversed in most cases when it is found early. Fewer than 1 in 10 adults with a new kidney now have it in the first year."
+ },
+ "check": [
+  "imm-graft-rejection-1",
+  "imm-graft-rejection-2",
+  "imm-graft-rejection-3",
+  "imm-graft-rejection-6",
+  "imm-graft-rejection-7",
+  "imm-graft-rejection-9",
+  "imm-graft-rejection-12",
+  "imm-graft-rejection-14"
+ ],
+ "summary": "Hyperacute rejection is caused by antibodies that exist before the operation, and it takes minutes to hours. Acute rejection takes days to months. T cells cause most of it, and new antibodies cause some. Chronic rejection takes years: arteries narrow and scars form. A crossmatch prevents the first, drugs prevent or reverse the second, and no treatment stops the third reliably."
+}
