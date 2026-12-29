@@ -1,0 +1,83 @@
+<p>In a village hit by a new virus, some people get sick in the first wave. When the virus returns two years later, the same people mostly stay well. Their blood holds something the others lack, and their bone marrow and lymph nodes hold cells that remember.</p>
+
+<h2>From B cell to antibody</h2>
+<p>Each <b>B cell</b> carries about 100,000 copies of one receptor. The receptor is an antibody fixed in the membrane. Unlike a T cell, a B cell can bind antigen that floats freely or sits on a microbe. Then it goes step by step:</p>
+<ol>
+<li>The B cell takes the antigen in and shows peptides of it on MHC class II.</li>
+<li>A helper T cell that knows the same antigen gives it signals. (Some antigens with many repeats, such as sugar chains on bacteria, can start B cells without this help. The response is weaker and leaves little memory.)</li>
+<li>The B cell divides. Early daughters become <b>plasma cells</b> and release antibodies within about a week.</li>
+<li>Others go to a <b>germinal center</b> in the lymph node. Their antibody genes mutate a little, and those that bind best survive. This is <b>affinity maturation</b>.</li>
+<li>Some become long-lived plasma cells in the marrow. Others become <b>memory B cells</b>.</li>
+</ol>
+
+<h2>The shape explains the job</h2>
+<figure id="fig-structure" data-fig="antibodies-vaccines-structure"><figcaption>The tips decide what is bound. The stem decides what happens next.</figcaption></figure>
+<p>An antibody, or <b>immunoglobulin</b>, has two heavy and two light chains. The <b>variable regions</b> at the tips differ from clone to clone. The stem, or Fc region, is the same for all antibodies of a class.</p>
+<table class="compare">
+<thead><tr><th>Class</th><th>Where</th><th>Known for</th></tr></thead>
+<tbody>
+<tr><th>IgG</th><td>Blood and tissue fluid. The most common class in blood</td><td>Crosses the placenta. Half-life about 3 weeks</td></tr>
+<tr><th>IgM</th><td>Blood</td><td>First to appear. Ten binding sites, strong with complement</td></tr>
+<tr><th>IgA</th><td>Mucus, tears, saliva, milk</td><td>Stops microbes before they get in</td></tr>
+<tr><th>IgE</th><td>Bound to mast cells</td><td>Worms, allergy</td></tr>
+<tr><th>IgD</th><td>Surface of new B cells</td><td>Receptor. Its other roles are less clear</td></tr>
+</tbody>
+</table>
+<p>A B cell starts with IgM. Signals from helper T cells can make it change the stem and keep the tips. This is <b>class switching</b>.</p>
+
+<h2>Three ways to protect</h2>
+<figure id="fig-jobs" data-fig="antibodies-vaccines-jobs"><figcaption>Antibodies bind. The killing is done by others.</figcaption></figure>
+<ul>
+<li><b>Neutralize:</b> cover a toxin or the grip of a virus.</li>
+<li><b>Opsonize:</b> mark a microbe for phagocytes. Natural killer cells also grip the stems and kill marked cells.</li>
+<li><b>Activate complement.</b></li>
+</ul>
+<p>An antibody cannot reach a virus that is already in a cell. That is the work of cytotoxic T cells.</p>
+
+<h2>Memory: the second time is different</h2>
+<figure id="fig-curve" data-fig="antibodies-vaccines-curve"><figcaption>Invented but typical levels. Each step up the axis is a factor of ten.</figcaption></figure>
+<p>In the <b>primary response</b> it takes about a week until antibodies show. IgM comes first. In the <b>secondary response</b> the wait is shorter, the peak is higher, IgG dominates and it binds more tightly.</p>
+<div class="worked">
+<p><b>Worked problem: old infection or new?</b> A patient has a fever. Serum from day 3 has IgG of 40 units and IgM of 2 against virus Q. On day 17 the values are 38 and 2. Did virus Q cause the fever?</p>
+<p><b>1. A first infection</b> would bring IgM up within two weeks. It did not change.</p>
+<p><b>2. A second contact</b> would raise IgG many times over. It did not change either.</p>
+<p><b>3. Answer.</b> No. The IgG is left from an infection or a vaccine in the past. Look for another cause.</p>
+</div>
+
+<h2>Active or passive</h2>
+<table class="compare">
+<thead><tr><th></th><th>Active</th><th>Passive</th></tr></thead>
+<tbody>
+<tr><th>Who makes the antibodies</th><td>You</td><td>Another person, an animal or a lab</td></tr>
+<tr><th>Examples</th><td>Infection, vaccine</td><td>Placenta, milk, antivenom, antibody drugs</td></tr>
+<tr><th>Start</th><td>Days to weeks</td><td>At once</td></tr>
+<tr><th>Lasts</th><td>Years, often</td><td>Weeks to months</td></tr>
+<tr><th>Memory</th><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+
+<h2>Vaccines</h2>
+<p>A <b>vaccine</b> shows the antigen without the disease, so that a real infection meets a secondary response. According to the CDC (Pink Book, page dated 2024) the main kinds are:</p>
+<ul>
+<li><b>Live, weakened</b> microbes, as in the measles vaccine. They copy themselves a little and give a strong response. They can be risky for people with weak immunity.</li>
+<li><b>Inactivated</b> microbes or <b>pieces</b> of them. They cannot multiply and often need several doses.</li>
+<li><b>Toxoids:</b> toxins made harmless, as for tetanus.</li>
+<li><b>Conjugates:</b> a bacterial sugar tied to a protein, so that T cells can help.</li>
+</ul>
+<p>Newer <b>mRNA vaccines</b> bring instructions. Your cells make the viral protein for a short time and show it. The mRNA stays outside the nucleus and is soon broken down.</p>
+<p>If enough people are immune, a disease finds no one to infect next. This is <b>herd immunity</b>, and it protects newborns and people who cannot be vaccinated. If one case infects <i>R</i><sub>0</sub> others when no one is immune, the share needed is</p>
+<p>$$share = 1 - \frac{1}{R_0}$$</p>
+<div class="worked">
+<p><b>Worked problem: how many must be immune?</b> A disease has an <i>R</i><sub>0</sub> of 8. What share must be immune? If 80% are, how many does each case infect?</p>
+<p><b>1. Share.</b> 1 − 1/8 = 0.875, or 87.5%.</p>
+<p><b>2. At 80%.</b> 8 × 0.20 = 1.6 new cases for each case. That is above 1, so it still spreads.</p>
+<p><b>3. Limits.</b> The formula assumes that people mix evenly and that immune people do not pass it on. For measles the WHO names about 95% vaccinated.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Letting antibodies kill.</b> They bind and mark.</li>
+<li><b>Mixing up plasma and plasma cells.</b> One is a fluid, the other a cell that makes antibodies.</li>
+<li><b>Expecting memory from borrowed antibodies.</b> Only your own lymphocytes remember.</li>
+<li><b>Saying that class switching changes the target.</b> It changes the stem.</li>
+</ul>

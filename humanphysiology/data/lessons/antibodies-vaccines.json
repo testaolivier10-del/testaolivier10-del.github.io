@@ -1,0 +1,72 @@
+{
+ "topic": "antibodies-vaccines",
+ "hook": "A tetanus shot you had years ago left no trace on your arm. But somewhere in your bone marrow, cells are still releasing antibodies against a toxin you have never met.",
+ "prereq": [
+  {
+   "q": "What does clonal selection mean?",
+   "options": [
+    "Antigen picks the cells that fit, and they multiply",
+    "Antigen shapes a receptor until it fits",
+    "Each cell carries many different receptors"
+   ],
+   "correct": 0,
+   "why": "The receptors exist first. The antigen selects.",
+   "review": "t-cells-antigens"
+  },
+  {
+   "q": "What do helper T cells read?",
+   "options": [
+    "Peptides on MHC class II",
+    "Free antigen in the plasma",
+    "Peptides on MHC class I"
+   ],
+   "correct": 0,
+   "why": "CD4 goes with class II.",
+   "review": "t-cells-antigens"
+  }
+ ],
+ "figure": {
+  "figure": "antibodies-vaccines-curve",
+  "caption": "Same dose, same person. The second time memory cells are waiting."
+ },
+ "chain": [
+  {
+   "cause": "A B cell binds its antigen and shows a piece on MHC class II",
+   "effect": "a helper T cell gives it the signal to go on"
+  },
+  {
+   "cause": "The B cell divides",
+   "effect": "some daughters become plasma cells and release IgM within about a week"
+  },
+  {
+   "cause": "Others mutate and compete for antigen",
+   "effect": "the best binders survive, and many switch to IgG or IgA"
+  },
+  {
+   "cause": "The antigen comes back",
+   "effect": "memory B cells respond within days, with more and better antibodies"
+  }
+ ],
+ "ideas": [
+  "Two identical binding sites (variable) and a stem that sets the class (constant).",
+  "<b>IgM</b> first, then <b>IgG</b> in blood. <b>IgA</b> guards mucus. <b>IgE</b> sits on mast cells.",
+  "Antibodies cover, mark and call complement. They do not enter living cells to kill viruses there.",
+  "<b>Active immunity</b>: your cells learn. Slow, lasts for years. <b>Passive</b>: borrowed antibodies. At once, fades.",
+  "Share needed to stop spread: 1 − 1/<i>R</i><sub>0</sub>."
+ ],
+ "misconception": {
+  "wrong": "A vaccine works by filling the blood with antibodies from the injection.",
+  "right": "The injection brings antigen, or the instructions for it. Your own B and T cells make the antibodies and the memory. Injected antibodies would be passive immunity."
+ },
+ "check": [
+  "hph-antibodies-vaccines-1",
+  "hph-antibodies-vaccines-2",
+  "hph-antibodies-vaccines-3",
+  "hph-antibodies-vaccines-4",
+  "hph-antibodies-vaccines-6",
+  "hph-antibodies-vaccines-9",
+  "hph-antibodies-vaccines-13",
+  "hph-antibodies-vaccines-15"
+ ],
+ "summary": "B cells that fit an antigen multiply with help from T cells. Plasma cells release antibodies: first IgM, then better binding IgG, IgA or IgE. Antibodies cover microbes and toxins, mark them for phagocytes and start complement. Memory B cells make the second response fast and strong, and vaccines use this. Borrowed antibodies protect at once but fade."
+}

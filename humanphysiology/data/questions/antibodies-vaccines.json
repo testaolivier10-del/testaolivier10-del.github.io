@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "antibodies-vaccines-s1": {
+   "kind": "visual",
+   "title": "Two doses of one antigen",
+   "text": "A volunteer gets the same harmless protein on day 0 and on day 60. IgM (dashed) and IgG (solid) against it are measured in serum. The data are invented.",
+   "invented": true,
+   "figure": "antibodies-vaccines-curve"
+  },
+  "antibodies-vaccines-s2": {
+   "kind": "quantitative",
+   "title": "Borrowed antibodies",
+   "text": "IgG crosses the placenta by transcytosis, mostly in the last weeks of pregnancy. IgM is too large. A healthy baby is followed after birth. The half-life of IgG is about 21 days.",
+   "invented": true,
+   "table": {
+    "caption": "IgG in a baby (invented data for practice)",
+    "cols": [
+     "Age (weeks)",
+     "IgG from the mother (% of birth value)",
+     "IgG made by the baby (% of adult level)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "0"
+     ],
+     [
+      "3",
+      "50",
+      "4"
+     ],
+     [
+      "6",
+      "25",
+      "9"
+     ],
+     [
+      "12",
+      "?",
+      "20"
+     ],
+     [
+      "52",
+      "0",
+      "60"
+     ]
+    ]
+   }
+  },
+  "antibodies-vaccines-s3": {
+   "kind": "quantitative",
+   "title": "A vaccine trial",
+   "text": "Two groups of 15,000 adults are followed for one season. One gets a new vaccine and the other gets an injection of salt water. Nobody knows who got which.",
+   "invented": true,
+   "table": {
+    "caption": "Cases in one season (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Cases of the disease"
+    ],
+    "rows": [
+     [
+      "Vaccine",
+      "15,000",
+      "12"
+     ],
+     [
+      "Salt water",
+      "15,000",
+      "160"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-antibodies-vaccines-1",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of an antibody binds the antigen?",
+   "options": [
+    "The tips of both arms",
+    "The stem of the Y",
+    "The hinge in the middle",
+    "One arm, while the other rests"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two equal hands and one handle: the hands hold the target, and the handle calls for help.",
+    "options": [
+     "Right: the variable regions of a heavy and a light chain form a binding site at each tip.",
+     "The stem is the constant region. Phagocytes and complement bind there.",
+     "The hinge lets the arms move, so both can reach a target.",
+     "Both arms have the same binding site and can bind at once."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-2",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the IgG peak after the second dose than after the first?",
+   "stimulus": "antibodies-vaccines-s1",
+   "why": {
+    "correct": "The dots are at 100 units (day 28) and 10,000 units (day 74): 100 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000.0,
+      100.0
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two steps on this axis are two factors of ten."
+     },
+     {
+      "value": 9900,
+      "why": "That is the difference. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-3",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days sooner after its own dose does the IgG peak come the second time?",
+   "stimulus": "antibodies-vaccines-s1",
+   "why": {
+    "correct": "First time: 28 days after the dose. Second time: 74 − 60 = 14 days. That is 14 days sooner."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      28,
+      {
+       "fn": "sub",
+       "args": [
+        74,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That compares calendar days. Count each peak from its own dose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-4",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main reason for the fast second response?",
+   "stimulus": "antibodies-vaccines-s1",
+   "options": [
+    "Antibodies from the first dose multiply in the serum",
+    "The second dose has a stronger form of the protein",
+    "Many memory B cells that bind well are waiting",
+    "The IgM left over from the first dose turns into IgG"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Memory is in cells, not in the antibodies that happen to be left.",
+    "options": [
+     "Proteins do not multiply. Cells make them.",
+     "Both doses are the same.",
+     "Right: more cells start, most have switched to IgG, and their antibodies bind more tightly.",
+     "A cell can switch class. A finished antibody cannot."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-5",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 60 the volunteer also gets a different protein for the first time. How will IgG against this new protein behave?",
+   "stimulus": "antibodies-vaccines-s1",
+   "options": [
+    "Like the second curve, since the immune system is already active",
+    "Like the first curve, with a slow and small rise",
+    "It will not rise, since the B cells are busy with the other protein",
+    "It will rise at once, carried by antibodies against the first protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same rule explains why having had measles does not protect against mumps.",
+    "options": [
+     "Memory belongs to one antigen. The new one meets cells that have never been used.",
+     "Right: this is a first contact, so it takes about two weeks to get going.",
+     "Other clones are free. Many responses can run side by side.",
+     "Those antibodies do not fit the new protein."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-6",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the IgG from the mother is left at 12 weeks?",
+   "stimulus": "antibodies-vaccines-s2",
+   "why": {
+    "correct": "12 weeks = 84 days = 4 half-lives. 100/2<sup>4</sup> = 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      100,
+      84,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is 3 half-lives, 9 weeks."
+     },
+     {
+      "value": 25,
+      "why": "That is the value at 6 weeks. Six more weeks are two more half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-7",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Total IgG in a baby is lowest at about 3 to 6 months. Why?",
+   "stimulus": "antibodies-vaccines-s2",
+   "options": [
+    "Breast milk removes IgG from the blood of the baby",
+    "The placenta takes the antibodies back before birth",
+    "The baby makes IgG at birth and then stops for a time",
+    "The supply from the mother fades, and its own is small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The dip is the price for growing up in a place with almost no microbes.",
+    "options": [
+     "Milk brings antibodies, mostly IgA, to the lining of the gut.",
+     "They stay with the baby and are broken down slowly.",
+     "Its own production starts near zero and rises steadily.",
+     "Right: one curve falls faster than the other one rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-8",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newborn has a good deal of IgM against a certain virus in its blood. What does this suggest?",
+   "stimulus": "antibodies-vaccines-s2",
+   "options": [
+    "The baby itself met the virus before birth",
+    "The mother had the virus as a child",
+    "The mother was vaccinated during pregnancy",
+    "The baby drank its first milk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "IgM is the first class made in a response, so it also points to a recent contact.",
+    "options": [
+     "Right: IgM does not cross the placenta, so the baby must have made it.",
+     "Then the baby would have her IgG, not IgM.",
+     "Her IgG would cross. Her IgM would not.",
+     "Antibodies in milk stay in the gut and are mostly IgA."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-9",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Efficacy is 1 minus the risk with the vaccine divided by the risk without it. Write the setup for the efficacy as a decimal. Then give the number.",
+   "stimulus": "antibodies-vaccines-s3",
+   "why": {
+    "correct": "12/160 = 0.075, and 1 − 0.075 = 0.925. The vaccine lowered the risk by 92.5%."
+   },
+   "setup": {
+    "answer": "1 - (12/15000)/(160/15000)",
+    "mistakes": [
+     {
+      "expr": "(12/15000)/(160/15000)",
+      "why": "That is the share of the risk that is left. Subtract it from 1."
+     },
+     {
+      "expr": "1 - 12/15000",
+      "why": "Compare with the other group, not with everyone in the group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "div",
+        "args": [
+         12,
+         160
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-10",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The disease spreads so that one case infects 5 others when nobody is immune (<i>R</i><sub>0</sub> = 5). What share of people must be immune to stop the spread, in percent?",
+   "stimulus": "antibodies-vaccines-s3",
+   "why": {
+    "correct": "1 − 1/5 = 0.80, or 80%. Then each case infects 5 × 0.20 = 1 other person on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "herd",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share that may stay without protection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-11",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With an efficacy of 92.5%, what percent of people must be vaccinated to reach 80% immune? Assume that nobody is immune from an infection and that protected people do not spread the disease.",
+   "stimulus": "antibodies-vaccines-s3",
+   "why": {
+    "correct": "0.80/0.925 = 0.865, or 86.5%. Some vaccinated people are not protected, so more than 80% are needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        0.925
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 74,
+      "why": "Multiplying gives fewer people than 80%. A vaccine that is not perfect needs more, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-12",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In an invented mammal a heavy chain gene is joined from 50 V, 10 D and 4 J pieces, and a light chain gene from 60 V and 5 J pieces. How many different antibodies can this joining alone give?",
+   "why": {
+    "correct": "Heavy: 50 × 10 × 4 = 2,000. Light: 60 × 5 = 300. Any heavy with any light: 2,000 × 300 = 600,000. Sloppy joints and later mutations raise the real number far beyond that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      10,
+      4,
+      60,
+      5
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 2300,
+      "why": "Each heavy chain can pair with each light chain, so multiply."
+     },
+     {
+      "value": 120000,
+      "why": "You counted the V pieces of the light chain but left out its 5 J pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-13",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Early in a response, antibodies bind a toxin with a <i>K</i><sub>d</sub> of 90 nM. After affinity maturation the <i>K</i><sub>d</sub> is 1.0 nM. With 3.0 nM of free binding sites, what percent of the toxin is bound by the later antibodies?",
+   "why": {
+    "correct": "Bound share = 3.0/(3.0 + 1.0) = 0.75, or 75%. The early antibodies would hold 3.0/93 = 3.2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          3,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "That uses the early antibodies, with a <i>K</i><sub>d</sub> of 90 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-14",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person is bitten by a venomous snake and gets antivenom, which is antibody made in an animal. What is true of this protection?",
+   "options": [
+    "It takes two weeks to work and lasts for life",
+    "It works at once and is gone within weeks to months",
+    "It works at once and leaves memory cells behind",
+    "It trains cytotoxic T cells to destroy the venom"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Passive immunity buys time. It does not teach.",
+    "options": [
+     "That is closer to active immunity.",
+     "Right: the antibodies are ready made, and the body does not learn to make more.",
+     "Memory needs the own B cells to respond to the venom.",
+     "T cells kill cells. Venom is neutralized by antibodies."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-15",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can antibodies protect against a virus that is still outside the cells? Select all that apply.",
+   "options": [
+    "By covering the proteins with which it grips a cell",
+    "By cutting its genes into pieces",
+    "By opening pores in its coat on their own",
+    "By marking it so that phagocytes take it up"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Antibodies are labels and covers. Other cells and proteins do the killing.",
+    "options": [
+     "Right: this is neutralization.",
+     "Not right: antibodies bind. They are not enzymes that cut genes.",
+     "Not right: antibodies make no holes. Complement can.",
+     "Right: phagocytes have receptors for the stem of the antibody."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-16",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about class switching is right? Select all that apply.",
+   "options": [
+    "It changes the antigen that the antibody binds",
+    "It happens to antibodies while they float in the plasma",
+    "It changes the stem, and so the place and the job",
+    "It turns a B cell into a helper T cell"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Same hands, new handle. Signals from helper T cells decide which class it will be.",
+    "options": [
+     "Not right: the binding site stays the same.",
+     "Not right: the gene in the B cell changes, and new antibodies follow.",
+     "Right: IgG circulates and crosses the placenta, IgA goes to mucus, IgE sits on mast cells.",
+     "Not right: these are separate cell lines."
+    ]
+   }
+  },
+  {
+   "id": "hph-antibodies-vaccines-17",
+   "unit": "blood-immunity",
+   "topic": "antibodies-vaccines",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path from antigen to antibody.",
+   "why": {
+    "correct": "B cells and helper T cells have to recognize parts of the same antigen. This is a second lock against mistakes."
+   },
+   "specific": {
+    "frame": "A B cell binds an antigen, takes it up and shows a peptide on MHC class ___. A ___ recognizes it and gives help. The B cell divides, and many daughters become ___, which release antibodies.",
+    "slots": {
+     "a": {
+      "label": "MHC class",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class I shows proteins that the cell makes itself."
+      }
+     },
+     "b": {
+      "label": "Helper",
+      "options": [
+       "helper T cell",
+       "cytotoxic T cell",
+       "natural killer cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It would kill the cell that shows its peptide.",
+       "2": "It has no receptor for one certain peptide."
+      }
+     },
+     "c": {
+      "label": "Factories",
+      "options": [
+       "plasma cells",
+       "platelets",
+       "macrophages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Platelets are cell pieces that stop bleeding.",
+       "2": "Macrophages come from monocytes."
+      }
+     }
+    },
+    "model": "A B cell binds an antigen, takes it up and shows a peptide on MHC class II. A helper T cell recognizes it and gives help. The B cell divides, and many daughters become plasma cells, which release antibodies."
+   }
+  }
+ ]
+}
