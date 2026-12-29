@@ -1,0 +1,899 @@
+{
+ "stimuli": {
+  "software-output-s1": {
+   "kind": "quantitative",
+   "title": "Salt in sweat",
+   "text": "Runners who are used to heat lose less salt. A lab measures the sodium in the sweat (mmol/L) of 18 runners who are new to heat (mean 58.4, SD 14.9) and 15 who are used to it (mean 44.7, SD 8.2). A program prints two rows for one comparison. It also prints a Levene test of equal spreads with Sig. = 0.04.",
+   "invented": true,
+   "table": {
+    "caption": "Independent samples test, new minus used to heat (invented data for practice)",
+    "cols": [
+     "Row",
+     "t",
+     "df",
+     "Sig. (2-tailed)",
+     "Mean difference",
+     "Std. error of difference",
+     "95% CI"
+    ],
+    "rows": [
+     [
+      "Equal variances assumed",
+      "3.18",
+      "31",
+      "0.003",
+      "13.7",
+      "4.31",
+      "4.9 to 22.5"
+     ],
+     [
+      "Equal variances not assumed",
+      "3.34",
+      "27.2",
+      "0.002",
+      "13.7",
+      "4.10",
+      "5.3 to 22.1"
+     ]
+    ]
+   }
+  },
+  "software-output-s2": {
+   "kind": "quantitative",
+   "title": "Grip strength of older adults",
+   "text": "A regression predicts grip strength (kg) from age in years, sex (coded 0 for women, 1 for men) and protein eaten per day (g). The program notes: \"120 rows read, 108 rows used.\" The other 12 people had no value for protein.",
+   "invented": true,
+   "table": {
+    "caption": "Regression output for grip strength (invented data for practice)",
+    "cols": [
+     "Term",
+     "Estimate",
+     "Std. Error",
+     "t value",
+     "Pr(>|t|)"
+    ],
+    "rows": [
+     [
+      "(Intercept)",
+      "48.6",
+      "6.21",
+      "7.83",
+      "4.4e-12"
+     ],
+     [
+      "age",
+      "−0.412",
+      "0.078",
+      "−5.28",
+      "7.1e-07"
+     ],
+     [
+      "sex",
+      "12.3",
+      "1.05",
+      "11.7",
+      "&lt; 2e-16"
+     ],
+     [
+      "protein",
+      "0.021",
+      "0.019",
+      "1.11",
+      "0.27"
+     ]
+    ]
+   }
+  },
+  "software-output-s3": {
+   "kind": "quantitative",
+   "title": "Shells from four bays",
+   "text": "A student measures the thickness (mm) of 12 snail shells from each of four bays. The bays are typed as 1, 2, 3 and 4. The means are 0.82, 0.95, 0.93 and 0.80 mm. The student runs the analysis twice.",
+   "invented": true,
+   "table": {
+    "caption": "Two runs with the same 48 shells (invented data for practice)",
+    "cols": [
+     "Run",
+     "Source",
+     "df",
+     "Sum of squares",
+     "Mean square",
+     "F",
+     "p"
+    ],
+    "rows": [
+     [
+      "1",
+      "bay",
+      "1",
+      "0.0038",
+      "0.0038",
+      "0.24",
+      "0.63"
+     ],
+     [
+      "1",
+      "residual",
+      "46",
+      "0.7362",
+      "0.0160",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "bay",
+      "3",
+      "0.2076",
+      "0.0692",
+      "?",
+      "0.002"
+     ],
+     [
+      "2",
+      "residual",
+      "44",
+      "0.5324",
+      "0.0121",
+      "",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-software-output-1",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row is Welch's t-test, and how can you tell?",
+   "stimulus": "software-output-s1",
+   "options": [
+    "The upper one, because its df of 31 is a whole number",
+    "The lower one, because it does not assume equal variances",
+    "The upper one, because its p-value is larger",
+    "Neither one, because Welch needs a program of its own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Decide which row you will read before you look at the p-values. Welch is a safe habit.",
+    "options": [
+     "A whole number, $18 + 15 - 2 = 31$, is the mark of the pooled test.",
+     "Right: and its df, 27.2, is not a whole number.",
+     "You cannot tell the test from the size of p. Either one can be larger.",
+     "The program has printed it in the second line."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-2",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Rebuild the <i>t</i> of the lower row. Write the setup from two other numbers in that row, then give the value.",
+   "stimulus": "software-output-s1",
+   "why": {
+    "correct": "$t = \\frac{\\text{estimate}}{\\text{standard error}} = \\frac{13.7}{4.10} = 3.34$, as printed."
+   },
+   "setup": {
+    "answer": "13.7 / 4.10",
+    "mistakes": [
+     {
+      "expr": "13.7 / 4.31",
+      "why": "4.31 is the standard error of the pooled test, in the other row."
+     },
+     {
+      "expr": "4.10 / 13.7",
+      "why": "The estimate goes on top. t says how many standard errors it lies from 0."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "t2",
+      "args": [
+       58.4,
+       14.9,
+       18,
+       44.7,
+       8.2,
+       15
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-software-output-3",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before the study, the lab had written down a one-sided alternative: runners new to heat lose more salt. What is the one-sided p-value for the lower row? Use three decimals or more.",
+   "stimulus": "software-output-s1",
+   "why": {
+    "correct": "The difference lies on the side that was predicted, so halve the two-sided value: $\\frac{0.002}{2} = 0.001$. (With more decimals it is 0.0012.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "t2",
+     "args": [
+      58.4,
+      14.9,
+      18,
+      44.7,
+      8.2,
+      15
+     ],
+     "pick": "p.greater"
+    },
+    "prob": true,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "t2",
+         "args": [
+          58.4,
+          14.9,
+          18,
+          44.7,
+          8.2,
+          15
+         ],
+         "pick": "p.two"
+        }
+       ]
+      },
+      "why": "Doubling goes from one-sided to two-sided. This column is already two-sided."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "t2",
+         "args": [
+          58.4,
+          14.9,
+          18,
+          44.7,
+          8.2,
+          15
+         ],
+         "pick": "p.greater"
+        }
+       ]
+      },
+      "why": "That would hold if the difference had gone the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-4",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab swaps the order of the two groups and runs the test again. What changes?",
+   "stimulus": "software-output-s1",
+   "options": [
+    "The p-value becomes 1 minus the old one",
+    "The standard error gets a minus sign",
+    "Nothing in the table changes, since the data are the same",
+    "The signs of <i>t</i>, the difference and the interval"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look up which group was subtracted before you say which mean is larger.",
+    "options": [
+     "A two-sided p-value does not care which group comes first.",
+     "A standard error is never negative.",
+     "The difference is now used to heat minus new to heat.",
+     "Right: they become −3.34, −13.7 and −22.1 to −5.3. The meaning is the same."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-5",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence reports the lower row well?",
+   "stimulus": "software-output-s1",
+   "options": [
+    "New runners lost 13.7 mmol/L more sodium (95% CI 5.3 to 22.1, Welch t = 3.34, df = 27.2, p = 0.002).",
+    "The test was significant (Sig. = 0.002), so being used to heat causes runners to have less salt in sweat.",
+    "There is a 99.8% chance that new runners lose more sodium in their sweat than used ones.",
+    "The mean difference was 13.7, t was 3.34, df was 27.2, and the standard error was 4.10."
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Turn the output into words from the study. Do not paste the table.",
+    "options": [
+     "Right: direction, size, unit, interval, test and p.",
+     "The runners were not assigned at random, and the size is missing.",
+     "1 − p is not the chance that a claim is true.",
+     "The numbers are copied, but nobody learns what was compared, or in which direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-6",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the p-value for age as an ordinary decimal number.",
+   "stimulus": "software-output-s2",
+   "why": {
+    "correct": "Move the decimal point 7 places to the left: 0.00000071. In a report, write p &lt; 0.001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7.1,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        -7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 7.1,
+      "why": "The part \"e-07\" matters. It means × 10⁻⁷."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7.1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -6
+         ]
+        }
+       ]
+      },
+      "why": "Count again: the point moves 7 places, not 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-7",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What grip strength does the model predict for a man of 70 who eats 60 g of protein a day?",
+   "stimulus": "software-output-s2",
+   "why": {
+    "correct": "$48.6 - 0.412 \\times 70 + 12.3 \\times 1 + 0.021 \\times 60 = 33.3$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      48.6,
+      {
+       "fn": "mul",
+       "args": [
+        -0.412,
+        70
+       ]
+      },
+      12.3,
+      {
+       "fn": "mul",
+       "args": [
+        0.021,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        48.6,
+        {
+         "fn": "mul",
+         "args": [
+          -0.412,
+          70
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.021,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "That is a woman of the same age. For a man, sex = 1, so add 12.3."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        48.6,
+        {
+         "fn": "mul",
+         "args": [
+          0.412,
+          70
+         ]
+        },
+        12.3,
+        {
+         "fn": "mul",
+         "args": [
+          0.021,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "The estimate for age is negative. Grip goes down with age."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-8",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom do these t values have?",
+   "stimulus": "software-output-s2",
+   "why": {
+    "correct": "Rows used minus coefficients: $108 - 4 = 104$. The intercept counts as one of the four."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      108,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        120,
+        4
+       ]
+      },
+      "why": "12 people were left out. Use the 108 that are in the model."
+     },
+     {
+      "value": 105,
+      "why": "Subtract the intercept too."
+     },
+     {
+      "value": 119,
+      "why": "Start from the rows used, and subtract all four coefficients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-9",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the lower end of the 95% interval for the slope of age. Use 1.98 as the multiplier.",
+   "stimulus": "software-output-s2",
+   "why": {
+    "correct": "$-0.412 - 1.98 \\times 0.078 = -0.57$ kg per year. The other end is −0.26."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.412,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          104
+         ]
+        },
+        0.078
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -0.412,
+        {
+         "fn": "mul",
+         "args": [
+          1.983,
+          0.078
+         ]
+        }
+       ]
+      },
+      "why": "That is the upper end. For the lower one, subtract."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -0.412,
+        0.078
+       ]
+      },
+      "why": "Multiply the standard error by 1.98 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-10",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "12 people were dropped because protein was missing. What should the team do first?",
+   "stimulus": "software-output-s2",
+   "options": [
+    "Type 0 for the missing values, so that 120 people are used",
+    "Nothing, since 108 people are still a large sample",
+    "Report the 12, and check if they differ from the others",
+    "Remove age as well, since it has the largest coefficient"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Programs drop incomplete rows quietly. Compare \"read\" with \"used\" each time.",
+    "options": [
+     "Then the model would believe that 12 people ate no protein.",
+     "The size is fine. The question is who is missing.",
+     "Right: if weaker people skipped the food diary, the 108 are not a fair picture.",
+     "It does not have the largest one, and size is no reason to remove a term."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-11",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the missing <i>F</i> of run 2.",
+   "stimulus": "software-output-s3",
+   "why": {
+    "correct": "$F = \\frac{0.0692}{0.0121} = 5.72$, the mean square for bay over the residual mean square."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.0692,
+      0.0121
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2076,
+        0.5324
+       ]
+      },
+      "why": "Those are sums of squares. Divide each by its df first, or use the mean squares."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.0692,
+        0.016
+       ]
+      },
+      "why": "0.0160 is the residual mean square of the other run."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-12",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What did the program do in run 1?",
+   "stimulus": "software-output-s3",
+   "options": [
+    "It read the bay as a measured number and fitted a straight line",
+    "It compared just the first of the four bays with the rest",
+    "It left out the shells of three bays, as they had missing values",
+    "It ran the correct one-way ANOVA with a smaller α"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The program sees digits and assumes a number. You have to tell it that the bay is a category.",
+    "options": [
+     "Right: one slope uses one degree of freedom. But \"bay 4\" is not twice \"bay 2\".",
+     "Then it would still know that the numbers are names.",
+     "The degrees of freedom add up to 47 in both runs, so all 48 shells are in.",
+     "α does not appear in this table, and four groups need 3 df."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-13",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which number shows at a glance that run 1 is wrong for this question?",
+   "stimulus": "software-output-s3",
+   "options": [
+    "Its p-value, because it is above 0.05",
+    "Its residual df, because it is above 44",
+    "Its df for bay, because four groups need 3",
+    "Its sum of squares for bay, because it is so small"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before you read p, ask if the degrees of freedom fit the design.",
+    "options": [
+     "A large p-value can be perfectly right.",
+     "That follows from the real clue, but 46 alone looks harmless.",
+     "Right: groups minus 1. Check this in each ANOVA table.",
+     "It could be small if the bays were alike."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-14",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the right run show about the shells?",
+   "stimulus": "software-output-s3",
+   "options": [
+    "Thickness rises steadily from bay 1 to bay 4",
+    "At least one bay has a different mean thickness",
+    "The four bays differ from each other, each one from the rest",
+    "The bays do not differ, since the first run had p = 0.63"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The straight line missed the pattern because the middle bays are high and the outer ones low.",
+    "options": [
+     "The means go up and then down again.",
+     "Right: F = 5.72 with 3 and 44 df, p = 0.002. A post hoc test would show which.",
+     "The F-test does not say that. Bays 1 and 4 look alike.",
+     "That run answered a question that makes no sense here."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-15",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "single",
+   "practice": "5",
+   "level": "recall",
+   "diff": 1,
+   "q": "A program prints a p-value as \".000\". What should you write in a report?",
+   "options": [
+    "p = 0",
+    "p = 0.000",
+    "p > 0.001",
+    "p &lt; 0.001"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No test gives a p-value of exactly 0 from data like these.",
+    "options": [
+     "The value was rounded. It is small, not zero.",
+     "This says the same as zero.",
+     "The sign points the wrong way.",
+     "Right: the first three decimals are 0, so it lies below 0.001."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-16",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A logistic regression of ear infection (1 = yes) on swimming (1 = swims, 0 = does not) prints a coefficient of 0.47 for swimming. There is no column for the odds ratio. Work it out.",
+   "why": {
+    "correct": "The coefficient is a log odds ratio: $e^{0.47} = 1.60$. Swimmers have 1.6 times the odds of an ear infection."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0.47
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.47,
+      "why": "That is the log of the odds ratio. Raise e to this power."
+     },
+     {
+      "from": {
+       "fn": "expit",
+       "args": [
+        0.47
+       ]
+      },
+      "why": "That turns log odds into a probability. Here you have a difference in log odds, so use e."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-17",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which signs in the output show that something went wrong before the test? Select all that apply.",
+   "options": [
+    "The smallest body temperature in the summary is −99 °C",
+    "The p-value for the main comparison is 0.44",
+    "The program used 61 of 90 patients, and nobody knows why",
+    "The df of a Welch test is 41.7"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look at the counts, the smallest and the largest values first. The test comes last.",
+    "options": [
+     "Right: −99 is a common code for \"missing\". The program took it as a real value.",
+     "Not a sign: many true answers look like this.",
+     "Right: find out who was dropped before you go on.",
+     "Not a sign: Welch gives decimals."
+    ]
+   }
+  },
+  {
+   "id": "bst-software-output-18",
+   "unit": "evidence-practice",
+   "topic": "software-output",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A program prints this line for a one-sample t-test on the change in weight of 30 patients (kg): <i>t</i> = −2.60, df = 29, Sig. (2-tailed) = 0.015, test value 0, mean −1.3. Complete the report.",
+   "why": {
+    "correct": "Find the mean, the test value and the p-value, in this order. With no control group, the test does not say why they lost weight."
+   },
+   "specific": {
+    "frame": "On average the patients ___. The null value was ___. At α = 0.05 we ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "lost 1.3 kg",
+       "gained 1.3 kg",
+       "lost 2.6 kg"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The change is negative, so weight went down.",
+       "2": "−2.60 is t, with no unit. The mean is −1.3 kg."
+      }
+     },
+     "b": {
+      "label": "Null value",
+      "options": [
+       "a mean change of 0 kg",
+       "a mean change of 0.05 kg"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.05 is α, the cutoff for the p-value."
+      }
+     },
+     "c": {
+      "label": "Decision",
+      "options": [
+       "reject the null hypothesis",
+       "fail to reject the null hypothesis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.015 is below 0.05."
+      }
+     }
+    },
+    "model": "On average the patients lost 1.3 kg. The null value was a mean change of 0 kg. At α = 0.05 we reject the null hypothesis."
+   }
+  }
+ ]
+}

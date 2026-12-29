@@ -1,0 +1,69 @@
+<p>A biologist wants to know if frogs jump farther when it is warm. The jump length (cm), the temperature (°C) and the body mass (g) of 48 frogs go into a regression, and out comes a wall of numbers. Every program prints a different wall. The bricks are the same.</p>
+
+<h2>Five numbers to find</h2>
+<table class="compare">
+<caption>Regression output, "48 rows read, 46 used" (invented data)</caption>
+<thead><tr><th>Term</th><th>Estimate</th><th>Std. Error</th><th>t value</th><th>Pr(>|t|)</th></tr></thead>
+<tbody>
+<tr><th>(Intercept)</th><td>22.0</td><td>9.10</td><td>2.42</td><td>0.020</td></tr>
+<tr><th>temperature</th><td>2.40</td><td>0.75</td><td>3.20</td><td>0.003</td></tr>
+<tr><th>mass</th><td>0.55</td><td>0.42</td><td>1.31</td><td>0.197</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: read the row for temperature.</b></p>
+<p><b>1. How many units?</b> 46 of 48 frogs were used. Two had a missing value. The df is $46 - 3 = 43$, since the model has three coefficients.</p>
+<p><b>2. Estimate.</b> 2.40 cm more for each °C, among frogs of the same mass.</p>
+<p><b>3. Standard error.</b> 0.75. Check: $\frac{2.40}{0.75} = 3.20$, the printed <i>t</i>.</p>
+<p><b>4. Interval.</b> With a multiplier of 2.02 for 43 df: $2.40 \pm 2.02 \times 0.75$, or 0.9 to 3.9 cm.</p>
+<p><b>5. p-value.</b> 0.003, two-sided, for the null hypothesis that the slope is 0.</p>
+<p><b>6. Sentence.</b> "At the same body mass, frogs jumped 2.4 cm farther for each extra °C (95% CI 0.9 to 3.9, p = 0.003)."</p>
+</div>
+<figure id="fig-row" data-fig="software-one-row-picture"><figcaption>The row for temperature, as numbers and as a picture.</figcaption></figure>
+
+<h2>Different names, same thing</h2>
+<table class="compare">
+<thead><tr><th>What it is</th><th>What programs call it</th></tr></thead>
+<tbody>
+<tr><th>p-value</th><td>Sig., Sig. (2-tailed), Pr(>|t|), P>|t|, Prob > F, p</td></tr>
+<tr><th>Slope or other coefficient</th><td>Estimate, Coef., B</td></tr>
+<tr><th>Odds ratio</th><td>Exp(B), Odds Ratio</td></tr>
+<tr><th>Intercept</th><td>Constant, _cons, (Intercept)</td></tr>
+<tr><th>Variation within groups</th><td>Residual, Error, Within</td></tr>
+<tr><th>Variation between groups</th><td>Model, Between, Treatment, or the name of the factor</td></tr>
+</tbody>
+</table>
+<p>Tiny numbers come in <b>E-notation</b>. The part after the e says how many places the decimal point moves: 3.2e-05 is 0.000032, and 1.8e+03 is 1,800. A p-value printed as .000 was rounded. Write p &lt; 0.001. Stars beside a p-value just mark cutoffs such as 0.05 and 0.01, and they add nothing to the number.</p>
+
+<h2>Two rows for one t-test</h2>
+<p>Some programs print the pooled and the Welch test together.</p>
+<div class="worked">
+<p><b>Worked problem: which row?</b> 40 small burns are covered with honey (20) or with gauze (20), by lot. Days to heal: honey 11.2 (SD 3.1), gauze 13.9 (SD 4.8). The output, honey minus gauze (invented data):</p>
+<p>"Equal variances assumed": t = −2.11, df = 38, Sig. (2-tailed) = 0.041.<br>"Equal variances not assumed": t = −2.11, df = 32.5, Sig. (2-tailed) = 0.042.</p>
+<p><b>1. Name the rows.</b> The first is the pooled test, with $20 + 20 - 2 = 38$ df. The second is Welch.</p>
+<p><b>2. Pick one by a rule that you set before.</b> We use Welch. If your class uses the pooled test when the spreads look alike, that is fine too. Here the two agree.</p>
+<p><b>3. Read the sign.</b> Honey minus gauze is negative, so burns under honey healed sooner: $11.2 - 13.9 = -2.7$ days.</p>
+<p><b>4. Conclude.</b> At α = 0.05 we reject equal means. "Burns healed 2.7 days sooner under honey (Welch t = −2.11, df = 32.5, p = 0.042)." The p-value is close to 0.05, so the evidence is modest.</p>
+</div>
+<p>The p-value is two-sided unless you ask for something else. For a one-sided test that was planned in advance, halve it if the difference goes in the predicted direction. If it goes the other way, the one-sided p-value is $1 - \frac{p}{2}$.</p>
+
+<h2>Did the program understand your data?</h2>
+<p>Most errors happen before the test. Four checks catch nearly all of them.</p>
+<ul>
+<li><b>Rows used.</b> Programs usually keep the rows with no missing value and drop the rest. This is a <b>complete-case analysis</b>. If many are gone, or the missing ones are special, the result may be biased.</li>
+<li><b>Smallest and largest value.</b> A pulse of 720 is a typing error. An age of 999 is a code for "unknown".</li>
+<li><b>Categories.</b> Regions typed as 1, 2, 3 and 4 are <b>numeric codes</b>. The size has no meaning. Tell the program that they are categories. The clue is the df: four groups need 3, and a df of 1 means that a straight line was fitted.</li>
+<li><b>Coding and order.</b> Which group is 1, and which one was subtracted? The sign depends on it.</li>
+</ul>
+
+<h2>What the output does not tell you</h2>
+<p>It does not say if the sample was random, if the values are independent, or if the effect is large enough to matter. It does not know that you ran eleven other models first. These questions stay with you.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the row of the intercept.</b> Its p-value tests if the intercept is 0. That is rarely the question.</li>
+<li><b>Mixing up <i>t</i> and the estimate.</b> The estimate has a unit. <i>t</i> has none.</li>
+<li><b>Overlooking the "e".</b> 6.1e-04 is far below 0.05.</li>
+<li><b>Copying eight decimals.</b> Two or three figures are enough.</li>
+<li><b>Pasting the table into a report.</b> Write the sentence.</li>
+</ul>

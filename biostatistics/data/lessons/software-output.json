@@ -1,0 +1,72 @@
+{
+ "topic": "software-output",
+ "hook": "The program needed a hundredth of a second and printed sixty numbers. You need five of them. The hard part is knowing which five, and noticing when the program has answered a question that you did not ask.",
+ "prereq": [
+  {
+   "q": "A coefficient is 6 and its standard error is 2. What is t?",
+   "options": [
+    "3",
+    "12",
+    "4"
+   ],
+   "correct": 0,
+   "why": "t is the estimate divided by its standard error.",
+   "review": "regression-slope-inference"
+  },
+  {
+   "q": "What is the p-value of a two-sided test?",
+   "options": [
+    "The chance of a statistic at least this far out on either side, if the null hypothesis is true",
+    "The chance that the null hypothesis is true",
+    "The size of the effect"
+   ],
+   "correct": 0,
+   "why": "Both tails count.",
+   "review": "p-value-meaning"
+  }
+ ],
+ "figure": {
+  "figure": "software-one-row-picture",
+  "caption": "Jump length of frogs. The picture and the row say the same."
+ },
+ "chain": [
+  {
+   "cause": "You check how many rows were used",
+   "effect": "you know whom the result is about"
+  },
+  {
+   "cause": "You check that the degrees of freedom fit the design",
+   "effect": "you know that the program understood your data"
+  },
+  {
+   "cause": "You read the estimate, its unit and its sign",
+   "effect": "you know how large the effect is, and in which direction"
+  },
+  {
+   "cause": "You read the standard error or the interval, then p",
+   "effect": "you know how sure you can be"
+  }
+ ],
+ "ideas": [
+  "Estimate ÷ standard error = <i>t</i> or <i>z</i>. You can check any row with this.",
+  "\"Sig.\", \"Pr(>|t|)\" and \"Prob > F\" are all p-values. \".000\" means p &lt; 0.001.",
+  "3.2e-05 is 0.000032. The number after the e tells you how far the point moves.",
+  "Categories typed as numbers must be declared as categories. If not, the df is wrong.",
+  "Rows with a missing value are often dropped without a warning."
+ ],
+ "misconception": {
+  "wrong": "If the program printed it without an error message, the analysis is right.",
+  "right": "A program runs what you typed. It cannot know that \"4\" is the name of a bay, that −99 means missing, or that two values came from one person."
+ },
+ "check": [
+  "bst-software-output-1",
+  "bst-software-output-2",
+  "bst-software-output-3",
+  "bst-software-output-7",
+  "bst-software-output-11",
+  "bst-software-output-13",
+  "bst-software-output-15",
+  "bst-software-output-18"
+ ],
+ "summary": "Read output in the same order each time: rows used, degrees of freedom, estimate with unit and sign, standard error or interval, then the test statistic and p. Names differ between programs, but the pieces are the same. Then write one sentence in the words of the study."
+}
