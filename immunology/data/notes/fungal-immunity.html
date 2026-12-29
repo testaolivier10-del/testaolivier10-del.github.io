@@ -1,0 +1,52 @@
+<p>A gardener turns compost and breathes in a few hundred <i>Aspergillus</i> spores. Nothing happens. A patient three weeks into chemotherapy, with almost no neutrophils left, breathes in the same spores and grows a mold through the wall of a lung vessel. One study published in The Lancet Infectious Diseases in 2024 put deaths with fungal disease at about 3.8 million a year worldwide. Almost all of the severe cases are in people who are missing a piece of the defense.</p>
+
+<h2>Reading a wall</h2>
+<p>The <b>fungal cell wall</b> is the main thing our receptors see. It is built of beta-glucans, mannans and chitin, and we build nothing out of those sugars, which makes them good patterns. From Chapter 2, the C-type lectin receptors do most of this reading: Dectin-1 for beta-glucan, Dectin-2 and Mincle for mannans. Several TLRs add to it.</p>
+<p>Inside the cell these receptors share one adaptor, <b>CARD9</b>, which carries their signal to NF-κB. The TLR route uses MyD88 instead, so a cell without CARD9 answers lipopolysaccharide normally and answers beta-glucan hardly at all. People born without working CARD9 are rare and important: they have severe fungal infections, sometimes of the brain, while handling bacteria and viruses normally.</p>
+<div class="worked">
+<p><b>Worked problem: which route is broken?</b> Monocytes release 20 pg/mL of TNF with nothing added, 1,850 with beta-glucan, 190 with beta-glucan while Dectin-1 is blocked, 240 with beta-glucan in cells lacking CARD9, 1,640 with lipopolysaccharide and 1,590 with lipopolysaccharide in cells lacking CARD9. What is the route?</p>
+<p><b>1. Does beta-glucan work through Dectin-1?</b> Blocking it leaves $\frac{190}{1850} = 10\%$ of the answer, so yes.</p>
+<p><b>2. Does it need CARD9?</b> Without it, $\frac{240}{1850} = 13\%$, so yes.</p>
+<p><b>3. Does lipopolysaccharide need CARD9?</b> $\frac{1590}{1640} = 97\%$ of the answer is left, so no.</p>
+<p><b>4. Conclusion:</b> beta-glucan runs Dectin-1 to CARD9 to NF-κB; lipopolysaccharide runs TLR4 to MyD88 to the same place.</p>
+</div>
+
+<h2>Three places, three defenses</h2>
+<p>Which fungal disease a person gets says which part of their defense is missing. The pattern is one of the clearest in all of immunology.</p>
+<figure id="fig-places" data-fig="fungal-immunity-three-places"><figcaption>The fungus is often the same. The place where it wins is not.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>What is missing</th><th>What goes wrong</th></tr></thead>
+<tbody>
+<tr><th>The IL-17 route</th><td>repeated thrush of mouth, nails and skin; little invasive disease</td></tr>
+<tr><th>Neutrophils, for weeks</th><td>invasive mold disease of lung, sinus and blood</td></tr>
+<tr><th>The killing machinery of phagocytes</th><td>invasive disease too, since swallowing without killing is not enough</td></tr>
+<tr><th>CD4 T cells</th><td>thrush, and yeast infections of lung and brain</td></tr>
+</tbody>
+</table>
+<p>IL-17 guards the lining: it tells epithelial cells to call neutrophils and to make antimicrobial peptides. Neutrophils guard the tissue underneath, where the fungus grows as threads. A thread, or hypha, is far too long to swallow, so neutrophils line up along it and attack it from outside with reactive oxygen species and the contents of their granules. CD4 T cells supply interferon gamma, and a macrophage that has swallowed a yeast needs that signal before it can kill what it holds.</p>
+
+<h2>Fungi that change shape</h2>
+<p>A <b>dimorphic fungus</b> grows as a branching mold in soil at about 25 °C and as single round yeast cells in the body at 37 °C. <i>Histoplasma</i>, <i>Blastomyces</i> and <i>Coccidioides</i> live this way. Spores are breathed in, the warmth of the lung switches the form, and the yeast is then small enough to be swallowed by a macrophage, where it may survive until T cells arrive. Most people clear it and are left with a few small scars and a memory response; a few, mostly those with weak T cell defense, get spreading disease.</p>
+<figure id="fig-dimorphic" data-fig="fungal-immunity-dimorphic"><figcaption>Form follows temperature, and the defense follows form.</figcaption></figure>
+
+<h2>Coats and other defenses of the fungus</h2>
+<p><i>Cryptococcus</i> carries a thick sugar <b>cryptococcal capsule</b>. It blocks opsonins in the same way as a bacterial capsule, so a macrophage swallows almost nothing until antibody and complement are added. The yeast also sheds capsule material, which soaks up what antibody there is. Its usual victims are people with very few CD4 T cells, and the usual site is the covering of the brain.</p>
+<p>Other fungi melt into the background in different ways. <i>Candida albicans</i> covers its beta-glucan with a layer of mannans while it grows as a yeast and exposes it when it forms threads. <i>Aspergillus</i> spores carry a protein coat that hides their sugars until the spore swells.</p>
+<div class="worked">
+<p><b>Worked problem: how much is the capsule worth?</b> In one hour, macrophages swallow 7% of normal <i>Cryptococcus</i> cells and 49% of a mutant with little capsule. With antibody and complement added the values are 58% and 77%. Work out the two effects and say what they mean for treatment.</p>
+<p><b>1. Effect of the capsule, no opsonins:</b> $\frac{49}{7} = 7$ times more swallowing without it.</p>
+<p><b>2. Effect of opsonins on the normal strain:</b> $\frac{58}{7} \approx 8.3$ times more.</p>
+<p><b>3. What is left:</b> even with opsonins, the capsule still costs something, 58% against 77%.</p>
+<p><b>4. Meaning:</b> opsonins mostly undo the capsule, but swallowing is not killing. A macrophage that has not been armed by a T cell can carry a live yeast around, which is one way this fungus reaches the brain.</p>
+</div>
+
+<h2>When the answer itself is the problem</h2>
+<p>Not every reaction to a fungus protects. Breathing in mold spores day after day can lead to an allergic reaction in the airway, with IgE and eosinophils, which damages the lung without clearing the fungus. People with asthma and with cystic fibrosis are most affected. Chapter 16 comes back to that kind of response.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting antibody to carry this defense.</b> People without B cells do not stand out for fungal disease; people without neutrophils do.</li>
+<li><b>Mixing the two kinds of risk.</b> Surface disease points at the IL-17 route; invasive disease points at neutrophils.</li>
+<li><b>Treating swallowing as killing.</b> A macrophage needs interferon gamma to finish the job.</li>
+<li><b>Calling an opportunistic fungus rare.</b> These fungi are everywhere. The opportunity is what is rare.</li>
+</ul>

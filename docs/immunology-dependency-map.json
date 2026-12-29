@@ -7181,6 +7181,67 @@
    ]
   },
   {
+   "id": "sickness-behavior",
+   "term": "sickness behavior",
+   "aliases": [
+    "sickness response"
+   ],
+   "taughtIn": "neuroimmunology",
+   "dependsOn": [
+    "cytokine",
+    "acute-phase-response"
+   ]
+  },
+  {
+   "id": "inflammatory-reflex",
+   "term": "inflammatory reflex",
+   "aliases": [
+    "cholinergic anti-inflammatory pathway",
+    "vagus-spleen circuit"
+   ],
+   "taughtIn": "neuroimmunology",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "sympathetic-innervation-of-lymphoid-organs",
+   "term": "sympathetic innervation of lymphoid organs",
+   "aliases": [
+    "sympathetic nerves in lymphoid organs",
+    "noradrenergic nerve fibers"
+   ],
+   "taughtIn": "neuroimmunology",
+   "dependsOn": [
+    "lymphoid-organ"
+   ]
+  },
+  {
+   "id": "glucocorticoid-effect-on-immunity",
+   "term": "glucocorticoid effect on immunity",
+   "aliases": [
+    "cortisol and immunity",
+    "stress hormone effect"
+   ],
+   "taughtIn": "neuroimmunology",
+   "dependsOn": [
+    "cytokine",
+    "inflammation"
+   ]
+  },
+  {
+   "id": "circadian-variation-in-immunity",
+   "term": "circadian variation in immunity",
+   "aliases": [
+    "daily rhythm of immunity",
+    "time of day effect"
+   ],
+   "taughtIn": "neuroimmunology",
+   "dependsOn": [
+    "lymphocyte-recirculation"
+   ]
+  },
+  {
    "id": "gut-associated-lymphoid-tissue",
    "term": "gut-associated lymphoid tissue",
    "aliases": [
@@ -8113,6 +8174,55 @@
    ]
   },
   {
+   "id": "immune-complex-deposition",
+   "term": "immune complex deposition",
+   "aliases": [],
+   "taughtIn": "type-iii-hypersensitivity",
+   "dependsOn": [
+    "immune-complex",
+    "complement-system"
+   ]
+  },
+  {
+   "id": "serum-sickness",
+   "term": "serum sickness",
+   "aliases": [],
+   "taughtIn": "type-iii-hypersensitivity",
+   "dependsOn": [
+    "immune-complex-deposition",
+    "antiserum"
+   ]
+  },
+  {
+   "id": "arthus-reaction",
+   "term": "Arthus reaction",
+   "aliases": [],
+   "taughtIn": "type-iii-hypersensitivity",
+   "dependsOn": [
+    "immune-complex-deposition",
+    "igg"
+   ]
+  },
+  {
+   "id": "glomerulonephritis",
+   "term": "glomerulonephritis",
+   "aliases": [],
+   "taughtIn": "type-iii-hypersensitivity",
+   "dependsOn": [
+    "immune-complex-deposition"
+   ]
+  },
+  {
+   "id": "complement-consumption",
+   "term": "complement consumption",
+   "aliases": [],
+   "taughtIn": "type-iii-hypersensitivity",
+   "dependsOn": [
+    "complement-system",
+    "immune-complex-deposition"
+   ]
+  },
+  {
    "id": "primary-immunodeficiency",
    "term": "primary immunodeficiency",
    "aliases": [
@@ -8787,6 +8897,81 @@
    "taughtIn": "checkpoint-inhibitors",
    "dependsOn": [
     "immune-checkpoint"
+   ]
+  },
+  {
+   "id": "adoptive-cell-therapy",
+   "term": "adoptive cell therapy",
+   "aliases": [
+    "adoptive cell transfer",
+    "adoptive transfer"
+   ],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "tumor-infiltrating-lymphocyte"
+   ]
+  },
+  {
+   "id": "chimeric-antigen-receptor",
+   "term": "chimeric antigen receptor",
+   "aliases": [
+    "chimeric antigen receptors",
+    "CAR",
+    "CARs",
+    "CAR T cell",
+    "CAR T cells"
+   ],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "adoptive-cell-therapy",
+    "zeta-chain",
+    "costimulation"
+   ]
+  },
+  {
+   "id": "leukapheresis",
+   "term": "leukapheresis",
+   "aliases": [],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "adoptive-cell-therapy"
+   ]
+  },
+  {
+   "id": "lymphodepletion",
+   "term": "lymphodepletion",
+   "aliases": [
+    "lymphodepleting chemotherapy"
+   ],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "adoptive-cell-therapy"
+   ]
+  },
+  {
+   "id": "tcr-engineered-t-cell",
+   "term": "TCR-engineered T cell",
+   "aliases": [
+    "TCR-engineered T cells",
+    "TCR-T",
+    "engineered T cell receptor"
+   ],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "adoptive-cell-therapy",
+    "peptide-mhc-complex"
+   ]
+  },
+  {
+   "id": "antigen-escape-relapse",
+   "term": "antigen escape relapse",
+   "aliases": [
+    "antigen escape",
+    "antigen-negative relapse"
+   ],
+   "taughtIn": "car-t-cells",
+   "dependsOn": [
+    "chimeric-antigen-receptor"
    ]
   }
  ],

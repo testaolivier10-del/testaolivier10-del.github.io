@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "fungal-immunity-s1": {
+   "kind": "quantitative",
+   "title": "One wall, two receptors",
+   "text": "Human monocytes are given pieces of a fungal wall. The lab blocks one receptor or one inside protein at a time and measures the TNF released, in picograms per milliliter.",
+   "invented": true,
+   "table": {
+    "caption": "Release of TNF after two kinds of pattern (invented data for practice)",
+    "cols": [
+     "Added to the cells",
+     "TNF released (pg/mL)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "20"
+     ],
+     [
+      "beta-glucan from the wall",
+      "1,850"
+     ],
+     [
+      "beta-glucan, with Dectin-1 blocked",
+      "190"
+     ],
+     [
+      "beta-glucan, in cells without CARD9",
+      "240"
+     ],
+     [
+      "lipopolysaccharide",
+      "1,640"
+     ],
+     [
+      "lipopolysaccharide, in cells without CARD9",
+      "1,590"
+     ]
+    ]
+   }
+  },
+  "fungal-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Who falls ill with which fungus?",
+   "text": "Five groups of patients are followed in an invented study for one year. Each group is short of one part of the defense.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of fungal disease in five groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Fungal disease of mouth or skin (%)",
+     "Invasive fungal disease of lung or blood (%)"
+    ],
+    "rows": [
+     [
+      "no missing part",
+      "1",
+      "0.1"
+     ],
+     [
+      "very few neutrophils for weeks",
+      "4",
+      "14"
+     ],
+     [
+      "CD4 T cells under 50 per microliter",
+      "46",
+      "9"
+     ],
+     [
+      "fault in the IL-17 route",
+      "72",
+      "0.4"
+     ],
+     [
+      "taking high-dose steroids for months",
+      "18",
+      "7"
+     ]
+    ]
+   }
+  },
+  "fungal-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Mold outside, yeast inside",
+   "text": "Three fungi are grown on plates at two temperatures, and their shapes are recorded. One is a fungus from soil that causes lung infections, one lives on people, and one is a mold from compost.",
+   "invented": true,
+   "table": {
+    "caption": "Shape at two temperatures and in tissue (invented data for practice)",
+    "cols": [
+     "Fungus",
+     "At 25 °C",
+     "At 37 °C",
+     "Form found in infected lung tissue"
+    ],
+    "rows": [
+     [
+      "A",
+      "branching mold",
+      "round yeast",
+      "round yeast"
+     ],
+     [
+      "B",
+      "yeast and short threads",
+      "yeast and threads",
+      "threads among the cells"
+     ],
+     [
+      "C",
+      "branching mold",
+      "branching mold",
+      "branching threads"
+     ]
+    ]
+   }
+  },
+  "fungal-immunity-s4": {
+   "kind": "quantitative",
+   "title": "A capsule in the brain",
+   "text": "<i>Cryptococcus</i> is a yeast with a thick sugar capsule. Mouse macrophages are mixed with a normal strain and with a mutant that makes little capsule.",
+   "invented": true,
+   "table": {
+    "caption": "Swallowing of two strains, with and without opsonins (invented data for practice)",
+    "cols": [
+     "Yeast",
+     "Yeast cells swallowed in one hour (%)",
+     "Swallowed after adding serum with antibody and complement (%)"
+    ],
+    "rows": [
+     [
+      "normal capsule",
+      "7",
+      "58"
+     ],
+     [
+      "little capsule",
+      "49",
+      "77"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-fungal-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows add to the picture?",
+   "stimulus": "fungal-immunity-s1",
+   "options": [
+    "Monocytes lacking CARD9 have lost the ability to release TNF",
+    "Lipopolysaccharide is read by Dectin-1 as well as by TLR4",
+    "CARD9 carries the lectin signal but not the TLR4 signal",
+    "CARD9 is on the route of both patterns tested here"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two routes come together at NF-κB, and each has its own adaptor on the way.",
+    "options": [
+     "They release 1,590 pg/mL of it after lipopolysaccharide.",
+     "The Dectin-1 block was tested with beta-glucan, and TLR4 reads lipopolysaccharide.",
+     "Right: losing it blocks the beta-glucan answer and leaves TLR4 working.",
+     "The answer to lipopolysaccharide hardly changes when CARD9 is gone."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does blocking Dectin-1 lower the answer to beta-glucan?",
+   "stimulus": "fungal-immunity-s1",
+   "why": {
+    "correct": "$\\frac{1{,}850}{190} \\approx 9.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1850,
+      190
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1660,
+      "why": "That is the fall in picograms, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person is born without working CARD9. Which infections would you expect?",
+   "stimulus": "fungal-immunity-s1",
+   "options": [
+    "Severe infections with bacteria, fungi and viruses alike",
+    "A healthy life, because a second route does the same job",
+    "Severe fungal infections, ordinary answers to bacteria",
+    "Trouble with viruses and nothing else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such people are rare and are a strong argument that this route matters in us, not only in mice.",
+    "options": [
+     "The TLR route and the whole adaptive system are untouched by this fault.",
+     "The beta-glucan answer falls to near background when CARD9 is missing.",
+     "Right: the lectin route is blocked and the TLR route is intact.",
+     "Viral sensing runs through other receptors and other adaptors."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a wall sugar a good thing for a receptor to read?",
+   "stimulus": "fungal-immunity-s1",
+   "options": [
+    "These sugars are the one visible part of a fungus",
+    "Our cells do not build walls from these sugars",
+    "A sugar is easier to bind than a protein",
+    "Fungi swap their wall sugars from hour to hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pattern is useful when it is shared by a whole group of microbes and absent from us.",
+    "options": [
+     "Mannans, chitin and fungal DNA are recognized as well.",
+     "Right: beta-glucan marks something that is not us.",
+     "Binding strength is not the point; being foreign and shared is.",
+     "The wall holds the cell in shape and is not rebuilt so freely."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which part of the defense keeps fungi off the mouth and skin?",
+   "stimulus": "fungal-immunity-s2",
+   "options": [
+    "Neutrophil numbers",
+    "The number of B cells in blood",
+    "The complement system",
+    "The IL-17 route"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IL-17 calls neutrophils to the lining and raises antimicrobial peptides there, from Chapter 10.",
+    "options": [
+     "The group with few neutrophils has only 4% surface disease and 14% invasive disease.",
+     "No B cell group is in the table, and antibody plays a small part here.",
+     "No complement group is in the table.",
+     "Right: a fault in it gives the highest rate of surface disease, 72%."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is invasive disease so much more common in the group with few neutrophils?",
+   "stimulus": "fungal-immunity-s2",
+   "options": [
+    "Neutrophils carry the IL-17 receptor and make IL-17",
+    "Without neutrophils the lining of the mouth breaks down",
+    "Fungi grow faster in blood when neutrophils are missing",
+    "Neutrophils are what stop fungi that reach tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A hypha is a long branching thread. Neutrophils gather along it and attack it from outside.",
+    "options": [
+     "Other cells make IL-17, and neutrophils answer the call.",
+     "Surface disease in that group is only 4%.",
+     "They grow at the same rate; what changes is what meets them.",
+     "Right: they attack hyphae that are far too large to swallow."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is the rate of surface disease in the group with a fault in the IL-17 route than in the group with no missing part?",
+   "stimulus": "fungal-immunity-s2",
+   "why": {
+    "correct": "$\\frac{72}{1} = 72$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      72,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 71,
+      "why": "That is the difference in percentage points, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has had steroids for months and now has a cough and a shadow on the chest picture. Which steps fit? Select all that apply.",
+   "stimulus": "fungal-immunity-s2",
+   "options": [
+    "Wait three months and repeat the picture",
+    "Give an antibody against the fungal wall",
+    "Count the neutrophils and check other defenses",
+    "Look for an invasive mold infection"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Match the gap to the likely microbe, and look where that microbe grows.",
+    "options": [
+     "A growing mold infection in the lung does not wait.",
+     "No such treatment is standard, and antibody plays a small part here.",
+     "Steroids act on several arms, and the count guides the risk.",
+     "That group has 7% invasive disease in the table."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fungus is dimorphic in the usual sense of the word?",
+   "stimulus": "fungal-immunity-s3",
+   "options": [
+    "No fungus in the table",
+    "Fungus C",
+    "Fungus B",
+    "Fungus A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The switch is set off by the temperature of a body, which is one reason these fungi can live in us.",
+    "options": [
+     "Fungus A changes form with temperature, which is what the word describes.",
+     "It keeps the same mold form at both temperatures.",
+     "It grows in both forms at both temperatures, so heat is not the switch.",
+     "Right: mold in the soil, yeast at body temperature."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the shape in tissue matter for the defense?",
+   "stimulus": "fungal-immunity-s3",
+   "options": [
+    "Threads are invisible to the pattern receptors of phagocytes",
+    "A yeast cell has no wall, so it is recognized differently",
+    "A thread travels in the blood more readily than a yeast",
+    "A phagocyte swallows a yeast but not a long thread"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size decides which weapon fits. The same rule shows up again with parasites.",
+    "options": [
+     "Those receptors read the wall sugars of both forms of the fungus.",
+     "Every fungal cell has a wall, and that is where the patterns are.",
+     "Yeast forms are the ones that travel in the blood with ease.",
+     "Right: threads are met by neutrophils gathering along them."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lung sample gives 180 colonies from 0.5 mL of a 1 in 1,000 dilution. How many colony-forming units are in a milliliter of the original sample?",
+   "stimulus": "fungal-immunity-s3",
+   "why": {
+    "correct": "$\\frac{180}{0.001 \\times 0.5} = 360{,}000$ CFU/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cfu",
+     "args": [
+      180,
+      0.001,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 1000,
+    "unit": "CFU/mL",
+    "mistakes": [
+     {
+      "value": 180000,
+      "why": "You divided by the dilution but not by the 0.5 mL plated."
+     },
+     {
+      "value": 360,
+      "why": "You used the dilution the wrong way round. Dividing by 0.001 multiplies by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fungus C is breathed in by nearly everyone, every day, and causes almost no disease. Why?",
+   "stimulus": "fungal-immunity-s3",
+   "options": [
+    "Most people carry antibody in the airway that kills it",
+    "Its spores are far too large to reach the small airways",
+    "It grows poorly at the temperature of a human body",
+    "Healthy lungs clear its spores with phagocytes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An opportunistic fungus is normal in the environment. What changes is the person.",
+    "options": [
+     "Antibody is not what keeps this mold in check.",
+     "They are a few micrometers wide and reach them with every breath.",
+     "The table shows it growing as a mold at 37 °C.",
+     "Right: it becomes a problem when those cells are missing or weak."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of the two strains in the first column show?",
+   "stimulus": "fungal-immunity-s4",
+   "options": [
+    "The capsule keeps phagocytes from gripping the yeast",
+    "The capsule makes the yeast grow faster",
+    "Macrophages recognize the capsule and swallow it eagerly",
+    "The capsule kills macrophages on contact"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the same trick that encapsulated bacteria use, in a different kingdom.",
+    "options": [
+     "Right: 7% against 49% with nothing added.",
+     "Growth is not measured in one hour of swallowing.",
+     "The strain with more capsule is swallowed far less.",
+     "Then the mutant would also be hard to swallow."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor do opsonins raise the swallowing of the normal strain?",
+   "stimulus": "fungal-immunity-s4",
+   "why": {
+    "correct": "$\\frac{58}{7} \\approx 8.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      58,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the rise in percentage points, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "This yeast causes a brain infection, mostly in people with very few CD4 T cells. What explains that?",
+   "stimulus": "fungal-immunity-s4",
+   "options": [
+    "Macrophages need interferon gamma to kill it",
+    "The capsule grows thicker when CD4 T cells are missing",
+    "CD4 T cells are the cells that make antibody to the capsule",
+    "CD4 T cells kill the yeast directly with perforin and granzymes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A swallowed microbe inside a macrophage that has not been armed can go on living, as Chapter 10 showed for bacteria.",
+    "options": [
+     "Right: swallowing is not killing, and the arming signal is missing.",
+     "The fungus builds its capsule whatever the host happens to have.",
+     "B cells make antibody, and T cells help them do it.",
+     "Killing with granules is the work of CD8 T cells and NK cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an opportunistic fungal infection?",
+   "options": [
+    "An infection that is passed from person to person",
+    "An infection caused by a fungus bred in a laboratory",
+    "Disease from a fungus that leaves most people well",
+    "A fungal infection that heals without treatment"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word describes the chance the fungus gets, not the fungus itself.",
+    "options": [
+     "Most of these fungi come from the environment or from the person.",
+     "These fungi live in soil, air and on people.",
+     "Right: the fungus is common and the missing defense is the reason.",
+     "Many of these infections are severe and need long treatment."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts of the defense matter most against fungi? Select all that apply.",
+   "options": [
+    "IgM in the blood, to lyse yeast cells",
+    "IL-17 from T cells, at linings",
+    "Platelets, to wall the fungus off from the blood",
+    "Neutrophils, against invasive disease in tissue",
+    "IgE from B cells, to block the wall sugars"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Antibody plays a small part here. The arms that matter guard the lining and the tissue.",
+    "options": [
+     "A fungal wall is thick, and the membrane attack complex does little to it.",
+     "A fault in that route gives repeated infections of mouth and skin.",
+     "Platelets stop bleeding and are not a defense against fungi.",
+     "Low neutrophil counts are the main risk for invasive mold disease.",
+     "IgE answers to fungal spores cause allergic disease rather than protection."
+    ]
+   }
+  },
+  {
+   "id": "imm-fungal-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "fungal-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Say where the risk lies for three patients.",
+   "why": {
+    "correct": "The missing part tells you where the fungus will grow."
+   },
+   "specific": {
+    "frame": "A person given chemotherapy has few neutrophils for three weeks, so the greatest risk is ___. A person with CD4 T cells under 50 per microliter is at risk of ___. A person born with a fault in the IL-17 route gets ___.",
+    "slots": {
+     "a": {
+      "label": "Few neutrophils",
+      "options": [
+       "an invasive mold infection of the lung",
+       "thrush on the tongue only"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Surface disease is driven by the IL-17 route rather than by neutrophil counts."
+      }
+     },
+     "b": {
+      "label": "Very few CD4 T cells",
+      "options": [
+       "a yeast infection of the brain or lung",
+       "a mold growing through the sinus wall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That picture belongs with low neutrophil counts and poorly controlled diabetes."
+      }
+     },
+     "c": {
+      "label": "A fault in the IL-17 route",
+      "options": [
+       "repeated thrush of mouth, nails and skin",
+       "fungus in the blood after every meal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Linings hold the fungus in place even when surface disease is common."
+      }
+     }
+    },
+    "model": "An invasive mold infection; a yeast infection of brain or lung; repeated thrush of mouth, nails and skin."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "fungal-immunity",
+ "hook": "Nearly everyone breathes in mold spores every day and nothing happens. Give someone three weeks of chemotherapy that empties the blood of neutrophils, and the same spores can grow into a thread that eats its way through lung tissue. The fungus did not change. The reader of this sentence is better protected than any antifungal drug.",
+ "prereq": [
+  {
+   "q": "Which receptors read the sugars of a fungal wall?",
+   "options": [
+    "C-type lectin receptors such as Dectin-1",
+    "Fc receptors",
+    "T cell receptors"
+   ],
+   "correct": 0,
+   "why": "They bind carbohydrate patterns of microbes.",
+   "review": "pattern-recognition-receptors"
+  },
+  {
+   "q": "What does IL-17 do at a lining?",
+   "options": [
+    "Calls in neutrophils and raises antimicrobial peptides",
+    "Switches antibody to IgE",
+    "Blocks the entry of virus"
+   ],
+   "correct": 0,
+   "why": "Type 17 immunity guards surfaces.",
+   "review": "th2-th17-cells"
+  }
+ ],
+ "figure": {
+  "figure": "fungal-immunity-three-places",
+  "caption": "Three gaps in the defense, three different diseases."
+ },
+ "chain": [
+  {
+   "cause": "Beta-glucan and mannans of a fungal wall are bound by C-type lectin receptors",
+   "effect": "the signal runs through CARD9 to NF-κB and cytokines are made"
+  },
+  {
+   "cause": "IL-17 from T cells acts on the lining",
+   "effect": "neutrophils and antimicrobial peptides keep fungi on the surface"
+  },
+  {
+   "cause": "A fungus reaches tissue and grows as threads",
+   "effect": "neutrophils gather along them and attack from outside"
+  },
+  {
+   "cause": "A yeast is swallowed by a macrophage",
+   "effect": "it is killed once interferon gamma from a T cell arms that macrophage"
+  }
+ ],
+ "ideas": [
+  "Fungal walls are read by C-type lectin receptors, with CARD9 as the adaptor inside.",
+  "IL-17 guards linings; neutrophils guard tissue; interferon gamma arms macrophages.",
+  "Most serious fungal infections are opportunistic: the fungus is common, the gap is not.",
+  "Dimorphic fungi grow as mold at 25 °C and as yeast at 37 °C.",
+  "Capsules and other coats block phagocytes, as they do in bacteria."
+ ],
+ "misconception": {
+  "wrong": "Antibody is the main defense against fungi.",
+  "right": "It plays a small part. The gaps that lead to fungal disease are in neutrophils, in T cell cytokines and in the lectin route, not in B cells."
+ },
+ "check": [
+  "imm-fungal-immunity-1",
+  "imm-fungal-immunity-3",
+  "imm-fungal-immunity-5",
+  "imm-fungal-immunity-6",
+  "imm-fungal-immunity-9",
+  "imm-fungal-immunity-11",
+  "imm-fungal-immunity-14",
+  "imm-fungal-immunity-16"
+ ],
+ "summary": "Fungal walls carry sugars that C-type lectin receptors read, with CARD9 carrying the signal onward. Which part of the defense is missing decides which fungal disease appears: a fault in the IL-17 route gives repeated surface infections, few neutrophils give invasive disease in tissue, and few CD4 T cells leave macrophages unarmed against yeasts. Dimorphic fungi switch from mold to yeast at body temperature, and capsules keep phagocytes from gripping."
+}
