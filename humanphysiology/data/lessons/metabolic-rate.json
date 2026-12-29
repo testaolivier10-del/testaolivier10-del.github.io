@@ -1,0 +1,72 @@
+{
+ "topic": "metabolic-rate",
+ "hook": "Lying perfectly still, you give off about as much heat as an old 75 watt light bulb. You can measure that without touching the person at all. All it takes is the air they breathe.",
+ "prereq": [
+  {
+   "q": "What does the respiratory quotient compare?",
+   "options": [
+    "Carbon dioxide made with oxygen used",
+    "Oxygen used with ATP made",
+    "Air breathed in with air breathed out"
+   ],
+   "correct": 0,
+   "why": "It is 1.0 for carbohydrate and about 0.7 for fat.",
+   "review": "alveolar-gas-equation"
+  },
+  {
+   "q": "What fuel does resting muscle burn after a night without food?",
+   "options": [
+    "Mostly fatty acids",
+    "Mostly glucose",
+    "Mostly glycogen from the liver"
+   ],
+   "correct": 0,
+   "why": "Insulin is low, so glucose is spared.",
+   "review": "fed-fasted-states"
+  }
+ ],
+ "figure": {
+  "figure": "metabolic-rate-hood",
+  "caption": "What goes in, what comes out, and what does the difference tell you?"
+ },
+ "chain": [
+  {
+   "cause": "Cells burn fuel to make ATP",
+   "effect": "they use oxygen, and nearly all of the energy ends as heat"
+  },
+  {
+   "cause": "Each liter of oxygen frees about 4.8 kcal",
+   "effect": "oxygen use tells you the metabolic rate"
+  },
+  {
+   "cause": "The mix of fuels sets how much CO<sub>2</sub> comes out",
+   "effect": "the respiratory quotient tells you which fuel is burned"
+  },
+  {
+   "cause": "Food, movement, cold, fever or thyroid hormone is added",
+   "effect": "the rate climbs above basal"
+  }
+ ],
+ "ideas": [
+  "Metabolic rate = oxygen use × about <b>4.8 kcal/L</b> (20 kJ/L).",
+  "<b>Basal:</b> awake, lying still, warm, 12 hours after food.",
+  "RQ: carbohydrate 1.0, protein 0.8, fat 0.7.",
+  "Brain, liver, heart and kidneys use over half of the resting energy.",
+  "Kleiber: rate goes with mass<sup>3/4</sup>, so small animals burn more per gram."
+ ],
+ "misconception": {
+  "wrong": "Muscle uses most of the energy of a person at rest.",
+  "right": "At rest, about 4 kg of brain, liver, heart and kidney use more than 28 kg of muscle do. Muscle leads only when it works."
+ },
+ "check": [
+  "hph-metabolic-rate-1",
+  "hph-metabolic-rate-2",
+  "hph-metabolic-rate-3",
+  "hph-metabolic-rate-4",
+  "hph-metabolic-rate-7",
+  "hph-metabolic-rate-9",
+  "hph-metabolic-rate-12",
+  "hph-metabolic-rate-16"
+ ],
+ "summary": "Nearly all the energy in fuel ends up as heat, and nearly all of it is freed with oxygen. So the oxygen a person uses gives the metabolic rate, and the carbon dioxide shows which fuel is burned. The basal rate depends mostly on the size of the body and its busy organs, on thyroid hormone and on temperature. Food and above all movement add to it."
+}

@@ -11154,6 +11154,97 @@
    ]
   },
   {
+   "id": "acidosis",
+   "term": "acidosis",
+   "aliases": [
+    "acidemia"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "henderson-hasselbalch"
+   ]
+  },
+  {
+   "id": "alkalosis",
+   "term": "alkalosis",
+   "aliases": [
+    "alkalemia"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "henderson-hasselbalch"
+   ]
+  },
+  {
+   "id": "metabolic-acid-base-disorder",
+   "term": "metabolic disorder (acid-base)",
+   "aliases": [
+    "metabolic acidosis",
+    "metabolic alkalosis"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "acidosis",
+    "alkalosis",
+    "new-bicarbonate"
+   ]
+  },
+  {
+   "id": "respiratory-acid-base-disorder",
+   "term": "respiratory disorder (acid-base)",
+   "aliases": [
+    "respiratory acidosis",
+    "respiratory alkalosis"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "acidosis",
+    "alkalosis",
+    "volatile-acid"
+   ]
+  },
+  {
+   "id": "acid-base-compensation",
+   "term": "compensation (acid-base)",
+   "aliases": [],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "metabolic-acid-base-disorder",
+    "respiratory-acid-base-disorder"
+   ]
+  },
+  {
+   "id": "winters-formula",
+   "term": "Winters formula",
+   "aliases": [
+    "Winters' formula"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "acid-base-compensation"
+   ]
+  },
+  {
+   "id": "anion-gap",
+   "term": "anion gap",
+   "aliases": [],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "metabolic-acid-base-disorder"
+   ]
+  },
+  {
+   "id": "mixed-acid-base-disorder",
+   "term": "mixed disorder (acid-base)",
+   "aliases": [
+    "mixed disorder"
+   ],
+   "taughtIn": "acid-base-disorders",
+   "dependsOn": [
+    "acid-base-compensation"
+   ]
+  },
+  {
    "id": "pancreatic-islet",
    "term": "pancreatic islet",
    "aliases": [
@@ -12072,6 +12163,98 @@
    ]
   },
   {
+   "id": "seminiferous-tubule",
+   "term": "seminiferous tubule",
+   "aliases": [
+    "seminiferous tubules"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "gamete"
+   ]
+  },
+  {
+   "id": "spermatogenesis",
+   "term": "spermatogenesis",
+   "aliases": [
+    "spermatogonium",
+    "spermatogonia",
+    "spermatocyte",
+    "spermatocytes",
+    "spermatid",
+    "spermatids"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "meiosis",
+    "seminiferous-tubule"
+   ]
+  },
+  {
+   "id": "sertoli-cell",
+   "term": "Sertoli cell",
+   "aliases": [
+    "Sertoli cells"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "seminiferous-tubule"
+   ]
+  },
+  {
+   "id": "leydig-cell",
+   "term": "Leydig cell",
+   "aliases": [
+    "Leydig cells"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "gonadotropin"
+   ]
+  },
+  {
+   "id": "blood-testis-barrier",
+   "term": "blood-testis barrier",
+   "aliases": [],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "sertoli-cell",
+    "tight-junction"
+   ]
+  },
+  {
+   "id": "inhibin",
+   "term": "inhibin",
+   "aliases": [],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "sertoli-cell",
+    "gonadotropin"
+   ]
+  },
+  {
+   "id": "aromatase",
+   "term": "aromatase",
+   "aliases": [
+    "estradiol"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "leydig-cell"
+   ]
+  },
+  {
+   "id": "shbg",
+   "term": "SHBG",
+   "aliases": [
+    "sex hormone-binding globulin"
+   ],
+   "taughtIn": "testis-sperm-testosterone",
+   "dependsOn": [
+    "hormone-binding-globulin"
+   ]
+  },
+  {
    "id": "central-command",
    "term": "central command",
    "aliases": [],
@@ -12124,6 +12307,65 @@
    "taughtIn": "exercise-response",
    "dependsOn": [
     "stroke-volume"
+   ]
+  },
+  {
+   "id": "vo2-max",
+   "term": "VO2 max",
+   "aliases": [
+    "VO<sub>2</sub> max",
+    "VO2max",
+    "maximal oxygen uptake",
+    "maximal aerobic capacity"
+   ],
+   "taughtIn": "training-vo2max",
+   "dependsOn": [
+    "oxygen-extraction",
+    "fick-principle"
+   ]
+  },
+  {
+   "id": "lactate-threshold",
+   "term": "lactate threshold",
+   "aliases": [
+    "anaerobic threshold"
+   ],
+   "taughtIn": "training-vo2max",
+   "dependsOn": [
+    "lactate"
+   ]
+  },
+  {
+   "id": "exercise-economy",
+   "term": "running economy",
+   "aliases": [
+    "economy of movement"
+   ],
+   "taughtIn": "training-vo2max",
+   "dependsOn": [
+    "vo2-max"
+   ]
+  },
+  {
+   "id": "athletes-heart",
+   "term": "athlete's heart",
+   "aliases": [
+    "eccentric hypertrophy",
+    "concentric hypertrophy"
+   ],
+   "taughtIn": "training-vo2max",
+   "dependsOn": [
+    "hypertrophy",
+    "preload"
+   ]
+  },
+  {
+   "id": "detraining",
+   "term": "detraining",
+   "aliases": [],
+   "taughtIn": "training-vo2max",
+   "dependsOn": [
+    "vo2-max"
    ]
   }
  ],
