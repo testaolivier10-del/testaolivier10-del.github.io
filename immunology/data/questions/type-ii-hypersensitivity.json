@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "type-ii-hypersensitivity-s1": {
+   "kind": "quantitative",
+   "title": "A unit hung in a hurry",
+   "text": "A patient of blood group O is given a unit of group A red cells by mistake. Fifteen minutes in, there is fever, back pain and dark urine. The unit is stopped and blood is drawn.",
+   "invented": true,
+   "table": {
+    "caption": "Laboratory values around the reaction (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Before",
+     "Two hours after"
+    ],
+    "rows": [
+     [
+      "Hemoglobin (g/dL)",
+      "9.4",
+      "8.1"
+     ],
+     [
+      "Free hemoglobin in plasma",
+      "not detected",
+      "high"
+     ],
+     [
+      "Haptoglobin, which mops up free hemoglobin",
+      "normal",
+      "not detected"
+     ],
+     [
+      "Bilirubin (mg/dL)",
+      "0.6",
+      "2.9"
+     ],
+     [
+      "Direct antiglobulin test on the patient’s cells",
+      "negative",
+      "positive"
+     ]
+    ]
+   }
+  },
+  "type-ii-hypersensitivity-s2": {
+   "kind": "quantitative",
+   "title": "Two routes, two pictures",
+   "text": "Two patients destroy their own red blood cells. The antiglobulin test tells what is on the cells. The lab also looks at what the destruction leaves behind.",
+   "invented": true,
+   "table": {
+    "caption": "Two patients with destroyed red blood cells (invented data for practice)",
+    "cols": [
+     "Finding",
+     "Patient M",
+     "Patient N"
+    ],
+    "rows": [
+     [
+      "On the red cells",
+      "IgG",
+      "C3 fragments, no IgG at 37 °C"
+     ],
+     [
+      "Agglutination of cells in the cold",
+      "none",
+      "strong at 4 °C"
+     ],
+     [
+      "Free hemoglobin in plasma",
+      "none",
+      "present"
+     ],
+     [
+      "Spleen size",
+      "enlarged",
+      "normal"
+     ],
+     [
+      "Blue hands in cold weather",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "type-ii-hypersensitivity-s3": {
+   "kind": "quantitative",
+   "title": "Four pregnancies",
+   "text": "Four pregnant people are RhD negative. The table gives the baby’s RhD type, whether anti-D immune globulin was given at 28 weeks and after birth, and the mother’s anti-D titer measured early in the next pregnancy.",
+   "invented": true,
+   "table": {
+    "caption": "Four first pregnancies and what followed (invented data for practice)",
+    "cols": [
+     "Case",
+     "Baby RhD",
+     "Anti-D given",
+     "Anti-D titer later"
+    ],
+    "rows": [
+     [
+      "P",
+      "positive",
+      "yes",
+      "not detected"
+     ],
+     [
+      "Q",
+      "positive",
+      "no",
+      "1:64"
+     ],
+     [
+      "R",
+      "negative",
+      "no",
+      "not detected"
+     ],
+     [
+      "S",
+      "positive",
+      "yes, after birth only; bled at 30 weeks",
+      "1:16"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-type-ii-hypersensitivity-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which antibody did the damage, and where did it come from?",
+   "stimulus": "type-ii-hypersensitivity-s1",
+   "options": [
+    "IgM against the A antigen, already in this patient",
+    "IgE on mast cells of the vessel wall",
+    "Antibody in the donor unit against the patient’s cells",
+    "IgG made against the A antigen during the fifteen minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why ABO antibodies are called natural: no previous exposure to blood is needed.",
+    "options": [
+     "Right: people make antibodies against the ABO antigens they lack, without any transfusion.",
+     "That route gives hives and wheeze, and it does not burst red cells.",
+     "A unit of red cells carries very little plasma, and the pattern here fits the recipient’s antibody.",
+     "A new response takes days, and this reaction began at once."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the free hemoglobin and the missing haptoglobin show?",
+   "stimulus": "type-ii-hypersensitivity-s1",
+   "options": [
+    "The liver has stopped making plasma proteins",
+    "The patient has lost blood from a bleed somewhere",
+    "The cells burst inside the vessels",
+    "The cells were eaten by macrophages in the spleen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Free hemoglobin in plasma and urine is the signature of bursting inside the vessels.",
+    "options": [
+     "Haptoglobin fell because it was used up, and the bilirubin rose at the same time.",
+     "A bleed takes whole cells away, and it releases no free hemoglobin.",
+     "Right: IgM starts the classical pathway strongly, and the pore follows.",
+     "Then the hemoglobin would be broken down inside those cells, and none would be free."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The patient held about 2,900 mL of blood, and the unit added 250 mL of red cells. If the hemoglobin fell by 1.3 g/dL and each 1 g/dL of hemoglobin stands for about 100 mL of red cells here, roughly what volume of red cells was destroyed?",
+   "stimulus": "type-ii-hypersensitivity-s1",
+   "why": {
+    "correct": "$1.3 \\times 100 = 130$ mL of red cells, about half of the unit given."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.3,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That is the whole unit. The fall in hemoglobin points to a part of it."
+     },
+     {
+      "value": 1.3,
+      "why": "That is the fall in g/dL. The question asks for a volume in mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second patient, group A, is given group O red cells by mistake. What do you expect?",
+   "stimulus": "type-ii-hypersensitivity-s1",
+   "options": [
+    "A reaction that begins after about a week",
+    "Destruction of the recipient’s own cells by donor antibody",
+    "The same reaction, since the groups do not match",
+    "No destruction of the donor cells by ABO antibodies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Group O red cells are the ones that can go to most people, and group AB plasma is the one that can.",
+    "options": [
+     "The recipient has no antibody against these cells to make a reaction at all.",
+     "A unit of red cells is washed nearly free of plasma, so little donor antibody is given.",
+     "Mismatch matters in one direction here: what the recipient can attack.",
+     "Right: group O cells carry neither A nor B, so the recipient has nothing to bind."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is happening to patient M’s cells?",
+   "stimulus": "type-ii-hypersensitivity-s2",
+   "options": [
+    "Cytotoxic T cells kill the cells after reading their MHC",
+    "The cells are lost through a bleed into the gut",
+    "Macrophages in the spleen eat the coated cells",
+    "The complement pore bursts the cells in the vessels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IgG is a poor starter of complement in small numbers, and an excellent handle for a phagocyte.",
+    "options": [
+     "Red blood cells carry no MHC class I to read.",
+     "A bleed would not coat the remaining cells with IgG.",
+     "Right: this is extravascular destruction, which is why the spleen is enlarged and no free hemoglobin appears.",
+     "Then free hemoglobin would be found, and it is not."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does patient N have free hemoglobin and cold-sensitive fingers?",
+   "stimulus": "type-ii-hypersensitivity-s2",
+   "options": [
+    "The spleen works harder when a person is cold",
+    "Cold itself bursts red blood cells in the small vessels",
+    "An IgM binds where the blood is cooler and starts complement",
+    "An IgG binds better at low temperature and blocks oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Warm forms use IgG and the spleen; cold forms use IgM and complement.",
+    "options": [
+     "The spleen in this patient is of normal size.",
+     "Cold alone does not burst the cells of a healthy person.",
+     "Right: it clumps cells and fixes complement in the hands and nose.",
+     "The test found C3 and no IgG on the cells at body temperature."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Removing the spleen is considered for one of these patients. For which, and why?",
+   "stimulus": "type-ii-hypersensitivity-s2",
+   "options": [
+    "Both, since the spleen destroys red cells in each case",
+    "Neither, because the spleen has no part in destroying blood cells",
+    "Patient N, because the spleen holds the cold antibody",
+    "Patient M, whose coated cells are eaten in the spleen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treatment follows the route of destruction. For patient N, keeping warm and blocking complement are the levers.",
+    "options": [
+     "In patient N the cells are burst in the vessels by complement.",
+     "The spleen is a main site of removal for coated cells.",
+     "The antibody is made by plasma cells and circulates; the spleen is not the site of damage here.",
+     "Right: taking away the site of destruction raises the number of cells that survive."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A third patient takes a high dose of an antibiotic for two weeks and becomes anemic. The antiglobulin test is positive, and their serum reacts with red cells only after those cells have been soaked in the drug. What is going on?",
+   "stimulus": "type-ii-hypersensitivity-s2",
+   "options": [
+    "The drug splits red cells open by dissolving their membranes",
+    "The drug sits on the cells as a hapten, and antibody binds it",
+    "The drug is toxic to the marrow and stops red cell production",
+    "The antibodies bind a protein of the red cell that looks like the drug"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From <i>Antigens, epitopes and haptens</i>: a small molecule becomes a target once it is attached to something larger. Stopping the drug ends it.",
+    "options": [
+     "A drug that did that would burst cells in the test tube without antibody.",
+     "Right: the cell itself is normal, and the target is the drug on its surface.",
+     "Then the antiglobulin test would be negative and no antibody would be involved.",
+     "Then the serum would react with untreated cells as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did case R make no anti-D although none was given?",
+   "stimulus": "type-ii-hypersensitivity-s3",
+   "options": [
+    "The baby’s cells stayed out of the mother’s circulation",
+    "The D antigen is a sugar, and sugars give weak responses",
+    "Anti-D forms in the baby rather than in the mother",
+    "The baby’s cells carried no D antigen to respond to"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The father’s contribution decides whether the problem can arise at all.",
+    "options": [
+     "Small amounts of fetal blood cross in most pregnancies, especially at birth.",
+     "The D antigen is a protein in the red cell membrane.",
+     "The mother is the one who makes the antibody in this situation.",
+     "Right: an RhD negative baby gives the mother nothing to make antibody against."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Case S was given anti-D after birth but had bleeding at 30 weeks. Explain the titer of 1:16.",
+   "stimulus": "type-ii-hypersensitivity-s3",
+   "options": [
+    "The titer of 1:16 is the usual background in everyone",
+    "Fetal cells entered at 30 weeks and started a response before the dose",
+    "Her own red cells became RhD positive during the pregnancy",
+    "The anti-D given after birth stayed in her blood for a year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Timing matters as much as the dose. Any event that could move fetal blood is a reason for a dose.",
+    "options": [
+     "A titer against D is not found in people who have never met the antigen.",
+     "Right: this is why a dose is also given at about 28 weeks and after any bleeding.",
+     "A person’s blood group does not change during pregnancy.",
+     "Given anti-D is cleared within weeks, and the amount is far smaller."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A serum is diluted 1:2, then doubled from tube to tube. Case Q’s serum still agglutinates in the sixth tube and not the seventh. What is the titer, written as the reciprocal?",
+   "stimulus": "type-ii-hypersensitivity-s3",
+   "why": {
+    "correct": "The tubes are 1:2, 1:4, 1:8, 1:16, 1:32, 1:64, so the sixth is $2 \\times 2^5 = 64$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      2,
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "You stopped one tube early. Count the first tube as 1:2 and double five more times."
+     },
+     {
+      "value": 128,
+      "why": "That is the seventh tube, which did not agglutinate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the next pregnancy, case Q’s titer rises from 64 to 512. By what factor has it risen, and is that the fourfold rise taken as meaningful?",
+   "stimulus": "type-ii-hypersensitivity-s3",
+   "why": {
+    "correct": "$\\frac{512}{64} = 8$ times, which is more than fourfold."
+   },
+   "numeric": {
+    "from": {
+     "fn": "foldRise",
+     "args": [
+      64,
+      512
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 448,
+      "why": "That is the difference. Titers are compared by dividing."
+     },
+     {
+      "value": 3,
+      "why": "That is how many doubling steps lie between them, not the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does giving antibody against D stop the mother from making her own?",
+   "stimulus": "type-ii-hypersensitivity-s3",
+   "options": [
+    "The given antibody clears the fetal cells first",
+    "It crosses to the baby and protects the baby’s cells from her",
+    "It coats her own red cells and shields them from attack",
+    "It destroys the mother’s B cells that could make anti-D"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Passive antibody given early can switch off the response to that antigen. Timing is everything.",
+    "options": [
+     "Right: the D positive cells are removed before she responds, and bound IgG also damps the B cells that would react.",
+     "It is given to prevent a response in a later pregnancy, not to treat this baby.",
+     "Her own cells carry no D antigen for the given antibody to bind.",
+     "The dose is far too small for that, and her other antibody responses are unaffected."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the targets in type II hypersensitivity have in common? Select all that apply.",
+   "options": [
+    "They are bound by IgG or IgM rather than IgE",
+    "They are proteins of the person’s own body",
+    "They are recognized by T cell receptors on MHC",
+    "They are fixed on a cell surface or in a tissue matrix"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Fixed target, IgG or IgM, damage where the target sits.",
+    "options": [
+     "These classes start complement and are held by phagocyte receptors.",
+     "A transfused cell and a drug on a cell surface are both foreign.",
+     "The damage here is done by antibody and the cells it recruits.",
+     "This is what separates type II from type III, where the antigen is dissolved."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By which routes can an antibody-coated cell be destroyed? Select all that apply.",
+   "options": [
+    "A macrophage in the spleen eats it",
+    "Mast cells release histamine onto the coated cell",
+    "A natural killer cell holds the IgG stems and kills the cell",
+    "A cytotoxic T cell reads a peptide on the coated cell",
+    "The complement pore bursts it where it floats"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Three routes, and which one dominates depends on the class, the number of molecules and where the cell is.",
+    "options": [
+     "C3b and IgG are both handles for this, the extravascular route.",
+     "Histamine makes vessels leak and does not destroy cells.",
+     "This is ADCC, from <i>Neutralization, opsonization, ADCC and Fc receptors</i>.",
+     "That route needs MHC class I and a T cell receptor, not antibody.",
+     "This is the intravascular route, and IgM is good at starting it."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which single finding best shows that destruction happened inside the vessels rather than in the spleen? Select all that apply.",
+   "options": [
+    "Anemia with a low hemoglobin",
+    "A positive antiglobulin test on the red cells",
+    "Free hemoglobin in plasma and urine",
+    "A raised bilirubin"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Pick the finding that only one route can produce.",
+    "options": [
+     "Both routes lower the hemoglobin.",
+     "Coated cells are found in both routes.",
+     "It is released only when cells burst where they float.",
+     "Bilirubin rises whenever hemoglobin is broken down, by either route."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some antibodies bind a receptor and switch it on or block it rather than destroying the cell. How are these usually counted?",
+   "options": [
+    "With type III, because the receptor is dissolved in blood",
+    "With type I, because the effect appears within minutes",
+    "With type IV, because T cells make the antibody",
+    "With type II: the target is fixed on a cell surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chapter 17 takes up the diseases they cause.",
+    "options": [
+     "A receptor sits in a membrane, which is what makes the target fixed.",
+     "These effects build over weeks and have nothing to do with IgE.",
+     "T cells help B cells; the antibody is made by plasma cells.",
+     "Right: some books give them a type of their own, and this course keeps them here and says so."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-ii-hypersensitivity-18",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-ii-hypersensitivity",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two routes of red cell destruction.",
+   "why": {
+    "correct": "Class, route, and what the lab finds: these three go together."
+   },
+   "specific": {
+    "frame": "IgM coating usually leads to ___ destruction, with ___ in the plasma. IgG coating usually leads to destruction in ___.",
+    "slots": {
+     "a": {
+      "label": "Route",
+      "options": [
+       "intravascular",
+       "extravascular"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Extravascular destruction is the IgG and macrophage route."
+      }
+     },
+     "b": {
+      "label": "What is found",
+      "options": [
+       "free hemoglobin",
+       "no bilirubin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bilirubin rises in both routes, because hemoglobin is broken down either way."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "the spleen and liver",
+       "the bone marrow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The marrow makes red cells; it is not the main site of their removal."
+      }
+     }
+    },
+    "model": "IgM leads to intravascular destruction with free hemoglobin; IgG leads to destruction in the spleen and liver."
+   }
+  }
+ ]
+}
