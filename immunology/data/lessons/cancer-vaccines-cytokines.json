@@ -1,0 +1,72 @@
+{
+ "topic": "cancer-vaccines-cytokines",
+ "hook": "One cancer vaccine has already prevented a great many cancers, and it was not aimed at a tumor at all. It was aimed at a virus. Vaccines that treat an existing cancer have been far harder, and the first clear results in a large trial came only in 2026.",
+ "prereq": [
+  {
+   "q": "What does a dendritic cell do after it takes up antigen with a danger signal?",
+   "options": [
+    "It matures and moves to a lymph node",
+    "It becomes a plasma cell",
+    "It stays and kills infected cells"
+   ],
+   "correct": 0,
+   "why": "It shows the antigen to naive T cells with CD80 and CD86.",
+   "review": "dendritic-cells-cross-presentation"
+  },
+  {
+   "q": "What is a neoantigen?",
+   "options": [
+    "A peptide from a mutation in the tumor",
+    "A normal protein of the skin",
+    "A sugar on a bacterium"
+   ],
+   "correct": 0,
+   "why": "It is new to the body, so no T cell was removed for it.",
+   "review": "tumor-antigens-surveillance"
+  }
+ ],
+ "figure": {
+  "figure": "cancer-vaccines-two-jobs",
+  "caption": "Two kinds of vaccine with two different aims."
+ },
+ "chain": [
+  {
+   "cause": "A vaccine against a cancer-causing virus is given before any contact",
+   "effect": "the infection never starts, and the cancer it could cause does not appear"
+  },
+  {
+   "cause": "A treatment vaccine brings tumor antigens with an adjuvant",
+   "effect": "dendritic cells prime new T cells against the tumor"
+  },
+  {
+   "cause": "The new T cells reach the tumor",
+   "effect": "they meet PD-L1, suppressor cells and dense tissue"
+  },
+  {
+   "cause": "A checkpoint inhibitor is given with the vaccine",
+   "effect": "the new T cells keep working, and the tumor returns less often"
+  }
+ ],
+ "ideas": [
+  "Preventive: HPV and hepatitis B vaccines, given to healthy people.",
+  "Therapeutic: antigen plus adjuvant, dendritic cell vaccines, mRNA vaccines built per patient.",
+  "A personalized vaccine encodes pieces chosen from one patient's own mutations.",
+  "Cytokines (IL-2, interferon alfa) act on many cells and bring heavy side effects.",
+  "Local treatments, BCG in the bladder and viruses injected into a tumor, are strong and better tolerated."
+ ],
+ "misconception": {
+  "wrong": "A cancer vaccine is given to healthy people to stop cancer in general.",
+  "right": "Only vaccines against cancer-causing viruses work that way. A treatment vaccine is given to a person who already has a tumor, and it aims at that tumor."
+ },
+ "check": [
+  "imm-cancer-vaccines-cytokines-2",
+  "imm-cancer-vaccines-cytokines-4",
+  "imm-cancer-vaccines-cytokines-5",
+  "imm-cancer-vaccines-cytokines-6",
+  "imm-cancer-vaccines-cytokines-9",
+  "imm-cancer-vaccines-cytokines-12",
+  "imm-cancer-vaccines-cytokines-14",
+  "imm-cancer-vaccines-cytokines-16"
+ ],
+ "summary": "Preventive cancer vaccines work against viruses, and the HPV and hepatitis B vaccines prevent many cancers. Therapeutic vaccines bring tumor antigens with an adjuvant so that dendritic cells prime T cells. Personalized mRNA vaccines encode a patient's own neoantigens and are given with a checkpoint inhibitor. Cytokines such as IL-2 can shrink tumors but act everywhere, and local treatments such as BCG in the bladder or an oncolytic virus are strong where they are given."
+}

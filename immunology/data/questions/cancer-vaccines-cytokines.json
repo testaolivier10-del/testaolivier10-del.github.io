@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "cancer-vaccines-cytokines-s1": {
+   "kind": "quantitative",
+   "title": "A vaccine given before the cancer",
+   "text": "A country follows 1.7 million young women. About 528,000 had been vaccinated against human papillomavirus between 2006 and 2017 and about 1.14 million had not. Cervical cancer was found in 19 of the vaccinated and 538 of the unvaccinated women.",
+   "source": "Lei and colleagues, New England Journal of Medicine 2020, as reported by Karolinska Institutet",
+   "table": {
+    "caption": "Cervical cancer in one country",
+    "cols": [
+     "Group",
+     "Women",
+     "Cervical cancers"
+    ],
+    "rows": [
+     [
+      "vaccinated",
+      "528,000",
+      "19"
+     ],
+     [
+      "not vaccinated",
+      "1,140,000",
+      "538"
+     ]
+    ]
+   }
+  },
+  "cancer-vaccines-cytokines-s2": {
+   "kind": "quantitative",
+   "title": "A vaccine built for one patient",
+   "text": "After surgery for a skin cancer, 1,137 people were assigned by chance to a messenger RNA vaccine built from the mutations of their own tumor plus a PD-1 blocker, or to the PD-1 blocker alone. Each dose carries up to 34 pieces chosen from the patient's tumor. The numbers come from a trial reported in October 2026.",
+   "source": "INTerpath-001 trial, reported at ESMO, October 2026",
+   "table": {
+    "caption": "Two years after surgery",
+    "cols": [
+     "Group",
+     "People",
+     "Free of the cancer at 2 years (%)",
+     "Free of distant spread at 2 years (%)",
+     "Serious side effects (%)"
+    ],
+    "rows": [
+     [
+      "vaccine + PD-1 blocker",
+      "757",
+      "82.2",
+      "88.5",
+      "14.2"
+     ],
+     [
+      "PD-1 blocker alone",
+      "380",
+      "70.0",
+      "80.2",
+      "13.4"
+     ]
+    ]
+   }
+  },
+  "cancer-vaccines-cytokines-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to wake the response",
+   "text": "Three treatments are compared in invented groups of 100 people each, in three different cancers. All numbers are from the first year.",
+   "invented": true,
+   "table": {
+    "caption": "Three treatments (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Where it is given",
+     "Tumor shrank a lot (%)",
+     "Serious side effects (%)"
+    ],
+    "rows": [
+     [
+      "high-dose IL-2",
+      "into a vein, in hospital",
+      "16",
+      "71"
+     ],
+     [
+      "live weakened bacteria",
+      "into the bladder",
+      "65",
+      "12"
+     ],
+     [
+      "a virus that bursts tumor cells",
+      "into the tumor",
+      "26",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-cancer-vaccines-cytokines-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate in the vaccinated group, in cases per 100,000 women?",
+   "stimulus": "cancer-vaccines-cytokines-s1",
+   "why": {
+    "correct": "$\\frac{19}{528{,}000} \\times 100{,}000 = 3.6$ per 100,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      19,
+      528000,
+      100000
+     ]
+    },
+    "prob": false,
+    "unit": "per 100,000",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the number of cases. A rate needs the number of women as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the rate in the unvaccinated group, in cases per 100,000 women. Then give the number.",
+   "stimulus": "cancer-vaccines-cytokines-s1",
+   "why": {
+    "correct": "$\\frac{538}{1{,}140{,}000} \\times 100{,}000 = 47$ per 100,000."
+   },
+   "setup": {
+    "answer": "538 / 1140000 * 100000",
+    "mistakes": [
+     {
+      "expr": "538 / 1140000 * 1000",
+      "why": "That gives a rate per 1,000 women. The question asks per 100,000."
+     },
+     {
+      "expr": "1140000 / 538 * 100000",
+      "why": "The cases go above the line and the women below it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "rate",
+      "args": [
+       538,
+       1140000,
+       100000
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study reports a smaller difference after adjusting for other factors than the two rates suggest. Why is adjusting needed?",
+   "stimulus": "cancer-vaccines-cytokines-s1",
+   "options": [
+    "The two groups differ in more than the vaccine",
+    "The vaccine works better in a larger group",
+    "The cases were counted differently in the two groups",
+    "Rates per 100,000 should not be compared"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The paper reports a risk that is 63% lower after adjustment, and a reduction of 88% in those vaccinated before age 17.",
+    "options": [
+     "Right: age, year of birth, how often they were screened and other factors differ, and each can change the risk.",
+     "Group size does not change how a vaccine acts in one person.",
+     "Nothing here suggests that, and both come from the same register.",
+     "They can be compared. The point is what else differs between the groups."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is this called a preventive and not a treatment vaccine?",
+   "stimulus": "cancer-vaccines-cytokines-s1",
+   "options": [
+    "It removes viral DNA from infected cells",
+    "It stops the virus from infecting cells",
+    "It is given to people who already carry the virus",
+    "It makes T cells that kill cells of an existing cancer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same logic covers the hepatitis B vaccine, which lowers liver cancer.",
+    "options": [
+     "No vaccine does that.",
+     "Right: no virus, no infected cells, no cancer years later.",
+     "It works best before any contact with the virus.",
+     "Then it would be a treatment vaccine. This one acts before infection."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points is the share free of the cancer higher with the vaccine?",
+   "stimulus": "cancer-vaccines-cytokines-s2",
+   "why": {
+    "correct": "$82.2 - 70.0 = 12.2$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      82.2,
+      70.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1.17,
+      "why": "That is the ratio of the two shares. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does each patient get a different vaccine?",
+   "stimulus": "cancer-vaccines-cytokines-s2",
+   "options": [
+    "Their HLA types are the same within a country",
+    "Messenger RNA is hard to make in large batches",
+    "Each patient needs a different number of doses",
+    "Their tumors carry different mutations"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sequencing the tumor and healthy cells shows which changes belong to the tumor.",
+    "options": [
+     "HLA types differ widely, and the pieces are chosen to fit each patient's own type.",
+     "It is made in large batches. The point is which mutations to encode.",
+     "All got up to nine doses here.",
+     "Right: most neoantigens are found in one patient only."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the vaccine given with a PD-1 blocker rather than alone?",
+   "stimulus": "cancer-vaccines-cytokines-s2",
+   "options": [
+    "The blocker makes the tumor show more mutations",
+    "New T cells still meet brakes in the body",
+    "Without it the vaccine would cause an allergy",
+    "The blocker loads the messenger RNA into cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Make the T cells, then keep them free: the two steps fit together.",
+    "options": [
+     "It changes T cells, not the DNA of the tumor.",
+     "Right: the vaccine makes T cells, and the blocker keeps them working.",
+     "Nothing here points to that, and side effects were similar in both groups.",
+     "The RNA is packed in tiny fat bubbles for that."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drug was not approved when these results were published. What still had to be shown or done?",
+   "stimulus": "cancer-vaccines-cytokines-s2",
+   "options": [
+    "The mutations had to match between patients",
+    "The vaccine had to be tested in healthy volunteers first",
+    "A regulator had to review the evidence",
+    "The trial had to be repeated with the same people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A difference at two years is promising. Approval asks how long people live and how safe the treatment is.",
+    "options": [
+     "They differ from patient to patient by design.",
+     "Early trials in patients had already been done, and a cancer vaccine is not given to healthy people.",
+     "Right: the application was accepted for review in December 2026, and the survival data were not yet mature.",
+     "A trial is not repeated in the same patients."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does high-dose IL-2 cause so many serious side effects?",
+   "stimulus": "cancer-vaccines-cytokines-s3",
+   "options": [
+    "It kills tumor cells directly and harms neighbors",
+    "It reaches every tissue and acts on many cells",
+    "It blocks a brake on T cells for months",
+    "It is a live microbe that can spread"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The leak of fluid from vessels is the main danger. Treatment is given where blood pressure can be watched closely.",
+    "options": [
+     "IL-2 is a growth signal for lymphocytes, not a poison.",
+     "Right: in the blood it drives lymphocytes everywhere, and vessels begin to leak fluid.",
+     "It is a cytokine, and its effects fade within hours of stopping.",
+     "That is the second row."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are the side effects of the bladder treatment and the virus so much milder?",
+   "stimulus": "cancer-vaccines-cytokines-s3",
+   "options": [
+    "Each is given into one place",
+    "Each is given at a much lower dose into a vein",
+    "Each works without any inflammation",
+    "Each spares healthy cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Local treatment is one way to get a strong response without a storm in the whole body.",
+    "options": [
+     "Right: the bladder is rinsed, and the virus is injected into the tumor, so little reaches the rest of the body.",
+     "Neither goes into a vein.",
+     "Both work by causing inflammation, in one place.",
+     "The bladder lining is healthy tissue and does react."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do live weakened bacteria in the bladder work against a tumor there?",
+   "stimulus": "cancer-vaccines-cytokines-s3",
+   "options": [
+    "They eat the tumor cells",
+    "They carry a gene for a receptor into T cells",
+    "They infect the tumor cells and burst them",
+    "They set off a strong local innate response"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An old observation: an infection near a tumor sometimes made the tumor shrink. This treatment is a controlled form of it.",
+    "options": [
+     "Bacteria of this kind do not feed on human cells in this way.",
+     "That is a CAR T treatment.",
+     "That is what the virus in the third row does.",
+     "Right: receptors of the innate system see the bacteria, and the inflammation draws in cells that attack the tumor."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A virus that bursts tumor cells is injected into one of three tumors in a patient. Tumors that were not injected also shrink. Why?",
+   "stimulus": "cancer-vaccines-cytokines-s3",
+   "options": [
+    "The bursting cells release antigens",
+    "The other tumors were not cancer to begin with",
+    "The injected tumor sends a growth brake to the others",
+    "The virus reaches the other tumors through the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An antigen set free together with danger signals is what a dendritic cell needs.",
+    "options": [
+     "Right: T cells primed against them find the other tumors. The burst works as a vaccine made inside the body.",
+     "They were tumors of the same cancer.",
+     "No such signal is known.",
+     "Most of it stays where it was injected, and antibodies against it rise."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a therapeutic cancer vaccine try to do?",
+   "options": [
+    "Stop an infection that could cause cancer later",
+    "Make T cells against a tumor the person has",
+    "Carry a poison to the tumor",
+    "Replace the patient's T cells with donor cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prevent a cause, or treat a tumor that exists: two different jobs.",
+    "options": [
+     "That is a preventive vaccine.",
+     "Right: it is given to a patient who is already ill.",
+     "That is an antibody with a drug on it.",
+     "That is a transplant, not a vaccine."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "In one approved treatment, the patient's own blood cells are mixed outside the body with a tumor protein joined to GM-CSF, then given back. In the trial, people lived about 4 months longer on average, and the time until the tumor grew was the same in both groups. What does that pattern suggest?",
+   "options": [
+    "The treatment acts slowly",
+    "The treatment shrinks tumors quickly",
+    "The treatment had no effect",
+    "The protein is the growth factor that fed the tumor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is sipuleucel-T, approved in the United States in 2010 for a prostate cancer. The design of such trials has to allow for the slow start.",
+    "options": [
+     "Right: T cells need weeks, so the early scans look unchanged and the gain shows up later.",
+     "Then the time until growth would differ.",
+     "People lived longer, which is the outcome that counts most.",
+     "GM-CSF calls dendritic cells. It is not a growth signal for this tumor."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine encodes 30 pieces from a patient's tumor. Each has a 1 in 5 chance of making a T cell response. If the pieces act independently, what is the chance that at least one works? Give a decimal.",
+   "why": {
+    "correct": "The chance that one fails is 0.8, so all 30 fail with $0.8^{30} = 0.0012$. At least one works: $1 - 0.0012 = 0.9988$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.8,
+        30
+       ]
+      },
+      "why": "That is the chance that none of them works."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        0.2
+       ]
+      },
+      "why": "Chances are not added. A number above 1 cannot be a probability."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are given to people who do <b>not</b> have cancer? Select all that apply.",
+   "options": [
+    "The hepatitis B vaccine",
+    "A vaccine built from the mutations of a tumor",
+    "The HPV vaccine",
+    "High-dose IL-2"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Only vaccines against cancer-causing viruses are given before any tumor.",
+    "options": [
+     "Right: it is given from birth in many countries and lowers liver cancer later.",
+     "It needs a tumor to read the mutations from.",
+     "Right: it is given in the early teens, before contact with the virus.",
+     "It is given to patients with an advanced cancer, in hospital."
+    ]
+   }
+  },
+  {
+   "id": "imm-cancer-vaccines-cytokines-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "cancer-vaccines-cytokines",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A treatment vaccine raises T cells against a tumor antigen, and yet the tumor keeps growing. Which explanations fit what you know? Select all that apply.",
+   "options": [
+    "The tumor has lost MHC class I",
+    "T cells stay in the lymph node once made",
+    "The tumor holds the T cells back with PD-L1 and suppressor cells",
+    "The vaccine made the tumor divide faster"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Making T cells is step one. Getting in and working is step two.",
+    "options": [
+     "Then the new T cells find nothing to read.",
+     "They leave and circulate, as in any response.",
+     "The T cells arrive and are stopped.",
+     "Vaccines do not feed tumors."
+    ]
+   }
+  }
+ ]
+}
