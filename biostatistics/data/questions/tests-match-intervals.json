@@ -585,15 +585,15 @@
    "practice": "2",
    "level": "apply",
    "diff": 3,
-   "q": "Bottles are supposed to hold more than 38.0 mL of a syrup. A sample has a mean of 41.3 mL with a standard error of 1.5 mL. Find the lower 95% confidence bound for the true mean, in mL, using the normal curve.",
+   "q": "Bottles of a syrup are supposed to hold more than 120 mL. A sample has a mean of 124.0 mL with a standard error of 2.0 mL. Find the lower 95% confidence bound for the true mean, in mL, using the normal curve.",
    "why": {
-    "correct": "A bound puts all 5% on one side: $41.3 - 1.645 \\times 1.5 = 38.83$ mL. It lies above 38.0, so a one-sided test at 0.05 rejects 38.0."
+    "correct": "A bound puts all 5% on one side: $124.0 - 1.645 \\times 2.0 = 120.71$ mL. It lies above 120, so a one-sided test at 0.05 rejects 120."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      41.3,
+      124,
       {
        "fn": "mul",
        "args": [
@@ -605,7 +605,7 @@
           1
          ]
         },
-        1.5
+        2
        ]
       }
      ]
@@ -619,7 +619,7 @@
       "from": {
        "fn": "sub",
        "args": [
-        41.3,
+        124,
         {
          "fn": "mul",
          "args": [
@@ -629,7 +629,7 @@
             0.95
            ]
           },
-          1.5
+          2
          ]
         }
        ]
@@ -640,7 +640,7 @@
       "from": {
        "fn": "add",
        "args": [
-        41.3,
+        124,
         {
          "fn": "mul",
          "args": [
@@ -652,7 +652,7 @@
             1
            ]
           },
-          1.5
+          2
          ]
         }
        ]
