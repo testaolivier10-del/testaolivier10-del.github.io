@@ -1,0 +1,62 @@
+<p>Some signals pass through a dozen proteins before a gene is read. Many cytokines use a shorter route. It needs a receptor, an enzyme and a messenger that becomes a gene switch. In a T cell given IL-2, the switch reaches the DNA in minutes.</p>
+
+<h2>The parts</h2>
+<p>The type I and type II receptors from the topic Cytokines and their receptors have no enzyme of their own. They borrow one. A <b>Janus kinase</b> (<b>JAK</b>) sits on the inner end of each main chain. A kinase is an enzyme that moves a phosphate group from ATP to another molecule. JAKs put it on the amino acid tyrosine.</p>
+<p>The messenger is a <b>STAT</b> protein. The name says what it does: signal transducer and activator of transcription. It waits in the cytoplasm until a JAK gives it a phosphate.</p>
+
+<h2>The route</h2>
+<ol>
+<li>The cytokine binds and brings two receptor chains together. Now their JAKs are close enough to add phosphates to each other, which makes them fully active.</li>
+<li>The JAKs add phosphates to tyrosines on the receptor tails.</li>
+<li>A STAT recognizes a tyrosine with a phosphate and docks. A JAK gives the STAT a phosphate too.</li>
+<li>The STAT lets go. Two STATs hold on to each other's phosphates and form a pair.</li>
+<li>The pair enters the nucleus, binds its DNA sequence and switches genes on.</li>
+</ol>
+<figure id="fig-steps" data-fig="jak-stat-steps"><figcaption>Follow the yellow phosphates: JAK, receptor tail, STAT.</figcaption></figure>
+<p>The part of a STAT that grips a tyrosine with a phosphate is called an SH2 domain. It does two jobs: first it docks the STAT on the receptor, and later it holds the pair together.</p>
+
+<h2>Same route, different message</h2>
+<p>There are four JAKs and seven STATs. The receptor decides which JAKs are there and which STAT can dock. Different STATs bind different DNA sequences, so one short route can carry many messages.</p>
+<table class="compare">
+<thead><tr><th>Cytokine</th><th>JAKs</th><th>Main STAT</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Interferon alpha and beta</th><td>JAK1, TYK2</td><td>STAT1 with STAT2</td><td>defense against viruses</td></tr>
+<tr><th>Interferon gamma</th><td>JAK1, JAK2</td><td>STAT1 pair</td><td>stronger macrophages</td></tr>
+<tr><th>IL-2, IL-7</th><td>JAK1, JAK3</td><td>STAT5</td><td>lymphocytes survive and divide</td></tr>
+<tr><th>IL-4</th><td>JAK1, JAK3</td><td>STAT6</td><td>B cells change what they make</td></tr>
+<tr><th>IL-6</th><td>JAK1, JAK2, TYK2</td><td>STAT3</td><td>the liver makes defense proteins</td></tr>
+<tr><th>IL-12</th><td>JAK2, TYK2</td><td>STAT4</td><td>T cells make interferon gamma</td></tr>
+<tr><th>Erythropoietin</th><td>JAK2</td><td>STAT5</td><td>more red blood cells</td></tr>
+</tbody>
+</table>
+<p>You need not learn the whole table. Two rows pay off. JAK3 works with one partner, the common gamma chain. And JAK2 alone serves erythropoietin, so a drug that blocks JAK2 can cause anemia.</p>
+<div class="worked">
+<p><b>Worked problem: find the missing JAK.</b> A cell line ignores IL-12 and interferon alpha. It still responds to interferon gamma and IL-4. Which JAK is missing?</p>
+<p><b>1. List the partners of what fails:</b> IL-12 uses JAK2 and TYK2. Interferon alpha uses JAK1 and TYK2.</p>
+<p><b>2. Find the shared one:</b> TYK2.</p>
+<p><b>3. Check with what works:</b> interferon gamma needs JAK1 and JAK2, so both are fine. IL-4 needs JAK1 and JAK3, so these are fine as well.</p>
+<p><b>4. Conclude:</b> TYK2 is missing. The responses that still work are as useful as those that fail.</p>
+</div>
+
+<h2>Turning it off</h2>
+<p>Among the genes that STATs switch on are those for <b>SOCS proteins</b>, suppressors of cytokine signaling. They block the JAKs and mark parts of the receptor for destruction. This is negative feedback: the stronger the signal, the more brake is made. Other enzymes, called phosphatases, take the phosphates off.</p>
+
+<h2>When a part is broken</h2>
+<p><b>A part is missing.</b> A baby without working JAK3 has nearly the same illness as one without the common gamma chain: hardly any T cells or natural killer cells. Several interleukins need both parts. People with a harmful STAT3 mutation have repeated skin and lung infections and very high levels of one class of antibody, IgE.</p>
+<p><b>A part is stuck on.</b> In polycythemia vera the body makes too many red blood cells. In more than 95% of the people who have it, blood-forming cells carry a mutation in JAK2 called V617F. The enzyme signals without waiting for the hormone.</p>
+<p><b>A part is blocked on purpose.</b> <b>JAK inhibitors</b> are small molecules that enter cells. Ruxolitinib, which blocks JAK1 and JAK2, is used in some blood diseases. Tofacitinib is used in rheumatoid arthritis. Because many cytokines pass through JAKs, the drugs work broadly, and they raise the risk of infections, shingles among them.</p>
+<div class="worked">
+<p><b>Worked problem: how selective is a drug?</b> A drug blocks half of JAK1 at 5 nM and half of JAK2 at 45 nM. How much of each does it block at 5 nM and at 45 nM?</p>
+<p><b>1. The rule:</b> blocked share = drug / (drug + half-blocking level).</p>
+<p><b>2. At 5 nM:</b> JAK1 $\frac{5}{5 + 5} = 50\%$. JAK2 $\frac{5}{5 + 45} = 10\%$.</p>
+<p><b>3. At 45 nM:</b> JAK1 $\frac{45}{45 + 5} = 90\%$. JAK2 $\frac{45}{45 + 45} = 50\%$.</p>
+<p><b>4. Read it:</b> the higher dose gains 40 points on JAK1 and also 40 on JAK2. The drug prefers JAK1, but a high dose hides that.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending the cytokine into the cell.</b> It works from outside. The STAT travels.</li>
+<li><b>Mixing up the two enzymes and messengers.</b> JAK stays at the receptor and adds phosphates. STAT leaves and reads genes.</li>
+<li><b>Using this route for each cytokine.</b> TNF and IL-1β lead to NF-κB instead.</li>
+<li><b>Thinking that SOCS starts the signal.</b> It ends it.</li>
+</ul>

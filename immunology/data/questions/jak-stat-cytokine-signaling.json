@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "jak-stat-cytokine-signaling-s1": {
+   "kind": "quantitative",
+   "title": "Four hours with IL-2",
+   "text": "T cells are given IL-2 and kept in it. A lab measures three things at each time. The highest value in each column would be 100.",
+   "invented": true,
+   "table": {
+    "caption": "A signal that rises and falls (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "STAT5 with phosphate",
+     "STAT5 in the nucleus",
+     "SOCS protein"
+    ],
+    "rows": [
+     [
+      "0",
+      "2",
+      "3",
+      "0"
+     ],
+     [
+      "15",
+      "96",
+      "62",
+      "0"
+     ],
+     [
+      "60",
+      "82",
+      "88",
+      "14"
+     ],
+     [
+      "120",
+      "36",
+      "41",
+      "71"
+     ],
+     [
+      "240",
+      "9",
+      "12",
+      "64"
+     ]
+    ]
+   }
+  },
+  "jak-stat-cytokine-signaling-s2": {
+   "kind": "quantitative",
+   "title": "Which part is broken?",
+   "text": "Each cell line lacks one protein. The lab adds one of three cytokines and asks if the cells respond. Interferon alpha uses JAK1 and TYK2, interferon gamma uses JAK1 and JAK2, and IL-2 uses JAK1 and JAK3.",
+   "invented": true,
+   "table": {
+    "caption": "Five lines, three cytokines (invented data for practice)",
+    "cols": [
+     "Line",
+     "Interferon alpha",
+     "Interferon gamma",
+     "IL-2"
+    ],
+    "rows": [
+     [
+      "P",
+      "no",
+      "yes",
+      "yes"
+     ],
+     [
+      "Q",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "R",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "S",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "T",
+      "no",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "jak-stat-cytokine-signaling-s3": {
+   "kind": "quantitative",
+   "title": "A drug with favorites",
+   "text": "A JAK inhibitor blocks half of JAK3 at 2 nM, half of JAK1 at 15 nM and half of JAK2 at 180 nM. In the blood the drug reaches 30 nM. The blocked share is <i>D</i>/(<i>D</i> + the half-blocking level).",
+   "invented": true,
+   "table": {
+    "caption": "One drug, three enzymes (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Half blocked at (nM)",
+     "Blocked at 30 nM (%)"
+    ],
+    "rows": [
+     [
+      "JAK3",
+      "2",
+      "94"
+     ],
+     [
+      "JAK1",
+      "15",
+      "?"
+     ],
+     [
+      "JAK2",
+      "180",
+      "?"
+     ]
+    ]
+   }
+  },
+  "jak-stat-cytokine-signaling-s4": {
+   "kind": "quantitative",
+   "title": "Growth without a signal",
+   "text": "Red cell progenitors from two people are grown in dishes with and without erythropoietin (EPO). Person 2 has too many red blood cells, and most of the progenitors carry a mutation in JAK2.",
+   "invented": true,
+   "table": {
+    "caption": "Red cell colonies in a dish (invented data for practice)",
+    "cols": [
+     "Person",
+     "Colonies without EPO",
+     "Colonies with EPO"
+    ],
+    "rows": [
+     [
+      "Person 1",
+      "3",
+      "120"
+     ],
+     [
+      "Person 2",
+      "90",
+      "150"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-jak-stat-cytokine-signaling-1",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "order",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps of a JAK-STAT signal in order.",
+   "options": [
+    "A cytokine pulls the receptor chains together",
+    "JAKs add phosphates to each other and to the receptor tails",
+    "A STAT docks on a tail and receives a phosphate",
+    "Two STATs pair up and enter the nucleus",
+    "The pair binds DNA, and genes are read"
+   ],
+   "why": {
+    "correct": "From outside to inside: cytokine, receptor, JAK, STAT, gene."
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-2",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage has STAT5 with phosphate fallen at 240 minutes, compared with 15 minutes?",
+   "stimulus": "jak-stat-cytokine-signaling-s1",
+   "why": {
+    "correct": "$\\frac{96 - 9}{96} = 0.906$, or about 91%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        96,
+        9
+       ]
+      },
+      96
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        96
+       ]
+      },
+      "why": "That is what is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-3",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "STAT5 with phosphate peaks before STAT5 in the nucleus does. Why?",
+   "stimulus": "jak-stat-cytokine-signaling-s1",
+   "options": [
+    "STAT5 gets its phosphate first, then moves in",
+    "STAT5 is made in the nucleus and then moves out to the receptor",
+    "STAT5 loses its phosphate as soon as it reaches the receptor",
+    "STAT5 gets its phosphate from an enzyme that is bound to DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order in time follows the order in space: membrane, cytoplasm, nucleus.",
+    "options": [
+     "Right: the phosphate lets it pair up, and the pair enters the nucleus.",
+     "It is made in the cytoplasm, like other proteins, and waits there.",
+     "At the receptor it gains one.",
+     "The JAK sits at the cell membrane, on the receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-4",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "IL-2 is still there after four hours. What best explains the falling signal?",
+   "stimulus": "jak-stat-cytokine-signaling-s1",
+   "options": [
+    "SOCS built up and blocked the JAKs",
+    "SOCS brought more STAT5 to the receptor",
+    "The genes for STAT5 were lost from the cells",
+    "The IL-2 had been used up by the cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pathway switches on its own brake. This is negative feedback.",
+    "options": [
+     "Right: SOCS rises from 60 minutes on, just as the phosphate signal falls.",
+     "That would raise the signal.",
+     "Cells do not lose genes in four hours of signaling.",
+     "The cells were kept in IL-2 for the whole time."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-5",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The test is repeated with cells that cannot make SOCS proteins. What do you expect at 240 minutes?",
+   "stimulus": "jak-stat-cytokine-signaling-s1",
+   "options": [
+    "STAT5 with phosphate falls faster than before",
+    "STAT5 stays out of the nucleus",
+    "STAT5 with phosphate is still high",
+    "STAT5 with phosphate fails to rise at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mice without the SOCS1 gene die young of uncontrolled inflammation.",
+    "options": [
+     "Taking away a brake does not slow a car sooner.",
+     "Moving in depends on the phosphate, which would be plentiful.",
+     "Right: without the brake the JAKs go on working.",
+     "SOCS is not needed to start the signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-6",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is missing in line Q?",
+   "stimulus": "jak-stat-cytokine-signaling-s2",
+   "options": [
+    "TYK2",
+    "JAK3",
+    "JAK1",
+    "JAK2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three failures from one loss: look for the shared part.",
+    "options": [
+     "Of the three, interferon alpha alone uses TYK2.",
+     "Of the three, IL-2 alone uses JAK3.",
+     "Right: the three receptors all use it.",
+     "Interferon alpha and IL-2 do not need JAK2, and they fail too."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-7",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is missing in line R?",
+   "stimulus": "jak-stat-cytokine-signaling-s2",
+   "options": [
+    "JAK2",
+    "JAK3",
+    "TYK2",
+    "JAK1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the pattern of failures with the list of partners.",
+    "options": [
+     "Right: interferon gamma alone fails, and it is the one that uses JAK2.",
+     "Then IL-2 would fail.",
+     "Then interferon alpha would fail.",
+     "Then all three responses would be gone."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-8",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The four JAKs are intact in line T. Which loss explains it?",
+   "stimulus": "jak-stat-cytokine-signaling-s2",
+   "options": [
+    "STAT1, used by both interferons",
+    "STAT5, used by IL-2",
+    "The receptor for interferon alpha",
+    "The common gamma chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two different receptors can still share a STAT.",
+    "options": [
+     "Right: both interferons fail and IL-2, which works through STAT5, does not.",
+     "IL-2 still works in this line.",
+     "That would leave interferon gamma working.",
+     "That chain belongs to the IL-2 receptor. The interferon receptors do not have it."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-9",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You cannot tell from the table whether line S lacks JAK3 or the common gamma chain. Which test would tell?",
+   "stimulus": "jak-stat-cytokine-signaling-s2",
+   "options": [
+    "Give the cells interferon gamma again",
+    "Give the cells ten times more IL-2",
+    "Give the cells IL-4 in place of IL-2",
+    "Look for the chain on the cell surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "JAK3 works with this one chain and no other. That is why losing either gives nearly the same disease.",
+    "options": [
+     "It uses neither of the two.",
+     "More signal does not replace a missing part, whichever it is.",
+     "IL-4 uses both the chain and JAK3, so it fails in either case.",
+     "Right: if the chain is there, the missing part is behind it. JAK3 sits on the inner end of this chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-10",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of JAK1 is blocked at 30 nM?",
+   "stimulus": "jak-stat-cytokine-signaling-s3",
+   "why": {
+    "correct": "$\\frac{30}{30 + 15} = 0.667$, or 67%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        30,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        30
+       ]
+      },
+      "why": "That divides 15 by 30. The top is the drug level, and the bottom is the sum of both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-11",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of JAK2 is blocked at 30 nM?",
+   "stimulus": "jak-stat-cytokine-signaling-s3",
+   "why": {
+    "correct": "$\\frac{30}{30 + 180} = 0.143$, or 14%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        30,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        180
+       ]
+      },
+      "why": "That is 30/180. The bottom is 30 + 180."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-12",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Erythropoietin, the hormone that drives red blood cell production, signals through JAK2. What do you expect at this dose?",
+   "stimulus": "jak-stat-cytokine-signaling-s3",
+   "options": [
+    "A small effect on red blood cells",
+    "A complete stop of red blood cell production",
+    "A large excess of red blood cells",
+    "A strong effect, equal to that on lymphocytes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At a higher dose the drug loses its favorites, and anemia becomes a risk.",
+    "options": [
+     "Right: 86% of JAK2 still works.",
+     "14% is blocked, far from a complete stop.",
+     "Blocking JAK2 lowers its signal. It cannot raise red cell numbers.",
+     "Lymphocytes rely on JAK1 and JAK3, which are blocked much more."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-13",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Such drugs calm rheumatoid arthritis. Which side effect follows directly from how they work?",
+   "stimulus": "jak-stat-cytokine-signaling-s3",
+   "options": [
+    "More of each cytokine receptor on lymphocytes",
+    "Bacteria that become resistant to the drug",
+    "More infections, such as shingles",
+    "Immunity to the drug after one dose, as with a vaccine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One pill weakens many cytokines at once. That is its strength and its price.",
+    "options": [
+     "The drug blocks enzymes inside the cell. It does not add receptors.",
+     "It acts on human enzymes, not on bacteria.",
+     "Right: interferons and many interleukins signal through JAKs, and defense against viruses weakens.",
+     "The drug is a small molecule that enters cells. It does not work like a vaccine."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-14",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For person 2, how many colonies without EPO are there for every 100 with EPO?",
+   "stimulus": "jak-stat-cytokine-signaling-s4",
+   "why": {
+    "correct": "$\\frac{90}{150} = 0.60$, or 60 for every 100. For person 1 it is 2.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        120
+       ]
+      },
+      "why": "That is person 1. Use the second row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-15",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the mutation most likely do?",
+   "stimulus": "jak-stat-cytokine-signaling-s4",
+   "options": [
+    "It keeps JAK2 active without a hormone",
+    "It destroys JAK2, so EPO has no effect",
+    "It makes the cells release more EPO into the dish",
+    "It removes the EPO receptor from the surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In polycythemia vera, more than 95% of people carry such a mutation, called V617F, in their blood-forming cells.",
+    "options": [
+     "Right: the cells act as if EPO were there.",
+     "Then no colonies would grow, with or without EPO.",
+     "The mutation is in JAK2, the enzyme behind the receptor, not in the EPO gene.",
+     "Without a receptor there would be fewer colonies."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-16",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which treatment follows from this idea?",
+   "stimulus": "jak-stat-cytokine-signaling-s4",
+   "options": [
+    "A drug that copies EPO",
+    "A drug that blocks EPO in the blood",
+    "A drug that blocks JAK2",
+    "A drug that blocks JAK3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block the signal at the broken step or after it, not before it.",
+    "options": [
+     "That adds signal to a pathway that is already too active.",
+     "The cells grow without EPO, so removing it helps little.",
+     "Right: it acts on the enzyme that is stuck on. Ruxolitinib is one.",
+     "JAK3 serves lymphocytes. Red cell progenitors use JAK2."
+    ]
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-17",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how a JAK is switched on.",
+   "why": {
+    "correct": "The cytokine does not carry energy or cross the membrane. It brings things together."
+   },
+   "specific": {
+    "frame": "The cytokine binds ___. This brings two JAKs close enough to ___.",
+    "slots": {
+     "a": {
+      "label": "Where it binds",
+      "options": [
+       "outside the cell, to the receptor",
+       "inside the cell, to the JAK",
+       "in the nucleus, to a STAT"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cytokine stays outside. JAKs sit on the inner ends of the receptor.",
+       "2": "The cytokine does not enter the nucleus in this pathway."
+      }
+     },
+     "b": {
+      "label": "What they do",
+      "options": [
+       "add phosphates to each other",
+       "cut each other",
+       "carry each other into the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "JAKs are kinases. They add phosphate groups and do not cut.",
+       "2": "JAKs stay at the receptor. STATs do the traveling."
+      }
+     }
+    },
+    "model": "The cytokine binds outside the cell, to the receptor. This brings two JAKs close enough to add phosphates to each other."
+   }
+  },
+  {
+   "id": "imm-jak-stat-cytokine-signaling-18",
+   "unit": "cytokines-inflammation",
+   "topic": "jak-stat-cytokine-signaling",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A STAT is changed so that it can receive a phosphate but can no longer pair with another STAT. Which steps still work? Select all that apply.",
+   "options": [
+    "It gathers in the nucleus and binds its genes",
+    "It is given a phosphate by a JAK",
+    "It leads to more SOCS protein",
+    "It docks on the receptor tail"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "In a chain of steps, those before the break still happen.",
+    "options": [
+     "The pair does this. A single STAT with a phosphate does not.",
+     "The question says that this still works.",
+     "SOCS genes are read after STAT pairs bind DNA.",
+     "Docking comes before pairing."
+    ]
+   }
+  }
+ ]
+}
