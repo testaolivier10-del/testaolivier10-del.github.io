@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "mhc-class-i-ii-structure-s1": {
+   "kind": "quantitative",
+   "title": "One amino acid at a time",
+   "text": "A peptide of nine amino acids binds an invented HLA molecule. Researchers change one position at a time. They measure how much peptide fills half of the molecules (less means tighter binding) and how strongly one T cell clone responds. Amino acids are written in one-letter code: P2 is the second one.",
+   "invented": true,
+   "table": {
+    "caption": "Changed peptides (invented data for practice)",
+    "cols": [
+     "Peptide",
+     "Change",
+     "Needed to fill half (nM)",
+     "T cell response (%)"
+    ],
+    "rows": [
+     [
+      "KLSDNTHAV",
+      "none",
+      "15",
+      "100"
+     ],
+     [
+      "K<b>A</b>SDNTHAV",
+      "P2: L to A",
+      "4,200",
+      "2"
+     ],
+     [
+      "KLS<b>A</b>NTHAV",
+      "P4: D to A",
+      "17",
+      "3"
+     ],
+     [
+      "KLSDN<b>A</b>HAV",
+      "P6: T to A",
+      "14",
+      "9"
+     ],
+     [
+      "KLSDNTHA<b>D</b>",
+      "P9: V to D",
+      "9,000",
+      "1"
+     ]
+    ]
+   }
+  },
+  "mhc-class-i-ii-structure-s2": {
+   "kind": "quantitative",
+   "title": "Who carries which class?",
+   "text": "Labeled antibodies measure MHC molecules on human cells. The numbers are relative brightness, and 2 or less counts as none. Some cells were first kept with interferon gamma for two days.",
+   "invented": true,
+   "table": {
+    "caption": "MHC molecules on five kinds of cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Class I",
+     "Class II",
+     "Class I after interferon gamma",
+     "Class II after interferon gamma"
+    ],
+    "rows": [
+     [
+      "Red blood cell",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "Liver cell",
+      "35",
+      "1",
+      "150",
+      "20"
+     ],
+     [
+      "Macrophage",
+      "280",
+      "85",
+      "560",
+      "900"
+     ],
+     [
+      "B cell",
+      "350",
+      "620",
+      "420",
+      "700"
+     ],
+     [
+      "Dendritic cell",
+      "480",
+      "1,800",
+      "600",
+      "2,100"
+     ]
+    ]
+   }
+  },
+  "mhc-class-i-ii-structure-s3": {
+   "kind": "quantitative",
+   "title": "Two molecules on a gel",
+   "text": "Two kinds of MHC molecule, X and Y, are purified from human B cells. A gel separates their chains by mass in kilodaltons (kDa), and the peptides are washed out of the grooves and measured.",
+   "invented": true,
+   "table": {
+    "caption": "Chains and peptides (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Chains (kDa)",
+     "Peptide length (amino acids)"
+    ],
+    "rows": [
+     [
+      "X",
+      "45 and 12",
+      "8 to 10"
+     ],
+     [
+      "Y",
+      "34 and 29",
+      "13 to 24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-mhc-class-i-ii-structure-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which T cells read peptides on MHC class I?",
+   "options": [
+    "T cells that carry CD8",
+    "T cells without a coreceptor",
+    "T cells in the thymus alone",
+    "T cells that carry CD4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A memory aid: 8 × 1 = 8 and 4 × 2 = 8.",
+    "options": [
+     "Right: CD8 binds to class I, away from the peptide.",
+     "A coreceptor is what matches a T cell to a class of MHC molecule.",
+     "Mature CD8 T cells meet class I all over the body.",
+     "CD4 binds to class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which positions hold the anchor residues of this peptide? Select all that apply.",
+   "stimulus": "mhc-class-i-ii-structure-s1",
+   "options": [
+    "P2",
+    "P9",
+    "P4",
+    "P6"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Anchors point down into the groove. Look at the binding column to find them.",
+    "options": [
+     "Changing it raised the amount needed from 15 to 4,200 nM.",
+     "Changing it raised the amount needed from 15 to 9,000 nM.",
+     "Binding hardly changed, from 15 to 17 nM. This position matters to the T cell.",
+     "Binding hardly changed, from 15 to 14 nM."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Changing P2 weakens binding by how many times?",
+   "stimulus": "mhc-class-i-ii-structure-s1",
+   "why": {
+    "correct": "$\\frac{4200}{15} = 280$ times more peptide is needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4200,
+      15
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4200,
+        15
+       ]
+      },
+      "why": "That is the difference in nM. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The peptide with the change at P4 binds as well as before, yet the T cell does not respond. Why?",
+   "stimulus": "mhc-class-i-ii-structure-s1",
+   "options": [
+    "P4 fits a pocket in the floor of the groove",
+    "P4 holds the two chains of the molecule together",
+    "P4 points up and touches the T cell receptor",
+    "P4 is where CD8 touches the MHC molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some side chains point down and hold the peptide. Others point up and are read.",
+    "options": [
+     "Then changing it would have weakened binding.",
+     "The binding data show an intact molecule with its peptide.",
+     "Right: the peptide is displayed, but it looks different to this T cell.",
+     "CD8 binds the MHC molecule near the membrane, not the peptide."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which new peptide would you expect to bind this molecule best?",
+   "stimulus": "mhc-class-i-ii-structure-s1",
+   "options": [
+    "KASDNTHAD, with A at P2 and D at P9",
+    "KDSLNTVAH, with L at P4 and V at P7",
+    "RLGWEPQSV, with L at P2 and V at P9",
+    "LVSDNTHAK, with L at P1 and V at P2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One MHC molecule can hold thousands of peptides, because it checks a few positions and ignores the rest.",
+    "options": [
+     "Both anchors are wrong, although the middle is unchanged.",
+     "L and V are present but sit in the wrong places.",
+     "Right: both anchors are right, and the other positions can vary.",
+     "The anchors are shifted by one place, and P9 is K."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits the columns for cells without interferon?",
+   "stimulus": "mhc-class-i-ii-structure-s2",
+   "options": [
+    "Both classes are on each cell, but in different amounts",
+    "Class II is on cells with a nucleus, class I on fewer kinds",
+    "Both classes are on the blood cells and missing from the liver",
+    "Class I is on cells with a nucleus, class II on fewer kinds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Any cell can be infected by a virus, so nearly any cell must be able to show it.",
+    "options": [
+     "The red blood cell shows neither class.",
+     "The liver cell has a nucleus and shows no class II.",
+     "The liver cell shows class I, and the red blood cell shows neither.",
+     "Right: the red blood cell has neither, and just three of the kinds show class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does interferon gamma raise class II on the macrophage?",
+   "stimulus": "mhc-class-i-ii-structure-s2",
+   "why": {
+    "correct": "$\\frac{900}{85} = 10.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900,
+      85
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        560,
+        280
+       ]
+      },
+      "why": "That is class I. Read the two class II columns."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        900,
+        85
+       ]
+      },
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mature red blood cells have no nucleus and no MHC class I. What follows if a parasite lives inside one?",
+   "stimulus": "mhc-class-i-ii-structure-s2",
+   "options": [
+    "CD8 T cells cannot spot the infected cell directly",
+    "The cell makes new class I when interferon arrives",
+    "CD8 T cells destroy the infected cell very quickly",
+    "CD4 T cells read the parasite on that cell instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The malaria parasite spends part of its life in red blood cells. The immune response there leans on antibodies and on phagocytes.",
+    "options": [
+     "Right: with no class I molecule there is no peptide to read.",
+     "It has no nucleus, so it cannot switch on a gene. The table shows no change.",
+     "They need class I to find it.",
+     "The cell shows no class II either."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecule is MHC class II, and how can you tell?",
+   "stimulus": "mhc-class-i-ii-structure-s3",
+   "options": [
+    "Y, by its small second chain and its short peptides",
+    "X, because B cells carry one class of MHC molecule",
+    "Y, by its two chains of similar size and its long peptides",
+    "X, by its large first chain and its long peptides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two features agree, and either would do.",
+    "options": [
+     "Y has no small chain, and its peptides are the longer ones.",
+     "B cells carry both classes.",
+     "Right: alpha and beta are nearly alike, and the open groove takes longer peptides.",
+     "X holds the short peptides. Its 45 kDa chain is the class I heavy chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can molecule Y hold peptides of 24 amino acids while X cannot?",
+   "stimulus": "mhc-class-i-ii-structure-s3",
+   "options": [
+    "Its groove is more than twice as long",
+    "Its peptides are folded into a ball",
+    "Its groove is open at both ends",
+    "Its groove holds two peptides at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In class I, pockets grip the two ends of the peptide, so the length is nearly fixed.",
+    "options": [
+     "The two grooves are about equally long. The ends differ.",
+     "The peptide lies stretched out in the groove.",
+     "Right: the ends of the peptide can hang out.",
+     "A groove holds one peptide."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A viral protein has 310 amino acids. How many different stretches of 9 neighboring amino acids does it contain?",
+   "stimulus": "mhc-class-i-ii-structure-s3",
+   "why": {
+    "correct": "The first stretch starts at 1 and the last at 302, because it needs 9 places: $310 - 9 + 1 = 302$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      310,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        310,
+        9
+       ]
+      },
+      "why": "Close. Count the first one too: 310 − 9 + 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        310,
+        9
+       ]
+      },
+      "why": "The stretches overlap. A new one starts at each amino acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If about 1 in 200 of those stretches has the right anchors for a given class I molecule, how many would you expect it to bind? One decimal place is enough.",
+   "stimulus": "mhc-class-i-ii-structure-s3",
+   "why": {
+    "correct": "$\\frac{302}{200} = 1.5$ peptides. So a small protein may give one MHC molecule just one or two peptides to show."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      302,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        310,
+        200
+       ]
+      },
+      "why": "Use the number of stretches, 302, not the number of amino acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mouse is born without beta-2 microglobulin. What do you expect? Select all that apply.",
+   "options": [
+    "No peptides in the grooves of class II",
+    "Little or no MHC class I on its cells",
+    "No T cell receptors that contain a beta chain",
+    "Little or no MHC class II on its cells"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Such mice also have hardly any CD8 T cells, since those need class I in order to develop.",
+    "options": [
+     "Class II molecules are unaffected and hold their peptides.",
+     "The heavy chain needs its partner to fold and to reach the surface.",
+     "The beta chain of the T cell receptor is a different protein.",
+     "Class II is an alpha and a beta chain. It does not use beta-2 microglobulin."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A change in the third domain of a class I heavy chain, close to the membrane, blocks T cell responses. Peptide binding is as before. What is most likely lost?",
+   "options": [
+    "A wall of the groove",
+    "The contact with CD8",
+    "A pocket for an anchor",
+    "The contact with CD4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The T cell needs two contacts: its receptor on top, and its coreceptor on the side.",
+    "options": [
+     "The walls belong to the first two domains, and peptide binding is normal.",
+     "Right: CD8 grips the third domain, below the groove.",
+     "Then the peptide would bind less well.",
+     "CD4 binds class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What lies in the grooves of the class I molecules on a healthy, uninfected cell?",
+   "options": [
+    "Nothing, until the cell is infected by a virus",
+    "Peptides from the proteins of the cell itself",
+    "Peptides from microbes met earlier in life",
+    "Water, which a viral peptide pushes out later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "MHC molecules do not tell self from foreign. T cells do.",
+    "options": [
+     "A class I molecule without a peptide is unstable and does not last on the surface.",
+     "Right: the cell shows samples of whatever it makes. T cells normally ignore its own peptides.",
+     "The display shows what the cell is making now. It is not a store.",
+     "Molecules are loaded inside the cell with a peptide before they reach the surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An infected cell carries 120,000 class I molecules, and 0.05% of them hold one certain viral peptide. How many copies of that peptide are on show?",
+   "why": {
+    "correct": "0.05% is 0.0005: $120{,}000 \\times 0.0005 = 60$. A cytotoxic T cell can respond to numbers this small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120000,
+      0.0005
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "You used 5%. To turn 0.05% into a fraction, divide by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-class-i-ii-structure-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-class-i-ii-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two grooves.",
+   "why": {
+    "correct": "Different parts, nearly the same shape."
+   },
+   "specific": {
+    "frame": "The groove of class I is formed by ___. The groove of class II is formed by ___. In both, one molecule holds ___ at a time.",
+    "slots": {
+     "a": {
+      "label": "Class I",
+      "options": [
+       "two domains of one chain",
+       "one domain from each of two chains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is class II. In class I the second chain, beta-2 microglobulin, lies below the groove."
+      }
+     },
+     "b": {
+      "label": "Class II",
+      "options": [
+       "one domain from each of two chains",
+       "two domains of one chain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is class I. In class II alpha and beta each give one half."
+      }
+     },
+     "c": {
+      "label": "Load",
+      "options": [
+       "one peptide",
+       "dozens of peptides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cell shows many peptides because it has many MHC molecules."
+      }
+     }
+    },
+    "model": "Class I uses two domains of one chain, class II uses one domain from each of two chains, and each molecule holds one peptide."
+   }
+  }
+ ]
+}
