@@ -1,0 +1,58 @@
+<p>To find out how well a kidney works, you would like two numbers: how much plasma arrives, and how much of it is filtered. You cannot put a meter on either. You can choose the right molecule and let the kidney do the measuring.</p>
+
+<h2>Secretion: a second way into the tubule</h2>
+<p>Only a fifth of the plasma is filtered. Secretion works on the rest. In the proximal tubule two families of carriers sit on the blood side of the cells:</p>
+<table class="compare">
+<thead><tr><th></th><th>Organic anion transporters</th><th>Organic cation transporters</th></tr></thead>
+<tbody>
+<tr><th>Charge of the solute</th><td>Negative</td><td>Positive</td></tr>
+<tr><th>From the body</th><td>Uric acid, bile salts, many waste products</td><td>Creatinine (in part), histamine, epinephrine</td></tr>
+<tr><th>From outside</th><td>Penicillin, aspirin, PAH</td><td>Morphine, metformin, cimetidine</td></tr>
+</tbody>
+</table>
+<figure id="fig-secretion" data-fig="measuring-gfr-rpf-secretion"><figcaption>α-KG is α-ketoglutarate, a small acid from the citric acid cycle. ATP is spent at the pump, and gradients do the rest.</figcaption></figure>
+<p>These carriers accept many molecules, as long as the charge fits. Three things follow:</p>
+<ul>
+<li>The kidney can get rid of drugs that no body has met before.</li>
+<li>Two drugs can compete for the same carrier. Probenecid slows the secretion of penicillin in this way, so penicillin stays longer in the blood.</li>
+<li>With enough solute the carriers are full, and secretion cannot go any faster.</li>
+</ul>
+<p>Secretion also reaches drugs bound to albumin. When free drug is taken up, bound drug lets go and replaces it.</p>
+
+<h2>Measuring GFR</h2>
+<p>A perfect <b>GFR marker</b> is freely filtered. The kidney does not reabsorb, secrete, make or destroy it. It is harmless and does not change the GFR. Inulin fits. But it has to be dripped into a vein for hours, so it is used for research. Some clinics inject other markers, such as iohexol.</p>
+<p><b>Creatinine</b> comes for free. Muscle makes it all day at a steady rate. Its clearance needs a timed urine collection, often 24 hours, and one blood sample. Because some creatinine is secreted, <b>creatinine clearance</b> is a little higher than the GFR: some 10 to 20% in healthy people, and more when GFR is low.</p>
+<p>Most of the time doctors use the blood level alone. At steady state, production equals removal, so</p>
+<p>$$P_{\text{Cr}} = \frac{\text{production}}{GFR}$$</p>
+<figure id="fig-creatinine" data-fig="measuring-gfr-rpf-creatinine"><figcaption>One invented adult who makes 1.08 mg a minute. The usual range is typical and differs between labs.</figcaption></figure>
+<p>Halve the GFR and creatinine doubles. The curve has two traps. At first it is so flat that a big loss hardly shows. And it depends on muscle: a frail person with a low GFR may have a "normal" level. Formulas correct for some of this. An <b>estimated GFR</b> (eGFR) uses creatinine, age and sex. In 2021 a new version of the common American formula (CKD-EPI) dropped race from the calculation. Another blood protein, cystatin C, depends less on muscle.</p>
+<div class="worked">
+<p><b>Worked problem: a day of urine.</b> A person collects 2.02 L of urine in 24 hours. Creatinine is 71 mg/dL in urine and 0.95 mg/dL in plasma. What is the creatinine clearance, and what does it say about the GFR?</p>
+<p><b>1. Urine flow.</b> 2020 mL/1440 min = 1.40 mL/min.</p>
+<p><b>2. Clearance.</b> 71 × 1.40/0.95 = 105 mL/min.</p>
+<p><b>3. Correct for secretion.</b> If it reads 15% too high, GFR is about 105/1.15 = 91 mL/min.</p>
+<p><b>4. Check the collection.</b> 71 mg/dL × 20.2 dL = 1430 mg of creatinine in a day, a common amount for an adult. A much smaller amount would mean that urine was lost.</p>
+</div>
+
+<h2>Measuring plasma flow</h2>
+<p>For blood flow you need the opposite kind of molecule, one that is removed completely. <b>PAH</b> (para-aminohippurate) comes close. What is not filtered is secreted, and little is left in the renal vein.</p>
+<figure id="fig-pah" data-fig="measuring-gfr-rpf-pah"><figcaption>Round numbers at a low plasma level.</figcaption></figure>
+<p>So the clearance of PAH is nearly the plasma flow. It is called the <b>effective renal plasma flow</b>. "Effective" reminds you that about 10% of the PAH escapes, mostly in blood that never passes secreting tubule cells. For the true flow, divide by the <b>extraction ratio</b>, the share removed in one pass:</p>
+<p>$$RPF = \frac{C_{\text{PAH}}}{E} \qquad E = \frac{P_{\text{artery}} - P_{\text{vein}}}{P_{\text{artery}}}$$</p>
+<p>This is the Fick principle again. Blood flow includes the red cells, so</p>
+<p>$$RBF = \frac{RPF}{1 - \text{hematocrit}}$$</p>
+<div class="worked">
+<p><b>Worked problem: all the flows.</b> Inulin clearance is 108 mL/min and PAH clearance 495 mL/min. The extraction ratio for PAH is 0.90 and the hematocrit 0.45. Find the true plasma flow, the blood flow and the filtration fraction.</p>
+<p><b>1. Plasma flow.</b> 495/0.90 = 550 mL/min.</p>
+<p><b>2. Blood flow.</b> 550/0.55 = 1000 mL/min.</p>
+<p><b>3. Filtration fraction.</b> 108/550 = 0.196, about 20%. With the effective flow it would be 108/495 = 0.22. Many classes leave out the correction, so check which flow a problem gives you.</p>
+</div>
+<p>The test works only while the plasma level is low. When the secreting carriers are full, PAH stays in the vein and the clearance falls toward the GFR.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping the markers.</b> Inulin: what is filtered. PAH: what arrives.</li>
+<li><b>Multiplying by 1 − hematocrit.</b> Blood flow is larger than plasma flow, so divide.</li>
+<li><b>Using creatinine during a fast change.</b> The formula holds at steady state.</li>
+<li><b>Reading a high creatinine clearance as a true GFR.</b> A little of it is secretion.</li>
+</ul>

@@ -1,0 +1,801 @@
+{
+ "stimuli": {
+  "measuring-gfr-rpf-s1": {
+   "kind": "quantitative",
+   "title": "A kidney study",
+   "text": "A volunteer is given steady drips of inulin and PAH. A thin tube in the renal vein allows a sample of the blood that leaves the kidney. Urine flow is 2.0 mL/min and the hematocrit is 42%.",
+   "invented": true,
+   "table": {
+    "caption": "Two markers at once (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Arterial plasma (mg/mL)",
+     "Renal vein plasma (mg/mL)",
+     "Urine (mg/mL)"
+    ],
+    "rows": [
+     [
+      "Inulin",
+      "0.20",
+      "0.16",
+      "11.5"
+     ],
+     [
+      "PAH",
+      "0.012",
+      "0.0012",
+      "3.15"
+     ]
+    ]
+   }
+  },
+  "measuring-gfr-rpf-s2": {
+   "kind": "quantitative",
+   "title": "Creatinine on a curve",
+   "text": "An invented adult makes 1.08 mg of creatinine a minute, day in, day out. The table shows the steady plasma level at several values of GFR. Secretion is left out.",
+   "invented": true,
+   "table": {
+    "caption": "Same muscle, falling GFR (invented data for practice)",
+    "cols": [
+     "GFR (mL/min)",
+     "Plasma creatinine (mg/dL)"
+    ],
+    "rows": [
+     [
+      "120",
+      "0.9"
+     ],
+     [
+      "90",
+      "1.2"
+     ],
+     [
+      "60",
+      "1.8"
+     ],
+     [
+      "30",
+      "3.6"
+     ]
+    ]
+   }
+  },
+  "measuring-gfr-rpf-s3": {
+   "kind": "quantitative",
+   "title": "A drug and its rival",
+   "text": "Nelvan is an invented antibiotic with a negative charge. Blocker B, also negative, is given with it in a second test. Free Nelvan in plasma is 0.15 mg/mL and GFR is 120 mL/min in both.",
+   "invented": true,
+   "table": {
+    "caption": "Excretion of Nelvan (invented data for practice)",
+    "cols": [
+     "Test",
+     "Nelvan in the urine (mg/min)"
+    ],
+    "rows": [
+     [
+      "Nelvan alone",
+      "78"
+     ],
+     [
+      "Nelvan with Blocker B",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-measuring-gfr-rpf-1",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which property would spoil a substance as a marker of GFR?",
+   "options": [
+    "Some of it is secreted by the tubules",
+    "It is not bound to plasma proteins",
+    "It is neither made nor broken down in the kidney",
+    "It has no effect on blood flow or blood pressure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What is filtered has to equal what is excreted.",
+    "options": [
+     "Right: then more appears in the urine than was filtered, and the GFR reads too high.",
+     "That helps it to be filtered freely.",
+     "That is what you want.",
+     "That is what you want. The test should not change what it measures."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-2",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the GFR, in mL/min?",
+   "stimulus": "measuring-gfr-rpf-s1",
+   "why": {
+    "correct": "GFR is the clearance of inulin: 11.5 × 2.0/0.20 = 115 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clearance",
+     "args": [
+      11.5,
+      2,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the excretion rate in mg/min. Divide by plasma inulin."
+     },
+     {
+      "from": {
+       "fn": "clearance",
+       "args": [
+        3.15,
+        2,
+        0.012
+       ]
+      },
+      "why": "That is the clearance of PAH, which is also secreted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-3",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the effective renal plasma flow, in mL/min?",
+   "stimulus": "measuring-gfr-rpf-s1",
+   "why": {
+    "correct": "It is the clearance of PAH: 3.15 × 2.0/0.012 = 525 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clearance",
+     "args": [
+      3.15,
+      2,
+      0.012
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "clearance",
+       "args": [
+        11.5,
+        2,
+        0.2
+       ]
+      },
+      "why": "That is the inulin clearance, which gives the GFR."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-4",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the PAH does the kidney take out in one pass?",
+   "stimulus": "measuring-gfr-rpf-s1",
+   "why": {
+    "correct": "(0.012 − 0.0012)/0.012 = 0.90, or 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.012,
+        0.0012
+       ]
+      },
+      0.012
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is what is left in the vein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-5",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the true renal plasma flow from the PAH numbers in artery, vein and urine. Then give the number, in mL/min.",
+   "stimulus": "measuring-gfr-rpf-s1",
+   "why": {
+    "correct": "What leaves in the urine is what the plasma lost: 6.3 mg/min ÷ 0.0108 mg/mL = 583 mL/min. It is the Fick principle, used on a kidney."
+   },
+   "setup": {
+    "answer": "3.15 * 2.0 / (0.012 - 0.0012)",
+    "mistakes": [
+     {
+      "expr": "3.15 * 2.0 / 0.012",
+      "why": "That is the effective flow. It treats the vein as empty of PAH."
+     },
+     {
+      "expr": "3.15 * 2.0 / 0.0012",
+      "why": "Use the difference between artery and vein."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3.15,
+         2
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         0.012,
+         0.0012
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "tol": 6
+    }
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-6",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the true renal blood flow, in mL/min?",
+   "stimulus": "measuring-gfr-rpf-s1",
+   "why": {
+    "correct": "Plasma is 1 − 0.42 = 0.58 of the blood: 583/0.58 = 1006 mL/min, about 1 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rbf",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.15,
+          2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.012,
+          0.0012
+         ]
+        }
+       ]
+      },
+      0.42
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        583.3333,
+        0.58
+       ]
+      },
+      "why": "Blood is more than plasma, so divide by 0.58."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        583.3333,
+        0.42
+       ]
+      },
+      "why": "0.42 is the share of the cells. Divide by the share of the plasma, 0.58."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-7",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What level do you expect at a GFR of 45 mL/min, in mg/dL?",
+   "stimulus": "measuring-gfr-rpf-s2",
+   "why": {
+    "correct": "At steady state, made = GFR × P. So P = 1.08/45 = 0.024 mg/mL = 2.4 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.08,
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 2.7,
+      "why": "That is halfway between 1.8 and 3.6. The points lie on a curve and not on a straight line."
+     },
+     {
+      "value": 0.024,
+      "why": "That is in mg/mL. A deciliter is 100 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-8",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The level goes from 3.6 to 3.9 mg/dL. How much GFR was lost, in mL/min?",
+   "stimulus": "measuring-gfr-rpf-s2",
+   "why": {
+    "correct": "At 3.9 mg/dL, GFR = 1.08/0.039 = 27.7 mL/min. The loss is 2.3. The same rise from 0.9 to 1.2 meant a loss of 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        1.08,
+        0.039
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the loss for the first 0.3 mg/dL. Far along the curve the same rise means much less."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.08,
+        0.039
+       ]
+      },
+      "why": "That is the new GFR. Subtract it from 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-9",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a person lose a quarter of their GFR without anyone noticing it in a blood test?",
+   "stimulus": "measuring-gfr-rpf-s2",
+   "options": [
+    "Creatinine is not filtered until half of the GFR is gone",
+    "The muscles make less creatinine when the kidneys get weaker",
+    "Creatinine rises just when the last nephrons stop working",
+    "The level goes from 0.9 to 1.2, which many healthy people have"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The early part of the curve hides the largest losses.",
+    "options": [
+     "It is filtered at every GFR.",
+     "Production depends on muscle and stays at 1.08 mg/min here.",
+     "It rises from the start, but slowly at first.",
+     "Right: the curve is flat here, and the usual range is wide."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-10",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After an injury, GFR drops from 120 to 15 mL/min within minutes. Four hours later creatinine is 1.5 mg/dL. The curve predicts 7.2. Why is it so low?",
+   "stimulus": "measuring-gfr-rpf-s2",
+   "options": [
+    "The kidneys have already recovered most of their GFR",
+    "Creatinine takes time to build up to its new steady level",
+    "Creatinine is broken down in the blood when it cannot leave",
+    "The injury has stopped the muscles from making creatinine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The curve holds for a steady state. A fast change in GFR is worse than the first blood test suggests.",
+    "options": [
+     "Nothing says so. The level is still on its way up.",
+     "Right: production goes on at 1.08 mg/min and must fill all of the body water. Until then the curve does not apply.",
+     "It is not broken down there to any large extent.",
+     "Then the level would not have risen at all."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-11",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much Nelvan is secreted each minute when it is given alone, in mg/min? Assume that none is reabsorbed.",
+   "stimulus": "measuring-gfr-rpf-s3",
+   "why": {
+    "correct": "Filtered: 120 × 0.15 = 18 mg/min. Excreted: 78. So 60 mg/min were secreted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      78,
+      {
+       "fn": "filteredLoad",
+       "args": [
+        120,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/min",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "Part of that was filtered. Subtract the filtered load."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        78,
+        18
+       ]
+      },
+      "why": "What was filtered is already in the 78. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-12",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the clearance of Nelvan with Blocker B, in mL/min?",
+   "stimulus": "measuring-gfr-rpf-s3",
+   "why": {
+    "correct": "21/0.15 = 140 mL/min, down from 520 and close to the GFR."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        0.15
+       ]
+      },
+      "why": "That is the clearance without the blocker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-13",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does Blocker B most likely act?",
+   "stimulus": "measuring-gfr-rpf-s3",
+   "options": [
+    "It binds to Nelvan and makes it too large to be filtered",
+    "It makes the tubules take Nelvan back into the blood",
+    "It competes with Nelvan for the same carriers",
+    "It narrows the arterioles and stops filtration"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Secretion uses carriers, so it can be blocked by competition.",
+    "options": [
+     "The free level and the GFR are the same, so filtration is too.",
+     "Excretion is still above the 18 mg/min that were filtered.",
+     "Right: both are negative organic molecules, and the carriers have a limited number of places.",
+     "GFR is 120 mL/min in both tests."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-14",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the blocker do to a single dose of Nelvan in the body?",
+   "stimulus": "measuring-gfr-rpf-s3",
+   "options": [
+    "The dose lasts longer, because it leaves the blood more slowly",
+    "The dose works faster, because more reaches the urine",
+    "The dose is lost sooner, because it is not taken up",
+    "The dose acts the same, because clearance does not matter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lower clearance, longer stay.",
+    "options": [
+     "Right: a lower clearance means a slower fall of the plasma level. This trick was used to stretch early supplies of penicillin.",
+     "Less reaches the urine in each minute.",
+     "The kidneys are the way out. Closing it keeps the drug in.",
+     "Clearance sets how fast the level falls."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-15",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "PAH is given at a much higher rate, so that its plasma level rises twentyfold. What happens to its clearance?",
+   "options": [
+    "It rises twentyfold, since more PAH is excreted",
+    "It falls toward the GFR, since the carriers are full",
+    "It stays at the renal plasma flow, since PAH is extracted",
+    "It falls to zero, since the carriers stop working"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "PAH measures plasma flow only at a low plasma level.",
+    "options": [
+     "More is excreted, but clearance divides by the plasma level.",
+     "Right: secretion stops growing while filtration keeps up, so the secreted part counts for less and less.",
+     "That holds only while the carriers have places to spare.",
+     "Full carriers go on at top speed, and filtration goes on as well."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-16",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some drugs block the secretion of creatinine and leave GFR alone. What will a blood test show?",
+   "options": [
+    "Lower creatinine, although GFR is unchanged",
+    "No change in creatinine, since it depends on GFR alone",
+    "Higher creatinine, because muscle makes more of it",
+    "Higher creatinine, although GFR is unchanged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A marker that is secreted can mislead in this way.",
+    "options": [
+     "Less leaves in the urine, so the level cannot fall.",
+     "A small share is secreted, and that share now stays in the blood.",
+     "These drugs act on the tubule and not on muscle.",
+     "Right: the level rises a little and looks like a loss of filtration."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-17",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people have a plasma creatinine of 1.1 mg/dL. Which facts could mean that their GFRs differ? Select all that apply.",
+   "options": [
+    "One is a weightlifter, and the other is small and frail",
+    "One gave the sample in the morning, the other at noon",
+    "One had a sudden drop in blood pressure two hours ago",
+    "One drank an extra glass of water before the test"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The level depends on production, on GFR and on whether it is steady.",
+    "options": [
+     "Right: more muscle makes more creatinine, so the same level goes with a higher GFR.",
+     "Not right: the level is quite steady over a few hours.",
+     "Right: creatinine has not had time to rise to its new level.",
+     "Not right: a glass of water changes the volume of the body by less than 1%."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-18",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about secretion in the proximal tubule is right? Select all that apply.",
+   "options": [
+    "It depends on filtration at the glomerulus of that nephron",
+    "It works just for the free part of a drug, as filtration does",
+    "It uses one carrier for both kinds of charge",
+    "It can clear drugs that are bound to plasma proteins"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This is why secretion can beat filtration by far.",
+    "options": [
+     "Not right: solutes enter from the capillaries around the tubule.",
+     "Not right: as free drug is taken up, more comes off the protein. So protein-bound drugs can be cleared fast.",
+     "Not right: negative and positive ones have separate families of carriers.",
+     "Right: the carriers take the free drug, and the bound drug lets go to replace it."
+    ]
+   }
+  },
+  {
+   "id": "hph-measuring-gfr-rpf-19",
+   "unit": "kidney-physiology",
+   "topic": "measuring-gfr-rpf",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two markers.",
+   "why": {
+    "correct": "One marker for what is filtered, one for what arrives."
+   },
+   "specific": {
+    "frame": "The clearance of inulin gives the ___. The clearance of PAH at a low level gives the ___. Their ratio is the ___, about 20%.",
+    "slots": {
+     "a": {
+      "label": "Inulin",
+      "options": [
+       "GFR",
+       "renal plasma flow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Inulin that is not filtered stays in the blood, so it cannot show the whole flow."
+      }
+     },
+     "b": {
+      "label": "PAH",
+      "options": [
+       "effective renal plasma flow",
+       "GFR",
+       "renal blood flow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PAH is secreted as well as filtered.",
+       "2": "PAH counts plasma. Divide by 1 − hematocrit for blood."
+      }
+     },
+     "c": {
+      "label": "Ratio",
+      "options": [
+       "filtration fraction",
+       "fractional excretion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That compares a clearance with the GFR."
+      }
+     }
+    },
+    "model": "The clearance of inulin gives the GFR. The clearance of PAH at a low level gives the effective renal plasma flow. Their ratio is the filtration fraction, about 20%."
+   }
+  }
+ ]
+}

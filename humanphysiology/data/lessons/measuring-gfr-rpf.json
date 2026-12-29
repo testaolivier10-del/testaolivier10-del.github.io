@@ -1,0 +1,72 @@
+{
+ "topic": "measuring-gfr-rpf",
+ "hook": "In the 1940s penicillin was so scarce that doctors collected it from the urine of patients to use it again. The kidneys threw it out faster than filtration alone could explain. The same trick of the kidney lets us measure its blood flow.",
+ "prereq": [
+  {
+   "q": "The clearance of a substance is higher than the GFR. What did the tubules do?",
+   "options": [
+    "Secreted it",
+    "Reabsorbed it",
+    "Left it alone"
+   ],
+   "correct": 0,
+   "why": "Filtration alone cannot clear more than the GFR.",
+   "review": "renal-clearance"
+  },
+  {
+   "q": "What does the Fick principle say?",
+   "options": [
+    "Flow = amount taken up / difference between artery and vein",
+    "Flow = pressure / volume",
+    "Flow = artery + vein"
+   ],
+   "correct": 0,
+   "why": "You used it for cardiac output.",
+   "review": "cardiac-output"
+  }
+ ],
+ "figure": {
+  "figure": "measuring-gfr-rpf-pah",
+  "caption": "Filtration takes 20. Which step makes the test work?"
+ },
+ "chain": [
+  {
+   "cause": "Carriers on the blood side take up PAH",
+   "effect": "the plasma around the tubule is almost emptied of it"
+  },
+  {
+   "cause": "Nearly all PAH that arrives ends up in the urine",
+   "effect": "its clearance is close to the renal plasma flow"
+  },
+  {
+   "cause": "Inulin is filtered and then left alone",
+   "effect": "its clearance is the GFR"
+  },
+  {
+   "cause": "Divide the first result into the second",
+   "effect": "you get the filtration fraction"
+  }
+ ],
+ "ideas": [
+  "A good <b>GFR marker</b> is freely filtered and not reabsorbed, secreted, made or broken down by the kidney.",
+  "<b>Creatinine clearance</b> is easy to do and reads about 10 to 20% too high in healthy people.",
+  "Steady plasma creatinine = production / GFR. Halve the GFR and it doubles.",
+  "<b>C<sub>PAH</sub></b> at a low level is the effective renal plasma flow. Divide by the extraction ratio (about 0.9) for the true one.",
+  "<b>Renal blood flow</b> = plasma flow / (1 − hematocrit)."
+ ],
+ "misconception": {
+  "wrong": "A normal creatinine means that the kidneys are fine.",
+  "right": "A person can lose a third of their GFR and still have a level in the usual range. It depends on muscle as well."
+ },
+ "check": [
+  "hph-measuring-gfr-rpf-2",
+  "hph-measuring-gfr-rpf-3",
+  "hph-measuring-gfr-rpf-4",
+  "hph-measuring-gfr-rpf-7",
+  "hph-measuring-gfr-rpf-9",
+  "hph-measuring-gfr-rpf-11",
+  "hph-measuring-gfr-rpf-13",
+  "hph-measuring-gfr-rpf-15"
+ ],
+ "summary": "The proximal tubule secretes organic anions and cations through carriers that can be shared and saturated. Inulin is filtered only, so it measures GFR. Creatinine does nearly the same with no drip. PAH is almost fully removed in one pass, so it measures plasma flow. GFR over plasma flow is the filtration fraction."
+}
