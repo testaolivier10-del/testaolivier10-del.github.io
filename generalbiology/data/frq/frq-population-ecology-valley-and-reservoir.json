@@ -1,0 +1,192 @@
+{
+ "id": "frq-population-ecology-valley-and-reservoir",
+ "type": "problem",
+ "points": 8,
+ "title": "A dry valley and a deep reservoir",
+ "units": [
+  "population-ecology"
+ ],
+ "topics": [
+  "climate-land-biomes",
+  "ocean-freshwater-biomes"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two stations and one lake",
+  "text": "A mountain ridge runs from north to south. Wind brings moist air from the west. Station U lies west of the ridge, station V east of it, both at 600 m. Station V has a summer mean of 24 °C and a winter mean of −3 °C. Near V lies a deep reservoir. It was measured in August.",
+  "table": {
+   "caption": "Rain and reservoir (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Rain and snow at U",
+     "2,100 mm a year"
+    ],
+    [
+     "Rain and snow at V",
+     "350 mm a year"
+    ],
+    [
+     "Reservoir at 2 m",
+     "23 °C, 8.4 mg/L of oxygen"
+    ],
+    [
+     "Reservoir at 9 m",
+     "22 °C, 8.0 mg/L of oxygen"
+    ],
+    [
+     "Reservoir at 12 m",
+     "13 °C, 3.1 mg/L of oxygen"
+    ],
+    [
+     "Reservoir at 40 m",
+     "7 °C, 0.5 mg/L of oxygen"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain step by step why V is so much drier than U.",
+   "rubric": [
+    {
+     "point": "West of the ridge the air is pushed up and cools, and its water vapor falls as rain.",
+     "accept": [
+      "rising air cools and rains"
+     ]
+    },
+    {
+     "point": "East of it the air sinks, warms and has lost much of its water: a rain shadow.",
+     "accept": [
+      "rain shadow"
+     ]
+    }
+   ],
+   "sample": "The ridge pushes the moist air up. It cools, and the water vapor falls as rain at U. Behind the ridge the air has lost much of its water. It sinks and warms, so few clouds form. V lies in the rain shadow."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which natural land biome would you expect at V? Give two reasons from the data.",
+   "rubric": [
+    {
+     "point": "Temperate grassland (or steppe).",
+     "accept": [
+      "temperate grassland",
+      "steppe",
+      "prairie"
+     ]
+    },
+    {
+     "point": "Reasons: 350 mm is too dry for forest with such warm summers, and the winters are too cold for savanna or chaparral.",
+     "accept": [
+      "too dry for forest",
+      "cold winter"
+     ]
+    }
+   ],
+   "sample": "Temperate grassland. With summers of 24 °C, 350 mm is too little for a forest. Winters of −3 °C are too cold for savanna or chaparral."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How steep is the change in temperature in the thermocline, in °C per meter? Show your work.",
+   "rubric": [
+    {
+     "point": "The thermocline lies between 9 and 12 m.",
+     "accept": [
+      "9 to 12 m"
+     ]
+    },
+    {
+     "point": "(22 − 13)/3 = 3 °C per meter.",
+     "accept": [
+      "3"
+     ]
+    }
+   ],
+   "sample": "Between 9 and 12 m the water cools by $22 - 13 = 9$ °C in 3 m, so 3 °C per meter.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         22,
+         13
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "°C/m",
+     "units": [
+      "°C per meter",
+      "°C"
+     ],
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "That is the change over 3 m. Divide by 3."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           23,
+           7
+          ]
+         },
+         38
+        ]
+       },
+       "why": "That is the average from 2 m to 40 m. Use the layer where the change is fastest."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Fish kept in deep cages at 40 m died in August. Those at 9 m lived. Explain, and predict how the oxygen at 40 m changes in fall.",
+   "rubric": [
+    {
+     "point": "Decomposers at depth use up the oxygen, and the warm layer on top keeps new oxygen from mixing in.",
+     "accept": [
+      "no mixing in summer",
+      "oxygen used up by decomposers"
+     ]
+    },
+    {
+     "point": "In fall the surface cools, the lake turns over, and oxygen reaches 40 m again.",
+     "accept": [
+      "turnover raises the oxygen"
+     ]
+    }
+   ],
+   "sample": "At 40 m there is just 0.5 mg/L. Decomposers have used up the oxygen, and warm water floats on top, so nothing mixes down. In fall the surface cools to the temperature of the deep water, wind mixes the lake, and the oxygen at 40 m rises."
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "id": "frq-population-ecology-newts-in-a-quarry",
+ "type": "problem",
+ "points": 10,
+ "title": "Newts in an old quarry",
+ "units": [
+  "population-ecology"
+ ],
+ "topics": [
+  "population-density-survivorship",
+  "exponential-logistic-growth",
+  "population-limits-life-history"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A pond fills with newts",
+  "text": "A quarry was closed and its pit filled with rain. Fifty adult newts were released there. The table gives the number of adults in later springs, estimated by mark-recapture. In year 12, biologists marked 120 adults. A week later they caught 150, and 45 of them carried a mark.",
+  "table": {
+   "caption": "Adult newts in the quarry pond (invented data for practice)",
+   "cols": [
+    "Year",
+    "Adults",
+    "Eggs per female that became adults"
+   ],
+   "rows": [
+    [
+     "0",
+     "50",
+     "1.9"
+    ],
+    [
+     "3",
+     "100",
+     "1.8"
+    ],
+    [
+     "6",
+     "190",
+     "1.3"
+    ],
+    [
+     "9",
+     "340",
+     "0.6"
+    ],
+    [
+     "12",
+     "?",
+     "0.3"
+    ],
+    [
+     "15",
+     "405",
+     "0.3"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the number of adults in year 12. Show your work. Then name one thing that could make this estimate too high.",
+   "rubric": [
+    {
+     "point": "N = 120 × 150 / 45 = 400.",
+     "accept": [
+      "400"
+     ]
+    },
+    {
+     "point": "For example: marks were lost, marked newts avoided being caught, or newts moved in or out during the week.",
+     "accept": [
+      "loss of marks",
+      "trap avoidance"
+     ]
+    }
+   ],
+   "sample": "$N = \\frac{120 \\times 150}{45} = 400$. If some marks were lost within the week, too few marked newts are found, and the estimate is too high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "markRecapture",
+      "args": [
+       120,
+       150,
+       45
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           120,
+           45
+          ]
+         },
+         150
+        ]
+       },
+       "why": "The number with a mark goes below the line."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         120,
+         105
+        ]
+       },
+       "why": "That counts just the newts you have seen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What was the per capita growth rate from year 0 to year 3, per year? What is the doubling time at that rate?",
+   "rubric": [
+    {
+     "point": "r = ln(100/50)/3 = 0.23 per year.",
+     "accept": [
+      "0.23",
+      "0.231"
+     ]
+    },
+    {
+     "point": "The doubling time is 3 years: the number doubled from 50 to 100.",
+     "accept": [
+      "3 years",
+      "0.693/0.231"
+     ]
+    }
+   ],
+   "sample": "$r = \\frac{\\ln 2}{3} = 0.23$ per year. The doubling time is 3 years, as the counts show directly.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "rFromCounts",
+      "args": [
+       50,
+       100,
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "per year",
+     "units": [
+      "1/year",
+      "/year"
+     ],
+     "askUnit": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ln",
+        "args": [
+         2
+        ]
+       },
+       "why": "Divide by the 3 years."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         3
+        ]
+       },
+       "why": "100% in 3 years is not 33% a year when growth builds on growth."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Exponential growth at this rate would give 800 adults in year 12. Which model fits the whole table better? Give the carrying capacity, and explain what the last column says about the cause.",
+   "rubric": [
+    {
+     "point": "The logistic model: growth slows and the number levels off at about 400.",
+     "accept": [
+      "K about 400",
+      "logistic"
+     ]
+    },
+    {
+     "point": "Fewer young per female grow up as density rises: density-dependent.",
+     "accept": [
+      "density-dependent"
+     ]
+    },
+    {
+     "point": "A cause that fits, such as less food per tadpole, or adults that eat eggs or tadpoles.",
+     "accept": [
+      "less food",
+      "cannibalism",
+      "disease"
+     ]
+    }
+   ],
+   "sample": "The logistic model. The number levels off at about 400, so K is about 400 adults. The young that grow up per female fall from 1.9 to 0.3 as the pond fills, so a density-dependent factor is at work, for example less food for each tadpole."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In year 16 a hot summer dries the pond, and 70% of the adults die. Is this factor density-dependent? What does the logistic model predict for the years after, if the pond fills again?",
+   "rubric": [
+    {
+     "point": "No: a drying pond would take the same share at any density.",
+     "accept": [
+      "density-independent"
+     ]
+    },
+    {
+     "point": "The number is far below K, so growth per head is high again, and the population climbs back toward 400.",
+     "accept": [
+      "fast growth, then levels off"
+     ]
+    }
+   ],
+   "sample": "No. The drought would kill about the same share whether there were 50 or 400. Afterward about 120 adults are left, well below K. Growth per head is high again, and the population should climb back to about 400."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Two other ponds lie within reach of young newts. Explain how they could matter if the quarry pond lost all its newts.",
+   "rubric": [
+    {
+     "point": "The ponds form a metapopulation: young newts from the others can settle the empty pond again.",
+     "accept": [
+      "metapopulation",
+      "recolonization"
+     ]
+    }
+   ],
+   "sample": "The three ponds together are a metapopulation. If one goes empty, young newts from the others can settle it again, as long as they can cross the land in between."
+  }
+ ]
+}
