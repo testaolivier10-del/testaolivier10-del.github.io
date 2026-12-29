@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "homeostasis-s1": {
+   "kind": "quantitative",
+   "title": "A walk into a cold store",
+   "text": "A worker goes from a hall at 22 °C into a cold store at 4 °C and stays for 40 minutes. The set point for core temperature is 37.0 °C throughout.",
+   "invented": true,
+   "table": {
+    "caption": "Measurements in the cold (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Core temperature (°C)",
+     "Skin of the hand (°C)",
+     "Blood flow in the hand (mL/min per 100 mL)",
+     "Heat made (watts)"
+    ],
+    "rows": [
+     [
+      "0",
+      "37.0",
+      "32",
+      "10",
+      "100"
+     ],
+     [
+      "10",
+      "36.9",
+      "24",
+      "3",
+      "130"
+     ],
+     [
+      "20",
+      "36.8",
+      "19",
+      "2",
+      "210"
+     ],
+     [
+      "40",
+      "36.8",
+      "16",
+      "2",
+      "220"
+     ]
+    ]
+   }
+  },
+  "homeostasis-s2": {
+   "kind": "quantitative",
+   "title": "Two people with a temperature of 38.8 °C",
+   "text": "Jo has the flu. Sam has just finished a hard run on a hot day. Both have a core temperature of 38.8 °C at noon. The table shows what each one's body is doing.",
+   "invented": true,
+   "table": {
+    "caption": "Same temperature, different states (invented data for practice)",
+    "cols": [
+     "",
+     "Jo (flu)",
+     "Sam (run)"
+    ],
+    "rows": [
+     [
+      "Feels",
+      "cold",
+      "hot"
+     ],
+     [
+      "Skin",
+      "pale and dry",
+      "flushed and wet"
+     ],
+     [
+      "Muscles",
+      "shivering",
+      "at rest"
+     ],
+     [
+      "Temperature one hour ago",
+      "37.2 °C",
+      "38.9 °C"
+     ]
+    ]
+   }
+  },
+  "homeostasis-s3": {
+   "kind": "quantitative",
+   "title": "A day of temperature",
+   "text": "Core temperature of one healthy volunteer over 24 hours in bed, with the same small snack every hour and dim light.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature over one day (invented data for practice)",
+    "cols": [
+     "Clock time",
+     "Core temperature (°C)"
+    ],
+    "rows": [
+     [
+      "04:00",
+      "36.4"
+     ],
+     [
+      "08:00",
+      "36.7"
+     ],
+     [
+      "12:00",
+      "37.0"
+     ],
+     [
+      "16:00",
+      "37.2"
+     ],
+     [
+      "20:00",
+      "37.1"
+     ],
+     [
+      "24:00",
+      "36.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-homeostasis-1",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does homeostasis mean?",
+   "options": [
+    "Conditions inside the body are set to one fixed value for life",
+    "The inside of the body has the same conditions as the outside",
+    "Conditions inside the body are held within narrow ranges",
+    "The cells of the body stop exchanging substances with the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word joins the Greek for \"similar\" and \"standing still\". Walter Cannon chose \"similar\", not \"same\", because values vary.",
+    "options": [
+     "Values move all the time, within a range.",
+     "It is the reverse: the inside stays steady although the outside changes.",
+     "Right: they vary a little, and are pulled back when they drift.",
+     "Steady conditions depend on constant exchange."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-2",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a control system, what does the integrating center do?",
+   "options": [
+    "It measures the regulated variable directly",
+    "It compares the reading with the set point and sends commands",
+    "It carries out the correction by moving, warming or releasing something",
+    "It changes the outside world so that no correction is needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sensor, integrating center, effector: measure, compare, act.",
+    "options": [
+     "That is the job of the sensor.",
+     "Right: it stands between the sensor and the effectors.",
+     "That is what an effector does.",
+     "Control systems act on the body. Putting on a coat is behavior, a separate tool."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-3",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the error signal for core temperature at 20 minutes, in °C? Use actual value minus set point, and give the sign.",
+   "stimulus": "homeostasis-s1",
+   "why": {
+    "correct": "$36.8 - 37.0 = -0.2$ °C. The minus sign says that the body is too cold."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36.8,
+      37
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "You subtracted the wrong way round. Take the actual value minus the set point, so a body that is too cold gives a negative number."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19,
+        37
+       ]
+      },
+      "why": "That uses the skin of the hand. The question is about core temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-4",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measurement in the table is the regulated variable?",
+   "stimulus": "homeostasis-s1",
+   "options": [
+    "Core temperature",
+    "Skin temperature of the hand",
+    "Blood flow in the hand",
+    "Heat made by the body"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The regulated variable is the one that stays nearly level. The body pays for that by letting other things change a lot.",
+    "options": [
+     "Right: it is sensed and defended, and it hardly moved.",
+     "It fell by 16 °C. The body let it fall in order to keep heat in the core.",
+     "This was changed on purpose, to correct something else.",
+     "This rose on purpose, to correct something else."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-5",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The worker's hands turn cold and pale. What is happening?",
+   "stimulus": "homeostasis-s1",
+   "options": [
+    "Control of temperature has failed in the hands",
+    "The set point has fallen to match the cold store",
+    "The hands are making less heat than before, so the blood stays away",
+    "Narrowed vessels keep warm blood away from the cold surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vessels in the skin are effectors for core temperature. Hands are cooled so that the core is not.",
+    "options": [
+     "The control system is doing this. It is a response, not a failure.",
+     "The set point is still 37.0 °C, and heat production rose to defend it.",
+     "The order is reversed: less blood brings less warmth to the hands.",
+     "Right: the muscle in the vessel walls is an effector. Less heat is lost through the skin."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-6",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did heat production rise from 0 to 40 minutes?",
+   "stimulus": "homeostasis-s1",
+   "why": {
+    "correct": "$\\frac{220 - 100}{100} \\times 100 = 120\\%$. It more than doubled, mostly by shivering."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        220,
+        100
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 220,
+      "why": "That is the final value as a percentage of the first. The rise is the difference, 120 watts."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          220,
+          100
+         ]
+        },
+        220
+       ]
+      },
+      "why": "You divided by the final value. A percentage rise is compared with the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-7",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains why Jo shivers at 38.8 °C?",
+   "stimulus": "homeostasis-s2",
+   "options": [
+    "Jo's sensors no longer detect heat",
+    "Jo's set point has moved above 38.8 °C",
+    "Jo's muscles are damaged by the infection",
+    "Jo's skin is losing heat faster than it can be made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fever is a raised set point. The body then defends the higher value, with chills on the way up.",
+    "options": [
+     "Jo's system reacts in a coordinated way. It works, but toward another goal.",
+     "Right: compared with the new set point, 38.8 °C is too cold.",
+     "Shivering is a normal response to being below the set point.",
+     "Pale, dry skin loses little heat, and Jo's temperature is rising."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-8",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose Jo's set point is now 39.5 °C and Sam's is still 37.0 °C. What is Jo's error signal, in °C (actual minus set point)?",
+   "stimulus": "homeostasis-s2",
+   "why": {
+    "correct": "$38.8 - 39.5 = -0.7$ °C, so Jo's body warms itself. Sam's is $38.8 - 37.0 = +1.8$ °C, so Sam's body cools itself."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38.8,
+      39.5
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That uses 37.0 °C, which is Sam's set point. Jo's has moved to 39.5 °C."
+     },
+     {
+      "value": 0.7,
+      "why": "Check the order: actual minus set point is negative here, because Jo is below the set point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-9",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Jo's fever breaks: the set point drops back to 37.0 °C while the core is still at 39.4 °C. What happens next?",
+   "stimulus": "homeostasis-s2",
+   "options": [
+    "Jo shivers harder until the core is at 37.0 °C",
+    "Nothing changes until the core has cooled by itself",
+    "Jo sweats, and the skin turns red",
+    "Jo's skin turns pale and dry to keep the heat in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same core temperature can bring chills or sweat. What matters is the difference from the set point.",
+    "options": [
+     "Shivering makes heat. Jo is now far above the set point.",
+     "The error is now large, and it starts responses at once.",
+     "Right: the error is now +2.4 °C, so the body gets rid of heat.",
+     "That is the response to being below the set point."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-10",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the two is the better example of a control system that is overwhelmed rather than reset?",
+   "stimulus": "homeostasis-s2",
+   "options": [
+    "Jo, because the temperature is still rising",
+    "Jo, because an illness is involved",
+    "Neither, because both are above 37.0 °C for a good reason",
+    "Sam, whose body made heat faster than it could lose it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Overwhelmed: the value leaves the set point. Reset: the set point moves and the value follows.",
+    "options": [
+     "It rises because the body is working to raise it.",
+     "Illness here changed the set point. The control system follows it.",
+     "A reason exists in both cases. The question is whether the set point moved.",
+     "Right: Sam is above an unchanged set point, and all responses point toward cooling."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-11",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the difference between the highest and the lowest value, in °C?",
+   "stimulus": "homeostasis-s3",
+   "why": {
+    "correct": "$37.2 - 36.4 = 0.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      37.2,
+      36.4
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36.7,
+        36.4
+       ]
+      },
+      "why": "That is the change from 04:00 to the end of the day. Find the highest value first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-12",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The volunteer stayed in bed and ate the same all day. What does the pattern suggest?",
+   "stimulus": "homeostasis-s3",
+   "options": [
+    "The set point itself moves with the time of day",
+    "Temperature is not regulated in healthy people",
+    "The snacks in the afternoon warmed the volunteer up",
+    "The thermometer drifted upward during the day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Set points can follow a daily rhythm. For this reason a \"normal\" value often depends on the time of day.",
+    "options": [
+     "Right: activity, meals and light were the same, so the change comes from inside.",
+     "A swing of 0.8 °C is small. Without control it would drift with the room.",
+     "The snacks were the same each hour.",
+     "It read 36.7 °C at 08:00 and again at 24:00."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-13",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic calls a morning reading of 37.3 °C at 05:00 \"normal, below 37.5 °C\". What does the table add?",
+   "stimulus": "homeostasis-s3",
+   "options": [
+    "It confirms that 37.3 °C is normal at each hour of the day",
+    "For this hour, 37.3 °C is high, so a mild fever is possible",
+    "The reading is likely to be an error, as mornings are cold",
+    "A fever is ruled out until the afternoon value is known"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A value has meaning only against the range for the same conditions.",
+    "options": [
+     "The volunteer's value near that hour was about 36.4 °C.",
+     "Right: the usual value then is near its lowest point.",
+     "A reading can be real and still be unusual.",
+     "A fever can show at any hour. It is judged against the usual value for that hour."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-14",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The glucose level of the blood rises after a meal, and the pancreas releases the hormone insulin. Complete the statement.",
+   "why": {
+    "correct": "One cell can do two jobs: these pancreas cells measure glucose and also send the command."
+   },
+   "specific": {
+    "frame": "The regulated variable is ___. The sensor and integrating center are ___. The effectors include ___.",
+    "slots": {
+     "a": {
+      "label": "Regulated variable",
+      "options": [
+       "the glucose level of the blood",
+       "the insulin level of the blood",
+       "the size of the meal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin is the message. Its level is changed in order to control something else.",
+       "2": "A meal disturbs the system. It is not held steady by it."
+      }
+     },
+     "b": {
+      "label": "Sensor and integrating center",
+      "options": [
+       "cells in the pancreas",
+       "muscle and liver cells",
+       "taste cells on the tongue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They respond to insulin. They do not decide how much is released.",
+       "2": "They do not measure the glucose level of the blood."
+      }
+     },
+     "c": {
+      "label": "Effectors",
+      "options": [
+       "muscle and liver cells that take up glucose",
+       "the cells that release insulin",
+       "the stomach, which empties the meal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They send the command. The effectors carry it out.",
+       "2": "That adds glucose. It is not the correction."
+      }
+     }
+    },
+    "model": "The regulated variable is the glucose level of the blood. The sensor and integrating center are cells in the pancreas. The effectors include muscle and liver cells that take up glucose."
+   }
+  },
+  {
+   "id": "hph-homeostasis-15",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are regulated variables, that is, sensed and held near a set point? Select all that apply.",
+   "options": [
+    "The potassium concentration of the blood",
+    "Heart rate",
+    "The pressure in the large arteries",
+    "The rate of sweating"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask: does the body defend this value, or use it to defend another one?",
+    "options": [
+     "Right: it is sensed and kept within about 3.5 to 5.0 mM.",
+     "Not right: it goes from 60 to 180 beats/min as needed. It is changed in order to hold blood pressure and other things steady.",
+     "Right: stretch sensors in the artery walls report it to the brain.",
+     "Not right: sweating is a response that helps to hold core temperature."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-16",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A thin probe cools one small area of an animal's brain. The animal starts to shiver, although its skin and the rest of its core are at their usual temperature. What does this show?",
+   "options": [
+    "The set point of the animal has moved downward",
+    "Shivering muscles are able to sense their own temperature",
+    "The skin has no sensors for temperature",
+    "That area of the brain senses temperature"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To find a sensor, change the variable at one place only and see if the response comes. For core temperature there are sensors in the brain as well as in the skin.",
+    "options": [
+     "A lower set point would make the animal feel too warm. It would not shiver.",
+     "The muscles were not cooled. Something else gave the signal.",
+     "The skin may well have them. This test did not cool the skin.",
+     "Right: only that area was cooled, and the response followed."
+    ]
+   }
+  },
+  {
+   "id": "hph-homeostasis-17",
+   "unit": "physiology-foundations",
+   "topic": "homeostasis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood test lists a \"reference range\" that covers the middle 95% of healthy people. A healthy person has 20 independent tests. About how many are expected to fall outside the range?",
+   "options": [
+    "0, because the person is healthy",
+    "5, because the ranges leave out 5%",
+    "1, because 5% of 20 is 1",
+    "10, because half of people are above average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A reference range describes a group. It is not the set point of a person.",
+    "options": [
+     "The range leaves out 5% of healthy people by definition.",
+     "5% of 20 tests is not 5 tests.",
+     "Right: a single value just outside a range is common in health.",
+     "The range is much wider than the average."
+    ]
+   }
+  }
+ ]
+}
