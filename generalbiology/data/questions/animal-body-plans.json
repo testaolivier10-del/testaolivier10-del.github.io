@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "animal-body-plans-s1": {
+   "kind": "quantitative",
+   "title": "Four animals from a seafloor sample",
+   "text": "A student studies four animals and their embryos.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from the lab (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Symmetry of the adult",
+     "Germ layers",
+     "Body cavity",
+     "First opening of the gut becomes"
+    ],
+    "rows": [
+     [
+      "K",
+      "radial",
+      "2",
+      "none",
+      "the only opening"
+     ],
+     [
+      "L",
+      "bilateral",
+      "3",
+      "lined by mesoderm all around",
+      "the mouth"
+     ],
+     [
+      "M",
+      "bilateral",
+      "3",
+      "touches mesoderm on one side",
+      "the mouth"
+     ],
+     [
+      "N",
+      "bilateral",
+      "3",
+      "lined by mesoderm all around",
+      "the anus"
+     ]
+    ]
+   }
+  },
+  "animal-body-plans-s2": {
+   "kind": "visual",
+   "title": "Three bodies",
+   "text": "Each drawing is a cut across the body of an animal with three germ layers.",
+   "invented": true,
+   "figure": "animal-body-plans-letters"
+  },
+  "animal-body-plans-s3": {
+   "kind": "quantitative",
+   "title": "How many are there?",
+   "text": "A count of all animal species described up to 2013, fossils included. “With a skull” means fishes, frogs and their kin, reptiles, birds and mammals.",
+   "source": "Z.-Q. Zhang, Zootaxa 3703, 2013; the row “all other groups” is the rest",
+   "table": {
+    "caption": "Described species of animals",
+    "cols": [
+     "Group",
+     "Described species"
+    ],
+    "rows": [
+     [
+      "Arthropods",
+      "1,302,809"
+     ],
+     [
+      "Mollusks",
+      "118,061"
+     ],
+     [
+      "Animals with a skull",
+      "85,432"
+     ],
+     [
+      "All other groups",
+      "153,118"
+     ],
+     [
+      "All animals",
+      "1,659,420"
+     ]
+    ]
+   }
+  },
+  "animal-body-plans-s4": {
+   "kind": "visual",
+   "title": "Reading the animal tree",
+   "text": "The tree shows nine groups. Numbers mark branch points.",
+   "invented": true,
+   "figure": "animal-body-plans-plain"
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-animal-body-plans-1",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of them could be a jellyfish or a relative of it?",
+   "stimulus": "animal-body-plans-s1",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two germ layers narrow it down at once.",
+    "options": [
+     "Right: radial symmetry and two germ layers fit the cnidarians.",
+     "Three layers and bilateral symmetry rule this out.",
+     "It has three layers and a cavity. Jellyfish have neither.",
+     "It has three layers. Jellyfish have two."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-2",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which animal is most likely a deuterostome, like sea stars and people?",
+   "stimulus": "animal-body-plans-s1",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Deuterostome means “second mouth”: the mouth is the second opening.",
+    "options": [
+     "Animals with two layers split off before protostomes and deuterostomes did.",
+     "Its first opening becomes the mouth, as in protostomes.",
+     "Its first opening becomes the mouth as well.",
+     "Right: the first opening becomes the anus, and the mouth forms later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-3",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "L and M have the same symmetry and layers, and in both the first opening becomes the mouth. How do their bodies differ?",
+   "stimulus": "animal-body-plans-s1",
+   "options": [
+    "L has a gut, and M lacks a gut",
+    "L has a cavity, and M is solid",
+    "In L, mesoderm covers the gut",
+    "In M, muscle also surrounds the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With mesoderm on the gut, the gut can have muscles of its own and move food.",
+    "options": [
+     "Both have an opening that becomes a mouth, so both have a gut.",
+     "Both have a cavity.",
+     "Right: L has a true coelom. In M the gut lies bare in the cavity.",
+     "Muscle comes from mesoderm, and in M there is none on the side of the gut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-4",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What else would you expect of animal K? Select all that apply.",
+   "stimulus": "animal-body-plans-s1",
+   "options": [
+    "A brain at the front end",
+    "Two tissue layers with a jelly between them",
+    "Large muscles made from mesoderm",
+    "A coelom that its data sheet forgot"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The number of layers sets limits on what a body can have.",
+    "options": [
+     "Not right: with radial symmetry there is no front end.",
+     "Right: ectoderm and endoderm form the outer and inner layer.",
+     "Not right: it has no mesoderm.",
+     "Not right: a coelom is lined by mesoderm, and K has none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-5",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which body has a true coelom?",
+   "stimulus": "animal-body-plans-s2",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "Both B and C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the inner edge of the cavity. Is there a red layer around the gut?",
+    "options": [
+     "There is no cavity between the body wall and the gut.",
+     "There is a cavity, but the gut side has no mesoderm.",
+     "Right: the cavity has mesoderm on both sides.",
+     "A cavity has to be lined on all sides to count as a coelom."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-6",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which body can move food along with muscles in the wall of the gut?",
+   "stimulus": "animal-body-plans-s2",
+   "options": [
+    "A alone",
+    "C",
+    "B",
+    "A and B"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In B, food moves when the whole body moves. In C, body and gut move separately.",
+    "options": [
+     "In A the gut is packed in tissue, so it has little freedom to move.",
+     "Right: muscle comes from mesoderm, and C has a layer of it around the gut.",
+     "Its gut has no mesoderm around it, so no muscle layer of its own.",
+     "B lacks mesoderm on its gut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-7",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does fluid in the cavities of B and C do for a soft animal without bones?",
+   "stimulus": "animal-body-plans-s2",
+   "options": [
+    "It carries genes from cell to cell",
+    "It makes the animal lighter than water",
+    "It digests the food",
+    "It keeps the body stiff"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A water balloon keeps its shape for the same reason. Worms move this way.",
+    "options": [
+     "Genes stay in the nucleus.",
+     "The fluid is mostly water, so it does not make the body lighter.",
+     "Digestion takes place in the gut.",
+     "Right: fluid cannot be squeezed smaller, so muscles have something firm to push against."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-8",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the described animal species are arthropods?",
+   "stimulus": "animal-body-plans-s3",
+   "why": {
+    "correct": "$\\frac{1{,}302{,}809}{1{,}659{,}420} = 0.785$, or 78.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1302809,
+      1659420
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        118061,
+        1659420
+       ]
+      },
+      "why": "That is the share of mollusks."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1302809,
+        {
+         "fn": "sub",
+         "args": [
+          1659420,
+          1302809
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the species that are not arthropods. Divide by all of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-9",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many arthropod species as mollusk species have been described?",
+   "stimulus": "animal-body-plans-s3",
+   "why": {
+    "correct": "$\\frac{1{,}302{,}809}{118{,}061} = 11.0$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1302809,
+      118061
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1302809,
+        85432
+       ]
+      },
+      "why": "You divided by the animals with a skull. Mollusks are the second row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-10",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of species that have no skull (roughly the invertebrates). Then give the number.",
+   "stimulus": "animal-body-plans-s3",
+   "why": {
+    "correct": "Subtract the animals with a skull: $1{,}659{,}420 - 85{,}432 = 1{,}573{,}988$. Divide by all: 94.9%."
+   },
+   "setup": {
+    "answer": "(1659420 - 85432) / 1659420 * 100",
+    "mistakes": [
+     {
+      "expr": "85432 / 1659420 * 100",
+      "why": "That is the share that has a skull. Subtract it from the whole first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1659420,
+         85432
+        ]
+       },
+       1659420
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-11",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says: “So there are exactly 1.66 million animal species.” What is wrong with this?",
+   "stimulus": "animal-body-plans-s3",
+   "options": [
+    "The table counts species that have a name",
+    "The table leaves out insects",
+    "The numbers have to be divided by two sexes",
+    "Fossils were not counted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Estimates of the true number run to several million.",
+    "options": [
+     "Right: many more have not been found or described, above all small ones.",
+     "Insects are arthropods and are in the first row.",
+     "Species are counted, not individuals or sexes.",
+     "The text says that they were."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-12",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group in this tree is most closely related to the arthropods?",
+   "stimulus": "animal-body-plans-s4",
+   "options": [
+    "Segmented worms",
+    "Roundworms",
+    "Chordates",
+    "Mollusks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trace both lines back, as in Taxonomy and reading phylogenetic trees.",
+    "options": [
+     "They have segments too, and older books put them together. In this tree they sit with the mollusks.",
+     "Right: the two share branch point 6, the animals that shed their outer layer.",
+     "They are on the other side of branch point 3.",
+     "They meet the arthropods at 5, further back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-13",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the nine groups in the tree are triploblastic?",
+   "stimulus": "animal-body-plans-s4",
+   "why": {
+    "correct": "All groups that come from point 3 have three germ layers. Sponges have no true tissues, and cnidarians have two layers: $9 - 2 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You left out one group. Neither sponges nor cnidarians have three layers."
+     },
+     {
+      "value": 5,
+      "why": "Those are the protostomes. Echinoderms and chordates have three layers too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-14",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Are the invertebrates a clade?",
+   "stimulus": "animal-body-plans-s4",
+   "options": [
+    "Yes, since a backbone is missing in each of them",
+    "Yes, since they share branch point 1",
+    "No, since some chordates are left out",
+    "No, since they do not have a common ancestor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ancestor in, some descendants out: paraphyletic.",
+    "options": [
+     "A missing trait does not make a clade.",
+     "Animals with a backbone come from point 1 as well.",
+     "Right: animals with a backbone are missing. It is a paraphyletic group, useful in daily speech.",
+     "They do: the ancestor of all animals."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-15",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cnidarians have a few nerve cells and tissues but no mesoderm. Where on the tree did mesoderm most likely arise?",
+   "stimulus": "animal-body-plans-s4",
+   "options": [
+    "Before branch point 1",
+    "On the line to the arthropods",
+    "Between 1 and 2",
+    "Between 2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Place a trait on the branch below all the groups that share it.",
+    "options": [
+     "Then sponges and cnidarians should have it or have lost it.",
+     "Then mollusks and chordates would not have it, but they do.",
+     "Then cnidarians would be expected to have it.",
+     "Right: every group that comes from 3 has it, and cnidarians do not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-16",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which germ layer makes which parts?",
+   "why": {
+    "correct": "Outside, middle, inside: the position in the embryo tells you most of it."
+   },
+   "specific": {
+    "frame": "The ectoderm makes the ___. The mesoderm makes the ___. The endoderm makes the ___.",
+    "slots": {
+     "a": {
+      "label": "Ectoderm",
+      "options": [
+       "outer skin and nervous tissue",
+       "muscles",
+       "lining of the gut"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Muscle comes from the middle layer.",
+       "2": "That is the inner layer."
+      }
+     },
+     "b": {
+      "label": "Mesoderm",
+      "options": [
+       "muscles and most organs in between",
+       "outer skin",
+       "lining of the gut"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The skin’s outer layer comes from the outside layer.",
+       "2": "That is the inner layer."
+      }
+     },
+     "c": {
+      "label": "Endoderm",
+      "options": [
+       "lining of the gut",
+       "nervous tissue",
+       "muscles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nerve cells come from the outer layer.",
+       "2": "Muscle comes from the middle layer."
+      }
+     }
+    },
+    "model": "Ectoderm: outer skin and nervous tissue. Mesoderm: muscles and most organs in between. Endoderm: lining of the gut."
+   }
+  },
+  {
+   "id": "gbi-animal-body-plans-17",
+   "unit": "invertebrates",
+   "topic": "animal-body-plans",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of traits describes animals?",
+   "options": [
+    "Many cells, no cell walls, food from other organisms",
+    "Many cells, cell walls of chitin, food absorbed from outside",
+    "One cell, no cell wall, moves with cilia",
+    "Many cells, cell walls of cellulose, photosynthesis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No single trait does it. The combination does.",
+    "options": [
+     "Right: they eat, and their cells are held together by proteins such as collagen.",
+     "That is a fungus.",
+     "That fits some protists.",
+     "That is a plant."
+    ]
+   }
+  }
+ ]
+}
