@@ -1,0 +1,743 @@
+{
+ "stimuli": {
+  "antibody-effector-functions-s1": {
+   "kind": "quantitative",
+   "title": "Four antibodies against one virus",
+   "text": "Mice get one antibody against a respiratory virus, either a day before infection or two days after it. The antibodies differ in their arms or in their stems. Each group has 20 mice.",
+   "invented": true,
+   "table": {
+    "caption": "Mice alive after two weeks (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Blocks entry into cells (%)",
+     "Binds Fc receptors",
+     "Starts complement",
+     "Alive, given before",
+     "Alive, given after"
+    ],
+    "rows": [
+     [
+      "A1",
+      "98",
+      "yes",
+      "yes",
+      "20",
+      "15"
+     ],
+     [
+      "A1, stem change 1",
+      "98",
+      "no",
+      "yes",
+      "18",
+      "4"
+     ],
+     [
+      "A1, stem change 2",
+      "98",
+      "yes",
+      "no",
+      "20",
+      "14"
+     ],
+     [
+      "A2",
+      "3",
+      "yes",
+      "yes",
+      "11",
+      "10"
+     ],
+     [
+      "none",
+      "0",
+      "none given",
+      "none given",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  },
+  "antibody-effector-functions-s2": {
+   "kind": "quantitative",
+   "title": "Counting dead tumor cells",
+   "text": "Tumor cells are loaded with a label that leaks out when they die. Natural killer cells and antibody are added, and the released label is counted. Cells alone release 400 counts, and cells burst with detergent release 4,400.",
+   "invented": true,
+   "table": {
+    "caption": "Label released after 4 hours (invented data for practice)",
+    "cols": [
+     "Added",
+     "Counts released"
+    ],
+    "rows": [
+     [
+      "natural killer cells alone",
+      "560"
+     ],
+     [
+      "natural killer cells + antibody",
+      "2,800"
+     ],
+     [
+      "natural killer cells + antibody without its stem",
+      "520"
+     ],
+     [
+      "antibody alone",
+      "410"
+     ],
+     [
+      "natural killer cells + antibody lacking one sugar on its stem",
+      "3,600"
+     ]
+    ]
+   }
+  },
+  "antibody-effector-functions-s3": {
+   "kind": "quantitative",
+   "title": "How long does an antibody last?",
+   "text": "Several proteins are injected into mice, and the lab follows how fast they vanish from the blood. Some mice lack the neonatal Fc receptor, FcRn.",
+   "invented": true,
+   "table": {
+    "caption": "Half-lives in blood (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Mice",
+     "Half-life (days)"
+    ],
+    "rows": [
+     [
+      "IgG",
+      "ordinary",
+      "7"
+     ],
+     [
+      "IgG",
+      "without FcRn",
+      "1.4"
+     ],
+     [
+      "Fab of the same IgG",
+      "ordinary",
+      "0.1"
+     ],
+     [
+      "IgA",
+      "ordinary",
+      "1"
+     ],
+     [
+      "IgA",
+      "without FcRn",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antibody-effector-functions-1",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which job can the arms of an antibody do without the stem?",
+   "options": [
+    "Killing by natural killer cells",
+    "Starting complement",
+    "Opsonization",
+    "Neutralization"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Arms block. Stems call for help.",
+    "options": [
+     "These cells hold the stem with an Fc receptor.",
+     "C1q binds the stem.",
+     "Phagocytes hold the stem.",
+     "Right: covering the right spot on a virus or toxin is enough."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-2",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which antibody is <b>not</b> a neutralizing antibody?",
+   "stimulus": "antibody-effector-functions-s1",
+   "options": [
+    "A1 with stem change 1",
+    "A1",
+    "A2",
+    "A1 with stem change 2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neutralizing means blocking, not merely binding.",
+    "options": [
+     "Its arms are unchanged, and it blocks 98%.",
+     "It blocks 98% of entry.",
+     "Right: it binds the virus and blocks just 3% of entry.",
+     "It lacks the start of complement but still blocks 98%."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-3",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which stem function matters most when the antibody is given after infection?",
+   "stimulus": "antibody-effector-functions-s1",
+   "options": [
+    "Binding to the virus",
+    "Neither of the two",
+    "Starting complement",
+    "Binding to Fc receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two days after infection many cells already hold the virus. They have to be found and removed.",
+    "options": [
+     "The stem does not bind the virus, and the arms are the same in the three versions.",
+     "Stem change 1 makes a large difference.",
+     "Without it 14 of 20 survive, almost as many as with it.",
+     "Right: without it survival falls from 15 to 4 of 20."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-4",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Given before infection, A1 with stem change 1 still protects 18 of 20 mice. Why?",
+   "stimulus": "antibody-effector-functions-s1",
+   "options": [
+    "Its arms bind the virus better before infection",
+    "Its stem binds Fc receptors better before infection",
+    "The virus fails to start complement in these mice",
+    "Blocking entry early can stop the infection at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Neutralization works best as prevention.",
+    "options": [
+     "The arms are the same molecules in both groups.",
+     "The change removes that binding at any time.",
+     "The antibody can start it. That does not explain the difference between before and after.",
+     "Right: few cells are infected, so few need to be removed."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-5",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A2 does not neutralize. How can it still save some of the mice?",
+   "stimulus": "antibody-effector-functions-s1",
+   "options": [
+    "Its stem can block the virus by binding to its envelope",
+    "Its arms can block the virus after it has entered a cell",
+    "Its stem can bring cells and complement to infected cells",
+    "Its arms can cut the proteins on the surface of the virus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "11 and 10 of 20 against 3 of 20 without antibody: a real effect without blocking.",
+    "options": [
+     "The stem does not bind the virus.",
+     "Antibodies in the blood do not reach the inside of cells.",
+     "Right: binding is enough for that, wherever on the surface the epitope is.",
+     "Antibodies bind. They do not cut."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-6",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the tumor cells is killed by natural killer cells with the normal antibody?",
+   "stimulus": "antibody-effector-functions-s2",
+   "why": {
+    "correct": "Take away the leak of cells alone, on top and below: $\\frac{2800 - 400}{4400 - 400} = \\frac{2400}{4000} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificLysis",
+     "args": [
+      2800,
+      400,
+      4400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2800,
+        4400
+       ]
+      },
+      "why": "Subtract the 400 counts that leak without any killing, from both numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-7",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rows show that the stem of the antibody is needed?",
+   "stimulus": "antibody-effector-functions-s2",
+   "options": [
+    "Killer cells alone, and with the sugar missing",
+    "With and without the stem, both with killer cells",
+    "Antibody alone, and with the sugar missing",
+    "Killer cells alone, and antibody alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fair comparison changes one thing.",
+    "options": [
+     "The change is antibody or no antibody, not stem or no stem.",
+     "Right: 2,800 against 520 counts, and nothing else differs.",
+     "Two things differ between these rows.",
+     "These show that neither works alone. They do not test the stem."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-8",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many percentage points does the antibody without the sugar beat the normal antibody?",
+   "stimulus": "antibody-effector-functions-s2",
+   "why": {
+    "correct": "$\\frac{3600 - 400}{4000} = 80\\%$, and $80 - 60 = 20$ points. Some cancer drugs are made without this sugar (fucose), because the killer cell holds them more tightly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "specificLysis",
+       "args": [
+        3600,
+        400,
+        4400
+       ]
+      },
+      {
+       "fn": "specificLysis",
+       "args": [
+        2800,
+        400,
+        4400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        800,
+        4400
+       ]
+      },
+      "why": "Use the range between the leak and the maximum, 4,000 counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-9",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the IgG is left after 14 days in ordinary mice?",
+   "stimulus": "antibody-effector-functions-s3",
+   "why": {
+    "correct": "14 days is two half-lives: $\\frac{1}{2} \\times \\frac{1}{2} = 25\\%$. Without FcRn it would be 10 half-lives, and 0.1% would be left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "halfLife",
+       "args": [
+        1,
+        14,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "halfLife",
+         "args": [
+          1,
+          14,
+          1.4
+         ]
+        }
+       ]
+      },
+      "why": "That is for mice without FcRn. Use 7 days."
+     },
+     {
+      "value": 50,
+      "why": "That is what is left after one half-life, 7 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-10",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison with IgA show?",
+   "stimulus": "antibody-effector-functions-s3",
+   "options": [
+    "FcRn protects each protein that is in the blood",
+    "FcRn makes new IgG and does not make any IgA",
+    "FcRn protects IgG and does not protect IgA",
+    "FcRn breaks down IgA and does not touch IgG"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IgA serves as a control: it shows that mice without FcRn do not lose all proteins faster.",
+    "options": [
+     "IgA has the same half-life in both kinds of mice.",
+     "The proteins were injected. The mice lose them at different speeds.",
+     "Right: losing the receptor changes IgG alone.",
+     "IgA lasts 1 day with and without the receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-11",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "FcRn holds IgG at pH 6 and lets go at pH 7.4. Why does recycling depend on both?",
+   "stimulus": "antibody-effector-functions-s3",
+   "options": [
+    "It holds in the blood and lets go in the acid vesicle",
+    "It holds in the acid vesicle and lets go in blood",
+    "It lets go at both places to keep the receptor empty",
+    "It holds at both places to carry IgG to and fro"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Proteins without a receptor in the vesicle go on to be digested.",
+    "options": [
+     "Then IgG would be handed over for breakdown.",
+     "Right: the vesicle inside the cell is near pH 6, and the blood is at 7.4.",
+     "Then IgG would be broken down with the other proteins.",
+     "If it did not let go in the blood, the IgG would not be free again."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-12",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug is made of Fab pieces, with a half-life in these mice of 0.1 days. How many hours pass until one eighth is left?",
+   "stimulus": "antibody-effector-functions-s3",
+   "why": {
+    "correct": "One eighth is three half-lives: $3 \\times 0.1 = 0.3$ days, which is 7.2 hours. The Fab has no stem for FcRn, and it is small enough for the kidney to filter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "timeToLevel",
+       "args": [
+        8,
+        1,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "timeToLevel",
+       "args": [
+        8,
+        1,
+        0.1
+       ]
+      },
+      "why": "That is in days. Multiply by 24 for hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-13",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The blood is full of free IgG. Why does it not keep macrophages switched on all the time?",
+   "options": [
+    "Single stems bind weakly or do not link receptors",
+    "Free IgG is found in tissues and is kept out of blood",
+    "Free IgG has no stem until it has found an antigen",
+    "Macrophages carry Fc receptors for IgE but not for IgG"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Again avidity decides. One IgG says little, and a coat of IgG says a lot.",
+    "options": [
+     "Right: a signal needs several receptors pulled together by a coated target.",
+     "IgG is the main antibody of the blood.",
+     "The stem is part of the protein from the start.",
+     "They carry several kinds of receptor for IgG."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-14",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mast cell carries IgE that fits a protein from a worm. Which molecule can set off the mast cell?",
+   "options": [
+    "A single small hapten that fits the IgE",
+    "A free Fc region of another IgE antibody",
+    "A worm protein with several copies of the epitope",
+    "A worm protein that the IgE does not fit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The IgE is already in place. What is missing is the link.",
+    "options": [
+     "It fills one site and links nothing.",
+     "It might fill empty receptors, but it links none of them.",
+     "Right: it links two or more IgE molecules, and with them their receptors.",
+     "No binding, no signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-15",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient has 3.0 nM of a toxin in the blood. Each IgG can hold two toxin molecules. If binding were perfect, what is the lowest concentration of IgG, in nM, that could neutralize all of it?",
+   "why": {
+    "correct": "Two sites on each IgG: $\\frac{3.0}{2} = 1.5$ nM. Doctors give far more, so that nearly every toxin molecule is held and stays held."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Each antibody holds two toxins, so fewer antibodies than toxins are needed. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-16",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has antibodies, but they are all IgG4, a subclass that hardly binds C1q or most Fc receptors. Which job is still done well? Select all that apply.",
+   "options": [
+    "Blocking a toxin from binding to cells",
+    "Starting the classical pathway",
+    "Coating bacteria for uptake by neutrophils",
+    "Killing of coated cells by natural killer cells"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Some antibody drugs use IgG4 on purpose: they should block a target without harming the cell that carries it.",
+    "options": [
+     "The arms are enough for that.",
+     "C1q does not bind IgG4 well.",
+     "That too depends on Fc receptors.",
+     "The killer cell needs a stem that its Fc receptor can hold."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-17",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs match an antibody with a cell that holds its stem? Select all that apply.",
+   "options": [
+    "IgE and the mast cell",
+    "IgM and the red blood cell",
+    "IgG and the natural killer cell",
+    "IgD and the neutrophil"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The receptor is named for the class: γ for IgG, ε for IgE, α for IgA.",
+    "options": [
+     "Through FcεRI, which holds IgE very tightly.",
+     "Red blood cells carry CR1, a receptor for complement, and no receptor for IgM.",
+     "Through FcγRIII, also called CD16.",
+     "No such pair is known to matter in defense."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-effector-functions-18",
+   "unit": "antibodies-complement",
+   "topic": "antibody-effector-functions",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "An infected cell shows viral proteins on its surface, and IgG binds them. Complete the chain.",
+   "why": {
+    "correct": "The antibody supplies the aim, and the cell supplies the weapon."
+   },
+   "specific": {
+    "frame": "The ___ of the IgG point away from the cell. A natural killer cell holds them with its ___. It then ___.",
+    "slots": {
+     "a": {
+      "label": "Part of the antibody",
+      "options": [
+       "stems",
+       "arms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The arms are holding the viral proteins."
+      }
+     },
+     "b": {
+      "label": "On the killer cell",
+      "options": [
+       "Fc receptors",
+       "complement receptors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those hold pieces of C3. The question is about the antibody itself."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "kills the infected cell",
+       "swallows the infected cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swallowing is the work of phagocytes. Natural killer cells release toxic proteins at the contact."
+      }
+     }
+    },
+    "model": "The stems of the IgG point away from the cell. A natural killer cell holds them with its Fc receptors. It then kills the infected cell."
+   }
+  }
+ ]
+}
