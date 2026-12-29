@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "exponential-logistic-growth-s1": {
+   "kind": "quantitative",
+   "title": "Muskoxen on an island",
+   "text": "Forty muskoxen are set free on a large island without predators. They are counted every five years.",
+   "invented": true,
+   "table": {
+    "caption": "Counts after the release (invented data for practice)",
+    "cols": [
+     "Year",
+     "Muskoxen"
+    ],
+    "rows": [
+     [
+      "0",
+      "40"
+     ],
+     [
+      "5",
+      "66"
+     ],
+     [
+      "10",
+      "109"
+     ],
+     [
+      "15",
+      "180"
+     ]
+    ]
+   }
+  },
+  "exponential-logistic-growth-s2": {
+   "kind": "quantitative",
+   "title": "Wild boar in a fenced forest",
+   "text": "A forest can support 800 wild boar over the long run. The population follows the logistic model with a highest rate of 0.50 per year.",
+   "invented": true,
+   "table": {
+    "caption": "Growth at five sizes (invented data for practice)",
+    "cols": [
+     "Number of boar, <i>N</i>",
+     "Room left, $1 - N/K$",
+     "Growth, boar per year"
+    ],
+    "rows": [
+     [
+      "50",
+      "0.94",
+      "23"
+     ],
+     [
+      "200",
+      "0.75",
+      "?"
+     ],
+     [
+      "400",
+      "0.50",
+      "100"
+     ],
+     [
+      "600",
+      "0.25",
+      "75"
+     ],
+     [
+      "800",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "exponential-logistic-growth-s3": {
+   "kind": "quantitative",
+   "title": "A floating fern takes over a pond",
+   "text": "A small floating fern gets into a garden pond. The owner measures the area it covers.",
+   "invented": true,
+   "table": {
+    "caption": "Fern on the pond (invented data for practice)",
+    "cols": [
+     "Day",
+     "Area covered (m²)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.2"
+     ],
+     [
+      "4",
+      "4.5"
+     ],
+     [
+      "8",
+      "14"
+     ],
+     [
+      "12",
+      "29"
+     ],
+     [
+      "16",
+      "41"
+     ],
+     [
+      "20",
+      "46.2"
+     ],
+     [
+      "24",
+      "47.8"
+     ],
+     [
+      "28",
+      "48.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-exponential-logistic-growth-1",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In exponential growth, what stays the same over time?",
+   "options": [
+    "The number of animals added each year",
+    "The number of animals in the population",
+    "The share of the food that is left",
+    "The growth rate per animal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Constant per head, growing in total: that is what makes the curve bend upward.",
+    "options": [
+     "It rises, because there are more and more parents.",
+     "Then there would be no growth.",
+     "Exponential growth assumes that food never runs short.",
+     "Right: r is constant. The number added is r times N, and N grows."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-2",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is r, per year, from year 0 to year 10? Use $r = \\frac{\\ln(N_t / N_0)}{t}$.",
+   "stimulus": "exponential-logistic-growth-s1",
+   "why": {
+    "correct": "$\\frac{109}{40} = 2.725$, and $\\ln 2.725 = 1.00$. Divided by 10 years: $r = 0.10$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rFromCounts",
+     "args": [
+      40,
+      109,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "units": [
+     "1/year",
+     "/year"
+    ],
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          109,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the 10 years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          109,
+          40
+         ]
+        },
+        400
+       ]
+      },
+      "why": "You used the starting number as if it had not grown. Use the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-3",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The herd grows with $r = 0.10$. How many years does it take to double?",
+   "stimulus": "exponential-logistic-growth-s1",
+   "why": {
+    "correct": "$\\frac{0.693}{0.10} = 6.9$ years. The counts agree: from 40 to 66 in 5 years, and past 80 in about 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "doubling",
+     "args": [
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is 1 divided by r. A doubling needs 0.693 divided by r."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-4",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the herd kept growing at $r = 0.10$ per year, how many muskoxen would there be in year 30?",
+   "stimulus": "exponential-logistic-growth-s1",
+   "why": {
+    "correct": "$N = 40 \\times e^{0.10 \\times 30} = 40 \\times e^{3} = 40 \\times 20.1 = 803$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expGrow",
+     "args": [
+      40,
+      0.1,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "muskoxen",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        4
+       ]
+      },
+      "why": "You added 10% of the first 40 each year. The herd that grows is the larger one."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        3
+       ]
+      },
+      "why": "40 × 0.10 × 30 is what a constant gain would add. Use e to the power 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-5",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the number for year 30 a doubtful forecast?",
+   "stimulus": "exponential-logistic-growth-s1",
+   "options": [
+    "The formula works just for whole decades",
+    "It assumes that food will not run short",
+    "Muskoxen do not breed after year 15",
+    "The count in year 0 was a guess"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An exponential forecast says what happens if nothing changes. With more animals, something does.",
+    "options": [
+     "It works for any time.",
+     "Right: the first 15 years say nothing about what 800 grazers will find.",
+     "Young ones take over from the old.",
+     "Forty were set free, so it is known."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-6",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the growth at 200 boar, in boar per year?",
+   "stimulus": "exponential-logistic-growth-s2",
+   "why": {
+    "correct": "$0.50 \\times 200 \\times \\left(1 - \\frac{200}{800}\\right) = 100 \\times 0.75 = 75$ boar per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logisticRate",
+     "args": [
+      0.5,
+      200,
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "boar per year",
+    "units": [
+     "boar/year",
+     "per year",
+     "/year"
+    ],
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is rN, growth without any limit. Multiply by the room left, 0.75."
+     },
+     {
+      "value": 25,
+      "why": "You multiplied by N/K, the part that is used up. Take 1 minus that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-7",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The growth is the same at 200 and at 600. What differs?",
+   "stimulus": "exponential-logistic-growth-s2",
+   "options": [
+    "At 200 each boar adds more",
+    "At 600 each boar adds more",
+    "At 200 the forest is fuller",
+    "At 600 the forest can support more boar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Few animals that breed well, or many that breed badly: the total can be the same.",
+    "options": [
+     "Right: $75/200 = 0.375$ per head, against $75/600 = 0.125$.",
+     "Divide by the number of boar: $75/600$ is less than $75/200$.",
+     "A quarter is used at 200, three quarters at 600.",
+     "K stays at 800."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-8",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a year with many acorns, the number rises to 1,000. What growth does the model give, in boar per year, if K is still 800? (A decline is negative.)",
+   "stimulus": "exponential-logistic-growth-s2",
+   "why": {
+    "correct": "$0.50 \\times 1000 \\times \\left(1 - \\frac{1000}{800}\\right) = 500 \\times (-0.25) = -125$. The population shrinks back toward K."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logisticRate",
+     "args": [
+      0.5,
+      1000,
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "boar per year",
+    "units": [
+     "boar/year",
+     "per year",
+     "/year"
+    ],
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 125,
+      "why": "The bracket is negative, because N is larger than K."
+     },
+     {
+      "value": 500,
+      "why": "That is growth without a limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-9",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The owner wants to hunt as many boar as possible each year without a decline. At which size should the population be kept, according to this model?",
+   "stimulus": "exponential-logistic-growth-s2",
+   "options": [
+    "At 800, where there are most boar",
+    "At 50, where each boar adds the most",
+    "At 400, half of the carrying capacity",
+    "At 600, where the forest is well used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real managers stay above K/2. K and r are uncertain, and a bad year at the limit would start a decline.",
+    "options": [
+     "There growth is 0, so any hunting lowers the number.",
+     "Then there are so few parents that just 23 are added.",
+     "Right: growth is highest there, 100 a year.",
+     "Growth is 75, less than at 400."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-10",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the carrying capacity of the pond for this fern, roughly?",
+   "stimulus": "exponential-logistic-growth-s3",
+   "options": [
+    "14 m²",
+    "29 m²",
+    "48 m²",
+    "96 m²"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "K is read where the curve becomes flat.",
+    "options": [
+     "The fern passed this on day 8.",
+     "The fern passed this on day 12.",
+     "Right: the curve levels off there.",
+     "Nothing points to twice the area where it stopped."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-11",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which four days did the covered area grow most?",
+   "stimulus": "exponential-logistic-growth-s3",
+   "options": [
+    "Day 4 to 8",
+    "Day 8 to 12",
+    "Day 12 to 16",
+    "Day 20 to 24"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Around half of 48 m², which is 24 m², growth is fastest. The fern reached it between day 8 and day 12.",
+    "options": [
+     "$14 - 4.5 = 9.5$ m².",
+     "Right: $29 - 14 = 15$ m².",
+     "$41 - 29 = 12$ m².",
+     "$47.8 - 46.2 = 1.6$ m²."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-12",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The next summer the owner shades half of the pond, and the fern needs sun. What do you expect?",
+   "stimulus": "exponential-logistic-growth-s3",
+   "options": [
+    "The same curve, since the species is the same",
+    "A straight line instead of a curve",
+    "A higher final area, reached later",
+    "A lower final area"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "K is not a fixed number of a species. It depends on the place and the year.",
+    "options": [
+     "The place has changed, and K belongs to the place as well.",
+     "Growth still depends on how much fern there is.",
+     "Less sun does not support more fern.",
+     "Right: with half of the sunny surface, K falls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-13",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A population of 500 lizards has 120 births and 45 deaths in a year. What is its per capita growth rate, per year?",
+   "why": {
+    "correct": "$\\frac{120 - 45}{500} = \\frac{75}{500} = 0.15$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        45
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "units": [
+     "1/year",
+     "/year"
+    ],
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the change for the whole population. Divide by 500."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        500
+       ]
+      },
+      "why": "That is the birth rate per head. Subtract the deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-14",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the logistic model add to the exponential model? Select all that apply.",
+   "options": [
+    "A growth rate per head that falls as N rises",
+    "Different birth rates for young and old",
+    "Changes of weather from year to year",
+    "A delay before crowding is felt"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It adds just one thing, the brake $(1 - N/K)$. Real populations also have ages, delays and bad years.",
+    "options": [
+     "Right: r is multiplied by the room that is left.",
+     "Not right: both models treat all individuals alike.",
+     "Not right: both models run in a steady world.",
+     "Not right: in the basic model crowding acts at once."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-15",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Reindeer brought to an island without predators rose far above what the slow-growing lichens could feed. Then most of them starved in one winter, and fewer were left than K had been before. Why might K itself be lower after such an overshoot?",
+   "options": [
+    "The food plants were eaten down",
+    "The survivors need more food per head",
+    "The island has become smaller",
+    "The value of r has become larger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An overshoot can damage the resource on which K depends.",
+    "options": [
+     "Right: lichens take decades to grow back, so the island supports fewer animals for a long time.",
+     "They are not a new kind of animal.",
+     "Its area is the same.",
+     "A higher r does not raise or lower the food supply."
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-16",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant that lives for one year has $\\lambda = 0.92$. There are 500 plants now. How many will there be after 3 seasons?",
+   "why": {
+    "correct": "$500 \\times 0.92^3 = 500 \\times 0.779 = 389$. With λ below 1 the population shrinks by 8% each season."
+   },
+   "numeric": {
+    "from": {
+     "fn": "geoGrow",
+     "args": [
+      500,
+      0.92,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "plants",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.92
+       ]
+      },
+      "why": "That is one season. Multiply by 0.92 three times."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        500,
+        120
+       ]
+      },
+      "why": "You took off 8% of the first 500 each time. Each step starts from the number that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-exponential-logistic-growth-17",
+   "unit": "population-ecology",
+   "topic": "exponential-logistic-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four ponds are stocked with snails and counted each month. Which counts show exponential growth?",
+   "options": [
+    "20, 40, 60, 80, 100",
+    "20, 30, 45, 68, 101",
+    "20, 60, 90, 105, 110",
+    "20, 21, 23, 40, 100"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide each count by the one before. Constant factor: exponential.",
+    "options": [
+     "Here 20 are added each month. That is a straight line.",
+     "Right: each count is about 1.5 times the one before.",
+     "The factor falls from 3 to 1.05. This looks like growth toward a limit.",
+     "The factor jumps around, from 1.05 to 2.5."
+    ]
+   }
+  }
+ ]
+}

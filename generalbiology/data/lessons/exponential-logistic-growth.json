@@ -1,0 +1,72 @@
+{
+ "topic": "exponential-logistic-growth",
+ "hook": "Whalers killed humpback whales in the western South Atlantic until about 450 were left in the 1950s. Hunting stopped. By 2019 there were some 25,000, close to the 27,000 of the time before whaling. No one released whales or fed them. Each year they had a few more births than deaths per hundred animals, and that was enough.",
+ "prereq": [
+  {
+   "q": "What makes a population grow?",
+   "options": [
+    "More births and arrivals than deaths and departures",
+    "More births than in the year before",
+    "A higher density"
+   ],
+   "correct": 0,
+   "why": "From Population density, age structure and survivorship.",
+   "review": "population-density-survivorship"
+  },
+  {
+   "q": "A bacterium divides every 30 minutes. What do 3 hours make of one cell, if nothing limits it?",
+   "options": [
+    "64 cells",
+    "6 cells",
+    "12 cells"
+   ],
+   "correct": 0,
+   "why": "Six doublings: 2, 4, 8, 16, 32, 64. Binary fission is the plainest case of exponential growth.",
+   "review": "chromosomes-cell-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "exponential-logistic-growth-curves",
+  "caption": "While the population is small, the two curves can hardly be told apart."
+ },
+ "chain": [
+  {
+   "cause": "Each individual adds r offspring, after deaths",
+   "effect": "the population grows by rN in a short time"
+  },
+  {
+   "cause": "N gets larger",
+   "effect": "so does the growth, and the curve bends upward"
+  },
+  {
+   "cause": "Food, space or nest sites run short",
+   "effect": "births fall or deaths rise, and growth per head shrinks"
+  },
+  {
+   "cause": "N reaches K",
+   "effect": "births equal deaths, and the population stops growing"
+  }
+ ],
+ "ideas": [
+  "Exponential: $\\frac{dN}{dt} = rN$, or $N_t = N_0 e^{rt}$.",
+  "Doubling time = $\\frac{0.693}{r}$.",
+  "Logistic: $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$. The bracket is the room left.",
+  "Growth in total is highest at $N = K/2$. Growth per head is highest when N is small.",
+  "Above K the bracket is negative and the population shrinks."
+ ],
+ "misconception": {
+  "wrong": "A population at its carrying capacity has stopped breeding.",
+  "right": "Births and deaths go on. They balance each other."
+ },
+ "check": [
+  "gbi-exponential-logistic-growth-1",
+  "gbi-exponential-logistic-growth-2",
+  "gbi-exponential-logistic-growth-3",
+  "gbi-exponential-logistic-growth-5",
+  "gbi-exponential-logistic-growth-6",
+  "gbi-exponential-logistic-growth-7",
+  "gbi-exponential-logistic-growth-13",
+  "gbi-exponential-logistic-growth-14"
+ ],
+ "summary": "With a constant per capita growth rate, a population grows exponentially and doubles in equal times. In a limited place, growth slows as the population nears the carrying capacity K. The logistic model describes this with the factor 1 minus N over K, gives an S-shaped curve and has its fastest growth at half of K. Real populations can overshoot K or swing around it."
+}
