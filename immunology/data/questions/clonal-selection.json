@@ -2,72 +2,62 @@
  "stimuli": {
   "clonal-selection-s1": {
    "kind": "quantitative",
-   "title": "Where does the fit come from?",
-   "text": "Invented data. B cells from a mouse that never met protein V are spread out so that single cells can be tested. Some mice then get protein V. Cells that bind V are counted per million B cells.",
+   "title": "Take out the cells that fit",
+   "text": "Invented data. B cells from a quail that never met protein V run over a bed of beads. Cells that fit what is on the beads stick to them and are held back. The other cells go into quail without B cells of their own, which then get proteins V and W. On day 8 the cells that bind each protein are counted.",
    "invented": true,
    "table": {
-    "caption": "Binding cells per million B cells (invented data for practice)",
+    "caption": "Cells per spleen on day 8 (invented data for practice)",
     "cols": [
-     "Mouse and day",
+     "The B cells ran over",
      "Cells that bind V",
-     "Cells that bind protein W"
+     "Cells that bind W"
     ],
     "rows": [
      [
-      "Before any protein",
-      "8",
-      "11"
+      "Plain beads",
+      "15,360",
+      "13,900"
      ],
      [
-      "5 days after V",
-      "260",
-      "10"
+      "Beads coated with V",
+      "40",
+      "14,100"
      ],
      [
-      "10 days after V",
-      "4,096",
-      "12"
+      "Beads coated with W",
+      "15,100",
+      "35"
      ]
     ]
    }
   },
   "clonal-selection-s2": {
    "kind": "quantitative",
-   "title": "Two injections",
-   "text": "Invented data. A rabbit gets antigen P on day 0. On day 42 it gets P again, together with antigen Q for the first time. The amounts of antibody in the blood are in units per mL.",
+   "title": "Three flocks, one injection",
+   "text": "Invented data. Three groups of geese have different histories. In group 2 the first injection of P, ten weeks ago, gave a peak of 25 units after two weeks. Now each goose gets antigen P. Antibody to P is measured just before and a week later.",
    "invented": true,
    "table": {
-    "caption": "Antibody in the blood (invented data for practice)",
+    "caption": "Antibody to P in the blood (units) (invented data for practice)",
     "cols": [
-     "Day",
-     "Antibody to P",
-     "Antibody to Q"
+     "Group and history",
+     "Just before",
+     "A week later"
     ],
     "rows": [
      [
+      "1: no earlier injection",
       "0",
+      "3"
+     ],
+     [
+      "2: antigen P ten weeks ago",
+      "5",
+      "450"
+     ],
+     [
+      "3: antigen Q ten weeks ago",
       "0",
-      "0"
-     ],
-     [
-      "14 (peak after the first dose)",
-      "20",
-      "0"
-     ],
-     [
-      "42",
-      "4",
-      "0"
-     ],
-     [
-      "47",
-      "600",
-      "1"
-     ],
-     [
-      "56",
-      "1,000",
-      "18"
+      "3"
      ]
     ]
    }
@@ -165,10 +155,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the first row show?",
+   "q": "The donor quail had never met V, yet beads coated with V held back the cells that would have responded to it. What does this show?",
    "stimulus": "clonal-selection-s1",
    "options": [
-    "The mouse had met V earlier in life",
+    "The donor had met V earlier in life",
     "Protein V makes B cells change their receptor",
     "Cells that fit V exist before V arrives",
     "Protein W is the same as protein V"
@@ -178,9 +168,9 @@
     "correct": "This is the heart of clonal selection: diversity first, choice second.",
     "options": [
      "The set says that it had not.",
-     "V had not been given yet.",
-     "Right: the fit is made first, by chance, and tested later.",
-     "Different numbers of cells bind each of them, and W cells do not rise after V."
+     "The cells ran past the beads once. If V could reshape any B cell, the cells that passed would respond to V later, and they do not.",
+     "Right: the fit is made first, by chance, and V finds it.",
+     "Each kind of bead takes away the response to its own protein and leaves the other."
     ]
    }
   },
@@ -192,25 +182,25 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many rounds of division would take 8 cells to 4,096, if none died?",
+   "q": "Suppose that 15 of the cells that ran over plain beads and settled in the spleen fit V. How many rounds of division take 15 cells to 15,360, if none die?",
    "stimulus": "clonal-selection-s1",
    "why": {
-    "correct": "4,096/8 = 512 = 2<sup>9</sup>, so 9 rounds."
+    "correct": "15,360/15 = 1,024 = 2<sup>10</sup>, so 10 rounds."
    },
    "numeric": {
     "from": {
      "fn": "divisionsNeeded",
      "args": [
-      8,
-      4096
+      15,
+      15360
      ]
     },
     "prob": false,
     "tol": 0.05,
     "mistakes": [
      {
-      "value": 512,
-      "why": "That is the fold increase. Count how many doublings give 512."
+      "value": 1024,
+      "why": "That is the fold increase. Count how many doublings give 1,024."
      }
     ]
    }
@@ -223,10 +213,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "If those rounds were spread evenly over 9 days, after a first day without division, how long did one round take, in hours?",
+   "q": "If those rounds were spread evenly over 7 days, after a first day without division, how long did one round take, in hours?",
    "stimulus": "clonal-selection-s1",
    "why": {
-    "correct": "9 days is 216 hours, and 216/9 = 24 hours for each round. At their peak, real lymphocytes divide two or more times a day, and many cells die as well."
+    "correct": "7 days is 168 hours, and 168/10 = 16.8 hours for each round. At their peak, real lymphocytes divide two or more times a day, and many cells die as well."
    },
    "numeric": {
     "from": {
@@ -235,11 +225,11 @@
       {
        "fn": "mul",
        "args": [
-        9,
+        7,
         24
        ]
       },
-      9
+      10
      ]
     },
     "prob": false,
@@ -251,11 +241,11 @@
       "from": {
        "fn": "div",
        "args": [
-        240,
-        9
+        192,
+        10
        ]
       },
-      "why": "You used all 10 days. The first day had no division."
+      "why": "You used all 8 days. The first day had no division."
      }
     ]
    }
@@ -268,22 +258,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the last column matter?",
+   "q": "Beads coated with V hardly change the last column. Why does that matter?",
    "stimulus": "clonal-selection-s1",
    "options": [
-    "It shows that V expands cells that fit it",
-    "It shows that W is harmless to the mouse",
+    "It shows that V holds back just the cells that fit it",
+    "It shows that W is harmless to the quail",
     "It shows that B cells for W have died",
-    "It shows that the mouse has too few B cells"
+    "It shows that the quail have too few B cells of any kind to respond"
    ],
    "correct": 0,
    "why": {
-    "correct": "Without this control, the rise could be a general increase of all B cells.",
+    "correct": "Without this control, the beads might simply have harmed all the cells.",
     "options": [
-     "Right: cells for W stay near 11, so the rise is specific.",
+     "Right: 14,100 cells still bind W, so the other B cells came through and work.",
      "The count says nothing about harm.",
-     "Their number did not fall.",
-     "The numbers are per million B cells, not totals."
+     "They are there in large numbers after plain beads and after beads with V.",
+     "The same birds respond well to W."
     ]
    }
   },
@@ -295,17 +285,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times higher is the antibody to P on day 56 than at the first peak?",
+   "q": "How many times higher is the antibody to P a week later in group 2 than in group 1?",
    "stimulus": "clonal-selection-s2",
    "why": {
-    "correct": "1,000/20 = 50 times."
+    "correct": "450/3 = 150 times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      1000,
-      20
+      450,
+      3
      ]
     },
     "prob": false,
@@ -315,11 +305,11 @@
       "from": {
        "fn": "div",
        "args": [
-        1000,
-        4
+        450,
+        5
        ]
       },
-      "why": "You compared with day 42. The first peak was 20."
+      "why": "You compared with the level just before in the same group. Use group 1."
      }
     ]
    }
@@ -332,22 +322,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "On day 56 the rabbit has little antibody to Q. Why?",
+   "q": "Group 3 has had an injection before. Why does it respond like group 1?",
    "stimulus": "clonal-selection-s2",
    "options": [
-    "Antigen P used up its B cells",
-    "This is its primary response to Q",
-    "Its memory of P blocks new responses",
-    "Antigen Q is too weak to cause a response"
+    "Antigen Q used up its B cells",
+    "This is its primary response to P",
+    "Its memory of Q blocks new responses",
+    "Antigen P is too weak to cause a response"
    ],
    "correct": 1,
    "why": {
-    "correct": "The same rabbit gives a secondary response to P and a primary response to Q on the same day.",
+    "correct": "What counts is the history with this antigen, not the number of injections.",
     "options": [
-     "B cells that fit Q are different cells, and they are not used up by P.",
-     "Right: day 56 is 14 days after the first Q, and 18 is close to the 20 seen for P at that stage.",
-     "Q gave a normal first response.",
-     "18 units is a response, about as strong as the first one to P."
+     "The B cells that fit P are different cells, and Q does not use them up.",
+     "Right: it has never met P, so few cells fit and the start is slow.",
+     "Group 1 has no memory of Q and responds in the same way.",
+     "In group 2 the same antigen gives 450 units."
     ]
    }
   },
@@ -359,22 +349,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "On day 100 the rabbit gets Q again. What do you predict within a week?",
+   "q": "Ten weeks later group 3 gets P and Q together. What do you predict within a week?",
    "stimulus": "clonal-selection-s2",
    "options": [
-    "No antibody to Q, since the first response is over",
-    "About 18 units of antibody to Q, as before",
-    "A jump in antibody to P but not to Q",
-    "A jump in antibody to Q"
+    "No antibody to P, since the response to it is over",
+    "About 3 units of antibody to P, as before",
+    "A jump in antibody to Q but not to P",
+    "A jump in antibody to P and also to Q"
    ],
    "correct": 3,
    "why": {
     "correct": "Each antigen has its own history in the same body.",
     "options": [
      "Memory cells remain after a response ends.",
-     "That is a first response. The second is stronger.",
-     "Memory of P reacts to P, and P was not given.",
-     "Right: memory cells for Q now exist."
+     "That was the first response. The second is faster and stronger.",
+     "By then the geese have met P as well.",
+     "Right: by then the geese have met both, so memory cells for each exist."
     ]
    }
   },
@@ -386,10 +376,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Between day 14 and day 42 the antibody to P fell from 20 to 4. What happened?",
+   "q": "In group 2 the antibody to P fell from 25 units to 5 before the second injection. What happened?",
    "stimulus": "clonal-selection-s2",
    "options": [
-    "The rabbit lost its memory of P",
+    "The geese lost their memory of P",
     "Antigen P was injected a second time",
     "Most plasma cells died and antibody broke down",
     "The B cells changed their receptor to fit Q"
@@ -398,10 +388,10 @@
    "why": {
     "correct": "A response shrinks after its work is done. Memory cells, and some plasma cells, stay.",
     "options": [
-     "Its strong response after day 42 shows that memory was there.",
-     "That came on day 42.",
+     "The strong second response shows that memory was there.",
+     "The fall came before that injection.",
      "Right: when the antigen is gone, most effector cells die, and old antibody is lost.",
-     "Q was not present before day 42."
+     "This group never got Q, and B cells do not swap one target for another."
     ]
    }
   },

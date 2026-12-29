@@ -6921,7 +6921,9 @@
    "term": "trained immunity",
    "aliases": [
     "innate immune memory",
-    "trained"
+    "trained cell",
+    "trained cells",
+    "trained monocytes"
    ],
    "taughtIn": "trained-immunity",
    "dependsOn": [
@@ -7900,9 +7902,7 @@
    "term": "helminth",
    "aliases": [
     "helminths",
-    "parasitic worm",
-    "parasitic worms",
-    "worm"
+    "parasitic helminth"
    ],
    "taughtIn": "parasite-immunity",
    "dependsOn": [
@@ -8928,6 +8928,97 @@
    "taughtIn": "alloreactivity-graft-types",
    "dependsOn": [
     "secondary-response"
+   ]
+  },
+  {
+   "id": "hyperacute-rejection",
+   "term": "hyperacute rejection",
+   "aliases": [
+    "hyperacute"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "complement-system",
+    "allograft"
+   ]
+  },
+  {
+   "id": "acute-rejection",
+   "term": "acute rejection",
+   "aliases": [
+    "acute cellular rejection",
+    "T cell-mediated rejection"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "alloreactivity"
+   ]
+  },
+  {
+   "id": "antibody-mediated-rejection",
+   "term": "antibody-mediated rejection",
+   "aliases": [
+    "humoral rejection"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "donor-specific-antibody"
+   ]
+  },
+  {
+   "id": "chronic-rejection",
+   "term": "chronic rejection",
+   "aliases": [
+    "chronic allograft rejection"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "indirect-allorecognition"
+   ]
+  },
+  {
+   "id": "donor-specific-antibody",
+   "term": "donor-specific antibody",
+   "aliases": [
+    "donor-specific antibodies"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "alloreactivity"
+   ]
+  },
+  {
+   "id": "c4d-deposit",
+   "term": "C4d deposit",
+   "aliases": [
+    "C4d"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "classical-pathway"
+   ]
+  },
+  {
+   "id": "graft-vasculopathy",
+   "term": "graft vasculopathy",
+   "aliases": [
+    "transplant vasculopathy",
+    "allograft vasculopathy"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "chronic-rejection"
+   ]
+  },
+  {
+   "id": "ischemia-reperfusion-injury",
+   "term": "ischemia-reperfusion injury",
+   "aliases": [
+    "reperfusion injury"
+   ],
+   "taughtIn": "graft-rejection",
+   "dependsOn": [
+    "damp"
    ]
   },
   {
