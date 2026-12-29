@@ -1,0 +1,180 @@
+{
+ "id": "frq-four-strains-one-gene-each",
+ "type": "problem",
+ "points": 10,
+ "title": "Four strains, one missing gene each",
+ "units": [
+  "lymphocyte-development"
+ ],
+ "topics": [
+  "b-cell-development-stages",
+  "thymus-t-cell-development",
+  "positive-selection",
+  "negative-selection-aire"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Cell counts in marrow and thymus",
+  "invented": true,
+  "text": "A lab keeps four mouse strains. Each lacks one gene. Someone has lost the labels. Cells are counted in the bone marrow and thymus of young mice, and tissues are looked at when the mice are 20 weeks old.",
+  "table": {
+   "caption": "Counts as a percentage of complete mice (invented data for practice)",
+   "cols": [
+    "Strain",
+    "Pre-B cells",
+    "Double-negative thymocytes",
+    "Double-positive thymocytes",
+    "CD4 single-positive",
+    "CD8 single-positive",
+    "Tissues at 20 weeks"
+   ],
+   "rows": [
+    [
+     "K",
+     "0",
+     "96",
+     "0",
+     "0",
+     "0",
+     "healthy, kept germ-free"
+    ],
+    [
+     "L",
+     "102",
+     "101",
+     "104",
+     "5",
+     "98",
+     "healthy, kept germ-free"
+    ],
+    [
+     "M",
+     "99",
+     "90",
+     "3",
+     "4",
+     "3",
+     "healthy, kept germ-free"
+    ],
+    [
+     "N",
+     "98",
+     "103",
+     "99",
+     "101",
+     "97",
+     "lymphocytes in eyes, stomach and salivary glands"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Suggest which gene strain K lacks. Explain how one gene can stop both B cells and T cells.",
+   "rubric": [
+    {
+     "point": "RAG1 or RAG2.",
+     "accept": [
+      "the RAG recombinase",
+      "Artemis or another protein that joins the cut ends"
+     ]
+    },
+    {
+     "point": "Both lines need V(D)J recombination to make the first receptor chain, the heavy chain or the beta chain, and stop at the test of that chain.",
+     "accept": [
+      "neither a heavy chain nor a beta chain can be made"
+     ]
+    }
+   ],
+   "sample": "Strain K probably lacks RAG1 or RAG2. Pro-B cells cannot join a heavy chain gene and double-negative thymocytes cannot join a beta chain gene. Without the first chain there is no pre-B or pre-T cell receptor, so both lines stop there."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Strain M stops at the same place in the thymus as strain K, but its B cells are fine. Suggest what is missing and explain.",
+   "rubric": [
+    {
+     "point": "Pre-T alpha, or another part that is used for the beta chain alone.",
+     "accept": [
+      "the beta locus",
+      "pre-T cell receptor"
+     ]
+    },
+    {
+     "point": "Without it the beta chain cannot be tested, so cells do not divide and become double-positive. B cells use a surrogate light chain instead.",
+     "accept": [
+      "B cells do not use pre-T alpha"
+     ]
+    }
+   ],
+   "sample": "Pre-T alpha could be missing. The beta chain then has no partner, no signal is sent, and few cells become double-positive. B cells test the heavy chain with a surrogate light chain, so they are not affected."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What does strain L lack? Say at which test its cells fail and what happens to them.",
+   "rubric": [
+    {
+     "point": "MHC class II (or a protein needed to make it, such as CIITA).",
+     "accept": [
+      "class II"
+     ]
+    },
+    {
+     "point": "Positive selection: cells with a receptor for class II find nothing to grip and die by neglect.",
+     "accept": [
+      "no positive selection of CD4 cells"
+     ]
+    }
+   ],
+   "sample": "It lacks MHC class II. In the cortex, double-positive cells whose receptor would fit class II get no survival signal and die by neglect. CD8 cells are selected on class I and are normal in number."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Strain N has normal counts. Name the missing gene and explain why the counts do not show the defect.",
+   "rubric": [
+    {
+     "point": "<i>Aire</i>.",
+     "accept": [
+      "AIRE"
+     ]
+    },
+    {
+     "point": "The cells that escape deletion are a small share of all T cells, so the totals hardly change, although these few attack single organs.",
+     "accept": [
+      "self-reactive T cells are few but harmful"
+     ]
+    }
+   ],
+   "sample": "Strain N lacks AIRE. T cells against proteins of the eye, stomach and salivary glands are not deleted in the medulla. They are few compared with all T cells, so the counts look normal, but they are enough to damage these organs."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Strain L is irradiated and given marrow from complete mice. Predict its CD4 T cell count, and explain.",
+   "rubric": [
+    {
+     "point": "CD4 T cells stay low.",
+     "accept": [
+      "few CD4 single-positive cells"
+     ]
+    },
+    {
+     "point": "The epithelial framework of the thymus belongs to the host and still lacks class II, so positive selection of CD4 cells fails.",
+     "accept": [
+      "marrow does not replace the cortical epithelial cells"
+     ]
+    }
+   ],
+   "sample": "The CD4 count stays low. The new blood cells can make class II, but positive selection takes place on the epithelial cells of the cortex. These belong to the host, survive the radiation and still lack class II."
+  }
+ ]
+}

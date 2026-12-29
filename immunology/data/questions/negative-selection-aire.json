@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "negative-selection-aire-s1": {
+   "kind": "quantitative",
+   "title": "Counting the dead",
+   "text": "Researchers used mice in which cells marked for deletion stay alive long enough to be counted. From this they estimated how many cells an ordinary mouse thymus selects and deletes.",
+   "source": "Stritesky and colleagues, 2013, Proceedings of the National Academy of Sciences (PMC3606987)",
+   "table": {
+    "caption": "Selection in the mouse thymus",
+    "cols": [
+     "Event in the thymus",
+     "Cells per hour"
+    ],
+    "rows": [
+     [
+      "Positively selected",
+      "123,000"
+     ],
+     [
+      "Deleted in the cortex (double-positive)",
+      "500,000"
+     ],
+     [
+      "Deleted in the medulla (single-positive)",
+      "199,000"
+     ]
+    ]
+   }
+  },
+  "negative-selection-aire-s2": {
+   "kind": "quantitative",
+   "title": "A pancreas protein on trial",
+   "text": "Mice carry a T cell receptor for a peptide of protein G on class II. In strains 2 and 3 the insulin-making cells of the pancreas produce protein G. The pattern follows published experiments.",
+   "invented": true,
+   "table": {
+    "caption": "T cells against a pancreas protein (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Protein G made in",
+     "AIRE",
+     "CD4 cells with the receptor leaving the thymus (thousands a day)",
+     "Mice with diabetes at 20 weeks (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "no tissue",
+      "present",
+      "60",
+      "0"
+     ],
+     [
+      "2",
+      "pancreas",
+      "present",
+      "4",
+      "6"
+     ],
+     [
+      "3",
+      "pancreas",
+      "missing",
+      "56",
+      "92"
+     ]
+    ]
+   }
+  },
+  "negative-selection-aire-s3": {
+   "kind": "quantitative",
+   "title": "How long does the grip last?",
+   "text": "Thymus tissue is kept in a dish. All thymocytes have one receptor, which reads class I. Different peptides are added, and CD8 single-positive cells are counted a week later.",
+   "invented": true,
+   "table": {
+    "caption": "Grip and survival (invented data for practice)",
+    "cols": [
+     "Peptide added",
+     "Time the receptor holds on (s)",
+     "CD8 cells (thousands)"
+    ],
+    "rows": [
+     [
+      "none",
+      "",
+      "2"
+     ],
+     [
+      "Q1",
+      "0.4",
+      "38"
+     ],
+     [
+      "Q2",
+      "2",
+      "55"
+     ],
+     [
+      "Q3",
+      "15",
+      "6"
+     ],
+     [
+      "Q4",
+      "40",
+      "1"
+     ]
+    ]
+   }
+  },
+  "negative-selection-aire-s4": {
+   "kind": "quantitative",
+   "title": "A rare disease in three populations",
+   "text": "APS-1 is inherited as a recessive condition: a person must receive a damaged copy of <i>AIRE</i> from each parent.",
+   "source": "Constantine and Lionakis, 2019, Immunological Reviews (PMC6309421)",
+   "table": {
+    "caption": "How common APS-1 is",
+    "cols": [
+     "Population",
+     "About one person in"
+    ],
+    "rows": [
+     [
+      "Iranian Jews",
+      "9,000"
+     ],
+     [
+      "Sardinians",
+      "14,000"
+     ],
+     [
+      "Finns",
+      "25,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-negative-selection-aire-1",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does AIRE do?",
+   "options": [
+    "It kills T cells that grip self peptides strongly",
+    "It makes medullary cells show other tissues",
+    "It carries peptides into the ER of medullary cells",
+    "It cuts receptor genes in double-positive cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "AIRE is short for autoimmune regulator. It works on genes in the nucleus.",
+    "options": [
+     "AIRE provides the peptides. The T cell then dies by its own apoptosis program.",
+     "Right: T cells can then be tested on peptides from organs far away.",
+     "That is TAP.",
+     "That is RAG."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-2",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many cells, in millions, are deleted in one day?",
+   "stimulus": "negative-selection-aire-s1",
+   "why": {
+    "correct": "$(500{,}000 + 199{,}000) \\times 24 = 16.8$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          500000,
+          199000
+         ]
+        },
+        24
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          500000,
+          24
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "You left out the medulla."
+     },
+     {
+      "value": 0.699,
+      "why": "That is per hour. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-3",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of all deletion takes place in the medulla?",
+   "stimulus": "negative-selection-aire-s1",
+   "why": {
+    "correct": "$\\frac{199}{699} = 28.5\\%$. The authors speak of about one quarter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      199,
+      699
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        199,
+        500
+       ]
+      },
+      "why": "You divided by the cortex alone. Divide by the sum of both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-4",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says: \"Deletion happens in the medulla, since that is where AIRE is.\" What do the data say?",
+   "stimulus": "negative-selection-aire-s1",
+   "options": [
+    "Deletion and positive selection are equal",
+    "The cortex does the whole job of deletion",
+    "Most deletion happens in the cortex",
+    "Deletion in the medulla does not need self"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Self proteins found everywhere are met in the cortex already. Those of single organs need the medulla.",
+    "options": [
+     "Deleted cells outnumber selected ones by more than 5 to 1.",
+     "About 199,000 cells an hour are deleted in the medulla.",
+     "Right: about 7 of 10 deleted cells are double-positive cells there. The medulla adds the tissue proteins.",
+     "Every deletion here follows from a strong grip on self."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-5",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of these T cells is lost in strain 2, compared with strain 1?",
+   "stimulus": "negative-selection-aire-s2",
+   "why": {
+    "correct": "$1 - \\frac{4}{60} = 0.933$, so about 93%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        60
+       ]
+      },
+      "why": "That is what gets through."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-6",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein G is made in the pancreas. How can it delete T cells in the thymus of strain 2?",
+   "stimulus": "negative-selection-aire-s2",
+   "options": [
+    "T cells make protein G and test themselves",
+    "T cells pass through the pancreas before they mature",
+    "Medullary cells make some protein G too",
+    "Protein G in the blood is cut by the cortex"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The loss of AIRE undoes the deletion, so the thymic copy of the protein is what counts.",
+    "options": [
+     "The proteins are shown by epithelial cells and dendritic cells.",
+     "Thymocytes stay in the thymus until they are done.",
+     "Right: AIRE switches on genes that belong to other tissues.",
+     "Then AIRE would not matter. Without it the T cells get through."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-7",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strain 1 releases the most of these T cells and stays healthy. Why?",
+   "stimulus": "negative-selection-aire-s2",
+   "options": [
+    "Its T cells were made harmless by AIRE",
+    "Its T cells stay behind in the thymus",
+    "Its pancreas is protected by antibodies",
+    "It has no protein G for them to attack"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Self\" is whatever this body contains.",
+    "options": [
+     "AIRE cannot test against a protein that the mouse lacks.",
+     "They leave at 60,000 a day.",
+     "Nothing in the experiment points to antibodies.",
+     "Right: a T cell is harmful to self only if its target is there."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-8",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice without a thymus of their own get a thymus from a strain that lacks AIRE. All other tissues have AIRE. What do you predict?",
+   "stimulus": "negative-selection-aire-s2",
+   "options": [
+    "Autoimmunity in several organs",
+    "No disease, since other tissues have AIRE",
+    "Rejection of the graft within a week",
+    "No T cells, since the graft lacks AIRE"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A graft separates the effect of one organ from the rest of the body.",
+    "options": [
+     "Right: what matters is AIRE in the thymus. This was tested and is so.",
+     "T cells are tested in the grafted thymus, and that one lacks it.",
+     "These mice have no T cells before the graft, and the T cells mature in it.",
+     "Positive selection goes on in the cortex without it."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-9",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which peptides cause mostly deletion?",
+   "stimulus": "negative-selection-aire-s3",
+   "options": [
+    "Q1 and Q2",
+    "Q3 and Q4",
+    "Q1 and Q4",
+    "Q2 and Q3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Few survivors at both ends, for opposite reasons: no contact and too much of it.",
+    "options": [
+     "These give the most survivors.",
+     "Right: long contact gives few survivors.",
+     "Q1 gives 38,000 cells, far above the dish without a peptide.",
+     "Q2 gives the highest count of all."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-10",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The receptor is changed so that it holds each peptide 10 times longer. Which peptide would now be the best at letting CD8 cells ripen?",
+   "stimulus": "negative-selection-aire-s3",
+   "options": [
+    "Q1",
+    "Q3",
+    "Q2",
+    "Q4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The receptor sees no difference between \"self\" and \"foreign\". It reads the time.",
+    "options": [
+     "Right: it would hold for 4 seconds, close to the best value of 2 seconds.",
+     "It would hold for 150 seconds. That is even worse than before.",
+     "It would hold for 20 seconds, which is in the range of deletion.",
+     "It would hold for 400 seconds."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-11",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the cells in the dish without a peptide?",
+   "stimulus": "negative-selection-aire-s3",
+   "options": [
+    "They died by neglect",
+    "They left the dish as mature cells",
+    "They became CD4 cells",
+    "They died by negative selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same low number can have two different causes.",
+    "options": [
+     "Right: no peptide, no stable MHC, no signal.",
+     "The count of mature cells is close to zero.",
+     "Their receptor reads class I, and nothing would send them to CD4.",
+     "That needs a strong grip."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-12",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Finland has about 5.6 million people. How many people with APS-1 would you expect?",
+   "stimulus": "negative-selection-aire-s4",
+   "why": {
+    "correct": "$\\frac{5{,}600{,}000}{25{,}000} = 224$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5600000.0,
+      25000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5600000.0,
+        9000
+       ]
+      },
+      "why": "You used the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-13",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose people in Finland choose partners without regard to this gene. Write the setup for the share of people who carry one damaged copy, 2pq. Then give the share.",
+   "stimulus": "negative-selection-aire-s4",
+   "why": {
+    "correct": "$q^2 = \\frac{1}{25{,}000}$, so $q = 0.0063$. Then $2pq = 2 \\times 0.0063 \\times 0.9937 = 0.0126$, about 1 person in 80."
+   },
+   "setup": {
+    "answer": "2 * sqrt(1/25000) * (1 - sqrt(1/25000))",
+    "mistakes": [
+     {
+      "expr": "2 * (1/25000)",
+      "why": "1/25,000 is q squared. Take the root first."
+     },
+     {
+      "expr": "sqrt(1/25000)",
+      "why": "That is q, the share of damaged copies among all copies."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           25000
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             25000
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.0003
+    }
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-14",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does one inherited defect harm the parathyroid, the adrenal glands and other organs at once?",
+   "stimulus": "negative-selection-aire-s4",
+   "options": [
+    "T cells of both kinds stop developing",
+    "T cells against many organs escape deletion",
+    "T cells carry the same receptor in each organ",
+    "T cells need AIRE in order to kill cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Which organs are hit differs from person to person, even within a family.",
+    "options": [
+     "The patients have T cells. Some of these are the problem.",
+     "Right: AIRE provides samples of thousands of proteins, so its loss leaves many gaps.",
+     "Different clones attack different organs.",
+     "T cells work without it, in this case against the body."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-15",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each grip to its result.",
+   "why": {
+    "correct": "One scale, three results."
+   },
+   "specific": {
+    "frame": "A thymocyte that grips no self MHC dies by ___. One with a weak grip is ___. One with a strong grip is ___. In the ___, AIRE adds samples of proteins from other organs.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "neglect",
+       "deletion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Deletion follows a strong signal. Here there is none."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "positively selected",
+       "ignored"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A weak grip is what the test is looking for."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "deleted",
+       "edited"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Editing a light chain belongs to B cells."
+      }
+     },
+     "d": {
+      "label": "Place",
+      "options": [
+       "medulla",
+       "cortex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cortex tests on common proteins. AIRE works farther in."
+      }
+     }
+    },
+    "model": "None: neglect. Weak: positively selected. Strong: deleted. AIRE works in the medulla."
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-16",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare how B cells and T cells are made tolerant while they mature. Which statements are right? Select all that apply.",
+   "options": [
+    "Both have to show first that they can grip MHC",
+    "Both are tested on what their organ can show",
+    "Both kinds are tested again and again in the thymus",
+    "Editing the receptor is a main route for B cells"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Both lines leak, and later controls in the tissues catch most of what slips through.",
+    "options": [
+     "That test is for T cells alone. B cells bind free molecules.",
+     "Marrow for B cells, thymus for T cells.",
+     "B cells mature in the marrow.",
+     "B cells swap the light chain. For T cells, deletion after a strong grip is the main route."
+    ]
+   }
+  },
+  {
+   "id": "imm-negative-selection-aire-17",
+   "unit": "lymphocyte-development",
+   "topic": "negative-selection-aire",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which cells show self peptides to thymocytes in the medulla? Select all that apply.",
+   "options": [
+    "Plasma cells",
+    "Medullary epithelial cells",
+    "Dendritic cells",
+    "Follicular dendritic cells"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Dendritic cells widen the exam: one epithelial cell that makes a protein can feed several of them.",
+    "options": [
+     "They release antibody and do not test T cells.",
+     "They make tissue proteins with the help of AIRE.",
+     "They come from the marrow and also pick up proteins from their epithelial neighbors.",
+     "These hold whole antigens for B cells in follicles."
+    ]
+   }
+  }
+ ]
+}
