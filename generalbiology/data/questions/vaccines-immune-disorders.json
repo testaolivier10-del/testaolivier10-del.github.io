@@ -482,9 +482,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "One case of a disease infects 8 others when nobody is immune. To stop its spread, a share of 1 − 1/8 of the people must be immune. The vaccine protects 95% of those who get it. What percent of the people must be vaccinated?",
+   "q": "One case of a disease infects 5 others when nobody is immune. To stop its spread, a share of 1 − 1/5 of the people must be immune. The vaccine protects 95% of those who get it. What percent of the people must be vaccinated?",
    "why": {
-    "correct": "Immune share: $1 - \\frac{1}{8} = 0.875$. Since 95 of 100 vaccinated people become immune, divide: $\\frac{0.875}{0.95} = 0.921$, or about 92%."
+    "correct": "Immune share: $1 - \\frac{1}{5} = 0.80$. Since 95 of 100 vaccinated people become immune, divide: $\\frac{0.80}{0.95} = 0.842$, or about 84%."
    },
    "numeric": {
     "from": {
@@ -498,7 +498,7 @@
          "fn": "div",
          "args": [
           1,
-          8
+          5
          ]
         }
        ]
@@ -511,17 +511,11 @@
     "tol": 0.7,
     "mistakes": [
      {
-      "value": 87.5,
-      "why": "That is the share that must be immune. Not everyone who is vaccinated becomes immune, so more must get it."
+      "value": 80,
+      "why": "This many must be immune. But the vaccine fails in 5 of 100 people, so more than this must get it."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        95,
-        0.875
-       ]
-      },
+      "value": 76,
       "why": "You multiplied by 0.95. That gives a lower number, but more people are needed, so divide."
      }
     ]

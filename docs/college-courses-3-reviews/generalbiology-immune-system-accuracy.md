@@ -21,7 +21,7 @@ needed. Nothing here was checked against a source tonight. The rewritten items w
 | 29.4 set 3 | shrimp allergy, muscles that tire | Microbiology and Human Physiology patients | rubber gloves, thyroid |
 | 29.4 item 16 | 3 brothers and sisters, one match | Immunology hla-genetics, item 7 | 5 brothers and sisters |
 
-Also: 29.2 item 15 (1 in 200,000, the number in Microbiology) now asks for the share; 29.4 item 13 uses an *R*<sub>0</sub> of 8; the measles worked problem uses 12, since
+Also: 29.2 item 15 (1 in 200,000, the number in Microbiology) now asks for the share; 29.4 item 13 uses an *R*<sub>0</sub> of 5; the measles worked problem uses 12, since
 Microbiology has 15 and 97%; the trial in the notes has new numbers (85%); the glossary definition of herd immunity shared 13 words with Microbiology.
 
 Left as it is: "A thorn in the thumb" and Immunology's ankle both show neutrophils first and macrophages later, with other numbers and mostly other questions.
