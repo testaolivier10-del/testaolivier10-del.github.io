@@ -1,6 +1,6 @@
 # Human Physiology chapter 5, electrical-signals: self report (2026-12-28)
 
-8 topics, 139 items, 16 figures, 2 written problems (9 points each). Every topic passes the content check, and no term is used before it is taught.
+8 topics, 139 items, 17 figures, 2 written problems (9 points each). Every topic passes the content check, and no term is used before it is taught.
 
 | Topic | Items | Figures |
 |---|---|---|
