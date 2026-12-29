@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "taste-smell-s1": {
+   "kind": "quantitative",
+   "title": "Three changes to a mouse tongue",
+   "text": "Scientists record the nerve from the tongue of mice while they apply solutions with one taste each. Values are the response in percent of an unchanged mouse. TRPM5 is a channel in some taste cells, and T1R3 is a receptor protein. Amiloride blocks the Na<sup>+</sup> channel ENaC and was put on the tongue.",
+   "invented": true,
+   "table": {
+    "caption": "Nerve response to five tastes (invented data for practice)",
+    "cols": [
+     "Taste",
+     "No TRPM5",
+     "Amiloride",
+     "No T1R3"
+    ],
+    "rows": [
+     [
+      "Salty",
+      "95",
+      "30",
+      "98"
+     ],
+     [
+      "Sour",
+      "100",
+      "97",
+      "101"
+     ],
+     [
+      "Sweet",
+      "4",
+      "99",
+      "6"
+     ],
+     [
+      "Bitter",
+      "6",
+      "102",
+      "97"
+     ],
+     [
+      "Umami",
+      "5",
+      "98",
+      "12"
+     ]
+    ]
+   }
+  },
+  "taste-smell-s2": {
+   "kind": "quantitative",
+   "title": "Four odors, five receptors",
+   "text": "Cells were each given one kind of odorant receptor, called R1 to R5. A plus means that the odor activated the cell.",
+   "invented": true,
+   "table": {
+    "caption": "Which receptors respond (invented data for practice)",
+    "cols": [
+     "Odor",
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "rows": [
+     [
+      "Odor P",
+      "+",
+      "−",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "Odor Q",
+      "+",
+      "−",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "Odor S",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "Odor T",
+      "+",
+      "−",
+      "+",
+      "+",
+      "−"
+     ]
+    ]
+   }
+  },
+  "taste-smell-s3": {
+   "kind": "quantitative",
+   "title": "Holding the nose",
+   "text": "Twenty people wear blindfolds and taste small samples, once with a nose clip and once without. The table shows how many named the sample correctly.",
+   "invented": true,
+   "table": {
+    "caption": "Correct names out of 20 (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Without the clip",
+     "With the clip"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "20",
+      "20"
+     ],
+     [
+      "Sugar water",
+      "19",
+      "19"
+     ],
+     [
+      "Coffee",
+      "19",
+      "3"
+     ],
+     [
+      "Strawberry purée",
+      "18",
+      "2"
+     ],
+     [
+      "Vinegar in water",
+      "18",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-taste-smell-1",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tastes depend on the step that TRPM5 carries out?",
+   "stimulus": "taste-smell-s1",
+   "options": [
+    "Salty and sour",
+    "Sweet, bitter and umami",
+    "Sweet and umami, but not bitter",
+    "The five tastes in equal measure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "These three tastes use different receptors, but the steps behind the receptors are the same.",
+    "options": [
+     "They lose nothing without TRPM5.",
+     "Right: these three fall to about 5%.",
+     "Bitter falls to 6% as well.",
+     "Salty and sour stay near 100%."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-2",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sweet and umami are lost without T1R3, and bitter is not. What is the simplest explanation?",
+   "stimulus": "taste-smell-s1",
+   "options": [
+    "T1R3 is a channel that lets sugar and glutamate into the cell",
+    "T1R3 lies between TRPM5 and the nerve",
+    "Bitter cells have more TRPM5 than the others",
+    "T1R3 is part of both the sweet and the umami receptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sweet is T1R2 with T1R3. Umami is T1R1 with T1R3. Bitter uses another family, the T2Rs.",
+    "options": [
+     "It is a receptor on the surface. Sugar does not have to enter.",
+     "Then bitter would be lost too, since it also needs TRPM5.",
+     "Bitter falls as much as the others without TRPM5.",
+     "Right: each receptor is a pair of proteins, and they share this one."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-3",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does amiloride lower the response to salt?",
+   "stimulus": "taste-smell-s1",
+   "why": {
+    "correct": "30% is left, so it falls by 70%. Most of the salt response here depends on Na<sup>+</sup> entering through ENaC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is what is left. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-4",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cat’s gene for T1R2 does not work. Which result do you expect from a cat?",
+   "stimulus": "taste-smell-s1",
+   "options": [
+    "No response to sugar, and a normal response to amino acids",
+    "No response to sugar and none to amino acids",
+    "A normal response to sugar, because T1R3 is still there",
+    "No response to sugar and none to bitter substances"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cats, tigers and cheetahs indeed lack a working T1R2 gene and pay no attention to sugar.",
+    "options": [
+     "Right: the sweet receptor needs T1R2. The umami receptor is T1R1 with T1R3, and that pair is intact.",
+     "That would be the result of losing T1R3, the shared part.",
+     "T1R3 alone does not make the sweet receptor.",
+     "Bitter uses the T2R receptors."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-5",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which receptor alone tells odor P from odor T?",
+   "stimulus": "taste-smell-s2",
+   "options": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two odors may share most of their receptors. One difference is enough to tell them apart.",
+    "options": [
+     "Both odors activate it.",
+     "Both odors activate it.",
+     "Right: T activates it and P does not.",
+     "Neither odor activates it."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-6",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mixture of P and Q is given. Which single odor could it be mistaken for, if the brain saw just this pattern?",
+   "stimulus": "taste-smell-s2",
+   "options": [
+    "Odor P",
+    "Odor Q",
+    "Odor S",
+    "Odor T"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real noses have hundreds of receptors with graded responses, so such mix-ups are rarer.",
+    "options": [
+     "The mixture also activates R4.",
+     "The mixture also activates R3.",
+     "That needs R2 and R5, which the mixture leaves silent.",
+     "Right: P gives R1 and R3, Q gives R1 and R4. Together that is R1, R3 and R4, the pattern of T."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-7",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If each of the 5 receptors is either on or off, how many different patterns are possible with at least one receptor on?",
+   "stimulus": "taste-smell-s2",
+   "why": {
+    "correct": "Each receptor doubles the number of patterns: 2<sup>5</sup> = 32. Take away the one with all receptors off: 31."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That would be one odor for each receptor. Patterns allow many more."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "That includes the pattern in which nothing responds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-8",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the people named the strawberry purée correctly with the clip on?",
+   "stimulus": "taste-smell-s3",
+   "why": {
+    "correct": "2 out of 20 is 10%. Without the clip it was 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          18
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the number of people tested, 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-9",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the clip matter for coffee but not for salt water?",
+   "stimulus": "taste-smell-s3",
+   "options": [
+    "Coffee is known mostly by its smell, and salt by taste alone",
+    "The clip presses on the nerves of the tongue and weakens bitter",
+    "Coffee is hot, and heat numbs the taste buds when the nose is closed",
+    "Salt water has a stronger smell than coffee"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What we call flavor is taste, smell, texture and temperature together.",
+    "options": [
+     "Right: air from the mouth carries odor molecules up behind the palate to the nose. The clip stops that flow of air.",
+     "Sugar and salt were named as well as before, so the tongue works.",
+     "The strawberry purée changed as well.",
+     "Salt has practically no smell."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-10",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cold blocks the nose. Which statement will be true?",
+   "stimulus": "taste-smell-s3",
+   "options": [
+    "Food loses its flavor because the taste buds are swollen",
+    "Soup tastes more salty, because salt receptors make up for the loss",
+    "Food seems bland, yet it can still be judged as sweet or sour",
+    "Coffee keeps its flavor, because bitter is a taste"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A blocked nose shows how much of flavor is smell.",
+    "options": [
+     "The taste buds work. The odors do not reach the nose.",
+     "The table shows no change for salt.",
+     "Right: the five tastes still work.",
+     "People then notice a bitter liquid, but few can name coffee."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-11",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the cilia of an olfactory sensory neuron, Cl<sup>−</sup> is 50 mM inside and 60 mM in the mucus outside. What is the equilibrium potential of Cl<sup>−</sup> at 37 °C, in mV?",
+   "why": {
+    "correct": "$E = \\frac{61.5}{-1} \\times \\log\\frac{60}{50} = -61.5 \\times 0.079 = -4.9$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      -1,
+      60,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        60,
+        50
+       ]
+      },
+      "why": "The charge of chloride is −1, and that turns the sign around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-12",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The neuron rests at −65 mV and Cl<sup>−</sup> channels open in its cilia, where Cl<sup>−</sup> is about as concentrated as in the mucus outside. What happens?",
+   "options": [
+    "Cl<sup>−</sup> enters and the cell hyperpolarizes",
+    "Cl<sup>−</sup> leaves and the cell depolarizes",
+    "Cl<sup>−</sup> does not move, because the concentrations are equal",
+    "Cl<sup>−</sup> leaves and the cell hyperpolarizes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nose uses Cl<sup>−</sup> as an amplifier, in the opposite way from most neurons.",
+    "options": [
+     "That is usual where Cl<sup>−</sup> is much lower inside. Here it is not.",
+     "Right: the equilibrium potential is close to 0 mV, so negative charge flows out and the inside gets less negative.",
+     "The voltage of −65 mV pushes the negative ions out.",
+     "Losing negative charge makes the inside less negative."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-13",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about the map of the tongue is right?",
+   "options": [
+    "Sweet is tasted at the tip and bitter at the back only",
+    "Each taste bud responds to one taste",
+    "Each region with taste buds can detect the five tastes",
+    "The middle of the tongue is the best place for salty"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Within a bud, single taste cells do specialize. Regions of the tongue do not.",
+    "options": [
+     "This old map came from a misread graph.",
+     "A taste bud holds cells of several kinds.",
+     "Right: sensitivity differs a little from place to place, and that is it.",
+     "The middle has few taste buds."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-14",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which ways does smell differ from the other senses of this chapter? Select all that apply.",
+   "options": [
+    "Its receptor cells are neurons that are replaced throughout life",
+    "Its receptor proteins are channels opened by odor molecules",
+    "Its receptor cells do not fire action potentials",
+    "Its signals reach the cortex without passing the thalamus first"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The short path to emotion and memory may be why a smell can bring back a scene at once.",
+    "options": [
+     "Right: basal cells in the nose make new ones every month or two.",
+     "They are coupled to G proteins. The channels come later.",
+     "They are neurons and do fire.",
+     "Right: the olfactory bulb projects straight to cortex and to areas for emotion and memory."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-15",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these happen when an odor molecule binds in the nose? Select all that apply.",
+   "options": [
+    "Adenylyl cyclase makes more cAMP",
+    "cAMP closes the channels in the cilia",
+    "The cell hyperpolarizes and stops firing",
+    "The odor molecule enters the neuron and opens the channels from inside"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Receptor, G protein, cAMP, channel: the same tools as in many hormone pathways.",
+    "options": [
+     "Right: a G protein turns it on.",
+     "It opens them, and Na<sup>+</sup> and Ca<sup>2+</sup> enter.",
+     "It depolarizes and fires.",
+     "It stays outside, on the receptor."
+    ]
+   }
+  },
+  {
+   "id": "hph-taste-smell-16",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of salty and bitter.",
+   "why": {
+    "correct": "Ions can carry the current themselves. Larger molecules need a receptor."
+   },
+   "specific": {
+    "frame": "A salty taste cell depolarizes because ___. A bitter one depolarizes because ___.",
+    "slots": {
+     "a": {
+      "label": "Salty",
+      "options": [
+       "Na⁺ enters through a channel in its membrane",
+       "NaCl binds to a receptor coupled to a G protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Salt needs no G protein. The ion itself carries the current."
+      }
+     },
+     "b": {
+      "label": "Bitter",
+      "options": [
+       "a G protein pathway releases Ca²⁺ inside, which opens a channel",
+       "the bitter molecule passes through a channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bitter molecules come in a great many shapes and stay outside the cell."
+      }
+     }
+    },
+    "model": "A salty taste cell depolarizes because Na⁺ enters through a channel in its membrane. A bitter one depolarizes because a G protein pathway releases Ca²⁺ inside, which opens a channel."
+   }
+  },
+  {
+   "id": "hph-taste-smell-17",
+   "unit": "sensory-physiology",
+   "topic": "taste-smell",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bitter receptors come in about 25 kinds, and one bitter taste cell makes many of them. What follows?",
+   "options": [
+    "We can name each bitter substance by taste",
+    "A bitter cell answers to sweet substances too",
+    "A bitter substance has to fit 25 receptors at once",
+    "We notice many poisons but can hardly tell them apart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Taste asks few questions with big consequences. Smell is built to tell thousands of things apart.",
+    "options": [
+     "Different bitter substances set off the same cells, so they taste alike.",
+     "Sweet receptors are made by other cells.",
+     "One fitting receptor is enough.",
+     "Right: the message is simply “bitter, spit it out”."
+    ]
+   }
+  }
+ ]
+}
