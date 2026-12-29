@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "eye-optics-s1": {
+   "kind": "quantitative",
+   "title": "Three students without glasses",
+   "text": "Each student was tested without glasses. The far point is the farthest distance at which small print is sharp, and the near point the closest.",
+   "invented": true,
+   "table": {
+    "caption": "Range of sharp vision (invented data for practice)",
+    "cols": [
+     "Student",
+     "Near point (m)",
+     "Far point (m)"
+    ],
+    "rows": [
+     [
+      "Ida",
+      "0.11",
+      "very far"
+     ],
+     [
+      "Jon",
+      "0.10",
+      "0.40"
+     ],
+     [
+      "Lea",
+      "0.080",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "eye-optics-s2": {
+   "kind": "quantitative",
+   "title": "Accommodation and age",
+   "text": "The average range of accommodation falls with age. The values follow Hofstetter’s formula: 18.5 − 0.30 × age. Assume eyes that see far things sharply when relaxed.",
+   "source": "Hofstetter’s formula for the average (1950), based on data of Donders and Duane",
+   "table": {
+    "caption": "Average accommodation",
+    "cols": [
+     "Age (years)",
+     "Accommodation (D)"
+    ],
+    "rows": [
+     [
+      "10",
+      "15.5"
+     ],
+     [
+      "20",
+      "12.5"
+     ],
+     [
+      "30",
+      "9.5"
+     ],
+     [
+      "40",
+      "6.5"
+     ],
+     [
+      "50",
+      "3.5"
+     ],
+     [
+      "60",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "eye-optics-s3": {
+   "kind": "quantitative",
+   "title": "Bright and dim light",
+   "text": "A camera measures the pupil of a volunteer in three rooms.",
+   "invented": true,
+   "table": {
+    "caption": "Pupil size (invented data for practice)",
+    "cols": [
+     "Light",
+     "Diameter of the pupil (mm)"
+    ],
+    "rows": [
+     [
+      "Sunny balcony",
+      "2.0"
+     ],
+     [
+      "Office",
+      "4.0"
+     ],
+     [
+      "Dark hallway",
+      "7.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-eye-optics-1",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Jon’s far point show?",
+   "stimulus": "eye-optics-s1",
+   "options": [
+    "He is farsighted, as he sees up to 0.40 m",
+    "He is nearsighted, as things beyond 0.40 m blur",
+    "His vision is normal, as his near point is close",
+    "His lens is too stiff, as in an older person"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the far point first. If it is close, the eye is myopic.",
+    "options": [
+     "A farsighted person has no trouble with far things that a little accommodation cannot fix.",
+     "Right: his eye bends light too much for its length.",
+     "A normal far point is very far away.",
+     "Then the near point would be far away. His is 0.10 m."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-2",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What power does a lens need so that Jon sees far things sharply with a relaxed eye? Give it in diopters, with its sign.",
+   "stimulus": "eye-optics-s1",
+   "why": {
+    "correct": "The lens must make far things seem to be at his far point: −1/0.40 = −2.5 D. A minus lens spreads light."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "A plus lens would bring light together even earlier. A nearsighted eye needs a minus lens."
+     },
+     {
+      "value": -0.4,
+      "why": "Take 1 divided by the distance in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-3",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many diopters can Jon accommodate, from his far point to his near point?",
+   "stimulus": "eye-optics-s1",
+   "why": {
+    "correct": "1/0.10 − 1/0.40 = 10 − 2.5 = 7.5 D."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.1
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the light from the near point. Subtract what his relaxed eye already handles, 1/0.40."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        10,
+        2.5
+       ]
+      },
+      "why": "Subtract the two values. Adding them would fit a farsighted eye."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-4",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lea threads needles without glasses better than the others. Why?",
+   "stimulus": "eye-optics-s1",
+   "options": [
+    "Her lens is more flexible than those of the other two",
+    "Her far point is very far away",
+    "She can bring the needle closest",
+    "Her pupils are wider"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Myopia moves the whole range of sharp vision closer. That is a handicap for road signs and a help for needles.",
+    "options": [
+     "Her range is 1/0.080 − 1/0.20 = 7.5 D, the same as Jon’s.",
+     "It is at 0.20 m.",
+     "Right: at 0.080 m the image on the retina is larger, and her eye still makes it sharp.",
+     "Nothing in the table is about pupils."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-5",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is the near point of an average person of 40, in cm?",
+   "stimulus": "eye-optics-s2",
+   "why": {
+    "correct": "1/6.5 D = 0.154 m, or 15 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        6.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "That is the power in diopters. The distance is 1 divided by it, in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-6",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what age does the average near point reach 25 cm, a common reading distance?",
+   "stimulus": "eye-optics-s2",
+   "why": {
+    "correct": "25 cm needs 1/0.25 = 4.0 D. Then 18.5 − 0.30 × age = 4.0, so age = 14.5/0.30 = 48 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        18.5,
+        4
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18.5,
+        0.3
+       ]
+      },
+      "why": "That is when accommodation reaches zero. Reading at 25 cm needs 4.0 D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-7",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person of 60 with the average value wants to read at 40 cm. Write the setup for the power of the reading glasses that make up the difference. Then give the number in diopters.",
+   "stimulus": "eye-optics-s2",
+   "why": {
+    "correct": "The distance calls for 1/0.40 = 2.5 D. The eye supplies 0.5 D, so the glasses supply 2.0 D."
+   },
+   "setup": {
+    "answer": "1 / 0.40 - 0.5",
+    "mistakes": [
+     {
+      "expr": "1 / 0.40 + 0.5",
+      "why": "The eye’s own 0.5 D helps. Subtract it from what is needed."
+     },
+     {
+      "expr": "0.40 - 0.5",
+      "why": "Turn the distance into diopters first: 1 divided by 0.40."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       2.5,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "hph-eye-optics-8",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What changes in the eye to cause this decline?",
+   "stimulus": "eye-optics-s2",
+   "options": [
+    "The lens becomes stiffer",
+    "The eyeball grows longer",
+    "The cornea loses its curve",
+    "The retina moves away from the lens"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is presbyopia, and it comes to nearly everyone. It is not a disease.",
+    "options": [
+     "Right: it no longer springs into a rounder shape when the fibers go slack.",
+     "That is the usual cause of myopia in young people.",
+     "The cornea keeps nearly all of its power.",
+     "The distance hardly changes in adults."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-9",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many times does the area of the pupil grow from the balcony to the hallway?",
+   "stimulus": "eye-optics-s3",
+   "why": {
+    "correct": "Area grows with the square of the diameter: (7.0/2.0)² = 12 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the ratio of the diameters. Square it for the areas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-10",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the pupil small on the balcony?",
+   "stimulus": "eye-optics-s3",
+   "options": [
+    "The muscle fibers that run like spokes in the iris contract",
+    "The ciliary muscle relaxes",
+    "The iris swells with fluid",
+    "The ring of muscle around the pupil contracts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two muscles with opposite effects set the size, a case of antagonistic control.",
+    "options": [
+     "That widens the pupil.",
+     "It changes the lens, not the pupil.",
+     "The pupil is moved by muscle.",
+     "Right: the circular muscle works like the string of a bag."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-11",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nearsighted person without glasses sees road signs better on the sunny balcony than in the hallway. What is the optical reason?",
+   "stimulus": "eye-optics-s3",
+   "options": [
+    "A small pupil gives the lens more power",
+    "A small pupil keeps out the light from the edges, so each point blurs less",
+    "Bright light shortens the eyeball",
+    "Bright light raises the number of cells in the retina"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Squinting works in the same way, like the small opening of a pinhole camera.",
+    "options": [
+     "The power comes from curved surfaces and does not depend on the pupil.",
+     "Right: a narrow bundle of light makes a smaller blur spot, even if the focus is off.",
+     "It does not.",
+     "The number stays the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-12",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is light bent most as it enters the eye?",
+   "options": [
+    "In the lens",
+    "In the fluid that fills the eyeball",
+    "At the front surface of the cornea",
+    "In the pupil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cornea is strong and fixed. The lens is weaker and can be adjusted.",
+    "options": [
+     "The lens adds about a third and does the fine adjustment.",
+     "Light passes through it in straight lines.",
+     "Right: here light goes from air into tissue, the largest change on its way. It gives about 43 of some 60 D.",
+     "The pupil is an opening. It limits light and does not bend it."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-13",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You open your eyes under water and all is blurred. Goggles fix it. Why?",
+   "options": [
+    "Water against the cornea takes away most of its power",
+    "Water presses the eyeball flat",
+    "Water makes the lens stiff",
+    "Water lets less light into the eye"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bending needs a difference between two materials. Between water and cornea there is hardly any.",
+    "options": [
+     "Right: water bends light almost as much as the cornea does. Goggles bring back the layer of air.",
+     "The pressure at the surface of a pool is far too small.",
+     "The lens lies behind the cornea and is not touched by the water.",
+     "That would make things darker, not blurred."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-14",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You look up from a book to a far mountain. Complete the statement.",
+   "why": {
+    "correct": "The odd part is that contraction <i>loosens</i> the fibers, because the ring of muscle gets narrower."
+   },
+   "specific": {
+    "frame": "The ciliary muscle ___. The fibers around the lens get ___, and the lens gets ___.",
+    "slots": {
+     "a": {
+      "label": "Ciliary muscle",
+      "options": [
+       "relaxes",
+       "contracts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It contracts for near things. Looking far is the relaxed state."
+      }
+     },
+     "b": {
+      "label": "Fibers",
+      "options": [
+       "tight",
+       "slack"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "When the ring of muscle widens, it pulls on the fibers."
+      }
+     },
+     "c": {
+      "label": "Lens",
+      "options": [
+       "flatter",
+       "rounder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A round lens is for near things."
+      }
+     }
+    },
+    "model": "The ciliary muscle relaxes. The fibers around the lens get tight, and the lens gets flatter."
+   }
+  },
+  {
+   "id": "hph-eye-optics-15",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person 1.8 m tall stands 36 m away. The image on the retina is as large as if light crossed at a point 17 mm in front of the retina. How tall is the image, in mm?",
+   "why": {
+    "correct": "The two triangles have the same shape: 1.8/36 = 0.050, and 17 mm × 0.050 = 0.85 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      17,
+      {
+       "fn": "div",
+       "args": [
+        1.8,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        17,
+        1.8
+       ]
+      },
+      "why": "Divide the height by the distance first. The image gets smaller as the person walks away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-16",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drain for the fluid in front of the lens is partly blocked, and fluid is still made at the same rate. What follows? Select all that apply.",
+   "options": [
+    "The pressure keeps rising without any limit",
+    "The pressure in the eye rises",
+    "The lens loses its power to bend light",
+    "Axons of the optic nerve can be harmed over time"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Mass balance again: pressure settles where what flows in also flows out.",
+    "options": [
+     "Outflow grows with pressure, so a new and higher steady state is reached.",
+     "Right: inflow equals outflow again when the pressure is high enough to push the fluid through the narrow drain.",
+     "The lens is not the first thing to suffer.",
+     "Right: that is glaucoma. Vision is usually lost first at the edges, so it goes unnoticed."
+    ]
+   }
+  },
+  {
+   "id": "hph-eye-optics-17",
+   "unit": "sensory-physiology",
+   "topic": "eye-optics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about astigmatism is right? Select all that apply.",
+   "options": [
+    "The eyeball is too short for its cornea",
+    "The lens has turned cloudy",
+    "Lines in one direction look sharper than lines in another",
+    "A simple round minus lens corrects it"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One eye has two focal lengths at the same time, so no distance looks fully sharp.",
+    "options": [
+     "That is hyperopia.",
+     "That is a cataract.",
+     "Right: the cornea is curved more in one direction, like the side of a spoon.",
+     "The correcting lens needs different powers in different directions."
+    ]
+   }
+  }
+ ]
+}
