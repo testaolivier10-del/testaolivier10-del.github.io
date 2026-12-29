@@ -1,0 +1,69 @@
+<p>Pigeon breeder's lung is an immune reaction to dust from the feathers and droppings of birds. It is uncommon. To study it, a team finds 80 people with the condition and 160 similar people without it, and asks who keeps pigeons (the numbers here are invented).</p>
+<table class="compare">
+<thead><tr><th></th><th>Keeps pigeons</th><th>Does not</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Cases</th><td>48</td><td>32</td><td>80</td></tr>
+<tr><th>Controls</th><td>32</td><td>128</td><td>160</td></tr>
+</tbody>
+</table>
+<p>What is the risk for a pigeon keeper? You might try 48 out of 48 + 32, which is 60%. That is nonsense. The team <i>decided</i> to have two controls for each case. With ten controls for each case the "risk" would shrink, and nothing in the world would have changed. We need a measure that does not care how many controls were chosen.</p>
+
+<h2>Odds</h2>
+<p>The <b>odds</b> of an event are the chance that it happens divided by the chance that it does not.</p>
+<p>$$\text{odds} = \frac{p}{1 - p} \qquad p = \frac{\text{odds}}{1 + \text{odds}}$$</p>
+<p>If 3 of 4 eggs hatch, the probability is 0.75 and the odds are 0.75/0.25 = 3. People say "3 to 1". With counts it is even shorter: hatched divided by not hatched.</p>
+<table class="compare">
+<thead><tr><th>Probability</th><th>Odds</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>0.0101</td><td>1 to 99</td></tr>
+<tr><td>0.20</td><td>0.25</td><td>1 to 4</td></tr>
+<tr><td>0.50</td><td>1</td><td>even</td></tr>
+<tr><td>0.90</td><td>9</td><td>9 to 1</td></tr>
+</tbody>
+</table>
+<p>A probability stops at 1. Odds go up without a limit. For rare events the two are almost the same number.</p>
+
+<h2>The odds ratio</h2>
+<p>Now compare the pigeon breeders. Among cases, the <b>exposure odds</b> are 48/32 = 1.5. Among controls they are 32/128 = 0.25. The <b>odds ratio</b> is 1.5/0.25 = 6.</p>
+<p>For a table with <i>a</i> and <i>b</i> in the first row and <i>c</i> and <i>d</i> in the second,</p>
+<p>$$\text{OR} = \frac{a/b}{c/d} = \frac{a \times d}{b \times c}$$</p>
+<p>This is the cross product: multiply along each diagonal, then divide. Turn the table on its side, with the exposure in the rows, and you get the same 6. So the odds of <i>exposure</i>, cases against controls, and the odds of <i>disease</i>, exposed against unexposed, have the same ratio. That small fact is why the odds ratio is so useful. A case-control study can only see exposure odds, but we want to talk about disease.</p>
+<div class="worked">
+<p><b>Worked problem: a full case-control answer.</b> Of 50 dogs with a bladder tumor, 20 live in homes where a certain weed killer is used on the lawn. Of 150 dogs without a tumor, 30 do. (Invented data.) Find and explain the odds ratio.</p>
+<p><b>1. Fill the table.</b> Cases: 20 exposed, 30 not. Controls: 30 exposed, 120 not.</p>
+<p><b>2. Cross product:</b> $\frac{20 \times 120}{30 \times 30} = \frac{2400}{900} = 2.7$.</p>
+<p><b>3. In words.</b> The odds of a bladder tumor are about 2.7 times as high for dogs in homes that use the weed killer.</p>
+<p><b>4. Rare?</b> Bladder tumors are rare in dogs, so the risk is also about 2.7 times as high.</p>
+<p><b>5. What it does not show.</b> This is an association. Homes with treated lawns may differ in other ways.</p>
+</div>
+
+<h2>Odds ratio or risk ratio?</h2>
+<p>When you have followed people forward, you can work out both. They always lie on the same side of 1, and the odds ratio is always further from 1 (or both are exactly 1).</p>
+<figure id="fig-or" data-fig="odds-ratio-against-risk-ratio"><figcaption>The risk ratio is 2 everywhere on this graph. The odds ratio climbs as the outcome becomes more common.</figcaption></figure>
+<p>If the outcome is rare in both groups, they are nearly equal. Then you may read an odds ratio as a risk ratio. This is called the <b>rare disease assumption</b>. A common rule of thumb asks for a risk below 10%.</p>
+<div class="worked">
+<p><b>Worked problem: the same trial, two ratios.</b> In a trial, 45 of 60 people sleep better with a new pillow, and 30 of 60 with their own. Find both ratios.</p>
+<p><b>1. Risk ratio:</b> $\frac{45/60}{30/60} = \frac{0.75}{0.50} = 1.5$.</p>
+<p><b>2. Odds ratio:</b> $\frac{45/15}{30/30} = \frac{3}{1} = 3$.</p>
+<p><b>3. Which one would you print?</b> Both are correct. "1.5 times as likely" is true, and "3 times as likely" is false. Three is a ratio of odds, and few readers think in odds. In a trial, give the risks and the risk ratio.</p>
+</div>
+<p>You will meet odds ratios in trials and cohort studies all the same, because a common method for adjusting for other variables, in Chapter 16, gives its answers as odds ratios.</p>
+
+<h2>Which study allows which measure?</h2>
+<table class="compare">
+<thead><tr><th>Design</th><th>People are chosen by</th><th>Risk ratio</th><th>Odds ratio</th></tr></thead>
+<tbody>
+<tr><th>Randomized trial</th><td>random assignment</td><td>yes</td><td>yes</td></tr>
+<tr><th>Cohort study</th><td>exposure, then followed</td><td>yes</td><td>yes</td></tr>
+<tr><th>Case-control study</th><td>outcome</td><td>no</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>A cross-sectional survey counts people who have a condition now. Its ratio of two prevalences is called a prevalence ratio, and it is worked out like a risk ratio.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying "times as likely" for an odds ratio.</b> Say "times the odds", unless the outcome is rare.</li>
+<li><b>Dividing by the total.</b> Odds use yes over no, not yes over all.</li>
+<li><b>Crossing the wrong cells.</b> The top of the cross product holds the cells that go with an association: exposed cases and unexposed controls.</li>
+<li><b>Working out risks from a case-control table.</b> The rows were filled by the researchers, not by nature.</li>
+</ul>

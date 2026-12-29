@@ -1,0 +1,760 @@
+{
+ "stimuli": {
+  "odds-odds-ratio-s1": {
+   "kind": "quantitative",
+   "title": "Four lots of old seeds",
+   "text": "A seed bank tests four lots of old seeds of a wild iris.",
+   "invented": true,
+   "table": {
+    "caption": "Seeds that sprouted (invented data for practice)",
+    "cols": [
+     "Lot",
+     "Sprouted",
+     "Did not sprout"
+    ],
+    "rows": [
+     [
+      "1998",
+      "4",
+      "96"
+     ],
+     [
+      "2006",
+      "20",
+      "60"
+     ],
+     [
+      "2014",
+      "30",
+      "30"
+     ],
+     [
+      "2022",
+      "45",
+      "15"
+     ]
+    ]
+   }
+  },
+  "odds-odds-ratio-s2": {
+   "kind": "quantitative",
+   "title": "Oysters after a harbor festival",
+   "text": "Sixty people report a stomach infection after a festival. Researchers also choose 120 people who were at the festival and did not fall ill. They ask everyone whether they ate raw oysters.",
+   "invented": true,
+   "table": {
+    "caption": "A case-control study (invented data for practice)",
+    "cols": [
+     "Group",
+     "Ate raw oysters",
+     "Did not",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Ill (cases)",
+      "42",
+      "18",
+      "60"
+     ],
+     [
+      "Not ill (controls)",
+      "30",
+      "90",
+      "120"
+     ]
+    ]
+   }
+  },
+  "odds-odds-ratio-s3": {
+   "kind": "quantitative",
+   "title": "Exercises after an ankle sprain",
+   "text": "In a trial, 200 people with an ankle sprain are assigned at random to balance exercises or to usual care. The table shows who is fully recovered after six weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Recovery after six weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "Recovered",
+     "Not recovered"
+    ],
+    "rows": [
+     [
+      "Balance exercises",
+      "80",
+      "20"
+     ],
+     [
+      "Usual care",
+      "50",
+      "50"
+     ]
+    ]
+   }
+  },
+  "odds-odds-ratio-s4": {
+   "kind": "quantitative",
+   "title": "Three studies with the same risk ratio",
+   "text": "In each study the risk in the exposed group is three times the risk in the unexposed group.",
+   "invented": true,
+   "table": {
+    "caption": "Risks in three studies (invented data for practice)",
+    "cols": [
+     "Study",
+     "Risk, exposed",
+     "Risk, unexposed"
+    ],
+    "rows": [
+     [
+      "Rare cancer",
+      "0.003",
+      "0.001"
+     ],
+     [
+      "Asthma",
+      "0.15",
+      "0.05"
+     ],
+     [
+      "Winter colds",
+      "0.60",
+      "0.20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-odds-odds-ratio-1",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The probability of an event is <i>p</i>. What are its odds?",
+   "options": [
+    "1 − <i>p</i>",
+    "1/<i>p</i>",
+    "<i>p</i> × (1 − <i>p</i>)",
+    "<i>p</i>/(1 − <i>p</i>)"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With 3 \"yes\" for each \"no\", the odds are 3 and the probability is 3 out of 4.",
+    "options": [
+     "That is the probability that the event does not happen.",
+     "That is how many tries it takes on average. Odds compare \"yes\" with \"no\".",
+     "That is a product. Odds are a quotient.",
+     "Right: the chance of \"yes\" over the chance of \"no\"."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-2",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the odds of sprouting in the 2022 lot?",
+   "stimulus": "odds-odds-ratio-s1",
+   "why": {
+    "correct": "$\\frac{45}{15} = 3$. Three seeds sprout for each one that does not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      },
+      "why": "That is the probability. For odds, divide by the seeds that did not sprout, 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-3",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the odds ratio for sprouting, the 2022 lot against the 2006 lot?",
+   "stimulus": "odds-odds-ratio-s1",
+   "why": {
+    "correct": "The odds are 3 and $\\frac{20}{60} = \\frac{1}{3}$. The ratio is $\\frac{45 \\times 60}{15 \\times 20} = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      45,
+      15,
+      20,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        45,
+        15,
+        20,
+        60
+       ]
+      },
+      "why": "That is the ratio of the probabilities, 0.75 and 0.25. Use the odds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-4",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which lot are the odds and the probability of sprouting almost the same number?",
+   "stimulus": "odds-odds-ratio-s1",
+   "options": [
+    "The 1998 lot",
+    "The 2006 lot",
+    "The 2014 lot",
+    "The 2022 lot"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dividing by 96 or by 100 makes little difference. Dividing by 15 or by 60 makes a big one.",
+    "options": [
+     "Right: 4/96 = 0.042 and 4/100 = 0.040. When an event is rare, nearly everything is a \"no\".",
+     "The odds are 0.33 and the probability is 0.25.",
+     "The odds are 1 and the probability is 0.5.",
+     "The odds are 3 and the probability is 0.75."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-5",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the exposure odds among the cases?",
+   "stimulus": "odds-odds-ratio-s2",
+   "why": {
+    "correct": "$\\frac{42}{18} = 2.33$. Among ill people, 2.33 had eaten oysters for each one who had not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42,
+        60
+       ]
+      },
+      "why": "That is the proportion exposed. For odds, divide by the 18 who did not eat oysters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-6",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the odds ratio. Then give its value.",
+   "stimulus": "odds-odds-ratio-s2",
+   "why": {
+    "correct": "$\\frac{42 \\times 90}{18 \\times 30} = \\frac{3780}{540} = 7.0$. The odds of illness were 7 times as high for people who ate oysters."
+   },
+   "setup": {
+    "answer": "(42 * 90) / (18 * 30)",
+    "mistakes": [
+     {
+      "expr": "(42 * 30) / (18 * 90)",
+      "why": "Multiply along the diagonals: 42 with 90, and 18 with 30."
+     },
+     {
+      "expr": "(42 / 60) / (30 / 120)",
+      "why": "That is a ratio of proportions exposed. Use odds: 42/18 and 30/90."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "oddsRatio",
+      "args": [
+       42,
+       18,
+       30,
+       90
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-7",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the risk of illness among oyster eaters not simply 42/72?",
+   "stimulus": "odds-odds-ratio-s2",
+   "options": [
+    "Some people who ate oysters forgot that they had done so",
+    "The researchers chose how many ill and well people to include",
+    "People who ate oysters also ate other things at the festival",
+    "A risk needs at least 100 exposed people to be worked out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a case-control study you know who is ill from the start. So risks, and the risk ratio, are out of reach.",
+    "options": [
+     "That can happen, but the trouble would remain with perfect memory.",
+     "Right: with 1,200 controls the same sum would give about 12%. It reflects the design, not the risk.",
+     "That is possible confounding. It is a different problem.",
+     "There is no such rule."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-8",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researchers add more controls until they have 1,200, and again a quarter of them ate oysters. What happens to the odds ratio?",
+   "stimulus": "odds-odds-ratio-s2",
+   "options": [
+    "It becomes ten times as large",
+    "It becomes ten times as small",
+    "It stays at 7.0",
+    "It can no longer be worked out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what makes the odds ratio right for case-control studies: the number of controls does not change it.",
+    "options": [
+     "Both control numbers grow ten times, and that cancels.",
+     "One control number is on top and the other on the bottom, so nothing is left over.",
+     "Right: the exposure odds of the controls are 300/900, the same 1/3.",
+     "The table still has four counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-9",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the odds ratio for recovery, exercises against usual care?",
+   "stimulus": "odds-odds-ratio-s3",
+   "why": {
+    "correct": "The odds are $\\frac{80}{20} = 4$ and $\\frac{50}{50} = 1$. The odds ratio is 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      80,
+      20,
+      50,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        80,
+        20,
+        50,
+        50
+       ]
+      },
+      "why": "That is the risk ratio, 0.80/0.50. Use the odds in each group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-10",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A news story says, \"People who do the exercises are four times as likely to recover.\" What is wrong?",
+   "stimulus": "odds-odds-ratio-s3",
+   "options": [
+    "\"Times as likely\" fits the risk ratio, which is 1.6",
+    "The exercises made recovery less likely, not more likely",
+    "The story should have said \"four times as fast\"",
+    "Nothing, since odds and probability are two words for the same thing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When an outcome is common, the odds ratio is further from 1 than the risk ratio. Reading it as a risk ratio exaggerates.",
+    "options": [
+     "Right: 80% against 50% is 1.6 times. Four is the ratio of the odds.",
+     "80% recovered with them and 50% without them.",
+     "Nothing here measures speed.",
+     "They differ a lot when an outcome is common."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-11",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the odds ratio for <i>not</i> recovering, exercises against usual care?",
+   "stimulus": "odds-odds-ratio-s3",
+   "why": {
+    "correct": "$\\frac{20/80}{50/50} = 0.25$, which is 1 divided by 4. Turning the outcome round turns the odds ratio over."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      20,
+      80,
+      50,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        20,
+        80,
+        50,
+        50
+       ]
+      },
+      "why": "That is the risk ratio for not recovering, 0.20/0.50. Use odds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-12",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the odds ratio in the study of winter colds?",
+   "stimulus": "odds-odds-ratio-s4",
+   "why": {
+    "correct": "The odds are $\\frac{0.60}{0.40} = 1.5$ and $\\frac{0.20}{0.80} = 0.25$. The ratio is $\\frac{1.5}{0.25} = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.6,
+        0.4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the risk ratio. Turn each risk into odds first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-13",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the odds ratio in the study of the rare cancer? Give two decimal places.",
+   "stimulus": "odds-odds-ratio-s4",
+   "why": {
+    "correct": "$\\frac{0.003/0.997}{0.001/0.999} = 3.01$. It is nearly the same as the risk ratio."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.003,
+        0.997
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.001,
+        0.999
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": []
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-14",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the three studies show?",
+   "stimulus": "odds-odds-ratio-s4",
+   "options": [
+    "The odds ratio is closer to 1 when the outcome is more common",
+    "The odds ratio is equal to the risk ratio in each study",
+    "The odds ratio says nothing when the outcome is common",
+    "The odds ratio drifts from the risk ratio as the outcome gets more common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reading an odds ratio as a risk ratio is safe for rare outcomes. A common rule of thumb is a risk below 10% in both groups.",
+    "options": [
+     "It moves away from 1: 3.01, then 3.35, then 6.",
+     "It is close to it just for the rare cancer.",
+     "It is still a valid measure. It is just not a risk ratio.",
+     "Right: the three odds ratios are 3.01, 3.35 and 6."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-15",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The odds that a rescued owl can be released are 4. What is the probability?",
+   "why": {
+    "correct": "Odds of 4 mean 4 \"yes\" for each \"no\", so 4 out of 5: $\\frac{4}{1 + 4} = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      5
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "Think of 4 released for each 1 that is not. How many owls is that in all?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-16",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial, 20% of the control group improve. The odds ratio for improving, treatment against control, is 2.0. What proportion of the treated group improves?",
+   "why": {
+    "correct": "The control odds are $\\frac{0.20}{0.80} = 0.25$. The treated odds are twice that, 0.50. As a probability, $\\frac{0.50}{1.50} = 0.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.5,
+      1.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "You doubled the probability. The odds double, not the probability."
+     },
+     {
+      "value": 0.5,
+      "why": "Those are the odds in the treated group. Turn them into a probability."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-17",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which studies can you work out a risk ratio from the counts? Select all that apply.",
+   "options": [
+    "A study of 90 people with gout and 180 without it, asked about their past diet",
+    "A trial that assigns 400 people to two mouthwashes and counts new cavities",
+    "A study that follows 2,000 divers and 2,000 swimmers for new ear infections",
+    "A study of the smoking records of 50 people with a rare tumor and 200 without it"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "If people were picked by outcome, use the odds ratio. If they were followed to an outcome, you may use either.",
+    "options": [
+     "The researchers fixed how many have gout, so there are no risks to compare.",
+     "Right: each group is followed forward, so its risk is known.",
+     "Right: this is a cohort study.",
+     "People were picked by their outcome. Use an odds ratio."
+    ]
+   }
+  },
+  {
+   "id": "bst-odds-odds-ratio-18",
+   "unit": "rates-risk-screening",
+   "topic": "odds-odds-ratio",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A case-control study finds an odds ratio of 0.5 for daily tea drinking and a rare eye disease. Complete the statement.",
+   "why": {
+    "correct": "This is still an association. People who drink tea may differ in other ways."
+   },
+   "specific": {
+    "frame": "The odds of the disease are ___ among daily tea drinkers. Because the disease is ___, the risk ratio is ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "half as high",
+       "twice as high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An odds ratio below 1 means lower odds."
+      }
+     },
+     "b": {
+      "label": "How common",
+      "options": [
+       "rare",
+       "common"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The question says that it is rare, and this is what allows the last step."
+      }
+     },
+     "c": {
+      "label": "Risk ratio",
+      "options": [
+       "also about 0.5",
+       "exactly 1",
+       "not far from 5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A risk ratio of 1 would mean no association.",
+       "2": "For a rare disease the two ratios are nearly equal."
+      }
+     }
+    },
+    "model": "The odds of the disease are half as high among daily tea drinkers. Because the disease is rare, the risk ratio is also about 0.5."
+   }
+  }
+ ]
+}
