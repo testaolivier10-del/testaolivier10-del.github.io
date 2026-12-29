@@ -7794,6 +7794,138 @@
    ]
   },
   {
+   "id": "abo-blood-group",
+   "term": "ABO blood group",
+   "aliases": [
+    "ABO system",
+    "blood group",
+    "blood groups",
+    "blood type",
+    "blood types"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "antigen",
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "agglutination",
+   "term": "agglutination",
+   "aliases": [
+    "agglutinate",
+    "agglutinates"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "abo-blood-group"
+   ]
+  },
+  {
+   "id": "rh-factor",
+   "term": "Rh factor",
+   "aliases": [
+    "Rh system",
+    "RhD",
+    "Rh positive",
+    "Rh negative",
+    "Rh-positive",
+    "Rh-negative"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "abo-blood-group"
+   ]
+  },
+  {
+   "id": "hemolytic-transfusion-reaction",
+   "term": "hemolytic transfusion reaction",
+   "aliases": [
+    "transfusion reaction"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "abo-blood-group",
+    "complement-system"
+   ]
+  },
+  {
+   "id": "crossmatch",
+   "term": "crossmatch",
+   "aliases": [
+    "cross-match",
+    "crossmatching"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "agglutination"
+   ]
+  },
+  {
+   "id": "universal-donor",
+   "term": "universal donor",
+   "aliases": [
+    "universal recipient"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "abo-blood-group",
+    "rh-factor"
+   ]
+  },
+  {
+   "id": "hemolytic-disease-newborn",
+   "term": "hemolytic disease of the newborn",
+   "aliases": [
+    "hemolytic disease of the fetus and newborn",
+    "anti-D"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "rh-factor",
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "transplant-rejection",
+   "term": "transplant rejection",
+   "aliases": [
+    "graft rejection",
+    "hyperacute rejection",
+    "acute rejection",
+    "chronic rejection"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "mhc-proteins",
+    "cytotoxic-t-cell"
+   ]
+  },
+  {
+   "id": "immunosuppressive-drug",
+   "term": "immunosuppressive drug",
+   "aliases": [
+    "immunosuppressive drugs",
+    "immunosuppression"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "transplant-rejection"
+   ]
+  },
+  {
+   "id": "graft-versus-host-disease",
+   "term": "graft-versus-host disease",
+   "aliases": [
+    "graft versus host disease",
+    "GVHD"
+   ],
+   "taughtIn": "blood-groups",
+   "dependsOn": [
+    "transplant-rejection"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -9700,9 +9832,7 @@
    "id": "peripheral-chemoreceptor",
    "term": "peripheral chemoreceptor",
    "aliases": [
-    "carotid body",
-    "carotid bodies",
-    "aortic bodies"
+    "peripheral chemoreceptors"
    ],
    "taughtIn": "control-of-breathing",
    "dependsOn": [
@@ -10601,6 +10731,82 @@
    "dependsOn": [
     "tubular-secretion",
     "romk-channel"
+   ]
+  },
+  {
+   "id": "pressure-natriuresis",
+   "term": "pressure natriuresis",
+   "aliases": [],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "sodium-balance",
+    "mean-arterial-pressure"
+   ]
+  },
+  {
+   "id": "renal-function-curve",
+   "term": "renal function curve",
+   "aliases": [
+    "renal function curves"
+   ],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "pressure-natriuresis"
+   ]
+  },
+  {
+   "id": "hypertension",
+   "term": "hypertension",
+   "aliases": [
+    "high blood pressure"
+   ],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "mean-arterial-pressure"
+   ]
+  },
+  {
+   "id": "primary-hypertension",
+   "term": "primary hypertension",
+   "aliases": [
+    "essential hypertension"
+   ],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "hypertension"
+   ]
+  },
+  {
+   "id": "secondary-hypertension",
+   "term": "secondary hypertension",
+   "aliases": [],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "hypertension"
+   ]
+  },
+  {
+   "id": "salt-sensitive-pressure",
+   "term": "salt-sensitive",
+   "aliases": [
+    "salt sensitivity"
+   ],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "renal-function-curve"
+   ]
+  },
+  {
+   "id": "ace-inhibitor",
+   "term": "ACE inhibitor",
+   "aliases": [
+    "ACE inhibitors",
+    "angiotensin receptor blocker",
+    "angiotensin receptor blockers"
+   ],
+   "taughtIn": "long-term-blood-pressure",
+   "dependsOn": [
+    "angiotensin-converting-enzyme"
    ]
   },
   {
