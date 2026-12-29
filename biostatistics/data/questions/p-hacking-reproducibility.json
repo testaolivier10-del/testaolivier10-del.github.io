@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "p-hacking-reproducibility-s1": {
+   "kind": "quantitative",
+   "title": "Lab diary of a soil spray",
+   "text": "A team tests if a spray of soil bacteria makes radish seedlings grow taller. The plan was one two-sided test of height at 3 weeks, with 20 seedlings per group. The diary shows what they did. The paper reports just the last line, with the words \"as we predicted\".",
+   "invented": true,
+   "table": {
+    "caption": "Diary of the radish study (invented data for practice)",
+    "cols": [
+     "Step",
+     "What the team did",
+     "p-value"
+    ],
+    "rows": [
+     [
+      "1",
+      "Planned test of height, 20 per group",
+      "0.21"
+     ],
+     [
+      "2",
+      "Added 10 seedlings to each group and tested again",
+      "0.12"
+     ],
+     [
+      "3",
+      "Removed two short seedlings from the spray group",
+      "0.07"
+     ],
+     [
+      "4",
+      "Tested the number of leaves in place of height",
+      "0.30"
+     ],
+     [
+      "5",
+      "Went back to height without the two seedlings, and made the test one-sided",
+      "0.035"
+     ]
+    ]
+   }
+  },
+  "p-hacking-reproducibility-s2": {
+   "kind": "quantitative",
+   "title": "10,000 studies of nothing",
+   "text": "A computer creates 10,000 studies in which the two groups come from the same normal population, so each null hypothesis is true. Each study starts with 20 units per group and uses a t-test at α = 0.05. The table counts the studies that end with p at or below 0.05 under four sets of rules.",
+   "source": "LevlPrep computer simulation, 10,000 studies for each rule",
+   "table": {
+    "caption": "False alarms in simulated studies",
+    "cols": [
+     "Rules",
+     "Studies with a \"significant\" result"
+    ],
+    "rows": [
+     [
+      "One outcome, one test",
+      "497"
+     ],
+     [
+      "Three independent outcomes, best one reported",
+      "1,368"
+     ],
+     [
+      "One outcome, tested at 20, 30, 40 and 50 units per group",
+      "1,160"
+     ],
+     [
+      "Three outcomes, each tested at 20, 30, 40 and 50 units",
+      "3,016"
+     ]
+    ]
+   }
+  },
+  "p-hacking-reproducibility-s3": {
+   "kind": "quantitative",
+   "title": "Two pictures of the same drugs",
+   "text": "The US drug agency, the FDA, holds the results of all trials that companies register for approval. Researchers compared 74 trials of 12 antidepressants in the FDA files with what medical journals had published. The rows give the judgment of the FDA.",
+   "source": "Turner and others, New England Journal of Medicine, 2008",
+   "table": {
+    "caption": "Trials of antidepressants",
+    "cols": [
+     "FDA judgment",
+     "Published as positive",
+     "Published as not positive",
+     "Not published",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Positive",
+      "37",
+      "0",
+      "1",
+      "38"
+     ],
+     [
+      "Negative or questionable",
+      "11",
+      "3",
+      "22",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-p-hacking-reproducibility-1",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is step 2 an example of?",
+   "stimulus": "p-hacking-reproducibility-s1",
+   "options": [
+    "Random assignment",
+    "Optional stopping",
+    "A replication study",
+    "A pilot study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each new look is a new chance for a false alarm.",
+    "options": [
+     "The new seedlings may be assigned at random. The trouble is the reason for adding them.",
+     "Right: the team looks at p and goes on because it is not below 0.05.",
+     "That would be a new study, reported on its own.",
+     "A pilot comes before the main study and is not added to it."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-2",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom does the pooled t-test of step 3 have?",
+   "stimulus": "p-hacking-reproducibility-s1",
+   "why": {
+    "correct": "Two groups of 30 are 60 seedlings. Two were removed, so 58 are left, and $58 - 2 = 56$. The number looks harmless, and nothing in it tells a reader that the two were removed because of the result."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the number of seedlings left. Subtract 2 more, one for each mean."
+     },
+     {
+      "value": 38,
+      "why": "That is the df of step 1, with 20 per group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-3",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"As we predicted\" is not true. Which practice is this?",
+   "stimulus": "p-hacking-reproducibility-s1",
+   "options": [
+    "Blinding",
+    "Intention-to-treat",
+    "Publication bias",
+    "HARKing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The plan was a two-sided test with all seedlings.",
+    "options": [
+     "That means hiding who got which treatment.",
+     "That means keeping all units in the group they were assigned to.",
+     "That is about which studies get published, not about the story told in one of them.",
+     "Right: a claim that was found in the data is presented as if it had been planned."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-4",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would make the report honest? Select all that apply.",
+   "stimulus": "p-hacking-reproducibility-s1",
+   "options": [
+    "Report all five steps with their p-values",
+    "Report step 3, since its test was two-sided",
+    "Report the planned test as the main result, and call the rest exploratory",
+    "Report step 5 with a confidence interval in place of the p-value"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Exploring is fine. Hiding it is not.",
+    "options": [
+     "Right: then readers can judge how many chances there were.",
+     "Not right: the two seedlings were removed because of the result.",
+     "Right: p = 0.21 is the answer to the question that was asked.",
+     "Not right: the interval comes from the same picked data."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-5",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many significant results would you expect under the first rule?",
+   "stimulus": "p-hacking-reproducibility-s2",
+   "why": {
+    "correct": "$10000 \\times 0.05 = 500$. The simulation gave 497."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10000,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The null hypotheses are true, but a test at α = 0.05 still raises an alarm in 5% of the studies."
+     },
+     {
+      "value": 9500,
+      "why": "That is the expected number without a false alarm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-6",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the last rule multiply the false alarms, compared with the first?",
+   "stimulus": "p-hacking-reproducibility-s2",
+   "why": {
+    "correct": "$\\frac{3016}{497} = 6.1$. About 3 studies in 10 \"find\" something that is not there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3016,
+      497
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3016,
+        497
+       ]
+      },
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-7",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to the count in the third row if the team looked after every single unit up to 50?",
+   "stimulus": "p-hacking-reproducibility-s2",
+   "options": [
+    "It would be higher, since there are more chances to stop",
+    "It would be lower, because more looks give more precise means",
+    "It would stay near 1,160, because the largest sample is still 50",
+    "It would fall to 500, because the looks share the same data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you want to look early, plan it and use a stricter cutoff for each look. The topic Noninferiority, equivalence and stopping a trial early shows how.",
+    "options": [
+     "Right: each look adds some risk.",
+     "Precision depends on the sample size, not on how often you look.",
+     "The number of looks matters, not just where they end.",
+     "Shared data make the rise slower. They do not stop it."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-8",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three outcomes really are of interest. What keeps the false alarm rate of the study near 5%?",
+   "stimulus": "p-hacking-reproducibility-s2",
+   "options": [
+    "Reporting just the one outcome that has the smallest p-value",
+    "Using a larger sample for each of the outcomes",
+    "Naming one main outcome in advance, or using the Holm method",
+    "Using a rank test for each of the outcomes in place of a t-test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both repairs are decided before the data are seen.",
+    "options": [
+     "That is the second rule, with 13.7% false alarms.",
+     "A true null hypothesis gives 5% at any sample size.",
+     "Right: either there is one test, or the cutoff allows for three.",
+     "Rank tests have a 5% false alarm rate for each outcome too."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-9",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which share of the 74 trials was positive in the eyes of the FDA?",
+   "stimulus": "p-hacking-reproducibility-s3",
+   "why": {
+    "correct": "$\\frac{38}{74} = 0.51$, about half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      74
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        37,
+        74
+       ]
+      },
+      "why": "Count all positive trials, with the one that was not published."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-10",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now look at the journals. Which share of the <i>published</i> trials looks positive?",
+   "stimulus": "p-hacking-reproducibility-s3",
+   "why": {
+    "correct": "Published: $37 + 11 + 3 = 51$. Positive in print: $37 + 11 = 48$. So $\\frac{48}{51} = 0.94$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      51
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        74
+       ]
+      },
+      "why": "Divide by the published trials alone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        37,
+        51
+       ]
+      },
+      "why": "The 11 trials that were published in a positive light count here too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-11",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor reads all the journals with care, and no single article contains a false number. What is still wrong with the picture?",
+   "stimulus": "p-hacking-reproducibility-s3",
+   "options": [
+    "The journals show too few trials that were judged positive by the agency",
+    "Trials with weak results are missing from what the doctor reads",
+    "The trials were too large, so tiny effects became significant",
+    "The FDA files contain trials of other drugs, so the two are hard to compare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The authors found that effects looked about a third larger in the journals than in the FDA files. It does not follow that the drugs do nothing.",
+    "options": [
+     "Nearly all of them are in print: 37 of 38.",
+     "Right: the articles are a biased sample of the trials.",
+     "Nothing here is about size.",
+     "Both columns are about the same 74 trials."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-12",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rule attacks this problem most directly?",
+   "stimulus": "p-hacking-reproducibility-s3",
+   "options": [
+    "Each trial has to use a double-blind design",
+    "Each trial has to have a power of at least 0.80 for its main outcome",
+    "Each trial has to be registered first, and its results made public",
+    "Each trial has to use α = 0.01"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Since 2005 a large group of medical journals has asked for registration before the first patient joins.",
+    "options": [
+     "Blinding protects the data inside a trial, not the choice of what is published.",
+     "That lowers the number of misses. Unwelcome results could still vanish.",
+     "Right: then a missing trial is visible, and so is a switched outcome.",
+     "The selection would work the same way with another cutoff."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-13",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A cream shortens itching by 1.0 day, in truth. In small studies, the standard error of the estimate is 0.9 days. Write the setup for the smallest estimate that reaches significance in a two-sided z-test at α = 0.05, with 1.96 as the critical value. Then give it in days.",
+   "why": {
+    "correct": "An estimate has to lie 1.96 standard errors from 0: $1.96 \\times 0.9 = 1.76$ days. So each significant study in the good direction overstates the true effect of 1.0 day by at least 76%."
+   },
+   "setup": {
+    "answer": "1.96 * 0.9",
+    "mistakes": [
+     {
+      "expr": "1.0 + 1.96 * 0.9",
+      "why": "Significance is measured from 0, the null value, not from the true effect."
+     },
+     {
+      "expr": "1.0 * 0.9",
+      "why": "You need the critical value here: 1.96 standard errors."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "zCrit",
+        "args": [
+         0.95
+        ]
+       },
+       0.9
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-14",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that an analysis is <i>reproducible</i>?",
+   "options": [
+    "Others get the same numbers from the same data and code",
+    "Others get a significant result when they repeat it with new data",
+    "Others agree that the topic is important",
+    "Others can read the paper free of charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some fields use the two words the other way round. The two ideas are: same data, and new data.",
+    "options": [
+     "Right: it checks the calculation and the record of the steps.",
+     "That is about replication, with new data.",
+     "Importance is a matter of opinion.",
+     "Open access helps readers, but it does not check the numbers."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-15",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does preregistration do? Select all that apply.",
+   "options": [
+    "It makes sure that the hypothesis is true",
+    "It forbids analyses that were not planned",
+    "It replaces the random assignment of units",
+    "It lets readers see which analyses were planned before the data came in"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "It is a promise with a date on it.",
+    "options": [
+     "Not right: many preregistered studies find nothing.",
+     "Not right: you may add them, marked as exploratory.",
+     "Not right: that is part of the design, not of the record.",
+     "Right: the record is public and has a date."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-16",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A first study with 15 people per group finds a large effect, p = 0.04. A replication study with 150 per group finds an effect one third as large, p = 0.03. How do you read this?",
+   "options": [
+    "The replication failed, because its effect is smaller",
+    "The first team has probably made up its data, since 15 is so few",
+    "The two p-values are close, so the two effects are equally large",
+    "An effect is likely, and the larger study shows its size better"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Do not call a replication a success or a failure by its p-value alone.",
+    "options": [
+     "It supports an effect in the same direction, with much better precision.",
+     "A small study that just reaches p &lt; 0.05 tends to overstate the effect. No fraud is needed.",
+     "p mixes size and sample size. Compare the estimates.",
+     "Right: trust the estimate with the narrower interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-p-hacking-reproducibility-17",
+   "unit": "evidence-practice",
+   "topic": "p-hacking-reproducibility",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ecologist looks through 10 years of bird counts with no hypothesis, and sees that wrens do better after wet winters. What is the best next step?",
+   "options": [
+    "Test the pattern on the same 10 years and report the p-value",
+    "Write the hypothesis down and test it on new years or sites",
+    "Drop the idea, because it was not planned",
+    "Split the wrens by age and sex until the pattern is clear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Exploring and testing are both good science. Use different data for them.",
+    "options": [
+     "The data that gave the idea cannot also test it.",
+     "Right: exploring gives ideas, and new data test them.",
+     "Many good ideas start this way.",
+     "That adds more chances for a false alarm."
+    ]
+   }
+  }
+ ]
+}
