@@ -1,0 +1,186 @@
+{
+ "id": "frq-bats-in-county-barns",
+ "type": "problem",
+ "points": 10,
+ "title": "Bats in the barns of a county",
+ "units": [
+  "data-samples"
+ ],
+ "topics": [
+  "populations-parameters",
+  "sampling-methods",
+  "sampling-bias-error"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to count barns with bats",
+  "invented": true,
+  "text": "A biologist wants to know what proportion of the 240 barns in a county are used by bats. The county map shows 150 wooden barns and 90 metal barns. In plan 1, a farm newsletter asks readers to write in and say whether bats use their barn. In plan 2, the biologist draws 40 barns at random, 25 from the wooden barns and 15 from the metal ones, and visits each of them at dusk.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "Plan",
+    "Barns",
+    "Barns with bats"
+   ],
+   "rows": [
+    [
+     "1: replies to the newsletter",
+     "52",
+     "39"
+    ],
+    [
+     "2: wooden barns drawn",
+     "25",
+     "15"
+    ],
+    [
+     "2: metal barns drawn",
+     "15",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the population and describe the parameter in words. Is its value known?",
+   "rubric": [
+    {
+     "point": "The population is all 240 barns in the county.",
+     "accept": [
+      "every barn in the county"
+     ]
+    },
+    {
+     "point": "The parameter is the proportion of all 240 barns that are used by bats, and it is unknown.",
+     "accept": [
+      "p for all the barns, not known"
+     ]
+    }
+   ],
+   "sample": "The population is the 240 barns in the county. The parameter is the proportion of those 240 barns that bats use. It is unknown, because nobody has checked all of them."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Plan 1 gives 39/52 = 0.75. Is this probably too high or too low? Name the type of bias and explain its direction.",
+   "rubric": [
+    {
+     "point": "Too high, because of volunteer bias.",
+     "accept": [
+      "nonresponse bias with the right direction",
+      "self-selection"
+     ]
+    },
+    {
+     "point": "Owners who have seen bats have more reason to write in than owners who have not.",
+     "accept": [
+      "people without bats are less likely to reply"
+     ]
+    }
+   ],
+   "sample": "It is probably too high. The owners chose themselves, so this is volunteer bias. Someone with bats in the barn has a story to tell, and someone without bats has little reason to write."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name the sampling method in plan 2, and show that 25 wooden barns is the number that matches their share of the county.",
+   "rubric": [
+    {
+     "point": "Stratified random sampling, with wood and metal as the strata.",
+     "accept": [
+      "stratified sample"
+     ]
+    },
+    {
+     "point": "150/240 = 0.625, and 0.625 × 40 = 25.",
+     "accept": [
+      "40 × 150/240 = 25"
+     ]
+    }
+   ],
+   "sample": "It is a stratified random sample: barns are split by material, and some are drawn at random from each group. Wooden barns are 150/240 = 0.625 of all barns, and 0.625 of 40 is 25."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use plan 2 to estimate the number of barns in the county that bats use.",
+   "rubric": [
+    {
+     "point": "The sample proportion is (15 + 3)/40 = 0.45.",
+     "accept": [
+      "18/40",
+      "15/25 and 3/15 used for each kind of barn"
+     ]
+    },
+    {
+     "point": "0.45 × 240 = 108 barns.",
+     "accept": [
+      "90 wooden plus 18 metal = 108"
+     ]
+    }
+   ],
+   "sample": "In the sample, 18 of 40 barns have bats, a proportion of 0.45. For 240 barns that is 0.45 × 240 = 108. Working by strata gives the same: 0.60 × 150 + 0.20 × 90 = 90 + 18 = 108.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         18,
+         40
+        ]
+       },
+       240
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 180,
+       "why": "That uses the newsletter figure, 0.75. Plan 2 found bats in 18 of 40 barns."
+      },
+      {
+       "value": 18,
+       "why": "That is the count in the sample. Carry the proportion over to all 240 barns."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A friend suggests running the newsletter request again until 500 replies come in. Would that fix plan 1? What would make plan 2 more precise?",
+   "rubric": [
+    {
+     "point": "No: more replies of the same kind keep the same bias.",
+     "accept": [
+      "the estimate would be more precise but still too high"
+     ]
+    },
+    {
+     "point": "Visit more barns drawn at random.",
+     "accept": [
+      "a larger random sample",
+      "increase n in each stratum"
+     ]
+    }
+   ],
+   "sample": "No. More replies would come from the same kind of owner, so the estimate would stay too high. For plan 2, drawing more barns at random would make the sampling error smaller."
+  }
+ ]
+}
