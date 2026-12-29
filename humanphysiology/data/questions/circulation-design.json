@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "circulation-design-s1": {
+   "kind": "quantitative",
+   "title": "Pressures in one resting patient",
+   "text": "A catheter measured the average pressure at four places in an adult at rest. Flow through each circuit was 5.2 L/min.",
+   "invented": true,
+   "table": {
+    "caption": "Pressures in one resting patient (invented data for practice)",
+    "cols": [
+     "Place",
+     "Average pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "Aorta",
+      "90"
+     ],
+     [
+      "Right atrium",
+      "3"
+     ],
+     [
+      "Pulmonary artery",
+      "14"
+     ],
+     [
+      "Left atrium",
+      "8"
+     ]
+    ]
+   }
+  },
+  "circulation-design-s2": {
+   "kind": "quantitative",
+   "title": "Oxygen samples from a heart with a hole",
+   "text": "An invented infant was born with a hole between the two ventricles. Samples show how much of the hemoglobin carries oxygen (the oxygen saturation) at each place. Blood leaving the lungs is 97% saturated.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen saturation in five places (invented data for practice)",
+    "cols": [
+     "Place",
+     "Oxygen saturation (%)"
+    ],
+    "rows": [
+     [
+      "Right atrium",
+      "70"
+     ],
+     [
+      "Right ventricle",
+      "82"
+     ],
+     [
+      "Pulmonary artery",
+      "82"
+     ],
+     [
+      "Left ventricle",
+      "97"
+     ],
+     [
+      "Aorta",
+      "97"
+     ]
+    ]
+   }
+  },
+  "circulation-design-s3": {
+   "kind": "quantitative",
+   "title": "Where the blood goes at rest",
+   "text": "Typical values for an adult at rest with a total flow of 5.0 L/min. The last column is how much oxygen each organ takes out of each deciliter (100 mL) of blood passing through. Arterial blood brings about 20 mL per deciliter.",
+   "source": "Columbia University, Regional Circulations, table of resting values (six of its seven rows)",
+   "table": {
+    "caption": "Blood flow and oxygen use at rest",
+    "cols": [
+     "Organ",
+     "Share of the flow (%)",
+     "Oxygen taken out (mL per dL of blood)"
+    ],
+    "rows": [
+     [
+      "Heart muscle",
+      "5",
+      "12.5"
+     ],
+     [
+      "Brain",
+      "15",
+      "6.7"
+     ],
+     [
+      "Gut and liver",
+      "25",
+      "4.2"
+     ],
+     [
+      "Kidneys",
+      "22",
+      "1.4"
+     ],
+     [
+      "Skeletal muscle",
+      "17",
+      "7.1"
+     ],
+     [
+      "Skin",
+      "8",
+      "1.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-circulation-design-1",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a blood vessel an artery?",
+   "options": [
+    "It carries blood that is rich in oxygen",
+    "It lies deep in the body, far from the skin",
+    "It carries blood away from the heart",
+    "It delivers blood to a valve of the heart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Arteries carry blood away from the heart and veins carry it back. Oxygen content is not part of the definition.",
+    "options": [
+     "The pulmonary arteries carry oxygen-poor blood, and they are still arteries.",
+     "Some arteries run close to the skin. That is where you feel a pulse.",
+     "Right: the name describes direction, whatever the blood contains.",
+     "Veins bring blood back toward the heart. Arteries leave it."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-2",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What pressure difference drives blood through the systemic circulation of this patient?",
+   "stimulus": "circulation-design-s1",
+   "why": {
+    "correct": "The systemic loop starts at the aorta and ends at the right atrium: 90 − 3 = 87 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 82,
+      "why": "The left atrium is the end of the lung loop. The body loop ends at the right atrium."
+     },
+     {
+      "value": 76,
+      "why": "That takes one artery from the other. Go from the start of a loop to its end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-3",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From \"Flow down gradients\", resistance is the pressure difference divided by the flow. Write the setup for the resistance of the pulmonary circulation, in mmHg per L/min. Then give the number.",
+   "stimulus": "circulation-design-s1",
+   "why": {
+    "correct": "The loop runs from the pulmonary artery to the left atrium, so the difference is 14 − 8 = 6 mmHg. Then 6/5.2 = 1.2 mmHg per L/min."
+   },
+   "setup": {
+    "answer": "(14 - 8) / 5.2",
+    "mistakes": [
+     {
+      "expr": "(14 - 3) / 5.2",
+      "why": "The lung loop ends at the left atrium (8 mmHg), not the right atrium."
+     },
+     {
+      "expr": "5.2 / (14 - 8)",
+      "why": "That is flow over pressure. Resistance is pressure over flow."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "flow",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         14,
+         8
+        ]
+       },
+       5.2
+      ]
+     },
+     "prob": false,
+     "tol": 0.06
+    },
+    "units": [
+     "mmHg",
+     "L",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-4",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times greater is the resistance of the systemic circulation than that of the pulmonary circulation in this patient?",
+   "stimulus": "circulation-design-s1",
+   "why": {
+    "correct": "Both loops carry 5.2 L/min, so the flow cancels: 87/6 = 14.5 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        14,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        14
+       ]
+      },
+      "why": "That compares the two arteries. Use the pressure difference across each whole loop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-5",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The left ventricle has a wall about three times as thick as the right. Which reading of the data explains this?",
+   "stimulus": "circulation-design-s1",
+   "options": [
+    "It pushes the same flow against a far higher pressure",
+    "It pushes a much larger volume of blood each minute",
+    "It pushes blood that is thicker because it holds oxygen",
+    "It has to pull blood back from the veins of the body"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same flow, different resistance. The body loop needs a larger pressure, and a thicker wall makes it.",
+    "options": [
+     "Right: the flow is 5.2 L/min on both sides, but the left side works near 90 mmHg and the right near 14.",
+     "The two sides are in series, so over a minute they pump the same volume.",
+     "Oxygen adds almost nothing to the thickness of blood.",
+     "Blood returns down a pressure gradient into the right atrium, not the left ventricle."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-6",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does blood cross the hole?",
+   "stimulus": "circulation-design-s2",
+   "options": [
+    "From right to left, because the aorta has the lowest value",
+    "From left to right, because the right ventricle jumps to 82%",
+    "Equally both ways, because the two ventricles contract together",
+    "Neither way, because each side keeps its own saturation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow the saturation along the path. A jump on the right side means oxygen-rich blood entered there.",
+    "options": [
+     "The aorta reads 97%, the same as blood fresh from the lungs. No oxygen-poor blood has joined it.",
+     "Right: oxygen-rich blood must have mixed in between the right atrium and the right ventricle.",
+     "Then the left ventricle and aorta would fall below 97%.",
+     "The right side does not keep its own: it goes from 70% to 82%."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-7",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blood cross in that direction?",
+   "stimulus": "circulation-design-s2",
+   "options": [
+    "Blood that is rich in oxygen is lighter and drifts to the right",
+    "The right ventricle sucks blood in while it is contracting",
+    "Blood moves from the lower oxygen saturation to the higher",
+    "The left ventricle reaches a much higher pressure than the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flow goes from high to low pressure. The left ventricle makes a pressure several times that of the right.",
+    "options": [
+     "Oxygen does not steer blood. Pressure does.",
+     "A contracting chamber pushes blood out.",
+     "Bulk flow follows pressure, not the oxygen level.",
+     "Right: flow goes down the pressure gradient, from left to right."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-8",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For each loop, flow is the oxygen taken up or given off divided by the change in oxygen content, and the content follows the saturation. At steady state the lungs take up what the body uses. How many times larger is the lung flow than the body flow here?",
+   "stimulus": "circulation-design-s2",
+   "why": {
+    "correct": "The body removes 97 − 70 = 27 points from each unit of blood. The lungs add 97 − 82 = 15 points. The same oxygen moves in both, so lung flow is 27/15 = 1.8 times body flow. The extra 0.8 goes round the lungs again through the hole."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        97,
+        70
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        97,
+        82
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          97,
+          82
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          97,
+          70
+         ]
+        }
+       ]
+      },
+      "why": "Upside down. A smaller change in each unit of blood means more blood had to flow."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        97,
+        82
+       ]
+      },
+      "why": "Compare the changes across each loop, 27 and 15, not the two saturations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-9",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much blood flows through the kidneys, in mL per minute?",
+   "stimulus": "circulation-design-s3",
+   "why": {
+    "correct": "5.0 L is 5000 mL, and 22% of it is 0.22 × 5000 = 1100 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.22,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 110,
+      "why": "Check the decimal: 22% is 0.22, and 0.22 × 5000 is over a thousand."
+     },
+     {
+      "value": 1.1,
+      "why": "That is in L/min. The question asks for mL/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-10",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which organ gets far more blood than its own oxygen use calls for?",
+   "stimulus": "circulation-design-s3",
+   "options": [
+    "Heart muscle",
+    "Skeletal muscle",
+    "Kidneys",
+    "Brain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A large flow with little oxygen removed means that the flow serves another job. The kidneys clean the blood.",
+    "options": [
+     "It takes 12.5 mL from each deciliter, the most in the table, and has a small share of the flow.",
+     "It takes 7.1 mL from each deciliter, so its flow is well used.",
+     "Right: a 22% share of the flow, with only 1.4 mL of oxygen taken from each deciliter.",
+     "It takes 6.7 mL from each deciliter, so it uses a good part of what arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-11",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heart muscle suddenly needs more oxygen. Why must its blood flow rise, when most organs could take more from each deciliter instead?",
+   "stimulus": "circulation-design-s3",
+   "options": [
+    "It already takes most of the oxygen out at rest",
+    "It is fed by blood that is low in oxygen",
+    "It is in series with the lungs and gets what they leave",
+    "It can store enough oxygen for a few hours of work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Arterial blood holds about 20 mL of oxygen per deciliter. Taking 12.5 already leaves little spare, so extra oxygen has to come with extra flow.",
+    "options": [
+     "Right: at 12.5 mL per deciliter, out of about 20 arriving, little is left to take.",
+     "The coronary arteries leave the aorta, so they carry fully oxygenated blood.",
+     "Heart muscle is one of the parallel branches of the body loop.",
+     "Its store lasts seconds, not hours, and a store would not explain the table."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-12",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Flow to skeletal muscle rises to five times its resting value and nothing else changes. What is the new total flow, in L/min?",
+   "stimulus": "circulation-design-s3",
+   "why": {
+    "correct": "Muscle starts at 0.17 × 5.0 = 0.85 L/min. Five times that is 4.25, which is 3.4 more. The total is 5.0 + 3.4 = 8.4 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "mul",
+         "args": [
+          0.17,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5,
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          {
+           "fn": "mul",
+           "args": [
+            0.17,
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That counts the resting muscle flow twice. The increase is four times 0.85."
+     },
+     {
+      "value": 25,
+      "why": "Only the muscle share rises five times, not the whole flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-13",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 4.8 L of blood and a total flow of 6.0 L/min. On average, how many seconds does a red blood cell take to go once around both loops?",
+   "why": {
+    "correct": "Time is volume divided by flow: 4.8/6.0 = 0.80 min, which is 48 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        4.8,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is in minutes. Multiply by 60."
+     },
+     {
+      "value": 75,
+      "why": "That is flow divided by volume. Time is volume divided by flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-14",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small clot breaks loose from a vein in the leg. In which capillaries does it lodge?",
+   "options": [
+    "Brain",
+    "Liver",
+    "The other leg",
+    "Lungs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Veins widen on the way to the heart, so the clot moves freely until the lung vessels narrow again.",
+    "options": [
+     "To reach the brain it would have to get past the lungs first.",
+     "The liver is fed by gut veins and a branch of the aorta, not by leg veins.",
+     "Blood does not pass from one leg to the other. It returns to the heart.",
+     "Right: leg vein, right atrium, right ventricle, pulmonary artery, then ever smaller lung vessels."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-15",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do organs of the body loop sit in parallel instead of one after another?",
+   "options": [
+    "It makes the total resistance equal to the sum of the parts",
+    "Each gets fresh arterial blood, and its flow can change on its own",
+    "It lets the same blood visit each organ in turn on one trip",
+    "It keeps the flow equal in each organ, whatever its needs are"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In parallel, every organ sees the full arterial pressure and blood that no other organ has used.",
+    "options": [
+     "That is the rule for vessels in series. In parallel, more branches lower the total.",
+     "Right: one organ can open its vessels with little effect on what the others receive.",
+     "That is what a series layout would do.",
+     "Flows differ widely: about 22% to the kidneys and 5% to heart muscle."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-16",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the valves of the heart are right? Select all that apply.",
+   "options": [
+    "Muscles in the valve flaps contract to pull them open",
+    "A valve opens when pressure behind it is higher than in front",
+    "The mitral valve sits between the left ventricle and the aorta",
+    "Papillary muscles push the mitral flaps shut from below"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Pressure opens and closes the valves. The cords and papillary muscles only stop the flaps from flipping back.",
+    "options": [
+     "Not right: the flaps are passive tissue moved by pressure.",
+     "Right: the difference in pressure pushes the flaps apart.",
+     "Not right: that is the aortic valve. The mitral valve is between left atrium and ventricle.",
+     "Not right: they hold the cords tight so the flaps do not turn inside out."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-17",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood from the small intestine goes through the liver before it reaches the heart. What follows from this layout? Select all that apply.",
+   "options": [
+    "Absorbed nutrients reach the liver before the rest of the body",
+    "The liver receives blood that is richer in oxygen than the gut does",
+    "Intestinal blood skips the right side of the heart",
+    "A swallowed drug can be partly broken down before it gets around"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two capillary beds in a row, gut then liver, make a portal circulation. It is a series exception in a parallel system.",
+    "options": [
+     "Right: the liver can take up, store or change them first.",
+     "Not right: the gut has already taken some oxygen out of the portal blood.",
+     "Not right: after the liver it goes to the right atrium like other venous blood.",
+     "Right: the liver may destroy part of it on this first pass."
+    ]
+   }
+  },
+  {
+   "id": "hph-circulation-design-18",
+   "unit": "heart-physiology",
+   "topic": "circulation-design",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of blood that has just picked up oxygen.",
+   "why": {
+    "correct": "Lungs, pulmonary veins, left atrium, mitral valve, left ventricle, aortic valve, aorta."
+   },
+   "specific": {
+    "frame": "From the lungs, blood enters the ___, passes the ___ valve into the left ventricle, and leaves through the ___.",
+    "slots": {
+     "a": {
+      "label": "Chamber",
+      "options": [
+       "left atrium",
+       "right atrium",
+       "left ventricle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The right atrium receives blood from the body.",
+       "2": "Blood enters an atrium before it reaches a ventricle."
+      }
+     },
+     "b": {
+      "label": "Valve",
+      "options": [
+       "mitral",
+       "tricuspid",
+       "aortic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tricuspid valve is on the right side.",
+       "2": "The aortic valve is at the exit of the left ventricle."
+      }
+     },
+     "c": {
+      "label": "Vessel",
+      "options": [
+       "aorta",
+       "pulmonary artery",
+       "vena cava"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That leaves the right ventricle.",
+       "2": "The venae cavae bring blood back to the right atrium."
+      }
+     }
+    },
+    "model": "From the lungs, blood enters the left atrium, passes the mitral valve into the left ventricle, and leaves through the aorta."
+   }
+  }
+ ]
+}
