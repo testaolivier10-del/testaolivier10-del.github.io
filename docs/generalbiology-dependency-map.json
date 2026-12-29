@@ -9639,6 +9639,85 @@
    "dependsOn": []
   },
   {
+   "id": "horizontal-gene-transfer",
+   "term": "horizontal gene transfer",
+   "aliases": [
+    "lateral gene transfer",
+    "horizontal transfer"
+   ],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "plasmid"
+   ]
+  },
+  {
+   "id": "phage-transduction",
+   "term": "transduction (by phages)",
+   "aliases": [
+    "generalized transduction",
+    "specialized transduction"
+   ],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "bacteriophage",
+    "horizontal-gene-transfer"
+   ]
+  },
+  {
+   "id": "bacterial-conjugation",
+   "term": "conjugation",
+   "aliases": [],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "pilus",
+    "plasmid",
+    "horizontal-gene-transfer"
+   ]
+  },
+  {
+   "id": "f-factor",
+   "term": "F factor",
+   "aliases": [
+    "F plasmid"
+   ],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "bacterial-conjugation"
+   ]
+  },
+  {
+   "id": "hfr-cell",
+   "term": "Hfr cell",
+   "aliases": [],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "f-factor"
+   ]
+  },
+  {
+   "id": "antibiotic-resistance",
+   "term": "antibiotic resistance",
+   "aliases": [
+    "antibiotic-resistant"
+   ],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "antibiotic"
+   ]
+  },
+  {
+   "id": "r-plasmid",
+   "term": "R plasmid",
+   "aliases": [
+    "resistance plasmid"
+   ],
+   "taughtIn": "gene-transfer-resistance",
+   "dependsOn": [
+    "plasmid",
+    "antibiotic-resistance"
+   ]
+  },
+  {
    "id": "land-plant",
    "term": "land plant",
    "aliases": [
