@@ -1,0 +1,71 @@
+{
+ "topic": "competition-isoclines",
+ "hook": "In a flour jar two kinds of beetle live side by side for a few months. Come back in a year or two and there is one. In some jars it is always the same species that is left. In others it is the one that came first. A single graph with two lines can tell you which case to expect.",
+ "prereq": [
+  {
+   "q": "Species 2 is at its <i>K</i>. When can a few of species 1 increase?",
+   "options": [
+    "If <i>K</i><sub>1</sub> is larger than α<sub>12</sub><i>K</i><sub>2</sub>",
+    "If <i>r</i><sub>1</sub> is larger than <i>r</i><sub>2</sub>",
+    "If <i>K</i><sub>1</sub> is larger than <i>K</i><sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": "The rivals fill α<sub>12</sub><i>K</i><sub>2</sub> of the room. There must be some left.",
+   "review": "lotka-volterra-competition"
+  },
+  {
+   "q": "What does α<sub>21</sub> below 1 mean?",
+   "options": [
+    "One of species 1 is a lighter burden for species 2 than one of its own",
+    "Species 1 is the weaker species",
+    "Species 2 cannot live with species 1"
+   ],
+   "correct": 0,
+   "why": "Its own kind takes more of its room.",
+   "review": "lotka-volterra-competition"
+  }
+ ],
+ "figure": {
+  "figure": "competition-isoclines-four-outcomes",
+  "caption": "Gray paths: numbers over time from different starts. Full dots attract. The open dot is a tipping point."
+ },
+ "chain": [
+  {
+   "cause": "Mark all points where species 1 stands still",
+   "effect": "its zero growth isocline: a line from <i>K</i><sub>1</sub> to <i>K</i><sub>1</sub>/α<sub>12</sub>"
+  },
+  {
+   "cause": "Do the same for species 2",
+   "effect": "a second line, from <i>K</i><sub>2</sub> to <i>K</i><sub>2</sub>/α<sub>21</sub>"
+  },
+  {
+   "cause": "Read the direction in each field",
+   "effect": "inside its line a species grows, outside it declines"
+  },
+  {
+   "cause": "Follow the arrows",
+   "effect": "one species wins, both stay, or the first one wins"
+  }
+ ],
+ "ideas": [
+  "The isocline of species 1 is <i>N</i><sub>1</sub> + α<sub>12</sub><i>N</i><sub>2</sub> = <i>K</i><sub>1</sub>.",
+  "Lines that do not cross: the species with the outer line wins.",
+  "Lines that cross, with each species held back more by its own kind: stable coexistence.",
+  "Lines that cross, with each held back more by the other: the start decides (priority effect)."
+ ],
+ "misconception": {
+  "wrong": "Where the isoclines cross, the two species live together for good.",
+  "right": "Only if the point is stable. In the fourth case the smallest push leads away from it."
+ },
+ "check": [
+  "eco-competition-isoclines-2",
+  "eco-competition-isoclines-3",
+  "eco-competition-isoclines-4",
+  "eco-competition-isoclines-6",
+  "eco-competition-isoclines-7",
+  "eco-competition-isoclines-9",
+  "eco-competition-isoclines-10",
+  "eco-competition-isoclines-14"
+ ],
+ "summary": "On a graph with the numbers of two species on the axes, each species has a line along which it stands still. Inside the line it grows, outside it declines. If one line lies outside the other, that species wins. If they cross, look at the ends. Both species stay if each limits itself more than it limits the other. If each harms the other more, the first to fill the place keeps it."
+}
