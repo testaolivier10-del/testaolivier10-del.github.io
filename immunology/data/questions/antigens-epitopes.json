@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "antigens-epitopes-s1": {
+   "kind": "quantitative",
+   "title": "A scent molecule that needs a partner",
+   "text": "F is a small fragrance molecule of 0.3 kDa. P and Q are two unrelated proteins from plants. Rabbits get one injection mix each. Three weeks later a lab measures antibody in their blood against F, P and Q, in units.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody after one injection (invented data for practice)",
+    "cols": [
+     "Injected",
+     "Against F",
+     "Against P",
+     "Against Q"
+    ],
+    "rows": [
+     [
+      "F alone",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "P alone",
+      "0",
+      "80",
+      "0"
+     ],
+     [
+      "F and P, mixed but not linked",
+      "0",
+      "78",
+      "0"
+     ],
+     [
+      "F linked to P",
+      "60",
+      "75",
+      "0"
+     ],
+     [
+      "F linked to Q",
+      "55",
+      "0",
+      "70"
+     ]
+    ]
+   }
+  },
+  "antigens-epitopes-s2": {
+   "kind": "quantitative",
+   "title": "Raw, boiled, or cut small",
+   "text": "A milk protein is offered to three pure antibodies in three forms: folded, as in fresh milk; unfolded by boiling; and as a short peptide, amino acids 41 to 52. Binding is given as a percent of the highest value.",
+   "invented": true,
+   "table": {
+    "caption": "Binding to three forms of one protein (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Folded",
+     "Boiled",
+     "Peptide 41 to 52"
+    ],
+    "rows": [
+     [
+      "K1",
+      "100",
+      "96",
+      "94"
+     ],
+     [
+      "K2",
+      "100",
+      "3",
+      "1"
+     ],
+     [
+      "K3",
+      "4",
+      "98",
+      "0"
+     ]
+    ]
+   }
+  },
+  "antigens-epitopes-s3": {
+   "kind": "quantitative",
+   "title": "Walking along a chain",
+   "text": "To find one epitope, a lab makes peptides of 12 amino acids. Each starts 4 amino acids after the one before, so neighbors overlap. The lab measures how well antibody M binds each peptide.",
+   "invented": true,
+   "table": {
+    "caption": "Overlapping peptides from one protein (invented data for practice)",
+    "cols": [
+     "Peptide",
+     "Amino acids",
+     "Binding of M (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1 to 12",
+      "1"
+     ],
+     [
+      "2",
+      "5 to 16",
+      "4"
+     ],
+     [
+      "3",
+      "9 to 20",
+      "95"
+     ],
+     [
+      "4",
+      "13 to 24",
+      "91"
+     ],
+     [
+      "5",
+      "17 to 28",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antigens-epitopes-1",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an antigen an immunogen?",
+   "options": [
+    "It comes from a living microbe",
+    "It is released by a plasma cell",
+    "It starts an adaptive response",
+    "It binds to an antibody"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antigen means \"can be bound\". Immunogen means \"can start a response\".",
+    "options": [
+     "Pollen proteins and killed vaccines are immunogens too.",
+     "Plasma cells release antibody. The antigen is what the antibody binds.",
+     "Right: an immunogen is an antigen that can set off the response, not just be bound by it.",
+     "That is true of any antigen. Some antigens bind antibody and still start nothing alone."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-2",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is F, according to these data?",
+   "stimulus": "antigens-epitopes-s1",
+   "options": [
+    "An antibody",
+    "An immunogen",
+    "A carrier protein",
+    "A hapten"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the first row with the last two.",
+    "options": [
+     "F is what the antibodies bind.",
+     "Then F alone would have given antibody. It gave 0.",
+     "P and Q play that part. They are large, and they provoke antibody without help.",
+     "Right: no response alone, a good response once it is linked to a protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-3",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row \"mixed but not linked\" show?",
+   "stimulus": "antigens-epitopes-s1",
+   "options": [
+    "The dose of F was too small to reach any B cell",
+    "F blocks the response to P when both are present",
+    "Protein P destroys F before a B cell can meet it",
+    "F and the protein must be joined to each other"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The B cell that binds F must also take in a protein, so that helper T cells can recognize a piece of it. Only a linked protein comes in along with F.",
+    "options": [
+     "Linked F worked. The table gives no sign that the dose differed.",
+     "Antibody to P is nearly the same as with P alone, 78 against 80.",
+     "Then F linked to P would fail too, and it gave 60 units.",
+     "Right: the same two substances were given, and no antibody to F appeared."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-4",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Protein P has a mass of 66 kDa. The linked product has a mass of 72 kDa. How many F molecules are attached to each P, on average?",
+   "stimulus": "antigens-epitopes-s1",
+   "why": {
+    "correct": "The added mass is $72 - 66 = 6$ kDa, and each F adds 0.3 kDa: $\\frac{6}{0.3} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        72,
+        66
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        72,
+        0.3
+       ]
+      },
+      "why": "Most of the 72 kDa is the protein. Subtract the 66 kDa first."
+     },
+     {
+      "value": 6,
+      "why": "That is the added mass in kDa. Divide it by the mass of one F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-5",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Serum from the rabbits given F linked to P is mixed with F linked to Q. What happens?",
+   "stimulus": "antigens-epitopes-s1",
+   "options": [
+    "Antibodies bind the F part of the new molecule",
+    "Antibodies bind the Q part of the new molecule",
+    "Little binds, because Q is new to the rabbits",
+    "Antibodies to P bind, since Q is a protein too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each antibody recognizes a small patch, wherever that patch is found. The response was started with one partner, and the binding works with any partner.",
+    "options": [
+     "Right: antibodies to F recognize it on any partner.",
+     "These rabbits have 0 units against Q.",
+     "Q is new, but F is not. The antibodies to F can still hold on.",
+     "P and Q are unrelated. The table shows no antibody that sees both."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-6",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which antibody binds a conformational epitope of the folded protein?",
+   "stimulus": "antigens-epitopes-s2",
+   "options": [
+    "K2, which loses its grip after boiling",
+    "K3, which binds best after the protein is boiled",
+    "K1 and K3, which both bind the boiled protein",
+    "K1, which binds the three forms about equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Boiling breaks the fold but leaves the order of the amino acids unchanged.",
+    "options": [
+     "Right: its patch exists only while the chain is folded.",
+     "K3 hardly touches the folded protein.",
+     "Binding the boiled chain is a sign that the fold is not needed.",
+     "K1 needs no fold. A short stretch of the chain is enough."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-7",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation for K3?",
+   "stimulus": "antigens-epitopes-s2",
+   "options": [
+    "Its epitope is buried inside the folded protein",
+    "Its epitope is amino acids 41 to 52 of the chain",
+    "It is an antibody against another milk protein",
+    "Its epitope is made by the folding of the chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An antibody can reach what lies on the surface. Inner parts count once a protein is unfolded or cut.",
+    "options": [
+     "Right: unfolding brings the hidden stretch into the open.",
+     "It does not bind that peptide at all.",
+     "It binds this protein well once the chain is open.",
+     "Then boiling would remove the epitope. Here boiling reveals it."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-8",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company wants to detect this protein in baked cookies. Which antibodies could work?",
+   "stimulus": "antigens-epitopes-s2",
+   "options": [
+    "K1 or K3",
+    "K2 or K3",
+    "K2 alone",
+    "K1 or K2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test must match the state of the sample.",
+    "options": [
+     "Right: both bind the unfolded chain, which is the form that baking leaves.",
+     "K3 would work, but K2 drops to 3% after heating.",
+     "K2 is the one antibody that heating defeats.",
+     "K2 needs the folded form and would miss baked protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-9",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Peptides 3 and 4 both bind well. How many amino acids do they share?",
+   "stimulus": "antigens-epitopes-s3",
+   "why": {
+    "correct": "Peptide 3 ends at 20 and peptide 4 starts at 13. They share 13 to 20, and $20 - 13 + 1 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        13
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20,
+        13
+       ]
+      },
+      "why": "Count both ends: 13, 14 and so on up to 20 is one more than the difference."
+     },
+     {
+      "value": 4,
+      "why": "That is the step from one peptide to the next. The overlap is 12 − 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-10",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Peptide 2 holds amino acids 13 to 16, and peptide 5 holds 17 to 20. Neither binds well. What follows?",
+   "stimulus": "antigens-epitopes-s3",
+   "options": [
+    "M needs amino acids from both halves of 13 to 20",
+    "M binds amino acids 9 to 12, which sit in peptide 3",
+    "M binds two separate epitopes, one in each half",
+    "M needs the fold of the whole protein to bind it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The epitope is linear, and it runs across the middle of the shared stretch.",
+    "options": [
+     "Right: each half alone gives little binding, and the two peptides with the whole stretch bind.",
+     "Peptide 4 lacks 9 to 12 and binds well.",
+     "Then peptide 2 or peptide 5 would bind by its own half.",
+     "Two short peptides bind M strongly without that fold."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-11",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The whole protein has 132 amino acids. How many peptides of 12, each shifted by 4, cover it from end to end?",
+   "stimulus": "antigens-epitopes-s3",
+   "why": {
+    "correct": "The first covers 1 to 12, which leaves 120. Each further peptide adds 4: $\\frac{120}{4} = 30$, and with the first one there are 31."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          132,
+          12
+         ]
+        },
+        4
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          132,
+          12
+         ]
+        },
+        4
+       ]
+      },
+      "why": "You left out the first peptide. Add 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        132,
+        12
+       ]
+      },
+      "why": "That is the count without overlap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-12",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second antibody binds the folded protein well but none of the 31 peptides. What is the most likely reason?",
+   "stimulus": "antigens-epitopes-s3",
+   "options": [
+    "Its epitope is one of the first 12 amino acids",
+    "Its epitope is hidden deep inside of the protein",
+    "Its target is a hapten that was lost in the test",
+    "Its epitope joins parts far apart in the chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a common result. Most antibodies raised by a folded protein bind conformational epitopes.",
+    "options": [
+     "Peptide 1 would then bind.",
+     "Then it could not bind the folded protein.",
+     "The peptides have the same amino acids as the protein, and no hapten was mentioned.",
+     "Right: no single peptide of 12 holds all the parts."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-13",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Penicillin is far too small to be an immunogen. How can some people make antibodies against it?",
+   "options": [
+    "It bonds to proteins in the body, which act as carriers",
+    "It is turned into a protein by enzymes in the liver",
+    "It carries many different epitopes on its small surface",
+    "It joins into long chains that are as big as a protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Penicillin acts as a hapten. The body supplies the carrier protein.",
+    "options": [
+     "Right: penicillin reacts with proteins, for example on red blood cells, and the pair can start a response.",
+     "Enzymes change drugs a little. They do not make proteins of them.",
+     "A molecule this small is about the size of one epitope.",
+     "Penicillin does not build long chains in the blood."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-14",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would you expect to make a substance more immunogenic? Select all that apply.",
+   "options": [
+    "Giving it as large clumps instead of single molecules",
+    "Cutting it into pieces of two or three amino acids",
+    "Taking it from a distant species instead of a close relative",
+    "Replacing a varied protein with a chain of a single amino acid"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Foreign, large, complex and easy to take up: those four raise the odds. Dose, route and the genes of the person matter as well.",
+    "options": [
+     "Phagocytes take up large particles more readily.",
+     "Pieces that small are poor immunogens, however foreign they are.",
+     "The more it differs from our own proteins, the more lymphocytes can respond to it.",
+     "A simple repeated chain has few different epitopes and is a poor immunogen."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-15",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A virus shell is built from 180 copies of one protein. On each copy, 3 different epitopes face outward. How many antibody targets does one virus offer in total, and how many <i>kinds</i> are there? Give the total.",
+   "why": {
+    "correct": "$180 \\times 3 = 540$ places, but just 3 kinds of epitope. Repeats help an antibody hold on, and they do not add new kinds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of kinds. Multiply by the number of copies for the total."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        180,
+        3
+       ]
+      },
+      "why": "Each copy has all 3 epitopes, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-16",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein is boiled until it is fully unfolded, then injected into a mouse. Which responses to the <b>folded</b> protein can still arise? Select all that apply.",
+   "options": [
+    "Antibodies to the water around the protein",
+    "T cells that recognize its short peptides",
+    "Antibodies to parts that are buried when it is folded",
+    "Antibodies to its conformational epitopes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "B cells see shapes on a surface. T cells see short stretches of chain. So the two kinds of cell often recognize different parts of the same antigen.",
+    "options": [
+     "Water is not an antigen.",
+     "T cells read short pieces of the chain, and boiling leaves the order of amino acids intact.",
+     "Such antibodies may form, but they cannot reach their target in the folded protein.",
+     "Those shapes were gone before the mouse saw the protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-antigens-epitopes-17",
+   "unit": "antibodies-complement",
+   "topic": "antigens-epitopes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lab links a small pesticide molecule to a large snail protein and injects it, to get antibodies that detect the pesticide. Complete the statement.",
+   "why": {
+    "correct": "Many tests for drugs, hormones and pesticides use antibodies made in this way."
+   },
+   "specific": {
+    "frame": "The pesticide is the ___ and the snail protein is the ___. The antibodies that the lab wants bind ___.",
+    "slots": {
+     "a": {
+      "label": "Small molecule",
+      "options": [
+       "hapten",
+       "immunogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alone it starts no response, so it is not an immunogen."
+      }
+     },
+     "b": {
+      "label": "Large molecule",
+      "options": [
+       "carrier protein",
+       "epitope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An epitope is a small patch. The whole protein carries many of them."
+      }
+     },
+     "c": {
+      "label": "Target",
+      "options": [
+       "the pesticide itself",
+       "the snail protein alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those antibodies form too, but they would not find the pesticide in a sample."
+      }
+     }
+    },
+    "model": "The pesticide is the hapten and the snail protein is the carrier protein. The antibodies that the lab wants bind the pesticide itself."
+   }
+  }
+ ]
+}
