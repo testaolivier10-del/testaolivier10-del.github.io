@@ -1,0 +1,187 @@
+{
+ "id": "frq-four-reactions-one-clinic",
+ "type": "problem",
+ "points": 9,
+ "title": "Four reactions in one week",
+ "units": [
+  "allergy-hypersensitivity"
+ ],
+ "topics": [
+  "type-i-hypersensitivity",
+  "type-ii-hypersensitivity",
+  "type-iii-hypersensitivity",
+  "type-iv-hypersensitivity"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four patients, four mechanisms",
+  "invented": true,
+  "text": "A clinic sees four patients in one week. Each has a reaction to something that is harmless to most people, and each reaction uses a different mechanism.",
+  "table": {
+   "caption": "What was given, what happened, and what the laboratory found (invented data for practice)",
+   "cols": [
+    "Patient",
+    "What was given or met",
+    "Time to symptoms",
+    "Findings"
+   ],
+   "rows": [
+    [
+     "1",
+     "an injection of a protein drug made in animals",
+     "9 days",
+     "fever, rash, joint pain, protein in the urine; C3 at 48% of normal"
+    ],
+    [
+     "2",
+     "a unit of red blood cells",
+     "12 minutes",
+     "fever, back pain, dark urine, free hemoglobin in plasma"
+    ],
+    [
+     "3",
+     "a hair dye used for years",
+     "2 days",
+     "firm, blistered rash where the dye touched; patch test firm at 48 and 96 hours"
+    ],
+    [
+     "4",
+     "a first mouthful of a sauce with cashew",
+     "8 minutes",
+     "hives, wheeze, blood pressure 86/50; tryptase raised at one hour"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the hypersensitivity type for patients 1 and 4, and give the molecule that does the recognizing in each.",
+   "rubric": [
+    {
+     "point": "Patient 1: type III, recognized by IgG forming complexes with the soluble drug.",
+     "accept": [
+      "type III with IgG complexes"
+     ]
+    },
+    {
+     "point": "Patient 4: type I, recognized by IgE bound to FcεRI on mast cells.",
+     "accept": [
+      "type I with IgE on mast cells"
+     ]
+    }
+   ],
+   "sample": "Patient 1 has type III hypersensitivity: IgG binds the soluble animal protein and the complexes settle in vessels, joints and kidney filters. Patient 4 has type I: IgE already on mast cells is bridged by the cashew protein."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Patient 1 became ill on day 9, patient 4 within minutes. Explain both timings in terms of what had to happen first.",
+   "rubric": [
+    {
+     "point": "Patient 1 had to make a first antibody response, which takes about a week, and complexes form only once antibody meets the protein still in the blood.",
+     "accept": [
+      "about a week for a first IgG response"
+     ]
+    },
+    {
+     "point": "Patient 4 was already sensitized, so the IgE was waiting on the mast cells and the granules emptied within seconds of cross-linking.",
+     "accept": [
+      "granules are ready-made"
+     ]
+    }
+   ],
+   "sample": "Patient 1 had never met the animal protein, so IgG had to be made. That takes about a week, and complexes could only form once antibody rose while protein was still present. Patient 4 had been sensitized earlier without noticing it, so IgE was already loaded on mast cells. The cashew protein bridged two IgE molecules and the ready-made granules emptied at once."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Patient 1 had a C3 of 48% of normal. Work out the percentage fall and say what it shows.",
+   "rubric": [
+    {
+     "point": "A fall of 52%, because complexes are using complement up faster than the liver replaces it.",
+     "accept": [
+      "52% fall, complement consumption"
+     ]
+    }
+   ],
+   "sample": "The fall is 100 − 48 = 52 percentage points from a start of 100%, so 52%. It shows complement consumption by active immune complexes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       100,
+       48
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "unit": "%",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 48,
+       "why": "That is the level that is left, not the size of the fall."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Patient 2 passed dark urine and had free hemoglobin in the plasma. Name the route of destruction, the antibody class that usually causes it, and one finding that would have pointed to the other route instead.",
+   "rubric": [
+    {
+     "point": "Intravascular destruction by the complement pore, usually started by IgM against an ABO antigen.",
+     "accept": [
+      "IgM, complement pore, intravascular"
+     ]
+    },
+    {
+     "point": "Extravascular destruction would show an enlarged spleen and coated cells removed there, with no free hemoglobin.",
+     "accept": [
+      "no free hemoglobin, spleen involvement"
+     ]
+    }
+   ],
+   "sample": "The cells burst inside the vessels. IgM against the A or B antigen fixes complement strongly, and the membrane attack complex opens the cells, releasing free hemoglobin. If destruction had been extravascular, macrophages in the spleen would have eaten IgG-coated cells, the spleen would be enlarged and there would be no free hemoglobin in plasma."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Patient 3 used the dye for years with no trouble. Explain why the rash appears now.",
+   "rubric": [
+    {
+     "point": "The earlier contacts sensitized her silently: the dye bound skin proteins and T cells against the pair were primed over days to years.",
+     "accept": [
+      "silent sensitization first"
+     ]
+    }
+   ],
+   "sample": "The first contacts primed T cells against the dye bound to her own skin proteins, and that phase causes no symptoms. Once those T cells exist, a later contact brings them to the skin and gives the rash at 24 to 72 hours."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Patient 4 feels well an hour after treatment. Give one reason to keep watching, with the mechanism.",
+   "rubric": [
+    {
+     "point": "A second reaction can begin hours later with no new exposure, built by the cytokines released at the start that draw in eosinophils and T cells.",
+     "accept": [
+      "late-phase reaction"
+     ]
+    }
+   ],
+   "sample": "Cytokines released by the mast cells at the start draw in eosinophils, neutrophils and T cells over hours, and these can produce a late-phase reaction four to ten hours later with no further exposure."
+  }
+ ]
+}
