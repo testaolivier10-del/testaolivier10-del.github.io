@@ -1,0 +1,780 @@
+{
+ "stimuli": {
+  "effect-size-practical-s1": {
+   "kind": "quantitative",
+   "title": "Four pain trials",
+   "text": "Four trials compare a treatment with a placebo after an operation. Pain is scored from 0 to 100. Before the trials, patients and doctors agreed that a drop of 10 points is the smallest one that matters.",
+   "invented": true,
+   "table": {
+    "caption": "Extra drop in pain, in points (invented data for practice)",
+    "cols": [
+     "Trial",
+     "Patients",
+     "Mean drop, treatment over placebo",
+     "95% interval"
+    ],
+    "rows": [
+     [
+      "1",
+      "2,400",
+      "3",
+      "2 to 4"
+     ],
+     [
+      "2",
+      "300",
+      "14",
+      "11 to 17"
+     ],
+     [
+      "3",
+      "20",
+      "12",
+      "−5 to 29"
+     ],
+     [
+      "4",
+      "900",
+      "1",
+      "−1 to 3"
+     ]
+    ]
+   }
+  },
+  "effect-size-practical-s2": {
+   "kind": "quantitative",
+   "title": "Speed and bite in two lizard populations",
+   "text": "Lizards from an island and from the mainland are compared on two measurements. The units differ, so the raw differences cannot be compared directly.",
+   "invented": true,
+   "table": {
+    "caption": "Two measurements (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Island mean",
+     "Mainland mean",
+     "Pooled SD",
+     "Lizards per group"
+    ],
+    "rows": [
+     [
+      "Sprint speed (m/s)",
+      "2.9",
+      "2.5",
+      "0.5",
+      "16"
+     ],
+     [
+      "Bite force (N)",
+      "14.0",
+      "12.0",
+      "8.0",
+      "200"
+     ]
+    ]
+   }
+  },
+  "effect-size-practical-s3": {
+   "kind": "quantitative",
+   "title": "Grip training",
+   "text": "Twenty-five adults train their grip for six weeks. Before the training, their grip strength has a standard deviation of 10 kg. The mean gain is 3.0 kg, and the standard deviation of the gains is 5.0 kg. The paired t-test gives p = 0.006.",
+   "invented": true,
+   "table": {
+    "caption": "Grip strength before and after (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "People",
+      "25"
+     ],
+     [
+      "Mean gain",
+      "3.0 kg"
+     ],
+     [
+      "SD of the gains",
+      "5.0 kg"
+     ],
+     [
+      "SD of grip strength before training",
+      "10 kg"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-effect-size-practical-1",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which trial found an effect that is statistically significant but too small to matter?",
+   "stimulus": "effect-size-practical-s1",
+   "options": [
+    "Trial 1",
+    "Trial 2",
+    "Trial 3",
+    "Trial 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the interval with two lines: 0, and the smallest difference that matters.",
+    "options": [
+     "Right: the interval leaves out 0, and all of it lies below 10 points.",
+     "Its whole interval lies above 10 points, so the effect matters.",
+     "Its interval contains 0, so it is not significant.",
+     "Its interval contains 0. The effect is small, but it is not significant."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-2",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best summary of trial 3?",
+   "stimulus": "effect-size-practical-s1",
+   "options": [
+    "The treatment does not work",
+    "The treatment works, since 12 is above 10",
+    "The trial is too small to tell",
+    "The effect is real but too small to matter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Not significant and not precise: the question is still open.",
+    "options": [
+     "The interval reaches up to 29 points.",
+     "The interval also holds 0 and even harm.",
+     "Right: it fits no effect, and it fits a large one.",
+     "The estimate is above 10. What is missing is certainty."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-3",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which trials rule out, at the 95% level, a benefit that would matter? Select all that apply.",
+   "stimulus": "effect-size-practical-s1",
+   "options": [
+    "Trial 1",
+    "Trial 2",
+    "Trial 3",
+    "Trial 4"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "An interval that stays below 10 points says more than a large p-value does.",
+    "options": [
+     "Right: the interval ends at 4 points.",
+     "It shows a benefit that matters.",
+     "It still allows up to 29 points.",
+     "Right: the interval ends at 3 points."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-4",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Trial 1 has a far smaller p-value than trial 3, but a smaller effect. How is that possible?",
+   "stimulus": "effect-size-practical-s1",
+   "options": [
+    "The p-value of trial 1 was worked out for one of the tails",
+    "With 2,400 patients, a small effect stands out",
+    "A small effect gives a small p-value",
+    "Trial 3 had the more variable placebo group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To judge the size, look at the estimate. To judge certainty, look at the interval.",
+    "options": [
+     "Nothing suggests that, and it would change p just by a factor of 2.",
+     "Right: a p-value mixes the size of the effect with the amount of data.",
+     "For the same amount of data, a smaller effect gives a larger p-value.",
+     "Its small size explains the wide interval well enough."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-5",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for Cohen's <i>d</i> for sprint speed. Then give its value.",
+   "stimulus": "effect-size-practical-s2",
+   "why": {
+    "correct": "$d = \\frac{2.9 - 2.5}{0.5} = 0.8$. The means lie 0.8 standard deviations apart."
+   },
+   "setup": {
+    "answer": "(2.9 - 2.5) / 0.5",
+    "mistakes": [
+     {
+      "expr": "(2.9 - 2.5) / (0.5 / sqrt(16))",
+      "why": "That divides by a standard error. An effect size uses the standard deviation, so it does not grow with n."
+     },
+     {
+      "expr": "(2.9 - 2.5) / 0.5^2",
+      "why": "Divide by the standard deviation, not by the variance."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "cohenD",
+      "args": [
+       2.9,
+       2.5,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-6",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find Cohen's <i>d</i> for bite force.",
+   "stimulus": "effect-size-practical-s2",
+   "why": {
+    "correct": "$d = \\frac{14.0 - 12.0}{8.0} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cohenD",
+     "args": [
+      14,
+      12,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the raw difference in newtons. Divide it by the pooled standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-7",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The test for sprint speed gives p = 0.03, and the one for bite force gives p = 0.01. In which measurement do the populations differ more, for their spread?",
+   "stimulus": "effect-size-practical-s2",
+   "options": [
+    "In bite force, because its p-value is smaller",
+    "In bite force, because 2.0 is more than 0.4",
+    "In both by the same amount, because both are significant",
+    "In sprint speed, because its <i>d</i> is larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>d</i> has no unit, so it lets you compare measurements on different scales.",
+    "options": [
+     "The smaller p-value comes from 200 lizards per group.",
+     "Newtons and meters per second cannot be compared.",
+     "Significant says nothing about how much.",
+     "Right: 0.8 against 0.25."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-8",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For two equal groups, $t = \\frac{d}{\\sqrt{2/n}}$. What is <i>t</i> for bite force?",
+   "stimulus": "effect-size-practical-s2",
+   "why": {
+    "correct": "$\\sqrt{\\frac{2}{200}} = 0.10$, and $\\frac{0.25}{0.10} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.25,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.25,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            400
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "n is the number in each group, 200, not the total."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.8,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            200
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "0.8 is the <i>d</i> of sprint speed. Bite force has 0.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-9",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the effect size that divides the mean gain by the standard deviation of the <i>gains</i>.",
+   "stimulus": "effect-size-practical-s3",
+   "why": {
+    "correct": "$\\frac{3.0}{5.0} = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        10
+       ]
+      },
+      "why": "That uses the spread between people before the training. It is another valid effect size, but not the one asked for."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        1
+       ]
+      },
+      "why": "That divides by the standard error, 1.0 kg, and gives <i>t</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-10",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another report on the same data gives an effect size of 0.30. What explains the two values?",
+   "stimulus": "effect-size-practical-s3",
+   "options": [
+    "One of the two reports made an error in arithmetic",
+    "It divides by the spread before the training",
+    "It uses the median gain in place of the mean",
+    "It corrects for the small number of people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For paired data, always say which standard deviation you divided by. Otherwise the number cannot be compared.",
+    "options": [
+     "Both can be right. They divide by different things.",
+     "Right: 3.0 divided by 10 is 0.30.",
+     "Nothing in the data gives a median.",
+     "That correction changes <i>d</i> by a few percent, not by half."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-11",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A physical therapist asks whether 3 kg is worth six weeks of training. What helps most?",
+   "stimulus": "effect-size-practical-s3",
+   "options": [
+    "The p-value of 0.006",
+    "A table that calls 0.60 a medium effect",
+    "Knowing how much grip daily tasks need",
+    "A larger study with 250 people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Practical significance comes from knowledge of the field.",
+    "options": [
+     "It says that luck is a poor explanation. It says nothing about worth.",
+     "Such labels know nothing about grip strength or its uses.",
+     "Right: worth depends on what the change lets people do.",
+     "That would narrow the interval. It would not say what matters."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-12",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Cohen's <i>d</i> = 1 mean?",
+   "options": [
+    "The groups do not overlap",
+    "The difference is significant",
+    "One group has a mean twice as large as the other",
+    "The means are one standard deviation apart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "About 84% of one group then lies above the mean of the other, if both are normal.",
+    "options": [
+     "They still overlap a lot.",
+     "That depends on the sample size too.",
+     "<i>d</i> compares a difference with a spread. It does not compare means by division.",
+     "Right: the spread is the ruler."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-13",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sample size of a study is doubled, and the means and standard deviations stay the same. What changes? Select all that apply.",
+   "options": [
+    "Cohen's <i>d</i>",
+    "The <i>t</i> statistic",
+    "The width of the confidence interval",
+    "The minimal important difference"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "More data make you surer of the effect. They do not make it larger.",
+    "options": [
+     "It uses the means and the standard deviation, and these did not change.",
+     "Right: it grows by a factor of √2.",
+     "Right: it shrinks, because the standard error is smaller.",
+     "People set it. Data do not change it."
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-14",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two groups of 6 mice have standard deviations of 3.0 g and 5.0 g, and their means differ by 4.9 g. Find <i>d</i> with the pooled standard deviation.",
+   "why": {
+    "correct": "The pooled variance is $\\frac{5 \\times 9 + 5 \\times 25}{10} = 17$, so $s_p = 4.12$ g and $d = \\frac{4.9}{4.12} = 1.19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cohenD",
+     "args": [
+      4.9,
+      0,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              5,
+              9
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              5,
+              25
+             ]
+            }
+           ]
+          },
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.9,
+        17
+       ]
+      },
+      "why": "17 is the pooled variance. Take its square root first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.9,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            17,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That divides by the standard error and gives <i>t</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-15",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report on wound healing gives a 95% interval of 4.2 to 9.8 mm for the difference between two dressings, and a pooled standard deviation of 14 mm. Find Cohen's <i>d</i>.",
+   "why": {
+    "correct": "The estimate sits in the middle of the interval: $\\frac{4.2 + 9.8}{2} = 7.0$ mm. So $d = \\frac{7.0}{14} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          4.2,
+          9.8
+         ]
+        },
+        2
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          9.8,
+          4.2
+         ]
+        },
+        14
+       ]
+      },
+      "why": "9.8 − 4.2 is the width of the interval. The difference between the means is its middle."
+     },
+     {
+      "value": 7,
+      "why": "7.0 mm is the raw difference. Divide it by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-16",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An app adds 2 minutes of sleep a night in a trial with 9,000 people (95% interval 1 to 3 minutes). Sleep experts say that less than 15 minutes makes no difference to health. Complete the summary.",
+   "why": {
+    "correct": "Significance and importance are two questions. Answer both."
+   },
+   "specific": {
+    "frame": "The effect is statistically ___. In practice it is ___. A larger trial would ___.",
+    "slots": {
+     "a": {
+      "label": "Statistics",
+      "options": [
+       "significant",
+       "not significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval, 1 to 3 minutes, leaves out 0."
+      }
+     },
+     "b": {
+      "label": "Practice",
+      "options": [
+       "too small to matter",
+       "important, given the number of people",
+       "unknown, since the interval is wide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number of people does not make 2 minutes longer.",
+       "2": "The interval is narrow, and all of it lies far below 15 minutes."
+      }
+     },
+     "c": {
+      "label": "Next",
+      "options": [
+       "not change this answer much",
+       "probably show an effect that matters"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The data already rule out more than about 3 minutes."
+      }
+     }
+    },
+    "model": "The effect is statistically significant. In practice it is too small to matter. A larger trial would not change this answer much."
+   }
+  },
+  {
+   "id": "bst-effect-size-practical-17",
+   "unit": "comparing-means",
+   "topic": "effect-size-practical",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An effect of <i>d</i> = 0.2 is called \"small\" in many textbooks. When could such an effect still matter a lot?",
+   "options": [
+    "When a cheap step prevents deaths in millions of people",
+    "When it comes with a p-value below 0.001",
+    "When it is measured in a very large sample",
+    "When it was found by a well known and careful research team"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The labels small (0.2), medium (0.5) and large (0.8) are rough guides by Jacob Cohen. He warned against using them without thinking.",
+    "options": [
+     "Right: a small shift for each person adds up.",
+     "That speaks for a real effect, not for a useful one.",
+     "The sample size does not change what an effect is worth.",
+     "Who found it does not change its size."
+    ]
+   }
+  }
+ ]
+}

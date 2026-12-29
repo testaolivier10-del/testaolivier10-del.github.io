@@ -1,0 +1,71 @@
+{
+ "topic": "effect-size-practical",
+ "hook": "\"Exercise class makes older adults walk faster, study proves.\" The gain: 3 centimeters per second. With 800 people in the study, the p-value is small. Would anyone notice the difference on the way to the bus?",
+ "prereq": [
+  {
+   "q": "What does a small p-value tell you?",
+   "options": [
+    "The data would be rare if there were no effect",
+    "The effect is large",
+    "The effect is important"
+   ],
+   "correct": 0,
+   "why": "A p-value is about chance, not about size.",
+   "review": "p-value-misreadings"
+  },
+  {
+   "q": "What does the pooled standard deviation describe?",
+   "options": [
+    "The shared spread of single values within two groups",
+    "The uncertainty of the difference between the means",
+    "The gap between two means"
+   ],
+   "correct": 0,
+   "why": "It is the square root of the pooled variance.",
+   "review": "two-sample-t-pooled"
+  }
+ ],
+ "figure": {
+  "figure": "effect-size-four-trials",
+  "caption": "Ask first whether the interval leaves out 0. Then ask where it lies against the effect that would matter."
+ },
+ "chain": [
+  {
+   "cause": "A study has a great many people",
+   "effect": "the standard error becomes tiny"
+  },
+  {
+   "cause": "Then even a trivial difference is many standard errors from 0",
+   "effect": "the p-value is tiny too"
+  },
+  {
+   "cause": "The p-value alone cannot show how large the effect is",
+   "effect": "you need the estimate and its interval"
+  },
+  {
+   "cause": "Someone must say what size would matter",
+   "effect": "that number comes from the field, not from the data"
+  }
+ ],
+ "ideas": [
+  "An effect size tells how much. A p-value tells how surprising.",
+  "Cohen's $d = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p}$ counts the gap in standard deviations, so it has no unit and does not grow with n.",
+  "Compare the interval with 0 <i>and</i> with the smallest difference that matters.",
+  "Small, medium and large (0.2, 0.5, 0.8) are rough guides, not rules."
+ ],
+ "misconception": {
+  "wrong": "A highly significant result is a big result.",
+  "right": "With enough data, any difference becomes highly significant. Read the size from the estimate, and ask experts in the field what matters."
+ },
+ "check": [
+  "bst-effect-size-practical-1",
+  "bst-effect-size-practical-2",
+  "bst-effect-size-practical-3",
+  "bst-effect-size-practical-5",
+  "bst-effect-size-practical-7",
+  "bst-effect-size-practical-8",
+  "bst-effect-size-practical-12",
+  "bst-effect-size-practical-14"
+ ],
+ "summary": "Report an effect size with its confidence interval next to every p-value. Use the original unit when readers know it, and Cohen's $d = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p}$ to compare studies on different scales. A result matters in practice when it is at least as large as the minimal important difference."
+}
