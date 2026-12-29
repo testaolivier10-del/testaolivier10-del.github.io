@@ -1,0 +1,756 @@
+{
+ "stimuli": {
+  "thermoregulation-metabolic-rate-s1": {
+   "kind": "quantitative",
+   "title": "Oxygen and temperature",
+   "text": "A lizard and a mouse of 25 g each rest in air of three temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use at rest (invented data for practice)",
+    "cols": [
+     "Air (°C)",
+     "Lizard (mL oxygen per g per hour)",
+     "Mouse (mL oxygen per g per hour)"
+    ],
+    "rows": [
+     [
+      "10",
+      "0.05",
+      "6.0"
+     ],
+     [
+      "20",
+      "0.12",
+      "4.0"
+     ],
+     [
+      "30",
+      "0.29",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "thermoregulation-metabolic-rate-s2": {
+   "kind": "quantitative",
+   "title": "From mouse to elephant",
+   "text": "A common rule for mammals: basal metabolic rate in watts is about 3.4 times the mass in kg to the power 0.75.",
+   "source": "Calculated from Kleiber’s rule, 3.4 × mass to the power 0.75; real species differ from it somewhat",
+   "table": {
+    "caption": "Body mass and energy",
+    "cols": [
+     "Animal",
+     "Mass (kg)",
+     "Basal metabolic rate (W)"
+    ],
+    "rows": [
+     [
+      "Mouse",
+      "0.020",
+      "0.18"
+     ],
+     [
+      "Rabbit",
+      "2.0",
+      "5.7"
+     ],
+     [
+      "Sheep",
+      "50",
+      "64"
+     ],
+     [
+      "Elephant",
+      "4,000",
+      "1,710"
+     ]
+    ]
+   }
+  },
+  "thermoregulation-metabolic-rate-s3": {
+   "kind": "quantitative",
+   "title": "A bat in winter",
+   "text": "A bat of 10 g enters a cave in fall with 2.4 g of fat. One gram of fat gives 39 kJ.",
+   "invented": true,
+   "table": {
+    "caption": "Energy use in the cave (invented data for practice)",
+    "cols": [
+     "State",
+     "Body temperature (°C)",
+     "Energy use (kJ per hour)"
+    ],
+    "rows": [
+     [
+      "Awake, at rest",
+      "37",
+      "1.20"
+     ],
+     [
+      "Torpid",
+      "6",
+      "0.040"
+     ]
+    ]
+   }
+  },
+  "thermoregulation-metabolic-rate-s4": {
+   "kind": "quantitative",
+   "title": "Cold feet",
+   "text": "A duck swims in water of 2 °C. Each minute, 10 g of blood flows through a leg. It leaves the body at 40 °C. The table compares the real leg with a model in which artery and vein lie far apart. Blood gives off 4 J per gram for each °C.",
+   "invented": true,
+   "table": {
+    "caption": "Blood that comes back (invented data for practice)",
+    "cols": [
+     "Leg",
+     "Blood returns to the body at"
+    ],
+    "rows": [
+     [
+      "Real leg, artery and vein side by side",
+      "35 °C"
+     ],
+     [
+      "Model, vessels far apart",
+      "5 °C"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-1",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the rate of the lizard rise from 20 to 30 °C? This is its <i>Q</i><sub>10</sub>.",
+   "stimulus": "thermoregulation-metabolic-rate-s1",
+   "why": {
+    "correct": "$Q_{10} = \\frac{0.29}{0.12} = 2.4$ for a step of 10 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "q10",
+     "args": [
+      0.12,
+      0.29,
+      20,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.29,
+        0.12
+       ]
+      },
+      "why": "That is the difference. A factor is a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        0.29
+       ]
+      },
+      "why": "That is upside down. Put the warmer rate on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-2",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much oxygen as the lizard does the mouse use at 10 °C?",
+   "stimulus": "thermoregulation-metabolic-rate-s1",
+   "why": {
+    "correct": "$\\frac{6.0}{0.05} = 120$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5.95,
+      "why": "That is the difference. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-3",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the rate of the mouse fall when the air gets warmer, while that of the lizard rises?",
+   "stimulus": "thermoregulation-metabolic-rate-s1",
+   "options": [
+    "Its enzymes work more slowly in warm air",
+    "The lizard is awake in warm air and the mouse sleeps",
+    "The mouse sweats in warm air and saves oxygen",
+    "It loses less heat in warm air"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One line shows heating costs, the other shows enzymes that speed up.",
+    "options": [
+     "The body of the mouse is at 37 °C in all three cases, so its enzymes hardly notice.",
+     "Both animals rest.",
+     "Sweating does not save oxygen, and mice hardly sweat.",
+     "Right: the mouse burns fuel to replace lost heat, so it needs less. The lizard simply warms up with the air."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-4",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the metabolic rate of the mouse per kilogram, in W/kg?",
+   "stimulus": "thermoregulation-metabolic-rate-s2",
+   "why": {
+    "correct": "$\\frac{0.18}{0.020} = 9.0$ W/kg. For the elephant it is 0.43 W/kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.18,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "W/kg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.02,
+        0.18
+       ]
+      },
+      "why": "That is upside down. Divide the watts by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-5",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An animal has a mass of 16 kg. What basal metabolic rate does the rule give, in W? (16 to the power 0.75 is 8.)",
+   "stimulus": "thermoregulation-metabolic-rate-s2",
+   "why": {
+    "correct": "$3.4 \\times 16^{0.75} = 3.4 \\times 8 = 27$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.4,
+      {
+       "fn": "pow",
+       "args": [
+        16,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.4,
+        16
+       ]
+      },
+      "why": "You left out the power 0.75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-6",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "thermoregulation-metabolic-rate-s2",
+   "options": [
+    "The mouse uses more energy per day than the elephant",
+    "Per gram, the mouse uses more energy",
+    "Energy use grows in step with mass",
+    "Large animals use less energy in total"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Keep the total and the rate per gram apart.",
+    "options": [
+     "In total, the elephant uses thousands of times more.",
+     "Right: about 20 times more. That is why a mouse has to eat often.",
+     "Then the elephant would need 36,000 W.",
+     "The totals rise from top to bottom."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-7",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mouse of 20 g and a young snake of 20 g fall into a dry pit with nothing to eat. Which one can survive longer, and why?",
+   "stimulus": "thermoregulation-metabolic-rate-s2",
+   "options": [
+    "The snake far longer, since it does not heat its body",
+    "The mouse far longer, since it is more active",
+    "Both equally long, since they weigh the same",
+    "The snake for a shorter time, since it is cold"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some large snakes eat fewer than ten meals a year.",
+    "options": [
+     "Right: at rest it uses a small part of what a mouse of the same mass uses.",
+     "Activity uses up stores faster.",
+     "Mass is the same, but the rates are not.",
+     "A cold body uses less energy, not more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-8",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many days could the fat last if the bat stayed torpid the whole time?",
+   "stimulus": "thermoregulation-metabolic-rate-s3",
+   "why": {
+    "correct": "Store: $2.4 \\times 39 = 93.6$ kJ. Use: $0.040 \\times 24 = 0.96$ kJ per day. $\\frac{93.6}{0.96} = 97.5$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.4,
+        39
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.04,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        93.6,
+        0.04
+       ]
+      },
+      "why": "That is in hours. Divide by 24."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        93.6,
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "That is for a bat that stays awake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-9",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each time the bat wakes and warms up, it spends an extra 4.8 kJ. How many days of torpor does one waking cost?",
+   "stimulus": "thermoregulation-metabolic-rate-s3",
+   "why": {
+    "correct": "A torpid day costs 0.96 kJ: $\\frac{4.8}{0.96} = 5$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.8,
+      0.96
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You divided by the hourly rate of a waking bat, 1.20. Use the cost of a torpid day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-10",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Visitors disturb the cave again and again. What is the main danger to the bats?",
+   "stimulus": "thermoregulation-metabolic-rate-s3",
+   "options": [
+    "They get too warm",
+    "They forget how to find insects",
+    "Their fat runs out too early",
+    "They become ectotherms for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fungus that makes bats wake too often, white-nose syndrome, has killed millions of bats in North America in this way.",
+    "options": [
+     "Warming up is what they do themselves. The cost is the problem.",
+     "There are no insects in winter in any case.",
+     "Right: each waking uses up days of supplies, and there is nothing to eat outside.",
+     "Torpor is a passing state of an endotherm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-11",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat does the body lose through the real leg each minute, in J?",
+   "stimulus": "thermoregulation-metabolic-rate-s4",
+   "why": {
+    "correct": "The blood comes back 5 °C cooler: $10 \\times 4 \\times 5 = 200$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        35
+       ]
+      },
+      "why": "That is the model leg: 35 °C cooler."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-12",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent does the real leg cut the loss, compared with the model?",
+   "stimulus": "thermoregulation-metabolic-rate-s4",
+   "why": {
+    "correct": "The model loses $10 \\times 4 \\times 35 = 1{,}400$ J. The saving is $\\frac{1{,}400 - 200}{1{,}400} = 0.86$, or 86%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1400,
+        200
+       ]
+      },
+      1400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        1400
+       ]
+      },
+      "why": "That is the share that is still lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-13",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The model leg loses 7 times as much. Where does the heat of the artery go in the real leg?",
+   "stimulus": "thermoregulation-metabolic-rate-s4",
+   "options": [
+    "Into the feathers, which store it",
+    "Into the blood of the vein beside it",
+    "Into the foot, which stays as warm as the body",
+    "It is used to make ATP in the leg"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The foot is cold, and so the difference to the water is small. That is the trick.",
+    "options": [
+     "Legs of ducks are mostly bare.",
+     "Right: the vein flows the opposite way and carries the heat back.",
+     "The foot is close to the temperature of the water.",
+     "Heat cannot be turned into ATP by cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-14",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a desert the air is at 45 °C, and the skin of a camel is at 38 °C. Which way of moving heat can still cool the camel?",
+   "options": [
+    "Convection, because the wind is strong",
+    "Evaporation",
+    "Conduction into the hot sand",
+    "Radiation toward the sun"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The price is water, which is scarce there. Camels let their body warm up by day and save sweat.",
+    "options": [
+     "Air that is warmer than the skin brings heat in, however fast it moves.",
+     "Right: water that turns into gas takes heat along even in hot air.",
+     "Heat flows from warm to cool, so it would flow into the camel.",
+     "The sun sends far more to the camel than it gets back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-15",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an animal an endotherm?",
+   "options": [
+    "Its blood is warm to the touch",
+    "Its body temperature stays the same day and night",
+    "Its metabolism makes most of its heat",
+    "It lives in warm regions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "“Cold-blooded” and “warm-blooded” are misleading, so biologists avoid them.",
+    "options": [
+     "A lizard in the sun can be warmer than you are.",
+     "A hummingbird cools down at night and is still an endotherm.",
+     "Right: the source of the heat counts.",
+     "Penguins and polar bears are endotherms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-16",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You step from a warm room into icy wind. Which responses of your body reduce the loss of heat or make more of it? Select all that apply.",
+   "options": [
+    "Vessels in the skin narrow",
+    "Vessels in the skin widen",
+    "Sweat glands become active",
+    "Muscles shiver"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The same loop runs in the other direction on a hot day.",
+    "options": [
+     "Right: less warm blood reaches the surface.",
+     "Not right: this vasodilation gives off heat.",
+     "Not right: evaporation cools.",
+     "Right: they turn chemical energy into heat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-thermoregulation-metabolic-rate-17",
+   "unit": "animal-body-hormones",
+   "topic": "thermoregulation-metabolic-rate",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the ways in which heat leaves a hiker who rests on a cold rock in the wind.",
+   "why": {
+    "correct": "The fourth way is radiation, such as the warmth that you feel from a fire."
+   },
+   "specific": {
+    "frame": "Heat passes into the rock by ___. The wind carries off warm air by ___. Sweat takes heat away by ___.",
+    "slots": {
+     "a": {
+      "label": "Into the rock",
+      "options": [
+       "conduction",
+       "evaporation",
+       "radiation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a liquid that turns into a gas.",
+       "2": "This passes through space, without touch."
+      }
+     },
+     "b": {
+      "label": "With the wind",
+      "options": [
+       "convection",
+       "conduction",
+       "fermentation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens where two still things touch.",
+       "2": "That is a way of breaking down sugar."
+      }
+     },
+     "c": {
+      "label": "With sweat",
+      "options": [
+       "evaporation",
+       "convection",
+       "osmosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is moving air. Sweat turns into a gas.",
+       "2": "That moves water across membranes."
+      }
+     }
+    },
+    "model": "Heat passes into the rock by conduction, with the wind by convection and with sweat by evaporation."
+   }
+  }
+ ]
+}
