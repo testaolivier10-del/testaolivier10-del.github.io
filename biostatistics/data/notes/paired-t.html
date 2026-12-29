@@ -1,0 +1,59 @@
+<p>A foxglove has many flowers on one tall stem. Do the lower flowers hold more nectar than the upper ones? A student measures one lower and one upper flower on each of 8 plants. Some plants are rich in nectar and some are poor, which has nothing to do with the question. How can we keep that out of the comparison?</p>
+
+<h2>One difference per pair</h2>
+<p>These are <b>paired data</b>: each lower flower has a partner, the upper flower of the same plant. So subtract within each plant.</p>
+<table class="compare">
+<caption>Nectar in 8 foxgloves, in microliters (invented data)</caption>
+<thead><tr><th>Plant</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<tbody>
+<tr><th>Lower flower</th><td>2.9</td><td>3.4</td><td>2.2</td><td>4.1</td><td>3.0</td><td>3.7</td><td>2.6</td><td>3.3</td></tr>
+<tr><th>Upper flower</th><td>2.1</td><td>2.9</td><td>2.3</td><td>3.2</td><td>2.4</td><td>2.6</td><td>2.2</td><td>2.9</td></tr>
+<tr><th>Lower − upper</th><td>0.8</td><td>0.5</td><td>−0.1</td><td>0.9</td><td>0.6</td><td>1.1</td><td>0.4</td><td>0.4</td></tr>
+</tbody>
+</table>
+<p>Look at the last row and forget the other two. You now have one sample of 8 numbers, called the <b>paired differences</b>. If lower and upper flowers were the same on average, these numbers would scatter around 0. That is a question you can already answer, with the one-sample t-test. Applied to differences, it is called the <b>paired t-test</b>.</p>
+<p>$$t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}$$</p>
+<p>$\bar{d}$ is the mean difference, $s_d$ is the standard deviation of the differences and n is the number of <i>pairs</i>.</p>
+<div class="worked">
+<p><b>Worked problem: nectar in foxgloves.</b> Test at α = 0.05 whether lower and upper flowers differ in mean nectar.</p>
+<p><b>1. Hypotheses.</b> Let $\mu_d$ be the mean of lower minus upper in the population of plants. <i>H</i><sub>0</sub>: $\mu_d = 0$. <i>H</i><sub>A</sub>: $\mu_d \neq 0$.</p>
+<p><b>2. Conditions.</b> The 8 plants were picked at random, and the differences show no outlier.</p>
+<p><b>3. Summaries.</b> $\bar{d} = \frac{4.6}{8} = 0.575$ µL and $s_d = 0.369$ µL.</p>
+<p><b>4. Statistic.</b> The standard error is $\frac{0.369}{\sqrt{8}} = 0.131$, so $t = \frac{0.575}{0.131} = 4.40$ with 7 degrees of freedom.</p>
+<p><b>5. Decision.</b> The critical value is 2.365, and p = 0.003. Reject.</p>
+<p><b>6. Conclusion.</b> Lower flowers hold more nectar than upper flowers of the same plant, by 0.58 µL on average (95% interval 0.27 to 0.88 µL).</p>
+</div>
+<figure id="fig-foxgloves" data-fig="paired-t-foxgloves"><figcaption>Left: the raw values. Right: the differences, which are the data of the test.</figcaption></figure>
+
+<h2>What pairing buys you</h2>
+<p>Suppose that you ignored the plants and treated the 16 flowers as two separate groups. The difference between the means would still be 0.575 µL. But the standard error would be 0.255 in place of 0.131, since it would include how much plants differ from each other. The <i>t</i> statistic would drop from 4.40 to 2.25, and p would rise from 0.003 to 0.04.</p>
+<p>Pairing helps when partners are alike. If they are no more alike than strangers, it brings no gain, and you have only n − 1 degrees of freedom.</p>
+
+<h2>Where pairs come from</h2>
+<ul>
+<li><b>The same unit twice:</b> before and after, left and right, or both treatments in a crossover trial.</li>
+<li><b>Two natural partners:</b> twins, or two seedlings from one pod.</li>
+<li><b>Matched units:</b> two patients of the same age and sex, one per treatment.</li>
+</ul>
+<p>The pairs must exist before you see the results. Two groups of 12 are not paired just because both have 12.</p>
+
+<h2>A result that leaves the question open</h2>
+<div class="worked">
+<p><b>Worked problem: two ears.</b> A clinic compares hearing in the left and right ear of 18 people. The mean difference, left minus right, is 1.4 dB, with $s_d = 4.9$ dB. What can the clinic say?</p>
+<p><b>1. Standard error.</b> $\frac{4.9}{\sqrt{18}} = 1.155$ dB.</p>
+<p><b>2. Statistic.</b> $t = \frac{1.4}{1.155} = 1.21$ with 17 degrees of freedom, and p = 0.24. Fail to reject.</p>
+<p><b>3. Interval.</b> $1.4 \pm 2.110 \times 1.155$ gives −1.0 to 3.8 dB.</p>
+<p><b>4. Conclusion.</b> There is no clear evidence of a difference between left and right ears. The data fit no difference, and also a mean difference of up to about 4 dB.</p>
+</div>
+
+<h2>What the test needs, and what it cannot show</h2>
+<p>The pairs must be independent of each other. The two values <i>within</i> a pair are not, and that is the point. In a small sample the differences should have no strong skew and no outliers. The raw values may have any shape.</p>
+<p>A before and after study without a control group shows that something changed. It cannot say what caused the change, because time passed too. In a crossover trial, let chance decide the order, and leave a break so that the first treatment wears off.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting measurements in place of pairs.</b> 16 flowers on 8 plants give n = 8 and df = 7.</li>
+<li><b>Mixing the order.</b> Always subtract the same way, and say which way it was.</li>
+<li><b>Subtracting the standard deviations.</b> You need the standard deviation <i>of the differences</i>. It cannot be found from the two separate ones alone.</li>
+<li><b>Dropping pairs with a difference of 0.</b> They stay in a t-test. They are evidence too.</li>
+</ul>

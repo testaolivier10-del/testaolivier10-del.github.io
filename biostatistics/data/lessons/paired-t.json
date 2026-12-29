@@ -1,0 +1,71 @@
+{
+ "topic": "paired-t",
+ "hook": "Some people flinch at a paper cut, and others barely notice a broken toe. If you test a pain cream on one group and a plain cream on another, those differences between people can bury the effect. What if every person were their own comparison?",
+ "prereq": [
+  {
+   "q": "What is a matched pair?",
+   "options": [
+    "Two similar units that get different treatments, or one unit measured under both conditions",
+    "Two groups of the same size",
+    "Two samples with the same mean"
+   ],
+   "correct": 0,
+   "why": "A pair belongs together before any result is known.",
+   "review": "blocking-factorial-designs"
+  },
+  {
+   "q": "What does a one-sample t-test compare?",
+   "options": [
+    "A sample mean with one stated value",
+    "Two sample means",
+    "A sample proportion with one stated value"
+   ],
+   "correct": 0,
+   "why": "It asks how many standard errors lie between the sample mean and the stated value.",
+   "review": "one-sample-t"
+  }
+ ],
+ "figure": {
+  "figure": "paired-t-foxgloves",
+  "caption": "On the left, plants differ a lot. On the right, only the change within each plant is left."
+ },
+ "chain": [
+  {
+   "cause": "Two measurements share the same person, animal or plant",
+   "effect": "what makes that unit special is in both of them"
+  },
+  {
+   "cause": "You subtract one from the other",
+   "effect": "what they share cancels"
+  },
+  {
+   "cause": "The differences vary less than the raw values",
+   "effect": "the standard error is smaller"
+  },
+  {
+   "cause": "The same mean difference is now more standard errors from 0",
+   "effect": "a real effect is easier to find"
+  }
+ ],
+ "ideas": [
+  "Turn each pair into one difference. Then run a one-sample t-test on the differences.",
+  "$t = \\frac{\\bar{d} - 0}{s_d/\\sqrt{n}}$, where n is the number of pairs and df = n − 1.",
+  "Pairs come from the design. Equal group sizes do not make pairs.",
+  "Check the shape of the differences, not of the raw values."
+ ],
+ "misconception": {
+  "wrong": "Two columns of the same length can be paired.",
+  "right": "Values are paired only if each one has a partner for a reason fixed before the study: the same person, the same litter, the same plot."
+ },
+ "check": [
+  "bst-paired-t-1",
+  "bst-paired-t-2",
+  "bst-paired-t-3",
+  "bst-paired-t-4",
+  "bst-paired-t-5",
+  "bst-paired-t-9",
+  "bst-paired-t-10",
+  "bst-paired-t-14"
+ ],
+ "summary": "In a paired design, take one difference per pair, always in the same order. The paired t-test is a one-sample t-test on those differences with n − 1 degrees of freedom, n being the number of pairs. It removes the spread between units and so finds smaller effects."
+}

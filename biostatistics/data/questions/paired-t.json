@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "paired-t-s1": {
+   "kind": "quantitative",
+   "title": "A cream against itch",
+   "text": "A skin prick with histamine raises an itchy bump. Ten volunteers get one prick on each forearm. A coin toss decides which arm gets the test cream, and the other arm gets a plain cream. The table gives the width of the bump after 15 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Width of the bump (invented data for practice)",
+    "cols": [
+     "Volunteer",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "rows": [
+     [
+      "Plain cream (mm)",
+      "6",
+      "5",
+      "8",
+      "4",
+      "7",
+      "6",
+      "5",
+      "9",
+      "7",
+      "6"
+     ],
+     [
+      "Test cream (mm)",
+      "4",
+      "5",
+      "5",
+      "3",
+      "6",
+      "3",
+      "4",
+      "6",
+      "6",
+      "3"
+     ]
+    ]
+   }
+  },
+  "paired-t-s2": {
+   "kind": "quantitative",
+   "title": "A heavy blanket in a crossover trial",
+   "text": "Twenty-four people with poor sleep spend two weeks with a weighted blanket and two weeks with an ordinary one, in random order. The value for each person is minutes of sleep a night, weighted minus ordinary.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a paired t-test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Pairs",
+      "24"
+     ],
+     [
+      "Mean difference",
+      "11.0 min"
+     ],
+     [
+      "SD of the differences",
+      "31.0 min"
+     ],
+     [
+      "Standard error",
+      "6.33 min"
+     ],
+     [
+      "t",
+      "1.74"
+     ],
+     [
+      "df",
+      "23"
+     ],
+     [
+      "p, two-sided",
+      "0.096"
+     ],
+     [
+      "95% CI for the mean difference",
+      "−2.1 to 24.1 min"
+     ]
+    ]
+   }
+  },
+  "paired-t-s3": {
+   "kind": "quantitative",
+   "title": "Paired or separate?",
+   "text": "Four studies each compare two sets of measurements.",
+   "invented": true,
+   "table": {
+    "caption": "Four study plans (invented data for practice)",
+    "cols": [
+     "Study",
+     "What was measured"
+    ],
+    "rows": [
+     [
+      "1",
+      "Lead in the hair of 30 children from one town and 30 children from another"
+     ],
+     [
+      "2",
+      "Lung volume of 15 divers before and after a season"
+     ],
+     [
+      "3",
+      "Growth of 20 pairs of twin lambs: one twin on each diet"
+     ],
+     [
+      "4",
+      "Egg mass in 12 nests on an island and 12 nests on the mainland"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-paired-t-1",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the mean of the ten differences, plain minus test.",
+   "stimulus": "paired-t-s1",
+   "why": {
+    "correct": "The differences are 2, 0, 3, 1, 1, 3, 1, 3, 1 and 3. Their sum is 18, so the mean is $\\frac{18}{10} = 1.8$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       2,
+       0,
+       3,
+       1,
+       1,
+       3,
+       1,
+       3,
+       1,
+       3
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        9
+       ]
+      },
+      "why": "Volunteer 2 has a difference of 0, and it counts. Divide by all 10 volunteers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-2",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The standard deviation of the differences is 1.135 mm. Write the setup for the paired <i>t</i> statistic. Then give its value.",
+   "stimulus": "paired-t-s1",
+   "why": {
+    "correct": "$t = \\frac{1.8 - 0}{1.135/\\sqrt{10}} = \\frac{1.8}{0.359} = 5.01$."
+   },
+   "setup": {
+    "answer": "(1.8 - 0) / (1.135 / sqrt(10))",
+    "mistakes": [
+     {
+      "expr": "(1.8 - 0) / 1.135",
+      "why": "Divide by the standard error of the mean difference, 1.135/√10, not by the standard deviation."
+     },
+     {
+      "expr": "(1.8 - 0) / (1.135 / sqrt(20))",
+      "why": "There are 20 arms but 10 differences. n is the number of pairs."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "t1",
+      "args": [
+       1.8,
+       0,
+       1.135,
+       10
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-paired-t-3",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does the paired test have?",
+   "stimulus": "paired-t-s1",
+   "why": {
+    "correct": "There are 10 differences, so $10 - 1 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "18 would fit two separate groups of 10. Here the data are 10 differences."
+     },
+     {
+      "value": 19,
+      "why": "The 20 measurements come from 10 volunteers. Count pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-4",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Software gives p = 0.0007 for the paired test. Which conclusion fits best?",
+   "stimulus": "paired-t-s1",
+   "options": [
+    "The cream works for each of the ten people, since p is tiny",
+    "The test cream gives a smaller mean bump than the plain cream",
+    "The cream stops itching in patients who have an allergy",
+    "The two creams differ, but the data leave open which one is better"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random assignment of the arms makes this an experiment, so the cream is a fair explanation for the difference.",
+    "options": [
+     "For volunteer 2 the difference was 0. The test is about the mean.",
+     "Right: the mean difference is 1.8 mm, in favor of the test cream.",
+     "The study measured the width of a bump after a histamine prick, in volunteers.",
+     "The sign of the mean difference says it: plain minus test is positive."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-5",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student treats the 20 widths as two separate groups of 10 people and gets <i>t</i> = 2.90 in place of 5.01. Why is it smaller?",
+   "stimulus": "paired-t-s1",
+   "options": [
+    "The mean difference gets smaller when the pairs are ignored",
+    "The number of measurements is smaller when the pairs are ignored",
+    "The standard error then includes the spread between people",
+    "The two arms were assigned with a coin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pairing compares each person with themselves. The spread between people drops out.",
+    "options": [
+     "The difference between the two means is 1.8 mm either way.",
+     "It is 20 widths in both analyses.",
+     "Right: some people react more on both arms. The paired test removes that.",
+     "The coin toss is good design for both analyses."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-6",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the null hypothesis of this test?",
+   "stimulus": "paired-t-s2",
+   "options": [
+    "The population mean difference is 0 minutes",
+    "The sample mean of the differences is 0 minutes",
+    "Each person sleeps equally long with both blankets",
+    "The weighted blanket gives a longer mean sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In symbols, $\\mu_d = 0$, where $\\mu_d$ is the mean difference in the population.",
+    "options": [
+     "Right: on average the blankets give the same sleep.",
+     "Hypotheses are about the population. The sample mean is known: 11 minutes.",
+     "That is far stronger. The null hypothesis is about the mean.",
+     "That is a one-sided alternative, not the null hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-7",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements does the output support? Select all that apply.",
+   "stimulus": "paired-t-s2",
+   "options": [
+    "The blanket has no effect on sleep",
+    "Most people slept 11 minutes longer with the weighted blanket",
+    "The result is significant at α = 0.05",
+    "A mean gain of 20 minutes a night would fit these data"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Not significant, and also not precise. Read the whole interval.",
+    "options": [
+     "The interval reaches up to 24 minutes more. The question stays open.",
+     "11 minutes is a mean. With a standard deviation of 31 minutes, single results varied widely.",
+     "p = 0.096 is above 0.05, and the interval contains 0.",
+     "Right: 20 lies inside the 95% interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-8",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The team plans a new trial. Which change would <i>not</i> make the standard error of the mean difference smaller?",
+   "stimulus": "paired-t-s2",
+   "options": [
+    "Adding more people",
+    "Averaging sleep over four weeks per blanket, not two",
+    "Measuring sleep with a more exact device",
+    "Picking people whose usual sleep is alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is the spread of the differences, not the spread between people.",
+    "options": [
+     "A larger n divides the spread by a larger square root.",
+     "Longer averages are steadier, so the differences vary less.",
+     "Less noise in each value means less spread in the differences.",
+     "Right: how much people differ from each other already drops out in a paired design."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-9",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which studies does a paired t-test fit? Select all that apply.",
+   "stimulus": "paired-t-s3",
+   "options": [
+    "Study 1, the children in two towns",
+    "Study 2, the divers",
+    "Study 3, the lambs",
+    "Study 4, the nests"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask: does each value on one side have one natural partner on the other?",
+    "options": [
+     "No child in one town belongs with a certain child in the other. The groups are separate.",
+     "Right: each diver has a before and an after.",
+     "Right: each lamb has a twin on the other diet.",
+     "Equal numbers do not make pairs. No island nest belongs with one mainland nest."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-10",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In study 2, mean lung volume rose by 0.2 L with p = 0.01. Why does this not show that diving raises lung volume?",
+   "stimulus": "paired-t-s3",
+   "options": [
+    "The p-value is not small enough for a claim like this",
+    "Without a control group, other changes could explain it",
+    "A paired test is not meant for the same people measured twice",
+    "Fifteen divers are too few for a t-test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A paired test shows a change. A control group is needed to say what caused it.",
+    "options": [
+     "p = 0.01 is fair evidence that the mean changed.",
+     "Right: age, training or a new device could raise the values too.",
+     "It is: before and after is one of its main uses.",
+     "A t-test can work with 15 differences if they have no strong skew."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-11",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student sorts the 12 egg masses of each place in study 4 from small to large, pairs them in that order and runs a paired test. What goes wrong?",
+   "stimulus": "paired-t-s3",
+   "options": [
+    "The made-up pairs shrink the spread of the differences, so p is far too small",
+    "The mean difference changes, so the test answers another question",
+    "The test loses degrees of freedom, so p is far too large",
+    "Nothing, since any two lists of the same length can be paired"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pairs are part of the design. You cannot create them afterwards from the results.",
+    "options": [
+     "Right: sorting forces small with small and large with large.",
+     "The mean difference is the same for any pairing.",
+     "It has fewer degrees of freedom, but the false drop in spread matters much more.",
+     "Pairs have to come from the design, before the values are known."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-12",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 9 rabbits, a paired comparison of two ear thermometers gives a mean difference of 0.30 °C with a standard deviation of 0.60 °C. The critical value for 8 degrees of freedom is 2.306. Find the margin of error of the 95% interval.",
+   "why": {
+    "correct": "The standard error is $\\frac{0.60}{\\sqrt{9}} = 0.20$ °C, and $2.306 \\times 0.20 = 0.46$ °C. The interval is −0.16 to 0.76 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "tCrit",
+       "args": [
+        0.95,
+        8
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "tCrit",
+         "args": [
+          0.95,
+          8
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "Multiply by the standard error, 0.20, not by the standard deviation."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.96,
+        0.2
+       ]
+      },
+      "why": "With 8 degrees of freedom the critical value is 2.306, not 1.96."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-13",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixteen pairs of twin calves test two kinds of milk. The mean difference in growth is 1.2 kg, and the standard deviation of the differences is 2.0 kg. Find the paired <i>t</i> statistic.",
+   "why": {
+    "correct": "The standard error is $\\frac{2.0}{\\sqrt{16}} = 0.50$ kg, so $t = \\frac{1.2}{0.50} = 2.4$, with 15 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "t1",
+     "args": [
+      1.2,
+      0,
+      2.0,
+      16
+     ],
+     "pick": "t"
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        2.0
+       ]
+      },
+      "why": "Divide by the standard error, 2.0/√16, not by the standard deviation."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        {
+         "fn": "se",
+         "args": [
+          2.0,
+          32
+         ]
+        }
+       ]
+      },
+      "why": "There are 32 calves but 16 pairs. n counts the pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-14",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One team computes \"after minus before\" and another \"before minus after\" from the same data. What differs in their results?",
+   "options": [
+    "The p-value and the size of <i>t</i>",
+    "The standard deviation of the differences",
+    "The sign of the mean difference and of <i>t</i>",
+    "The number of degrees of freedom"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Either order is fine if you keep it for all pairs and state it.",
+    "options": [
+     "Both stay the same in a two-sided test.",
+     "Changing every sign does not change the spread.",
+     "Right: so always say which way you subtracted.",
+     "It is the number of pairs minus 1 in both."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-15",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a paired t-test need to look roughly normal in a small sample?",
+   "options": [
+    "The first set of measurements",
+    "Both sets of measurements",
+    "The p-values",
+    "The differences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Once you have the differences, the original values have done their job.",
+    "options": [
+     "The test does not use it on its own.",
+     "Both can be skewed while the differences are not.",
+     "A test gives one p-value. It has no shape to check.",
+     "Right: they are the data of the test, so plot them."
+    ]
+   }
+  },
+  {
+   "id": "bst-paired-t-16",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dentist measures plaque in 20 people with an old brush and with a new one. New minus old: mean −0.42 points, 95% interval −0.84 to 0.001, p = 0.051. Complete the report.",
+   "why": {
+    "correct": "p = 0.051 and p = 0.049 say almost the same thing about the data. Report the interval, and do not change the test to cross the line."
+   },
+   "specific": {
+    "frame": "Plaque was ___ with the new brush. At α = 0.05 the difference is ___. The best next step is ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "lower by 0.42 points on average",
+       "higher by 0.42 points on average"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "New minus old is negative, so the new brush has less plaque."
+      }
+     },
+     "b": {
+      "label": "Decision",
+      "options": [
+       "not significant",
+       "significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.051 is above 0.05, and the interval just reaches past 0."
+      }
+     },
+     "c": {
+      "label": "Next step",
+      "options": [
+       "a larger study",
+       "to report that the brushes are the same",
+       "to switch to a one-sided test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval holds differences of up to 0.84 points.",
+       "2": "The direction has to be chosen before seeing the data."
+      }
+     }
+    },
+    "model": "Plaque was lower by 0.42 points on average with the new brush. At α = 0.05 the difference is not significant. The best next step is a larger study."
+   }
+  },
+  {
+   "id": "bst-paired-t-17",
+   "unit": "comparing-means",
+   "topic": "paired-t",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When would pairing gain you almost nothing?",
+   "options": [
+    "When the units differ a lot from each other",
+    "When partners are no more alike than strangers",
+    "When the pairs were measured on the same day",
+    "When the null hypothesis is false"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pair on something that affects the response. Otherwise two separate groups do as well.",
+    "options": [
+     "That is when pairing helps the most.",
+     "Right: then there is no shared spread to remove, and you have given up degrees of freedom.",
+     "Measuring partners together usually makes them more alike.",
+     "Pairing helps to find a true effect."
+    ]
+   }
+  }
+ ]
+}
