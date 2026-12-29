@@ -676,6 +676,54 @@
     },
     "model": "The likeness points to an environmental filter. Species less alike than chance would suggest competition between similar species. The random draw is the null model."
    }
+  },
+  {
+   "id": "eco-community-assembly-17",
+   "unit": "community-diversity",
+   "topic": "community-assembly",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A regional pool has 90 species of grass. Of these, 40% reach a new roadside, half of the arrivals survive the mowing, and a third of the survivors hold out against the others. How many species do you expect at the roadside?",
+   "why": {
+    "correct": "$90 \\times 0.40 = 36$ arrive, $36 \\times 0.5 = 18$ survive mowing, and $\\frac{18}{3} = 6$ stay."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90,
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the number that arrive. Two more filters follow."
+     },
+     {
+      "value": 18,
+      "why": "That is after the mowing. One more filter follows."
+     }
+    ]
+   }
   }
  ]
 }
