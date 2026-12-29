@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "twitch-tetanus-motor-units-s1": {
+   "kind": "quantitative",
+   "title": "How often, how strong",
+   "text": "One muscle is stimulated through its nerve at different rates. All fibers take part each time. The table gives the average force after one second.",
+   "invented": true,
+   "table": {
+    "caption": "Rate of stimulation and force (invented data for practice)",
+    "cols": [
+     "Stimuli per second",
+     "Force (N)",
+     "Shape of the trace"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "Separate twitches"
+     ],
+     [
+      "10",
+      "18",
+      "Waves"
+     ],
+     [
+      "20",
+      "34",
+      "Small ripples"
+     ],
+     [
+      "50",
+      "58",
+      "Smooth"
+     ],
+     [
+      "100",
+      "60",
+      "Smooth"
+     ]
+    ]
+   }
+  },
+  "twitch-tetanus-motor-units-s2": {
+   "kind": "quantitative",
+   "title": "Counting fibers and axons",
+   "text": "The numbers come from human muscles studied after death. Each motor axon stands for one motor unit.",
+   "source": "Feinstein and others, Acta Anatomica 23:127, 1955",
+   "table": {
+    "caption": "Motor units in three muscles",
+    "cols": [
+     "Muscle",
+     "Motor axons",
+     "Muscle fibers"
+    ],
+    "rows": [
+     [
+      "First dorsal interosseous (moves the index finger)",
+      "119",
+      "40,500"
+     ],
+     [
+      "Tibialis anterior (lifts the foot)",
+      "445",
+      "292,500"
+     ],
+     [
+      "Medial gastrocnemius (calf)",
+      "579",
+      "946,000"
+     ]
+    ]
+   }
+  },
+  "twitch-tetanus-motor-units-s3": {
+   "kind": "quantitative",
+   "title": "Three kinds of motor unit",
+   "text": "A muscle has three kinds of motor unit. As the drive from the spinal cord rises, all S units join first, then the F units, then the FF units. Forces add up.",
+   "invented": true,
+   "table": {
+    "caption": "Motor units of one muscle (invented data for practice)",
+    "cols": [
+     "Kind",
+     "Number of units",
+     "Force of one unit in tetanus (N)",
+     "Tires"
+    ],
+    "rows": [
+     [
+      "S",
+      "150",
+      "0.04",
+      "Very slowly"
+     ],
+     [
+      "F",
+      "100",
+      "0.20",
+      "Slowly"
+     ],
+     [
+      "FF",
+      "60",
+      "0.90",
+      "Within a minute"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-twitch-tetanus-motor-units-1",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times stronger is the largest force than that of a single twitch?",
+   "stimulus": "twitch-tetanus-motor-units-s1",
+   "why": {
+    "correct": "60/12 = 5.0 times, with the same fibers and the same action potentials."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the difference in newtons. Divide to get the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-2",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the contraction at 50 stimuli per second called?",
+   "stimulus": "twitch-tetanus-motor-units-s1",
+   "options": [
+    "A twitch",
+    "An unfused tetanus",
+    "A fused tetanus",
+    "Rigor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The disease tetanus has this name because its muscles stay in such a contraction.",
+    "options": [
+     "A twitch follows a single stimulus.",
+     "Then waves or ripples would still be visible.",
+     "Right: the trace is smooth, as each stimulus comes long before the fibers can relax.",
+     "In rigor there is no ATP and no stimulus is needed."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-3",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each action potential is the same. Why is the force so much larger at 50 per second than in a twitch?",
+   "stimulus": "twitch-tetanus-motor-units-s1",
+   "options": [
+    "Ca<sup>2+</sup> stays high long enough to stretch the elastic parts fully",
+    "More motor units join in at a higher rate",
+    "Action potentials add up to a larger voltage in the fiber",
+    "The filaments get longer and overlap more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A second reason is that troponin is kept loaded with Ca<sup>2+</sup> without a break.",
+    "options": [
+     "Right: in one twitch the Ca<sup>2+</sup> is gone before the cross-bridges have taken up all the slack.",
+     "The text says that all fibers take part each time.",
+     "Their refractory period keeps them apart. The mechanical events add up.",
+     "Filaments keep their length."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-4",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A twitch of this muscle lasts 120 ms. A twitch of an eye muscle lasts about 25 ms. How will the rate needed for a fused tetanus compare?",
+   "stimulus": "twitch-tetanus-motor-units-s1",
+   "options": [
+    "Equal, since action potentials are equally short",
+    "Lower in the eye muscle, since it is smaller",
+    "Lower in the eye muscle, since its twitches are short",
+    "Higher in the eye muscle, since it relaxes sooner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fast muscles need fast nerves.",
+    "options": [
+     "The length of the twitch counts, not that of the action potential.",
+     "Size of the muscle plays no part here.",
+     "Short twitches leave gaps unless the stimuli come quickly.",
+     "Right: a new stimulus has to come before the last twitch fades. Eye muscles need several hundred per second."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-5",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many muscle fibers does an average motor unit of the calf muscle have?",
+   "stimulus": "twitch-tetanus-motor-units-s2",
+   "why": {
+    "correct": "946,000/579 = 1634 fibers for each axon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      946000,
+      579
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40500,
+        119
+       ]
+      },
+      "why": "That is the finger muscle. Use the last row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-6",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the finger muscle does one average motor unit make up?",
+   "stimulus": "twitch-tetanus-motor-units-s2",
+   "why": {
+    "correct": "1 of 119 units is 1/119 = 0.0084, or 0.84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        119
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        119
+       ]
+      },
+      "why": "Multiply by 100 to get a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-7",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do small motor units allow in the finger muscle?",
+   "stimulus": "twitch-tetanus-motor-units-s2",
+   "options": [
+    "A larger total force than that of the calf",
+    "Force that rises in small steps",
+    "Contraction without a signal from a nerve",
+    "A longer rest between two twitches"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fine control needs many small units. Muscles that move the eye have just a handful of fibers for each axon.",
+    "options": [
+     "The calf has over 20 times more fibers.",
+     "Right: each added unit brings about 340 fibers. In the calf it brings more than 1600.",
+     "Skeletal muscle needs its nerve, whatever the size of the unit.",
+     "That depends on the type of fiber."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-8",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force does the muscle reach when all S and F units are active and no FF units, in newtons?",
+   "stimulus": "twitch-tetanus-motor-units-s3",
+   "why": {
+    "correct": "150 × 0.04 = 6 N and 100 × 0.20 = 20 N. Together 26 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        0.04
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        250,
+        0.24
+       ]
+      },
+      "why": "Multiply number by force for each kind on its own, then add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-9",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for how many FF units are needed on top of all S and F units to reach 53 N. Then give the number.",
+   "stimulus": "twitch-tetanus-motor-units-s3",
+   "why": {
+    "correct": "S and F units give 26 N. (53 − 26)/0.90 = 27/0.90 = 30 units, half of them."
+   },
+   "setup": {
+    "answer": "(53 - 26) / 0.90",
+    "mistakes": [
+     {
+      "expr": "(53 - 6) / 0.90",
+      "why": "The F units pull as well. S and F units together give 26 N."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       27,
+       0.9
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-10",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which units are at work while a person stands and waits for a bus?",
+   "stimulus": "twitch-tetanus-motor-units-s3",
+   "options": [
+    "Mostly S units",
+    "Mostly FF units, since the legs are strong",
+    "FF units first, then S units when they tire",
+    "No motor units, since nothing moves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order fits the job: small, lasting forces are needed most of the day.",
+    "options": [
+     "Right: the force is small and lasts for minutes. These units come first and tire last.",
+     "They are held back for jumps and sprints.",
+     "The order runs from small to large units.",
+     "Holding a posture takes force without movement."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-11",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are small motor neurons called up first by the same input?",
+   "stimulus": "twitch-tetanus-motor-units-s3",
+   "options": [
+    "Their axons conduct faster",
+    "They have a lower threshold voltage",
+    "A given current changes their voltage more",
+    "They lie closer to the brain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The size principle needs no planning. It follows from Ohm’s law.",
+    "options": [
+     "Thin axons conduct more slowly.",
+     "Threshold is similar. What differs is how far the same current moves the voltage.",
+     "Right: a small cell has a small membrane with a high resistance. Voltage is current times resistance.",
+     "They lie next to the large ones in the spinal cord."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-12",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A twitch of one fiber lasts 80 ms from the first force to the last. Above which rate, in stimuli per second, does each new twitch start before the last one has ended?",
+   "why": {
+    "correct": "One stimulus each 80 ms is 1000/80 = 12.5 per second. Above that, twitches add up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "/s",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the time in ms. Turn it into a rate: how many times 80 ms fit into 1000 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-13",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a motor unit?",
+   "options": [
+    "A muscle with its nerve",
+    "A muscle fiber with all the neurons that reach it",
+    "A bundle of fibers that lie side by side",
+    "One motor neuron with all its muscle fibers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the smallest amount of muscle that the nervous system can use.",
+    "options": [
+     "A nerve holds hundreds of motor axons.",
+     "Each fiber is reached by one motor neuron.",
+     "The fibers of a unit are scattered among those of other units.",
+     "Right: when the neuron fires, each of these fibers contracts."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-14",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You push against a wall as hard as you can. Which statement is right?",
+   "options": [
+    "The contraction is isotonic, because the force is constant",
+    "The contraction is isometric, and no work is done on the wall",
+    "There is no contraction, because the muscle keeps its length",
+    "The contraction uses no ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "“Iso” means equal: equal length in one case, equal load in the other.",
+    "options": [
+     "Isotonic means that the muscle moves a constant load and changes its length.",
+     "Right: work is force times distance, and the wall does not move.",
+     "Cross-bridges cycle, and the force is large.",
+     "Each cycle of each head uses one ATP."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-15",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can the nervous system make a whole muscle pull harder? Select all that apply.",
+   "options": [
+    "By sending action potentials more often",
+    "By sending larger action potentials",
+    "By adding motor units",
+    "By giving single fibers a second motor neuron"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In small hand muscles recruitment is complete at about half of the full force, and the firing rate does the rest.",
+    "options": [
+     "Right: twitches add up.",
+     "They are all-or-none.",
+     "Right: this is recruitment.",
+     "Each fiber has one."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-16",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After an injury some motor axons to a muscle died. A year later the surviving axons have grown new branches to the fibers that had lost theirs. What do you expect? Select all that apply.",
+   "options": [
+    "More motor units than before the injury",
+    "Fewer motor units, each with more fibers",
+    "Finer control than before",
+    "Fibers with two action potentials for each impulse"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Force may come back almost fully, while fine control does not.",
+    "options": [
+     "Lost motor neurons are not replaced, so there are fewer.",
+     "Right: this can be seen in the EMG as fewer and larger signals.",
+     "Large units add force in large steps, so control gets coarser.",
+     "The rule of one for one still holds."
+    ]
+   }
+  },
+  {
+   "id": "hph-twitch-tetanus-motor-units-17",
+   "unit": "muscle-physiology",
+   "topic": "twitch-tetanus-motor-units",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about holding a heavy tray for a long time.",
+   "why": {
+    "correct": "The trembling that you notice at the end comes from fewer units firing in larger bursts."
+   },
+   "specific": {
+    "frame": "The units fire ___ one another, so the force is smooth. As fibers tire, ___ units are added. A recording of the activity, the ___, gets larger.",
+    "slots": {
+     "a": {
+      "label": "Timing",
+      "options": [
+       "out of step with",
+       "at the same moment as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the force would shake with each volley."
+      }
+     },
+     "b": {
+      "label": "Which units",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The small ones have been working from the start."
+      }
+     },
+     "c": {
+      "label": "Recording",
+      "options": [
+       "EMG",
+       "EEG"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a recording from the brain."
+      }
+     }
+    },
+    "model": "The units fire out of step with one another, so the force is smooth. As fibers tire, larger units are added. A recording of the activity, the EMG, gets larger."
+   }
+  }
+ ]
+}
